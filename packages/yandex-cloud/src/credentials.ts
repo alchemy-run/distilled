@@ -205,10 +205,12 @@ const signJwt = (
   Effect.suspend(() => {
     const issuedAt = Math.floor(Date.now() / 1000);
     const header = toBase64Url(
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- two constants and the key's id, a string by its type (`ServiceAccountKey`): they always serialize
       encoder.encode(JSON.stringify({ typ: "JWT", alg: "PS256", kid: key.id })),
     );
     const claims = toBase64Url(
       encoder.encode(
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the claims are a constant, the key's service account id (a string by its type) and two numbers that this function builds
         JSON.stringify({
           aud: IAM_TOKEN_URL,
           iss: key.serviceAccountId,

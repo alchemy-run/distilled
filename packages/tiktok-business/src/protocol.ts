@@ -109,6 +109,7 @@ const jsonQueryValues = (input: unknown, inputAst: AST.AST): unknown => {
     const value = input[key];
     if (!isRecord(value) || value instanceof Date || Redacted.isRedacted(value)) continue;
     out ??= { ...input };
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the value is the caller's input, and the defect boundary reports one JSON cannot carry as `SdkError`
     out[key] = JSON.stringify(unwrapRedactedDeep(value));
   }
   return out ?? input;
