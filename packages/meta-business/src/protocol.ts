@@ -70,6 +70,7 @@ const graphError = (body: unknown): { code?: number; message?: string } | undefi
  * credentials layer is built (`check` in ./credentials.ts).
  */
 const baseUrlFor = (creds: Checked<Config>): string =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials.ts) refused such a version when the layer was built
   `${creds.apiBaseUrl}/${encodeURIComponent(creds.apiVersion)}`;
 
 /**
@@ -88,6 +89,7 @@ const jsonQueryValues = (input: unknown, inputAst: AST.AST): unknown => {
     const value = input[key];
     if (!isRecord(value) || value instanceof Date || Redacted.isRedacted(value)) continue;
     out ??= { ...input };
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the value is the caller's input, and the defect boundary reports one JSON cannot carry as `SdkError`
     out[key] = JSON.stringify(unwrapRedactedDeep(value));
   }
   return out ?? input;

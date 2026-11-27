@@ -282,6 +282,7 @@ export const openDestinationTunnel = (
     let acknowledged: ReadonlyArray<SelectorReport> = [];
 
     const send = (message: Readonly<Record<string, unknown>>) =>
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- a message is built in this function from constants, connection ids and the caller's `selectors`, `window` and `name`: strings, numbers and booleans by their types (`DestinationTunnelRequest`), which always serialize
       socket.write(JSON.stringify(message));
 
     const reset = (connId: number, reason: string, osCode?: string) =>

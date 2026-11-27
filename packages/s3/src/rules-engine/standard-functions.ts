@@ -156,6 +156,7 @@ export function uriEncode(value: RulesValue): RulesValue {
     return undefined;
   }
 
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The rules encode only Bucket, an @httpLabel, and serialization refused such a Bucket (invalidLabel) before the endpoint is resolved
   return encodeURIComponent(value);
 }
 

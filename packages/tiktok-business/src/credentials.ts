@@ -65,7 +65,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       Effect.succeed(config as Checked<Config>)
     : Effect.fail(
         new ConfigError({
-          message: `The configured TikTok Business API base URL ${JSON.stringify(config.apiBaseUrl)} is not an absolute http(s) URL without credentials, query or fragment`,
+          message: `The configured TikTok Business API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query or fragment`,
         }),
       );
 

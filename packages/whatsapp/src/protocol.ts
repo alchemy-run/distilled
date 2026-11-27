@@ -54,6 +54,7 @@ const graphError = (body: unknown): { code?: number; message?: string } | undefi
  * credentials layer is built (`check` in ./credentials.ts).
  */
 const baseUrlFor = (creds: Checked<Config>): string =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials.ts) refused such a version when the layer was built
   `${creds.apiBaseUrl}/${encodeURIComponent(creds.apiVersion)}`;
 
 export const WhatsAppProtocol = /*@__PURE__*/ restProtocol({
