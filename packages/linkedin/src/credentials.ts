@@ -67,7 +67,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   if (!/^\d{6}$/.test(config.apiVersion)) {
     return Effect.fail(
       new ConfigError({
-        message: `The configured LinkedIn API version ${JSON.stringify(config.apiVersion)} is not YYYYMM (202611)`,
+        message: `The configured LinkedIn API version ${JSON.stringify(String(config.apiVersion))} is not YYYYMM (202611)`,
       }),
     );
   }

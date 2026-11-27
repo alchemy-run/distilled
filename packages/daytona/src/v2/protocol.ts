@@ -132,7 +132,7 @@ export const withCallSandbox = (
         member: SANDBOX_MEMBER,
         message:
           typeof sandboxId === "string"
-            ? `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(sandboxId)}`
+            ? `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`
             : `Daytona sandboxId must be a string, got ${typeof sandboxId}`,
       }),
     );
