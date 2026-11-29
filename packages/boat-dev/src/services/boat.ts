@@ -771,6 +771,8 @@ export interface CommandHistoryRequest {
   mode?: string | undefined;
   /** Only commands whose command line contains this text, in any case. */
   q?: string | undefined;
+  /** `repeatCount`: add `repeatCount` to each record. */
+  include?: string | undefined;
   limit?: number | undefined;
   /** The `nextCursor` of the previous page. */
   cursor?: string | undefined;
@@ -801,6 +803,8 @@ export interface CommandRecord {
   stderrBytes: number;
   /** True when part of the output is not kept: the sandbox cut the output of a waiting command at 8 MiB, or the account wrote more than 10 MiB (compressed) of command output, or of process output, in one hour. */
   outputTruncated: boolean;
+  /** Mode `process` only. How many more times the same short process ran in the same hour with the same command, exit code and output. Those runs have no record of their own. Only when the request has `include=repeatCount`. */
+  repeatCount?: number | undefined;
   startedAt: string;
   finishedAt?: string | null | undefined;
 }
@@ -981,6 +985,8 @@ export interface CreateEnvironmentRequest {
   org?: string | undefined;
   /** Unique environment name. Letters, numbers, dot, dash, underscore; max 64 chars. */
   name: string;
+  /** When true or omitted, the new environment passes nothing of yours into its sandboxes (no GitHub access, no secrets, no credentials). Send false to pass them. */
+  safeForThirdParties?: boolean | undefined;
 }
 /** `open`: no limit, also for a sandbox whose own policy is unset. `deny`: no connection. `allow`: only the entries of `allow`. */
 export type EnvironmentNetworkPolicyMode = "open" | "deny" | "allow";
@@ -1172,8 +1178,10 @@ export interface CreateSandboxRequest {
   env?: CreateSandboxRequestEnvMap | undefined;
   /** Name of the sandbox environment to attach to this sandbox. Environments are managed in the Boat dashboard and bundle the repositories, secrets, and credential toggles a sandbox gets. Omit to use your default environment (`base` unless you changed it). Unknown names are rejected with `unknown_environment`. An environment marked "safe for third parties" passes nothing to the sandbox, exactly like `noEnv`. */
   environment?: string | undefined;
-  /** Create a sandbox with none of the secrets attached to your account (no environment variables, secret files, or credentials), confined to itself so it cannot act on your account or other sandboxes. For sandboxes you give to your own users. SSH, SCP, desktop, snapshots, and public URLs still work; pass `env` to give the sandbox a secret of its own. A fork of a no-env sandbox is always no-env. Equivalent to attaching an environment marked "safe for third parties". */
+  /** Create a sandbox with none of the secrets attached to your account (no environment variables, secret files, or credentials), confined to itself so it cannot act on your account or other sandboxes. For sandboxes you give to your own users. SSH, SCP, desktop, snapshots, and public URLs still work; pass `env` to give the sandbox a secret of its own. A fork of a no-env sandbox is always no-env. Equivalent to attaching an environment marked "safe for third parties". With `from`, the sandbox also gets none of the per-sandbox env saved with the snapshot (only `env` of this request), and third-party credential files are removed from its disk (see `keepFiles`). */
   noEnv?: boolean | undefined;
+  /** Only with `from` and `noEnv: true`. Keep the third-party credential files that the saved snapshot holds (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, they are removed before the sandbox is reachable. Ignored for a share code of another account: those files are always removed. */
+  keepFiles?: boolean | undefined;
   /** Pass `false` to never snapshot this sandbox. Nothing is captured in the background, so it pays no CPU or memory for it, and stopping it erases its disk the way zero data retention does. It cannot be resumed, forked, or saved as a saved snapshot, and if its machine fails there is no backup to rebuild it from. */
   snapshots?: boolean | undefined;
   /** Pass `false` for monitoring off. Boat keeps no command or process output, process list or CPU/RAM samples for this sandbox, and its history, processes and metrics calls answer 409 `monitoring_off`. Live output of a running command still works. While the account default is on, `true` is refused with 409 `monitoring_off_for_account`. */
@@ -1195,7 +1203,7 @@ export interface CreateSandboxRequest {
   files?: CreateSandboxRequestFilesList | undefined;
   /** Legacy alias for `org`. Ignored when `org` is also set. */
   teamId?: string | undefined;
-  /** Create the sandbox from a saved snapshot (saved with `POST /saved-snapshots`, or `boat snapshot <id> <name>` in the CLI). The sandbox starts from that exact frozen state. Omitting `type` inherits the type the snapshot was saved from; env and no-env inherit from the snapshot's source sandbox unless the request passes its own, with the same rules as forking. Also accepts a share code (`bsh_...`) that another account made with `POST /saved-snapshots/{name}/shares`. The new sandbox lives in and is billed to your account. It does not get the owner's per-sandbox env; your own environment applies normally. A wrong or revoked code returns `404 snapshot_not_found`. */
+  /** Create the sandbox from a saved snapshot (saved with `POST /saved-snapshots`, or `boat snapshot <id> <name>` in the CLI). The sandbox starts from that exact frozen state. Omitting `type` inherits the type the snapshot was saved from; env and no-env inherit from the snapshot's source sandbox unless the request passes its own, with the same rules as forking. A request with `noEnv: true` does not inherit the env: the sandbox gets only the `env` of this request. Also accepts a share code (`bsh_...`) that another account made with `POST /saved-snapshots/{name}/shares`. The new sandbox lives in and is billed to your account. It does not get the owner's per-sandbox env; your own environment applies normally. A wrong or revoked code returns `404 snapshot_not_found`. */
   from?: string | undefined;
 }
 /** `ready` only when an idempotent retry finds a sandbox that is already past provisioning. */
@@ -1257,7 +1265,7 @@ export interface SandboxNetwork {
   inboundAllow?: SandboxNetworkInboundAllowList | undefined;
   /** Only with status `pending`. `host`: the host has not confirmed the policy yet. `transfer`: the host enforces the policy, and a restore or a snapshot still runs. Until it ends, the storage servers of boat stay reachable over TLS. */
   pendingReason?: SandboxNetworkPendingReason | undefined;
-  /** True when this sandbox reaches the boat API only as itself, with the credentials boat put in it. boat refuses every other key, sign-in or session from inside it with 403 `sandbox_bound`. Every sandbox that starts restricted is bound. False on a running sandbox that you restricted while it ran: its next start binds it. Null while the sandbox has no machine, or while boat prepares one. */
+  /** True when this sandbox reaches the boat API only as itself, with the credentials boat put in it. boat refuses every other key, sign-in or session from inside it with 403 `sandbox_bound`. Every sandbox that starts restricted is bound, and boat binds a running sandbox when it gets `deny` or `allow`. False on a running sandbox that boat could not bind while it ran (it started before this feature): its next start binds it. Null while the sandbox has no machine, or while boat prepares one. */
   apiBound?: boolean | null | undefined;
   /** Where the policy comes from. `environment`: the policy of its environment version. `sandbox`: a policy set on this sandbox. `default`: neither sets one, so the sandbox is open. */
   source?: SandboxNetworkSource | undefined;
@@ -1447,7 +1455,7 @@ export type CreateScopedApiKeyRequestSandboxIdsList = Array<string>;
 export type CreateScopedApiKeyRequestEnvironmentIdsList = Array<string>;
 export interface CreateScopedApiKeyRequest {
   name?: string | undefined;
-  /** Duration such as 90d, 24h, or seconds, up to 365d; or `never` for a key that works until revoked. Default 90d. */
+  /** Duration such as 30d, 24h, or seconds, up to 365d; or `never` for a key that works until revoked. Default 30d. */
   ttl?: string | undefined;
   preset?: CreateScopedApiKeyRequestPreset | (string & {}) | undefined;
   actions?: CreateScopedApiKeyRequestActionsList | undefined;
@@ -2020,7 +2028,7 @@ export interface FindInFilesResponse {
 }
 /** Labels of the fork. The fork never takes the source's labels. Same rules as `CreateSandboxRequest.labels`. */
 export type ForkSandboxRequestLabelsMap = { [key: string]: string | undefined };
-/** Replaces the env the fork would otherwise inherit from the source sandbox. Same validation rules as `CreateSandboxRequest.env`. */
+/** Replaces the env the fork would otherwise inherit from the source sandbox. With `noEnv: true` the fork inherits none, so this is all it gets. Same validation rules as `CreateSandboxRequest.env`. */
 export type ForkSandboxRequestEnvMap = { [key: string]: string | undefined };
 /** Machine size for the fork. Omit to inherit the source sandbox's type. `xlarge` needs the $100/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
 export type ForkSandboxRequestType = "small" | "default" | "large" | "xlarge";
@@ -2036,12 +2044,14 @@ export interface ForkSandboxRequest {
   /** `false` creates the fork with monitoring off: Boat keeps no command or process output, process list or CPU/RAM samples for it. Omitted, the fork keeps the source sandbox's setting. `true` turns it on for the fork, unless the account has monitoring off by default (`409` `monitoring_off_for_account`). */
   monitoring?: boolean | undefined;
   network?: NetworkPolicyRequest | undefined;
-  /** Replaces the env the fork would otherwise inherit from the source sandbox. Same validation rules as `CreateSandboxRequest.env`. */
+  /** Replaces the env the fork would otherwise inherit from the source sandbox. With `noEnv: true` the fork inherits none, so this is all it gets. Same validation rules as `CreateSandboxRequest.env`. */
   env?: ForkSandboxRequestEnvMap | undefined;
   /** Optionally pin the fork to a different named sandbox environment. Omit to inherit the source sandbox's environment. Unknown names are rejected with `unknown_environment`. */
   environment?: string | undefined;
-  /** Make the fork no-env (see `CreateSandboxRequest.noEnv`). A fork of a no-env sandbox is always no-env regardless of this field. */
+  /** Make the fork no-env (see `CreateSandboxRequest.noEnv`). A fork of a no-env sandbox is always no-env regardless of this field. With `true`, the fork does not inherit the per-sandbox env of the source (it gets only `env` of this request), and third-party credential files are removed from its disk (see `keepFiles`). */
   noEnv?: boolean | undefined;
+  /** Only with `noEnv: true`. Keep the third-party credential files that the fork copies from the source (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, they are removed before the fork is reachable. */
+  keepFiles?: boolean | undefined;
   /** Machine size for the fork. Omit to inherit the source sandbox's type. `xlarge` needs the $100/month plan or higher (403 `machine_class_plan_required`). The source sandbox is never modified. Shrinking is rejected with `type_too_small` when the source's data would not fit the smaller disk. */
   type?: ForkSandboxRequestType | (string & {}) | undefined;
   /** Auto-stop for the fork, in seconds. Omit for the 1 hour default; the fork does NOT inherit the source sandbox's TTL, so forking a sandbox that has auto-stop disabled still gives you a fork that stops itself. `null` disables auto-stop, which means nothing will ever stop this sandbox for you. */
@@ -3700,8 +3710,10 @@ export interface ResumeSandboxRequest {
   env?: ResumeSandboxRequestEnvMap | undefined;
   /** Optionally re-pin the sandbox to a different named sandbox environment on resume. Omit to keep the sandbox's current environment. Unknown names are rejected with `unknown_environment`. */
   environment?: string | undefined;
-  /** Resume into a no-env sandbox: withhold account secrets and scrub inherited owner secrets from the restored snapshot before the sandbox is exposed. One-way; once a sandbox is resumed as no-env it stays no-env on later resumes. */
+  /** Resume into a no-env sandbox: withhold account secrets and scrub inherited owner secrets from the restored snapshot before the sandbox is exposed. One-way; once a sandbox is resumed as no-env it stays no-env on later resumes. The resume that makes the sandbox no-env also drops its per-sandbox env (only `env` of this request is kept) and removes third-party credential files from its disk (see `keepFiles`). On a sandbox that is already no-env, it changes nothing. */
   noEnv?: boolean | undefined;
+  /** Only with `noEnv: true`. Keep the third-party credential files on the disk (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Without it, the resume that makes the sandbox no-env removes them before the sandbox is reachable. */
+  keepFiles?: boolean | undefined;
   /** Auto-stop for the resumed sandbox, in seconds, stored on the sandbox. Omit to keep the TTL the sandbox already had. `null` disables auto-stop, which means nothing will ever stop this sandbox for you. */
   ttlSeconds?: number | null | undefined;
 }
@@ -4596,7 +4608,7 @@ export const createDownloadUrl: API.OperationMethod<
 }));
 
 export type CreateEnvironmentError = BadRequest | Conflict | AmbiguousOrg | BoatOpError;
-/** Create a sandbox environment Create a new named environment. It starts on version 1 with all fine-grained flags on and `safeForThirdParties` off. */
+/** Create a sandbox environment Create a new named environment. It starts on version 1 with `safeForThirdParties` on, so nothing of yours goes into its sandboxes. Send `safeForThirdParties` false to pass your GitHub access, secrets and credentials. */
 export const createEnvironment: API.OperationMethod<
   CreateEnvironmentRequest,
   SandboxEnvironmentListResponse,
@@ -4694,7 +4706,7 @@ export const createSandbox: API.OperationMethod<
 }));
 
 export type CreateScopedApiKeyError = BadRequest | Forbidden | ApiKeyOutlivesSigner | BoatOpError;
-/** Create a scoped API key Creates a scoped, expiring API key. Requires a dashboard/CLI session or an admin-scoped token. The secret is returned once. At least one of preset, actions, sandboxIds, or environmentIds is required. Full account access requires an explicit admin preset. An unknown field is a 400, so a misspelled scope never creates a full-access key. An empty sandboxIds or environmentIds list is a 400 for the same reason. environmentIds takes your own environments and the org environments you can use. This dedicated path returns a typed 503 until scoped credential creation is activated. */
+/** Create a scoped API key Creates a scoped, expiring API key. Requires a dashboard/CLI session or an admin-scoped token. The secret is returned once. One of preset or actions is required, also when sandboxIds or environmentIds limits the key. A limit says where the key works, not what it can do. Without one, the answer is a 400. Full account access requires an explicit admin preset. Without ttl, the key expires after 30 days. An unknown field is a 400, so a misspelled scope never creates a full-access key. An empty sandboxIds or environmentIds list is a 400 for the same reason. environmentIds takes your own environments and the org environments you can use. This dedicated path returns a typed 503 until scoped credential creation is activated. */
 export const createScopedApiKey: API.OperationMethod<
   CreateScopedApiKeyRequest,
   CreateScopedApiKeyResponse,
@@ -6546,7 +6558,7 @@ export const setTelemetry: API.OperationMethod<
 }));
 
 export type ShareSandboxError = BadRequest | Forbidden | NotFound | BoatOpError;
-/** Share sandbox with the organization Let every member of the organization that pays for this sandbox use it. A sandbox that holds none of your personal logins is shared at once. A sandbox that holds them: your personal logins (GitHub token, Claude and Codex logins, environment secrets, the sandbox's own CLI key) are never pushed to it again and are wiped off its disk at its next start, so a teammate never acts as you. Files you wrote stay. The wipe is one-way: the sandbox stays like a `noEnv` sandbox from then on. A running sandbox stays `view` for the organization until you stop and resume it (`restartRequired`): its running programs hold your logins in memory. Teammates never read history recorded before the share. Only the person who created the sandbox can share it, and only a sandbox billed to an organization. Sharing an already shared sandbox is a no-op. Undo with `POST /sandboxes/{sandboxId}/unshare`. */
+/** Share sandbox with the organization Let every member of the organization that pays for this sandbox use it. A sandbox that holds none of your personal logins is shared at once. A sandbox that holds them: your personal logins (GitHub token, Claude and Codex logins, environment secrets, the sandbox's own CLI key) are never pushed to it again and are wiped off its disk at its next start, so a teammate never acts as you. The same start drops its per-sandbox variables and removes third-party credentials from its home (for example `~/.aws/credentials`, the tokens in `~/.npmrc`, `~/.netrc`, Docker logins, Google Cloud credentials). Other files you wrote stay. The wipe is one-way: the sandbox stays like a `noEnv` sandbox from then on. A running sandbox stays `view` for the organization until you stop and resume it (`restartRequired`): its running programs hold your logins in memory. Teammates never read history recorded before the share. Only the person who created the sandbox can share it, and only a sandbox billed to an organization. Sharing an already shared sandbox is a no-op. Undo with `POST /sandboxes/{sandboxId}/unshare`. */
 export const shareSandbox: API.OperationMethod<
   ShareSandboxRequest,
   ShareSandboxResponse,
@@ -7618,6 +7630,7 @@ function __c32(j: number): any {
           env: S.optional(__S(3168, __c99, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/resume", code: 200 })),
       ).annotate({ identifier: "ResumeSandboxRequest" });
@@ -8412,6 +8425,7 @@ function __c74(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           mode: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8448,6 +8462,7 @@ function __c75(j: number): any {
           stdoutBytes: S.Number,
           stderrBytes: S.Number,
           outputTruncated: S.Boolean,
+          repeatCount: S.optional(S.Number),
           startedAt: S.String,
           finishedAt: S.optional(S.NullOr(S.String)),
         }),
@@ -8657,6 +8672,7 @@ function __c87(j: number): any {
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
           name: S.String,
+          safeForThirdParties: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/environments", code: 200 })),
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
@@ -8832,6 +8848,7 @@ function __c94(j: number): any {
           env: S.optional(__S(3168, __c99, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
           network: S.optional(__S(3072, __c96, 0)),
@@ -9704,6 +9721,7 @@ function __c138(j: number): any {
           env: S.optional(__S(3168, __c99, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
+          keepFiles: S.optional(S.Boolean),
           type: S.optional(S.String),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/fork", code: 200 })),
