@@ -11,8 +11,10 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Str from "effect/String";
 
 export const DEFAULT_API_BASE_URL = "https://api.doppler.com";
 
@@ -62,20 +64,19 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
     ) {
       return yield* invalidUrl();
     }
-    // The non-throwing WHATWG parser keeps URL validation independent of
-    // Effect's HTTP URL utilities, with the same typed setup failure below.
-    const url = URL.parse(config.apiBaseUrl);
+    const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
+      Effect.mapError(invalidUrl),
+    );
     if (
-      url === null ||
       (url.protocol !== "http:" && url.protocol !== "https:") ||
-      url.username !== "" ||
-      url.password !== "" ||
-      url.href.includes("?") ||
-      url.href.includes("#")
+      Str.isNonEmpty(url.username) ||
+      Str.isNonEmpty(url.password) ||
+      Str.includes("?")(url.href) ||
+      Str.includes("#")(url.href)
     ) {
       return yield* invalidUrl();
     }
-    return { ...config, apiBaseUrl: url.href.replace(/\/+$/, "") } as Checked<Config>;
+    return { ...config, apiBaseUrl: Str.replace(/\/+$/, "")(url.href) } as Checked<Config>;
   });
 
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>

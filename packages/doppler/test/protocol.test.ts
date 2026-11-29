@@ -32,26 +32,33 @@ describe("Doppler protocol", () => {
     expect(error).toMatchObject({ _tag: "Unauthorized", message: "fixture rejected" });
   });
 
-  test("decodes anonymous authentication errors without resolving bearer credentials", async () => {
-    const requests: Request[] = [];
-    const error = await Effect.runPromise(
-      authOidc({ identity: "fixture", token: Redacted.make("fixture") }).pipe(
-        Retry.none,
-        Effect.provide(FetchHttpClient.layer),
-        Effect.provideService(FetchHttpClient.Fetch, (input, init) => {
-          requests.push(new Request(input, init));
-          return Promise.resolve(
-            Response.json({ messages: ["fixture identity rejected"] }, { status: 401 }),
-          );
-        }),
-        Effect.flip,
-      ),
-    );
-    expect(requests).toHaveLength(1);
-    expect(requests[0]!.url).toBe("https://api.doppler.com/v3/auth/oidc");
-    expect(requests[0]!.headers.has("authorization")).toBe(false);
-    expect(error).toMatchObject({ _tag: "Unauthorized", message: "fixture identity rejected" });
-  });
+  test.each([
+    [{ messages: ["fixture identity rejected"] }, "fixture identity rejected"],
+    [{ messages: [null, 7, "fixture identity rejected"] }, "fixture identity rejected"],
+    [{ message: "fixture message", messages: ["fixture fallback"] }, "fixture message"],
+    [{ messages: { message: "fixture" } }, "HTTP 401"],
+    [null, "HTTP 401"],
+  ])(
+    "decodes anonymous authentication errors without resolving bearer credentials (%j)",
+    async (body, message) => {
+      const requests: Request[] = [];
+      const error = await Effect.runPromise(
+        authOidc({ identity: "fixture", token: Redacted.make("fixture") }).pipe(
+          Retry.none,
+          Effect.provide(FetchHttpClient.layer),
+          Effect.provideService(FetchHttpClient.Fetch, (input, init) => {
+            requests.push(new Request(input, init));
+            return Promise.resolve(Response.json(body, { status: 401 }));
+          }),
+          Effect.flip,
+        ),
+      );
+      expect(requests).toHaveLength(1);
+      expect(requests[0]!.url).toBe("https://api.doppler.com/v3/auth/oidc");
+      expect(requests[0]!.headers.has("authorization")).toBe(false);
+      expect(error).toMatchObject({ _tag: "Unauthorized", message });
+    },
+  );
 
   test("fails an invalid configuration before sending a request", async () => {
     let requests = 0;
