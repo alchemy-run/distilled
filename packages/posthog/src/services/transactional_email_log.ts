@@ -224,10 +224,40 @@ export interface TransactionalEmailImpact {
   after_click: TransactionalEmailConversions | null;
   /** Delivered sends nobody clicked and how many converted. Null without an event. */
   without_click: TransactionalEmailConversions | null;
-  /** Sessions with a pageview from a link in this email: the pageview URL carries the ph_workflow_run tag of one of its clicked sends, up to window_days after the period. Reads the newest 10,000 clicked sends at most. Sends that went out while link tagging was off carry no tag. Null when link_tagging_enabled is false, when the user has no access to querying events, or when the count could not be computed. */
+  /** Sessions with a pageview from a link in this email: the pageview URL carries the ph_workflow_run tag of one of its clicked sends, up to window_days after the period. Reads the newest 10,000 clicked sends at most, see sessions_capped_at. Sends that went out while link tagging was off carry no tag. Null when link_tagging_enabled is false, when the user has no access to querying events, or when the count could not be computed. */
   sessions: number | null;
+  /** Set when the period has more clicked sends than sessions reads: sessions then counts only the newest this many clicked sends. Null when sessions covers every clicked send, or when sessions is null. */
+  sessions_capped_at: number | null;
   /** Whether the project setting that tags tracked links on the sender's own domain with ph_workflow_run is on now. The tag connects a click to its session. When false, sessions is null. Set it with workflows_config.email_workflow_run_link_tag_enabled in the project settings. */
   link_tagging_enabled: boolean;
+}
+export interface GetTransactionalEmailLogImpactSessionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Only sends queued at or after this time. Defaults to 7 days ago. The log keeps sends for 30 days. */
+  date_from?: string | undefined;
+  /** Only sends queued before this time. Defaults to now. */
+  date_to?: string | undefined;
+  /** Only sessions whose first pageview from a link in the sends read came before this time. Applied before the 200-session limit. */
+  landed_before?: string | undefined;
+  /** The workflow behind the transactional email. */
+  workflow_id: string;
+}
+export interface TransactionalEmailImpactSession {
+  /** The session ID, the same one session recordings use. */
+  session_id: string;
+  /** The send in the ph_workflow_run tag of the session's earliest pageview from the sends read. */
+  message_id: string;
+  /** The session's earliest pageview from a link in the sends read. */
+  first_pageview_at: string;
+}
+/** Sessions with a pageview whose URL carries the ph_workflow_run tag of a clicked send read, up to 7 days after the period, newest first pageview first, 200 at most. Empty while link tagging is off, when `impact` returns no session count. */
+export type TransactionalEmailImpactSessionsSessionsList = Array<TransactionalEmailImpactSession>;
+export interface TransactionalEmailImpactSessions {
+  /** Sessions with a pageview whose URL carries the ph_workflow_run tag of a clicked send read, up to 7 days after the period, newest first pageview first, 200 at most. Empty while link tagging is off, when `impact` returns no session count. */
+  sessions: TransactionalEmailImpactSessionsSessionsList;
+  /** True when sessions may be left out: there are more than 200, or only the newest clicked sends were read, because they reach 10,000 or more than one query holds. */
+  has_more: boolean;
 }
 export interface GetTransactionalEmailLogResultRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -453,6 +483,24 @@ export const getTransactionalEmailLogImpact: API.OperationMethod<
   span: "GetTransactionalEmailLogImpact",
 }));
 
+export type GetTransactionalEmailLogImpactSessionError = Forbidden | NotFound | PosthogOpError;
+/** List the sessions with a pageview from a transactional email List the newest sessions with a pageview from a link in one email, the sessions `impact` counts. */
+export const getTransactionalEmailLogImpactSession: API.OperationMethod<
+  GetTransactionalEmailLogImpactSessionRequest,
+  TransactionalEmailImpactSessions,
+  GetTransactionalEmailLogImpactSessionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetTransactionalEmailLogImpactSessionRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<TransactionalEmailImpactSessions>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTransactionalEmailLogImpactSession",
+}));
+
 export type GetTransactionalEmailLogResultError = Forbidden | NotFound | PosthogOpError;
 /** Get what happened after a transactional email Of the people a transactional email was sent to, count those who did an event within a window after their first send, and add up the revenue on those events. */
 export const getTransactionalEmailLogResult: API.OperationMethod<
@@ -461,8 +509,8 @@ export const getTransactionalEmailLogResult: API.OperationMethod<
   GetTransactionalEmailLogResultError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetTransactionalEmailLogResultRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<TransactionalEmailResults>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetTransactionalEmailLogResultRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<TransactionalEmailResults>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -479,8 +527,8 @@ export const getTransactionalEmailLogStat: API.OperationMethod<
   GetTransactionalEmailLogStatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetTransactionalEmailLogStatRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<TransactionalEmailStats>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetTransactionalEmailLogStatRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<TransactionalEmailStats>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -497,8 +545,8 @@ export const getTransactionalEmailLogStatsOverTime: API.OperationMethod<
   GetTransactionalEmailLogStatsOverTimeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetTransactionalEmailLogStatsOverTimeRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<TransactionalEmailStatsOverTime>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetTransactionalEmailLogStatsOverTimeRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<TransactionalEmailStatsOverTime>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -515,8 +563,8 @@ export const listTransactionalEmailLog: API.OperationMethod<
   ListTransactionalEmailLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListTransactionalEmailLogRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<TransactionalEmailLogList>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListTransactionalEmailLogRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<TransactionalEmailLogList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -679,12 +727,50 @@ function __c2(j: number): any {
           after_click: S.NullOr(__S(17, __c2, 1)),
           without_click: S.NullOr(__S(17, __c2, 1)),
           sessions: S.NullOr(S.Number),
+          sessions_capped_at: S.NullOr(S.Number),
           link_tagging_enabled: S.Boolean,
         }),
       ).annotate({ identifier: "TransactionalEmailImpact" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          landed_before: S.optional(S.String.pipe(T.Query())),
+          workflow_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/transactional_email_log/impact_sessions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransactionalEmailLogImpactSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String,
+          message_id: S.String,
+          first_pageview_at: S.String,
+        }),
+      ).annotate({ identifier: "TransactionalEmailImpactSession" });
+    case 2:
+      return S.Array(__S(25, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sessions: __S(26, __c3, 2),
+          has_more: S.Boolean,
+        }),
+      ).annotate({ identifier: "TransactionalEmailImpactSessions" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -715,7 +801,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "TransactionalEmailResults" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -749,16 +835,16 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "TransactionalEmailStatsRow" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(34, __c4, 2),
+          results: __S(42, __c5, 2),
         }),
       ).annotate({ identifier: "TransactionalEmailStats" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -788,23 +874,23 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           start: S.String,
-          counts: __S(41, __c5, 1),
+          counts: __S(49, __c6, 1),
         }),
       ).annotate({ identifier: "TransactionalEmailStatsBucket" });
     case 3:
-      return S.Array(__S(42, __c5, 2));
+      return S.Array(__S(50, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           interval: S.String,
           timezone: S.String,
-          buckets: __S(43, __c5, 3),
-          previous: S.NullOr(__S(41, __c5, 1)),
+          buckets: __S(51, __c6, 3),
+          previous: S.NullOr(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "TransactionalEmailStatsOverTime" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -845,11 +931,11 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "TransactionalEmailLogEntry" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(50, __c6, 2),
+          results: __S(58, __c7, 2),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "TransactionalEmailLogList" });

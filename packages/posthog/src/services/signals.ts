@@ -2224,6 +2224,8 @@ export interface SignalScoutConfigOptions {
   report_actions?: SignalScoutConfigOptionsReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day?: number | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -2429,6 +2431,10 @@ export interface SignalScoutConfig {
   report_actions: SignalScoutConfigReportActionsList;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day: number;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day: number | null;
+  /** The message limit this scout's runs apply in any 24 hours: `max_messages_per_day`, or the project default when it is null, capped at the project's ceiling. */
+  message_cap: number;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -2531,6 +2537,8 @@ export interface CreateSignalsScoutConfigRequest {
   report_actions?: CreateSignalsScoutConfigRequestReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day?: number | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -9461,6 +9469,8 @@ export interface UpdateSignalsScoutConfigRequest {
   report_actions?: UpdateSignalsScoutConfigRequestReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day?: number | null | undefined;
   /** Optional HogQL `SELECT` a scheduled run evaluates before it starts. When it returns no rows, or one row with one false value (`false`, `0`, null or empty), the run is skipped: no sandbox, no model call, and no run row. Any other result starts the run, and the scout reads the rows. A query error also starts the run. Use `{since}` (the start of the last run that ran, or when the scout was created) and `{now}` to look only at what is new, e.g. `SELECT count() FROM events WHERE event = '$exception' AND timestamp > {since}`. To run at least once a week however quiet it is, add `OR {since} < {now} - INTERVAL 7 DAY` to the condition. Only scheduled runs evaluate it: a manual or workflow run always starts. `{interval_minutes}` is the gap between two scheduled runs, so a backstop can follow the schedule: `{since} < {now} - toIntervalMinute(greatest(1440, 2 * {interval_minutes}))` runs at least daily and never more often than every two intervals. The query stops after 10 seconds and reads at most 50 rows. Try a query with `scout-config-precheck-test` before you save it. Null or blank uses the default pre-check the scout's skill ships, if any. To turn every pre-check off, set `precheck_disabled`. */
   precheck_query?: string | null | undefined;
   /** True turns off the pre-check, both `precheck_query` and the default the skill ships, so every scheduled run starts. False (the default) uses `precheck_query`, or the skill default when that is null. */
@@ -11314,7 +11324,7 @@ export const searchSignalsScoutScratchpad: API.OperationMethod<
 }));
 
 export type SendSignalsScoutMessageError = BadRequest | NotFound | PosthogOpError;
-/** Send a message through an owner-set route Ask to message a person or channel through one of the scout config's routes (`output_destinations.messages`). Name the route `key`, never a recipient. Outside a dry run the message must point at a report this run wrote or edited. Nothing is posted during the run: the message is queued and sent when the run ends, and a second call with the same route and `dedupe_key` replaces it. A scout sends at most 5 messages in any 24 hours, and a route and key sent in the last 30 days is refused as a duplicate. */
+/** Send a message through an owner-set route Ask to message a person or channel through one of the scout config's routes (`output_destinations.messages`). Name the route `key`, never a recipient. Outside a dry run the message must point at a report this run wrote or edited. Nothing is posted during the run: the message is queued and sent when the run ends, and a second call with the same route and `dedupe_key` replaces it. Each scout has its own limit on messages in any 24 hours, set on its config, and a route and key sent in the last 30 days is refused as a duplicate. */
 export const sendSignalsScoutMessage: API.OperationMethod<
   SendSignalsScoutMessageRequest,
   SendScoutMessageResponse,
@@ -14744,6 +14754,7 @@ function __c78(j: number): any {
           write_scopes: S.optional(__S(3872, __c121, 0)),
           report_actions: S.optional(__S(3872, __c121, 0)),
           max_report_actions_per_day: S.optional(S.Number),
+          max_messages_per_day: S.optional(S.NullOr(S.Number)),
           precheck_query: S.optional(S.NullOr(S.String)),
           precheck_disabled: S.optional(S.Boolean),
           suggestion_id: S.optional(S.String),
@@ -15327,6 +15338,7 @@ function __c104(j: number): any {
           write_scopes: S.optional(__S(3872, __c121, 0)),
           report_actions: S.optional(__S(3872, __c121, 0)),
           max_report_actions_per_day: S.optional(S.Number),
+          max_messages_per_day: S.optional(S.NullOr(S.Number)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(3872, __c121, 0))),
           tool_preset: S.optional(S.String),
@@ -15484,6 +15496,8 @@ function __c107(j: number): any {
           write_scopes: __S(3872, __c121, 0),
           report_actions: __S(3872, __c121, 0),
           max_report_actions_per_day: S.Number,
+          max_messages_per_day: S.NullOr(S.Number),
+          message_cap: S.Number,
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(3872, __c121, 0)),
           tool_preset: S.NullOr(S.String),
@@ -15548,6 +15562,7 @@ function __c109(j: number): any {
           write_scopes: S.optional(__S(3872, __c121, 0)),
           report_actions: S.optional(__S(3872, __c121, 0)),
           max_report_actions_per_day: S.optional(S.Number),
+          max_messages_per_day: S.optional(S.NullOr(S.Number)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(3872, __c121, 0))),
           tool_preset: S.optional(S.String),
