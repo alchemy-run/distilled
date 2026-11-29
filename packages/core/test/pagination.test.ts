@@ -43,11 +43,36 @@ describe("page-number pagination without a continuation token", () => {
     expect(requests).toEqual([3, 4, 5, 6].map((page) => ({ page, per_page: 2 })));
   });
 
-  test("does not silently interpret a missing result array as an empty page", async () => {
-    const result = await Effect.runPromise(
-      Effect.flip(Stream.runCollect(paginatePageNumber(() => Effect.succeed({}), {}, trait))),
+  test.each([{}, { items: "" }, { items: { length: 0 } }])(
+    "does not silently interpret a missing or malformed result array as an empty page (%j)",
+    async (response) => {
+      const result = await Effect.runPromise(
+        Effect.flip(
+          Stream.runCollect(paginatePageNumber(() => Effect.succeed(response), {}, trait)),
+        ),
+      );
+      expect(result).toMatchObject({ _tag: "SdkError" });
+    },
+  );
+
+  test("only requests pages on demand and restarts independently on each run", async () => {
+    const requests: number[] = [];
+    const pages = paginatePageNumber(
+      (input: { page?: number }) =>
+        Effect.sync(() => {
+          const page = input.page ?? 1;
+          requests.push(page);
+          return { items: page < 3 ? [page] : [] };
+        }),
+      {},
+      trait,
     );
-    expect(result).toMatchObject({ _tag: "SdkError" });
+    const items = extractItems(pages, "items");
+    expect(requests).toEqual([]);
+    expect(await Effect.runPromise(Stream.runCollect(Stream.take(items, 1)))).toEqual([1]);
+    expect(requests).toEqual([1]);
+    expect(await Effect.runPromise(Stream.runCollect(items))).toEqual([1, 2]);
+    expect(requests).toEqual([1, 1, 2, 3]);
   });
 
   test("advances a nested page member without changing the original input", async () => {
@@ -152,6 +177,27 @@ describe("page-number pagination without a continuation token", () => {
     expect(await Effect.runPromise(Stream.runCollect(extractArrayItems(stream)))).toEqual([1, 2]);
     expect(requests).toEqual([1, 2, 3]);
   });
+});
+
+test("numbered pagination preserves advancing, current and terminal output tokens", async () => {
+  const requests: number[] = [];
+  const stream = paginatePageNumber(
+    (input: { page?: number }) =>
+      Effect.sync(() => {
+        const page = input.page ?? 1;
+        requests.push(page);
+        return {
+          items: [page],
+          next: page === 1 ? 3 : page === 3 ? 3 : null,
+        };
+      }),
+    {},
+    { mode: "page", inputToken: "page", outputToken: "next", items: "items" },
+  );
+  expect(await Effect.runPromise(Stream.runCollect(extractItems(stream, "items")))).toEqual([
+    1, 3, 4,
+  ]);
+  expect(requests).toEqual([1, 3, 4]);
 });
 
 const pagination: PaginatedTrait = {

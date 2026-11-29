@@ -234,35 +234,47 @@ describe("pagination over a bare-array response", () => {
     );
   });
 
-  test("an explicit page-number strategy accepts an items-only pagination trait", () => {
-    const operation = model.shapes["ns#ListThings"];
-    const numbered = {
-      ...model,
-      shapes: {
-        ...model.shapes,
-        "ns#ListThings": {
-          ...operation,
-          traits: {
-            ...operation.traits,
-            "smithy.api#paginated": {
-              ...operation.traits["smithy.api#paginated"],
-              mode: "page",
+  test.each(["paginatePageNumber", undefined] as const)(
+    "accepts an items-only pagination trait with strategy %s",
+    (strategy) => {
+      const operation = model.shapes["ns#ListThings"];
+      const numbered = {
+        ...model,
+        shapes: {
+          ...model.shapes,
+          "ns#ListThings": {
+            ...operation,
+            traits: {
+              ...operation.traits,
+              "smithy.api#paginated": {
+                ...operation.traits["smithy.api#paginated"],
+                mode: "page",
+              },
             },
           },
         },
-      },
-    };
-    const { code } = generateService(numbered, {
-      ...pageSpec,
-      paginationProfiles: {
-        page: { strategy: "paginatePageNumber", itemsFallback: "" },
-      },
-    });
-    expect(code).toContain("export type ListThingsResponse = ThingList;");
-    expect(code).toMatch(
-      /PaginatedOperationMethod<\s*ListThingsRequest,\s*ListThingsResponse,\s*ListThingsError,\s*ExampleContext,\s*Thing\s*>/,
-    );
-    expect(code).toContain("paginatePageNumber");
+      };
+      const { code } = generateService(numbered, {
+        ...pageSpec,
+        paginationProfiles: {
+          page: { strategy, itemsFallback: "" },
+        },
+      });
+      expect(code).toContain("export type ListThingsResponse = ThingList;");
+      expect(code).toMatch(
+        /PaginatedOperationMethod<\s*ListThingsRequest,\s*ListThingsResponse,\s*ListThingsError,\s*ExampleContext,\s*Thing\s*>/,
+      );
+      if (strategy) expect(code).toContain("paginatePageNumber");
+    },
+  );
+
+  test("rejects a strategy inherited from Object.prototype as an unknown strategy", () => {
+    expect(() =>
+      generateService(model, {
+        ...pageSpec,
+        paginationProfiles: { link: { strategy: "toString", itemsFallback: "" } },
+      }),
+    ).toThrow('pagination profile "link": toString is not a core strategy');
   });
 
   test("a profile that injects a page member keeps the struct form", () => {

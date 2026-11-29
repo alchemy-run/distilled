@@ -16,22 +16,26 @@
  * {@link PaginationStrategy}; these shared utilities handle the streaming.
  * Ported from the distilled repo's `core/pagination`.
  */
-import type * as Arr from "effect/Array";
+import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Num from "effect/Number";
+import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
+import * as Rec from "effect/Record";
 import * as Stream from "effect/Stream";
+import * as Str from "effect/String";
 import { SdkError } from "./sdk-error.ts";
 
 /** Walk a path, optionally stopping at its first collection. */
 const walkPath = (obj: unknown, path: string, stopAtArray: boolean): unknown => {
-  const parts = path.split(".");
   let current: unknown = obj;
-  for (const part of parts) {
-    if (stopAtArray && Array.isArray(current)) return current;
-    if (current == null || typeof current !== "object") {
+  for (const part of Str.split(path, ".")) {
+    if (stopAtArray && Arr.isArray(current)) return current;
+    if (!Predicate.isObjectOrArray(current) || !Predicate.hasProperty(current, part)) {
       return undefined;
     }
-    current = (current as Record<string, unknown>)[part];
+    current = current[part];
   }
   return current;
 };
@@ -170,21 +174,18 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       "Page-number pagination requires inputToken and either outputToken or items",
     );
   }
-  type State = { page: number; done: boolean };
   const suppliedPage = getPath(input, inputToken);
-  const startPage = typeof suppliedPage === "number" ? suppliedPage : 1;
+  const startPage = Predicate.isNumber(suppliedPage) ? suppliedPage : 1;
 
-  return Stream.unfold({ page: startPage, done: false } as State, (state) =>
+  return Stream.paginate(startPage, (page) =>
     Effect.gen(function* () {
-      if (state.done) return undefined;
-
       // An items-only traversal has no server-supplied next token to
       // correct an invalid or no-longer-advancing numeric page.
       if (
         !outputToken &&
-        (!Number.isSafeInteger(state.page) ||
-          state.page < 0 ||
-          (suppliedPage != null && typeof suppliedPage !== "number"))
+        (!Number.isSafeInteger(page) ||
+          Num.isLessThan(page, 0) ||
+          (Predicate.isNotNullish(suppliedPage) && !Predicate.isNumber(suppliedPage)))
       ) {
         return yield* Effect.fail(
           new SdkError({
@@ -192,12 +193,10 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
           }) as E,
         );
       }
-      const requestPayload = setPath(input, inputToken, state.page) as Input;
+      const requestPayload = setPath(input, inputToken, page) as Input;
       const response = yield* operation(requestPayload);
 
-      const nextPage = outputToken
-        ? (getPath(response, outputToken) as number | null | undefined)
-        : undefined;
+      const nextPage = outputToken ? getPath(response, outputToken) : undefined;
 
       // Some APIs report the CURRENT page at `outputToken` rather than the
       // next one (e.g. Cloudflare's `result_info.page`). Taking that value as
@@ -210,12 +209,9 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       // arrays (e.g. edges.node) also use the underlying page's length.
       // The items stream still extracts values using getItems.
       const items = pagination.items
-        ? (walkPath(response, pagination.items, !outputToken) as
-            | readonly unknown[]
-            | null
-            | undefined)
+        ? walkPath(response, pagination.items, !outputToken)
         : undefined;
-      if (!outputToken && items !== null && !Array.isArray(items)) {
+      if (!outputToken && items !== null && !Arr.isArray(items)) {
         return yield* Effect.fail(
           new SdkError({
             message: "Page-number pagination response is missing its items array",
@@ -223,15 +219,14 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
         );
       }
 
-      const nextState: State = {
-        page: typeof nextPage === "number" && nextPage > state.page ? nextPage : state.page + 1,
-        done:
-          (!!outputToken && (nextPage === null || nextPage === undefined)) ||
-          items === null ||
-          (items !== undefined && items.length === 0),
-      };
+      const done =
+        (!!outputToken && Predicate.isNullish(nextPage)) ||
+        items === null ||
+        (Arr.isArray(items) && Arr.isArrayEmpty(items));
+      const next = Predicate.isNumber(nextPage) && nextPage > page ? nextPage : Num.increment(page);
 
-      return [response, nextState] as const;
+      // Each response is one stream element, even when it is a bare array.
+      return [[response], done ? Option.none<number>() : Option.some(next)] as const;
     }),
   );
 };
@@ -346,19 +341,19 @@ export const paginateToken = <Input extends Record<string, unknown>, Output, E, 
 // ============================================================================
 
 /** `input` with the value at the dot-separated `path` replaced (copying each level). */
-const setPath = (input: Record<string, unknown>, path: string, value: unknown): any => {
-  const [head, ...rest] = path.split(".");
-  const key = head!;
-  if (rest.length === 0) return { ...input, [key]: value };
-  const child = input[key];
-  return {
-    ...input,
-    [key]: setPath(
-      child !== null && typeof child === "object" ? (child as Record<string, unknown>) : {},
-      rest.join("."),
-      value,
-    ),
-  };
+const setPath = (
+  input: Record<string, unknown>,
+  path: string,
+  value: unknown,
+): Record<string, unknown> => {
+  const [key, ...rest] = Str.split(path, ".");
+  if (Arr.isArrayEmpty(rest)) return Rec.set(input, key, value);
+  const child = Rec.get(input, key).pipe(
+    Option.filter(Predicate.isObjectOrArray),
+    Option.map((record) => ({ ...record })),
+    Option.getOrElse(() => ({})),
+  );
+  return Rec.set(input, key, setPath(child, Arr.join(rest, "."), value));
 };
 
 /**
@@ -393,7 +388,7 @@ export const paginateKeyset = <Input extends Record<string, unknown>, Output, E,
             (typeof limit === "number" && page.length < limit);
           return [
             response,
-            done ? undefined : { request: setPath(state.request, inputToken, key), key },
+            done ? undefined : { request: setPath(state.request, inputToken, key) as Input, key },
           ] as const;
         }),
   );
