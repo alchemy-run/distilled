@@ -82,7 +82,8 @@ export interface PaginatedTrait {
   /**
    * The path to the output member containing the next page/cursor token. In
    * keyset mode it is a path within one item: the key the next page starts
-   * after.
+   * after. Page-number mode may omit this when the API only returns items:
+   * traversal advances until an empty page.
    */
   readonly outputToken?: string;
   /**
@@ -144,8 +145,9 @@ export const paginateSingle: PaginationStrategy = (operation, input) =>
 
 /**
  * Stream of pages using page-number pagination. The next page is taken from
- * `outputToken` when it advances; otherwise the page number is incremented,
- * terminating when a page comes back with no items (or no token).
+ * `outputToken` when it advances; otherwise the page number is incremented.
+ * When no output token is declared, an items path is required and traversal
+ * terminates on an empty page, not on a short page.
  */
 export const paginatePageNumber = <Input extends Record<string, unknown>, Output, E, R>(
   operation: (input: Input) => Effect.Effect<Output, E, R>,
@@ -154,8 +156,10 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
 ): Stream.Stream<Output, E, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
-  if (!inputToken || !outputToken) {
-    return missingPaginationConfig("Page-number pagination requires inputToken and outputToken");
+  if (!inputToken || (!outputToken && !pagination.items)) {
+    return missingPaginationConfig(
+      "Page-number pagination requires inputToken and either outputToken or items",
+    );
   }
   type State = { page: number; done: boolean };
   const startPage = typeof input[inputToken] === "number" ? (input[inputToken] as number) : 1;
@@ -167,7 +171,9 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       const requestPayload = { ...input, [inputToken]: state.page } as Input;
       const response = yield* operation(requestPayload);
 
-      const nextPage = getPath(response, outputToken) as number | null | undefined;
+      const nextPage = outputToken
+        ? (getPath(response, outputToken) as number | null | undefined)
+        : undefined;
 
       // Some APIs report the CURRENT page at `outputToken` rather than the
       // next one (e.g. Cloudflare's `result_info.page`). Taking that value as
@@ -175,15 +181,26 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       // *advancing* page number; otherwise advance by one and terminate when
       // a page comes back with no items (or the token is absent). A `null`
       // items member (e.g. `result: null`) is an empty page, as in `getItems`.
-      const items = pagination.items
-        ? (getPath(response, pagination.items) as readonly unknown[] | null | undefined)
-        : undefined;
+      // RawResponseRoot operations return the list itself, not its synthetic
+      // Smithy wrapper member (for example, Doppler change requests).
+      const items =
+        !outputToken && Array.isArray(response)
+          ? response
+          : pagination.items
+            ? (getPath(response, pagination.items) as readonly unknown[] | null | undefined)
+            : undefined;
+      if (!outputToken && items !== null && !Array.isArray(items)) {
+        return yield* Effect.fail(
+          new SdkError({
+            message: "Page-number pagination response is missing its items array",
+          }) as E,
+        );
+      }
 
       const nextState: State = {
         page: typeof nextPage === "number" && nextPage > state.page ? nextPage : state.page + 1,
         done:
-          nextPage === null ||
-          nextPage === undefined ||
+          (!!outputToken && (nextPage === null || nextPage === undefined)) ||
           items === null ||
           (items !== undefined && items.length === 0),
       };
