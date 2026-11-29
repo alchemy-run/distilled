@@ -1,0 +1,20 @@
+{
+  "description": "DopplerHQ/terraform-provider-doppler at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and models.go). The official client GetIntegrationMember, UpdateIntegrationMember and DeleteIntegrationMember send requests to /v3/integrations/integration/members/member/{type}/{slug} with integration as a query parameter. The mirror inconsistently omits member and prefixes two paths with /workplace. Preserve the public operation names, correct the HTTP bindings.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#GetV3WorkplaceIntegrationsIntegrationMembersTypeSlug/traits/smithy.api#http/uri",
+      "value": "/v3/integrations/integration/members/member/{type}/{slug}"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#PatchV3IntegrationsIntegrationMembersTypeSlug/traits/smithy.api#http/uri",
+      "value": "/v3/integrations/integration/members/member/{type}/{slug}"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#DeleteV3WorkplaceIntegrationsIntegrationMembersTypeSlug/traits/smithy.api#http/uri",
+      "value": "/v3/integrations/integration/members/member/{type}/{slug}"
+    }
+  ]
+}

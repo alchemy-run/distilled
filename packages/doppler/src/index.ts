@@ -10,14 +10,14 @@
  * ```ts
  * import * as Doppler from "@distilled.cloud/doppler";
  *
- * const projects = yield* Doppler.Services.doppler.projectsList({});
+ * const projects = yield* Doppler.listProjects({});
  * ```
  */
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
 export { DopplerProtocol, type DopplerOpError, type DopplerOpContext } from "./protocol.ts";
-export { paginateCursor } from "./pagination.ts";
+export { paginateCursor, paginatePageNumber } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";
 // Operations (and their request/response types) are importable straight off

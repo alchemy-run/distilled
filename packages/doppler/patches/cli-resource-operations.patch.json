@@ -1,0 +1,304 @@
+{
+  "description": "The official Doppler CLI at 4af248f8626b13da8fef4e307c6e2377d124a287 (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go). SetSecretNoteViaConfig, UploadSecrets, LivenessPing, ImportTemplate and InitiateMfaRecovery implement these operations; the pinned mirror omits them. UploadSecrets decodes the same APISecretResponse as SetSecrets. ImportTemplate reads projects. LivenessPing and InitiateMfaRecovery check successful HTTP status without a response payload.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UpdateConfigSecretNoteRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "project",
+              "smithy.api#required": {}
+            }
+          },
+          "config": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "config",
+              "smithy.api#required": {}
+            }
+          },
+          "secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "note": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#UpdateConfigSecretNote"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UpdateConfigSecretNote",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#UpdateConfigSecretNoteRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#SecretsUpdateNoteResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/configs/config/secrets/note",
+            "code": 200
+          },
+          "smithy.api#documentation": "Set a secret note through a specific config; notes are project-scoped."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UploadSecretsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "project",
+              "smithy.api#required": {}
+            }
+          },
+          "config": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "config",
+              "smithy.api#required": {}
+            }
+          },
+          "file": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The contents of an ENV, JSON or YAML secrets file."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#UploadSecrets"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UploadSecrets",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#UploadSecretsRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#SecretsUpdateResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/configs/config/secrets/upload",
+            "code": 200
+          },
+          "smithy.api#documentation": "Upload a secrets file to the config."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PingConfigRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "project",
+              "smithy.api#required": {}
+            }
+          },
+          "config": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "config",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#PingConfig"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PingConfig",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#PingConfigRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v3/configs/config/ping",
+            "code": 200
+          },
+          "smithy.api#documentation": "Check config liveness and access without downloading secrets."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ImportTemplateRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "template": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The contents of a Doppler project template."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ImportTemplateResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "projects": {
+            "target": "com.doppler.api#ProjectsListResponseProjectsList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#ImportTemplate"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ImportTemplate",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#ImportTemplateRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#ImportTemplateResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/workplace/template/import",
+            "code": 200
+          },
+          "smithy.api#documentation": "Import projects from a Doppler template. This operation creates resources."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#InitiateMfaRecoveryRequest",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#InitiateMfaRecovery"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#InitiateMfaRecovery",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#InitiateMfaRecoveryRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v3/me/mfa_recovery",
+            "code": 200
+          },
+          "smithy.api#documentation": "Initiate MFA recovery for the authenticated account."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    }
+  ]
+}

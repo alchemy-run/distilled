@@ -19,13 +19,8 @@ const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** Operations served without credentials — see `DopplerPublicProtocol`. */
-const PUBLIC_OPERATIONS = new Set([
-  "AuthOidc",
-  "GenerateCliAuth",
-  "AuthorizeCliAuth",
-  "RevokeCliAuth",
-]);
+/** Explicitly anonymous operations, recorded by the model's auth trait. */
+const AUTH_TRAIT = "smithy.api#auth";
 
 /** Doppler's provider spec for the shared smithy→SDK compiler. */
 const dopplerSpec: SdkSpec = {
@@ -43,15 +38,17 @@ const dopplerSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, secrets, API keys): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // The core REST protocol unwraps redacted inputs and wraps sensitive
+  // outputs. Preserve a sensitive member's actual wire type, including
+  // structured integration configuration and credential lists.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
+  memberTsType: (m, tsRef) =>
     SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
+      ? m.target === "smithy.api#Document"
+        ? "unknown"
+        : `${tsRef(m.target)} | Redacted.Redacted<${tsRef(m.target)}>${m.nullable ? " | null" : ""}`
       : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
@@ -62,15 +59,21 @@ const dopplerSpec: SdkSpec = {
     `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  // One pagination profile: Doppler's page/per_page lists are not auto-
-  // detected by the converter; cursor-mode ops (if stamped) use core's
-  // paginateCursor.
+  // Doppler's numbered lists can omit continuation metadata. The shared
+  // page-number strategy supports an explicit items-only termination rule.
   paginationProfiles: {
     cursor: {
       strategy: "paginateCursor",
       itemsFallback: "items",
     },
+    page: {
+      strategy: "paginatePageNumber",
+      itemsFallback: "items",
+      requires: (trait) =>
+        trait.outputToken ? ["inputToken", "outputToken"] : ["inputToken", "items"],
+    },
   },
+  paginationProfileFor: (trait) => (trait.mode === "page" ? "page" : "cursor"),
 
   operationDecl: {
     contextType: "DopplerOpContext",
@@ -78,10 +81,10 @@ const dopplerSpec: SdkSpec = {
     serviceErrors: "DopplerServiceErrors",
     protocol: "DopplerProtocol",
     retry: "Retry.Retry",
-    // The browser-login endpoints are public (`security: []` in the
-    // OpenAPI patch); they must never resolve or send a bearer token.
+    // An empty auth trait is explicit anonymous authentication. Public
+    // operations never resolve or send an additional bearer token.
     overrides: (ctx) =>
-      PUBLIC_OPERATIONS.has(ctx.opName)
+      Array.isArray(ctx.op.def.traits?.[AUTH_TRAIT]) && ctx.op.def.traits[AUTH_TRAIT].length === 0
         ? {
             protocol: "DopplerPublicProtocol",
             contextType: "DopplerPublicOpContext",

@@ -1,0 +1,115 @@
+{
+  "description": "The pinned OpenAPI list/get/create/update policy examples document each rule's type, reviewer count and subjects (type, slug, name, description, isActive, image), plus a project-target map with all, envSlugs and configNames. Expose these fields on reads as well as writes. The rule type remains an open string so callers can detect unsupported policy types without silently coercing them.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyObservedSubject",
+      "before": "com.doppler.api#ChangeRequestPoliciesGetResponsePolicyRulesList",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          },
+          "isActive": {
+            "target": "smithy.api#Boolean"
+          },
+          "image": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyObservedSubjects",
+      "before": "com.doppler.api#ChangeRequestPoliciesGetResponsePolicyRulesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.doppler.api#ChangeRequestPolicyObservedSubject"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyObservedRule",
+      "before": "com.doppler.api#ChangeRequestPoliciesGetResponsePolicyRulesList",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "count": {
+            "target": "smithy.api#Integer"
+          },
+          "subjects": {
+            "target": "com.doppler.api#ChangeRequestPolicyObservedSubjects"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesListResponsePoliciesItemPolicyRulesList/member/target",
+      "value": "com.doppler.api#ChangeRequestPolicyObservedRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesListResponsePoliciesItemPolicyTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateResponsePolicyRulesList/member/target",
+      "value": "com.doppler.api#ChangeRequestPolicyObservedRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateResponsePolicyTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesGetResponsePolicyRulesList/member/target",
+      "value": "com.doppler.api#ChangeRequestPolicyObservedRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesGetResponsePolicyTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateResponsePolicyRulesList/member/target",
+      "value": "com.doppler.api#ChangeRequestPolicyObservedRule"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateResponsePolicyTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    }
+  ]
+}
