@@ -90,10 +90,10 @@ export interface ChromeOsDeviceAction {
   deprovisionReason?: string | undefined;
 }
 export interface ActionChromeosdevicesRequest extends ChromeOsDeviceAction {
-  /** The unique ID of the device. The `resourceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method. */
-  resourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
+  /** The unique ID of the device. The `resourceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method. */
+  resourceId: string;
 }
 export interface ActionChromeosdevicesResponse {}
 export interface MobileDeviceAction {
@@ -101,12 +101,18 @@ export interface MobileDeviceAction {
   action?: string | undefined;
 }
 export interface ActionMobiledevicesRequest extends MobileDeviceAction {
-  /** The unique ID the API service uses to identify the mobile device. */
-  resourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
+  /** The unique ID the API service uses to identify the mobile device. */
+  resourceId: string;
 }
 export interface ActionMobiledevicesResponse {}
+export type BatchChangeChromeOsDeviceStatusRequestChangeChromeOsDeviceStatusActionEnum =
+  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_UNSPECIFIED"
+  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DEPROVISION"
+  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DISABLE"
+  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_REENABLE";
+export type StringList = Array<string>;
 export type BatchChangeChromeOsDeviceStatusRequestDeprovisionReasonEnum =
   | "DEPROVISION_REASON_UNSPECIFIED"
   | "DEPROVISION_REASON_SAME_MODEL_REPLACEMENT"
@@ -119,24 +125,18 @@ export type BatchChangeChromeOsDeviceStatusRequestDeprovisionReasonEnum =
   | "DEPROVISION_REASON_UPGRADE_TRANSFER"
   | "DEPROVISION_REASON_NOT_REQUIRED"
   | "DEPROVISION_REASON_REPAIR_CENTER";
-export type StringList = Array<string>;
-export type BatchChangeChromeOsDeviceStatusRequestChangeChromeOsDeviceStatusActionEnum =
-  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_UNSPECIFIED"
-  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DEPROVISION"
-  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DISABLE"
-  | "CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_REENABLE";
 /** A request for changing the status of a batch of ChromeOS devices. */
 export interface BatchChangeChromeOsDeviceStatusRequest {
-  /** Optional. The reason behind a device deprovision. Must be provided if 'changeChromeOsDeviceStatusAction' is set to 'CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DEPROVISION'. Otherwise, omit this field. */
-  deprovisionReason?:
-    | BatchChangeChromeOsDeviceStatusRequestDeprovisionReasonEnum
+  /** Required. The action to take on the ChromeOS device in order to change its status. */
+  changeChromeOsDeviceStatusAction?:
+    | BatchChangeChromeOsDeviceStatusRequestChangeChromeOsDeviceStatusActionEnum
     | (string & {})
     | undefined;
   /** Required. List of the IDs of the ChromeOS devices to change. Maximum 50. */
   deviceIds?: StringList | undefined;
-  /** Required. The action to take on the ChromeOS device in order to change its status. */
-  changeChromeOsDeviceStatusAction?:
-    | BatchChangeChromeOsDeviceStatusRequestChangeChromeOsDeviceStatusActionEnum
+  /** Optional. The reason behind a device deprovision. Must be provided if 'changeChromeOsDeviceStatusAction' is set to 'CHANGE_CHROME_OS_DEVICE_STATUS_ACTION_DEPROVISION'. Otherwise, omit this field. */
+  deprovisionReason?:
+    | BatchChangeChromeOsDeviceStatusRequestDeprovisionReasonEnum
     | (string & {})
     | undefined;
 }
@@ -159,10 +159,10 @@ export interface Status {
 }
 /** The result of a single ChromeOS device for a Change state operation. */
 export interface ChangeChromeOsDeviceStatusResult {
-  /** The unique ID of the ChromeOS device. */
-  deviceId?: string | undefined;
   /** The device could change its status successfully. */
   response?: ChangeChromeOsDeviceStatusSucceeded | undefined;
+  /** The unique ID of the ChromeOS device. */
+  deviceId?: string | undefined;
   /** The error result of the operation in case of failure. */
   error?: Status | undefined;
 }
@@ -189,26 +189,26 @@ export interface AuxiliaryMessage {
 export type AuxiliaryMessageList = Array<AuxiliaryMessage>;
 /** Printer configuration. */
 export interface Printer {
-  /** Identifier. The resource name of the Printer object, in the format customers/{customer-id}/printers/{printer-id} (During printer creation leave empty) */
-  name?: string | undefined;
   /** Editable. Name of printer. */
   displayName?: string | undefined;
-  /** Editable. Description of printer. */
-  description?: string | undefined;
+  /** Id of the printer. (During printer creation leave empty) */
+  id?: string | undefined;
   /** Editable. Make and model of printer. e.g. Lexmark MS610de Value must be in format as seen in ListPrinterModels response. */
   makeAndModel?: string | undefined;
+  /** Editable. flag to use driverless configuration or not. If it's set to be true, make_and_model can be ignored */
+  useDriverlessConfig?: boolean | undefined;
+  /** Editable. Description of printer. */
+  description?: string | undefined;
+  /** Editable. Printer URI. */
+  uri?: string | undefined;
   /** Output only. Auxiliary messages about issues with the printer configuration if any. */
   auxiliaryMessages?: AuxiliaryMessageList | undefined;
   /** Output only. Time when printer was created. */
   createTime?: string | undefined;
-  /** Id of the printer. (During printer creation leave empty) */
-  id?: string | undefined;
-  /** Editable. flag to use driverless configuration or not. If it's set to be true, make_and_model can be ignored */
-  useDriverlessConfig?: boolean | undefined;
   /** Organization Unit that owns this printer (Only can be set during Printer creation) */
   orgUnitId?: string | undefined;
-  /** Editable. Printer URI. */
-  uri?: string | undefined;
+  /** Identifier. The resource name of the Printer object, in the format customers/{customer-id}/printers/{printer-id} (During printer creation leave empty) */
+  name?: string | undefined;
 }
 /** Request for adding a new printer. */
 export interface CreatePrinterRequest {
@@ -250,10 +250,10 @@ export type FailureInfoErrorCodeEnum =
 export interface FailureInfo {
   /** Failed printer. */
   printer?: Printer | undefined;
-  /** Id of a failed printer. */
-  printerId?: string | undefined;
   /** Failure reason message. */
   errorMessage?: string | undefined;
+  /** Id of a failed printer. */
+  printerId?: string | undefined;
   /** Canonical code for why the update failed to apply. */
   errorCode?: FailureInfoErrorCodeEnum | undefined;
 }
@@ -267,18 +267,18 @@ export interface BatchCreatePrintersResponse {
 }
 /** Configuration for a print server. */
 export interface PrintServer {
-  /** Identifier. Resource name of the print server. Leave empty when creating. Format: `customers/{customer.id}/printServers/{print_server.id}` */
-  name?: string | undefined;
   /** Immutable. ID of the print server. Leave empty when creating. */
   id?: string | undefined;
-  /** Editable. Description of the print server (as shown in the Admin console). */
-  description?: string | undefined;
-  /** Output only. Time when the print server was created. */
-  createTime?: string | undefined;
-  /** ID of the organization unit (OU) that owns this print server. This value can only be set when the print server is initially created. If it's not populated, the print server is placed under the root OU. The `org_unit_id` can be retrieved using the [Directory API](https://developers.google.com/workspace/admin/directory/reference/rest/v1/orgunits). */
-  orgUnitId?: string | undefined;
+  /** Identifier. Resource name of the print server. Leave empty when creating. Format: `customers/{customer.id}/printServers/{print_server.id}` */
+  name?: string | undefined;
   /** Editable. Display name of the print server (as shown in the Admin console). */
   displayName?: string | undefined;
+  /** Editable. Description of the print server (as shown in the Admin console). */
+  description?: string | undefined;
+  /** ID of the organization unit (OU) that owns this print server. This value can only be set when the print server is initially created. If it's not populated, the print server is placed under the root OU. The `org_unit_id` can be retrieved using the [Directory API](https://developers.google.com/workspace/admin/directory/reference/rest/v1/orgunits). */
+  orgUnitId?: string | undefined;
+  /** Output only. Time when the print server was created. */
+  createTime?: string | undefined;
   /** Editable. Print server URI. */
   uri?: string | undefined;
 }
@@ -319,14 +319,14 @@ export type PrintServerFailureInfoErrorCodeEnum =
   | "DATA_LOSS";
 /** Info about failures */
 export interface PrintServerFailureInfo {
+  /** ID of a failed print server. */
+  printServerId?: string | undefined;
+  /** Canonical code for why the update failed to apply. */
+  errorCode?: PrintServerFailureInfoErrorCodeEnum | undefined;
   /** Failure reason message. */
   errorMessage?: string | undefined;
   /** Failed print server. */
   printServer?: PrintServer | undefined;
-  /** Canonical code for why the update failed to apply. */
-  errorCode?: PrintServerFailureInfoErrorCodeEnum | undefined;
-  /** ID of a failed print server. */
-  printServerId?: string | undefined;
 }
 export type PrintServerFailureInfoList = Array<PrintServerFailureInfo>;
 export type PrintServerList = Array<PrintServer>;
@@ -347,10 +347,10 @@ export interface BatchDeletePrintersCustomersChromePrintersRequest extends Batch
 }
 /** Response for deleting existing printers in batch. */
 export interface BatchDeletePrintersResponse {
-  /** A list of update failures. */
-  failedPrinters?: FailureInfoList | undefined;
   /** A list of Printer.id that were successfully deleted. */
   printerIds?: StringList | undefined;
+  /** A list of update failures. */
+  failedPrinters?: FailureInfoList | undefined;
 }
 /** Request to delete multiple existing print servers in a batch. */
 export interface BatchDeletePrintServersRequest {
@@ -362,20 +362,20 @@ export interface BatchDeletePrintServersCustomersChromePrintServersRequest exten
   parent: string;
 }
 export interface BatchDeletePrintServersResponse {
-  /** A list of print server IDs that were successfully deleted. */
-  printServerIds?: StringList | undefined;
   /** A list of update failures. */
   failedPrintServers?: PrintServerFailureInfoList | undefined;
+  /** A list of print server IDs that were successfully deleted. */
+  printServerIds?: StringList | undefined;
 }
 export interface CountChromeOsDevicesCustomerDevicesChromeosRequest {
   /** Required. Immutable ID of the Google Workspace account. */
   customerId: string;
   /** Optional. Return devices from all child orgunits, as well as the specified org unit. If this is set to true, 'orgUnitPath' must be provided. */
   includeChildOrgunits?: boolean | undefined;
-  /** Optional. The full path of the organizational unit (minus the leading `/`) or its unique ID. */
-  orgUnitPath?: string | undefined;
   /** Optional. Search string in the format given at [List query operators](https://developers.google.com/workspace/admin/directory/v1/list-query-operators). */
   filter?: string | undefined;
+  /** Optional. The full path of the organizational unit (minus the leading `/`) or its unique ID. */
+  orgUnitPath?: string | undefined;
 }
 /** A response for counting ChromeOS devices. */
 export interface CountChromeOsDevicesResponse {
@@ -392,131 +392,131 @@ export interface CreateCustomersChromePrintServersRequest extends PrintServer {
 }
 /** Directory users guest creation request message. */
 export interface DirectoryUsersCreateGuestRequest {
-  /** Required. External email of the guest user being created. */
-  primaryGuestEmail?: string | undefined;
   /** Optional. Immutable ID of the Google Workspace account. Only required when request is created by a service account. Defaults to the authenticated user's customer ID otherwise. */
   customer?: string | undefined;
+  /** Required. External email of the guest user being created. */
+  primaryGuestEmail?: string | undefined;
 }
 export interface CreateGuestUsersRequest extends DirectoryUsersCreateGuestRequest {}
 export interface UserName {
-  /** The user's last name. Required when creating a user account. */
-  familyName?: string | undefined;
-  /** The user's first name. Required when creating a user account. */
-  givenName?: string | undefined;
   /** The user's full name formed by concatenating the first and last name values. */
   fullName?: string | undefined;
   /** The user's display name. Limit: 256 characters. */
   displayName?: string | undefined;
+  /** The user's first name. Required when creating a user account. */
+  givenName?: string | undefined;
+  /** The user's last name. Required when creating a user account. */
+  familyName?: string | undefined;
 }
-/** JSON template for a set of custom properties (i.e. all fields in a particular schema) */
-export type UserCustomProperties = { [key: string]: unknown | undefined };
-export type UserCustomPropertiesMap = { [key: string]: UserCustomProperties | undefined };
 /** Account info specific to Guest users. */
 export interface GuestAccountInfo {
   /** Immutable. The guest's external email. */
   primaryGuestEmail?: string | undefined;
 }
+/** JSON template for a set of custom properties (i.e. all fields in a particular schema) */
+export type UserCustomProperties = { [key: string]: unknown | undefined };
+export type UserCustomPropertiesMap = { [key: string]: UserCustomProperties | undefined };
 /** The Directory API allows you to create and manage your account's users, user aliases, and user Google profile photos. For more information about common tasks, see the [User Accounts Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html) and the [User Aliases Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-user-aliases.html). */
 export interface User {
-  /** Output only. The list of the user's alias email addresses. */
-  aliases?: StringList | undefined;
+  /** The user's websites. The maximum allowed data size for this field is 2KB. */
+  websites?: unknown | undefined;
+  /** The unique ID for the user. A user `id` can be used as a user request URI's `userKey`. */
+  id?: string | undefined;
+  /** If `true`, the user's IP address is subject to a deprecated IP address [`allowlist`](https://support.google.com/a/answer/60752) configuration. */
+  ipWhitelisted?: boolean | undefined;
   /** Immutable. Indicates if the inserted user is a guest. */
   isGuestUser?: boolean | undefined;
-  /** Output only. Indicates a user with super administrator privileges. The `isAdmin` property can only be edited in the [Make a user an administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#make_admin) operation ( [makeAdmin](https://developers.google.com/workspace/admin/directory/v1/reference/users/makeAdmin.html) method). If edited in the user [insert](https://developers.google.com/workspace/admin/directory/v1/reference/users/insert.html) or [update](https://developers.google.com/workspace/admin/directory/v1/reference/users/update.html) methods, the edit is ignored by the API service. */
-  isAdmin?: boolean | undefined;
+  /** The list of the user's relationships to other users. The maximum allowed data size for this field is 2KB. */
+  relations?: unknown | undefined;
+  /** Output only. Indicates if the user is a delegated administrator. Delegated administrators are supported by the API but cannot create or undelete users, or make users administrators. These requests are ignored by the API service. Roles and privileges for administrators are assigned using the [Admin console](https://support.google.com/a/answer/33325). */
+  isDelegatedAdmin?: boolean | undefined;
+  /** Output only. User's account archival time. (Read-only) */
+  archivalTime?: string | undefined;
+  /** Output only. Is enrolled in 2-step verification (Read-only) */
+  isEnrolledIn2Sv?: boolean | undefined;
+  /** The user's languages. The maximum allowed data size for this field is 1KB. */
+  languages?: unknown | undefined;
+  /** Holds the given and family names of the user, and the read-only `fullName` value. The maximum number of characters in the `givenName` and in the `familyName` values is 60. In addition, name values support unicode/UTF-8 characters, and can contain spaces, letters (a-z), numbers (0-9), dashes (-), forward slashes (/), and periods (.). For more information about character usage rules, see the [administration help center](https://support.google.com/a/answer/9193374). Maximum allowed data size for this field is 1KB. */
+  name?: UserName | undefined;
+  /** Indicates if the user is forced to change their password at next login. This setting doesn't apply when [the user signs in via a third-party identity provider](https://support.google.com/a/answer/60224). */
+  changePasswordAtNextLogin?: boolean | undefined;
+  /** Output only. The customer ID to [retrieve all account users](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#get_all_users). You can use the alias `my_customer` to represent your account's `customerId`. As a reseller administrator, you can use the resold customer account's `customerId`. To get a `customerId`, use the account's primary domain in the `domain` parameter of a [users.list](https://developers.google.com/workspace/admin/directory/v1/reference/users/list) request. */
+  customerId?: string | undefined;
+  /** Indicates if user is suspended. */
+  suspended?: boolean | undefined;
+  /** Indicates if user is archived. */
+  archived?: boolean | undefined;
+  /** Output only. Has the reason a user account is suspended either by the administrator or by Google at the time of suspension. The property is returned only if the `suspended` property is `true`. */
+  suspensionReason?: string | undefined;
   /** Output only. ETag of the user's photo (Read-only) */
   thumbnailPhotoEtag?: string | undefined;
   /** Output only. The type of the API resource. For Users resources, the value is `admin#directory#user`. */
   kind?: string | undefined;
-  /** Output only. The URL of the user's profile photo. The URL might be temporary or private. */
-  thumbnailPhotoUrl?: string | undefined;
-  /** Output only. User's account archival time. (Read-only) */
-  archivalTime?: string | undefined;
-  /** The list of the user's email addresses. The maximum allowed data size for this field is 10KB. This excludes `publicKeyEncryptionCertificates`. */
-  emails?: unknown | undefined;
-  /** Indicates if user is archived. */
-  archived?: boolean | undefined;
-  /** Indicates if user is suspended. */
-  suspended?: boolean | undefined;
-  /** The full path of the parent organization associated with the user. If the parent organization is the top-level, it is represented as a forward slash (`/`). */
-  orgUnitPath?: string | undefined;
-  /** The user's gender. The maximum allowed data size for this field is 1KB. */
-  gender?: unknown | undefined;
-  /** User's last login time. (Read-only) */
-  lastLoginTime?: string | undefined;
-  /** Indicates if the user's profile is visible in the Google Workspace global address list when the contact sharing feature is enabled for the domain. For more information about excluding user profiles, see the [administration help center](https://support.google.com/a/answer/1285988). */
-  includeInGlobalAddressList?: boolean | undefined;
-  /** Output only. Has the reason a user account is suspended either by the administrator or by Google at the time of suspension. The property is returned only if the `suspended` property is `true`. */
-  suspensionReason?: string | undefined;
-  /** The user's locations. The maximum allowed data size for this field is 10KB. */
-  locations?: unknown | undefined;
-  /** The list of the user's Instant Messenger (IM) accounts. A user account can have multiple ims properties. But, only one of these ims properties can be the primary IM contact. The maximum allowed data size for this field is 2KB. */
-  ims?: unknown | undefined;
-  /** Output only. Is enrolled in 2-step verification (Read-only) */
-  isEnrolledIn2Sv?: boolean | undefined;
-  /** Output only. Is 2-step verification enforced (Read-only) */
-  isEnforcedIn2Sv?: boolean | undefined;
-  /** Holds the given and family names of the user, and the read-only `fullName` value. The maximum number of characters in the `givenName` and in the `familyName` values is 60. In addition, name values support unicode/UTF-8 characters, and can contain spaces, letters (a-z), numbers (0-9), dashes (-), forward slashes (/), and periods (.). For more information about character usage rules, see the [administration help center](https://support.google.com/a/answer/9193374). Maximum allowed data size for this field is 1KB. */
-  name?: UserName | undefined;
-  /** Notes for the user. */
-  notes?: unknown | undefined;
-  /** The list of the user's keywords. The maximum allowed data size for this field is 1KB. */
-  keywords?: unknown | undefined;
-  /** The list of the user's phone numbers. The maximum allowed data size for this field is 1KB. */
-  phones?: unknown | undefined;
-  /** The list of [POSIX](https://www.opengroup.org/austin/papers/posix_faq.html) account information for the user. */
-  posixAccounts?: unknown | undefined;
-  /** Indicates if the user is forced to change their password at next login. This setting doesn't apply when [the user signs in via a third-party identity provider](https://support.google.com/a/answer/60224). */
-  changePasswordAtNextLogin?: boolean | undefined;
-  /** The list of the user's addresses. The maximum allowed data size for this field is 10KB. */
-  addresses?: unknown | undefined;
-  /** The user's languages. The maximum allowed data size for this field is 1KB. */
-  languages?: unknown | undefined;
-  /** The user's websites. The maximum allowed data size for this field is 2KB. */
-  websites?: unknown | undefined;
-  /** Recovery phone of the user. The phone number must be in the E.164 format, starting with the plus sign (+). Example: *+16506661212*. */
-  recoveryPhone?: string | undefined;
-  /** Output only. The list of the user's non-editable alias email addresses. These are typically outside the account's primary domain or sub-domain. */
-  nonEditableAliases?: StringList | undefined;
-  /** User's G Suite account creation time. (Read-only) */
-  creationTime?: string | undefined;
-  /** Output only. The customer ID to [retrieve all account users](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#get_all_users). You can use the alias `my_customer` to represent your account's `customerId`. As a reseller administrator, you can use the resold customer account's `customerId`. To get a `customerId`, use the account's primary domain in the `domain` parameter of a [users.list](https://developers.google.com/workspace/admin/directory/v1/reference/users/list) request. */
-  customerId?: string | undefined;
-  /** Custom fields of the user. The key is a `schema_name` and its values are `'field_name': 'field_value'`. */
-  customSchemas?: UserCustomPropertiesMap | undefined;
-  /** Output only. Indicates if the user's Google mailbox is created. This property is only applicable if the user has been assigned a Gmail license. */
-  isMailboxSetup?: boolean | undefined;
-  /** Immutable. Additional guest-related metadata fields */
-  guestAccountInfo?: GuestAccountInfo | undefined;
-  deletionTime?: string | undefined;
-  /** A list of SSH public keys. */
-  sshPublicKeys?: unknown | undefined;
-  /** Output only. User's account suspension time. (Read-only) */
-  suspensionTime?: string | undefined;
-  /** Output only. Indicates if the user is a delegated administrator. Delegated administrators are supported by the API but cannot create or undelete users, or make users administrators. These requests are ignored by the API service. Roles and privileges for administrators are assigned using the [Admin console](https://support.google.com/a/answer/33325). */
-  isDelegatedAdmin?: boolean | undefined;
-  /** The list of external IDs for the user, such as an employee or network ID. The maximum allowed data size for this field is 2KB. */
-  externalIds?: unknown | undefined;
-  /** The unique ID for the user. A user `id` can be used as a user request URI's `userKey`. */
-  id?: string | undefined;
-  /** Output only. This property is `true` if the user has completed an initial login and accepted the Terms of Service agreement. */
-  agreedToTerms?: boolean | undefined;
-  /** Recovery email of the user. */
-  recoveryEmail?: string | undefined;
   /** The user's primary email address. This property is required in a request to create a user account. The `primaryEmail` must be unique and cannot be an alias of another user. */
   primaryEmail?: string | undefined;
+  /** A list of SSH public keys. */
+  sshPublicKeys?: unknown | undefined;
+  /** Output only. The list of the user's alias email addresses. */
+  aliases?: StringList | undefined;
   /** Stores the hash format of the `password` property. The following `hashFunction` values are allowed: * `MD5` - Accepts simple hex-encoded values. * `SHA-1` - Accepts simple hex-encoded values. * `crypt` - Compliant with the [C crypt library](https://en.wikipedia.org/wiki/Crypt_%28C%29). Supports the DES, MD5 (hash prefix `$1$`), SHA-256 (hash prefix `$5$`), and SHA-512 (hash prefix `$6$`) hash algorithms. If rounds are specified as part of the prefix, they must be 10,000 or fewer. */
   hashFunction?: string | undefined;
-  /** The list of the user's relationships to other users. The maximum allowed data size for this field is 2KB. */
-  relations?: unknown | undefined;
-  /** User's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  /** The list of the user's Instant Messenger (IM) accounts. A user account can have multiple ims properties. But, only one of these ims properties can be the primary IM contact. The maximum allowed data size for this field is 2KB. */
+  ims?: unknown | undefined;
+  /** The list of the user's email addresses. The maximum allowed data size for this field is 10KB. This excludes `publicKeyEncryptionCertificates`. */
+  emails?: unknown | undefined;
+  /** The user's gender. The maximum allowed data size for this field is 1KB. */
+  gender?: unknown | undefined;
+  /** Recovery email of the user. */
+  recoveryEmail?: string | undefined;
+  /** Immutable. Additional guest-related metadata fields */
+  guestAccountInfo?: GuestAccountInfo | undefined;
+  /** The list of the user's addresses. The maximum allowed data size for this field is 10KB. */
+  addresses?: unknown | undefined;
+  /** Notes for the user. */
+  notes?: unknown | undefined;
+  /** Output only. The list of the user's non-editable alias email addresses. These are typically outside the account's primary domain or sub-domain. */
+  nonEditableAliases?: StringList | undefined;
+  /** Output only. This property is `true` if the user has completed an initial login and accepted the Terms of Service agreement. */
+  agreedToTerms?: boolean | undefined;
+  /** The list of [POSIX](https://www.opengroup.org/austin/papers/posix_faq.html) account information for the user. */
+  posixAccounts?: unknown | undefined;
+  /** The list of the user's keywords. The maximum allowed data size for this field is 1KB. */
+  keywords?: unknown | undefined;
+  /** Indicates if the user's profile is visible in the Google Workspace global address list when the contact sharing feature is enabled for the domain. For more information about excluding user profiles, see the [administration help center](https://support.google.com/a/answer/1285988). */
+  includeInGlobalAddressList?: boolean | undefined;
   /** The list of organizations the user belongs to. The maximum allowed data size for this field is 10KB. */
   organizations?: unknown | undefined;
+  /** User's password */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** The list of external IDs for the user, such as an employee or network ID. The maximum allowed data size for this field is 2KB. */
+  externalIds?: unknown | undefined;
   /** Output only. ETag of the resource. */
   etag?: string | undefined;
-  /** If `true`, the user's IP address is subject to a deprecated IP address [`allowlist`](https://support.google.com/a/answer/60752) configuration. */
-  ipWhitelisted?: boolean | undefined;
+  /** Output only. Indicates if the user's Google mailbox is created. This property is only applicable if the user has been assigned a Gmail license. */
+  isMailboxSetup?: boolean | undefined;
+  /** The list of the user's phone numbers. The maximum allowed data size for this field is 1KB. */
+  phones?: unknown | undefined;
+  /** User's last login time. (Read-only) */
+  lastLoginTime?: string | undefined;
+  /** User's G Suite account creation time. (Read-only) */
+  creationTime?: string | undefined;
+  /** Custom fields of the user. The key is a `schema_name` and its values are `'field_name': 'field_value'`. */
+  customSchemas?: UserCustomPropertiesMap | undefined;
+  /** The user's locations. The maximum allowed data size for this field is 10KB. */
+  locations?: unknown | undefined;
+  /** Recovery phone of the user. The phone number must be in the E.164 format, starting with the plus sign (+). Example: *+16506661212*. */
+  recoveryPhone?: string | undefined;
+  deletionTime?: string | undefined;
+  /** The full path of the parent organization associated with the user. If the parent organization is the top-level, it is represented as a forward slash (`/`). */
+  orgUnitPath?: string | undefined;
+  /** Output only. The URL of the user's profile photo. The URL might be temporary or private. */
+  thumbnailPhotoUrl?: string | undefined;
+  /** Output only. Indicates a user with super administrator privileges. The `isAdmin` property can only be edited in the [Make a user an administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#make_admin) operation ( [makeAdmin](https://developers.google.com/workspace/admin/directory/v1/reference/users/makeAdmin.html) method). If edited in the user [insert](https://developers.google.com/workspace/admin/directory/v1/reference/users/insert.html) or [update](https://developers.google.com/workspace/admin/directory/v1/reference/users/update.html) methods, the edit is ignored by the API service. */
+  isAdmin?: boolean | undefined;
+  /** Output only. Is 2-step verification enforced (Read-only) */
+  isEnforcedIn2Sv?: boolean | undefined;
+  /** Output only. User's account suspension time. (Read-only) */
+  suspensionTime?: string | undefined;
 }
 export interface DeleteAspsRequest {
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
@@ -555,10 +555,10 @@ export interface DeleteGroupsRequest {
 }
 export interface DeleteGroupsResponse {}
 export interface DeleteGroupsAliasesRequest {
-  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
-  groupKey: string;
   /** The alias to be removed */
   alias: string;
+  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
+  groupKey: string;
 }
 export interface DeleteGroupsAliasesResponse {}
 export interface DeleteMembersRequest {
@@ -569,38 +569,38 @@ export interface DeleteMembersRequest {
 }
 export interface DeleteMembersResponse {}
 export interface DeleteMobiledevicesRequest {
-  /** The unique ID the API service uses to identify the mobile device. */
-  resourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
+  /** The unique ID the API service uses to identify the mobile device. */
+  resourceId: string;
 }
 export interface DeleteMobiledevicesResponse {}
 export interface DeleteOrgunitsRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
-  customerId: string;
   /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
   orgUnitPath: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
+  customerId: string;
 }
 export interface DeleteOrgunitsResponse {}
 export interface DeleteResourcesBuildingsRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The id of the building to delete. */
   buildingId: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 export interface DeleteResourcesBuildingsResponse {}
 export interface DeleteResourcesCalendarsRequest {
-  /** The unique ID of the calendar resource to delete. */
-  calendarResourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
+  /** The unique ID of the calendar resource to delete. */
+  calendarResourceId: string;
 }
 export interface DeleteResourcesCalendarsResponse {}
 export interface DeleteResourcesFeaturesRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The unique ID of the feature to delete. */
   featureKey: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 export interface DeleteResourcesFeaturesResponse {}
 export interface DeleteRoleAssignmentsRequest {
@@ -611,10 +611,10 @@ export interface DeleteRoleAssignmentsRequest {
 }
 export interface DeleteRoleAssignmentsResponse {}
 export interface DeleteRolesRequest {
-  /** Immutable ID of the Google Workspace account. */
-  customer: string;
   /** Immutable ID of the role. */
   roleId: string;
+  /** Immutable ID of the Google Workspace account. */
+  customer: string;
 }
 export interface DeleteRolesResponse {}
 export interface DeleteSchemasRequest {
@@ -625,10 +625,10 @@ export interface DeleteSchemasRequest {
 }
 export interface DeleteSchemasResponse {}
 export interface DeleteTokensRequest {
-  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
-  userKey: string;
   /** The Client ID of the application the token is issued to. */
   clientId: string;
+  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
+  userKey: string;
 }
 export interface DeleteTokensResponse {}
 export interface DeleteUsersRequest {
@@ -661,20 +661,20 @@ export interface GetAspsRequest {
 }
 /** An application-specific password (ASP) is used with applications that do not accept a verification code when logging into the application on certain devices. The ASP access code is used instead of the login and password you commonly use when accessing an application through a browser. For more information about ASPs and how to create one, see the [help center](https://support.google.com/a/answer/2537800#asp). */
 export interface Asp {
-  /** The name of the application that the user, represented by their `userId`, entered when the ASP was created. */
-  name?: string | undefined;
+  /** The unique ID of the user who issued the ASP. */
+  userKey?: string | undefined;
+  /** The time when the ASP was created. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
+  creationTime?: string | undefined;
   /** The unique ID of the ASP. */
   codeId?: number | undefined;
   /** The type of the API resource. This is always `admin#directory#asp`. */
   kind?: string | undefined;
-  /** The time when the ASP was last used. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
-  lastTimeUsed?: string | undefined;
-  /** The unique ID of the user who issued the ASP. */
-  userKey?: string | undefined;
   /** ETag of the ASP. */
   etag?: string | undefined;
-  /** The time when the ASP was created. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
-  creationTime?: string | undefined;
+  /** The time when the ASP was last used. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. */
+  lastTimeUsed?: string | undefined;
+  /** The name of the application that the user, represented by their `userId`, entered when the ASP was created. */
+  name?: string | undefined;
 }
 export type GetChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface GetChromeosdevicesRequest {
@@ -685,17 +685,52 @@ export interface GetChromeosdevicesRequest {
   /** Determines whether the response contains the full list of properties or only a subset. */
   projection?: GetChromeosdevicesProjectionEnum | (string & {}) | undefined;
 }
-export interface ChromeOsDeviceDeviceFilesItem {
-  /** File download URL */
-  downloadUrl?: string | undefined;
-  /** File name */
-  name?: string | undefined;
-  /** File type */
-  type?: string | undefined;
-  /** Date and time the file was created */
-  createTime?: string | undefined;
+/** Information about the device's backlights. */
+export interface BacklightInfo {
+  /** Output only. Path to this backlight on the system. Useful if the caller needs to correlate with other information. */
+  path?: string | undefined;
+  /** Output only. Current brightness of the backlight, between 0 and max_brightness. */
+  brightness?: number | undefined;
+  /** Output only. Maximum brightness for the backlight. */
+  maxBrightness?: number | undefined;
 }
-export type ChromeOsDeviceDeviceFilesItemList = Array<ChromeOsDeviceDeviceFilesItem>;
+export type BacklightInfoList = Array<BacklightInfo>;
+/** Represents a data capacity with some amount of current usage in bytes. */
+export interface ByteUsage {
+  /** Output only. The current usage value, in bytes. */
+  usedBytes?: string | undefined;
+  /** Output only. The total capacity value, in bytes. */
+  capacityBytes?: string | undefined;
+}
+export interface ChromeOsDeviceRecentUsersItem {
+  /** The type of the user. */
+  type?: string | undefined;
+  /** The user's email address. This is only present if the user type is `USER_TYPE_MANAGED`. */
+  email?: string | undefined;
+}
+export type ChromeOsDeviceRecentUsersItemList = Array<ChromeOsDeviceRecentUsersItem>;
+export interface ChromeOsDeviceLastKnownNetworkItem {
+  /** The WAN IP address. */
+  wanIpAddress?: string | undefined;
+  /** The IP address. */
+  ipAddress?: string | undefined;
+}
+export type ChromeOsDeviceLastKnownNetworkItemList = Array<ChromeOsDeviceLastKnownNetworkItem>;
+export interface ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem {
+  /** Total disk space [in bytes] */
+  storageTotal?: string | undefined;
+  /** Volume id */
+  volumeId?: string | undefined;
+  /** Free disk space [in bytes] */
+  storageFree?: string | undefined;
+}
+export type ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItemList =
+  Array<ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem>;
+export interface ChromeOsDeviceDiskVolumeReportsItem {
+  /** Disk volumes */
+  volumeInfo?: ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItemList | undefined;
+}
+export type ChromeOsDeviceDiskVolumeReportsItemList = Array<ChromeOsDeviceDiskVolumeReportsItem>;
 /** Information about a device's Bluetooth adapter. */
 export interface BluetoothAdapterInfo {
   /** Output only. The number of devices connected to this adapter. */
@@ -704,17 +739,68 @@ export interface BluetoothAdapterInfo {
   address?: string | undefined;
 }
 export type BluetoothAdapterInfoList = Array<BluetoothAdapterInfo>;
-export type ChromeOsDeviceDeviceLicenseTypeEnum =
-  | "deviceLicenseTypeUnspecified"
-  | "enterprise"
-  | "enterpriseUpgrade"
-  | "educationUpgrade"
-  | "education"
-  | "kioskUpgrade"
-  | "enterpriseUpgradePerpetual"
-  | "enterpriseUpgradeFixedTerm"
-  | "educationUpgradePerpetual"
-  | "educationUpgradeFixedTerm";
+export interface ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem {
+  /** Name of the state. */
+  displayName?: string | undefined;
+  /** Time spent in the state since the last reboot. */
+  sessionDuration?: string | undefined;
+}
+export type ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItemList =
+  Array<ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem>;
+export interface ChromeOsDeviceCpuInfoItemLogicalCpusItem {
+  /** C-States indicate the power consumption state of the CPU. For more information look at documentation published by the CPU maker. */
+  cStates?: ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItemList | undefined;
+  /** Maximum frequency the CPU is allowed to run at, by policy. */
+  maxScalingFrequencyKhz?: number | undefined;
+  /** Current frequency the CPU is running at. */
+  currentScalingFrequencyKhz?: number | undefined;
+  /** Idle time since last boot. */
+  idleDuration?: string | undefined;
+}
+export type ChromeOsDeviceCpuInfoItemLogicalCpusItemList =
+  Array<ChromeOsDeviceCpuInfoItemLogicalCpusItem>;
+export interface ChromeOsDeviceCpuInfoItem {
+  /** The CPU architecture. */
+  architecture?: string | undefined;
+  /** The max CPU clock speed in kHz. */
+  maxClockSpeedKhz?: number | undefined;
+  /** Information for the Logical CPUs */
+  logicalCpus?: ChromeOsDeviceCpuInfoItemLogicalCpusItemList | undefined;
+  /** The CPU model name. */
+  model?: string | undefined;
+}
+export type ChromeOsDeviceCpuInfoItemList = Array<ChromeOsDeviceCpuInfoItem>;
+export type OsUpdateStatusStateEnum =
+  | "updateStateUnspecified"
+  | "updateStateNotStarted"
+  | "updateStateDownloadInProgress"
+  | "updateStateNeedReboot";
+/** Contains information regarding the current OS update status. */
+export interface OsUpdateStatus {
+  /** Date and time of the last reboot. */
+  rebootTime?: string | undefined;
+  /** Date and time of the last update check. */
+  updateCheckTime?: string | undefined;
+  /** The update state of an OS update. */
+  state?: OsUpdateStatusStateEnum | (string & {}) | undefined;
+  /** New platform version of the OS image being downloaded and applied. It is only set when update status is UPDATE_STATUS_DOWNLOAD_IN_PROGRESS or UPDATE_STATUS_NEED_REBOOT. Note this could be a dummy "0.0.0.0" for UPDATE_STATUS_NEED_REBOOT for some edge cases, e.g. update engine is restarted without a reboot. */
+  targetOsVersion?: string | undefined;
+  /** New required platform version from the pending updated kiosk app. */
+  targetKioskAppVersion?: string | undefined;
+  /** Date and time of the last successful OS update. */
+  updateTime?: string | undefined;
+}
+export interface ChromeOsDeviceActiveTimeRangesItem {
+  /** Date of usage */
+  date?: string | undefined;
+  /** Duration of usage in milliseconds. */
+  activeTime?: number | undefined;
+}
+export type ChromeOsDeviceActiveTimeRangesItemList = Array<ChromeOsDeviceActiveTimeRangesItem>;
+export type ChromeOsDeviceChromeOsTypeEnum =
+  | "chromeOsTypeUnspecified"
+  | "chromeOsFlex"
+  | "chromeOs";
 export type ChromeOsDeviceDeprovisionReasonEnum =
   | "DEPROVISION_REASON_UNSPECIFIED"
   | "DEPROVISION_REASON_SAME_MODEL_REPLACEMENT"
@@ -728,78 +814,69 @@ export type ChromeOsDeviceDeprovisionReasonEnum =
   | "DEPROVISION_REASON_NOT_REQUIRED"
   | "DEPROVISION_REASON_REPAIR_CENTER";
 export interface ChromeOsDeviceTpmVersionInfo {
-  /** TPM firmware version. */
-  firmwareVersion?: string | undefined;
   /** TPM model number. */
   tpmModel?: string | undefined;
-  /** Vendor-specific information such as Vendor ID. */
-  vendorSpecific?: string | undefined;
-  /** TPM specification level. See Library Specification for TPM 2.0 and Main Specification for TPM 1.2. */
-  specLevel?: string | undefined;
   /** TPM manufacturer code. */
   manufacturer?: string | undefined;
   /** TPM family. We use the TPM 2.0 style encoding, e.g.: TPM 1.2: "1.2" -> 312e3200 TPM 2.0: "2.0" -> 322e3000 */
   family?: string | undefined;
+  /** Vendor-specific information such as Vendor ID. */
+  vendorSpecific?: string | undefined;
+  /** TPM firmware version. */
+  firmwareVersion?: string | undefined;
+  /** TPM specification level. See Library Specification for TPM 2.0 and Main Specification for TPM 1.2. */
+  specLevel?: string | undefined;
 }
-export interface ChromeOsDeviceActiveTimeRangesItem {
-  /** Date of usage */
-  date?: string | undefined;
-  /** Duration of usage in milliseconds. */
-  activeTime?: number | undefined;
+export interface ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem {
+  /** Temperature in Celsius degrees. */
+  temperature?: number | undefined;
+  /** CPU label */
+  label?: string | undefined;
 }
-export type ChromeOsDeviceActiveTimeRangesItemList = Array<ChromeOsDeviceActiveTimeRangesItem>;
-export type ChromeOsDeviceChromeOsTypeEnum =
-  | "chromeOsTypeUnspecified"
-  | "chromeOsFlex"
-  | "chromeOs";
+export type ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItemList =
+  Array<ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem>;
+export type IntegerList = Array<number>;
+export interface ChromeOsDeviceCpuStatusReportsItem {
+  /** Date and time the report was received. */
+  reportTime?: string | undefined;
+  /** A list of CPU temperature samples. */
+  cpuTemperatureInfo?: ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItemList | undefined;
+  cpuUtilizationPercentageInfo?: IntegerList | undefined;
+}
+export type ChromeOsDeviceCpuStatusReportsItemList = Array<ChromeOsDeviceCpuStatusReportsItem>;
 /** Information about the device's fan. */
 export interface FanInfo {
   /** Output only. Fan speed in RPM. */
   speedRpm?: number | undefined;
 }
 export type FanInfoList = Array<FanInfo>;
-export interface ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem {
-  /** Volume id */
-  volumeId?: string | undefined;
-  /** Free disk space [in bytes] */
-  storageFree?: string | undefined;
-  /** Total disk space [in bytes] */
-  storageTotal?: string | undefined;
+export type ChromeOsDeviceDeviceLicenseTypeEnum =
+  | "deviceLicenseTypeUnspecified"
+  | "enterprise"
+  | "enterpriseUpgrade"
+  | "educationUpgrade"
+  | "education"
+  | "kioskUpgrade"
+  | "enterpriseUpgradePerpetual"
+  | "enterpriseUpgradeFixedTerm"
+  | "educationUpgradePerpetual"
+  | "educationUpgradeFixedTerm";
+export interface ChromeOsDeviceScreenshotFilesItem {
+  /** File name */
+  name?: string | undefined;
+  /** File type */
+  type?: string | undefined;
+  /** Date and time the file was created */
+  createTime?: string | undefined;
+  /** File download URL */
+  downloadUrl?: string | undefined;
 }
-export type ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItemList =
-  Array<ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem>;
-export interface ChromeOsDeviceDiskVolumeReportsItem {
-  /** Disk volumes */
-  volumeInfo?: ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItemList | undefined;
-}
-export type ChromeOsDeviceDiskVolumeReportsItemList = Array<ChromeOsDeviceDiskVolumeReportsItem>;
-export interface ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem {
-  /** CPU label */
-  label?: string | undefined;
-  /** Temperature in Celsius degrees. */
-  temperature?: number | undefined;
-}
-export type ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItemList =
-  Array<ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem>;
-export type IntegerList = Array<number>;
-export interface ChromeOsDeviceCpuStatusReportsItem {
-  /** A list of CPU temperature samples. */
-  cpuTemperatureInfo?: ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItemList | undefined;
-  cpuUtilizationPercentageInfo?: IntegerList | undefined;
-  /** Date and time the report was received. */
-  reportTime?: string | undefined;
-}
-export type ChromeOsDeviceCpuStatusReportsItemList = Array<ChromeOsDeviceCpuStatusReportsItem>;
-/** Information about the device's backlights. */
-export interface BacklightInfo {
-  /** Output only. Maximum brightness for the backlight. */
-  maxBrightness?: number | undefined;
-  /** Output only. Current brightness of the backlight, between 0 and max_brightness. */
-  brightness?: number | undefined;
-  /** Output only. Path to this backlight on the system. Useful if the caller needs to correlate with other information. */
-  path?: string | undefined;
-}
-export type BacklightInfoList = Array<BacklightInfo>;
+export type ChromeOsDeviceScreenshotFilesItemList = Array<ChromeOsDeviceScreenshotFilesItem>;
+export type ChromeOsDeviceOsVersionComplianceEnum =
+  | "complianceUnspecified"
+  | "compliant"
+  | "pending"
+  | "notCompliant";
 export interface ChromeOsDeviceSystemRamFreeReportsItem {
   systemRamFreeInfo?: StringList | undefined;
   /** Date and time the report was received. */
@@ -807,213 +884,144 @@ export interface ChromeOsDeviceSystemRamFreeReportsItem {
 }
 export type ChromeOsDeviceSystemRamFreeReportsItemList =
   Array<ChromeOsDeviceSystemRamFreeReportsItem>;
-/** Represents a data capacity with some amount of current usage in bytes. */
-export interface ByteUsage {
-  /** Output only. The current usage value, in bytes. */
-  usedBytes?: string | undefined;
-  /** Output only. The total capacity value, in bytes. */
-  capacityBytes?: string | undefined;
-}
-export interface ChromeOsDeviceScreenshotFilesItem {
-  /** Date and time the file was created */
-  createTime?: string | undefined;
+export interface ChromeOsDeviceDeviceFilesItem {
   /** File download URL */
   downloadUrl?: string | undefined;
-  /** File type */
-  type?: string | undefined;
   /** File name */
   name?: string | undefined;
-}
-export type ChromeOsDeviceScreenshotFilesItemList = Array<ChromeOsDeviceScreenshotFilesItem>;
-export interface ChromeOsDeviceLastKnownNetworkItem {
-  /** The WAN IP address. */
-  wanIpAddress?: string | undefined;
-  /** The IP address. */
-  ipAddress?: string | undefined;
-}
-export type ChromeOsDeviceLastKnownNetworkItemList = Array<ChromeOsDeviceLastKnownNetworkItem>;
-export type OsUpdateStatusStateEnum =
-  | "updateStateUnspecified"
-  | "updateStateNotStarted"
-  | "updateStateDownloadInProgress"
-  | "updateStateNeedReboot";
-/** Contains information regarding the current OS update status. */
-export interface OsUpdateStatus {
-  /** The update state of an OS update. */
-  state?: OsUpdateStatusStateEnum | (string & {}) | undefined;
-  /** New platform version of the OS image being downloaded and applied. It is only set when update status is UPDATE_STATUS_DOWNLOAD_IN_PROGRESS or UPDATE_STATUS_NEED_REBOOT. Note this could be a dummy "0.0.0.0" for UPDATE_STATUS_NEED_REBOOT for some edge cases, e.g. update engine is restarted without a reboot. */
-  targetOsVersion?: string | undefined;
-  /** Date and time of the last reboot. */
-  rebootTime?: string | undefined;
-  /** New required platform version from the pending updated kiosk app. */
-  targetKioskAppVersion?: string | undefined;
-  /** Date and time of the last update check. */
-  updateCheckTime?: string | undefined;
-  /** Date and time of the last successful OS update. */
-  updateTime?: string | undefined;
-}
-export interface ChromeOsDeviceRecentUsersItem {
-  /** The user's email address. This is only present if the user type is `USER_TYPE_MANAGED`. */
-  email?: string | undefined;
-  /** The type of the user. */
+  /** File type */
   type?: string | undefined;
+  /** Date and time the file was created */
+  createTime?: string | undefined;
 }
-export type ChromeOsDeviceRecentUsersItemList = Array<ChromeOsDeviceRecentUsersItem>;
-export interface ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem {
-  /** Name of the state. */
-  displayName?: string | undefined;
-  /** Time spent in the state since the last reboot. */
-  sessionDuration?: string | undefined;
-}
-export type ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItemList =
-  Array<ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem>;
-export interface ChromeOsDeviceCpuInfoItemLogicalCpusItem {
-  /** Maximum frequency the CPU is allowed to run at, by policy. */
-  maxScalingFrequencyKhz?: number | undefined;
-  /** Current frequency the CPU is running at. */
-  currentScalingFrequencyKhz?: number | undefined;
-  /** Idle time since last boot. */
-  idleDuration?: string | undefined;
-  /** C-States indicate the power consumption state of the CPU. For more information look at documentation published by the CPU maker. */
-  cStates?: ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItemList | undefined;
-}
-export type ChromeOsDeviceCpuInfoItemLogicalCpusItemList =
-  Array<ChromeOsDeviceCpuInfoItemLogicalCpusItem>;
-export interface ChromeOsDeviceCpuInfoItem {
-  /** The max CPU clock speed in kHz. */
-  maxClockSpeedKhz?: number | undefined;
-  /** Information for the Logical CPUs */
-  logicalCpus?: ChromeOsDeviceCpuInfoItemLogicalCpusItemList | undefined;
-  /** The CPU model name. */
-  model?: string | undefined;
-  /** The CPU architecture. */
-  architecture?: string | undefined;
-}
-export type ChromeOsDeviceCpuInfoItemList = Array<ChromeOsDeviceCpuInfoItem>;
-export type ChromeOsDeviceOsVersionComplianceEnum =
-  | "complianceUnspecified"
-  | "compliant"
-  | "pending"
-  | "notCompliant";
+export type ChromeOsDeviceDeviceFilesItemList = Array<ChromeOsDeviceDeviceFilesItem>;
 /** Google Chrome devices run on the [Chrome OS](https://support.google.com/chromeos). For more information about common API tasks, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices). */
 export interface ChromeOsDevice {
-  /** The Chrome device's firmware version. */
-  firmwareVersion?: string | undefined;
-  /** A list of device files to download (Read-only) */
-  deviceFiles?: ChromeOsDeviceDeviceFilesItemList | undefined;
-  /** Output only. Information about Bluetooth adapters of the device. */
-  bluetoothAdapterInfo?: BluetoothAdapterInfoList | undefined;
-  /** The unique ID of the Chrome device. */
-  deviceId?: string | undefined;
-  /** The address or location of the device as noted by the administrator. Maximum length is `200` characters. Empty values are allowed. */
-  annotatedLocation?: string | undefined;
-  /** Output only. Device license type. */
-  deviceLicenseType?: ChromeOsDeviceDeviceLicenseTypeEnum | (string & {}) | undefined;
-  /** Final date the device will be supported (Read-only) */
-  supportEndDate?: string | undefined;
-  /** (Read-only) Deprovision reason. */
-  deprovisionReason?: ChromeOsDeviceDeprovisionReasonEnum | (string & {}) | undefined;
-  /** The Chrome device's operating system version. */
-  osVersion?: string | undefined;
-  /** Trusted Platform Module (TPM) (Read-only) */
-  tpmVersionInfo?: ChromeOsDeviceTpmVersionInfo | undefined;
-  /** A list of active time ranges (Read-only). */
-  activeTimeRanges?: ChromeOsDeviceActiveTimeRangesItemList | undefined;
-  /** Output only. The timestamp after which the device will stop receiving Chrome updates or support. */
-  autoUpdateThrough?: string | undefined;
-  /** Date and time the device was last synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
-  lastSync?: string | undefined;
-  /** (Read-only) Date and time for the last deprovision of the device. */
-  lastDeprovisionTimestamp?: string | undefined;
-  /** The device's model information. If the device does not have this information, this property is not included in the response. */
-  model?: string | undefined;
-  /** Output only. Chrome OS type of the device. */
-  chromeOsType?: ChromeOsDeviceChromeOsTypeEnum | (string & {}) | undefined;
-  /** Notes about this device added by the administrator. This property can be [searched](https://support.google.com/chrome/a/answer/1698333) with the [list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method's `query` parameter. Maximum length is 500 characters. Empty values are allowed. */
-  notes?: string | undefined;
-  /** (Read-only) MAC address used by the Chromebook's internal ethernet port, and for onboard network (ethernet) interface. The format is twelve (12) hexadecimal digits without any delimiter (uppercase letters). This is only relevant for some devices. */
-  ethernetMacAddress0?: string | undefined;
-  /** The Chrome device's platform version. */
-  platformVersion?: string | undefined;
-  /** Total RAM on the device [in bytes] (Read-only) */
-  systemRamTotal?: string | undefined;
-  /** The type of resource. For the Chromeosdevices resource, the value is `admin#directory#chromeosdevice`. */
-  kind?: string | undefined;
-  /** The full parent path with the organizational unit's name associated with the device. Path names are case insensitive. If the parent organizational unit is the top-level organization, it is represented as a forward slash, `/`. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices#move_chrome_devices_to_ou) using the API. For more information about how to create an organizational structure for your device, see the [administration help center](https://support.google.com/a/answer/182433). */
-  orgUnitPath?: string | undefined;
-  /** Date and time for the first time the device was enrolled. */
-  firstEnrollmentTime?: string | undefined;
-  /** Date and time the device was last enrolled (Read-only) */
-  lastEnrollmentTime?: string | undefined;
-  /** Output only. Fan information for the device. */
-  fanInfo?: FanInfoList | undefined;
-  /** The Mobile Equipment Identifier (MEID) or the International Mobile Equipment Identity (IMEI) for the 3G mobile card in a mobile device. A MEID/IMEI is typically used when adding a device to a wireless carrier's post-pay service plan. If the device does not have this information, this property is not included in the response. For more information on how to export a MEID/IMEI list, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices.html#export_meid). */
-  meid?: string | undefined;
-  /** Output only. Whether extended support policy is enabled on the device. */
-  extendedSupportEnabled?: boolean | undefined;
-  /** Reports of disk space and other info about mounted/connected volumes. */
-  diskVolumeReports?: ChromeOsDeviceDiskVolumeReportsItemList | undefined;
-  /** (Read-only) Built-in MAC address for the docking station that the device connected to. Factory sets Media access control address (MAC address) assigned for use by a dock. It is reserved specifically for MAC pass through device policy. The format is twelve (12) hexadecimal digits without any delimiter (uppercase letters). This is only relevant for some devices. */
-  dockMacAddress?: string | undefined;
-  /** Output only. Date of the device when extended support policy for automatic updates starts. */
-  extendedSupportStart?: string | undefined;
-  /** The device's MAC address on the ethernet network interface. */
-  ethernetMacAddress?: string | undefined;
-  /** Reports of CPU utilization and temperature (Read-only) */
-  cpuStatusReports?: ChromeOsDeviceCpuStatusReportsItemList | undefined;
-  /** (Read-only) The timestamp after which the device will stop receiving Chrome updates or support. Please use "autoUpdateThrough" instead. */
-  autoUpdateExpiration?: string | undefined;
-  /** The asset identifier as noted by an administrator or specified during enrollment. */
-  annotatedAssetId?: string | undefined;
   /** Output only. Contains backlight information for the device. */
   backlightInfo?: BacklightInfoList | undefined;
-  /** The Chrome device serial number entered when the device was enabled. This value is the same as the Admin console's *Serial Number* in the *Chrome OS Devices* tab. */
-  serialNumber?: string | undefined;
-  /** Reports of amounts of available RAM memory (Read-only) */
-  systemRamFreeReports?: ChromeOsDeviceSystemRamFreeReportsItemList | undefined;
-  /** Output only. How much disk space the device has available and is currently using. */
-  diskSpaceUsage?: ByteUsage | undefined;
-  /** A list of screenshot files to download. Type is always "SCREENSHOT_FILE". (Read-only) */
-  screenshotFiles?: ChromeOsDeviceScreenshotFilesItemList | undefined;
-  /** The user of the device as noted by the administrator. Maximum length is 100 characters. Empty values are allowed. */
-  annotatedUser?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Contains last known network (Read-only) */
-  lastKnownNetwork?: ChromeOsDeviceLastKnownNetworkItemList | undefined;
-  /** The device's order number. Only devices directly purchased from Google have an order number. */
-  orderNumber?: string | undefined;
-  /** Output only. Whether or not the device requires the extended support opt in. */
-  extendedSupportEligible?: boolean | undefined;
-  /** The status of the device. */
-  status?: string | undefined;
-  /** The status of the OS updates for the device. */
-  osUpdateStatus?: OsUpdateStatus | undefined;
-  /** A list of recent device users, in descending order, by last login time. */
-  recentUsers?: ChromeOsDeviceRecentUsersItemList | undefined;
-  /** (Read-only) The date the device was manufactured in yyyy-mm-dd format. */
-  manufactureDate?: string | undefined;
-  /** Information regarding CPU specs in the device. */
-  cpuInfo?: ChromeOsDeviceCpuInfoItemList | undefined;
   /** The boot mode for the device. The possible values are: * `Verified`: The device is running a valid version of the Chrome OS. * `Dev`: The devices's developer hardware switch is enabled. When booted, the device has a command line shell. For an example of a developer switch, see the [Chromebook developer information](https://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/samsung-series-5-chromebook#TOC-Developer-switch). */
   bootMode?: string | undefined;
-  /** Output only. Device policy compliance status of the OS version. */
-  osVersionCompliance?: ChromeOsDeviceOsVersionComplianceEnum | (string & {}) | undefined;
+  /** Date and time the device was last enrolled (Read-only) */
+  lastEnrollmentTime?: string | undefined;
+  /** (Read-only) The timestamp after which the device will stop receiving Chrome updates or support. Please use "autoUpdateThrough" instead. */
+  autoUpdateExpiration?: string | undefined;
+  /** Output only. Whether extended support policy is enabled on the device. */
+  extendedSupportEnabled?: boolean | undefined;
+  /** The type of resource. For the Chromeosdevices resource, the value is `admin#directory#chromeosdevice`. */
+  kind?: string | undefined;
+  /** (Read-only) Date and time for the last deprovision of the device. */
+  lastDeprovisionTimestamp?: string | undefined;
   /** The unique ID of the organizational unit. orgUnitPath is the human readable version of orgUnitId. While orgUnitPath may change by renaming an organizational unit within the path, orgUnitId is unchangeable for one organizational unit. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices#move_chrome_devices_to_ou) using the API. For more information about how to create an organizational structure for your device, see the [administration help center](https://support.google.com/a/answer/182433). */
   orgUnitId?: string | undefined;
   /** The device's wireless MAC address. If the device does not have this information, it is not included in the response. */
   macAddress?: string | undefined;
+  /** Output only. How much disk space the device has available and is currently using. */
+  diskSpaceUsage?: ByteUsage | undefined;
+  /** Output only. Whether or not the device requires the extended support opt in. */
+  extendedSupportEligible?: boolean | undefined;
+  /** A list of recent device users, in descending order, by last login time. */
+  recentUsers?: ChromeOsDeviceRecentUsersItemList | undefined;
+  /** Date and time for the first time the device was enrolled. */
+  firstEnrollmentTime?: string | undefined;
+  /** The user of the device as noted by the administrator. Maximum length is 100 characters. Empty values are allowed. */
+  annotatedUser?: string | undefined;
+  /** Contains last known network (Read-only) */
+  lastKnownNetwork?: ChromeOsDeviceLastKnownNetworkItemList | undefined;
+  /** The Chrome device's platform version. */
+  platformVersion?: string | undefined;
+  /** The full parent path with the organizational unit's name associated with the device. Path names are case insensitive. If the parent organizational unit is the top-level organization, it is represented as a forward slash, `/`. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices#move_chrome_devices_to_ou) using the API. For more information about how to create an organizational structure for your device, see the [administration help center](https://support.google.com/a/answer/182433). */
+  orgUnitPath?: string | undefined;
+  /** (Read-only) MAC address used by the Chromebook's internal ethernet port, and for onboard network (ethernet) interface. The format is twelve (12) hexadecimal digits without any delimiter (uppercase letters). This is only relevant for some devices. */
+  ethernetMacAddress0?: string | undefined;
+  /** The Chrome device's firmware version. */
+  firmwareVersion?: string | undefined;
+  /** Reports of disk space and other info about mounted/connected volumes. */
+  diskVolumeReports?: ChromeOsDeviceDiskVolumeReportsItemList | undefined;
+  /** Output only. Information about Bluetooth adapters of the device. */
+  bluetoothAdapterInfo?: BluetoothAdapterInfoList | undefined;
+  /** (Read-only) The date the device was manufactured in yyyy-mm-dd format. */
+  manufactureDate?: string | undefined;
+  /** Information regarding CPU specs in the device. */
+  cpuInfo?: ChromeOsDeviceCpuInfoItemList | undefined;
+  /** (Read-only) Built-in MAC address for the docking station that the device connected to. Factory sets Media access control address (MAC address) assigned for use by a dock. It is reserved specifically for MAC pass through device policy. The format is twelve (12) hexadecimal digits without any delimiter (uppercase letters). This is only relevant for some devices. */
+  dockMacAddress?: string | undefined;
+  /** The status of the OS updates for the device. */
+  osUpdateStatus?: OsUpdateStatus | undefined;
+  /** Output only. Date of the device when extended support policy for automatic updates starts. */
+  extendedSupportStart?: string | undefined;
   /** Determines if the device will auto renew its support after the support end date. This is a read-only property. */
   willAutoRenew?: boolean | undefined;
+  /** The address or location of the device as noted by the administrator. Maximum length is `200` characters. Empty values are allowed. */
+  annotatedLocation?: string | undefined;
+  /** The Chrome device's operating system version. */
+  osVersion?: string | undefined;
+  /** A list of active time ranges (Read-only). */
+  activeTimeRanges?: ChromeOsDeviceActiveTimeRangesItemList | undefined;
+  /** Final date the device will be supported (Read-only) */
+  supportEndDate?: string | undefined;
+  /** Output only. Chrome OS type of the device. */
+  chromeOsType?: ChromeOsDeviceChromeOsTypeEnum | (string & {}) | undefined;
+  /** The device's MAC address on the ethernet network interface. */
+  ethernetMacAddress?: string | undefined;
+  /** Total RAM on the device [in bytes] (Read-only) */
+  systemRamTotal?: string | undefined;
+  /** (Read-only) Deprovision reason. */
+  deprovisionReason?: ChromeOsDeviceDeprovisionReasonEnum | (string & {}) | undefined;
+  /** The Mobile Equipment Identifier (MEID) or the International Mobile Equipment Identity (IMEI) for the 3G mobile card in a mobile device. A MEID/IMEI is typically used when adding a device to a wireless carrier's post-pay service plan. If the device does not have this information, this property is not included in the response. For more information on how to export a MEID/IMEI list, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-chrome-devices.html#export_meid). */
+  meid?: string | undefined;
+  /** Trusted Platform Module (TPM) (Read-only) */
+  tpmVersionInfo?: ChromeOsDeviceTpmVersionInfo | undefined;
+  /** The status of the device. */
+  status?: string | undefined;
+  /** The unique ID of the Chrome device. */
+  deviceId?: string | undefined;
+  /** Notes about this device added by the administrator. This property can be [searched](https://support.google.com/chrome/a/answer/1698333) with the [list](https://developers.google.com/workspace/admin/directory/v1/reference/chromeosdevices/list) method's `query` parameter. Maximum length is 500 characters. Empty values are allowed. */
+  notes?: string | undefined;
+  /** Date and time the device was last synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
+  lastSync?: string | undefined;
+  /** The device's order number. Only devices directly purchased from Google have an order number. */
+  orderNumber?: string | undefined;
+  /** Reports of CPU utilization and temperature (Read-only) */
+  cpuStatusReports?: ChromeOsDeviceCpuStatusReportsItemList | undefined;
+  /** Output only. Fan information for the device. */
+  fanInfo?: FanInfoList | undefined;
+  /** Output only. Device license type. */
+  deviceLicenseType?: ChromeOsDeviceDeviceLicenseTypeEnum | (string & {}) | undefined;
+  /** Output only. The timestamp after which the device will stop receiving Chrome updates or support. */
+  autoUpdateThrough?: string | undefined;
+  /** A list of screenshot files to download. Type is always "SCREENSHOT_FILE". (Read-only) */
+  screenshotFiles?: ChromeOsDeviceScreenshotFilesItemList | undefined;
+  /** The asset identifier as noted by an administrator or specified during enrollment. */
+  annotatedAssetId?: string | undefined;
+  /** Output only. Device policy compliance status of the OS version. */
+  osVersionCompliance?: ChromeOsDeviceOsVersionComplianceEnum | (string & {}) | undefined;
+  /** Reports of amounts of available RAM memory (Read-only) */
+  systemRamFreeReports?: ChromeOsDeviceSystemRamFreeReportsItemList | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** The Chrome device serial number entered when the device was enabled. This value is the same as the Admin console's *Serial Number* in the *Chrome OS Devices* tab. */
+  serialNumber?: string | undefined;
+  /** The device's model information. If the device does not have this information, this property is not included in the response. */
+  model?: string | undefined;
+  /** A list of device files to download (Read-only) */
+  deviceFiles?: ChromeOsDeviceDeviceFilesItemList | undefined;
 }
 export interface GetCustomerDevicesChromeosCommandsRequest {
-  /** Immutable. ID of the Google Workspace account. */
-  customerId: string;
   /** Immutable. ID of Chrome OS Device. */
   deviceId: string;
   /** Immutable. ID of Chrome OS Device Command. */
   commandId: string;
+  /** Immutable. ID of the Google Workspace account. */
+  customerId: string;
 }
+export type DirectoryChromeosdevicesCommandStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "EXPIRED"
+  | "CANCELLED"
+  | "SENT_TO_CLIENT"
+  | "ACKED_BY_CLIENT"
+  | "EXECUTED_BY_CLIENT";
 export type DirectoryChromeosdevicesCommandResultResultEnum =
   | "COMMAND_RESULT_TYPE_UNSPECIFIED"
   | "IGNORED"
@@ -1025,10 +1033,10 @@ export interface DirectoryChromeosdevicesCommandResult {
   commandResultPayload?: string | undefined;
   /** The error message with a short explanation as to why the command failed. Only present if the command failed. */
   errorMessage?: string | undefined;
-  /** The time at which the command was executed or failed to execute. */
-  executeTime?: string | undefined;
   /** The result of the command. */
   result?: DirectoryChromeosdevicesCommandResultResultEnum | undefined;
+  /** The time at which the command was executed or failed to execute. */
+  executeTime?: string | undefined;
 }
 export type DirectoryChromeosdevicesCommandTypeEnum =
   | "COMMAND_TYPE_UNSPECIFIED"
@@ -1041,28 +1049,20 @@ export type DirectoryChromeosdevicesCommandTypeEnum =
   | "CAPTURE_LOGS"
   | "FETCH_CRD_AVAILABILITY_INFO"
   | "FETCH_SUPPORT_PACKET";
-export type DirectoryChromeosdevicesCommandStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "EXPIRED"
-  | "CANCELLED"
-  | "SENT_TO_CLIENT"
-  | "ACKED_BY_CLIENT"
-  | "EXECUTED_BY_CLIENT";
 /** Information regarding a command that was issued to a device. */
 export interface DirectoryChromeosdevicesCommand {
-  /** The result of the command execution. */
-  commandResult?: DirectoryChromeosdevicesCommandResult | undefined;
-  /** The type of the command. */
-  type?: DirectoryChromeosdevicesCommandTypeEnum | undefined;
   /** The payload that the command specified, if any. */
   payload?: string | undefined;
-  /** Unique ID of a device command. */
-  commandId?: string | undefined;
   /** Indicates the command state. */
   state?: DirectoryChromeosdevicesCommandStateEnum | undefined;
   /** The time at which the command will expire. If the device doesn't execute the command within this time the command will become expired. */
   commandExpireTime?: string | undefined;
+  /** Unique ID of a device command. */
+  commandId?: string | undefined;
+  /** The result of the command execution. */
+  commandResult?: DirectoryChromeosdevicesCommandResult | undefined;
+  /** The type of the command. */
+  type?: DirectoryChromeosdevicesCommandTypeEnum | undefined;
   /** The timestamp when the command was issued by the admin. */
   issueTime?: string | undefined;
 }
@@ -1071,44 +1071,44 @@ export interface GetCustomersRequest {
   customerKey: string;
 }
 export interface CustomerPostalAddress {
+  /** Address line 3 of the address. */
+  addressLine3?: string | undefined;
+  /** The postal code. A postalCode example is a postal zip code such as `10009`. This is in accordance with - http: //portablecontacts.net/draft-spec.html#address_element. */
+  postalCode?: string | undefined;
   /** Name of the region. An example of a region value is `NY` for the state of New York. */
   region?: string | undefined;
   /** Address line 2 of the address. */
   addressLine2?: string | undefined;
-  /** Name of the locality. An example of a locality value is the city of `San Francisco`. */
-  locality?: string | undefined;
-  /** The postal code. A postalCode example is a postal zip code such as `10009`. This is in accordance with - http: //portablecontacts.net/draft-spec.html#address_element. */
-  postalCode?: string | undefined;
   /** This is a required property. For `countryCode` information see the [ISO 3166 country code elements](https://www.iso.org/iso/country_codes.htm). */
   countryCode?: string | undefined;
   /** The customer contact's name. */
   contactName?: string | undefined;
   /** The company or company division name. */
   organizationName?: string | undefined;
+  /** Name of the locality. An example of a locality value is the city of `San Francisco`. */
+  locality?: string | undefined;
   /** A customer's physical address. The address can be composed of one to three lines. */
   addressLine1?: string | undefined;
-  /** Address line 3 of the address. */
-  addressLine3?: string | undefined;
 }
 export interface Customer {
-  /** The unique ID for the customer's Google Workspace account. (Readonly) */
-  id?: string | undefined;
-  /** The customer's postal address information. */
-  postalAddress?: CustomerPostalAddress | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** The customer's creation time (Readonly) */
-  customerCreationTime?: string | undefined;
   /** Identifies the resource as a customer. Value: `admin#directory#customer` */
   kind?: string | undefined;
-  /** The customer's contact phone number in [E.164](https://en.wikipedia.org/wiki/E.164) format. */
-  phoneNumber?: string | undefined;
-  /** The customer's ISO 639-2 language code. See the [Language Codes](https://developers.google.com/workspace/admin/directory/v1/languages) page for the list of supported codes. Valid language codes outside the supported set will be accepted by the API but may lead to unexpected behavior. The default value is `en`. */
-  language?: string | undefined;
   /** The customer's primary domain name string. Do not include the `www` prefix when creating a new customer. */
   customerDomain?: string | undefined;
+  /** The customer's creation time (Readonly) */
+  customerCreationTime?: string | undefined;
   /** The customer's secondary contact email address. This email address cannot be on the same domain as the `customerDomain` */
   alternateEmail?: string | undefined;
+  /** The customer's postal address information. */
+  postalAddress?: CustomerPostalAddress | undefined;
+  /** The customer's ISO 639-2 language code. See the [Language Codes](https://developers.google.com/workspace/admin/directory/v1/languages) page for the list of supported codes. Valid language codes outside the supported set will be accepted by the API but may lead to unexpected behavior. The default value is `en`. */
+  language?: string | undefined;
+  /** The unique ID for the customer's Google Workspace account. (Readonly) */
+  id?: string | undefined;
+  /** The customer's contact phone number in [E.164](https://en.wikipedia.org/wiki/E.164) format. */
+  phoneNumber?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface GetCustomersChromePrintersRequest {
   /** Required. The name of the printer to retrieve. Format: customers/{customer_id}/chrome/printers/{printer_id} */
@@ -1125,18 +1125,18 @@ export interface GetDomainAliasesRequest {
   domainAliasName: string;
 }
 export interface DomainAlias {
+  /** Indicates the verification state of a domain alias. (Read-only) */
+  verified?: boolean | undefined;
   /** The creation time of the domain alias. (Read-only). */
   creationTime?: string | undefined;
+  /** Kind of resource this is. */
+  kind?: string | undefined;
+  /** The domain alias name. */
+  domainAliasName?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** The parent domain name that the domain alias is associated with. This can either be a primary or secondary domain name within a customer. */
   parentDomainName?: string | undefined;
-  /** The domain alias name. */
-  domainAliasName?: string | undefined;
-  /** Kind of resource this is. */
-  kind?: string | undefined;
-  /** Indicates the verification state of a domain alias. (Read-only) */
-  verified?: boolean | undefined;
 }
 export interface GetDomainsRequest {
   /** Name of domain to be retrieved */
@@ -1146,20 +1146,20 @@ export interface GetDomainsRequest {
 }
 export type DomainAliasList = Array<DomainAlias>;
 export interface Domains {
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Indicates if the domain is a primary domain (Read-only). */
-  isPrimary?: boolean | undefined;
-  /** Indicates the verification state of a domain. (Read-only). */
-  verified?: boolean | undefined;
-  /** The domain name of the customer. */
-  domainName?: string | undefined;
   /** Creation time of the domain. Expressed in [Unix time](https://en.wikipedia.org/wiki/Epoch_time) format. (Read-only). */
   creationTime?: string | undefined;
   /** A list of domain alias objects. (Read-only) */
   domainAliases?: DomainAliasList | undefined;
+  /** Indicates if the domain is a primary domain (Read-only). */
+  isPrimary?: boolean | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** Indicates the verification state of a domain. (Read-only). */
+  verified?: boolean | undefined;
+  /** The domain name of the customer. */
+  domainName?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface GetGroupsRequest {
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
@@ -1175,26 +1175,26 @@ export interface ExternalId {
 export type ExternalIdList = Array<ExternalId>;
 /** Google Groups provide your users the ability to send messages to groups of people using the group's email address. For more information about common tasks, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-groups). For information about other types of groups, see the [Cloud Identity Groups API documentation](https://cloud.google.com/identity/docs/groups). Note: The user calling the API (or being impersonated by a service account) must have an assigned [role](https://developers.google.com/workspace/admin/directory/v1/guides/manage-roles) that includes Admin API Groups permissions, such as Super Admin or Groups Admin. */
 export interface Group {
-  /** Optional. The list of external IDs for the group, such as an immutable identifier from an external identity provider or directory sync client. Each entry contains a namespace and an ID value. */
-  externalIds?: ExternalIdList | undefined;
   /** The group's display name. */
   name?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** Optional. The list of external IDs for the group, such as an immutable identifier from an external identity provider or directory sync client. Each entry contains a namespace and an ID value. */
+  externalIds?: ExternalIdList | undefined;
   /** Read-only. Value is `true` if this group was created by an administrator rather than a user. */
   adminCreated?: boolean | undefined;
-  /** Read-only. The list of a group's alias email addresses. To add, update, or remove a group's aliases, use the `groups.aliases` methods. If edited in a group's POST or PUT request, the edit is ignored. */
-  aliases?: StringList | undefined;
+  /** Read-only. The unique ID of a group. A group `id` can be used as a group request URI's `groupKey`. */
+  id?: string | undefined;
+  /** An extended description to help users determine the purpose of a group. For example, you can include information about who should join the group, the types of messages to send to the group, links to FAQs about the group, or related groups. Maximum length is `4,096` characters. */
+  description?: string | undefined;
+  /** The number of users that are direct members of the group. If a group is a member (child) of this group (the parent), members of the child group are not counted in the `directMembersCount` property of the parent group. */
+  directMembersCount?: string | undefined;
   /** Read-only. The list of the group's non-editable alias email addresses that are outside of the account's primary domain or subdomains. These are functioning email addresses used by the group. This is a read-only property returned in the API's response for a group. If edited in a group's POST or PUT request, the edit is ignored. */
   nonEditableAliases?: StringList | undefined;
   /** The type of the API resource. For Groups resources, the value is `admin#directory#group`. */
   kind?: string | undefined;
-  /** The number of users that are direct members of the group. If a group is a member (child) of this group (the parent), members of the child group are not counted in the `directMembersCount` property of the parent group. */
-  directMembersCount?: string | undefined;
-  /** An extended description to help users determine the purpose of a group. For example, you can include information about who should join the group, the types of messages to send to the group, links to FAQs about the group, or related groups. Maximum length is `4,096` characters. */
-  description?: string | undefined;
-  /** Read-only. The unique ID of a group. A group `id` can be used as a group request URI's `groupKey`. */
-  id?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
+  /** Read-only. The list of a group's alias email addresses. To add, update, or remove a group's aliases, use the `groups.aliases` methods. If edited in a group's POST or PUT request, the edit is ignored. */
+  aliases?: StringList | undefined;
   /** The group's email address. If your account has multiple domains, select the appropriate domain for the email address. The `email` must be unique. This property is required when creating a group. Group email addresses are subject to the same character usage rules as usernames, see the [help center](https://support.google.com/a/answer/9193374) for details. */
   email?: string | undefined;
 }
@@ -1206,22 +1206,22 @@ export interface GetMembersRequest {
 }
 /** A Google Groups member can be a user or another group. This member can be inside or outside of your account's domains. For more information about common group member tasks, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-group-members). */
 export interface Member {
-  /** The type of the API resource. For Members resources, the value is `admin#directory#member`. */
-  kind?: string | undefined;
-  /** The member's role in a group. The API returns an error for cycles in group memberships. For example, if `group1` is a member of `group2`, `group2` cannot be a member of `group1`. For more information about a member's role, see the [administration help center](https://support.google.com/a/answer/167094). */
-  role?: string | undefined;
-  /** The unique ID of the group member. A member `id` can be used as a member request URI's `memberKey`. */
-  id?: string | undefined;
-  /** The type of group member. */
-  type?: string | undefined;
-  /** Status of member (Immutable) */
-  status?: string | undefined;
-  /** The member's email address. A member can be a user or another group. This property is required when adding a member to a group. The `email` must be unique and cannot be an alias of another group. If the email address is changed, the API automatically reflects the email address changes. */
-  email?: string | undefined;
   /** Defines mail delivery preferences of member. This field is only supported by `insert`, `update`, and `get` methods. */
   delivery_settings?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
+  /** The unique ID of the group member. A member `id` can be used as a member request URI's `memberKey`. */
+  id?: string | undefined;
+  /** The member's email address. A member can be a user or another group. This property is required when adding a member to a group. The `email` must be unique and cannot be an alias of another group. If the email address is changed, the API automatically reflects the email address changes. */
+  email?: string | undefined;
+  /** Status of member (Immutable) */
+  status?: string | undefined;
+  /** The type of the API resource. For Members resources, the value is `admin#directory#member`. */
+  kind?: string | undefined;
+  /** The member's role in a group. The API returns an error for cycles in group memberships. For example, if `group1` is a member of `group2`, `group2` cannot be a member of `group1`. For more information about a member's role, see the [administration help center](https://support.google.com/a/answer/167094). */
+  role?: string | undefined;
+  /** The type of group member. */
+  type?: string | undefined;
 }
 export type GetMobiledevicesProjectionEnum = "BASIC" | "FULL";
 export interface GetMobiledevicesRequest {
@@ -1233,100 +1233,100 @@ export interface GetMobiledevicesRequest {
   projection?: GetMobiledevicesProjectionEnum | (string & {}) | undefined;
 }
 export interface MobileDeviceApplicationsItem {
-  /** The list of permissions of this application. These can be either a standard Android permission or one defined by the application, and are found in an application's [Android manifest](https://developer.android.com/guide/topics/manifest/uses-permission-element.html). Examples of a Calendar application's permissions are `READ_CALENDAR`, or `MANAGE_ACCOUNTS`. */
-  permission?: StringList | undefined;
-  /** The application's package name. An example is `com.android.browser`. */
-  packageName?: string | undefined;
-  /** The application's version name. An example is `3.2-140714`. */
-  versionName?: string | undefined;
   /** The application's display name. An example is `Browser`. */
   displayName?: string | undefined;
+  /** The application's version name. An example is `3.2-140714`. */
+  versionName?: string | undefined;
+  /** The application's package name. An example is `com.android.browser`. */
+  packageName?: string | undefined;
   /** The application's version code. An example is `13`. */
   versionCode?: number | undefined;
+  /** The list of permissions of this application. These can be either a standard Android permission or one defined by the application, and are found in an application's [Android manifest](https://developer.android.com/guide/topics/manifest/uses-permission-element.html). Examples of a Calendar application's permissions are `READ_CALENDAR`, or `MANAGE_ACCOUNTS`. */
+  permission?: StringList | undefined;
 }
 export type MobileDeviceApplicationsItemList = Array<MobileDeviceApplicationsItem>;
 /** Google Workspace Mobile Management includes Android, [Google Sync](https://support.google.com/a/answer/135937), and iOS devices. For more information about common group mobile device API tasks, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile-devices.html). */
 export interface MobileDevice {
-  /** Adb (USB debugging) enabled or disabled on device (Read-only) */
-  adbStatus?: boolean | undefined;
-  /** The device's serial number. */
-  serialNumber?: string | undefined;
-  /** Unknown sources enabled or disabled on device (Read-only) */
-  unknownSourcesStatus?: boolean | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Mobile Device Brand (Read-only) */
-  brand?: string | undefined;
-  /** The type of mobile device. */
-  type?: string | undefined;
-  /** Mobile Device manufacturer (Read-only) */
-  manufacturer?: string | undefined;
-  /** The device's IMEI number. */
-  imei?: string | undefined;
-  /** Mobile Device Encryption Status (Read-only) */
-  encryptionStatus?: string | undefined;
-  /** The mobile device's operating system, for example IOS 4.3 or Android 2.3.5. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile-devices#update_mobile_device). */
-  os?: string | undefined;
-  /** DMAgentPermission (Read-only) */
-  privilege?: string | undefined;
-  /** Work profile supported on device (Read-only) */
-  supportsWorkProfile?: boolean | undefined;
-  /** The mobile device's model name, for example Nexus S. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile=devices#update_mobile_device). */
-  model?: string | undefined;
-  /** Developer options enabled or disabled on device (Read-only) */
-  developerOptionsStatus?: boolean | undefined;
-  /** The IMEI/MEID unique identifier for Android hardware. It is not applicable to Google Sync devices. When adding an Android mobile device, this is an optional property. When updating one of these devices, this is a read-only property. */
-  hardwareId?: string | undefined;
-  /** Mobile Device mobile or network operator (if available) (Read-only) */
-  networkOperator?: string | undefined;
-  /** Mobile Device release version version (Read-only) */
-  releaseVersion?: string | undefined;
   /** Mobile Device Security patch level (Read-only) */
   securityPatchLevel?: string | undefined;
-  /** The device's operating system build number. */
-  buildNumber?: string | undefined;
-  /** The device's kernel version. */
-  kernelVersion?: string | undefined;
-  /** Mobile Device Hardware (Read-only) */
-  hardware?: string | undefined;
+  /** Mobile Device Brand (Read-only) */
+  brand?: string | undefined;
+  /** The compromised device status. */
+  deviceCompromisedStatus?: string | undefined;
   /** The list of accounts added on device (Read-only) */
   otherAccountsInfo?: StringList | undefined;
-  /** The device's baseband version. */
-  basebandVersion?: string | undefined;
-  /** DevicePasswordStatus (Read-only) */
-  devicePasswordStatus?: string | undefined;
+  /** The device's serial number. */
+  serialNumber?: string | undefined;
+  /** Developer options enabled or disabled on device (Read-only) */
+  developerOptionsStatus?: boolean | undefined;
+  /** The type of the API resource. For Mobiledevices resources, the value is `admin#directory#mobiledevice`. */
+  kind?: string | undefined;
+  /** Work profile supported on device (Read-only) */
+  supportsWorkProfile?: boolean | undefined;
   /** The serial number for a Google Sync mobile device. For Android and iOS devices, this is a software generated unique identifier. */
   deviceId?: string | undefined;
   /** The device's MEID number. */
   meid?: string | undefined;
-  /** The device's MAC address on Wi-Fi networks. */
-  wifiMacAddress?: string | undefined;
-  /** Date and time the device was last synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
-  lastSync?: string | undefined;
-  /** The device's status. */
-  status?: string | undefined;
-  /** Date and time the device was first synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
-  firstSync?: string | undefined;
-  /** The type of the API resource. For Mobiledevices resources, the value is `admin#directory#mobiledevice`. */
-  kind?: string | undefined;
-  /** The default locale used on the device. */
-  defaultLanguage?: string | undefined;
-  /** Mobile Device Bootloader version (Read-only) */
-  bootloaderVersion?: string | undefined;
-  /** The list of the owner's user names. If your application needs the current list of device owner names, use the [get](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/get.html) method. For more information about retrieving mobile device user information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#get_user). */
-  name?: StringList | undefined;
-  /** Gives information about the device such as `os` version. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile-devices#update_mobile_device). */
-  userAgent?: string | undefined;
-  /** The unique ID the API service uses to identify the mobile device. */
-  resourceId?: string | undefined;
-  /** The list of applications installed on an Android mobile device. It is not applicable to Google Sync and iOS devices. The list includes any Android applications that access Google Workspace data. When updating an applications list, it is important to note that updates replace the existing list. If the Android device has two existing applications and the API updates the list with five applications, the is now the updated list of five applications. */
-  applications?: MobileDeviceApplicationsItemList | undefined;
-  /** The compromised device status. */
-  deviceCompromisedStatus?: string | undefined;
-  /** The list of the owner's email addresses. If your application needs the current list of user emails, use the [get](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/get.html) method. For additional information, see the [retrieve a user](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#get_user) method. */
-  email?: StringList | undefined;
+  /** Mobile Device Encryption Status (Read-only) */
+  encryptionStatus?: string | undefined;
   /** Boolean indicating if this account is on owner/primary profile or not. */
   managedAccountIsOnOwnerProfile?: boolean | undefined;
+  /** The device's status. */
+  status?: string | undefined;
+  /** DMAgentPermission (Read-only) */
+  privilege?: string | undefined;
+  /** Mobile Device manufacturer (Read-only) */
+  manufacturer?: string | undefined;
+  /** The device's IMEI number. */
+  imei?: string | undefined;
+  /** The unique ID the API service uses to identify the mobile device. */
+  resourceId?: string | undefined;
+  /** The IMEI/MEID unique identifier for Android hardware. It is not applicable to Google Sync devices. When adding an Android mobile device, this is an optional property. When updating one of these devices, this is a read-only property. */
+  hardwareId?: string | undefined;
+  /** The device's operating system build number. */
+  buildNumber?: string | undefined;
+  /** DevicePasswordStatus (Read-only) */
+  devicePasswordStatus?: string | undefined;
+  /** Adb (USB debugging) enabled or disabled on device (Read-only) */
+  adbStatus?: boolean | undefined;
+  /** The device's kernel version. */
+  kernelVersion?: string | undefined;
+  /** Mobile Device Bootloader version (Read-only) */
+  bootloaderVersion?: string | undefined;
+  /** The mobile device's operating system, for example IOS 4.3 or Android 2.3.5. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile-devices#update_mobile_device). */
+  os?: string | undefined;
+  /** Date and time the device was first synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
+  firstSync?: string | undefined;
+  /** Date and time the device was last synchronized with the policy settings in the G Suite administrator control panel (Read-only) */
+  lastSync?: string | undefined;
+  /** The default locale used on the device. */
+  defaultLanguage?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** Unknown sources enabled or disabled on device (Read-only) */
+  unknownSourcesStatus?: boolean | undefined;
+  /** The device's MAC address on Wi-Fi networks. */
+  wifiMacAddress?: string | undefined;
+  /** The list of the owner's user names. If your application needs the current list of device owner names, use the [get](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/get.html) method. For more information about retrieving mobile device user information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#get_user). */
+  name?: StringList | undefined;
+  /** Mobile Device Hardware (Read-only) */
+  hardware?: string | undefined;
+  /** Mobile Device mobile or network operator (if available) (Read-only) */
+  networkOperator?: string | undefined;
+  /** Gives information about the device such as `os` version. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile-devices#update_mobile_device). */
+  userAgent?: string | undefined;
+  /** The mobile device's model name, for example Nexus S. This property can be [updated](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/update.html). For more information, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-mobile=devices#update_mobile_device). */
+  model?: string | undefined;
+  /** The list of the owner's email addresses. If your application needs the current list of user emails, use the [get](https://developers.google.com/workspace/admin/directory/v1/reference/mobiledevices/get.html) method. For additional information, see the [retrieve a user](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#get_user) method. */
+  email?: StringList | undefined;
+  /** The device's baseband version. */
+  basebandVersion?: string | undefined;
+  /** Mobile Device release version version (Read-only) */
+  releaseVersion?: string | undefined;
+  /** The list of applications installed on an Android mobile device. It is not applicable to Google Sync and iOS devices. The list includes any Android applications that access Google Workspace data. When updating an applications list, it is important to note that updates replace the existing list. If the Android device has two existing applications and the API updates the list with five applications, the is now the updated list of five applications. */
+  applications?: MobileDeviceApplicationsItemList | undefined;
+  /** The type of mobile device. */
+  type?: string | undefined;
 }
 export interface GetOrgunitsRequest {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
@@ -1336,127 +1336,127 @@ export interface GetOrgunitsRequest {
 }
 /** Managing your account's organizational units allows you to configure your users' access to services and custom settings. For more information about common organizational unit tasks, see the [Developer's Guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-org-units.html). The customer's organizational unit hierarchy is limited to 35 levels of depth. */
 export interface OrgUnit {
-  /** The unique ID of the organizational unit. */
-  orgUnitId?: string | undefined;
-  /** This field is deprecated and setting its value has no effect. */
-  blockInheritance?: boolean | undefined;
-  /** The type of the API resource. For Orgunits resources, the value is `admin#directory#orgUnit`. */
-  kind?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
   /** The full path to the organizational unit. The `orgUnitPath` is a derived property. When listed, it is derived from `parentOrgunitPath` and organizational unit's `name`. For example, for an organizational unit named 'apps' under parent organization '/engineering', the orgUnitPath is '/engineering/apps'. In order to edit an `orgUnitPath`, either update the name of the organization or the `parentOrgunitPath`. A user's organizational unit determines which Google Workspace services the user has access to. If the user is moved to a new organization, the user's access changes. For more information about organization structures, see the [administration help center](https://support.google.com/a/answer/4352075). For more information about moving a user to a different organization, see [Update a user](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users.html#update_user). */
   orgUnitPath?: string | undefined;
-  /** The organizational unit's path name. For example, an organizational unit's name within the /corp/support/sales_support parent path is sales_support. Required. */
-  name?: string | undefined;
-  /** The organizational unit's parent path. For example, /corp/sales is the parent path for /corp/sales/sales_support organizational unit. Required, unless `parentOrgUnitId` is set. */
-  parentOrgUnitPath?: string | undefined;
-  /** The unique ID of the parent organizational unit. Required, unless `parentOrgUnitPath` is set. */
-  parentOrgUnitId?: string | undefined;
+  /** This field is deprecated and setting its value has no effect. */
+  blockInheritance?: boolean | undefined;
   /** Description of the organizational unit. */
   description?: string | undefined;
+  /** The organizational unit's path name. For example, an organizational unit's name within the /corp/support/sales_support parent path is sales_support. Required. */
+  name?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** The type of the API resource. For Orgunits resources, the value is `admin#directory#orgUnit`. */
+  kind?: string | undefined;
+  /** The unique ID of the parent organizational unit. Required, unless `parentOrgUnitPath` is set. */
+  parentOrgUnitId?: string | undefined;
+  /** The unique ID of the organizational unit. */
+  orgUnitId?: string | undefined;
+  /** The organizational unit's parent path. For example, /corp/sales is the parent path for /corp/sales/sales_support organizational unit. Required, unless `parentOrgUnitId` is set. */
+  parentOrgUnitPath?: string | undefined;
 }
 export interface GetResourcesBuildingsRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The unique ID of the building to retrieve. */
   buildingId: string;
-}
-/** Public API: Resources.buildings */
-export interface BuildingCoordinates {
-  /** Longitude in decimal degrees. */
-  longitude?: number | undefined;
-  /** Latitude in decimal degrees. */
-  latitude?: number | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 /** Public API: Resources.buildings */
 export interface BuildingAddress {
-  /** Optional. Generally refers to the city/town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave locality empty and use addressLines. */
-  locality?: string | undefined;
-  /** Optional. Postal code of the address. */
-  postalCode?: string | undefined;
-  /** Required. CLDR region code of the country/region of the address. */
-  regionCode?: string | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). */
+  languageCode?: string | undefined;
   /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. */
   administrativeArea?: string | undefined;
   /** Unstructured address lines describing the lower levels of an address. */
   addressLines?: StringList | undefined;
+  /** Optional. Postal code of the address. */
+  postalCode?: string | undefined;
+  /** Required. CLDR region code of the country/region of the address. */
+  regionCode?: string | undefined;
+  /** Optional. Generally refers to the city/town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave locality empty and use addressLines. */
+  locality?: string | undefined;
   /** Optional. Sublocality of the address. */
   sublocality?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). */
-  languageCode?: string | undefined;
+}
+/** Public API: Resources.buildings */
+export interface BuildingCoordinates {
+  /** Latitude in decimal degrees. */
+  latitude?: number | undefined;
+  /** Longitude in decimal degrees. */
+  longitude?: number | undefined;
 }
 /** Public API: Resources.buildings */
 export interface Building {
-  /** A brief description of the building. For example, "Chelsea Market". */
-  description?: string | undefined;
+  /** ETag of the resource. */
+  etags?: string | undefined;
+  /** The postal address of the building. See [`PostalAddress`](/my-business/reference/rest/v4/PostalAddress) for details. Note that only a single address line and region code are required. */
+  address?: BuildingAddress | undefined;
   /** The building name as seen by users in Calendar. Must be unique for the customer. For example, "NYC-CHEL". The maximum length is 100 characters. */
   buildingName?: string | undefined;
   /** The geographic coordinates of the center of the building, expressed as latitude and longitude in decimal degrees. */
   coordinates?: BuildingCoordinates | undefined;
-  /** ETag of the resource. */
-  etags?: string | undefined;
-  /** Kind of resource this is. */
-  kind?: string | undefined;
-  /** The postal address of the building. See [`PostalAddress`](/my-business/reference/rest/v4/PostalAddress) for details. Note that only a single address line and region code are required. */
-  address?: BuildingAddress | undefined;
-  /** Unique identifier for the building. The maximum length is 100 characters. */
-  buildingId?: string | undefined;
   /** The display names for all floors in this building. The floors are expected to be sorted in ascending order, from lowest floor to highest floor. For example, ["B2", "B1", "L", "1", "2", "2M", "3", "PH"] Must contain at least one entry. */
   floorNames?: StringList | undefined;
+  /** A brief description of the building. For example, "Chelsea Market". */
+  description?: string | undefined;
+  /** Unique identifier for the building. The maximum length is 100 characters. */
+  buildingId?: string | undefined;
+  /** Kind of resource this is. */
+  kind?: string | undefined;
 }
 export interface GetResourcesCalendarsRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The unique ID of the calendar resource to retrieve. */
   calendarResourceId: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 /** Public API: Resources.calendars */
 export interface CalendarResource {
-  /** Name of the floor a resource is located on. */
-  floorName?: string | undefined;
-  /** Description of the resource, visible to users and admins. */
-  userVisibleDescription?: string | undefined;
-  /** Unique ID for the building a resource is located in. */
-  buildingId?: string | undefined;
-  /** The name of the calendar resource. For example, "Training Room 1A". */
-  resourceName?: string | undefined;
-  /** The type of the resource. For calendar resources, the value is `admin#directory#resources#calendars#CalendarResource`. */
-  kind?: string | undefined;
-  /** The category of the calendar resource. Either CONFERENCE_ROOM or OTHER. Legacy data is set to CATEGORY_UNKNOWN. */
-  resourceCategory?: string | undefined;
-  /** Name of the section within a floor a resource is located in. */
-  floorSection?: string | undefined;
   /** The read-only email for the calendar resource. Generated as part of creating a new calendar resource. */
   resourceEmail?: string | undefined;
-  /** ETag of the resource. */
-  etags?: string | undefined;
-  /** The unique ID for the calendar resource. */
-  resourceId?: string | undefined;
-  /** Instances of features for the calendar resource. */
-  featureInstances?: unknown | undefined;
-  /** The read-only auto-generated name of the calendar resource which includes metadata about the resource such as building name, floor, capacity, etc. For example, "NYC-2-Training Room 1A (16)". */
-  generatedResourceName?: string | undefined;
-  /** The type of the calendar resource, intended for non-room resources. */
-  resourceType?: string | undefined;
   /** Description of the resource, visible only to admins. */
   resourceDescription?: string | undefined;
+  /** Instances of features for the calendar resource. */
+  featureInstances?: unknown | undefined;
+  /** The type of the resource. For calendar resources, the value is `admin#directory#resources#calendars#CalendarResource`. */
+  kind?: string | undefined;
+  /** Name of the section within a floor a resource is located in. */
+  floorSection?: string | undefined;
+  /** Description of the resource, visible to users and admins. */
+  userVisibleDescription?: string | undefined;
+  /** Name of the floor a resource is located on. */
+  floorName?: string | undefined;
+  /** Unique ID for the building a resource is located in. */
+  buildingId?: string | undefined;
+  /** The unique ID for the calendar resource. */
+  resourceId?: string | undefined;
+  /** The read-only auto-generated name of the calendar resource which includes metadata about the resource such as building name, floor, capacity, etc. For example, "NYC-2-Training Room 1A (16)". */
+  generatedResourceName?: string | undefined;
+  /** ETag of the resource. */
+  etags?: string | undefined;
+  /** The type of the calendar resource, intended for non-room resources. */
+  resourceType?: string | undefined;
+  /** The name of the calendar resource. For example, "Training Room 1A". */
+  resourceName?: string | undefined;
   /** Capacity of a resource, number of seats in a room. */
   capacity?: number | undefined;
+  /** The category of the calendar resource. Either CONFERENCE_ROOM or OTHER. Legacy data is set to CATEGORY_UNKNOWN. */
+  resourceCategory?: string | undefined;
 }
 export interface GetResourcesFeaturesRequest {
-  /** The unique ID of the feature to retrieve. */
-  featureKey: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
+  /** The unique ID of the feature to retrieve. */
+  featureKey: string;
 }
 /** JSON template for Feature object in Directory API. */
 export interface Feature {
-  /** The name of the feature. */
-  name?: string | undefined;
   /** ETag of the resource. */
   etags?: string | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** The name of the feature. */
+  name?: string | undefined;
 }
 export interface GetRoleAssignmentsRequest {
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1472,26 +1472,26 @@ export interface ExpirationDetails {
 }
 /** Defines an assignment of a role. */
 export interface RoleAssignment {
-  /** The type of the API resource. This is always `admin#directory#roleAssignment`. */
-  kind?: string | undefined;
-  /** Optional. The condition associated with this role assignment. Note: Feature is available to Enterprise Standard, Enterprise Plus, Google Workspace for Education Plus and Cloud Identity Premium customers. A `RoleAssignment` with the `condition` field set will only take effect when the resource being accessed meets the condition. If `condition` is empty, the role (`role_id`) is applied to the actor (`assigned_to`) at the scope (`scope_type`) unconditionally. Currently, the following conditions are supported: - To make the `RoleAssignment` only applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): `api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'` - To make the `RoleAssignment` not applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): `!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'` Currently, the condition strings have to be verbatim and they only work with the following [pre-built administrator roles](https://support.google.com/a/answer/2405986): - Groups Editor - Groups Reader The condition follows [Cloud IAM condition syntax](https://cloud.google.com/iam/docs/conditions-overview). - To make the `RoleAssignment` not applicable to [Locked Groups](https://cloud.google.com/identity/docs/groups#group_types): `!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.locked']) && resource.type == 'cloudidentity.googleapis.com/Group'` This condition can also be used in conjunction with a Security-related condition. */
-  condition?: string | undefined;
-  /** The ID of the role that is assigned. */
-  roleId?: string | undefined;
-  /** If the role is restricted to an organization unit, this contains the ID for the organization unit the exercise of this role is restricted to. */
-  orgUnitId?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Output only. The type of the assignee (`USER` or `GROUP`). */
-  assigneeType?: RoleAssignmentAssigneeTypeEnum | (string & {}) | undefined;
-  /** The scope in which this role is assigned. */
-  scopeType?: string | undefined;
-  /** Optional. Details regarding the expiration of this role assignment. */
-  expirationDetails?: ExpirationDetails | undefined;
   /** ID of this roleAssignment. */
   roleAssignmentId?: string | undefined;
+  /** Optional. The condition associated with this role assignment. Note: Feature is available to Enterprise Standard, Enterprise Plus, Google Workspace for Education Plus and Cloud Identity Premium customers. A `RoleAssignment` with the `condition` field set will only take effect when the resource being accessed meets the condition. If `condition` is empty, the role (`role_id`) is applied to the actor (`assigned_to`) at the scope (`scope_type`) unconditionally. Currently, the following conditions are supported: - To make the `RoleAssignment` only applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): `api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'` - To make the `RoleAssignment` not applicable to [Security Groups](https://cloud.google.com/identity/docs/groups#group_types): `!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.security']) && resource.type == 'cloudidentity.googleapis.com/Group'` Currently, the condition strings have to be verbatim and they only work with the following [pre-built administrator roles](https://support.google.com/a/answer/2405986): - Groups Editor - Groups Reader The condition follows [Cloud IAM condition syntax](https://cloud.google.com/iam/docs/conditions-overview). - To make the `RoleAssignment` not applicable to [Locked Groups](https://cloud.google.com/identity/docs/groups#group_types): `!api.getAttribute('cloudidentity.googleapis.com/groups.labels', []).hasAny(['groups.locked']) && resource.type == 'cloudidentity.googleapis.com/Group'` This condition can also be used in conjunction with a Security-related condition. */
+  condition?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
   /** The unique ID of the entity this role is assigned to--either the `user_id` of a user, the `group_id` of a group, or the `uniqueId` of a service account as defined in [Identity and Access Management (IAM)](https://cloud.google.com/iam/docs/reference/rest/v1/projects.serviceAccounts). */
   assignedTo?: string | undefined;
+  /** If the role is restricted to an organization unit, this contains the ID for the organization unit the exercise of this role is restricted to. */
+  orgUnitId?: string | undefined;
+  /** Output only. The type of the assignee (`USER` or `GROUP`). */
+  assigneeType?: RoleAssignmentAssigneeTypeEnum | (string & {}) | undefined;
+  /** Optional. Details regarding the expiration of this role assignment. */
+  expirationDetails?: ExpirationDetails | undefined;
+  /** The type of the API resource. This is always `admin#directory#roleAssignment`. */
+  kind?: string | undefined;
+  /** The scope in which this role is assigned. */
+  scopeType?: string | undefined;
+  /** The ID of the role that is assigned. */
+  roleId?: string | undefined;
 }
 export interface GetRolesRequest {
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1500,29 +1500,29 @@ export interface GetRolesRequest {
   roleId: string;
 }
 export interface RoleRolePrivilegesItem {
-  /** The obfuscated ID of the service this privilege is for. This value is returned with [`Privileges.list()`](https://developers.google.com/workspace/admin/directory/v1/reference/privileges/list). */
-  serviceId?: string | undefined;
   /** The name of the privilege. */
   privilegeName?: string | undefined;
+  /** The obfuscated ID of the service this privilege is for. This value is returned with [`Privileges.list()`](https://developers.google.com/workspace/admin/directory/v1/reference/privileges/list). */
+  serviceId?: string | undefined;
 }
 export type RoleRolePrivilegesItemList = Array<RoleRolePrivilegesItem>;
 export interface Role {
-  /** ETag of the resource. */
-  etag?: string | undefined;
+  /** ID of the role. */
+  roleId?: string | undefined;
   /** Returns `true` if this is a pre-defined system role. */
   isSystemRole?: boolean | undefined;
-  /** Returns `true` if the role is a super admin role. */
-  isSuperAdminRole?: boolean | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
   /** The set of privileges that are granted to this role. */
   rolePrivileges?: RoleRolePrivilegesItemList | undefined;
   /** The type of the API resource. This is always `admin#directory#role`. */
   kind?: string | undefined;
-  /** Name of the role. */
-  roleName?: string | undefined;
-  /** ID of the role. */
-  roleId?: string | undefined;
   /** A short description of the role. */
   roleDescription?: string | undefined;
+  /** Returns `true` if the role is a super admin role. */
+  isSuperAdminRole?: boolean | undefined;
+  /** Name of the role. */
+  roleName?: string | undefined;
 }
 export interface GetSchemasRequest {
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -1538,107 +1538,107 @@ export interface SchemaFieldSpecNumericIndexingSpec {
 }
 /** You can use schemas to add custom fields to user profiles. You can use these fields to store information such as the projects your users work on, their physical locations, their hire dates, or whatever else fits your business needs. For more information, see [Custom User Fields](https://developers.google.com/workspace/admin/directory/v1/guides/manage-schemas). */
 export interface SchemaFieldSpec {
-  /** Boolean specifying whether the field is indexed or not. Default: `true`. */
-  indexed?: boolean | undefined;
+  /** Specifies who can view values of this field. See [Retrieve users as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin) for more information. Note: It may take up to 24 hours for changes to this field to be reflected. */
+  readAccessType?: string | undefined;
+  /** The kind of resource this is. For schema fields this is always `admin#directory#schema#fieldspec`. */
+  kind?: string | undefined;
   /** A boolean specifying whether this is a multi-valued field or not. Default: `false`. */
   multiValued?: boolean | undefined;
   /** The unique identifier of the field (Read-only) */
   fieldId?: string | undefined;
   /** The name of the field. */
   fieldName?: string | undefined;
-  /** Display Name of the field. */
-  displayName?: string | undefined;
+  /** Boolean specifying whether the field is indexed or not. Default: `true`. */
+  indexed?: boolean | undefined;
   /** Indexing spec for a numeric field. By default, only exact match queries will be supported for numeric fields. Setting the `numericIndexingSpec` allows range queries to be supported. */
   numericIndexingSpec?: SchemaFieldSpecNumericIndexingSpec | undefined;
-  /** The type of the field. */
-  fieldType?: string | undefined;
-  /** The kind of resource this is. For schema fields this is always `admin#directory#schema#fieldspec`. */
-  kind?: string | undefined;
-  /** Specifies who can view values of this field. See [Retrieve users as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin) for more information. Note: It may take up to 24 hours for changes to this field to be reflected. */
-  readAccessType?: string | undefined;
   /** The ETag of the field. */
   etag?: string | undefined;
+  /** Display Name of the field. */
+  displayName?: string | undefined;
+  /** The type of the field. */
+  fieldType?: string | undefined;
 }
 export type SchemaFieldSpecList = Array<SchemaFieldSpec>;
 /** The type of API resource. For Schema resources, this is always `admin#directory#schema`. */
 export interface Admin_Schema {
-  /** The schema's name. Each `schema_name` must be unique within a customer. Reusing a name results in a `409: Entity already exists` error. */
-  schemaName?: string | undefined;
-  /** A list of fields in the schema. */
-  fields?: SchemaFieldSpecList | undefined;
-  /** The ETag of the resource. */
-  etag?: string | undefined;
-  /** The unique identifier of the schema (Read-only) */
-  schemaId?: string | undefined;
-  /** Display name for the schema. */
-  displayName?: string | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** The schema's name. Each `schema_name` must be unique within a customer. Reusing a name results in a `409: Entity already exists` error. */
+  schemaName?: string | undefined;
+  /** Display name for the schema. */
+  displayName?: string | undefined;
+  /** The ETag of the resource. */
+  etag?: string | undefined;
+  /** A list of fields in the schema. */
+  fields?: SchemaFieldSpecList | undefined;
+  /** The unique identifier of the schema (Read-only) */
+  schemaId?: string | undefined;
 }
 export interface GetTokensRequest {
-  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
-  userKey: string;
   /** The Client ID of the application the token is issued to. */
   clientId: string;
+  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
+  userKey: string;
 }
 /** JSON template for token resource in Directory API. */
 export interface Token {
-  /** A list of authorization scopes the application is granted. */
-  scopes?: StringList | undefined;
+  /** Whether the application is registered with Google. The value is `true` if the application has an anonymous Client ID. */
+  anonymous?: boolean | undefined;
+  /** Whether the token is issued to an installed application. The value is `true` if the application is installed to a desktop or mobile device. */
+  nativeApp?: boolean | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** The displayable name of the application the token is issued to. */
   displayText?: string | undefined;
-  /** Whether the application is registered with Google. The value is `true` if the application has an anonymous Client ID. */
-  anonymous?: boolean | undefined;
-  /** The type of the API resource. This is always `admin#directory#token`. */
-  kind?: string | undefined;
-  /** Whether the token is issued to an installed application. The value is `true` if the application is installed to a desktop or mobile device. */
-  nativeApp?: boolean | undefined;
-  /** The unique ID of the user that issued the token. */
-  userKey?: string | undefined;
   /** The Client ID of the application the token is issued to. */
   clientId?: string | undefined;
+  /** The unique ID of the user that issued the token. */
+  userKey?: string | undefined;
+  /** The type of the API resource. This is always `admin#directory#token`. */
+  kind?: string | undefined;
+  /** A list of authorization scopes the application is granted. */
+  scopes?: StringList | undefined;
 }
 export type GetUsersProjectionEnum = "basic" | "custom" | "full";
 export type GetUsersViewTypeEnum = "admin_view" | "domain_public";
 export interface GetUsersRequest {
   /** A comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when `projection=custom`. */
   customFieldMask?: string | undefined;
-  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
-  userKey: string;
   /** What subset of fields to fetch for this user. */
   projection?: GetUsersProjectionEnum | (string & {}) | undefined;
   /** Whether to fetch the administrator-only or domain-wide public view of the user. For more information, see [Retrieve a user as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin). */
   viewType?: GetUsersViewTypeEnum | (string & {}) | undefined;
+  /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
+  userKey: string;
 }
 export interface GetUsersPhotosRequest {
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
 export interface UserPhoto {
-  /** The user photo's upload data in [web-safe Base64](https://en.wikipedia.org/wiki/Base64#URL_applications) format in bytes. This means: * The slash (/) character is replaced with the underscore (_) character. * The plus sign (+) character is replaced with the hyphen (-) character. * The equals sign (=) character is replaced with the asterisk (*). * For padding, the period (.) character is used instead of the RFC-4648 baseURL definition which uses the equals sign (=) for padding. This is done to simplify URL-parsing. * Whatever the size of the photo being uploaded, the API downsizes it to 96x96 pixels. */
-  photoData?: string | undefined;
-  /** Height of the photo in pixels. */
-  height?: number | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
+  /** Width of the photo in pixels. */
+  width?: number | undefined;
+  /** Height of the photo in pixels. */
+  height?: number | undefined;
   /** The ID the API uses to uniquely identify the user. */
   id?: string | undefined;
   /** The user's primary email address. */
   primaryEmail?: string | undefined;
-  /** Width of the photo in pixels. */
-  width?: number | undefined;
-  /** The MIME type of the photo. Allowed values are `JPEG`, `PNG`, `GIF`, `BMP`, `TIFF`, and web-safe base64 encoding. */
-  mimeType?: string | undefined;
+  /** The user photo's upload data in [web-safe Base64](https://en.wikipedia.org/wiki/Base64#URL_applications) format in bytes. This means: * The slash (/) character is replaced with the underscore (_) character. * The plus sign (+) character is replaced with the hyphen (-) character. * The equals sign (=) character is replaced with the asterisk (*). * For padding, the period (.) character is used instead of the RFC-4648 baseURL definition which uses the equals sign (=) for padding. This is done to simplify URL-parsing. * Whatever the size of the photo being uploaded, the API downsizes it to 96x96 pixels. */
+  photoData?: string | undefined;
   /** The type of the API resource. For Photo resources, this is `admin#directory#user#photo`. */
   kind?: string | undefined;
+  /** The MIME type of the photo. Allowed values are `JPEG`, `PNG`, `GIF`, `BMP`, `TIFF`, and web-safe base64 encoding. */
+  mimeType?: string | undefined;
 }
 export interface HasMemberMembersRequest {
-  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
-  groupKey: string;
   /** Identifies the user member in the API request. The value can be the user's primary email address, alias, or unique ID. */
   memberKey: string;
+  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
+  groupKey: string;
 }
 /** JSON template for Has Member response in Directory API. */
 export interface MembersHasMember {
@@ -1656,11 +1656,11 @@ export interface InsertDomainsRequest extends Domains {
 export interface InsertGroupsRequest extends Group {}
 /** JSON template for Alias object in Directory API. */
 export interface Alias {
-  id?: string | undefined;
-  etag?: string | undefined;
   alias?: string | undefined;
-  primaryEmail?: string | undefined;
   kind?: string | undefined;
+  primaryEmail?: string | undefined;
+  etag?: string | undefined;
+  id?: string | undefined;
 }
 export interface InsertGroupsAliasesRequest extends Alias {
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
@@ -1679,10 +1679,10 @@ export type InsertResourcesBuildingsCoordinatesSourceEnum =
   | "RESOLVED_FROM_ADDRESS"
   | "SOURCE_UNSPECIFIED";
 export interface InsertResourcesBuildingsRequest extends Building {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** Source from which Building.coordinates are derived. */
   coordinatesSource?: InsertResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 export interface InsertResourcesCalendarsRequest extends CalendarResource {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -1755,14 +1755,14 @@ export interface ListAspsRequest {
 }
 export type AspList = Array<Asp>;
 export interface Asps {
-  /** The type of the API resource. This is always `admin#directory#aspList`. */
-  kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** A list of ASP resources. */
   items?: AspList | undefined;
+  /** The type of the API resource. This is always `admin#directory#aspList`. */
+  kind?: string | undefined;
 }
-export type ListChromeosdevicesSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export type ListChromeosdevicesOrderByEnum =
   | "annotatedLocation"
   | "annotatedUser"
@@ -1770,72 +1770,72 @@ export type ListChromeosdevicesOrderByEnum =
   | "notes"
   | "serialNumber"
   | "status";
-export type ListChromeosdevicesProjectionEnum = "BASIC" | "FULL";
+export type ListChromeosdevicesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListChromeosdevicesRequest {
-  /** Return devices from all child orgunits, as well as the specified org unit. If this is set to true, 'orgUnitPath' must be provided. */
-  includeChildOrgunits?: boolean | undefined;
-  /** Whether to return results in ascending or descending order. Must be used with the `orderBy` parameter. */
-  sortOrder?: ListChromeosdevicesSortOrderEnum | (string & {}) | undefined;
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
-  customerId: string;
-  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
-  orgUnitPath?: string | undefined;
-  /** Device property to use for sorting results. */
-  orderBy?: ListChromeosdevicesOrderByEnum | (string & {}) | undefined;
-  /** Search string in the format given at [List query operators](https://developers.google.com/workspace/admin/directory/v1/list-query-operators). */
-  query?: string | undefined;
   /** The `pageToken` query parameter is used to request the next page of query results. The follow-on request's `pageToken` query parameter is the `nextPageToken` from your previous response. */
   pageToken?: string | undefined;
-  /** Maximum number of results to return. Value should not exceed 300. */
-  maxResults?: number | undefined;
+  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
+  orgUnitPath?: string | undefined;
   /** Determines whether the response contains the full list of properties or only a subset. */
   projection?: ListChromeosdevicesProjectionEnum | (string & {}) | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
+  customerId: string;
+  /** Maximum number of results to return. Value should not exceed 300. */
+  maxResults?: number | undefined;
+  /** Device property to use for sorting results. */
+  orderBy?: ListChromeosdevicesOrderByEnum | (string & {}) | undefined;
+  /** Whether to return results in ascending or descending order. Must be used with the `orderBy` parameter. */
+  sortOrder?: ListChromeosdevicesSortOrderEnum | (string & {}) | undefined;
+  /** Search string in the format given at [List query operators](https://developers.google.com/workspace/admin/directory/v1/list-query-operators). */
+  query?: string | undefined;
+  /** Return devices from all child orgunits, as well as the specified org unit. If this is set to true, 'orgUnitPath' must be provided. */
+  includeChildOrgunits?: boolean | undefined;
 }
 export type ChromeOsDeviceList = Array<ChromeOsDevice>;
 export interface ChromeOsDevices {
-  /** ETag of the resource. */
-  etag?: string | undefined;
+  /** Kind of resource this is. */
+  kind?: string | undefined;
   /** A list of Chrome OS Device objects. */
   chromeosdevices?: ChromeOsDeviceList | undefined;
   /** Token used to access the next page of this result. To access the next page, use this token's value in the `pageToken` query string of this request. */
   nextPageToken?: string | undefined;
-  /** Kind of resource this is. */
-  kind?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface ListCustomersChromePrintersRequest {
-  /** A page token, received from a previous call. */
-  pageToken?: string | undefined;
+  /** Search query. Search syntax is shared between this api and Admin Console printers pages. */
+  filter?: string | undefined;
   /** The maximum number of objects to return. The service may return fewer than this value. */
   pageSize?: number | undefined;
   /** Required. The name of the customer who owns this collection of printers. Format: customers/{customer_id} */
   parent: string;
-  /** Search query. Search syntax is shared between this api and Admin Console printers pages. */
-  filter?: string | undefined;
   /** The order to sort results by. Must be one of display_name, description, make_and_model, or create_time. Default order is ascending, but descending order can be returned by appending "desc" to the order_by field. For instance, "description desc" will return the printers sorted by description in descending order. */
   orderBy?: string | undefined;
+  /** A page token, received from a previous call. */
+  pageToken?: string | undefined;
   /** Organization Unit that we want to list the printers for. When org_unit is not present in the request then all printers of the customer are returned (or filtered). When org_unit is present in the request then only printers available to this OU will be returned (owned or inherited). You may see if printer is owned or inherited for this OU by looking at Printer.org_unit_id. */
   orgUnitId?: string | undefined;
 }
 /** Response for listing printers. */
 export interface ListPrintersResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of printers. If `org_unit_id` was given in the request, then only printers visible for this OU will be returned. If `org_unit_id` was not given in the request, then all printers will be returned. */
   printers?: PrinterList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListCustomersChromePrintServersRequest {
-  /** If `org_unit_id` is present in the request, only print servers owned or inherited by the organizational unit (OU) are returned. If the `PrintServer` resource's `org_unit_id` matches the one in the request, the OU owns the server. If `org_unit_id` is not specified in the request, all print servers are returned or filtered against. */
-  orgUnitId?: string | undefined;
-  /** The maximum number of objects to return (default `100`, max `100`). The service might return fewer than this value. */
-  pageSize?: number | undefined;
-  /** Sort order for results. Supported values are `display_name`, `description`, or `create_time`. Default order is ascending, but descending order can be returned by appending "desc" to the `order_by` field. For instance, `orderBy=='description desc'` returns the print servers sorted by description in descending order. */
-  orderBy?: string | undefined;
   /** Required. The [unique ID](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customers) of the customer's Google Workspace account. Format: `customers/{id}` */
   parent: string;
+  /** Sort order for results. Supported values are `display_name`, `description`, or `create_time`. Default order is ascending, but descending order can be returned by appending "desc" to the `order_by` field. For instance, `orderBy=='description desc'` returns the print servers sorted by description in descending order. */
+  orderBy?: string | undefined;
   /** Search query in [Common Expression Language syntax](https://github.com/google/cel-spec). Supported filters are `display_name`, `description`, and `uri`. Example: `printServer.displayName=='marketing-queue'`. */
   filter?: string | undefined;
+  /** The maximum number of objects to return (default `100`, max `100`). The service might return fewer than this value. */
+  pageSize?: number | undefined;
   /** A generated token to paginate results (the `next_page_token` from a previous call). */
   pageToken?: string | undefined;
+  /** If `org_unit_id` is present in the request, only print servers owned or inherited by the organizational unit (OU) are returned. If the `PrintServer` resource's `org_unit_id` matches the one in the request, the OU owns the server. If `org_unit_id` is not specified in the request, all print servers are returned or filtered against. */
+  orgUnitId?: string | undefined;
 }
 export interface ListPrintServersResponse {
   /** A token that can be sent as `page_token` in a request to retrieve the next page. If this field is omitted, there are no subsequent pages. */
@@ -1850,10 +1850,10 @@ export interface ListDomainAliasesRequest {
   customer: string;
 }
 export interface DomainAliases {
-  /** Kind of resource this is. */
-  kind?: string | undefined;
   /** A list of domain alias objects. */
   domainAliases?: DomainAliasList | undefined;
+  /** Kind of resource this is. */
+  kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
 }
@@ -1870,36 +1870,36 @@ export interface Domains2 {
   /** ETag of the resource. */
   etag?: string | undefined;
 }
-export type ListGroupsOrderByEnum = "email";
 export type ListGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListGroupsOrderByEnum = "email";
 export interface ListGroupsRequest {
-  /** Token to specify next page in the list */
-  pageToken?: string | undefined;
-  /** Column to use for sorting results */
-  orderBy?: ListGroupsOrderByEnum | (string & {}) | undefined;
   /** Whether to return results in ascending or descending order. Only of use when orderBy is also used */
   sortOrder?: ListGroupsSortOrderEnum | (string & {}) | undefined;
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
   customer?: string | undefined;
   /** The domain name. Use this field to get groups from only one domain. To return all domains for a customer account, use the `customer` query parameter instead. */
   domain?: string | undefined;
+  /** Token to specify next page in the list */
+  pageToken?: string | undefined;
+  /** Column to use for sorting results */
+  orderBy?: ListGroupsOrderByEnum | (string & {}) | undefined;
+  /** Email or immutable ID of the user if only those groups are to be listed, the given user is a member of. If it's an ID, it should match with the ID of the user object. Cannot be used with the `customer` parameter. */
+  userKey?: string | undefined;
   /** Query string search. Contains one or more search clauses, each with a field, operator, and value. For complete documentation, go to [Search for groups](https://developers.google.com/workspace/admin/directory/v1/guides/search-groups). */
   query?: string | undefined;
   /** Maximum number of results to return. Max allowed value is 200. */
   maxResults?: number | undefined;
-  /** Email or immutable ID of the user if only those groups are to be listed, the given user is a member of. If it's an ID, it should match with the ID of the user object. Cannot be used with the `customer` parameter. */
-  userKey?: string | undefined;
 }
 export type GroupList = Array<Group>;
 export interface Groups {
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** A list of group objects. */
-  groups?: GroupList | undefined;
-  /** Token used to access next page of this result. */
-  nextPageToken?: string | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** Token used to access next page of this result. */
+  nextPageToken?: string | undefined;
+  /** A list of group objects. */
+  groups?: GroupList | undefined;
 }
 export interface ListGroupsAliasesRequest {
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
@@ -1915,27 +1915,26 @@ export interface Aliases {
 export interface ListMembersRequest {
   /** Maximum number of results to return. Max allowed value is 200. */
   maxResults?: number | undefined;
+  /** Token to specify next page in the list. */
+  pageToken?: string | undefined;
   /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
   groupKey: string;
   /** Whether to list indirect memberships. Default: false. */
   includeDerivedMembership?: boolean | undefined;
-  /** Token to specify next page in the list. */
-  pageToken?: string | undefined;
   /** The `roles` query parameter allows you to retrieve group members by role. Allowed values are `OWNER`, `MANAGER`, and `MEMBER`. */
   roles?: string | undefined;
 }
 export type MemberList = Array<Member>;
 export interface Members {
-  /** Token used to access next page of this result. */
-  nextPageToken?: string | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** Token used to access next page of this result. */
+  nextPageToken?: string | undefined;
   /** A list of member objects. */
   members?: MemberList | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
 }
-export type ListMobiledevicesProjectionEnum = "BASIC" | "FULL";
 export type ListMobiledevicesOrderByEnum =
   | "deviceId"
   | "email"
@@ -1945,70 +1944,71 @@ export type ListMobiledevicesOrderByEnum =
   | "os"
   | "status"
   | "type";
+export type ListMobiledevicesProjectionEnum = "BASIC" | "FULL";
 export type ListMobiledevicesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListMobiledevicesRequest {
-  /** Search string in the format given at https://developers.google.com/workspace/admin/directory/v1/search-operators */
-  query?: string | undefined;
+  /** Device property to use for sorting results. */
+  orderBy?: ListMobiledevicesOrderByEnum | (string & {}) | undefined;
+  /** Token to specify next page in the list */
+  pageToken?: string | undefined;
   /** Maximum number of results to return. Max allowed value is 100. */
   maxResults?: number | undefined;
   /** Restrict information returned to a set of selected fields. */
   projection?: ListMobiledevicesProjectionEnum | (string & {}) | undefined;
-  /** Token to specify next page in the list */
-  pageToken?: string | undefined;
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
-  customerId: string;
-  /** Device property to use for sorting results. */
-  orderBy?: ListMobiledevicesOrderByEnum | (string & {}) | undefined;
   /** Whether to return results in ascending or descending order. Must be used with the `orderBy` parameter. */
   sortOrder?: ListMobiledevicesSortOrderEnum | (string & {}) | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
+  customerId: string;
+  /** Search string in the format given at https://developers.google.com/workspace/admin/directory/v1/search-operators */
+  query?: string | undefined;
 }
 export type MobileDeviceList = Array<MobileDevice>;
 export interface MobileDevices {
+  /** Token used to access next page of this result. */
+  nextPageToken?: string | undefined;
   /** A list of Mobile Device objects. */
   mobiledevices?: MobileDeviceList | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
-  /** Token used to access next page of this result. */
-  nextPageToken?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
 }
 export type ListOrgunitsTypeEnum = "all" | "children" | "allIncludingParent";
 export interface ListOrgunitsRequest {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
-  customerId: string;
-  /** The full path to the organizational unit or its unique ID. Returns the children of the specified organizational unit. */
-  orgUnitPath?: string | undefined;
   /** Whether to return all sub-organizations or just immediate children. */
   type?: ListOrgunitsTypeEnum | (string & {}) | undefined;
+  /** The full path to the organizational unit or its unique ID. Returns the children of the specified organizational unit. */
+  orgUnitPath?: string | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
+  customerId: string;
 }
 export type OrgUnitList = Array<OrgUnit>;
 export interface OrgUnits {
-  /** ETag of the resource. */
-  etag?: string | undefined;
   /** A list of organizational unit objects. */
   organizationUnits?: OrgUnitList | undefined;
   /** The type of the API resource. For Org Unit resources, the type is `admin#directory#orgUnits`. */
   kind?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface ListPrinterModelsCustomersChromePrintersRequest {
-  /** Required. The name of the customer who owns this collection of printers. Format: customers/{customer_id} */
-  parent: string;
-  /** Filer to list only models by a given manufacturer in format: "manufacturer:Brother". Search syntax is shared between this api and Admin Console printers pages. */
-  filter?: string | undefined;
-  /** The maximum number of objects to return. The service may return fewer than this value. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous call. */
   pageToken?: string | undefined;
+  /** Required. The name of the customer who owns this collection of printers. Format: customers/{customer_id} */
+  parent: string;
+  /** The maximum number of objects to return. The service may return fewer than this value. */
+  pageSize?: number | undefined;
+  /** Filer to list only models by a given manufacturer in format: "manufacturer:Brother". Search syntax is shared between this api and Admin Console printers pages. */
+  filter?: string | undefined;
 }
 /** Printer manufacturer and model */
 export interface PrinterModel {
-  /** Display name. eq. "Brother MFC-8840D" */
-  displayName?: string | undefined;
-  /** Manufacturer. eq. "Brother" */
-  manufacturer?: string | undefined;
   /** Make and model as represented in "make_and_model" field in Printer object. eq. "brother mfc-8840d" */
   makeAndModel?: string | undefined;
+  /** Manufacturer. eq. "Brother" */
+  manufacturer?: string | undefined;
+  /** Display name. eq. "Brother MFC-8840D" */
+  displayName?: string | undefined;
 }
 export type PrinterModelList = Array<PrinterModel>;
 /** Response for listing allowed printer models. */
@@ -2025,18 +2025,18 @@ export interface ListPrivilegesRequest {
 export interface Privilege {
   /** The obfuscated ID of the service this privilege is for. This value is returned with [`Privileges.list()`](https://developers.google.com/workspace/admin/directory/v1/reference/privileges/list). */
   serviceId?: string | undefined;
-  /** The name of the privilege. */
-  privilegeName?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** The type of the API resource. This is always `admin#directory#privilege`. */
-  kind?: string | undefined;
-  /** A list of child privileges. Privileges for a service form a tree. Each privilege can have a list of child privileges; this list is empty for a leaf privilege. */
-  childPrivileges?: PrivilegeList | undefined;
   /** The name of the service this privilege is for. */
   serviceName?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** A list of child privileges. Privileges for a service form a tree. Each privilege can have a list of child privileges; this list is empty for a leaf privilege. */
+  childPrivileges?: PrivilegeList | undefined;
   /** If the privilege can be restricted to an organization unit. */
   isOuScopable?: boolean | undefined;
+  /** The name of the privilege. */
+  privilegeName?: string | undefined;
+  /** The type of the API resource. This is always `admin#directory#privilege`. */
+  kind?: string | undefined;
 }
 export type PrivilegeList = Array<Privilege>;
 export interface Privileges {
@@ -2048,56 +2048,56 @@ export interface Privileges {
   kind?: string | undefined;
 }
 export interface ListResourcesBuildingsRequest {
+  /** Token to specify the next page in the list. */
+  pageToken?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** Token to specify the next page in the list. */
-  pageToken?: string | undefined;
 }
 export type BuildingList = Array<Building>;
 /** Public API: Resources.buildings */
 export interface Buildings {
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
+  nextPageToken?: string | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
   /** The Buildings in this page of results. */
   buildings?: BuildingList | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
-  nextPageToken?: string | undefined;
 }
 export interface ListResourcesCalendarsRequest {
-  /** Token to specify the next page in the list. */
-  pageToken?: string | undefined;
-  /** String query used to filter results. Contains one or more search clauses, each with a field, operator, and value. A field can be any of supported fields and operators can be any of supported operations. Operators include '=' for exact match, '!=' for mismatch and ':' for prefix match or HAS match where applicable. For prefix match, the value should always be followed by a *. Logical operators NOT and AND are supported (in this order of precedence). Supported fields include `generatedResourceName`, `name`, `buildingId`, `floor_name`, `capacity`, `featureInstances.feature.name`, `resourceEmail`, `resourceCategory`. For example `buildingId=US-NYC-9TH AND featureInstances.feature.name:Phone`. */
-  query?: string | undefined;
-  /** Field(s) to sort results by in either ascending or descending order. Supported fields include `resourceId`, `resourceName`, `capacity`, `buildingId`, and `floorName`. If no order is specified, defaults to ascending. Should be of the form "field [asc|desc], field [asc|desc], ...". For example `buildingId, capacity desc` would return results sorted first by `buildingId` in ascending order then by `capacity` in descending order. */
-  orderBy?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Field(s) to sort results by in either ascending or descending order. Supported fields include `resourceId`, `resourceName`, `capacity`, `buildingId`, and `floorName`. If no order is specified, defaults to ascending. Should be of the form "field [asc|desc], field [asc|desc], ...". For example `buildingId, capacity desc` would return results sorted first by `buildingId` in ascending order then by `capacity` in descending order. */
+  orderBy?: string | undefined;
+  /** String query used to filter results. Contains one or more search clauses, each with a field, operator, and value. A field can be any of supported fields and operators can be any of supported operations. Operators include '=' for exact match, '!=' for mismatch and ':' for prefix match or HAS match where applicable. For prefix match, the value should always be followed by a *. Logical operators NOT and AND are supported (in this order of precedence). Supported fields include `generatedResourceName`, `name`, `buildingId`, `floor_name`, `capacity`, `featureInstances.feature.name`, `resourceEmail`, `resourceCategory`. For example `buildingId=US-NYC-9TH AND featureInstances.feature.name:Phone`. */
+  query?: string | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
+  /** Token to specify the next page in the list. */
+  pageToken?: string | undefined;
 }
 export type CalendarResourceList = Array<CalendarResource>;
 /** Public API: Resources.calendars */
 export interface CalendarResources {
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** The CalendarResources in this page of results. */
-  items: CalendarResourceList;
   /** Identifies this as a collection of CalendarResources. This is always `admin#directory#resources#calendars#calendarResourcesList`. */
   kind?: string | undefined;
+  /** The CalendarResources in this page of results. */
+  items: CalendarResourceList;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface ListResourcesFeaturesRequest {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
-  /** Token to specify the next page in the list. */
-  pageToken?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Token to specify the next page in the list. */
+  pageToken?: string | undefined;
 }
 export type FeatureList = Array<Feature>;
 /** Public API: Resources.features */
@@ -2106,24 +2106,24 @@ export interface Features {
   etag?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
-  /** The Features in this page of results. */
-  features?: FeatureList | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** The Features in this page of results. */
+  features?: FeatureList | undefined;
 }
 export interface ListRoleAssignmentsRequest {
-  /** When set to `true`, fetches indirect role assignments (i.e. role assignment via a group) as well as direct ones. Defaults to `false`. You must specify `user_key` or the indirect role assignments will not be included. */
-  includeIndirectRoleAssignments?: boolean | undefined;
-  /** The primary email address, alias email address, or unique user or group ID. If included in the request, returns role assignments only for this user or group. */
-  userKey?: string | undefined;
-  /** Immutable ID of a role. If included in the request, returns only role assignments containing this role ID. */
-  roleId?: string | undefined;
-  /** Token to specify the next page in the list. */
-  pageToken?: string | undefined;
-  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
-  customer: string;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Immutable ID of a role. If included in the request, returns only role assignments containing this role ID. */
+  roleId?: string | undefined;
+  /** The primary email address, alias email address, or unique user or group ID. If included in the request, returns role assignments only for this user or group. */
+  userKey?: string | undefined;
+  /** Token to specify the next page in the list. */
+  pageToken?: string | undefined;
+  /** When set to `true`, fetches indirect role assignments (i.e. role assignment via a group) as well as direct ones. Defaults to `false`. You must specify `user_key` or the indirect role assignments will not be included. */
+  includeIndirectRoleAssignments?: boolean | undefined;
+  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
+  customer: string;
 }
 export type RoleAssignmentList = Array<RoleAssignment>;
 export interface RoleAssignments {
@@ -2136,22 +2136,22 @@ export interface RoleAssignments {
   kind?: string | undefined;
 }
 export interface ListRolesRequest {
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
-  customer: string;
   /** Token to specify the next page in the list. */
   pageToken?: string | undefined;
+  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
+  customer: string;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export type RoleList = Array<Role>;
 export interface Roles {
   nextPageToken?: string | undefined;
+  /** The type of the API resource. This is always `admin#directory#roles`. */
+  kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** A list of Role resources. */
   items: RoleList;
-  /** The type of the API resource. This is always `admin#directory#roles`. */
-  kind?: string | undefined;
 }
 export interface ListSchemasRequest {
   /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all groups for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
@@ -2160,12 +2160,12 @@ export interface ListSchemasRequest {
 export type Admin_SchemaList = Array<Admin_Schema>;
 /** JSON response template for List Schema operation in Directory API. */
 export interface Schemas {
+  /** Kind of resource this is. */
+  kind?: string | undefined;
   /** A list of UserSchema objects. */
   schemas?: Admin_SchemaList | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
-  /** Kind of resource this is. */
-  kind?: string | undefined;
 }
 export interface ListTokensRequest {
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
@@ -2174,56 +2174,56 @@ export interface ListTokensRequest {
 export type TokenList = Array<Token>;
 /** JSON response template for List tokens operation in Directory API. */
 export interface Tokens {
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** A list of Token resources. */
-  items?: TokenList | undefined;
   /** The type of the API resource. This is always `admin#directory#tokenList`. */
   kind?: string | undefined;
+  /** A list of Token resources. */
+  items?: TokenList | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
-export type ListUsersSortOrderEnum = "ASCENDING" | "DESCENDING";
-export type ListUsersViewTypeEnum = "admin_view" | "domain_public";
 export type ListUsersProjectionEnum = "basic" | "custom" | "full";
 export type ListUsersEventEnum = "add" | "delete" | "makeAdmin" | "undelete" | "update";
+export type ListUsersSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListUsersViewTypeEnum = "admin_view" | "domain_public";
 export type ListUsersOrderByEnum = "email" | "familyName" | "givenName";
 export interface ListUsersRequest {
-  /** The domain name. Use this field to get users from only one domain. To return all domains for a customer account, use the `customer` query parameter instead. Either the `customer` or the `domain` parameter must be provided. */
-  domain?: string | undefined;
-  /** Whether to return results in ascending or descending order, ignoring case. */
-  sortOrder?: ListUsersSortOrderEnum | (string & {}) | undefined;
-  /** Whether to fetch the administrator-only or domain-wide public view of the user. For more information, see [Retrieve a user as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin). */
-  viewType?: ListUsersViewTypeEnum | (string & {}) | undefined;
-  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all users for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
-  customer?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Token to specify next page in the list. The page token is only valid for three days. */
+  pageToken?: string | undefined;
   /** What subset of fields to fetch for this user. */
   projection?: ListUsersProjectionEnum | (string & {}) | undefined;
   /** Event on which subscription is intended (if subscribing) */
   event?: ListUsersEventEnum | (string & {}) | undefined;
-  /** Token to specify next page in the list. The page token is only valid for three days. */
-  pageToken?: string | undefined;
   /** Query string for searching user fields. For more information on constructing user queries, see [Search for Users](https://developers.google.com/workspace/admin/directory/v1/guides/search-users). */
   query?: string | undefined;
-  /** Property to use for sorting results. */
-  orderBy?: ListUsersOrderByEnum | (string & {}) | undefined;
-  /** A comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when `projection=custom`. */
-  customFieldMask?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
   /** If set to `true`, retrieves the list of deleted users. (Default: `false`) */
   showDeleted?: string | undefined;
+  /** A comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when `projection=custom`. */
+  customFieldMask?: string | undefined;
+  /** Whether to return results in ascending or descending order, ignoring case. */
+  sortOrder?: ListUsersSortOrderEnum | (string & {}) | undefined;
+  /** Whether to fetch the administrator-only or domain-wide public view of the user. For more information, see [Retrieve a user as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin). */
+  viewType?: ListUsersViewTypeEnum | (string & {}) | undefined;
+  /** Property to use for sorting results. */
+  orderBy?: ListUsersOrderByEnum | (string & {}) | undefined;
+  /** The domain name. Use this field to get users from only one domain. To return all domains for a customer account, use the `customer` query parameter instead. Either the `customer` or the `domain` parameter must be provided. */
+  domain?: string | undefined;
+  /** The unique ID for the customer's Google Workspace account. In case of a multi-domain account, to fetch all users for a customer, use this field instead of `domain`. You can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users](https://developers.google.com/workspace/admin/directory/v1/reference/users) resource. You must provide either the `customer` or the `domain` parameter. */
+  customer?: string | undefined;
 }
 export type UserList = Array<User>;
 export interface Users {
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Event that triggered this response (only used in case of Push Response) */
-  trigger_event?: string | undefined;
-  /** A list of user objects. */
-  users?: UserList | undefined;
   /** Token used to access next page of this result. The page token is only valid for three days. */
   nextPageToken?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** A list of user objects. */
+  users?: UserList | undefined;
   /** Kind of resource this is. */
   kind?: string | undefined;
+  /** Event that triggered this response (only used in case of Push Response) */
+  trigger_event?: string | undefined;
 }
 export type ListUsersAliasesEventEnum = "add" | "delete";
 export interface ListUsersAliasesRequest {
@@ -2250,12 +2250,12 @@ export interface VerificationCode {
 export type VerificationCodeList = Array<VerificationCode>;
 /** JSON response template for list verification codes operation in Directory API. */
 export interface VerificationCodes {
-  /** The type of the resource. This is always `admin#directory#verificationCodesList`. */
-  kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** A list of verification code resources. */
   items?: VerificationCodeList | undefined;
+  /** The type of the resource. This is always `admin#directory#verificationCodesList`. */
+  kind?: string | undefined;
 }
 export interface UserMakeAdmin {
   /** Indicates the administrator status of the user. */
@@ -2271,18 +2271,18 @@ export interface ChromeOsMoveDevicesToOu {
   deviceIds?: StringList | undefined;
 }
 export interface MoveDevicesToOuChromeosdevicesRequest extends ChromeOsMoveDevicesToOu {
-  /** Full path of the target organizational unit or its ID */
-  orgUnitPath: string;
   /** Immutable. ID of the Google Workspace account */
   customerId: string;
+  /** Full path of the target organizational unit or its ID */
+  orgUnitPath: string;
 }
 export interface MoveDevicesToOuChromeosdevicesResponse {}
 export type PatchChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface PatchChromeosdevicesRequest extends Omit<ChromeOsDevice, "deviceId"> {
-  /** Determines whether the response contains the full list of properties or only a subset. */
-  projection?: PatchChromeosdevicesProjectionEnum | (string & {}) | undefined;
   /** The unique ID of the device. The `deviceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/v1/reference/chromeosdevices/list) method. */
   deviceId: string;
+  /** Determines whether the response contains the full list of properties or only a subset. */
+  projection?: PatchChromeosdevicesProjectionEnum | (string & {}) | undefined;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
 }
@@ -2291,10 +2291,10 @@ export interface PatchCustomersRequest extends Customer {
   customerKey: string;
 }
 export interface PatchCustomersChromePrintersRequest extends Omit<Printer, "name"> {
-  /** The list of fields to be updated. Note, some of the fields are read only and cannot be updated. Values for not specified fields will be patched. */
-  updateMask?: string | undefined;
   /** The list of fields to be cleared. Note, some of the fields are read only and cannot be updated. Values for not specified fields will be patched. */
   clearMask?: string | undefined;
+  /** The list of fields to be updated. Note, some of the fields are read only and cannot be updated. Values for not specified fields will be patched. */
+  updateMask?: string | undefined;
   /** Identifier. The resource name of the Printer object, in the format customers/{customer-id}/printers/{printer-id} (During printer creation leave empty) */
   name: string;
 }
@@ -2309,34 +2309,34 @@ export interface PatchGroupsRequest extends Group {
   groupKey: string;
 }
 export interface PatchMembersRequest extends Member {
-  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
-  groupKey: string;
   /** Identifies the group member in the API request. A group member can be a user or another group. The value can be the member's (group or user) primary email address, alias, or unique ID. */
   memberKey: string;
+  /** Identifies the group in the API request. The value can be the group's email address, group alias, or the unique group ID. */
+  groupKey: string;
 }
 export interface PatchOrgunitsRequest extends Omit<OrgUnit, "orgUnitPath"> {
-  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
-  orgUnitPath: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
+  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
+  orgUnitPath: string;
 }
 export type PatchResourcesBuildingsCoordinatesSourceEnum =
   | "CLIENT_SPECIFIED"
   | "RESOLVED_FROM_ADDRESS"
   | "SOURCE_UNSPECIFIED";
 export interface PatchResourcesBuildingsRequest extends Omit<Building, "buildingId"> {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The id of the building to update. */
   buildingId: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
   /** Source from which Building.coordinates are derived. */
   coordinatesSource?: PatchResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
 }
 export interface PatchResourcesCalendarsRequest extends CalendarResource {
-  /** The unique ID of the calendar resource to update. */
-  calendarResourceId: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
+  /** The unique ID of the calendar resource to update. */
+  calendarResourceId: string;
 }
 export interface PatchResourcesFeaturesRequest extends Feature {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -2369,10 +2369,10 @@ export interface FeatureRename {
   newName?: string | undefined;
 }
 export interface RenameResourcesFeaturesRequest extends FeatureRename {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
-  customer: string;
   /** The unique ID of the feature to rename. */
   oldName: string;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
+  customer: string;
 }
 export interface RenameResourcesFeaturesResponse {}
 export interface SignOutUsersRequest {
@@ -2383,22 +2383,22 @@ export interface SignOutUsersResponse {}
 export type StringMap = { [key: string]: string | undefined };
 /** An notification channel used to watch for resource changes. */
 export interface Channel {
-  /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
-  token?: string | Redacted.Redacted<string> | undefined;
   /** A UUID or similar unique string that identifies this channel. */
   id?: string | undefined;
   /** The type of delivery mechanism used for this channel. */
   type?: string | undefined;
-  /** A Boolean value to indicate whether payload is wanted. Optional. */
-  payload?: boolean | undefined;
-  /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
-  expiration?: string | undefined;
-  /** A version-specific identifier for the watched resource. */
-  resourceUri?: string | undefined;
   /** Identifies this as a notification channel used to watch for changes to a resource, which is `api#channel`. */
   kind?: string | undefined;
   /** The address where notifications are delivered for this channel. */
   address?: string | undefined;
+  /** A version-specific identifier for the watched resource. */
+  resourceUri?: string | undefined;
+  /** A Boolean value to indicate whether payload is wanted. Optional. */
+  payload?: boolean | undefined;
+  /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
+  expiration?: string | undefined;
+  /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
+  token?: string | Redacted.Redacted<string> | undefined;
   /** An opaque ID that identifies the resource being watched on this channel. Stable across different API versions. */
   resourceId?: string | undefined;
   /** Additional parameters controlling delivery channel behavior. Optional. For example, `params.ttl` specifies the time-to-live in seconds for the notification channel, where the default is 2 hours and the maximum TTL is 2 days. */
@@ -2422,10 +2422,10 @@ export interface UndeleteUsersRequest extends UserUndelete {
 export interface UndeleteUsersResponse {}
 export type UpdateChromeosdevicesProjectionEnum = "BASIC" | "FULL";
 export interface UpdateChromeosdevicesRequest extends Omit<ChromeOsDevice, "deviceId"> {
-  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
-  customerId: string;
   /** Determines whether the response contains the full list of properties or only a subset. */
   projection?: UpdateChromeosdevicesProjectionEnum | (string & {}) | undefined;
+  /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
+  customerId: string;
   /** The unique ID of the device. The `deviceId`s are returned in the response from the [chromeosdevices.list](https://developers.google.com/workspace/admin/v1/reference/chromeosdevices/list) method. */
   deviceId: string;
 }
@@ -2444,10 +2444,10 @@ export interface UpdateMembersRequest extends Member {
   memberKey: string;
 }
 export interface UpdateOrgunitsRequest extends Omit<OrgUnit, "orgUnitPath"> {
-  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
-  orgUnitPath: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's `customerId`. The `customerId` is also returned as part of the [Users resource](https://developers.google.com/workspace/admin/directory/v1/reference/users). */
   customerId: string;
+  /** The full path of the organizational unit (minus the leading `/`) or its unique ID. */
+  orgUnitPath: string;
 }
 export type UpdateResourcesBuildingsCoordinatesSourceEnum =
   | "CLIENT_SPECIFIED"
@@ -2456,10 +2456,10 @@ export type UpdateResourcesBuildingsCoordinatesSourceEnum =
 export interface UpdateResourcesBuildingsRequest extends Omit<Building, "buildingId"> {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
-  /** The id of the building to update. */
-  buildingId: string;
   /** Source from which Building.coordinates are derived. */
   coordinatesSource?: UpdateResourcesBuildingsCoordinatesSourceEnum | (string & {}) | undefined;
+  /** The id of the building to update. */
+  buildingId: string;
 }
 export interface UpdateResourcesCalendarsRequest extends CalendarResource {
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
@@ -2468,22 +2468,22 @@ export interface UpdateResourcesCalendarsRequest extends CalendarResource {
   calendarResourceId: string;
 }
 export interface UpdateResourcesFeaturesRequest extends Feature {
-  /** The unique ID of the feature to update. */
-  featureKey: string;
   /** The unique ID for the customer's Google Workspace account. As an account administrator, you can also use the `my_customer` alias to represent your account's customer ID. */
   customer: string;
+  /** The unique ID of the feature to update. */
+  featureKey: string;
 }
 export interface UpdateRolesRequest extends Omit<Role, "roleId"> {
-  /** Immutable ID of the Google Workspace account. */
-  customer: string;
   /** Immutable ID of the role. */
   roleId: string;
+  /** Immutable ID of the Google Workspace account. */
+  customer: string;
 }
 export interface UpdateSchemasRequest extends Admin_Schema {
-  /** Name or immutable ID of the schema. */
-  schemaKey: string;
   /** Immutable ID of the Google Workspace account. */
   customerId: string;
+  /** Name or immutable ID of the schema. */
+  schemaKey: string;
 }
 export interface UpdateUsersRequest extends User {
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
@@ -2493,36 +2493,36 @@ export interface UpdateUsersPhotosRequest extends UserPhoto {
   /** Identifies the user in the API request. The value can be the user's primary email address, alias email address, or unique user ID. */
   userKey: string;
 }
-export type WatchUsersOrderByEnum = "email" | "familyName" | "givenName";
 export type WatchUsersEventEnum = "add" | "delete" | "makeAdmin" | "undelete" | "update";
-export type WatchUsersProjectionEnum = "basic" | "custom" | "full";
 export type WatchUsersSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type WatchUsersViewTypeEnum = "admin_view" | "domain_public";
+export type WatchUsersProjectionEnum = "basic" | "custom" | "full";
+export type WatchUsersOrderByEnum = "email" | "familyName" | "givenName";
 export interface WatchUsersRequest extends Channel {
-  /** Column to use for sorting results */
-  orderBy?: WatchUsersOrderByEnum | (string & {}) | undefined;
-  /** If set to true, retrieves the list of deleted users. (Default: false) */
-  showDeleted?: string | undefined;
-  /** Query string search. Contains one or more search clauses, each with a field, operator, and value. For complete documentation, go to [Search for users](https://developers.google.com/workspace/admin/directory/v1/guides/search-users). */
-  query?: string | undefined;
-  /** Comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when projection=custom. */
-  customFieldMask?: string | undefined;
-  /** Token to specify next page in the list */
-  pageToken?: string | undefined;
-  /** Events to watch for. */
-  event?: WatchUsersEventEnum | (string & {}) | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Events to watch for. */
+  event?: WatchUsersEventEnum | (string & {}) | undefined;
+  /** If set to true, retrieves the list of deleted users. (Default: false) */
+  showDeleted?: string | undefined;
+  /** Whether to return results in ascending or descending order. */
+  sortOrder?: WatchUsersSortOrderEnum | (string & {}) | undefined;
+  /** Comma-separated list of schema names. All fields from these schemas are fetched. This should only be set when projection=custom. */
+  customFieldMask?: string | undefined;
+  /** Whether to fetch the administrator-only or domain-wide public view of the user. For more information, see [Retrieve a user as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin). */
+  viewType?: WatchUsersViewTypeEnum | (string & {}) | undefined;
   /** What subset of fields to fetch for this user. */
   projection?: WatchUsersProjectionEnum | (string & {}) | undefined;
   /** Immutable ID of the Google Workspace account. In case of multi-domain, to fetch all users for a customer, fill this field instead of domain. */
   customer?: string | undefined;
-  /** Whether to return results in ascending or descending order. */
-  sortOrder?: WatchUsersSortOrderEnum | (string & {}) | undefined;
-  /** Whether to fetch the administrator-only or domain-wide public view of the user. For more information, see [Retrieve a user as a non-administrator](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#retrieve_users_non_admin). */
-  viewType?: WatchUsersViewTypeEnum | (string & {}) | undefined;
+  /** Column to use for sorting results */
+  orderBy?: WatchUsersOrderByEnum | (string & {}) | undefined;
   /** Name of the domain. Fill this field to get users from only this domain. To return all users in a multi-domain fill customer field instead." */
   domain?: string | undefined;
+  /** Query string search. Contains one or more search clauses, each with a field, operator, and value. For complete documentation, go to [Search for users](https://developers.google.com/workspace/admin/directory/v1/guides/search-users). */
+  query?: string | undefined;
+  /** Token to specify next page in the list */
+  pageToken?: string | undefined;
 }
 export type WatchUsersAliasesEventEnum = "add" | "delete";
 export interface WatchUsersAliasesRequest extends Channel {
@@ -5292,8 +5292,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          printServerIds: S.optional(__S(3456, __c108, 0)),
           failedPrintServers: S.optional(__S(4321, __c135, 1)),
+          printServerIds: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "BatchDeletePrintServersResponse" });
   }
@@ -5324,8 +5324,8 @@ function __c2(j: number): any {
         S.Extend(
           __S(3938, __c123, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             clearMask: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5384,8 +5384,8 @@ function __c5(j: number): any {
         S.Extend(
           __S(2560, __c80, 0),
           S.Struct({
-            groupKey: S.String.pipe(T.Label()),
             memberKey: S.String.pipe(T.Label()),
+            groupKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5404,8 +5404,8 @@ function __c6(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
-            orgUnitPath: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
+            orgUnitPath: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5424,8 +5424,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(2754, __c86, 2),
           S.Struct({
-            customer: S.String.pipe(T.Label()),
             buildingId: S.String.pipe(T.Label()),
+            customer: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -5445,8 +5445,8 @@ function __c8(j: number): any {
         S.Extend(
           __S(2816, __c88, 0),
           S.Struct({
-            calendarResourceId: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
+            calendarResourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5505,8 +5505,8 @@ function __c11(j: number): any {
         S.Struct({
           customerId: S.String.pipe(T.Label()),
           includeChildOrgunits: S.optional(S.Boolean.pipe(T.Query())),
-          orgUnitPath: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orgUnitPath: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5594,8 +5594,8 @@ function __c15(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
-            customer: S.String.pipe(T.Label()),
             oldName: S.String.pipe(T.Label()),
+            customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5644,14 +5644,14 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           id: S.optional(S.String),
           type: S.optional(S.String),
-          payload: S.optional(S.Boolean),
-          expiration: S.optional(S.String),
-          resourceUri: S.optional(S.String),
           kind: S.optional(S.String),
           address: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+          payload: S.optional(S.Boolean),
+          expiration: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           resourceId: S.optional(S.String),
           params: S.optional(__S(576, __c18, 0)),
         }),
@@ -5706,8 +5706,8 @@ function __c21(j: number): any {
         S.Extend(
           __S(2052, __c64, 4),
           S.Struct({
-            customerId: S.String.pipe(T.Label()),
             projection: S.optional(S.String.pipe(T.Query())),
+            customerId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5804,8 +5804,8 @@ function __c26(j: number): any {
         S.Extend(
           __S(2688, __c84, 0),
           S.Struct({
-            orgUnitPath: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
+            orgUnitPath: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5825,8 +5825,8 @@ function __c27(j: number): any {
           __S(2754, __c86, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
-            buildingId: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
+            buildingId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5865,8 +5865,8 @@ function __c29(j: number): any {
         S.Extend(
           __S(2912, __c91, 0),
           S.Struct({
-            featureKey: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
+            featureKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5885,8 +5885,8 @@ function __c30(j: number): any {
         S.Extend(
           __S(3042, __c95, 2),
           S.Struct({
-            customer: S.String.pipe(T.Label()),
             roleId: S.String.pipe(T.Label()),
+            customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5905,8 +5905,8 @@ function __c31(j: number): any {
         S.Extend(
           __S(3107, __c97, 3),
           S.Struct({
-            schemaKey: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
+            schemaKey: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5982,18 +5982,18 @@ function __c35(j: number): any {
         S.Extend(
           __S(577, __c18, 1),
           S.Struct({
-            orderBy: S.optional(S.String.pipe(T.Query())),
-            showDeleted: S.optional(S.String.pipe(T.Query())),
-            query: S.optional(S.String.pipe(T.Query())),
-            customFieldMask: S.optional(S.String.pipe(T.Query())),
-            pageToken: S.optional(S.String.pipe(T.Query())),
-            event: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
+            event: S.optional(S.String.pipe(T.Query())),
+            showDeleted: S.optional(S.String.pipe(T.Query())),
+            sortOrder: S.optional(S.String.pipe(T.Query())),
+            customFieldMask: S.optional(S.String.pipe(T.Query())),
+            viewType: S.optional(S.String.pipe(T.Query())),
             projection: S.optional(S.String.pipe(T.Query())),
             customer: S.optional(S.String.pipe(T.Query())),
-            sortOrder: S.optional(S.String.pipe(T.Query())),
-            viewType: S.optional(S.String.pipe(T.Query())),
+            orderBy: S.optional(S.String.pipe(T.Query())),
             domain: S.optional(S.String.pipe(T.Query())),
+            query: S.optional(S.String.pipe(T.Query())),
+            pageToken: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6030,8 +6030,8 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryGuestEmail: S.optional(S.String),
           customer: S.optional(S.String),
+          primaryGuestEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryUsersCreateGuestRequest" });
     case 1:
@@ -6051,73 +6051,73 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          familyName: S.optional(S.String),
-          givenName: S.optional(S.String),
           fullName: S.optional(S.String),
           displayName: S.optional(S.String),
+          givenName: S.optional(S.String),
+          familyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserName" });
     case 1:
-      return S.Record(S.String, __S(3424, __c107, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           primaryGuestEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuestAccountInfo" });
+    case 2:
+      return S.Record(S.String, __S(3424, __c107, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          aliases: S.optional(__S(3456, __c108, 0)),
+          websites: S.optional(S.Unknown),
+          id: S.optional(S.String),
+          ipWhitelisted: S.optional(S.Boolean),
           isGuestUser: S.optional(S.Boolean),
-          isAdmin: S.optional(S.Boolean),
+          relations: S.optional(S.Unknown),
+          isDelegatedAdmin: S.optional(S.Boolean),
+          archivalTime: S.optional(S.String),
+          isEnrolledIn2Sv: S.optional(S.Boolean),
+          languages: S.optional(S.Unknown),
+          name: S.optional(__S(1216, __c38, 0)),
+          changePasswordAtNextLogin: S.optional(S.Boolean),
+          customerId: S.optional(S.String),
+          suspended: S.optional(S.Boolean),
+          archived: S.optional(S.Boolean),
+          suspensionReason: S.optional(S.String),
           thumbnailPhotoEtag: S.optional(S.String),
           kind: S.optional(S.String),
-          thumbnailPhotoUrl: S.optional(S.String),
-          archivalTime: S.optional(S.String),
-          emails: S.optional(S.Unknown),
-          archived: S.optional(S.Boolean),
-          suspended: S.optional(S.Boolean),
-          orgUnitPath: S.optional(S.String),
-          gender: S.optional(S.Unknown),
-          lastLoginTime: S.optional(S.String),
-          includeInGlobalAddressList: S.optional(S.Boolean),
-          suspensionReason: S.optional(S.String),
-          locations: S.optional(S.Unknown),
-          ims: S.optional(S.Unknown),
-          isEnrolledIn2Sv: S.optional(S.Boolean),
-          isEnforcedIn2Sv: S.optional(S.Boolean),
-          name: S.optional(__S(1216, __c38, 0)),
-          notes: S.optional(S.Unknown),
-          keywords: S.optional(S.Unknown),
-          phones: S.optional(S.Unknown),
-          posixAccounts: S.optional(S.Unknown),
-          changePasswordAtNextLogin: S.optional(S.Boolean),
-          addresses: S.optional(S.Unknown),
-          languages: S.optional(S.Unknown),
-          websites: S.optional(S.Unknown),
-          recoveryPhone: S.optional(S.String),
-          nonEditableAliases: S.optional(__S(3456, __c108, 0)),
-          creationTime: S.optional(S.String),
-          customerId: S.optional(S.String),
-          customSchemas: S.optional(__S(1217, __c38, 1)),
-          isMailboxSetup: S.optional(S.Boolean),
-          guestAccountInfo: S.optional(__S(1218, __c38, 2)),
-          deletionTime: S.optional(S.String),
-          sshPublicKeys: S.optional(S.Unknown),
-          suspensionTime: S.optional(S.String),
-          isDelegatedAdmin: S.optional(S.Boolean),
-          externalIds: S.optional(S.Unknown),
-          id: S.optional(S.String),
-          agreedToTerms: S.optional(S.Boolean),
-          recoveryEmail: S.optional(S.String),
           primaryEmail: S.optional(S.String),
+          sshPublicKeys: S.optional(S.Unknown),
+          aliases: S.optional(__S(3456, __c108, 0)),
           hashFunction: S.optional(S.String),
-          relations: S.optional(S.Unknown),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ims: S.optional(S.Unknown),
+          emails: S.optional(S.Unknown),
+          gender: S.optional(S.Unknown),
+          recoveryEmail: S.optional(S.String),
+          guestAccountInfo: S.optional(__S(1217, __c38, 1)),
+          addresses: S.optional(S.Unknown),
+          notes: S.optional(S.Unknown),
+          nonEditableAliases: S.optional(__S(3456, __c108, 0)),
+          agreedToTerms: S.optional(S.Boolean),
+          posixAccounts: S.optional(S.Unknown),
+          keywords: S.optional(S.Unknown),
+          includeInGlobalAddressList: S.optional(S.Boolean),
           organizations: S.optional(S.Unknown),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          externalIds: S.optional(S.Unknown),
           etag: S.optional(S.String),
-          ipWhitelisted: S.optional(S.Boolean),
+          isMailboxSetup: S.optional(S.Boolean),
+          phones: S.optional(S.Unknown),
+          lastLoginTime: S.optional(S.String),
+          creationTime: S.optional(S.String),
+          customSchemas: S.optional(__S(1218, __c38, 2)),
+          locations: S.optional(S.Unknown),
+          recoveryPhone: S.optional(S.String),
+          deletionTime: S.optional(S.String),
+          orgUnitPath: S.optional(S.String),
+          thumbnailPhotoUrl: S.optional(S.String),
+          isAdmin: S.optional(S.Boolean),
+          isEnforcedIn2Sv: S.optional(S.Boolean),
+          suspensionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -6226,8 +6226,8 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          groupKey: S.String.pipe(T.Label()),
           alias: S.String.pipe(T.Label()),
+          groupKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6260,8 +6260,8 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.String.pipe(T.Label()),
           customerId: S.String.pipe(T.Label()),
+          resourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6277,8 +6277,8 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerId: S.String.pipe(T.Label()),
           orgUnitPath: S.String.pipe(T.Label()),
+          customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6294,8 +6294,8 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           buildingId: S.String.pipe(T.Label()),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6311,8 +6311,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          calendarResourceId: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
+          calendarResourceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6328,8 +6328,8 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           featureKey: S.String.pipe(T.Label()),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6362,8 +6362,8 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           roleId: S.String.pipe(T.Label()),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6396,8 +6396,8 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userKey: S.String.pipe(T.Label()),
           clientId: S.String.pipe(T.Label()),
+          userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6495,13 +6495,13 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          userKey: S.optional(S.String),
+          creationTime: S.optional(S.String),
           codeId: S.optional(S.Number),
           kind: S.optional(S.String),
-          lastTimeUsed: S.optional(S.String),
-          userKey: S.optional(S.String),
           etag: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          lastTimeUsed: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Asp" });
   }
@@ -6529,163 +6529,165 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          downloadUrl: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          createTime: S.optional(S.String),
+          path: S.optional(S.String),
+          brightness: S.optional(S.Number),
+          maxBrightness: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ChromeOsDeviceDeviceFilesItem" });
+      ).annotate({ identifier: "BacklightInfo" });
     case 1:
       return S.Array(__S(2016, __c63, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          numConnectedDevices: S.optional(S.Number),
-          address: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BluetoothAdapterInfo" });
-    case 3:
-      return S.Array(__S(2018, __c63, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          firmwareVersion: S.optional(S.String),
-          tpmModel: S.optional(S.String),
-          vendorSpecific: S.optional(S.String),
-          specLevel: S.optional(S.String),
-          manufacturer: S.optional(S.String),
-          family: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceTpmVersionInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(S.String),
-          activeTime: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceActiveTimeRangesItem" });
-    case 6:
-      return S.Array(__S(2021, __c63, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          speedRpm: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FanInfo" });
-    case 8:
-      return S.Array(__S(2023, __c63, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          volumeId: S.optional(S.String),
-          storageFree: S.optional(S.String),
-          storageTotal: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem" });
-    case 10:
-      return S.Array(__S(2025, __c63, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          volumeInfo: S.optional(__S(2026, __c63, 10)),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItem" });
-    case 12:
-      return S.Array(__S(2027, __c63, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          temperature: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem" });
-    case 14:
-      return S.Array(__S(2029, __c63, 13));
-    case 15:
-      return S.Array(S.Number);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          cpuTemperatureInfo: S.optional(__S(2030, __c63, 14)),
-          cpuUtilizationPercentageInfo: S.optional(__S(2031, __c63, 15)),
-          reportTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItem" });
-    case 17:
-      return S.Array(__S(2032, __c63, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          maxBrightness: S.optional(S.Number),
-          brightness: S.optional(S.Number),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BacklightInfo" });
-    case 19:
-      return S.Array(__S(2034, __c63, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          systemRamFreeInfo: S.optional(__S(3456, __c108, 0)),
-          reportTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceSystemRamFreeReportsItem" });
-    case 21:
-      return S.Array(__S(2036, __c63, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
           usedBytes: S.optional(S.String),
           capacityBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "ByteUsage" });
-    case 23:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          downloadUrl: S.optional(S.String),
           type: S.optional(S.String),
-          name: S.optional(S.String),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChromeOsDeviceScreenshotFilesItem" });
-    case 24:
-      return S.Array(__S(2039, __c63, 23));
-    case 25:
+      ).annotate({ identifier: "ChromeOsDeviceRecentUsersItem" });
+    case 4:
+      return S.Array(__S(2019, __c63, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           wanIpAddress: S.optional(S.String),
           ipAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceLastKnownNetworkItem" });
-    case 26:
-      return S.Array(__S(2041, __c63, 25));
-    case 27:
+    case 6:
+      return S.Array(__S(2021, __c63, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          targetOsVersion: S.optional(S.String),
-          rebootTime: S.optional(S.String),
-          targetKioskAppVersion: S.optional(S.String),
-          updateCheckTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          storageTotal: S.optional(S.String),
+          volumeId: S.optional(S.String),
+          storageFree: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OsUpdateStatus" });
-    case 28:
+      ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem" });
+    case 8:
+      return S.Array(__S(2023, __c63, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          type: S.optional(S.String),
+          volumeInfo: S.optional(__S(2024, __c63, 8)),
         }),
-      ).annotate({ identifier: "ChromeOsDeviceRecentUsersItem" });
-    case 29:
-      return S.Array(__S(2044, __c63, 28));
-    case 30:
+      ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItem" });
+    case 10:
+      return S.Array(__S(2025, __c63, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          numConnectedDevices: S.optional(S.Number),
+          address: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BluetoothAdapterInfo" });
+    case 12:
+      return S.Array(__S(2027, __c63, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           sessionDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem" });
+    case 14:
+      return S.Array(__S(2029, __c63, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cStates: S.optional(__S(2030, __c63, 14)),
+          maxScalingFrequencyKhz: S.optional(S.Number),
+          currentScalingFrequencyKhz: S.optional(S.Number),
+          idleDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceCpuInfoItemLogicalCpusItem" });
+    case 16:
+      return S.Array(__S(2031, __c63, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          architecture: S.optional(S.String),
+          maxClockSpeedKhz: S.optional(S.Number),
+          logicalCpus: S.optional(__S(2032, __c63, 16)),
+          model: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceCpuInfoItem" });
+    case 18:
+      return S.Array(__S(2033, __c63, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          rebootTime: S.optional(S.String),
+          updateCheckTime: S.optional(S.String),
+          state: S.optional(S.String),
+          targetOsVersion: S.optional(S.String),
+          targetKioskAppVersion: S.optional(S.String),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OsUpdateStatus" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String),
+          activeTime: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceActiveTimeRangesItem" });
+    case 21:
+      return S.Array(__S(2036, __c63, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          tpmModel: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          family: S.optional(S.String),
+          vendorSpecific: S.optional(S.String),
+          firmwareVersion: S.optional(S.String),
+          specLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceTpmVersionInfo" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          temperature: S.optional(S.Number),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem" });
+    case 24:
+      return S.Array(__S(2039, __c63, 23));
+    case 25:
+      return S.Array(S.Number);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          reportTime: S.optional(S.String),
+          cpuTemperatureInfo: S.optional(__S(2040, __c63, 24)),
+          cpuUtilizationPercentageInfo: S.optional(__S(2041, __c63, 25)),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItem" });
+    case 27:
+      return S.Array(__S(2042, __c63, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          speedRpm: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FanInfo" });
+    case 29:
+      return S.Array(__S(2044, __c63, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          createTime: S.optional(S.String),
+          downloadUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceScreenshotFilesItem" });
     case 31:
       return S.Array(__S(2046, __c63, 30));
   }
@@ -6695,82 +6697,80 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxScalingFrequencyKhz: S.optional(S.Number),
-          currentScalingFrequencyKhz: S.optional(S.Number),
-          idleDuration: S.optional(S.String),
-          cStates: S.optional(__S(2047, __c63, 31)),
+          systemRamFreeInfo: S.optional(__S(3456, __c108, 0)),
+          reportTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChromeOsDeviceCpuInfoItemLogicalCpusItem" });
+      ).annotate({ identifier: "ChromeOsDeviceSystemRamFreeReportsItem" });
     case 1:
       return S.Array(__S(2048, __c64, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxClockSpeedKhz: S.optional(S.Number),
-          logicalCpus: S.optional(__S(2049, __c64, 1)),
-          model: S.optional(S.String),
-          architecture: S.optional(S.String),
+          downloadUrl: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChromeOsDeviceCpuInfoItem" });
+      ).annotate({ identifier: "ChromeOsDeviceDeviceFilesItem" });
     case 3:
       return S.Array(__S(2050, __c64, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          firmwareVersion: S.optional(S.String),
-          deviceFiles: S.optional(__S(2017, __c63, 1)),
-          bluetoothAdapterInfo: S.optional(__S(2019, __c63, 3)),
-          deviceId: S.optional(S.String),
-          annotatedLocation: S.optional(S.String),
-          deviceLicenseType: S.optional(S.String),
-          supportEndDate: S.optional(S.String),
-          deprovisionReason: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          tpmVersionInfo: S.optional(__S(2020, __c63, 4)),
-          activeTimeRanges: S.optional(__S(2022, __c63, 6)),
-          autoUpdateThrough: S.optional(S.String),
-          lastSync: S.optional(S.String),
-          lastDeprovisionTimestamp: S.optional(S.String),
-          model: S.optional(S.String),
-          chromeOsType: S.optional(S.String),
-          notes: S.optional(S.String),
-          ethernetMacAddress0: S.optional(S.String),
-          platformVersion: S.optional(S.String),
-          systemRamTotal: S.optional(S.String),
-          kind: S.optional(S.String),
-          orgUnitPath: S.optional(S.String),
-          firstEnrollmentTime: S.optional(S.String),
-          lastEnrollmentTime: S.optional(S.String),
-          fanInfo: S.optional(__S(2024, __c63, 8)),
-          meid: S.optional(S.String),
-          extendedSupportEnabled: S.optional(S.Boolean),
-          diskVolumeReports: S.optional(__S(2028, __c63, 12)),
-          dockMacAddress: S.optional(S.String),
-          extendedSupportStart: S.optional(S.String),
-          ethernetMacAddress: S.optional(S.String),
-          cpuStatusReports: S.optional(__S(2033, __c63, 17)),
-          autoUpdateExpiration: S.optional(S.String),
-          annotatedAssetId: S.optional(S.String),
-          backlightInfo: S.optional(__S(2035, __c63, 19)),
-          serialNumber: S.optional(S.String),
-          systemRamFreeReports: S.optional(__S(2037, __c63, 21)),
-          diskSpaceUsage: S.optional(__S(2038, __c63, 22)),
-          screenshotFiles: S.optional(__S(2040, __c63, 24)),
-          annotatedUser: S.optional(S.String),
-          etag: S.optional(S.String),
-          lastKnownNetwork: S.optional(__S(2042, __c63, 26)),
-          orderNumber: S.optional(S.String),
-          extendedSupportEligible: S.optional(S.Boolean),
-          status: S.optional(S.String),
-          osUpdateStatus: S.optional(__S(2043, __c63, 27)),
-          recentUsers: S.optional(__S(2045, __c63, 29)),
-          manufactureDate: S.optional(S.String),
-          cpuInfo: S.optional(__S(2051, __c64, 3)),
+          backlightInfo: S.optional(__S(2017, __c63, 1)),
           bootMode: S.optional(S.String),
-          osVersionCompliance: S.optional(S.String),
+          lastEnrollmentTime: S.optional(S.String),
+          autoUpdateExpiration: S.optional(S.String),
+          extendedSupportEnabled: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          lastDeprovisionTimestamp: S.optional(S.String),
           orgUnitId: S.optional(S.String),
           macAddress: S.optional(S.String),
+          diskSpaceUsage: S.optional(__S(2018, __c63, 2)),
+          extendedSupportEligible: S.optional(S.Boolean),
+          recentUsers: S.optional(__S(2020, __c63, 4)),
+          firstEnrollmentTime: S.optional(S.String),
+          annotatedUser: S.optional(S.String),
+          lastKnownNetwork: S.optional(__S(2022, __c63, 6)),
+          platformVersion: S.optional(S.String),
+          orgUnitPath: S.optional(S.String),
+          ethernetMacAddress0: S.optional(S.String),
+          firmwareVersion: S.optional(S.String),
+          diskVolumeReports: S.optional(__S(2026, __c63, 10)),
+          bluetoothAdapterInfo: S.optional(__S(2028, __c63, 12)),
+          manufactureDate: S.optional(S.String),
+          cpuInfo: S.optional(__S(2034, __c63, 18)),
+          dockMacAddress: S.optional(S.String),
+          osUpdateStatus: S.optional(__S(2035, __c63, 19)),
+          extendedSupportStart: S.optional(S.String),
           willAutoRenew: S.optional(S.Boolean),
+          annotatedLocation: S.optional(S.String),
+          osVersion: S.optional(S.String),
+          activeTimeRanges: S.optional(__S(2037, __c63, 21)),
+          supportEndDate: S.optional(S.String),
+          chromeOsType: S.optional(S.String),
+          ethernetMacAddress: S.optional(S.String),
+          systemRamTotal: S.optional(S.String),
+          deprovisionReason: S.optional(S.String),
+          meid: S.optional(S.String),
+          tpmVersionInfo: S.optional(__S(2038, __c63, 22)),
+          status: S.optional(S.String),
+          deviceId: S.optional(S.String),
+          notes: S.optional(S.String),
+          lastSync: S.optional(S.String),
+          orderNumber: S.optional(S.String),
+          cpuStatusReports: S.optional(__S(2043, __c63, 27)),
+          fanInfo: S.optional(__S(2045, __c63, 29)),
+          deviceLicenseType: S.optional(S.String),
+          autoUpdateThrough: S.optional(S.String),
+          screenshotFiles: S.optional(__S(2047, __c63, 31)),
+          annotatedAssetId: S.optional(S.String),
+          osVersionCompliance: S.optional(S.String),
+          systemRamFreeReports: S.optional(__S(2049, __c64, 1)),
+          etag: S.optional(S.String),
+          serialNumber: S.optional(S.String),
+          model: S.optional(S.String),
+          deviceFiles: S.optional(__S(2051, __c64, 3)),
         }),
       ).annotate({ identifier: "ChromeOsDevice" });
   }
@@ -6780,9 +6780,9 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           commandId: S.String.pipe(T.Label()),
+          customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6796,19 +6796,19 @@ function __c65(j: number): any {
         S.Struct({
           commandResultPayload: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          executeTime: S.optional(S.String),
           result: S.optional(S.String),
+          executeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryChromeosdevicesCommandResult" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          commandResult: S.optional(__S(2081, __c65, 1)),
-          type: S.optional(S.String),
           payload: S.optional(S.String),
-          commandId: S.optional(S.String),
           state: S.optional(S.String),
           commandExpireTime: S.optional(S.String),
+          commandId: S.optional(S.String),
+          commandResult: S.optional(__S(2081, __c65, 1)),
+          type: S.optional(S.String),
           issueTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryChromeosdevicesCommand" });
@@ -6835,29 +6835,29 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          addressLine3: S.optional(S.String),
+          postalCode: S.optional(S.String),
           region: S.optional(S.String),
           addressLine2: S.optional(S.String),
-          locality: S.optional(S.String),
-          postalCode: S.optional(S.String),
           countryCode: S.optional(S.String),
           contactName: S.optional(S.String),
           organizationName: S.optional(S.String),
+          locality: S.optional(S.String),
           addressLine1: S.optional(S.String),
-          addressLine3: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerPostalAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          postalAddress: S.optional(__S(2144, __c67, 0)),
-          etag: S.optional(S.String),
-          customerCreationTime: S.optional(S.String),
           kind: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-          language: S.optional(S.String),
           customerDomain: S.optional(S.String),
+          customerCreationTime: S.optional(S.String),
           alternateEmail: S.optional(S.String),
+          postalAddress: S.optional(__S(2144, __c67, 0)),
+          language: S.optional(S.String),
+          id: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Customer" });
   }
@@ -6876,8 +6876,8 @@ function __c68(j: number): any {
         S.Extend(
           __S(2176, __c68, 0),
           S.Struct({
-            resourceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
+            resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6951,12 +6951,12 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          verified: S.optional(S.Boolean),
           creationTime: S.optional(S.String),
+          kind: S.optional(S.String),
+          domainAliasName: S.optional(S.String),
           etag: S.optional(S.String),
           parentDomainName: S.optional(S.String),
-          domainAliasName: S.optional(S.String),
-          kind: S.optional(S.String),
-          verified: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DomainAlias" });
   }
@@ -6989,13 +6989,13 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          isPrimary: S.optional(S.Boolean),
-          verified: S.optional(S.Boolean),
-          domainName: S.optional(S.String),
           creationTime: S.optional(S.String),
           domainAliases: S.optional(__S(2400, __c75, 0)),
+          isPrimary: S.optional(S.Boolean),
           kind: S.optional(S.String),
+          verified: S.optional(S.Boolean),
+          domainName: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Domains" });
   }
@@ -7030,16 +7030,16 @@ function __c78(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          externalIds: S.optional(__S(2497, __c78, 1)),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          externalIds: S.optional(__S(2497, __c78, 1)),
           adminCreated: S.optional(S.Boolean),
-          aliases: S.optional(__S(3456, __c108, 0)),
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          directMembersCount: S.optional(S.String),
           nonEditableAliases: S.optional(__S(3456, __c108, 0)),
           kind: S.optional(S.String),
-          directMembersCount: S.optional(S.String),
-          description: S.optional(S.String),
-          id: S.optional(S.String),
-          etag: S.optional(S.String),
+          aliases: S.optional(__S(3456, __c108, 0)),
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "Group" });
@@ -7067,14 +7067,14 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          role: S.optional(S.String),
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          email: S.optional(S.String),
           delivery_settings: S.optional(S.String),
           etag: S.optional(S.String),
+          id: S.optional(S.String),
+          email: S.optional(S.String),
+          status: S.optional(S.String),
+          kind: S.optional(S.String),
+          role: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Member" });
   }
@@ -7102,11 +7102,11 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permission: S.optional(__S(3456, __c108, 0)),
-          packageName: S.optional(S.String),
-          versionName: S.optional(S.String),
           displayName: S.optional(S.String),
+          versionName: S.optional(S.String),
+          packageName: S.optional(S.String),
           versionCode: S.optional(S.Number),
+          permission: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "MobileDeviceApplicationsItem" });
     case 1:
@@ -7114,46 +7114,46 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adbStatus: S.optional(S.Boolean),
-          serialNumber: S.optional(S.String),
-          unknownSourcesStatus: S.optional(S.Boolean),
-          etag: S.optional(S.String),
-          brand: S.optional(S.String),
-          type: S.optional(S.String),
-          manufacturer: S.optional(S.String),
-          imei: S.optional(S.String),
-          encryptionStatus: S.optional(S.String),
-          os: S.optional(S.String),
-          privilege: S.optional(S.String),
-          supportsWorkProfile: S.optional(S.Boolean),
-          model: S.optional(S.String),
-          developerOptionsStatus: S.optional(S.Boolean),
-          hardwareId: S.optional(S.String),
-          networkOperator: S.optional(S.String),
-          releaseVersion: S.optional(S.String),
           securityPatchLevel: S.optional(S.String),
-          buildNumber: S.optional(S.String),
-          kernelVersion: S.optional(S.String),
-          hardware: S.optional(S.String),
+          brand: S.optional(S.String),
+          deviceCompromisedStatus: S.optional(S.String),
           otherAccountsInfo: S.optional(__S(3456, __c108, 0)),
-          basebandVersion: S.optional(S.String),
-          devicePasswordStatus: S.optional(S.String),
+          serialNumber: S.optional(S.String),
+          developerOptionsStatus: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          supportsWorkProfile: S.optional(S.Boolean),
           deviceId: S.optional(S.String),
           meid: S.optional(S.String),
-          wifiMacAddress: S.optional(S.String),
-          lastSync: S.optional(S.String),
-          status: S.optional(S.String),
-          firstSync: S.optional(S.String),
-          kind: S.optional(S.String),
-          defaultLanguage: S.optional(S.String),
-          bootloaderVersion: S.optional(S.String),
-          name: S.optional(__S(3456, __c108, 0)),
-          userAgent: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          applications: S.optional(__S(2625, __c82, 1)),
-          deviceCompromisedStatus: S.optional(S.String),
-          email: S.optional(__S(3456, __c108, 0)),
+          encryptionStatus: S.optional(S.String),
           managedAccountIsOnOwnerProfile: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          privilege: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          imei: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          hardwareId: S.optional(S.String),
+          buildNumber: S.optional(S.String),
+          devicePasswordStatus: S.optional(S.String),
+          adbStatus: S.optional(S.Boolean),
+          kernelVersion: S.optional(S.String),
+          bootloaderVersion: S.optional(S.String),
+          os: S.optional(S.String),
+          firstSync: S.optional(S.String),
+          lastSync: S.optional(S.String),
+          defaultLanguage: S.optional(S.String),
+          etag: S.optional(S.String),
+          unknownSourcesStatus: S.optional(S.Boolean),
+          wifiMacAddress: S.optional(S.String),
+          name: S.optional(__S(3456, __c108, 0)),
+          hardware: S.optional(S.String),
+          networkOperator: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          model: S.optional(S.String),
+          email: S.optional(__S(3456, __c108, 0)),
+          basebandVersion: S.optional(S.String),
+          releaseVersion: S.optional(S.String),
+          applications: S.optional(__S(2625, __c82, 1)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MobileDevice" });
   }
@@ -7180,15 +7180,15 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orgUnitId: S.optional(S.String),
-          blockInheritance: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          etag: S.optional(S.String),
           orgUnitPath: S.optional(S.String),
-          name: S.optional(S.String),
-          parentOrgUnitPath: S.optional(S.String),
-          parentOrgUnitId: S.optional(S.String),
+          blockInheritance: S.optional(S.Boolean),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          parentOrgUnitId: S.optional(S.String),
+          orgUnitId: S.optional(S.String),
+          parentOrgUnitPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "OrgUnit" });
   }
@@ -7198,8 +7198,8 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           buildingId: S.String.pipe(T.Label()),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7215,33 +7215,33 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          longitude: S.optional(S.Number),
-          latitude: S.optional(S.Number),
+          languageCode: S.optional(S.String),
+          administrativeArea: S.optional(S.String),
+          addressLines: S.optional(__S(3456, __c108, 0)),
+          postalCode: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          locality: S.optional(S.String),
+          sublocality: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BuildingCoordinates" });
+      ).annotate({ identifier: "BuildingAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locality: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-          addressLines: S.optional(__S(3456, __c108, 0)),
-          sublocality: S.optional(S.String),
-          languageCode: S.optional(S.String),
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "BuildingAddress" });
+      ).annotate({ identifier: "BuildingCoordinates" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          buildingName: S.optional(S.String),
-          coordinates: S.optional(__S(2752, __c86, 0)),
           etags: S.optional(S.String),
-          kind: S.optional(S.String),
-          address: S.optional(__S(2753, __c86, 1)),
-          buildingId: S.optional(S.String),
+          address: S.optional(__S(2752, __c86, 0)),
+          buildingName: S.optional(S.String),
+          coordinates: S.optional(__S(2753, __c86, 1)),
           floorNames: S.optional(__S(3456, __c108, 0)),
+          description: S.optional(S.String),
+          buildingId: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Building" });
   }
@@ -7251,8 +7251,8 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customer: S.String.pipe(T.Label()),
           calendarResourceId: S.String.pipe(T.Label()),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7268,21 +7268,21 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          floorName: S.optional(S.String),
-          userVisibleDescription: S.optional(S.String),
-          buildingId: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          kind: S.optional(S.String),
-          resourceCategory: S.optional(S.String),
-          floorSection: S.optional(S.String),
           resourceEmail: S.optional(S.String),
-          etags: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          featureInstances: S.optional(S.Unknown),
-          generatedResourceName: S.optional(S.String),
-          resourceType: S.optional(S.String),
           resourceDescription: S.optional(S.String),
+          featureInstances: S.optional(S.Unknown),
+          kind: S.optional(S.String),
+          floorSection: S.optional(S.String),
+          userVisibleDescription: S.optional(S.String),
+          floorName: S.optional(S.String),
+          buildingId: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          generatedResourceName: S.optional(S.String),
+          etags: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          resourceName: S.optional(S.String),
           capacity: S.optional(S.Number),
+          resourceCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "CalendarResource" });
   }
@@ -7300,8 +7300,8 @@ function __c89(j: number): any {
         S.Extend(
           __S(2848, __c89, 0),
           S.Struct({
-            resourceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
+            resourceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7318,8 +7318,8 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          featureKey: S.String.pipe(T.Label()),
           customer: S.String.pipe(T.Label()),
+          featureKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7335,9 +7335,9 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           etags: S.optional(S.String),
           kind: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Feature" });
   }
@@ -7370,16 +7370,16 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          condition: S.optional(S.String),
-          roleId: S.optional(S.String),
-          orgUnitId: S.optional(S.String),
-          etag: S.optional(S.String),
-          assigneeType: S.optional(S.String),
-          scopeType: S.optional(S.String),
-          expirationDetails: S.optional(__S(2976, __c93, 0)),
           roleAssignmentId: S.optional(S.String),
+          condition: S.optional(S.String),
+          etag: S.optional(S.String),
           assignedTo: S.optional(S.String),
+          orgUnitId: S.optional(S.String),
+          assigneeType: S.optional(S.String),
+          expirationDetails: S.optional(__S(2976, __c93, 0)),
+          kind: S.optional(S.String),
+          scopeType: S.optional(S.String),
+          roleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoleAssignment" });
   }
@@ -7406,8 +7406,8 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceId: S.optional(S.String),
           privilegeName: S.optional(S.String),
+          serviceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoleRolePrivilegesItem" });
     case 1:
@@ -7415,14 +7415,14 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          roleId: S.optional(S.String),
           isSystemRole: S.optional(S.Boolean),
-          isSuperAdminRole: S.optional(S.Boolean),
+          etag: S.optional(S.String),
           rolePrivileges: S.optional(__S(3041, __c95, 1)),
           kind: S.optional(S.String),
-          roleName: S.optional(S.String),
-          roleId: S.optional(S.String),
           roleDescription: S.optional(S.String),
+          isSuperAdminRole: S.optional(S.Boolean),
+          roleName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
   }
@@ -7456,16 +7456,16 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          indexed: S.optional(S.Boolean),
+          readAccessType: S.optional(S.String),
+          kind: S.optional(S.String),
           multiValued: S.optional(S.Boolean),
           fieldId: S.optional(S.String),
           fieldName: S.optional(S.String),
-          displayName: S.optional(S.String),
+          indexed: S.optional(S.Boolean),
           numericIndexingSpec: S.optional(__S(3104, __c97, 0)),
-          fieldType: S.optional(S.String),
-          kind: S.optional(S.String),
-          readAccessType: S.optional(S.String),
           etag: S.optional(S.String),
+          displayName: S.optional(S.String),
+          fieldType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchemaFieldSpec" });
     case 2:
@@ -7473,12 +7473,12 @@ function __c97(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schemaName: S.optional(S.String),
-          fields: S.optional(__S(3106, __c97, 2)),
-          etag: S.optional(S.String),
-          schemaId: S.optional(S.String),
-          displayName: S.optional(S.String),
           kind: S.optional(S.String),
+          schemaName: S.optional(S.String),
+          displayName: S.optional(S.String),
+          etag: S.optional(S.String),
+          fields: S.optional(__S(3106, __c97, 2)),
+          schemaId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Admin_Schema" });
   }
@@ -7488,8 +7488,8 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userKey: S.String.pipe(T.Label()),
           clientId: S.String.pipe(T.Label()),
+          userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7505,14 +7505,14 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scopes: S.optional(__S(3456, __c108, 0)),
+          anonymous: S.optional(S.Boolean),
+          nativeApp: S.optional(S.Boolean),
           etag: S.optional(S.String),
           displayText: S.optional(S.String),
-          anonymous: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          nativeApp: S.optional(S.Boolean),
-          userKey: S.optional(S.String),
           clientId: S.optional(S.String),
+          userKey: S.optional(S.String),
+          kind: S.optional(S.String),
+          scopes: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "Token" });
   }
@@ -7523,9 +7523,9 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customFieldMask: S.optional(S.String.pipe(T.Query())),
-          userKey: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
           viewType: S.optional(S.String.pipe(T.Query())),
+          userKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7557,14 +7557,14 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          photoData: S.optional(S.String),
-          height: S.optional(S.Number),
           etag: S.optional(S.String),
+          width: S.optional(S.Number),
+          height: S.optional(S.Number),
           id: S.optional(S.String),
           primaryEmail: S.optional(S.String),
-          width: S.optional(S.Number),
-          mimeType: S.optional(S.String),
+          photoData: S.optional(S.String),
           kind: S.optional(S.String),
+          mimeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserPhoto" });
   }
@@ -7574,8 +7574,8 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          groupKey: S.String.pipe(T.Label()),
           memberKey: S.String.pipe(T.Label()),
+          groupKey: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7635,9 +7635,9 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deprovisionReason: S.optional(S.String),
-          deviceIds: S.optional(__S(3456, __c108, 0)),
           changeChromeOsDeviceStatusAction: S.optional(S.String),
+          deviceIds: S.optional(__S(3456, __c108, 0)),
+          deprovisionReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchChangeChromeOsDeviceStatusRequest" });
     case 1:
@@ -7668,8 +7668,8 @@ function __c106(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
           response: S.optional(__S(2208, __c69, 0)),
+          deviceId: S.optional(S.String),
           error: S.optional(__S(3395, __c106, 3)),
         }),
       ).annotate({ identifier: "ChangeChromeOsDeviceStatusResult" });
@@ -7733,11 +7733,11 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          etag: S.optional(S.String),
           alias: S.optional(S.String),
-          primaryEmail: S.optional(S.String),
           kind: S.optional(S.String),
+          primaryEmail: S.optional(S.String),
+          etag: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Alias" });
   }
@@ -7787,8 +7787,8 @@ function __c114(j: number): any {
         S.Extend(
           __S(2754, __c86, 2),
           S.Struct({
-            customer: S.String.pipe(T.Label()),
             coordinatesSource: S.optional(S.String.pipe(T.Query())),
+            customer: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7948,8 +7948,8 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           printer: S.optional(__S(3938, __c123, 2)),
-          printerId: S.optional(S.String),
           errorMessage: S.optional(S.String),
+          printerId: S.optional(S.String),
           errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "FailureInfo" });
@@ -7972,16 +7972,16 @@ function __c123(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
-          description: S.optional(S.String),
+          id: S.optional(S.String),
           makeAndModel: S.optional(S.String),
+          useDriverlessConfig: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          uri: S.optional(S.String),
           auxiliaryMessages: S.optional(__S(3937, __c123, 1)),
           createTime: S.optional(S.String),
-          id: S.optional(S.String),
-          useDriverlessConfig: S.optional(S.Boolean),
           orgUnitId: S.optional(S.String),
-          uri: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Printer" });
   }
@@ -8092,9 +8092,9 @@ function __c128(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           etag: S.optional(S.String),
           items: S.optional(__S(4097, __c128, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Asps" });
   }
@@ -8104,15 +8104,15 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeChildOrgunits: S.optional(S.Boolean.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          customerId: S.String.pipe(T.Label()),
-          orgUnitPath: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          orgUnitPath: S.optional(S.String.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
+          customerId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          includeChildOrgunits: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8126,10 +8126,10 @@ function __c129(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          kind: S.optional(S.String),
           chromeosdevices: S.optional(__S(4129, __c129, 1)),
           nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDevices" });
   }
@@ -8139,11 +8139,11 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orgUnitId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8156,8 +8156,8 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           printers: S.optional(__S(3872, __c121, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPrintersResponse" });
   }
@@ -8167,12 +8167,12 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orgUnitId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orgUnitId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8208,8 +8208,8 @@ function __c132(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           domainAliases: S.optional(__S(2400, __c75, 0)),
+          kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainAliases" });
@@ -8287,10 +8287,10 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          printServerId: S.optional(S.String),
+          errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
           printServer: S.optional(__S(4352, __c136, 0)),
-          errorCode: S.optional(S.String),
-          printServerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrintServerFailureInfo" });
     case 1:
@@ -8302,12 +8302,12 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           id: S.optional(S.String),
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
-          orgUnitId: S.optional(S.String),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          orgUnitId: S.optional(S.String),
+          createTime: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrintServer" });
@@ -8324,14 +8324,14 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           customer: S.optional(S.String.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          userKey: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          userKey: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8345,10 +8345,10 @@ function __c138(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          groups: S.optional(__S(4417, __c138, 1)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          etag: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          groups: S.optional(__S(4417, __c138, 1)),
         }),
       ).annotate({ identifier: "Groups" });
   }
@@ -8389,9 +8389,9 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           groupKey: S.String.pipe(T.Label()),
           includeDerivedMembership: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           roles: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8406,8 +8406,8 @@ function __c141(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           members: S.optional(__S(4513, __c141, 1)),
           etag: S.optional(S.String),
         }),
@@ -8419,13 +8419,13 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          customerId: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
+          customerId: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8439,9 +8439,9 @@ function __c142(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           mobiledevices: S.optional(__S(4545, __c142, 1)),
           kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "MobileDevices" });
@@ -8452,9 +8452,9 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerId: S.String.pipe(T.Label()),
-          orgUnitPath: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          orgUnitPath: S.optional(S.String.pipe(T.Query())),
+          customerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8468,9 +8468,9 @@ function __c143(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           organizationUnits: S.optional(__S(4577, __c143, 1)),
           kind: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "OrgUnits" });
   }
@@ -8480,10 +8480,10 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8495,9 +8495,9 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          manufacturer: S.optional(S.String),
           makeAndModel: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrinterModel" });
     case 2:
@@ -8529,12 +8529,12 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceId: S.optional(S.String),
-          privilegeName: S.optional(S.String),
-          etag: S.optional(S.String),
-          kind: S.optional(S.String),
-          childPrivileges: S.optional(S.suspend(() => __S(4642, __c145, 2))),
           serviceName: S.optional(S.String),
+          etag: S.optional(S.String),
+          childPrivileges: S.optional(S.suspend(() => __S(4642, __c145, 2))),
           isOuScopable: S.optional(S.Boolean),
+          privilegeName: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Privilege" });
     case 2:
@@ -8554,9 +8554,9 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8570,10 +8570,10 @@ function __c146(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          buildings: S.optional(__S(4673, __c146, 1)),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
+          buildings: S.optional(__S(4673, __c146, 1)),
         }),
       ).annotate({ identifier: "Buildings" });
   }
@@ -8583,11 +8583,11 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
           customer: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8601,10 +8601,10 @@ function __c147(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          items: __S(4705, __c147, 1),
           kind: S.optional(S.String),
+          items: __S(4705, __c147, 1),
           nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "CalendarResources" });
   }
@@ -8615,8 +8615,8 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customer: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8632,8 +8632,8 @@ function __c148(j: number): any {
         S.Struct({
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          features: S.optional(__S(4737, __c148, 1)),
           kind: S.optional(S.String),
+          features: S.optional(__S(4737, __c148, 1)),
         }),
       ).annotate({ identifier: "Features" });
   }
@@ -8664,8 +8664,8 @@ function __c149(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failedPrinters: S.optional(__S(3905, __c122, 1)),
           printerIds: S.optional(__S(3456, __c108, 0)),
+          failedPrinters: S.optional(__S(3905, __c122, 1)),
         }),
       ).annotate({ identifier: "BatchDeletePrintersResponse" });
   }
@@ -8675,12 +8675,12 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeIndirectRoleAssignments: S.optional(S.Boolean.pipe(T.Query())),
-          userKey: S.optional(S.String.pipe(T.Query())),
-          roleId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          customer: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          roleId: S.optional(S.String.pipe(T.Query())),
+          userKey: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          includeIndirectRoleAssignments: S.optional(S.Boolean.pipe(T.Query())),
+          customer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8707,9 +8707,9 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          customer: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          customer: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8724,9 +8724,9 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
           etag: S.optional(S.String),
           items: __S(4833, __c151, 1),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Roles" });
   }
@@ -8750,9 +8750,9 @@ function __c152(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           schemas: S.optional(__S(4865, __c152, 1)),
           etag: S.optional(S.String),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Schemas" });
   }
@@ -8776,9 +8776,9 @@ function __c153(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          items: S.optional(__S(4897, __c153, 1)),
           kind: S.optional(S.String),
+          items: S.optional(__S(4897, __c153, 1)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tokens" });
   }
@@ -8788,18 +8788,18 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          viewType: S.optional(S.String.pipe(T.Query())),
-          customer: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           event: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          customFieldMask: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.String.pipe(T.Query())),
+          customFieldMask: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          viewType: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          domain: S.optional(S.String.pipe(T.Query())),
+          customer: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8813,11 +8813,11 @@ function __c154(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          trigger_event: S.optional(S.String),
-          users: S.optional(__S(4929, __c154, 1)),
           nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
+          users: S.optional(__S(4929, __c154, 1)),
           kind: S.optional(S.String),
+          trigger_event: S.optional(S.String),
         }),
       ).annotate({ identifier: "Users" });
   }
@@ -8867,9 +8867,9 @@ function __c156(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           etag: S.optional(S.String),
           items: S.optional(__S(4994, __c156, 2)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerificationCodes" });
   }
@@ -8912,8 +8912,8 @@ function __c158(j: number): any {
         S.Extend(
           __S(5056, __c158, 0),
           S.Struct({
-            orgUnitPath: S.String.pipe(T.Query()),
             customerId: S.String.pipe(T.Label()),
+            orgUnitPath: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -8932,8 +8932,8 @@ function __c159(j: number): any {
         S.Extend(
           __S(2052, __c64, 4),
           S.Struct({
-            projection: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
+            projection: S.optional(S.String.pipe(T.Query())),
             customerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
