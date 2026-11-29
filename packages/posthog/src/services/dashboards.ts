@@ -9698,6 +9698,8 @@ export interface FrameMeta {
   date_to: string | null;
   /** Whether the frame is the compared period. Its dates are that period's dates. */
   previous: boolean;
+  /** A Metric tile's number for the whole period, which summing the values can't always give. Null or absent for other displays. */
+  total?: number | null | undefined;
 }
 /** * `time` - Time * `number` - Number */
 export type FrameFieldTypeEnum = "time" | "number";
@@ -11136,6 +11138,7 @@ function __c12(j: number): any {
           date_from: S.NullOr(S.String),
           date_to: S.NullOr(S.String),
           previous: S.Boolean,
+          total: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "FrameMeta" });
     case 4:
