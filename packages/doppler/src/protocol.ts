@@ -20,8 +20,29 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL } from "./credentials.ts";
 import { UnknownDopplerError, DopplerParseError, type DopplerServiceError } from "./errors.ts";
+
+/**
+ * Doppler's error envelope is shared by authenticated and anonymous
+ * endpoints. The API returns either a single message or a messages array.
+ */
+const errorEnvelope = (body: unknown) => {
+  if (body === null || typeof body !== "object") return undefined;
+  const rec = body as Record<string, unknown>;
+  const code =
+    typeof rec.code === "string" ? rec.code : typeof rec.error === "string" ? rec.error : undefined;
+  const fromMessages = Array.isArray(rec.messages)
+    ? rec.messages.find((m) => typeof m === "string")
+    : undefined;
+  const message =
+    typeof rec.message === "string"
+      ? rec.message
+      : typeof fromMessages === "string"
+        ? fromMessages
+        : undefined;
+  return code === undefined && message === undefined ? undefined : { code, message };
+};
 
 /**
  * What every generated Doppler operation fails with besides its own errors:
@@ -48,40 +69,18 @@ export const DopplerProtocol = /*@__PURE__*/ restProtocol({
     // API returns 415 unless the caller explicitly supplies format=json.
     Accept: "application/json",
   }),
-  // Doppler's error body is `{ messages?: string[], message?: string,
-  // success?: boolean }`. The factory's default envelope covers `message`;
-  // `messages[0]` is the form most endpoints actually send.
-  errorEnvelope: (body) => {
-    if (body === null || typeof body !== "object") return undefined;
-    const rec = body as Record<string, unknown>;
-    const code =
-      typeof rec.code === "string"
-        ? rec.code
-        : typeof rec.error === "string"
-          ? rec.error
-          : undefined;
-    const fromMessages = Array.isArray(rec.messages)
-      ? rec.messages.find((m) => typeof m === "string")
-      : undefined;
-    const message =
-      typeof rec.message === "string"
-        ? rec.message
-        : typeof fromMessages === "string"
-          ? fromMessages
-          : undefined;
-    if (code === undefined && message === undefined) return undefined;
-    return { code, message };
-  },
+  errorEnvelope,
   unknownError: (info) => new UnknownDopplerError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new DopplerParseError({ body, cause }),
 });
 
-/** Unauthenticated browser-login operations never resolve or send credentials. */
+/** Anonymous authentication operations never resolve or send bearer credentials. */
 export type DopplerPublicOpContext = HttpClient.HttpClient;
 export const DopplerPublicProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.succeed(undefined),
-  baseUrl: () => "https://api.doppler.com",
+  baseUrl: () => DEFAULT_API_BASE_URL,
   headers: () => ({ Accept: "application/json" }),
+  errorEnvelope,
   unknownError: (info) => new UnknownDopplerError({ ...unknownErrorProps(info), body: undefined }),
   parseError: ({ body, cause }) => new DopplerParseError({ body, cause }),
 });
