@@ -11,7 +11,6 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
@@ -63,10 +62,11 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
     ) {
       return yield* invalidUrl();
     }
-    const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
-      Effect.mapError(invalidUrl),
-    );
+    // The non-throwing WHATWG parser keeps URL validation independent of
+    // Effect's HTTP URL utilities, with the same typed setup failure below.
+    const url = URL.parse(config.apiBaseUrl);
     if (
+      url === null ||
       (url.protocol !== "http:" && url.protocol !== "https:") ||
       url.username !== "" ||
       url.password !== "" ||

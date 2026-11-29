@@ -62,6 +62,8 @@ describe("Doppler credentials", () => {
     "https:///doppler.invalid",
     "https://doppler.invalid\\prefix",
     "https://doppler.in\nvalid",
+    "https://doppler.invalid:65536",
+    "https://[invalid]",
     "ftp://doppler.invalid",
     "https://user:fixture@doppler.invalid",
     "https://@doppler.invalid",
