@@ -97,10 +97,10 @@ export interface CustomApp {
   title?: string | undefined;
   /** Default listing language in BCP 47 format. */
   languageCode?: string | undefined;
-  /** Output only. Package name of the created Android app. Only present in the API response. */
-  packageName?: string | undefined;
   /** Organizations to which the custom app should be made available. If the request contains any organizations, then the app will be restricted to only these organizations. To support the organization linked to the developer account, the organization ID should be provided explicitly together with other organizations. If no organizations are provided, then the app is only available to the organization linked to the developer account. */
   organizations?: OrganizationList | undefined;
+  /** Output only. Package name of the created Android app. Only present in the API response. */
+  packageName?: string | undefined;
 }
 export interface CreateAccountsCustomAppsRequest extends CustomApp {
   /** Developer account ID. */
@@ -146,8 +146,8 @@ function __c0(j: number): any {
         S.Struct({
           title: S.optional(S.String),
           languageCode: S.optional(S.String),
-          packageName: S.optional(S.String),
           organizations: S.optional(__S(1, __c0, 1)),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomApp" });
     case 3:

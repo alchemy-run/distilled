@@ -83,26 +83,18 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** Config for FACE_DETECTION. */
-export interface GoogleCloudVideointelligenceV1_FaceDetectionConfig {
-  /** Whether bounding boxes are included in the face annotation output. */
-  includeBoundingBoxes?: boolean | undefined;
-  /** Whether to enable face attributes detection, such as glasses, dark_glasses, mouth_open etc. Ignored if 'include_bounding_boxes' is set to false. */
-  includeAttributes?: boolean | undefined;
-  /** Model to use for face detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
-  model?: string | undefined;
+/** Video segment. */
+export interface GoogleCloudVideointelligenceV1_VideoSegment {
+  /** Time-offset, relative to the beginning of the video, corresponding to the end of the segment (inclusive). */
+  endTimeOffset?: string | undefined;
+  /** Time-offset, relative to the beginning of the video, corresponding to the start of the segment (inclusive). */
+  startTimeOffset?: string | undefined;
 }
-export type StringList = Array<string>;
-/** Config for TEXT_DETECTION. */
-export interface GoogleCloudVideointelligenceV1_TextDetectionConfig {
-  /** Model to use for text detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
-  model?: string | undefined;
-  /** Language hint can be specified if the language to be detected is known a priori. It can increase the accuracy of the detection. Language hint must be language code in BCP-47 format. Automatic language detection is performed if no hint is provided. */
-  languageHints?: StringList | undefined;
-}
-/** Config for OBJECT_TRACKING. */
-export interface GoogleCloudVideointelligenceV1_ObjectTrackingConfig {
-  /** Model to use for object tracking. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
+export type GoogleCloudVideointelligenceV1_VideoSegmentList =
+  Array<GoogleCloudVideointelligenceV1_VideoSegment>;
+/** Config for SHOT_CHANGE_DETECTION. */
+export interface GoogleCloudVideointelligenceV1_ShotChangeDetectionConfig {
+  /** Model to use for shot change detection. Supported values: "builtin/stable" (the default if unset), "builtin/latest", and "builtin/legacy". */
   model?: string | undefined;
 }
 export type GoogleCloudVideointelligenceV1_LabelDetectionConfigLabelDetectionModeEnum =
@@ -112,14 +104,14 @@ export type GoogleCloudVideointelligenceV1_LabelDetectionConfigLabelDetectionMod
   | "SHOT_AND_FRAME_MODE";
 /** Config for LABEL_DETECTION. */
 export interface GoogleCloudVideointelligenceV1_LabelDetectionConfig {
-  /** The confidence threshold we perform filtering on the labels from frame-level detection. If not set, it is set to 0.4 by default. The valid range for this threshold is [0.1, 0.9]. Any value set outside of this range will be clipped. Note: For best results, follow the default threshold. We will update the default threshold everytime when we release a new model. */
-  frameConfidenceThreshold?: number | undefined;
   /** The confidence threshold we perform filtering on the labels from video-level and shot-level detections. If not set, it's set to 0.3 by default. The valid range for this threshold is [0.1, 0.9]. Any value set outside of this range will be clipped. Note: For best results, follow the default threshold. We will update the default threshold everytime when we release a new model. */
   videoConfidenceThreshold?: number | undefined;
-  /** Whether the video has been shot from a stationary (i.e., non-moving) camera. When set to true, might improve detection accuracy for moving objects. Should be used with `SHOT_AND_FRAME_MODE` enabled. */
-  stationaryCamera?: boolean | undefined;
+  /** The confidence threshold we perform filtering on the labels from frame-level detection. If not set, it is set to 0.4 by default. The valid range for this threshold is [0.1, 0.9]. Any value set outside of this range will be clipped. Note: For best results, follow the default threshold. We will update the default threshold everytime when we release a new model. */
+  frameConfidenceThreshold?: number | undefined;
   /** Model to use for label detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
   model?: string | undefined;
+  /** Whether the video has been shot from a stationary (i.e., non-moving) camera. When set to true, might improve detection accuracy for moving objects. Should be used with `SHOT_AND_FRAME_MODE` enabled. */
+  stationaryCamera?: boolean | undefined;
   /** What labels should be detected with LABEL_DETECTION, in addition to video-level labels or segment-level labels. If unspecified, defaults to `SHOT_MODE`. */
   labelDetectionMode?:
     | GoogleCloudVideointelligenceV1_LabelDetectionConfigLabelDetectionModeEnum
@@ -131,29 +123,20 @@ export interface GoogleCloudVideointelligenceV1_ExplicitContentDetectionConfig {
   /** Model to use for explicit content detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
   model?: string | undefined;
 }
-/** Video segment. */
-export interface GoogleCloudVideointelligenceV1_VideoSegment {
-  /** Time-offset, relative to the beginning of the video, corresponding to the start of the segment (inclusive). */
-  startTimeOffset?: string | undefined;
-  /** Time-offset, relative to the beginning of the video, corresponding to the end of the segment (inclusive). */
-  endTimeOffset?: string | undefined;
-}
-export type GoogleCloudVideointelligenceV1_VideoSegmentList =
-  Array<GoogleCloudVideointelligenceV1_VideoSegment>;
-/** Config for PERSON_DETECTION. */
-export interface GoogleCloudVideointelligenceV1_PersonDetectionConfig {
-  /** Whether bounding boxes are included in the person detection annotation output. */
-  includeBoundingBoxes?: boolean | undefined;
-  /** Whether to enable pose landmarks detection. Ignored if 'include_bounding_boxes' is set to false. */
-  includePoseLandmarks?: boolean | undefined;
-  /** Whether to enable person attributes detection, such as cloth color (black, blue, etc), type (coat, dress, etc), pattern (plain, floral, etc), hair, etc. Ignored if 'include_bounding_boxes' is set to false. */
-  includeAttributes?: boolean | undefined;
-}
-/** Config for SHOT_CHANGE_DETECTION. */
-export interface GoogleCloudVideointelligenceV1_ShotChangeDetectionConfig {
-  /** Model to use for shot change detection. Supported values: "builtin/stable" (the default if unset), "builtin/latest", and "builtin/legacy". */
+export type StringList = Array<string>;
+/** Config for TEXT_DETECTION. */
+export interface GoogleCloudVideointelligenceV1_TextDetectionConfig {
+  /** Language hint can be specified if the language to be detected is known a priori. It can increase the accuracy of the detection. Language hint must be language code in BCP-47 format. Automatic language detection is performed if no hint is provided. */
+  languageHints?: StringList | undefined;
+  /** Model to use for text detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
   model?: string | undefined;
 }
+/** Config for OBJECT_TRACKING. */
+export interface GoogleCloudVideointelligenceV1_ObjectTrackingConfig {
+  /** Model to use for object tracking. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
+  model?: string | undefined;
+}
+export type IntegerList = Array<number>;
 /** Provides "hints" to the speech recognizer to favor specific words and phrases in the results. */
 export interface GoogleCloudVideointelligenceV1_SpeechContext {
   /** Optional. A list of strings containing words and phrases "hints" so that the speech recognition is more likely to recognize them. This can be used to improve the accuracy for specific words and phrases, for example, if specific commands are typically spoken by the user. This can also be used to add additional words to the vocabulary of the recognizer. See [usage limits](https://cloud.google.com/speech/limits#content). */
@@ -161,52 +144,69 @@ export interface GoogleCloudVideointelligenceV1_SpeechContext {
 }
 export type GoogleCloudVideointelligenceV1_SpeechContextList =
   Array<GoogleCloudVideointelligenceV1_SpeechContext>;
-export type IntegerList = Array<number>;
 /** Config for SPEECH_TRANSCRIPTION. */
 export interface GoogleCloudVideointelligenceV1_SpeechTranscriptionConfig {
+  /** Optional. For file formats, such as MXF or MKV, supporting multiple audio tracks, specify up to two tracks. Default: track 0. */
+  audioTracks?: IntegerList | undefined;
+  /** Required. *Required* The language of the supplied audio as a [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language tag. Example: "en-US". See [Language Support](https://cloud.google.com/speech/docs/languages) for a list of the currently supported language codes. */
+  languageCode?: string | undefined;
+  /** Optional. If 'true', enables speaker detection for each recognized word in the top alternative of the recognition result using a speaker_tag provided in the WordInfo. Note: When this is true, we send all the words from the beginning of the audio for the top alternative in every consecutive response. This is done in order to improve our speaker tags as our models learn to identify the speakers in the conversation over time. */
+  enableSpeakerDiarization?: boolean | undefined;
+  /** Optional. If set to `true`, the server will attempt to filter out profanities, replacing all but the initial character in each filtered word with asterisks, e.g. "f***". If set to `false` or omitted, profanities won't be filtered out. */
+  filterProfanity?: boolean | undefined;
   /** Optional. A means to provide context to assist the speech recognition. */
   speechContexts?: GoogleCloudVideointelligenceV1_SpeechContextList | undefined;
   /** Optional. If `true`, the top result includes a list of words and the confidence for those words. If `false`, no word-level confidence information is returned. The default is `false`. */
   enableWordConfidence?: boolean | undefined;
-  /** Optional. Legacy field. This field must be a Cloud Storage URI prefix. (e.g., `gs://bucket/path/`). */
-  audioOutputUriPrefix?: string | undefined;
-  /** Required. *Required* The language of the supplied audio as a [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language tag. Example: "en-US". See [Language Support](https://cloud.google.com/speech/docs/languages) for a list of the currently supported language codes. */
-  languageCode?: string | undefined;
-  /** Optional. If set to `true`, the server will attempt to filter out profanities, replacing all but the initial character in each filtered word with asterisks, e.g. "f***". If set to `false` or omitted, profanities won't be filtered out. */
-  filterProfanity?: boolean | undefined;
-  /** Optional. If 'true', enables speaker detection for each recognized word in the top alternative of the recognition result using a speaker_tag provided in the WordInfo. Note: When this is true, we send all the words from the beginning of the audio for the top alternative in every consecutive response. This is done in order to improve our speaker tags as our models learn to identify the speakers in the conversation over time. */
-  enableSpeakerDiarization?: boolean | undefined;
-  /** Optional. If 'true', adds punctuation to recognition result hypotheses. This feature is only available in select languages. Setting this for requests in other languages has no effect at all. The default 'false' value does not add punctuation to result hypotheses. NOTE: "This is currently offered as an experimental service, complimentary to all users. In the future this may be exclusively available as a premium feature." */
-  enableAutomaticPunctuation?: boolean | undefined;
   /** Optional. If set, specifies the estimated number of speakers in the conversation. If not set, defaults to '2'. Ignored unless enable_speaker_diarization is set to true. */
   diarizationSpeakerCount?: number | undefined;
+  /** Optional. Legacy field. This field must be a Cloud Storage URI prefix. (e.g., `gs://bucket/path/`). */
+  audioOutputUriPrefix?: string | undefined;
+  /** Optional. If 'true', adds punctuation to recognition result hypotheses. This feature is only available in select languages. Setting this for requests in other languages has no effect at all. The default 'false' value does not add punctuation to result hypotheses. NOTE: "This is currently offered as an experimental service, complimentary to all users. In the future this may be exclusively available as a premium feature." */
+  enableAutomaticPunctuation?: boolean | undefined;
   /** Optional. Maximum number of recognition hypotheses to be returned. Specifically, the maximum number of `SpeechRecognitionAlternative` messages within each `SpeechTranscription`. The server may return fewer than `max_alternatives`. Valid values are `0`-`30`. A value of `0` or `1` will return a maximum of one. If omitted, will return a maximum of one. */
   maxAlternatives?: number | undefined;
-  /** Optional. For file formats, such as MXF or MKV, supporting multiple audio tracks, specify up to two tracks. Default: track 0. */
-  audioTracks?: IntegerList | undefined;
+}
+/** Config for PERSON_DETECTION. */
+export interface GoogleCloudVideointelligenceV1_PersonDetectionConfig {
+  /** Whether to enable person attributes detection, such as cloth color (black, blue, etc), type (coat, dress, etc), pattern (plain, floral, etc), hair, etc. Ignored if 'include_bounding_boxes' is set to false. */
+  includeAttributes?: boolean | undefined;
+  /** Whether bounding boxes are included in the person detection annotation output. */
+  includeBoundingBoxes?: boolean | undefined;
+  /** Whether to enable pose landmarks detection. Ignored if 'include_bounding_boxes' is set to false. */
+  includePoseLandmarks?: boolean | undefined;
+}
+/** Config for FACE_DETECTION. */
+export interface GoogleCloudVideointelligenceV1_FaceDetectionConfig {
+  /** Model to use for face detection. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". */
+  model?: string | undefined;
+  /** Whether to enable face attributes detection, such as glasses, dark_glasses, mouth_open etc. Ignored if 'include_bounding_boxes' is set to false. */
+  includeAttributes?: boolean | undefined;
+  /** Whether bounding boxes are included in the face annotation output. */
+  includeBoundingBoxes?: boolean | undefined;
 }
 /** Video context and/or feature-specific parameters. */
 export interface GoogleCloudVideointelligenceV1_VideoContext {
-  /** Config for FACE_DETECTION. */
-  faceDetectionConfig?: GoogleCloudVideointelligenceV1_FaceDetectionConfig | undefined;
-  /** Config for TEXT_DETECTION. */
-  textDetectionConfig?: GoogleCloudVideointelligenceV1_TextDetectionConfig | undefined;
-  /** Config for OBJECT_TRACKING. */
-  objectTrackingConfig?: GoogleCloudVideointelligenceV1_ObjectTrackingConfig | undefined;
+  /** Video segments to annotate. The segments may overlap and are not required to be contiguous or span the whole video. If unspecified, each video is treated as a single segment. */
+  segments?: GoogleCloudVideointelligenceV1_VideoSegmentList | undefined;
+  /** Config for SHOT_CHANGE_DETECTION. */
+  shotChangeDetectionConfig?: GoogleCloudVideointelligenceV1_ShotChangeDetectionConfig | undefined;
   /** Config for LABEL_DETECTION. */
   labelDetectionConfig?: GoogleCloudVideointelligenceV1_LabelDetectionConfig | undefined;
   /** Config for EXPLICIT_CONTENT_DETECTION. */
   explicitContentDetectionConfig?:
     | GoogleCloudVideointelligenceV1_ExplicitContentDetectionConfig
     | undefined;
-  /** Video segments to annotate. The segments may overlap and are not required to be contiguous or span the whole video. If unspecified, each video is treated as a single segment. */
-  segments?: GoogleCloudVideointelligenceV1_VideoSegmentList | undefined;
-  /** Config for PERSON_DETECTION. */
-  personDetectionConfig?: GoogleCloudVideointelligenceV1_PersonDetectionConfig | undefined;
-  /** Config for SHOT_CHANGE_DETECTION. */
-  shotChangeDetectionConfig?: GoogleCloudVideointelligenceV1_ShotChangeDetectionConfig | undefined;
+  /** Config for TEXT_DETECTION. */
+  textDetectionConfig?: GoogleCloudVideointelligenceV1_TextDetectionConfig | undefined;
+  /** Config for OBJECT_TRACKING. */
+  objectTrackingConfig?: GoogleCloudVideointelligenceV1_ObjectTrackingConfig | undefined;
   /** Config for SPEECH_TRANSCRIPTION. */
   speechTranscriptionConfig?: GoogleCloudVideointelligenceV1_SpeechTranscriptionConfig | undefined;
+  /** Config for PERSON_DETECTION. */
+  personDetectionConfig?: GoogleCloudVideointelligenceV1_PersonDetectionConfig | undefined;
+  /** Config for FACE_DETECTION. */
+  faceDetectionConfig?: GoogleCloudVideointelligenceV1_FaceDetectionConfig | undefined;
 }
 export type GoogleCloudVideointelligenceV1_AnnotateVideoRequestFeaturesItemEnum =
   | "FEATURE_UNSPECIFIED"
@@ -224,43 +224,43 @@ export type GoogleCloudVideointelligenceV1_AnnotateVideoRequestFeaturesItemEnumL
 >;
 /** Video annotation request. */
 export interface GoogleCloudVideointelligenceV1_AnnotateVideoRequest {
-  /** Additional video context and/or feature-specific parameters. */
-  videoContext?: GoogleCloudVideointelligenceV1_VideoContext | undefined;
+  /** The video data bytes. If unset, the input video(s) should be specified via the `input_uri`. If set, `input_uri` must be unset. */
+  inputContent?: string | undefined;
+  /** Optional. Cloud region where annotation should take place. Supported cloud regions are: `us-east1`, `us-west1`, `europe-west1`, `asia-east1`. If no region is specified, the region will be determined based on video file location. */
+  locationId?: string | undefined;
   /** Optional. Location where the output (in JSON format) should be stored. Currently, only [Cloud Storage](https://cloud.google.com/storage/) URIs are supported. These must be specified in the following format: `gs://bucket-id/object-id` (other URI formats return google.rpc.Code.INVALID_ARGUMENT). For more information, see [Request URIs](https://cloud.google.com/storage/docs/request-endpoints). */
   outputUri?: string | undefined;
   /** Input video location. Currently, only [Cloud Storage](https://cloud.google.com/storage/) URIs are supported. URIs must be specified in the following format: `gs://bucket-id/object-id` (other URI formats return google.rpc.Code.INVALID_ARGUMENT). For more information, see [Request URIs](https://cloud.google.com/storage/docs/request-endpoints). To identify multiple videos, a video URI may include wildcards in the `object-id`. Supported wildcards: '*' to match 0 or more characters; '?' to match 1 character. If unset, the input video should be embedded in the request as `input_content`. If set, `input_content` must be unset. */
   inputUri?: string | undefined;
-  /** The video data bytes. If unset, the input video(s) should be specified via the `input_uri`. If set, `input_uri` must be unset. */
-  inputContent?: string | undefined;
+  /** Additional video context and/or feature-specific parameters. */
+  videoContext?: GoogleCloudVideointelligenceV1_VideoContext | undefined;
   /** Required. Requested video annotation features. */
   features?: GoogleCloudVideointelligenceV1_AnnotateVideoRequestFeaturesItemEnumList | undefined;
-  /** Optional. Cloud region where annotation should take place. Supported cloud regions are: `us-east1`, `us-west1`, `europe-west1`, `asia-east1`. If no region is specified, the region will be determined based on video file location. */
-  locationId?: string | undefined;
 }
 export interface AnnotateVideosRequest extends GoogleCloudVideointelligenceV1_AnnotateVideoRequest {}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpc_Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunning_Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpc_Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface CancelOperationsProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be cancelled. */
@@ -307,12 +307,12 @@ export interface ListProjectsLocationsOperationsRequest {
 export type GoogleLongrunning_OperationList = Array<GoogleLongrunning_Operation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunning_ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunning_OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export type AnnotateVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Performs asynchronous video annotation. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `AnnotateVideoProgress` (progress). `Operation.response` contains `AnnotateVideoResponse` (results). */
@@ -521,9 +521,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(48, __c3, 0)),
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(17, __c1, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunning_ListOperationsResponse" });
   }
@@ -533,88 +533,88 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeBoundingBoxes: S.optional(S.Boolean),
-          includeAttributes: S.optional(S.Boolean),
-          model: S.optional(S.String),
+          endTimeOffset: S.optional(S.String),
+          startTimeOffset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_FaceDetectionConfig" });
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_VideoSegment" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          model: S.optional(S.String),
-          languageHints: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_TextDetectionConfig" });
+      return S.Array(__S(32, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           model: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_ObjectTrackingConfig" });
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_ShotChangeDetectionConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          frameConfidenceThreshold: S.optional(S.Number),
           videoConfidenceThreshold: S.optional(S.Number),
-          stationaryCamera: S.optional(S.Boolean),
+          frameConfidenceThreshold: S.optional(S.Number),
           model: S.optional(S.String),
+          stationaryCamera: S.optional(S.Boolean),
           labelDetectionMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudVideointelligenceV1_LabelDetectionConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          startTimeOffset: S.optional(S.String),
-          endTimeOffset: S.optional(S.String),
+          languageHints: S.optional(__S(48, __c3, 0)),
+          model: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_VideoSegment" });
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_TextDetectionConfig" });
     case 5:
-      return S.Array(__S(36, __c2, 4));
+      return S.Array(S.Number);
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          includeBoundingBoxes: S.optional(S.Boolean),
-          includePoseLandmarks: S.optional(S.Boolean),
-          includeAttributes: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_PersonDetectionConfig" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           phrases: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudVideointelligenceV1_SpeechContext" });
+    case 7:
+      return S.Array(__S(38, __c2, 6));
     case 8:
-      return S.Array(__S(39, __c2, 7));
+      return S.suspend(() =>
+        S.Struct({
+          audioTracks: S.optional(__S(37, __c2, 5)),
+          languageCode: S.optional(S.String),
+          enableSpeakerDiarization: S.optional(S.Boolean),
+          filterProfanity: S.optional(S.Boolean),
+          speechContexts: S.optional(__S(39, __c2, 7)),
+          enableWordConfidence: S.optional(S.Boolean),
+          diarizationSpeakerCount: S.optional(S.Number),
+          audioOutputUriPrefix: S.optional(S.String),
+          enableAutomaticPunctuation: S.optional(S.Boolean),
+          maxAlternatives: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_SpeechTranscriptionConfig" });
     case 9:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          includeAttributes: S.optional(S.Boolean),
+          includeBoundingBoxes: S.optional(S.Boolean),
+          includePoseLandmarks: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_PersonDetectionConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          speechContexts: S.optional(__S(40, __c2, 8)),
-          enableWordConfidence: S.optional(S.Boolean),
-          audioOutputUriPrefix: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          filterProfanity: S.optional(S.Boolean),
-          enableSpeakerDiarization: S.optional(S.Boolean),
-          enableAutomaticPunctuation: S.optional(S.Boolean),
-          diarizationSpeakerCount: S.optional(S.Number),
-          maxAlternatives: S.optional(S.Number),
-          audioTracks: S.optional(__S(41, __c2, 9)),
+          model: S.optional(S.String),
+          includeAttributes: S.optional(S.Boolean),
+          includeBoundingBoxes: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_SpeechTranscriptionConfig" });
+      ).annotate({ identifier: "GoogleCloudVideointelligenceV1_FaceDetectionConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          faceDetectionConfig: S.optional(__S(32, __c2, 0)),
-          textDetectionConfig: S.optional(__S(33, __c2, 1)),
-          objectTrackingConfig: S.optional(__S(34, __c2, 2)),
+          segments: S.optional(__S(33, __c2, 1)),
+          shotChangeDetectionConfig: S.optional(__S(34, __c2, 2)),
           labelDetectionConfig: S.optional(__S(35, __c2, 3)),
           explicitContentDetectionConfig: S.optional(__S(34, __c2, 2)),
-          segments: S.optional(__S(37, __c2, 5)),
-          personDetectionConfig: S.optional(__S(38, __c2, 6)),
-          shotChangeDetectionConfig: S.optional(__S(34, __c2, 2)),
-          speechTranscriptionConfig: S.optional(__S(42, __c2, 10)),
+          textDetectionConfig: S.optional(__S(36, __c2, 4)),
+          objectTrackingConfig: S.optional(__S(34, __c2, 2)),
+          speechTranscriptionConfig: S.optional(__S(40, __c2, 8)),
+          personDetectionConfig: S.optional(__S(41, __c2, 9)),
+          faceDetectionConfig: S.optional(__S(42, __c2, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudVideointelligenceV1_VideoContext" });
     case 12:
@@ -622,12 +622,12 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          videoContext: S.optional(__S(43, __c2, 11)),
+          inputContent: S.optional(S.String),
+          locationId: S.optional(S.String),
           outputUri: S.optional(S.String),
           inputUri: S.optional(S.String),
-          inputContent: S.optional(S.String),
+          videoContext: S.optional(__S(43, __c2, 11)),
           features: S.optional(__S(44, __c2, 12)),
-          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudVideointelligenceV1_AnnotateVideoRequest" });
     case 14:
@@ -657,19 +657,19 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
           details: S.optional(__S(65, __c4, 1)),
         }),
       ).annotate({ identifier: "GoogleRpc_Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
           metadata: S.optional(__S(64, __c4, 0)),
           response: S.optional(__S(64, __c4, 0)),
           error: S.optional(__S(66, __c4, 2)),
-          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunning_Operation" });
   }
