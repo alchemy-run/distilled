@@ -32,8 +32,8 @@ export class Credentials
  *
  * A token must be non-empty printable ASCII, with no whitespace or HTTP
  * header delimiters. The endpoint must be an absolute HTTP(S) URL, without
- * userinfo, query parameters or fragments. Its trailing slashes are removed
- * so appending an operation URI preserves the configured path prefix.
+ * userinfo, query parameters, fragments or ambiguous URL syntax. Trailing
+ * slashes are removed so appending an operation URI preserves its path prefix.
  * Failure messages never include the supplied token or URL.
  *
  * Custom credentials layers must use this check as well.
@@ -54,6 +54,14 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
         message:
           "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
       });
+    // WHATWG URL parsing also accepts shorthand such as "https:host" and
+    // silently removes tabs/newlines. Require an explicit HTTP(S) authority.
+    if (
+      !/^https?:\/\/[^/?#\\\s]/i.test(config.apiBaseUrl) ||
+      /[\\\s\p{Cc}]/u.test(config.apiBaseUrl)
+    ) {
+      return yield* invalidUrl();
+    }
     const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
       Effect.mapError(invalidUrl),
     );

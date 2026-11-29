@@ -57,6 +57,11 @@ describe("Doppler credentials", () => {
 
   test.each([
     "relative",
+    "https:doppler.invalid",
+    "https:/doppler.invalid",
+    "https:///doppler.invalid",
+    "https://doppler.invalid\\prefix",
+    "https://doppler.in\nvalid",
     "ftp://doppler.invalid",
     "https://user:fixture@doppler.invalid",
     "https://doppler.invalid?token=fixture",
