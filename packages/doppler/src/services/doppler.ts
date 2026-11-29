@@ -296,7 +296,8 @@ export interface ConfigLogsGetRequest {
 }
 export interface ConfigLogsGetResponseLogDiffItem {
   name?: string | undefined;
-  added?: string | Redacted.Redacted<string> | undefined;
+  added?: string | Redacted.Redacted<string> | null | undefined;
+  removed?: string | Redacted.Redacted<string> | null | undefined;
 }
 export type ConfigLogsGetResponseLogDiffList = Array<ConfigLogsGetResponseLogDiffItem>;
 export interface ConfigLogsGetResponseLogUser {
@@ -309,7 +310,7 @@ export interface ConfigLogsGetResponseLog {
   id?: string | undefined;
   text?: string | undefined;
   html?: string | undefined;
-  diff?: ConfigLogsGetResponseLogDiffList | undefined;
+  diff?: ConfigLogsGetResponseLogDiffList | null | undefined;
   rollback?: boolean | undefined;
   created_at?: string | undefined;
   config?: string | undefined;
@@ -341,6 +342,7 @@ export interface ConfigLogsListResponseLogsItem {
   environment?: string | undefined;
   project?: string | undefined;
   user?: ConfigLogsGetResponseLogUser | undefined;
+  diff?: ConfigLogsGetResponseLogDiffList | null | undefined;
 }
 export type ConfigLogsListResponseLogsList = Array<ConfigLogsListResponseLogsItem>;
 export interface ConfigLogsListResponse {
@@ -355,17 +357,14 @@ export interface ConfigLogsRollbackRequest {
   /** Unique identifier for the log object. */
   log: string;
 }
-export interface ConfigLogsRollbackResponseLogDiffItem {
-  name?: string | undefined;
-  removed?: string | Redacted.Redacted<string> | undefined;
-}
-export type ConfigLogsRollbackResponseLogDiffList = Array<ConfigLogsRollbackResponseLogDiffItem>;
+export type ConfigLogsRollbackResponseLogDiffItem = ConfigLogsGetResponseLogDiffItem;
+export type ConfigLogsRollbackResponseLogDiffList = Array<ConfigLogsGetResponseLogDiffItem>;
 export type ConfigLogsRollbackResponseLogUser = ConfigLogsGetResponseLogUser;
 export interface ConfigLogsRollbackResponseLog {
   id?: string | undefined;
   text?: string | undefined;
   html?: string | undefined;
-  diff?: ConfigLogsRollbackResponseLogDiffList | undefined;
+  diff?: ConfigLogsRollbackResponseLogDiffList | null | undefined;
   rollback?: boolean | undefined;
   created_at?: string | undefined;
   config?: string | undefined;
@@ -952,6 +951,7 @@ export interface DownloadSecretRequest {
   project?: string | undefined;
   /** Name of the config object. Not required if using a Service Token. */
   config?: string | undefined;
+  /** Use json or omit this parameter for the JSON dictionary response. Other formats belong to downloadSecretFile. */
   format?: DownloadSecretJsonFormat | (string & {}) | undefined;
   /** Transform secret names to a different case */
   name_transformer?: DownloadSecretRequestNameTransformer | (string & {}) | undefined;
@@ -3716,8 +3716,8 @@ export const activityLogsList: API.PaginatedOperationMethod<
   ActivityLogsListResponseLogsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(936, __c117, 0) as any as S.Schema<ActivityLogsListRequest>,
-    output: __S(938, __c117, 2) as any as S.Schema<ActivityLogsListResponse>,
+    input: __S(952, __c119, 0) as any as S.Schema<ActivityLogsListRequest>,
+    output: __S(954, __c119, 2) as any as S.Schema<ActivityLogsListResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -3737,8 +3737,8 @@ export const activityLogsRetrieve: API.OperationMethod<
   ActivityLogsRetrieveError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1048, __c131, 0) as any as S.Schema<ActivityLogsRetrieveRequest>,
-  output: __S(1049, __c131, 1) as any as S.Schema<ActivityLogsRetrieveResponse>,
+  input: __S(1064, __c133, 0) as any as S.Schema<ActivityLogsRetrieveRequest>,
+  output: __S(1065, __c133, 1) as any as S.Schema<ActivityLogsRetrieveResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3755,8 +3755,8 @@ export const addWebhook: API.OperationMethod<
   AddWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<AddWebhookRequest>,
-  output: __S(1160, __c145, 0) as any as S.Schema<AddWebhookResponse>,
+  input: __S(1160, __c145, 0) as any as S.Schema<AddWebhookRequest>,
+  output: __S(1176, __c147, 0) as any as S.Schema<AddWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3774,8 +3774,8 @@ export const auditGetUser: API.OperationMethod<
   AuditGetUserError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1272, __c159, 0) as any as S.Schema<AuditGetUserRequest>,
-  output: __S(1275, __c159, 3) as any as S.Schema<AuditGetUserResponse>,
+  input: __S(1288, __c161, 0) as any as S.Schema<AuditGetUserRequest>,
+  output: __S(1291, __c161, 3) as any as S.Schema<AuditGetUserResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3792,8 +3792,8 @@ export const authMe: API.OperationMethod<
   AuthMeError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c180, 0) as any as S.Schema<AuthMeRequest>,
-  output: __S(1441, __c180, 1) as any as S.Schema<AuthMeResponse>,
+  input: __S(1456, __c182, 0) as any as S.Schema<AuthMeRequest>,
+  output: __S(1457, __c182, 1) as any as S.Schema<AuthMeResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3810,8 +3810,8 @@ export const authOidc: API.OperationMethod<
   AuthOidcError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<AuthOidcRequest>,
-  output: __S(1561, __c195, 1) as any as S.Schema<AuthOidcResponse>,
+  input: __S(1576, __c197, 0) as any as S.Schema<AuthOidcRequest>,
+  output: __S(1577, __c197, 1) as any as S.Schema<AuthOidcResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -3829,8 +3829,8 @@ export const authorizeCliAuth: API.OperationMethod<
   AuthorizeCliAuthError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1672, __c209, 0) as any as S.Schema<AuthorizeCliAuthRequest>,
-  output: __S(1673, __c209, 1) as any as S.Schema<AuthorizeCliAuthResponse>,
+  input: __S(1688, __c211, 0) as any as S.Schema<AuthorizeCliAuthRequest>,
+  output: __S(1689, __c211, 1) as any as S.Schema<AuthorizeCliAuthResponse>,
   errors: [Conflict],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -3868,7 +3868,7 @@ export const configLogsGet: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<ConfigLogsGetRequest>,
-  output: __S(140, __c17, 4) as any as S.Schema<ConfigLogsGetResponse>,
+  output: __S(161, __c20, 1) as any as S.Schema<ConfigLogsGetResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3887,8 +3887,8 @@ export const configLogsList: API.PaginatedOperationMethod<
   ConfigLogsListResponseLogsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ConfigLogsListRequest>,
-    output: __S(243, __c30, 3) as any as S.Schema<ConfigLogsListResponse>,
+    input: __S(256, __c32, 0) as any as S.Schema<ConfigLogsListRequest>,
+    output: __S(259, __c32, 3) as any as S.Schema<ConfigLogsListResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -3908,8 +3908,8 @@ export const configLogsRollback: API.OperationMethod<
   ConfigLogsRollbackError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ConfigLogsRollbackRequest>,
-  output: __S(364, __c45, 4) as any as S.Schema<ConfigLogsRollbackResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<ConfigLogsRollbackRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<ConfigLogsRollbackResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3927,8 +3927,8 @@ export const configsAddTrustedIp: API.OperationMethod<
   ConfigsAddTrustedIpError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ConfigsAddTrustedIpRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<ConfigsAddTrustedIpResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<ConfigsAddTrustedIpRequest>,
+  output: __S(473, __c59, 1) as any as S.Schema<ConfigsAddTrustedIpResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3946,8 +3946,8 @@ export const configsDeleteTrustedIp: API.OperationMethod<
   ConfigsDeleteTrustedIpError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ConfigsDeleteTrustedIpRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ConfigsDeleteTrustedIpResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<ConfigsDeleteTrustedIpRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ConfigsDeleteTrustedIpResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3964,8 +3964,8 @@ export const configsInheritable: API.OperationMethod<
   ConfigsInheritableError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ConfigsInheritableRequest>,
-  output: __S(657, __c82, 1) as any as S.Schema<ConfigsInheritableResponse>,
+  input: __S(664, __c83, 0) as any as S.Schema<ConfigsInheritableRequest>,
+  output: __S(673, __c84, 1) as any as S.Schema<ConfigsInheritableResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -3983,8 +3983,8 @@ export const configsInherits: API.OperationMethod<
   ConfigsInheritsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(673, __c84, 1) as any as S.Schema<ConfigsInheritsRequest>,
-  output: __S(657, __c82, 1) as any as S.Schema<ConfigsInheritsResponse>,
+  input: __S(689, __c86, 1) as any as S.Schema<ConfigsInheritsRequest>,
+  output: __S(673, __c84, 1) as any as S.Schema<ConfigsInheritsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4002,8 +4002,8 @@ export const configsListTrustedIps: API.OperationMethod<
   ConfigsListTrustedIpsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<ConfigsListTrustedIpsRequest>,
-  output: __S(689, __c86, 1) as any as S.Schema<ConfigsListTrustedIpsResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<ConfigsListTrustedIpsRequest>,
+  output: __S(705, __c88, 1) as any as S.Schema<ConfigsListTrustedIpsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4020,8 +4020,8 @@ export const createChangeRequestPolicy: API.OperationMethod<
   CreateChangeRequestPolicyError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<CreateChangeRequestPolicyRequest>,
-  output: __S(712, __c89, 0) as any as S.Schema<CreateChangeRequestPolicyResponse>,
+  input: __S(712, __c89, 0) as any as S.Schema<CreateChangeRequestPolicyRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<CreateChangeRequestPolicyResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4039,7 +4039,7 @@ export const createConfig: API.OperationMethod<
   CreateConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<CreateConfigRequest>,
+  input: __S(752, __c94, 0) as any as S.Schema<CreateConfigRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<CreateConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
@@ -4058,8 +4058,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(752, __c94, 0) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(760, __c95, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4077,8 +4077,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(778, __c97, 2) as any as S.Schema<CreateGroupResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(794, __c99, 2) as any as S.Schema<CreateGroupResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4096,8 +4096,8 @@ export const createIntegration: API.OperationMethod<
   CreateIntegrationError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<CreateIntegrationRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateIntegrationResponse>,
+  input: __S(816, __c102, 0) as any as S.Schema<CreateIntegrationRequest>,
+  output: __S(824, __c103, 0) as any as S.Schema<CreateIntegrationResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4115,8 +4115,8 @@ export const createIntegrationExternalId: API.OperationMethod<
   CreateIntegrationExternalIdError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<CreateIntegrationExternalIdRequest>,
-  output: __S(833, __c104, 1) as any as S.Schema<CreateIntegrationExternalIdResponse>,
+  input: __S(848, __c106, 0) as any as S.Schema<CreateIntegrationExternalIdRequest>,
+  output: __S(849, __c106, 1) as any as S.Schema<CreateIntegrationExternalIdResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4134,8 +4134,8 @@ export const createIntegrationsIntegrationMember: API.OperationMethod<
   CreateIntegrationsIntegrationMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<CreateIntegrationsIntegrationMemberRequest>,
-  output: __S(856, __c107, 0) as any as S.Schema<CreateIntegrationsIntegrationMemberResponse>,
+  input: __S(856, __c107, 0) as any as S.Schema<CreateIntegrationsIntegrationMemberRequest>,
+  output: __S(872, __c109, 0) as any as S.Schema<CreateIntegrationsIntegrationMemberResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4153,8 +4153,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c108, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<CreateProjectResponse>,
+  input: __S(880, __c110, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(889, __c111, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4172,8 +4172,8 @@ export const createRotatedSecret: API.OperationMethod<
   CreateRotatedSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(881, __c110, 1) as any as S.Schema<CreateRotatedSecretRequest>,
-  output: __S(889, __c111, 1) as any as S.Schema<RotatedSecretResponse>,
+  input: __S(897, __c112, 1) as any as S.Schema<CreateRotatedSecretRequest>,
+  output: __S(905, __c113, 1) as any as S.Schema<RotatedSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4191,8 +4191,8 @@ export const createSync: API.OperationMethod<
   CreateSyncError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<CreateSyncRequest>,
-  output: __S(905, __c113, 1) as any as S.Schema<CreateSyncResponse>,
+  input: __S(912, __c114, 0) as any as S.Schema<CreateSyncRequest>,
+  output: __S(921, __c115, 1) as any as S.Schema<CreateSyncResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4210,8 +4210,8 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c114, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(920, __c115, 0) as any as S.Schema<CreateTagResponse>,
+  input: __S(928, __c116, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(936, __c117, 0) as any as S.Schema<CreateTagResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4229,8 +4229,8 @@ export const deleteChangeRequestPolicy: API.OperationMethod<
   DeleteChangeRequestPolicyError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<DeleteChangeRequestPolicyRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<DeleteChangeRequestPolicyResponse>,
+  input: __S(968, __c121, 0) as any as S.Schema<DeleteChangeRequestPolicyRequest>,
+  output: __S(976, __c122, 0) as any as S.Schema<DeleteChangeRequestPolicyResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4247,8 +4247,8 @@ export const deleteConfig: API.OperationMethod<
   DeleteConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(968, __c121, 0) as any as S.Schema<DeleteConfigRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<DeleteConfigResponse>,
+  input: __S(984, __c123, 0) as any as S.Schema<DeleteConfigRequest>,
+  output: __S(976, __c122, 0) as any as S.Schema<DeleteConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4265,8 +4265,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c122, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteEnvironmentResponse>,
+  input: __S(992, __c124, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4283,8 +4283,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(984, __c123, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteGroupResponse>,
+  input: __S(1000, __c125, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteGroupResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4301,8 +4301,8 @@ export const deleteIntegration: API.OperationMethod<
   DeleteIntegrationError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c124, 0) as any as S.Schema<DeleteIntegrationRequest>,
-  output: __S(1000, __c125, 0) as any as S.Schema<DeleteIntegrationResponse>,
+  input: __S(1008, __c126, 0) as any as S.Schema<DeleteIntegrationRequest>,
+  output: __S(1016, __c127, 0) as any as S.Schema<DeleteIntegrationResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4319,8 +4319,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c126, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(1024, __c128, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4337,8 +4337,8 @@ export const deleteRotatedSecret: API.OperationMethod<
   DeleteRotatedSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1016, __c127, 0) as any as S.Schema<DeleteRotatedSecretRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteRotatedSecretResponse>,
+  input: __S(1032, __c129, 0) as any as S.Schema<DeleteRotatedSecretRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteRotatedSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4355,8 +4355,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c128, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(1040, __c130, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4373,8 +4373,8 @@ export const deleteSync: API.OperationMethod<
   DeleteSyncError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1032, __c129, 0) as any as S.Schema<DeleteSyncRequest>,
-  output: __S(1000, __c125, 0) as any as S.Schema<DeleteSyncResponse>,
+  input: __S(1048, __c131, 0) as any as S.Schema<DeleteSyncRequest>,
+  output: __S(1016, __c127, 0) as any as S.Schema<DeleteSyncResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4391,8 +4391,8 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<DeleteTagRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeleteTagResponse>,
+  input: __S(1056, __c132, 0) as any as S.Schema<DeleteTagRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<DeleteTagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4410,13 +4410,13 @@ export const deleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsuni
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1056,
-    __c132,
+    1072,
+    __c134,
     0,
   ) as any as S.Schema<DeleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewRequest>,
   output: __S(
-    1065,
-    __c133,
+    1081,
+    __c135,
     1,
   ) as any as S.Schema<DeleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewResponse>,
   errors: [],
@@ -4436,13 +4436,13 @@ export const deleteV3workplaceserviceAccountsserviceAccountServiceAccountIdentit
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1072,
-    __c134,
+    1088,
+    __c136,
     0,
   ) as any as S.Schema<DeleteV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityRequest>,
   output: __S(
-    552,
-    __c69,
+    568,
+    __c71,
     0,
   ) as any as S.Schema<DeleteV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponse>,
   errors: [],
@@ -4461,8 +4461,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1080, __c135, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(1000, __c125, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(1096, __c137, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(1016, __c127, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4480,13 +4480,13 @@ export const deleteWorkplaceIntegrationsIntegrationMember: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1088,
-    __c136,
+    1104,
+    __c138,
     0,
   ) as any as S.Schema<DeleteWorkplaceIntegrationsIntegrationMemberRequest>,
   output: __S(
-    552,
-    __c69,
+    568,
+    __c71,
     0,
   ) as any as S.Schema<DeleteWorkplaceIntegrationsIntegrationMemberResponse>,
   errors: [],
@@ -4505,8 +4505,8 @@ export const disableWebhook: API.OperationMethod<
   DisableWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1096, __c137, 0) as any as S.Schema<DisableWebhookRequest>,
-  output: __S(1160, __c145, 0) as any as S.Schema<DisableWebhookResponse>,
+  input: __S(1112, __c139, 0) as any as S.Schema<DisableWebhookRequest>,
+  output: __S(1176, __c147, 0) as any as S.Schema<DisableWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4524,8 +4524,8 @@ export const downloadSecret: API.OperationMethod<
   DownloadSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c138, 0) as any as S.Schema<DownloadSecretRequest>,
-  output: __S(1106, __c138, 2) as any as S.Schema<DownloadSecretResponse>,
+  input: __S(1120, __c140, 0) as any as S.Schema<DownloadSecretRequest>,
+  output: __S(1122, __c140, 2) as any as S.Schema<DownloadSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4543,8 +4543,8 @@ export const downloadSecretFile: API.OperationMethod<
   DownloadSecretFileError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1112, __c139, 0) as any as S.Schema<DownloadSecretFileRequest>,
-  output: __S(1113, __c139, 1) as any as S.Schema<DownloadSecretFileResponse>,
+  input: __S(1128, __c141, 0) as any as S.Schema<DownloadSecretFileRequest>,
+  output: __S(1129, __c141, 1) as any as S.Schema<DownloadSecretFileResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4562,8 +4562,8 @@ export const dynamicSecretsIssueLease: API.OperationMethod<
   DynamicSecretsIssueLeaseError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c140, 0) as any as S.Schema<DynamicSecretsIssueLeaseRequest>,
-  output: __S(1121, __c140, 1) as any as S.Schema<DynamicSecretsIssueLeaseResponse>,
+  input: __S(1136, __c142, 0) as any as S.Schema<DynamicSecretsIssueLeaseRequest>,
+  output: __S(1137, __c142, 1) as any as S.Schema<DynamicSecretsIssueLeaseResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4581,8 +4581,8 @@ export const dynamicSecretsRevokeLease: API.OperationMethod<
   DynamicSecretsRevokeLeaseError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c141, 0) as any as S.Schema<DynamicSecretsRevokeLeaseRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<DynamicSecretsRevokeLeaseResponse>,
+  input: __S(1144, __c143, 0) as any as S.Schema<DynamicSecretsRevokeLeaseRequest>,
+  output: __S(976, __c122, 0) as any as S.Schema<DynamicSecretsRevokeLeaseResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4599,8 +4599,8 @@ export const enableWebhook: API.OperationMethod<
   EnableWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<EnableWebhookRequest>,
-  output: __S(1160, __c145, 0) as any as S.Schema<EnableWebhookResponse>,
+  input: __S(1152, __c144, 0) as any as S.Schema<EnableWebhookRequest>,
+  output: __S(1176, __c147, 0) as any as S.Schema<EnableWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4618,8 +4618,8 @@ export const generateCliAuth: API.OperationMethod<
   GenerateCliAuthError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<GenerateCliAuthRequest>,
-  output: __S(1185, __c148, 1) as any as S.Schema<GenerateCliAuthResponse>,
+  input: __S(1200, __c150, 0) as any as S.Schema<GenerateCliAuthRequest>,
+  output: __S(1201, __c150, 1) as any as S.Schema<GenerateCliAuthResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -4637,8 +4637,8 @@ export const getChangeRequestPolicy: API.OperationMethod<
   GetChangeRequestPolicyError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1192, __c149, 0) as any as S.Schema<GetChangeRequestPolicyRequest>,
-  output: __S(712, __c89, 0) as any as S.Schema<GetChangeRequestPolicyResponse>,
+  input: __S(1208, __c151, 0) as any as S.Schema<GetChangeRequestPolicyRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<GetChangeRequestPolicyResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4655,7 +4655,7 @@ export const getConfig: API.OperationMethod<
   GetConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c150, 0) as any as S.Schema<GetConfigRequest>,
+  input: __S(1216, __c152, 0) as any as S.Schema<GetConfigRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<GetConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
@@ -4673,8 +4673,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1208, __c151, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(752, __c94, 0) as any as S.Schema<GetEnvironmentResponse>,
+  input: __S(1224, __c153, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<GetEnvironmentResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4691,8 +4691,8 @@ export const getGroup: API.OperationMethod<
   GetGroupError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c152, 0) as any as S.Schema<GetGroupRequest>,
-  output: __S(1218, __c152, 2) as any as S.Schema<GetGroupResponse>,
+  input: __S(1232, __c154, 0) as any as S.Schema<GetGroupRequest>,
+  output: __S(1234, __c154, 2) as any as S.Schema<GetGroupResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4709,8 +4709,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c154, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(1234, __c154, 2) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(1248, __c156, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(1250, __c156, 2) as any as S.Schema<GetIntegrationResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4729,8 +4729,8 @@ export const getIntegrationsIntegrationMembers: API.PaginatedOperationMethod<
   GetIntegrationsIntegrationMembersResponseMembersItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1240, __c155, 0) as any as S.Schema<GetIntegrationsIntegrationMembersRequest>,
-    output: __S(1242, __c155, 2) as any as S.Schema<GetIntegrationsIntegrationMembersResponse>,
+    input: __S(1256, __c157, 0) as any as S.Schema<GetIntegrationsIntegrationMembersRequest>,
+    output: __S(1258, __c157, 2) as any as S.Schema<GetIntegrationsIntegrationMembersResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -4755,8 +4755,8 @@ export const getMember: API.OperationMethod<
   GetMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<GetMemberResponse>,
+  input: __S(1264, __c158, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<GetMemberResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4773,8 +4773,8 @@ export const getOptions: API.OperationMethod<
   GetOptionsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1256, __c157, 0) as any as S.Schema<GetOptionsRequest>,
-  output: __S(1000, __c125, 0) as any as S.Schema<GetOptionsResponse>,
+  input: __S(1272, __c159, 0) as any as S.Schema<GetOptionsRequest>,
+  output: __S(1016, __c127, 0) as any as S.Schema<GetOptionsResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4791,8 +4791,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c158, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<GetProjectResponse>,
+  input: __S(1280, __c160, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(889, __c111, 1) as any as S.Schema<GetProjectResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4809,8 +4809,8 @@ export const getRotatedSecret: API.OperationMethod<
   GetRotatedSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c160, 0) as any as S.Schema<GetRotatedSecretRequest>,
-  output: __S(889, __c111, 1) as any as S.Schema<RotatedSecretResponse>,
+  input: __S(1296, __c162, 0) as any as S.Schema<GetRotatedSecretRequest>,
+  output: __S(905, __c113, 1) as any as S.Schema<RotatedSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4827,8 +4827,8 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1288, __c161, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(1289, __c161, 1) as any as S.Schema<GetSecretResponse>,
+  input: __S(1304, __c163, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(1305, __c163, 1) as any as S.Schema<GetSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4845,8 +4845,8 @@ export const getSync: API.OperationMethod<
   GetSyncError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c164, 0) as any as S.Schema<GetSyncRequest>,
-  output: __S(905, __c113, 1) as any as S.Schema<GetSyncResponse>,
+  input: __S(1328, __c166, 0) as any as S.Schema<GetSyncRequest>,
+  output: __S(921, __c115, 1) as any as S.Schema<GetSyncResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4863,8 +4863,8 @@ export const getTag: API.OperationMethod<
   GetTagError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1320, __c165, 0) as any as S.Schema<GetTagRequest>,
-  output: __S(920, __c115, 0) as any as S.Schema<GetTagResponse>,
+  input: __S(1336, __c167, 0) as any as S.Schema<GetTagRequest>,
+  output: __S(936, __c117, 0) as any as S.Schema<GetTagResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4881,8 +4881,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c166, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(1336, __c167, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(1344, __c168, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(1352, __c169, 0) as any as S.Schema<GetUserResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -4900,8 +4900,8 @@ export const getV3workplacechangeRequests: API.PaginatedOperationMethod<
   GetV3workplacechangeRequestsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1352, __c169, 0) as any as S.Schema<GetV3workplacechangeRequestsRequest>,
-    output: __S(1357, __c169, 5) as any as S.Schema<GetV3workplacechangeRequestsResponse>,
+    input: __S(1368, __c171, 0) as any as S.Schema<GetV3workplacechangeRequestsRequest>,
+    output: __S(1373, __c171, 5) as any as S.Schema<GetV3workplacechangeRequestsResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -4921,13 +4921,13 @@ export const getV3workplacechangeRequestschangeRequestChangeRequestId: API.Opera
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1376,
-    __c172,
+    1392,
+    __c174,
     0,
   ) as any as S.Schema<GetV3workplacechangeRequestschangeRequestChangeRequestIdRequest>,
   output: __S(
-    1379,
-    __c172,
+    1395,
+    __c174,
     3,
   ) as any as S.Schema<GetV3workplacechangeRequestschangeRequestChangeRequestIdResponse>,
   errors: [],
@@ -4947,13 +4947,13 @@ export const getV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUn
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1392,
-    __c174,
+    1408,
+    __c176,
     0,
   ) as any as S.Schema<GetV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdRequest>,
   output: __S(
-    1393,
-    __c174,
+    1409,
+    __c176,
     1,
   ) as any as S.Schema<GetV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdResponse>,
   errors: [],
@@ -4975,13 +4975,13 @@ export const getV3workplaceserviceAccountsserviceAccountServiceAccountIdentities
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      1400,
-      __c175,
+      1416,
+      __c177,
       0,
     ) as any as S.Schema<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesRequest>,
     output: __S(
-      1403,
-      __c175,
+      1419,
+      __c177,
       3,
     ) as any as S.Schema<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponse>,
     errors: [],
@@ -5009,13 +5009,13 @@ export const getV3workplaceserviceAccountsserviceAccountServiceAccountIdentities
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1424,
-    __c178,
+    1440,
+    __c180,
     0,
   ) as any as S.Schema<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityRequest>,
   output: __S(
-    1433,
-    __c179,
+    1449,
+    __c181,
     1,
   ) as any as S.Schema<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponse>,
   errors: [],
@@ -5034,8 +5034,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1464, __c183, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(1160, __c145, 0) as any as S.Schema<GetWebhookResponse>,
+  input: __S(1480, __c185, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(1176, __c147, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5052,8 +5052,8 @@ export const getWorkplace: API.OperationMethod<
   GetWorkplaceError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c184, 0) as any as S.Schema<GetWorkplaceRequest>,
-  output: __S(1481, __c185, 1) as any as S.Schema<GetWorkplaceResponse>,
+  input: __S(1488, __c186, 0) as any as S.Schema<GetWorkplaceRequest>,
+  output: __S(1497, __c187, 1) as any as S.Schema<GetWorkplaceResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5070,8 +5070,8 @@ export const getWorkplaceIntegrationsIntegrationMember: API.OperationMethod<
   GetWorkplaceIntegrationsIntegrationMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c186, 0) as any as S.Schema<GetWorkplaceIntegrationsIntegrationMemberRequest>,
-  output: __S(856, __c107, 0) as any as S.Schema<GetWorkplaceIntegrationsIntegrationMemberResponse>,
+  input: __S(1504, __c188, 0) as any as S.Schema<GetWorkplaceIntegrationsIntegrationMemberRequest>,
+  output: __S(872, __c109, 0) as any as S.Schema<GetWorkplaceIntegrationsIntegrationMemberResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5088,8 +5088,8 @@ export const groupsAddMember: API.OperationMethod<
   GroupsAddMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1496, __c187, 0) as any as S.Schema<GroupsAddMemberRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<GroupsAddMemberResponse>,
+  input: __S(1512, __c189, 0) as any as S.Schema<GroupsAddMemberRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<GroupsAddMemberResponse>,
   errors: [Conflict],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5107,8 +5107,8 @@ export const groupsDeleteMember: API.OperationMethod<
   GroupsDeleteMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c188, 0) as any as S.Schema<GroupsDeleteMemberRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<GroupsDeleteMemberResponse>,
+  input: __S(1520, __c190, 0) as any as S.Schema<GroupsDeleteMemberRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<GroupsDeleteMemberResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5125,8 +5125,8 @@ export const importTemplate: API.OperationMethod<
   ImportTemplateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1512, __c189, 0) as any as S.Schema<ImportTemplateRequest>,
-  output: __S(1513, __c189, 1) as any as S.Schema<ImportTemplateResponse>,
+  input: __S(1528, __c191, 0) as any as S.Schema<ImportTemplateRequest>,
+  output: __S(1529, __c191, 1) as any as S.Schema<ImportTemplateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5144,8 +5144,8 @@ export const initiateMfaRecovery: API.OperationMethod<
   InitiateMfaRecoveryError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1528, __c191, 0) as any as S.Schema<InitiateMfaRecoveryRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<InitiateMfaRecoveryResponse>,
+  input: __S(1544, __c193, 0) as any as S.Schema<InitiateMfaRecoveryRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<InitiateMfaRecoveryResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5163,8 +5163,8 @@ export const listChangeRequestPolicies: API.OperationMethod<
   ListChangeRequestPoliciesError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c192, 0) as any as S.Schema<ListChangeRequestPoliciesRequest>,
-  output: __S(1539, __c192, 3) as any as S.Schema<ListChangeRequestPoliciesResponse>,
+  input: __S(1552, __c194, 0) as any as S.Schema<ListChangeRequestPoliciesRequest>,
+  output: __S(1555, __c194, 3) as any as S.Schema<ListChangeRequestPoliciesResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5183,8 +5183,8 @@ export const listConfigs: API.PaginatedOperationMethod<
   ListConfigsResponseConfigsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1544, __c193, 0) as any as S.Schema<ListConfigsRequest>,
-    output: __S(1547, __c193, 3) as any as S.Schema<ListConfigsResponse>,
+    input: __S(1560, __c195, 0) as any as S.Schema<ListConfigsRequest>,
+    output: __S(1563, __c195, 3) as any as S.Schema<ListConfigsResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5209,8 +5209,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(1554, __c194, 2) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(1568, __c196, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(1570, __c196, 2) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5229,8 +5229,8 @@ export const listGroupMembers: API.PaginatedOperationMethod<
   GetGroupResponseGroupMembersItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c196, 0) as any as S.Schema<ListGroupMembersRequest>,
-    output: __S(1569, __c196, 1) as any as S.Schema<ListGroupMembersResponse>,
+    input: __S(1584, __c198, 0) as any as S.Schema<ListGroupMembersRequest>,
+    output: __S(1585, __c198, 1) as any as S.Schema<ListGroupMembersResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5257,8 +5257,8 @@ export const listGroups: API.PaginatedOperationMethod<
   ListGroupsResponseGroupsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1576, __c197, 0) as any as S.Schema<ListGroupsRequest>,
-    output: __S(1579, __c197, 3) as any as S.Schema<ListGroupsResponse>,
+    input: __S(1592, __c199, 0) as any as S.Schema<ListGroupsRequest>,
+    output: __S(1595, __c199, 3) as any as S.Schema<ListGroupsResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5283,8 +5283,8 @@ export const listIntegrations: API.OperationMethod<
   ListIntegrationsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c198, 0) as any as S.Schema<ListIntegrationsRequest>,
-  output: __S(1587, __c198, 3) as any as S.Schema<ListIntegrationsResponse>,
+  input: __S(1600, __c200, 0) as any as S.Schema<ListIntegrationsRequest>,
+  output: __S(1603, __c200, 3) as any as S.Schema<ListIntegrationsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5303,8 +5303,8 @@ export const listInvites: API.PaginatedOperationMethod<
   ListInvitesResponseInvitesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1592, __c199, 0) as any as S.Schema<ListInvitesRequest>,
-    output: __S(1595, __c199, 3) as any as S.Schema<ListInvitesResponse>,
+    input: __S(1608, __c201, 0) as any as S.Schema<ListInvitesRequest>,
+    output: __S(1611, __c201, 3) as any as S.Schema<ListInvitesResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5331,8 +5331,8 @@ export const listProjects: API.PaginatedOperationMethod<
   ListProjectsResponseProjectsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1608, __c201, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(1609, __c201, 1) as any as S.Schema<ListProjectsResponse>,
+    input: __S(1624, __c203, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(1625, __c203, 1) as any as S.Schema<ListProjectsResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5357,8 +5357,8 @@ export const listSecrets: API.OperationMethod<
   ListSecretsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c202, 0) as any as S.Schema<ListSecretsRequest>,
-  output: __S(1625, __c203, 1) as any as S.Schema<ListSecretsResponse>,
+  input: __S(1632, __c204, 0) as any as S.Schema<ListSecretsRequest>,
+  output: __S(1641, __c205, 1) as any as S.Schema<ListSecretsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5376,8 +5376,8 @@ export const listTags: API.OperationMethod<
   ListTagsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c204, 0) as any as S.Schema<ListTagsRequest>,
-  output: __S(1641, __c205, 1) as any as S.Schema<ListTagsResponse>,
+  input: __S(1648, __c206, 0) as any as S.Schema<ListTagsRequest>,
+  output: __S(1657, __c207, 1) as any as S.Schema<ListTagsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5396,8 +5396,8 @@ export const listUsers: API.PaginatedOperationMethod<
   GetUserResponseWorkplaceUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1648, __c206, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(1650, __c206, 2) as any as S.Schema<ListUsersResponse>,
+    input: __S(1664, __c208, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(1666, __c208, 2) as any as S.Schema<ListUsersResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -5417,8 +5417,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1656, __c207, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(1658, __c207, 2) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(1672, __c209, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(1674, __c209, 2) as any as S.Schema<ListWebhooksResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5435,7 +5435,7 @@ export const lockConfig: API.OperationMethod<
   LockConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c208, 0) as any as S.Schema<LockConfigRequest>,
+  input: __S(1680, __c210, 0) as any as S.Schema<LockConfigRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<LockConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
@@ -5454,8 +5454,8 @@ export const pingConfig: API.OperationMethod<
   PingConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c210, 0) as any as S.Schema<PingConfigRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<PingConfigResponse>,
+  input: __S(1696, __c212, 0) as any as S.Schema<PingConfigRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<PingConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5471,8 +5471,8 @@ export const postV3workplacechangeRequests: API.OperationMethod<
   PostV3workplacechangeRequestsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1692, __c211, 4) as any as S.Schema<PostV3workplacechangeRequestsRequest>,
-  output: __S(1697, __c212, 1) as any as S.Schema<PostV3workplacechangeRequestsResponse>,
+  input: __S(1708, __c213, 4) as any as S.Schema<PostV3workplacechangeRequestsRequest>,
+  output: __S(1713, __c214, 1) as any as S.Schema<PostV3workplacechangeRequestsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5490,13 +5490,13 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestId: API.Oper
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1704,
-    __c213,
+    1720,
+    __c215,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdRequest>,
   output: __S(
-    1705,
-    __c213,
+    1721,
+    __c215,
     1,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdResponse>,
   errors: [],
@@ -5515,13 +5515,13 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdClose: API
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1712,
-    __c214,
+    1728,
+    __c216,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdCloseRequest>,
   output: __S(
-    960,
-    __c120,
+    976,
+    __c122,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdCloseResponse>,
   errors: [],
@@ -5542,13 +5542,13 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitU
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1720,
-    __c215,
+    1736,
+    __c217,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApplyRequest>,
   output: __S(
-    1065,
-    __c133,
+    1081,
+    __c135,
     1,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApplyResponse>,
   errors: [],
@@ -5569,13 +5569,13 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitU
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c216,
+    1744,
+    __c218,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewRequest>,
   output: __S(
-    1065,
-    __c133,
+    1081,
+    __c135,
     1,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewResponse>,
   errors: [],
@@ -5596,13 +5596,13 @@ export const postV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitU
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1736,
-    __c217,
+    1752,
+    __c219,
     0,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatusRequest>,
   output: __S(
-    1065,
-    __c133,
+    1081,
+    __c135,
     1,
   ) as any as S.Schema<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatusResponse>,
   errors: [],
@@ -5622,13 +5622,13 @@ export const postV3workplaceserviceAccountsserviceAccountServiceAccountIdentitie
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1744,
-    __c218,
+    1760,
+    __c220,
     0,
   ) as any as S.Schema<PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesRequest>,
   output: __S(
-    1747,
-    __c218,
+    1763,
+    __c220,
     3,
   ) as any as S.Schema<PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponse>,
   errors: [],
@@ -5648,8 +5648,8 @@ export const projectMembersAdd: API.OperationMethod<
   ProjectMembersAddError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<ProjectMembersAddRequest>,
-  output: __S(1792, __c224, 0) as any as S.Schema<ProjectMembersAddResponse>,
+  input: __S(1776, __c222, 0) as any as S.Schema<ProjectMembersAddRequest>,
+  output: __S(1808, __c226, 0) as any as S.Schema<ProjectMembersAddResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5667,8 +5667,8 @@ export const projectMembersDelete: API.OperationMethod<
   ProjectMembersDeleteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1800, __c225, 0) as any as S.Schema<ProjectMembersDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ProjectMembersDeleteResponse>,
+  input: __S(1816, __c227, 0) as any as S.Schema<ProjectMembersDeleteRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ProjectMembersDeleteResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5686,7 +5686,7 @@ export const projectMembersGet: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ProjectMembersGetRequest>,
-  output: __S(1792, __c224, 0) as any as S.Schema<ProjectMembersGetResponse>,
+  output: __S(1808, __c226, 0) as any as S.Schema<ProjectMembersGetResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5732,7 +5732,7 @@ export const projectMembersRolesAdd: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ProjectMembersRolesAddRequest>,
-  output: __S(1792, __c224, 0) as any as S.Schema<ProjectMembersRolesAddResponse>,
+  output: __S(1808, __c226, 0) as any as S.Schema<ProjectMembersRolesAddResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5751,7 +5751,7 @@ export const projectMembersRolesDelete: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ProjectMembersRolesDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ProjectMembersRolesDeleteResponse>,
+  output: __S(568, __c71, 0) as any as S.Schema<ProjectMembersRolesDeleteResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5805,7 +5805,7 @@ export const projectMembersRolesUpdate: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<ProjectMembersRolesUpdateRequest>,
-  output: __S(1792, __c224, 0) as any as S.Schema<ProjectMembersRolesUpdateResponse>,
+  output: __S(1808, __c226, 0) as any as S.Schema<ProjectMembersRolesUpdateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5824,7 +5824,7 @@ export const projectMembersUpdate: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<ProjectMembersUpdateRequest>,
-  output: __S(1792, __c224, 0) as any as S.Schema<ProjectMembersUpdateResponse>,
+  output: __S(1808, __c226, 0) as any as S.Schema<ProjectMembersUpdateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5862,7 +5862,7 @@ export const projectRolesDelete: API.OperationMethod<
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<ProjectRolesDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ProjectRolesDeleteResponse>,
+  output: __S(568, __c71, 0) as any as S.Schema<ProjectRolesDeleteResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5879,7 +5879,7 @@ export const projectRolesGet: API.OperationMethod<
   ProjectRolesGetError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ProjectRolesGetRequest>,
+  input: __S(168, __c21, 0) as any as S.Schema<ProjectRolesGetRequest>,
   output: __S(120, __c15, 0) as any as S.Schema<ProjectRolesGetResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
@@ -5897,8 +5897,8 @@ export const projectRolesList: API.OperationMethod<
   ProjectRolesListError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ProjectRolesListRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<ProjectRolesListResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<ProjectRolesListRequest>,
+  output: __S(178, __c22, 2) as any as S.Schema<ProjectRolesListResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5915,8 +5915,8 @@ export const projectRolesListPermissions: API.OperationMethod<
   ProjectRolesListPermissionsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ProjectRolesListPermissionsRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<ProjectRolesListPermissionsResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<ProjectRolesListPermissionsRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<ProjectRolesListPermissionsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5933,7 +5933,7 @@ export const projectRolesUpdate: API.OperationMethod<
   ProjectRolesUpdateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ProjectRolesUpdateRequest>,
+  input: __S(200, __c25, 0) as any as S.Schema<ProjectRolesUpdateRequest>,
   output: __S(120, __c15, 0) as any as S.Schema<ProjectRolesUpdateResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
@@ -5952,8 +5952,8 @@ export const projectTagsAssign: API.OperationMethod<
   ProjectTagsAssignError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ProjectTagsAssignRequest>,
-  output: __S(920, __c115, 0) as any as S.Schema<ProjectTagsAssignResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<ProjectTagsAssignRequest>,
+  output: __S(936, __c117, 0) as any as S.Schema<ProjectTagsAssignResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5971,8 +5971,8 @@ export const projectTagsList: API.OperationMethod<
   ProjectTagsListError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ProjectTagsListRequest>,
-  output: __S(1641, __c205, 1) as any as S.Schema<ProjectTagsListResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<ProjectTagsListRequest>,
+  output: __S(1657, __c207, 1) as any as S.Schema<ProjectTagsListResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -5989,8 +5989,8 @@ export const projectTagsUnassign: API.OperationMethod<
   ProjectTagsUnassignError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<ProjectTagsUnassignRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ProjectTagsUnassignResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<ProjectTagsUnassignRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ProjectTagsUnassignResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6007,13 +6007,13 @@ export const putV3workplacechangeRequestschangeRequestChangeRequestId: API.Opera
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    220,
-    __c27,
+    236,
+    __c29,
     4,
   ) as any as S.Schema<PutV3workplacechangeRequestschangeRequestChangeRequestIdRequest>,
   output: __S(
-    1697,
-    __c212,
+    1713,
+    __c214,
     1,
   ) as any as S.Schema<PutV3workplacechangeRequestschangeRequestChangeRequestIdResponse>,
   errors: [],
@@ -6034,13 +6034,13 @@ export const putV3workplaceserviceAccountsserviceAccountServiceAccountIdentities
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    224,
-    __c28,
+    240,
+    __c30,
     0,
   ) as any as S.Schema<PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityRequest>,
   output: __S(
-    1433,
-    __c179,
+    1449,
+    __c181,
     1,
   ) as any as S.Schema<PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponse>,
   errors: [],
@@ -6059,8 +6059,8 @@ export const renameEnvironment: API.OperationMethod<
   RenameEnvironmentError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<RenameEnvironmentRequest>,
-  output: __S(752, __c94, 0) as any as S.Schema<RenameEnvironmentResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<RenameEnvironmentRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<RenameEnvironmentResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6077,8 +6077,8 @@ export const replaceGroupMembers: API.OperationMethod<
   ReplaceGroupMembersError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<ReplaceGroupMembersRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ReplaceGroupMembersResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<ReplaceGroupMembersRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ReplaceGroupMembersResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6095,8 +6095,8 @@ export const revokeAuth: API.OperationMethod<
   RevokeAuthError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<RevokeAuthRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<RevokeAuthResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<RevokeAuthRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<RevokeAuthResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -6114,8 +6114,8 @@ export const revokeCliAuth: API.OperationMethod<
   RevokeCliAuthError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<RevokeCliAuthRequest>,
-  output: __S(1000, __c125, 0) as any as S.Schema<RevokeCliAuthResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<RevokeCliAuthRequest>,
+  output: __S(1016, __c127, 0) as any as S.Schema<RevokeCliAuthResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -6133,8 +6133,8 @@ export const rollCliAuth: API.OperationMethod<
   RollCliAuthError,
   DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<RollCliAuthRequest>,
-  output: __S(273, __c34, 1) as any as S.Schema<RollCliAuthResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<RollCliAuthRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<RollCliAuthResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerPublicProtocol,
@@ -6152,8 +6152,8 @@ export const secretsNames: API.OperationMethod<
   SecretsNamesError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<SecretsNamesRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<SecretsNamesResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<SecretsNamesRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<SecretsNamesResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6171,8 +6171,8 @@ export const secretsUpdateNote: API.OperationMethod<
   SecretsUpdateNoteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<SecretsUpdateNoteRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<SecretsUpdateNoteResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<SecretsUpdateNoteRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<SecretsUpdateNoteResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6190,8 +6190,8 @@ export const serviceAccountsCreate: API.OperationMethod<
   ServiceAccountsCreateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<ServiceAccountsCreateRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<ServiceAccountsCreateResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<ServiceAccountsCreateRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<ServiceAccountsCreateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6209,8 +6209,8 @@ export const serviceAccountsDelete: API.OperationMethod<
   ServiceAccountsDeleteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<ServiceAccountsDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ServiceAccountsDeleteResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<ServiceAccountsDeleteRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccountsDeleteResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6227,8 +6227,8 @@ export const serviceAccountsGet: API.OperationMethod<
   ServiceAccountsGetError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ServiceAccountsGetRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<ServiceAccountsGetResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<ServiceAccountsGetRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<ServiceAccountsGetResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6247,8 +6247,8 @@ export const serviceAccountsList: API.PaginatedOperationMethod<
   ServiceAccountsListResponseServiceAccountsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c44, 0) as any as S.Schema<ServiceAccountsListRequest>,
-    output: __S(354, __c44, 2) as any as S.Schema<ServiceAccountsListResponse>,
+    input: __S(368, __c46, 0) as any as S.Schema<ServiceAccountsListRequest>,
+    output: __S(370, __c46, 2) as any as S.Schema<ServiceAccountsListResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -6273,8 +6273,8 @@ export const serviceAccountsUpdate: API.OperationMethod<
   ServiceAccountsUpdateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<ServiceAccountsUpdateRequest>,
-  output: __S(372, __c46, 4) as any as S.Schema<ServiceAccountsUpdateResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<ServiceAccountsUpdateRequest>,
+  output: __S(388, __c48, 4) as any as S.Schema<ServiceAccountsUpdateResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6292,8 +6292,8 @@ export const serviceAccountTokensCreate: API.OperationMethod<
   ServiceAccountTokensCreateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<ServiceAccountTokensCreateRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<ServiceAccountTokensCreateResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<ServiceAccountTokensCreateRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<ServiceAccountTokensCreateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6311,8 +6311,8 @@ export const serviceAccountTokensDelete: API.OperationMethod<
   ServiceAccountTokensDeleteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<ServiceAccountTokensDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<ServiceAccountTokensDeleteResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<ServiceAccountTokensDeleteRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccountTokensDeleteResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6329,8 +6329,8 @@ export const serviceAccountTokensGet: API.OperationMethod<
   ServiceAccountTokensGetError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<ServiceAccountTokensGetRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<ServiceAccountTokensGetResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<ServiceAccountTokensGetRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<ServiceAccountTokensGetResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6349,8 +6349,8 @@ export const serviceAccountTokensList: API.PaginatedOperationMethod<
   ServiceAccountTokensCreateResponseApiToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(408, __c51, 0) as any as S.Schema<ServiceAccountTokensListRequest>,
-    output: __S(410, __c51, 2) as any as S.Schema<ServiceAccountTokensListResponse>,
+    input: __S(424, __c53, 0) as any as S.Schema<ServiceAccountTokensListRequest>,
+    output: __S(426, __c53, 2) as any as S.Schema<ServiceAccountTokensListResponse>,
     errors: [],
     serviceErrors: DopplerServiceErrors,
     protocol: DopplerProtocol,
@@ -6375,8 +6375,8 @@ export const serviceTokensCreate: API.OperationMethod<
   ServiceTokensCreateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<ServiceTokensCreateRequest>,
-  output: __S(418, __c52, 2) as any as S.Schema<ServiceTokensCreateResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<ServiceTokensCreateRequest>,
+  output: __S(434, __c54, 2) as any as S.Schema<ServiceTokensCreateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6394,8 +6394,8 @@ export const serviceTokensDelete: API.OperationMethod<
   ServiceTokensDeleteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<ServiceTokensDeleteRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<ServiceTokensDeleteResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<ServiceTokensDeleteRequest>,
+  output: __S(976, __c122, 0) as any as S.Schema<ServiceTokensDeleteResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6412,8 +6412,8 @@ export const serviceTokensList: API.OperationMethod<
   ServiceTokensListError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<ServiceTokensListRequest>,
-  output: __S(435, __c54, 3) as any as S.Schema<ServiceTokensListResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<ServiceTokensListRequest>,
+  output: __S(451, __c56, 3) as any as S.Schema<ServiceTokensListResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6430,8 +6430,8 @@ export const shareSecret: API.OperationMethod<
   ShareSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<ShareSecretRequest>,
-  output: __S(441, __c55, 1) as any as S.Schema<ShareSecretResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<ShareSecretRequest>,
+  output: __S(457, __c57, 1) as any as S.Schema<ShareSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6449,8 +6449,8 @@ export const shareSecretEncrypted: API.OperationMethod<
   ShareSecretEncryptedError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<ShareSecretEncryptedRequest>,
-  output: __S(449, __c56, 1) as any as S.Schema<ShareSecretEncryptedResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<ShareSecretEncryptedRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<ShareSecretEncryptedResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6468,7 +6468,7 @@ export const unlockConfig: API.OperationMethod<
   UnlockConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<UnlockConfigRequest>,
+  input: __S(480, __c60, 0) as any as S.Schema<UnlockConfigRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<UnlockConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
@@ -6487,8 +6487,8 @@ export const updateChangeRequestPolicy: API.OperationMethod<
   UpdateChangeRequestPolicyError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<UpdateChangeRequestPolicyRequest>,
-  output: __S(712, __c89, 0) as any as S.Schema<UpdateChangeRequestPolicyResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<UpdateChangeRequestPolicyRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<UpdateChangeRequestPolicyResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6506,7 +6506,7 @@ export const updateConfig: API.OperationMethod<
   UpdateConfigError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<UpdateConfigRequest>,
+  input: __S(496, __c62, 0) as any as S.Schema<UpdateConfigRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<UpdateConfigResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
@@ -6518,15 +6518,15 @@ export const updateConfig: API.OperationMethod<
 }));
 
 export type UpdateConfigSecretNoteError = DopplerOpError;
-/** Set a secret note through a specific config; notes are project-scoped. */
+/** Set a project-scoped secret note through the legacy config endpoint. Prefer the project-level operation for new clients. */
 export const updateConfigSecretNote: API.OperationMethod<
   UpdateConfigSecretNoteRequest,
   SecretsUpdateNoteResponse,
   UpdateConfigSecretNoteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<UpdateConfigSecretNoteRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<SecretsUpdateNoteResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<UpdateConfigSecretNoteRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<SecretsUpdateNoteResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6544,8 +6544,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(778, __c97, 2) as any as S.Schema<UpdateGroupResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(794, __c99, 2) as any as S.Schema<UpdateGroupResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6563,8 +6563,8 @@ export const updateIntegration: API.OperationMethod<
   UpdateIntegrationError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<UpdateIntegrationRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<UpdateIntegrationResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<UpdateIntegrationRequest>,
+  output: __S(824, __c103, 0) as any as S.Schema<UpdateIntegrationResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6581,8 +6581,8 @@ export const updateIntegrationsIntegrationMember: API.OperationMethod<
   UpdateIntegrationsIntegrationMemberError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<UpdateIntegrationsIntegrationMemberRequest>,
-  output: __S(856, __c107, 0) as any as S.Schema<UpdateIntegrationsIntegrationMemberResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<UpdateIntegrationsIntegrationMemberRequest>,
+  output: __S(872, __c109, 0) as any as S.Schema<UpdateIntegrationsIntegrationMemberResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6600,8 +6600,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(889, __c111, 1) as any as S.Schema<UpdateProjectResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6619,8 +6619,8 @@ export const updateRotatedSecret: API.OperationMethod<
   UpdateRotatedSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<UpdateRotatedSecretRequest>,
-  output: __S(889, __c111, 1) as any as S.Schema<RotatedSecretResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<UpdateRotatedSecretRequest>,
+  output: __S(905, __c113, 1) as any as S.Schema<RotatedSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6637,8 +6637,8 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(539, __c67, 3) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(1625, __c203, 1) as any as S.Schema<UpdateSecretResponse>,
+  input: __S(555, __c69, 3) as any as S.Schema<UpdateSecretRequest>,
+  output: __S(1641, __c205, 1) as any as S.Schema<UpdateSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6656,8 +6656,8 @@ export const updateTag: API.OperationMethod<
   UpdateTagError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<UpdateTagRequest>,
-  output: __S(920, __c115, 0) as any as S.Schema<UpdateTagResponse>,
+  input: __S(576, __c72, 0) as any as S.Schema<UpdateTagRequest>,
+  output: __S(936, __c117, 0) as any as S.Schema<UpdateTagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6675,8 +6675,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(1336, __c167, 0) as any as S.Schema<UpdateUserResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(1352, __c169, 0) as any as S.Schema<UpdateUserResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6694,8 +6694,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(1160, __c145, 0) as any as S.Schema<UpdateWebhookResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(1176, __c147, 0) as any as S.Schema<UpdateWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6713,8 +6713,8 @@ export const updateWorkplace: API.OperationMethod<
   UpdateWorkplaceError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<UpdateWorkplaceRequest>,
-  output: __S(1481, __c185, 1) as any as S.Schema<UpdateWorkplaceResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<UpdateWorkplaceRequest>,
+  output: __S(1497, __c187, 1) as any as S.Schema<UpdateWorkplaceResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6732,8 +6732,8 @@ export const uploadSecrets: API.OperationMethod<
   UploadSecretsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<UploadSecretsRequest>,
-  output: __S(1625, __c203, 1) as any as S.Schema<UpdateSecretResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<UploadSecretsRequest>,
+  output: __S(1641, __c205, 1) as any as S.Schema<UpdateSecretResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6751,8 +6751,8 @@ export const workplaceRolesCreate: API.OperationMethod<
   WorkplaceRolesCreateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<WorkplaceRolesCreateRequest>,
-  output: __S(608, __c76, 0) as any as S.Schema<WorkplaceRolesCreateResponse>,
+  input: __S(616, __c77, 0) as any as S.Schema<WorkplaceRolesCreateRequest>,
+  output: __S(624, __c78, 0) as any as S.Schema<WorkplaceRolesCreateResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6770,8 +6770,8 @@ export const workplaceRolesDelete: API.OperationMethod<
   WorkplaceRolesDeleteError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<WorkplaceRolesDeleteRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<WorkplaceRolesDeleteResponse>,
+  input: __S(632, __c79, 0) as any as S.Schema<WorkplaceRolesDeleteRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<WorkplaceRolesDeleteResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6788,8 +6788,8 @@ export const workplaceRolesGet: API.OperationMethod<
   WorkplaceRolesGetError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<WorkplaceRolesGetRequest>,
-  output: __S(608, __c76, 0) as any as S.Schema<WorkplaceRolesGetResponse>,
+  input: __S(640, __c80, 0) as any as S.Schema<WorkplaceRolesGetRequest>,
+  output: __S(624, __c78, 0) as any as S.Schema<WorkplaceRolesGetResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6806,8 +6806,8 @@ export const workplaceRolesList: API.OperationMethod<
   WorkplaceRolesListError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<WorkplaceRolesListRequest>,
-  output: __S(634, __c79, 2) as any as S.Schema<WorkplaceRolesListResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<WorkplaceRolesListRequest>,
+  output: __S(650, __c81, 2) as any as S.Schema<WorkplaceRolesListResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6824,8 +6824,8 @@ export const workplaceRolesListPermissions: API.OperationMethod<
   WorkplaceRolesListPermissionsError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<WorkplaceRolesListPermissionsRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<WorkplaceRolesListPermissionsResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<WorkplaceRolesListPermissionsRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<WorkplaceRolesListPermissionsResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6842,8 +6842,8 @@ export const workplaceRolesUpdate: API.OperationMethod<
   WorkplaceRolesUpdateError,
   DopplerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<WorkplaceRolesUpdateRequest>,
-  output: __S(608, __c76, 0) as any as S.Schema<WorkplaceRolesUpdateResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<WorkplaceRolesUpdateRequest>,
+  output: __S(624, __c78, 0) as any as S.Schema<WorkplaceRolesUpdateResponse>,
   errors: [NotFound],
   serviceErrors: DopplerServiceErrors,
   protocol: DopplerProtocol,
@@ -6953,7 +6953,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/projects/project/members", code: 200 })),
       ).annotate({ identifier: "ProjectMembersListRequest" });
     case 1:
-      return S.Array(__S(1784, __c223, 0));
+      return S.Array(__S(1800, __c225, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7022,7 +7022,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(1768, __c221, 0)),
+          role: S.optional(__S(1784, __c223, 0)),
         }),
       ).annotate({ identifier: "ProjectMembersRolesGetResponse" });
   }
@@ -7046,7 +7046,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(1776, __c222, 0)),
+          roles: S.optional(__S(1792, __c224, 0)),
         }),
       ).annotate({ identifier: "ProjectMembersRolesListResponse" });
   }
@@ -7147,39 +7147,23 @@ function __c17(j: number): any {
           log: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/v3/configs/config/logs/log", code: 200 })),
       ).annotate({ identifier: "ConfigLogsGetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          added: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ConfigLogsGetResponseLogDiffItem" });
-    case 2:
-      return S.Array(__S(137, __c17, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          text: S.optional(S.String),
-          html: S.optional(S.String),
-          diff: S.optional(__S(138, __c17, 2)),
-          rollback: S.optional(S.Boolean),
-          created_at: S.optional(S.String),
-          config: S.optional(S.String),
-          environment: S.optional(S.String),
-          project: S.optional(S.String),
-          user: S.optional(__S(144, __c18, 0)),
-        }),
-      ).annotate({ identifier: "ConfigLogsGetResponseLog" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          log: S.optional(__S(139, __c17, 3)),
-        }),
-      ).annotate({ identifier: "ConfigLogsGetResponse" });
   }
 }
 function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          added: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          removed: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ConfigLogsGetResponseLogDiffItem" });
+    case 1:
+      return S.Array(__S(144, __c18, 0));
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7192,7 +7176,32 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ConfigLogsGetResponseLogUser" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          text: S.optional(S.String),
+          html: S.optional(S.String),
+          diff: S.optional(S.NullOr(__S(145, __c18, 1))),
+          rollback: S.optional(S.Boolean),
+          created_at: S.optional(S.String),
+          config: S.optional(S.String),
+          environment: S.optional(S.String),
+          project: S.optional(S.String),
+          user: S.optional(__S(152, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConfigLogsGetResponseLog" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          log: S.optional(__S(160, __c20, 0)),
+        }),
+      ).annotate({ identifier: "ConfigLogsGetResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7202,7 +7211,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ProjectRolesGetRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7213,12 +7222,12 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(161, __c20, 1)),
+          roles: S.optional(__S(177, __c22, 1)),
         }),
       ).annotate({ identifier: "ProjectRolesListResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7226,7 +7235,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ProjectRolesListPermissionsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7236,7 +7245,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ProjectRolesListPermissionsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7248,7 +7257,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ProjectRolesUpdateRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7259,7 +7268,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ProjectTagsAssignRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7269,7 +7278,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ProjectTagsListRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7282,7 +7291,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ProjectTagsUnassignRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7292,7 +7301,7 @@ function __c27(j: number): any {
           value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           shouldDelete: S.optional(S.Boolean),
           visType: S.optional(S.Number),
-          valueType: S.optional(__S(1296, __c162, 0)),
+          valueType: S.optional(__S(1312, __c164, 0)),
           generationSettings: S.optional(S.Unknown),
           originalSecretUpdateName: S.optional(S.String),
         }),
@@ -7301,28 +7310,28 @@ function __c27(j: number): any {
           "PutV3workplacechangeRequestschangeRequestChangeRequestIdRequestUnitsItemUpdatesItem",
       });
     case 1:
-      return S.Array(__S(216, __c27, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           id: S.optional(S.String),
           status: S.optional(S.String),
-          updates: __S(217, __c27, 1),
+          updates: __S(233, __c29, 1),
         }),
       ).annotate({
         identifier: "PutV3workplacechangeRequestschangeRequestChangeRequestIdRequestUnitsItem",
       });
     case 3:
-      return S.Array(__S(218, __c27, 2));
+      return S.Array(__S(234, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           change_request_id: S.String.pipe(T.Label()),
           title: S.optional(S.String),
           description: S.optional(S.String),
-          assigned: S.optional(__S(729, __c91, 1)),
-          units: S.optional(__S(219, __c27, 3)),
+          assigned: S.optional(__S(745, __c93, 1)),
+          units: S.optional(__S(235, __c29, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7333,7 +7342,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PutV3workplacechangeRequestschangeRequestChangeRequestIdRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7342,7 +7351,7 @@ function __c28(j: number): any {
           identity: S.String.pipe(T.Label()),
           name: S.String,
           method: S.String,
-          config: __S(1752, __c219, 0),
+          config: __S(1768, __c221, 0),
           ttl_seconds: S.Number,
         }).pipe(
           T.Http({
@@ -7357,7 +7366,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7371,7 +7380,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "RenameEnvironmentRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7393,34 +7402,35 @@ function __c30(j: number): any {
           config: S.optional(S.String),
           environment: S.optional(S.String),
           project: S.optional(S.String),
-          user: S.optional(__S(144, __c18, 0)),
+          user: S.optional(__S(152, __c19, 0)),
+          diff: S.optional(S.NullOr(__S(145, __c18, 1))),
         }),
       ).annotate({ identifier: "ConfigLogsListResponseLogsItem" });
     case 2:
-      return S.Array(__S(241, __c30, 1));
+      return S.Array(__S(257, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          logs: __S(242, __c30, 2),
+          logs: __S(258, __c32, 2),
         }),
       ).annotate({ identifier: "ConfigLogsListResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          members: __S(1225, __c153, 1),
+          members: __S(1241, __c155, 1),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v3/workplace/groups/group/{slug}/members", code: 200 }),
         ),
       ).annotate({ identifier: "ReplaceGroupMembersRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7430,7 +7440,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RevokeAuthRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7440,7 +7450,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "RevokeCliAuthRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7456,7 +7466,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "RollCliAuthResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7475,7 +7485,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SecretsNamesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7487,7 +7497,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "SecretsUpdateNoteRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7498,28 +7508,28 @@ function __c37(j: number): any {
       ).annotate({ identifier: "SecretsUpdateNoteResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          workplace_role: S.optional(__S(328, __c41, 0)),
+          workplace_role: S.optional(__S(344, __c43, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v3/workplace/service_accounts", code: 200 })),
       ).annotate({ identifier: "ServiceAccountsCreateRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service_account: S.optional(__S(320, __c40, 0)),
+          service_account: S.optional(__S(336, __c42, 0)),
         }),
       ).annotate({ identifier: "ServiceAccountsCreateResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7527,12 +7537,12 @@ function __c40(j: number): any {
           name: S.optional(S.String),
           slug: S.optional(S.String),
           created_at: S.optional(S.String),
-          workplace_role: S.optional(__S(1600, __c200, 0)),
+          workplace_role: S.optional(__S(1616, __c202, 0)),
         }),
       ).annotate({ identifier: "ServiceAccountsCreateResponseServiceAccount" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7543,7 +7553,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ServiceAccountsCreateRequestWorkplaceRole" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7559,7 +7569,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ServiceAccountsDeleteRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7575,7 +7585,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ServiceAccountsGetRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7585,16 +7595,16 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/workplace/service_accounts", code: 200 })),
       ).annotate({ identifier: "ServiceAccountsListRequest" });
     case 1:
-      return S.Array(__S(320, __c40, 0));
+      return S.Array(__S(336, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service_accounts: __S(353, __c44, 1),
+          service_accounts: __S(369, __c46, 1),
         }),
       ).annotate({ identifier: "ServiceAccountsListResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7604,46 +7614,16 @@ function __c45(j: number): any {
           log: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/logs/log/rollback", code: 200 })),
       ).annotate({ identifier: "ConfigLogsRollbackRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          removed: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ConfigLogsRollbackResponseLogDiffItem" });
-    case 2:
-      return S.Array(__S(361, __c45, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          text: S.optional(S.String),
-          html: S.optional(S.String),
-          diff: S.optional(__S(362, __c45, 2)),
-          rollback: S.optional(S.Boolean),
-          created_at: S.optional(S.String),
-          config: S.optional(S.String),
-          environment: S.optional(S.String),
-          project: S.optional(S.String),
-          user: S.optional(__S(144, __c18, 0)),
-        }),
-      ).annotate({ identifier: "ConfigLogsRollbackResponseLog" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          log: S.optional(__S(363, __c45, 3)),
-        }),
-      ).annotate({ identifier: "ConfigLogsRollbackResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          workplace_role: S.optional(__S(328, __c41, 0)),
+          workplace_role: S.optional(__S(344, __c43, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -7658,7 +7638,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          permissions: S.optional(__S(369, __c46, 1)),
+          permissions: S.optional(__S(385, __c48, 1)),
           identifier: S.optional(S.String),
           created_at: S.optional(S.String),
           is_custom_role: S.optional(S.Boolean),
@@ -7671,18 +7651,18 @@ function __c46(j: number): any {
           name: S.optional(S.String),
           slug: S.optional(S.String),
           created_at: S.optional(S.String),
-          workplace_role: S.optional(__S(370, __c46, 2)),
+          workplace_role: S.optional(__S(386, __c48, 2)),
         }),
       ).annotate({ identifier: "ServiceAccountsUpdateResponseServiceAccount" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          service_account: S.optional(__S(371, __c46, 3)),
+          service_account: S.optional(__S(387, __c48, 3)),
         }),
       ).annotate({ identifier: "ServiceAccountsUpdateResponse" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7701,14 +7681,14 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          api_token: S.optional(__S(384, __c48, 0)),
+          api_token: S.optional(__S(400, __c50, 0)),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ServiceAccountTokensCreateResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7722,7 +7702,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ServiceAccountTokensCreateResponseApiToken" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7739,7 +7719,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ServiceAccountTokensDeleteRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7757,13 +7737,13 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          api_token: S.optional(__S(384, __c48, 0)),
+          api_token: S.optional(__S(400, __c50, 0)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ServiceAccountTokensGetResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7780,17 +7760,17 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "ServiceAccountTokensListRequest" });
     case 1:
-      return S.Array(__S(384, __c48, 0));
+      return S.Array(__S(400, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          api_tokens: __S(409, __c51, 1),
+          api_tokens: __S(425, __c53, 1),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ServiceAccountTokensListResponse" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7819,12 +7799,12 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(__S(417, __c52, 1)),
+          token: S.optional(__S(433, __c54, 1)),
         }),
       ).annotate({ identifier: "ServiceTokensCreateResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7837,7 +7817,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ServiceTokensDeleteRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7859,16 +7839,16 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "ServiceTokensListResponseTokensItem" });
     case 2:
-      return S.Array(__S(433, __c54, 1));
+      return S.Array(__S(449, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: S.optional(__S(434, __c54, 2)),
+          tokens: S.optional(__S(450, __c56, 2)),
         }),
       ).annotate({ identifier: "ServiceTokensListResponse" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7889,7 +7869,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ShareSecretResponse" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7911,7 +7891,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ShareSecretEncryptedResponse" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7929,7 +7909,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ConfigsAddTrustedIpResponse" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7940,7 +7920,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UnlockConfigRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7948,8 +7928,8 @@ function __c59(j: number): any {
           slug: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          rules: __S(705, __c88, 1),
-          targets: __S(722, __c90, 2),
+          rules: __S(721, __c90, 1),
+          targets: __S(738, __c92, 2),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7960,7 +7940,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateChangeRequestPolicyRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7972,7 +7952,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateConfigRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7985,7 +7965,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateConfigSecretNoteRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7998,19 +7978,19 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integration: S.String.pipe(T.Query()),
           name: S.optional(S.String),
-          data: S.optional(__S(816, __c102, 0).pipe(T.SensitiveValue({}))),
+          data: S.optional(__S(832, __c104, 0).pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "PUT", uri: "/v3/integrations/integration", code: 200 })),
       ).annotate({ identifier: "UpdateIntegrationRequest" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8029,7 +8009,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateIntegrationsIntegrationMemberRequest" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8041,7 +8021,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8061,7 +8041,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateRotatedSecretRequest" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
@@ -8080,24 +8060,24 @@ function __c67(j: number): any {
           shouldPromote: S.optional(S.Boolean),
           shouldDelete: S.optional(S.Boolean),
           shouldConverge: S.optional(S.Boolean),
-          valueType: S.optional(__S(1168, __c146, 0)),
-          originalValueType: S.optional(__S(1168, __c146, 0)),
+          valueType: S.optional(__S(1184, __c148, 0)),
+          originalValueType: S.optional(__S(1184, __c148, 0)),
         }),
       ).annotate({ identifier: "UpdateSecretRequestChangeRequestsItem" });
     case 2:
-      return S.Array(__S(537, __c67, 1));
+      return S.Array(__S(553, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
           config: S.String,
-          secrets: S.optional(__S(536, __c67, 0)),
-          change_requests: S.optional(__S(538, __c67, 2)),
+          secrets: S.optional(__S(552, __c69, 0)),
+          change_requests: S.optional(__S(554, __c69, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/secrets", code: 200 })),
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8109,7 +8089,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ConfigsDeleteTrustedIpRequest" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -8117,7 +8097,7 @@ function __c69(j: number): any {
       });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8129,7 +8109,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateTagRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8140,7 +8120,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8149,7 +8129,7 @@ function __c72(j: number): any {
           project: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authentication: S.optional(__S(1152, __c144, 0)),
+          authentication: S.optional(__S(1168, __c146, 0)),
           payload: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
           enableConfigs: S.optional(__S(0, __c0, 0)),
@@ -8158,7 +8138,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8170,7 +8150,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateWorkplaceRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8182,7 +8162,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UploadSecretsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8193,17 +8173,17 @@ function __c75(j: number): any {
       ).annotate({ identifier: "WorkplaceRolesCreateRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(1600, __c200, 0)),
+          role: S.optional(__S(1616, __c202, 0)),
         }),
       ).annotate({ identifier: "WorkplaceRolesCreateResponse" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8213,7 +8193,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "WorkplaceRolesDeleteRequest" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8223,23 +8203,23 @@ function __c78(j: number): any {
       ).annotate({ identifier: "WorkplaceRolesGetRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v3/workplace/roles", code: 200 })),
       ).annotate({ identifier: "WorkplaceRolesListRequest" });
     case 1:
-      return S.Array(__S(1600, __c200, 0));
+      return S.Array(__S(1616, __c202, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(633, __c79, 1)),
+          roles: S.optional(__S(649, __c81, 1)),
         }),
       ).annotate({ identifier: "WorkplaceRolesListResponse" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8247,7 +8227,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "WorkplaceRolesListPermissionsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8259,7 +8239,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ConfigsInheritableRequest" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8282,13 +8262,13 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(656, __c82, 0)),
+          config: S.optional(__S(672, __c84, 0)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConfigsInheritableResponse" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8300,21 +8280,21 @@ function __c83(j: number): any {
       ).annotate({ identifier: "WorkplaceRolesUpdateRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(680, __c85, 0));
+      return S.Array(__S(696, __c87, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
           config: S.String,
-          inherits: __S(672, __c84, 0),
+          inherits: __S(688, __c86, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/inherits", code: 200 })),
       ).annotate({ identifier: "ConfigsInheritsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8325,7 +8305,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ConfigsInheritsRequestInheritsItem" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8342,47 +8322,47 @@ function __c86(j: number): any {
       ).annotate({ identifier: "ConfigsListTrustedIpsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           description: S.optional(S.String),
-          rules: __S(705, __c88, 1),
-          targets: __S(722, __c90, 2),
+          rules: __S(721, __c90, 1),
+          targets: __S(738, __c92, 2),
         }).pipe(
           T.Http({ method: "POST", uri: "/v3/workplace/change_request_policies", code: 200 }),
         ),
       ).annotate({ identifier: "CreateChangeRequestPolicyRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           count: S.optional(S.Number),
-          subjects: S.optional(__S(729, __c91, 1)),
+          subjects: S.optional(__S(745, __c93, 1)),
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyRequestRulesItem" });
     case 1:
-      return S.Array(__S(704, __c88, 0));
+      return S.Array(__S(720, __c90, 0));
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(727, __c90, 7)),
+          policy: S.optional(__S(743, __c92, 7)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyResponse" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8393,12 +8373,12 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "ChangeRequestPolicyProjectTarget" });
     case 1:
-      return S.Record(S.String, __S(720, __c90, 0));
+      return S.Record(S.String, __S(736, __c92, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           allProjects: S.optional(S.Boolean),
-          projects: S.optional(__S(721, __c90, 1)),
+          projects: S.optional(__S(737, __c92, 1)),
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyRequestTargets" });
     case 3:
@@ -8413,30 +8393,30 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "ChangeRequestPolicyObservedSubject" });
     case 4:
-      return S.Array(__S(723, __c90, 3));
+      return S.Array(__S(739, __c92, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           count: S.optional(S.Number),
-          subjects: S.optional(__S(724, __c90, 4)),
+          subjects: S.optional(__S(740, __c92, 4)),
         }),
       ).annotate({ identifier: "ChangeRequestPolicyObservedRule" });
     case 6:
-      return S.Array(__S(725, __c90, 5));
+      return S.Array(__S(741, __c92, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          rules: S.optional(__S(726, __c90, 6)),
-          targets: S.optional(__S(722, __c90, 2)),
+          rules: S.optional(__S(742, __c92, 6)),
+          targets: S.optional(__S(738, __c92, 2)),
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyResponsePolicy" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8446,10 +8426,10 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyRequestRulesItemSubjectsItem" });
     case 1:
-      return S.Array(__S(728, __c91, 0));
+      return S.Array(__S(744, __c93, 0));
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8461,7 +8441,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateConfigRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8474,17 +8454,17 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(760, __c95, 0)),
+          environment: S.optional(__S(776, __c97, 0)),
         }),
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8500,7 +8480,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentResponseEnvironment" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8512,31 +8492,31 @@ function __c96(j: number): any {
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1448, __c181, 0));
+      return S.Array(__S(1464, __c183, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           slug: S.optional(S.String),
           created_at: S.optional(S.String),
-          default_project_role: S.optional(S.NullOr(__S(784, __c98, 0))),
-          projects: S.optional(__S(793, __c99, 1)),
-          members: S.optional(__S(776, __c97, 0)),
-          workplace_role: S.optional(__S(784, __c98, 0)),
+          default_project_role: S.optional(S.NullOr(__S(800, __c100, 0))),
+          projects: S.optional(__S(809, __c101, 1)),
+          members: S.optional(__S(792, __c99, 0)),
+          workplace_role: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "CreateGroupResponseGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(777, __c97, 1)),
+          group: S.optional(__S(793, __c99, 1)),
         }),
       ).annotate({ identifier: "CreateGroupResponse" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8546,49 +8526,49 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateGroupResponseGroupDefaultProjectRole" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           slug: S.optional(S.String),
-          role: S.optional(__S(784, __c98, 0)),
+          role: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "CreateGroupResponseGroupProjectsItem" });
     case 1:
-      return S.Array(__S(792, __c99, 0));
+      return S.Array(__S(808, __c101, 0));
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          data: S.optional(__S(816, __c102, 0).pipe(T.SensitiveValue({}))),
+          data: S.optional(__S(832, __c104, 0).pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v3/integrations", code: 200 })),
       ).annotate({ identifier: "CreateIntegrationRequest" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integration: S.optional(__S(824, __c103, 0)),
+          integration: S.optional(__S(840, __c105, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationResponse" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8601,7 +8581,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "CreateIntegrationResponseIntegration" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8619,7 +8599,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CreateIntegrationExternalIdResponse" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8632,29 +8612,29 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CreateIntegrationsIntegrationMemberRequest" });
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           slug: S.optional(S.String),
-          role: S.optional(__S(784, __c98, 0)),
+          role: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationsIntegrationMemberResponseMember" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          member: S.optional(__S(848, __c106, 0)),
+          member: S.optional(__S(864, __c108, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationsIntegrationMemberResponse" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8666,7 +8646,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8681,15 +8661,15 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(872, __c109, 0)),
+          project: S.optional(__S(888, __c111, 0)),
         }),
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(816, __c102, 0));
+      return S.Array(__S(832, __c104, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8698,13 +8678,13 @@ function __c110(j: number): any {
           integration: S.String,
           name: S.String,
           rotation_period_sec: S.Number,
-          parameters: __S(816, __c102, 0).pipe(T.SensitiveValue({})),
-          credentials: __S(880, __c110, 0).pipe(T.SensitiveValue({})),
+          parameters: __S(832, __c104, 0).pipe(T.SensitiveValue({})),
+          credentials: __S(896, __c112, 0).pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/rotated_secrets", code: 200 })),
       ).annotate({ identifier: "CreateRotatedSecretRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8712,7 +8692,7 @@ function __c111(j: number): any {
           slug: S.String,
           project: S.String,
           config: S.String,
-          integration: __S(824, __c103, 0),
+          integration: __S(840, __c105, 0),
           rotation_period_sec: S.Number,
           name: S.String,
         }),
@@ -8720,12 +8700,12 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rotatedSecret: __S(888, __c111, 0),
+          rotatedSecret: __S(904, __c113, 0),
         }),
       ).annotate({ identifier: "RotatedSecretResponse" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8733,14 +8713,14 @@ function __c112(j: number): any {
           project: S.String.pipe(T.Query()),
           config: S.String.pipe(T.Query()),
           integration: S.String,
-          data: __S(816, __c102, 0),
+          data: __S(832, __c104, 0),
           import_option: S.optional(S.String),
           await_initial_sync: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/syncs", code: 200 })),
       ).annotate({ identifier: "CreateSyncRequest" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8756,12 +8736,12 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sync: S.optional(__S(904, __c113, 0)),
+          sync: S.optional(__S(920, __c115, 0)),
         }),
       ).annotate({ identifier: "CreateSyncResponse" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8773,17 +8753,17 @@ function __c114(j: number): any {
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(__S(928, __c116, 0)),
+          tag: S.optional(__S(944, __c118, 0)),
         }),
       ).annotate({ identifier: "CreateTagResponse" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8796,7 +8776,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "CreateTagResponseTag" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8806,17 +8786,17 @@ function __c117(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/logs", code: 200 })),
       ).annotate({ identifier: "ActivityLogsListRequest" });
     case 1:
-      return S.Array(__S(945, __c118, 1));
+      return S.Array(__S(961, __c120, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          logs: __S(937, __c117, 1),
+          logs: __S(953, __c119, 1),
         }),
       ).annotate({ identifier: "ActivityLogsListResponse" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8836,12 +8816,12 @@ function __c118(j: number): any {
           config: S.optional(S.Unknown),
           environment: S.optional(S.String),
           project: S.optional(S.String),
-          user: S.optional(__S(944, __c118, 0)),
+          user: S.optional(__S(960, __c120, 0)),
         }),
       ).annotate({ identifier: "ActivityLogsListResponseLogsItem" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8857,7 +8837,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DeleteChangeRequestPolicyRequest" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8867,7 +8847,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteChangeRequestPolicyResponse" });
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8878,7 +8858,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DeleteConfigRequest" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8889,7 +8869,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8899,7 +8879,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "DeleteGroupRequest" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8909,7 +8889,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -8917,7 +8897,7 @@ function __c125(j: number): any {
       });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8927,7 +8907,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8945,7 +8925,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeleteRotatedSecretRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8957,7 +8937,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8970,7 +8950,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DeleteSyncRequest" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8980,7 +8960,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8991,12 +8971,12 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          log: S.optional(__S(945, __c118, 1)),
+          log: S.optional(__S(961, __c120, 1)),
         }),
       ).annotate({ identifier: "ActivityLogsRetrieveResponse" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9016,7 +8996,7 @@ function __c132(j: number): any {
       });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9031,7 +9011,7 @@ function __c133(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(__S(1064, __c133, 0)),
+          unit: S.optional(__S(1080, __c135, 0)),
         }),
       ).annotate({
         identifier:
@@ -9039,7 +9019,7 @@ function __c133(j: number): any {
       });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9059,7 +9039,7 @@ function __c134(j: number): any {
       });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9070,7 +9050,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9088,7 +9068,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "DeleteWorkplaceIntegrationsIntegrationMemberRequest" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9099,7 +9079,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DisableWebhookRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9116,12 +9096,12 @@ function __c138(j: number): any {
     case 1:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
     case 2:
-      return S.suspend(() => __S(1105, __c138, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1121, __c140, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "DownloadSecretResponse",
       });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9144,7 +9124,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DownloadSecretFileResponse" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9172,7 +9152,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DynamicSecretsIssueLeaseResponse" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9191,7 +9171,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DynamicSecretsRevokeLeaseRequest" });
   }
 }
-function __c142(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9202,7 +9182,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "EnableWebhookRequest" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9210,7 +9190,7 @@ function __c143(j: number): any {
           project: S.optional(S.String.pipe(T.Query())),
           url: S.String,
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authentication: S.optional(__S(1152, __c144, 0)),
+          authentication: S.optional(__S(1168, __c146, 0)),
           payload: S.optional(S.String),
           enableConfigs: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
@@ -9219,7 +9199,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "AddWebhookRequest" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9232,17 +9212,17 @@ function __c144(j: number): any {
       ).annotate({ identifier: "AddWebhookRequestAuthentication" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhook: __S(1176, __c147, 0),
+          webhook: __S(1192, __c149, 0),
         }),
       ).annotate({ identifier: "AddWebhookResponse" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9252,7 +9232,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GetWebhookResponseWebhookAuthentication" });
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9262,14 +9242,14 @@ function __c147(j: number): any {
           url: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           hasSecret: S.optional(S.Boolean),
-          authentication: S.optional(__S(1168, __c146, 0)),
+          authentication: S.optional(__S(1184, __c148, 0)),
           enabledConfigs: S.optional(__S(0, __c0, 0)),
           canManage: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetWebhookResponseWebhook" });
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9290,7 +9270,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GenerateCliAuthResponse" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9306,7 +9286,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GetChangeRequestPolicyRequest" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9317,7 +9297,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetConfigRequest" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9328,7 +9308,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9342,21 +9322,21 @@ function __c152(j: number): any {
           name: S.optional(S.String),
           slug: S.optional(S.String),
           created_at: S.optional(S.String),
-          default_project_role: S.optional(S.NullOr(__S(784, __c98, 0))),
-          projects: S.optional(__S(793, __c99, 1)),
-          members: S.optional(__S(1225, __c153, 1)),
-          workplace_role: S.optional(__S(784, __c98, 0)),
+          default_project_role: S.optional(S.NullOr(__S(800, __c100, 0))),
+          projects: S.optional(__S(809, __c101, 1)),
+          members: S.optional(__S(1241, __c155, 1)),
+          workplace_role: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "GetGroupResponseGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(1217, __c152, 1)),
+          group: S.optional(__S(1233, __c154, 1)),
         }),
       ).annotate({ identifier: "GetGroupResponse" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9366,10 +9346,10 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "GetGroupResponseGroupMembersItem" });
     case 1:
-      return S.Array(__S(1224, __c153, 0));
+      return S.Array(__S(1240, __c155, 0));
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9389,12 +9369,12 @@ function __c154(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integration: S.optional(__S(1233, __c154, 1)),
+          integration: S.optional(__S(1249, __c156, 1)),
         }),
       ).annotate({ identifier: "GetIntegrationResponse" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9405,16 +9385,16 @@ function __c155(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/integrations/integration/members", code: 200 })),
       ).annotate({ identifier: "GetIntegrationsIntegrationMembersRequest" });
     case 1:
-      return S.Array(__S(848, __c106, 0));
+      return S.Array(__S(864, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          members: __S(1241, __c155, 1),
+          members: __S(1257, __c157, 1),
         }),
       ).annotate({ identifier: "GetIntegrationsIntegrationMembersResponse" });
   }
 }
-function __c156(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9432,7 +9412,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetMemberRequest" });
   }
 }
-function __c157(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9442,7 +9422,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetOptionsRequest" });
   }
 }
-function __c158(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9452,7 +9432,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c159(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9481,19 +9461,19 @@ function __c159(j: number): any {
           id: S.optional(S.String),
           access: S.optional(S.String),
           created_at: S.optional(S.String),
-          user: S.optional(__S(1273, __c159, 1)),
+          user: S.optional(__S(1289, __c161, 1)),
         }),
       ).annotate({ identifier: "AuditGetUserResponseWorkplaceUser" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          workplace_user: S.optional(__S(1274, __c159, 2)),
+          workplace_user: S.optional(__S(1290, __c161, 2)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AuditGetUserResponse" });
   }
 }
-function __c160(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9511,7 +9491,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GetRotatedSecretRequest" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9525,12 +9505,12 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(1304, __c163, 0)),
+          value: S.optional(__S(1320, __c165, 0)),
         }),
       ).annotate({ identifier: "GetSecretResponse" });
   }
 }
-function __c162(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9540,7 +9520,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "GetSecretResponseValueRawValueType" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9550,13 +9530,13 @@ function __c163(j: number): any {
           note: S.optional(S.String),
           rawVisibility: S.optional(S.String),
           computedVisibility: S.optional(S.String),
-          rawValueType: S.optional(__S(1296, __c162, 0)),
-          computedValueType: S.optional(__S(1296, __c162, 0)),
+          rawValueType: S.optional(__S(1312, __c164, 0)),
+          computedValueType: S.optional(__S(1312, __c164, 0)),
         }),
       ).annotate({ identifier: "GetSecretResponseValue" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9568,7 +9548,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetSyncRequest" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9578,7 +9558,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetTagRequest" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9588,18 +9568,18 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workplace_user: S.optional(__S(1344, __c168, 0)),
+          workplace_user: S.optional(__S(1360, __c170, 0)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9607,12 +9587,12 @@ function __c168(j: number): any {
           id: S.optional(S.String),
           access: S.optional(S.String),
           created_at: S.optional(S.String),
-          user: S.optional(__S(144, __c18, 0)),
+          user: S.optional(__S(152, __c19, 0)),
         }),
       ).annotate({ identifier: "GetUserResponseWorkplaceUser" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9628,11 +9608,11 @@ function __c169(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           status: S.optional(S.String),
-          target: S.optional(__S(1361, __c170, 1)),
+          target: S.optional(__S(1377, __c172, 1)),
         }),
       ).annotate({ identifier: "GetV3workplacechangeRequestsResponseBodyItemUnitsItem" });
     case 2:
-      return S.Array(__S(1353, __c169, 1));
+      return S.Array(__S(1369, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9640,20 +9620,20 @@ function __c169(j: number): any {
           title: S.optional(S.String),
           status: S.optional(S.String),
           createdAt: S.optional(S.String),
-          createdBy: S.optional(__S(1360, __c170, 0)),
-          units: S.optional(__S(1354, __c169, 2)),
-          assigned: S.optional(__S(1369, __c171, 1)),
+          createdBy: S.optional(__S(1376, __c172, 0)),
+          units: S.optional(__S(1370, __c171, 2)),
+          assigned: S.optional(__S(1385, __c173, 1)),
         }),
       ).annotate({ identifier: "GetV3workplacechangeRequestsResponseBodyItem" });
     case 4:
-      return S.Array(__S(1355, __c169, 3));
+      return S.Array(__S(1371, __c171, 3));
     case 5:
-      return S.suspend(() => __S(1356, __c169, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1372, __c171, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetV3workplacechangeRequestsResponse",
       });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9668,14 +9648,14 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(1456, __c182, 0)),
-          environment: S.optional(__S(1456, __c182, 0)),
-          config: S.optional(__S(1456, __c182, 0)),
+          project: S.optional(__S(1472, __c184, 0)),
+          environment: S.optional(__S(1472, __c184, 0)),
+          config: S.optional(__S(1472, __c184, 0)),
         }),
       ).annotate({ identifier: "GetV3workplacechangeRequestsResponseBodyItemUnitsItemTarget" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9688,10 +9668,10 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "GetV3workplacechangeRequestsResponseBodyItemAssignedItem" });
     case 1:
-      return S.Array(__S(1368, __c171, 0));
+      return S.Array(__S(1384, __c173, 0));
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9707,7 +9687,7 @@ function __c172(j: number): any {
         ),
       ).annotate({ identifier: "GetV3workplacechangeRequestschangeRequestChangeRequestIdRequest" });
     case 1:
-      return S.Array(__S(1388, __c173, 4));
+      return S.Array(__S(1404, __c175, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9716,9 +9696,9 @@ function __c172(j: number): any {
           description: S.optional(S.String),
           status: S.optional(S.String),
           createdAt: S.optional(S.String),
-          createdBy: S.optional(__S(1360, __c170, 0)),
-          units: S.optional(__S(1377, __c172, 1)),
-          assigned: S.optional(__S(1369, __c171, 1)),
+          createdBy: S.optional(__S(1376, __c172, 0)),
+          units: S.optional(__S(1393, __c174, 1)),
+          assigned: S.optional(__S(1385, __c173, 1)),
         }),
       ).annotate({
         identifier: "GetV3workplacechangeRequestschangeRequestChangeRequestIdResponseChangeRequest",
@@ -9726,14 +9706,14 @@ function __c172(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          changeRequest: S.optional(__S(1378, __c172, 2)),
+          changeRequest: S.optional(__S(1394, __c174, 2)),
         }),
       ).annotate({
         identifier: "GetV3workplacechangeRequestschangeRequestChangeRequestIdResponse",
       });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9747,8 +9727,8 @@ function __c173(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configLog: S.optional(__S(1384, __c173, 0)),
-          activityLog: S.optional(__S(1384, __c173, 0)),
+          configLog: S.optional(__S(1400, __c175, 0)),
+          activityLog: S.optional(__S(1400, __c175, 0)),
         }),
       ).annotate({
         identifier:
@@ -9761,7 +9741,7 @@ function __c173(j: number): any {
           value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           shouldDelete: S.optional(S.Boolean),
           visType: S.optional(S.Number),
-          valueType: S.optional(__S(1296, __c162, 0)),
+          valueType: S.optional(__S(1312, __c164, 0)),
           generationSettings: S.optional(S.Unknown),
         }),
       ).annotate({
@@ -9769,17 +9749,17 @@ function __c173(j: number): any {
           "GetV3workplacechangeRequestschangeRequestChangeRequestIdResponseChangeRequestUnitsItemUpdatesItem",
       });
     case 3:
-      return S.Array(__S(1386, __c173, 2));
+      return S.Array(__S(1402, __c175, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           status: S.optional(S.String),
-          target: S.optional(__S(1361, __c170, 1)),
-          applied: S.optional(__S(1385, __c173, 1)),
+          target: S.optional(__S(1377, __c172, 1)),
+          applied: S.optional(__S(1401, __c175, 1)),
           createdAt: S.optional(S.String),
-          createdBy: S.optional(__S(1360, __c170, 0)),
-          updates: S.optional(__S(1387, __c173, 3)),
+          createdBy: S.optional(__S(1376, __c172, 0)),
+          updates: S.optional(__S(1403, __c175, 3)),
         }),
       ).annotate({
         identifier:
@@ -9787,7 +9767,7 @@ function __c173(j: number): any {
       });
   }
 }
-function __c174(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9809,7 +9789,7 @@ function __c174(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(__S(1388, __c173, 4)),
+          unit: S.optional(__S(1404, __c175, 4)),
         }),
       ).annotate({
         identifier:
@@ -9817,7 +9797,7 @@ function __c174(j: number): any {
       });
   }
 }
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9841,7 +9821,7 @@ function __c175(j: number): any {
           slug: S.optional(S.String),
           name: S.optional(S.String),
           method: S.optional(S.String),
-          config: S.optional(__S(1408, __c176, 0)),
+          config: S.optional(__S(1424, __c178, 0)),
           ttl_seconds: S.optional(S.Number),
           created_at: S.optional(S.String),
           last_seen_at: S.optional(S.NullOr(S.String)),
@@ -9851,11 +9831,11 @@ function __c175(j: number): any {
           "GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponseIdentitiesItem",
       });
     case 2:
-      return S.Array(__S(1401, __c175, 1));
+      return S.Array(__S(1417, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          identities: __S(1402, __c175, 2),
+          identities: __S(1418, __c177, 2),
           success: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -9863,14 +9843,14 @@ function __c175(j: number): any {
       });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           discovery_url: S.optional(S.String),
           claims_type: S.optional(S.String),
-          claims: S.optional(__S(1416, __c177, 0)),
+          claims: S.optional(__S(1432, __c179, 0)),
         }),
       ).annotate({
         identifier:
@@ -9878,13 +9858,13 @@ function __c176(j: number): any {
       });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(0, __c0, 0));
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9904,7 +9884,7 @@ function __c178(j: number): any {
       });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9912,7 +9892,7 @@ function __c179(j: number): any {
           slug: S.optional(S.String),
           name: S.optional(S.String),
           method: S.optional(S.String),
-          config: S.optional(__S(1408, __c176, 0)),
+          config: S.optional(__S(1424, __c178, 0)),
           ttl_seconds: S.optional(S.Number),
           created_at: S.optional(S.String),
           last_seen_at: S.optional(S.NullOr(S.String)),
@@ -9924,7 +9904,7 @@ function __c179(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          identity: S.optional(__S(1432, __c179, 0)),
+          identity: S.optional(__S(1448, __c181, 0)),
         }),
       ).annotate({
         identifier:
@@ -9932,7 +9912,7 @@ function __c179(j: number): any {
       });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9947,13 +9927,13 @@ function __c180(j: number): any {
           last_seen_at: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
           token_preview: S.optional(S.String),
-          workplace: S.optional(__S(1456, __c182, 0)),
-          principal: S.optional(__S(1448, __c181, 0)),
+          workplace: S.optional(__S(1472, __c184, 0)),
+          principal: S.optional(__S(1464, __c183, 0)),
         }),
       ).annotate({ identifier: "AuthMeResponse" });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9964,7 +9944,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "AuthMeResponsePrincipal" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9975,7 +9955,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "AuthMeResponseWorkplace" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9986,7 +9966,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9994,7 +9974,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetWorkplaceRequest" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10008,12 +9988,12 @@ function __c185(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workplace: S.optional(__S(1480, __c185, 0)),
+          workplace: S.optional(__S(1496, __c187, 0)),
         }),
       ).annotate({ identifier: "GetWorkplaceResponse" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10031,7 +10011,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "GetWorkplaceIntegrationsIntegrationMemberRequest" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10045,7 +10025,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GroupsAddMemberRequest" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10063,7 +10043,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GroupsDeleteMemberRequest" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10074,12 +10054,12 @@ function __c189(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(1521, __c190, 1),
+          projects: __S(1537, __c192, 1),
         }),
       ).annotate({ identifier: "ImportTemplateResponse" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10092,10 +10072,10 @@ function __c190(j: number): any {
         }),
       ).annotate({ identifier: "ListProjectsResponseProjectsItem" });
     case 1:
-      return S.Array(__S(1520, __c190, 0));
+      return S.Array(__S(1536, __c192, 0));
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10103,7 +10083,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "InitiateMfaRecoveryRequest" });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10114,21 +10094,21 @@ function __c192(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(727, __c90, 7)),
+          policy: S.optional(__S(743, __c92, 7)),
         }),
       ).annotate({ identifier: "ListChangeRequestPoliciesResponsePoliciesItem" });
     case 2:
-      return S.Array(__S(1537, __c192, 1));
+      return S.Array(__S(1553, __c194, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          policies: S.optional(__S(1538, __c192, 2)),
+          policies: S.optional(__S(1554, __c194, 2)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListChangeRequestPoliciesResponse" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10157,17 +10137,17 @@ function __c193(j: number): any {
         }),
       ).annotate({ identifier: "ListConfigsResponseConfigsItem" });
     case 2:
-      return S.Array(__S(1545, __c193, 1));
+      return S.Array(__S(1561, __c195, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          configs: __S(1546, __c193, 2),
+          configs: __S(1562, __c195, 2),
         }),
       ).annotate({ identifier: "ListConfigsResponse" });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10176,17 +10156,17 @@ function __c194(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(760, __c95, 0));
+      return S.Array(__S(776, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environments: S.optional(__S(1553, __c194, 1)),
+          environments: S.optional(__S(1569, __c196, 1)),
           page: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10204,7 +10184,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "AuthOidcResponse" });
   }
 }
-function __c196(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10219,12 +10199,12 @@ function __c196(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          members: __S(1225, __c153, 1),
+          members: __S(1241, __c155, 1),
         }),
       ).annotate({ identifier: "ListGroupMembersResponse" });
   }
 }
-function __c197(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10240,21 +10220,21 @@ function __c197(j: number): any {
           name: S.optional(S.String),
           slug: S.optional(S.String),
           created_at: S.optional(S.String),
-          default_project_role: S.optional(S.NullOr(__S(784, __c98, 0))),
-          workplace_role: S.optional(__S(784, __c98, 0)),
+          default_project_role: S.optional(S.NullOr(__S(800, __c100, 0))),
+          workplace_role: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "ListGroupsResponseGroupsItem" });
     case 2:
-      return S.Array(__S(1577, __c197, 1));
+      return S.Array(__S(1593, __c199, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(1578, __c197, 2),
+          groups: __S(1594, __c199, 2),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c198(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10271,17 +10251,17 @@ function __c198(j: number): any {
         }),
       ).annotate({ identifier: "ListIntegrationsResponseIntegrationsItem" });
     case 2:
-      return S.Array(__S(1585, __c198, 1));
+      return S.Array(__S(1601, __c200, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          integrations: S.optional(__S(1586, __c198, 2)),
+          integrations: S.optional(__S(1602, __c200, 2)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListIntegrationsResponse" });
   }
 }
-function __c199(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10296,20 +10276,20 @@ function __c199(j: number): any {
           slug: S.optional(S.String),
           email: S.optional(S.String),
           created_at: S.optional(S.String),
-          workplace_role: S.optional(__S(1600, __c200, 0)),
+          workplace_role: S.optional(__S(1616, __c202, 0)),
         }),
       ).annotate({ identifier: "ListInvitesResponseInvitesItem" });
     case 2:
-      return S.Array(__S(1593, __c199, 1));
+      return S.Array(__S(1609, __c201, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          invites: __S(1594, __c199, 2),
+          invites: __S(1610, __c201, 2),
         }),
       ).annotate({ identifier: "ListInvitesResponse" });
   }
 }
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10324,7 +10304,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "ListInvitesResponseInvitesItemWorkplaceRole" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10338,12 +10318,12 @@ function __c201(j: number): any {
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          projects: __S(1521, __c190, 1),
+          projects: __S(1537, __c192, 1),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }
 }
-function __c202(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10358,19 +10338,19 @@ function __c202(j: number): any {
       ).annotate({ identifier: "ListSecretsRequest" });
   }
 }
-function __c203(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1304, __c163, 0));
+      return S.Record(S.String, __S(1320, __c165, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secrets: S.optional(__S(1624, __c203, 0)),
+          secrets: S.optional(__S(1640, __c205, 0)),
         }),
       ).annotate({ identifier: "ListSecretsResponse" });
   }
 }
-function __c204(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10378,19 +10358,19 @@ function __c204(j: number): any {
       ).annotate({ identifier: "ListTagsRequest" });
   }
 }
-function __c205(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(928, __c116, 0));
+      return S.Array(__S(944, __c118, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(1640, __c205, 0)),
+          tags: S.optional(__S(1656, __c207, 0)),
         }),
       ).annotate({ identifier: "ListTagsResponse" });
   }
 }
-function __c206(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10400,18 +10380,18 @@ function __c206(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/workplace/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(1344, __c168, 0));
+      return S.Array(__S(1360, __c170, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workplace_users: __S(1649, __c206, 1),
+          workplace_users: __S(1665, __c208, 1),
           page: S.optional(S.Number),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c207(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10420,16 +10400,16 @@ function __c207(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(1176, __c147, 0));
+      return S.Array(__S(1192, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          webhooks: __S(1657, __c207, 1),
+          webhooks: __S(1673, __c209, 1),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10440,7 +10420,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "LockConfigRequest" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10458,7 +10438,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "AuthorizeCliAuthResponse" });
   }
 }
-function __c210(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10469,7 +10449,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "PingConfigRequest" });
   }
 }
-function __c211(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10478,37 +10458,37 @@ function __c211(j: number): any {
           value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           shouldDelete: S.optional(S.Boolean),
           visType: S.optional(S.Number),
-          valueType: S.optional(__S(1296, __c162, 0)),
+          valueType: S.optional(__S(1312, __c164, 0)),
           generationSettings: S.optional(S.Unknown),
           originalSecretUpdateName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostV3workplacechangeRequestsRequestUnitsItemUpdatesItem" });
     case 1:
-      return S.Array(__S(1688, __c211, 0));
+      return S.Array(__S(1704, __c213, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           id: S.optional(S.String),
-          target: __S(680, __c85, 0),
+          target: __S(696, __c87, 0),
           status: S.optional(S.String),
-          updates: __S(1689, __c211, 1),
+          updates: __S(1705, __c213, 1),
         }),
       ).annotate({ identifier: "PostV3workplacechangeRequestsRequestUnitsItem" });
     case 3:
-      return S.Array(__S(1690, __c211, 2));
+      return S.Array(__S(1706, __c213, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           description: S.optional(S.String),
-          assigned: __S(729, __c91, 1),
-          units: __S(1691, __c211, 3),
+          assigned: __S(745, __c93, 1),
+          units: __S(1707, __c213, 3),
         }).pipe(T.Http({ method: "POST", uri: "/v3/workplace/change_requests", code: 200 })),
       ).annotate({ identifier: "PostV3workplacechangeRequestsRequest" });
   }
 }
-function __c212(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10519,18 +10499,18 @@ function __c212(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          changeRequest: S.optional(__S(1696, __c212, 0)),
+          changeRequest: S.optional(__S(1712, __c214, 0)),
         }),
       ).annotate({ identifier: "PostV3workplacechangeRequestsResponse" });
   }
 }
-function __c213(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           change_request_id: S.String.pipe(T.Label()),
-          assigned: __S(729, __c91, 1),
+          assigned: __S(745, __c93, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -10544,14 +10524,14 @@ function __c213(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assigned: S.optional(__S(1369, __c171, 1)),
+          assigned: S.optional(__S(1385, __c173, 1)),
         }),
       ).annotate({
         identifier: "PostV3workplacechangeRequestschangeRequestChangeRequestIdResponse",
       });
   }
 }
-function __c214(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10569,7 +10549,7 @@ function __c214(j: number): any {
       });
   }
 }
-function __c215(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10589,7 +10569,7 @@ function __c215(j: number): any {
       });
   }
 }
-function __c216(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10609,7 +10589,7 @@ function __c216(j: number): any {
       });
   }
 }
-function __c217(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10630,7 +10610,7 @@ function __c217(j: number): any {
       });
   }
 }
-function __c218(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10638,7 +10618,7 @@ function __c218(j: number): any {
           service_account: S.String.pipe(T.Label()),
           name: S.String,
           method: S.String,
-          config: __S(1752, __c219, 0),
+          config: __S(1768, __c221, 0),
           ttl_seconds: S.Number,
         }).pipe(
           T.Http({
@@ -10655,7 +10635,7 @@ function __c218(j: number): any {
         S.Struct({
           discovery_url: S.optional(S.String),
           claims_type: S.optional(S.String),
-          claims: S.optional(__S(1416, __c177, 0)),
+          claims: S.optional(__S(1432, __c179, 0)),
         }),
       ).annotate({
         identifier:
@@ -10667,7 +10647,7 @@ function __c218(j: number): any {
           slug: S.optional(S.String),
           name: S.optional(S.String),
           method: S.optional(S.String),
-          config: S.optional(__S(1745, __c218, 1)),
+          config: S.optional(__S(1761, __c220, 1)),
           ttl_seconds: S.optional(S.Number),
           created_at: S.optional(S.String),
           last_seen_at: S.optional(S.NullOr(S.String)),
@@ -10679,21 +10659,21 @@ function __c218(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          identity: S.optional(__S(1746, __c218, 2)),
+          identity: S.optional(__S(1762, __c220, 2)),
         }),
       ).annotate({
         identifier: "PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponse",
       });
   }
 }
-function __c219(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           discovery_url: S.String,
           claims_type: S.String,
-          claims: __S(1416, __c177, 0),
+          claims: __S(1432, __c179, 0),
         }),
       ).annotate({
         identifier:
@@ -10701,7 +10681,7 @@ function __c219(j: number): any {
       });
   }
 }
-function __c220(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10715,12 +10695,12 @@ function __c220(j: number): any {
       ).annotate({ identifier: "ProjectMembersAddRequest" });
   }
 }
-function __c221(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(784, __c98, 0)),
+          role: S.optional(__S(800, __c100, 0)),
           access_all_environments: S.optional(S.Boolean),
           environments: S.optional(__S(0, __c0, 0)),
           configs: S.optional(__S(0, __c0, 0)),
@@ -10728,38 +10708,38 @@ function __c221(j: number): any {
       ).annotate({ identifier: "ProjectMembersAddResponseMemberRolesItem" });
   }
 }
-function __c222(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1768, __c221, 0));
+      return S.Array(__S(1784, __c223, 0));
   }
 }
-function __c223(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           slug: S.optional(S.String),
-          role: S.optional(__S(784, __c98, 0)),
+          role: S.optional(__S(800, __c100, 0)),
           access_all_environments: S.optional(S.Boolean),
           environments: S.optional(__S(0, __c0, 0)),
-          roles: S.optional(__S(1776, __c222, 0)),
+          roles: S.optional(__S(1792, __c224, 0)),
         }),
       ).annotate({ identifier: "ProjectMembersAddResponseMember" });
   }
 }
-function __c224(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          member: S.optional(__S(1784, __c223, 0)),
+          member: S.optional(__S(1800, __c225, 0)),
         }),
       ).annotate({ identifier: "ProjectMembersAddResponse" });
   }
 }
-function __c225(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

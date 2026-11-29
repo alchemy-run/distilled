@@ -69,8 +69,6 @@ const dopplerSpec: SdkSpec = {
     page: {
       strategy: "paginatePageNumber",
       itemsFallback: "items",
-      requires: (trait) =>
-        trait.outputToken ? ["inputToken", "outputToken"] : ["inputToken", "items"],
     },
   },
   paginationProfileFor: (trait) => (trait.mode === "page" ? "page" : "cursor"),
@@ -113,8 +111,8 @@ runGeneratorCli({
   description: "Generate the Doppler Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
-  // there is no smithy-model patch chain.
+  // scripts/convert.ts applies the Smithy patches before operation renaming.
+  // Do not apply the same patch chain again here.
   patchesDir: false,
   spec: () => dopplerSpec,
 });

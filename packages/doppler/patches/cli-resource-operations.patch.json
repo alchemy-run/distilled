@@ -1,5 +1,5 @@
 {
-  "description": "The official Doppler CLI at 4af248f8626b13da8fef4e307c6e2377d124a287 (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go). SetSecretNoteViaConfig, UploadSecrets, LivenessPing, ImportTemplate and InitiateMfaRecovery implement these operations; the pinned mirror omits them. UploadSecrets decodes the same APISecretResponse as SetSecrets. ImportTemplate reads projects. LivenessPing and InitiateMfaRecovery check successful HTTP status without a response payload.",
+  "description": "The official Doppler CLI at 4af248f8626b13da8fef4e307c6e2377d124a287 (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go). SetSecretNoteViaConfig, UploadSecrets, LivenessPing, ImportTemplate and InitiateMfaRecovery implement these operations; the pinned mirror omits them. The CLI marks the config-based note method deprecated in pkg/cmd/secrets_notes.go because notes have always been project-scoped. UploadSecrets decodes the same APISecretResponse as SetSecrets. ImportTemplate reads projects. LivenessPing and InitiateMfaRecovery check successful HTTP status without a response payload.",
   "patches": [
     {
       "op": "add",
@@ -65,7 +65,7 @@
             "uri": "/v3/configs/config/secrets/note",
             "code": 200
           },
-          "smithy.api#documentation": "Set a secret note through a specific config; notes are project-scoped."
+          "smithy.api#documentation": "Set a project-scoped secret note through the legacy config endpoint. Prefer the project-level operation for new clients."
         }
       },
       "before": "com.doppler.api#BadRequest"

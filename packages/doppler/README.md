@@ -41,7 +41,9 @@ endpoint without a `Credentials` service or an additional bearer header.
 
 ## Secret values and downloads
 
-`downloadSecret` is the JSON dictionary operation. Sensitive values are
+`downloadSecret` is the JSON dictionary operation. Omit `format` or set it
+to `"json"`. As with other generated SDK input enums, the type remains open
+to strings; use `downloadSecretFile` for other formats. Sensitive values are
 redacted by the SDK, including values returned by secret operations, dynamic
 secret leases, config-log diffs and change requests. Unwrap a `Redacted` value
 only at the boundary where its plaintext is required.
@@ -66,9 +68,10 @@ Use `downloadSecretFile` for raw downloads in the documented formats (`json`,
 `dotnet-json`, `env`, `yaml`, `docker`, `env-no-quotes`). It returns an Effect
 byte stream in `body`, with the response media type in `contentType` when
 available. Consume the stream without logging its contents. Use
-`uploadSecrets` to upload a secrets file, and `updateConfigSecretNote` to
-set a project-scoped note via a config endpoint. Secret update dictionaries accept redacted values and
-`null` for deletion.
+`uploadSecrets` to upload a secrets file. `updateConfigSecretNote` exposes
+the legacy config endpoint for project-scoped notes; prefer the project-level
+note operation for new clients. Secret update dictionaries accept redacted
+values and `null` for deletion.
 
 ## Retry safety
 
