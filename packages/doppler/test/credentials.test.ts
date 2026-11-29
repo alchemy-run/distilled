@@ -64,6 +64,8 @@ describe("Doppler credentials", () => {
     "https://doppler.in\nvalid",
     "ftp://doppler.invalid",
     "https://user:fixture@doppler.invalid",
+    "https://@doppler.invalid",
+    "https://:@doppler.invalid",
     "https://doppler.invalid?token=fixture",
     "https://doppler.invalid#fixture",
     "https://doppler.invalid?",
@@ -96,6 +98,8 @@ describe("Doppler credentials", () => {
   test.each([
     ["https://doppler.invalid/", "https://doppler.invalid"],
     ["https://doppler.invalid/prefix///", "https://doppler.invalid/prefix"],
+    ["https://doppler.invalid/@prefix/", "https://doppler.invalid/@prefix"],
+    ["http://[::1]:8080/prefix/", "http://[::1]:8080/prefix"],
   ])("normalizes the endpoint while preserving path prefixes", async (url, expected) => {
     const config = await Effect.runPromise(
       Effect.flatten(Credentials).pipe(
@@ -123,14 +127,21 @@ describe("Doppler credentials", () => {
     expect(config.apiBaseUrl).toBe(DEFAULT_API_BASE_URL);
   });
 
-  test.each([{}, { DOPPLER_TOKEN: "", DOPPLER_API_KEY: "fixture-fallback" }])(
-    "fails during layer setup if the selected token is missing or empty",
-    async (env) => {
-      expect(await Effect.runPromise(Effect.flip(read(env)))).toMatchObject({
-        _tag: "ConfigError",
-      });
-    },
-  );
+  test("preserves the missing configuration key in the typed setup error", async () => {
+    expect(await Effect.runPromise(Effect.flip(read({})))).toMatchObject({
+      _tag: "ConfigError",
+      key: "DOPPLER_API_KEY",
+      message: "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required",
+    });
+  });
+
+  test("does not fall back from an explicitly empty token", async () => {
+    expect(
+      await Effect.runPromise(
+        Effect.flip(read({ DOPPLER_TOKEN: "", DOPPLER_API_KEY: "fixture-fallback" })),
+      ),
+    ).toMatchObject({ _tag: "ConfigError" });
+  });
 
   test("reports an unreadable configuration source as a typed setup failure", async () => {
     const provider = ConfigProvider.make(() =>

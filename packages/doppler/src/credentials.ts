@@ -55,9 +55,10 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
           "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
       });
     // WHATWG URL parsing also accepts shorthand such as "https:host" and
-    // silently removes tabs/newlines. Require an explicit HTTP(S) authority.
+    // silently removes tabs/newlines and empty userinfo. Require an explicit
+    // HTTP(S) authority without userinfo before normalizing the URL.
     if (
-      !/^https?:\/\/[^/?#\\\s]/i.test(config.apiBaseUrl) ||
+      !/^https?:\/\/[^/?#\\\s@]+(?:[/?#]|$)/i.test(config.apiBaseUrl) ||
       /[\\\s\p{Cc}]/u.test(config.apiBaseUrl)
     ) {
       return yield* invalidUrl();
@@ -111,14 +112,13 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      (error) =>
-        new ConfigError({
-          message:
-            error._tag === "ConfigError"
-              ? "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required"
-              : "Unable to read Doppler credential configuration",
-        }),
+    /*@__PURE__*/ Effect.mapError((error) =>
+      error._tag === "ConfigError"
+        ? new ConfigError({
+            key: error.key,
+            message: "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required",
+          })
+        : new ConfigError({ message: "Unable to read Doppler credential configuration" }),
     ),
   ),
 );
