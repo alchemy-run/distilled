@@ -475,13 +475,13 @@ export interface UpdateMembershipRequest {
   billing_period_days?: number | undefined;
   /** `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation. */
   cancel_at_period_end?: boolean | undefined;
-  /** When the next renewal charges, as an ISO 8601 timestamp; a date without a time means midnight UTC. Must fall after today in UTC. Later renewals follow on from this date, and a membership charged automatically on a variant billed every 30, 60, 90 ... 360 or 365 days keeps renewing on this day of the month in UTC, or on the month's last day when a month is shorter. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Cannot be combined with other fields. */
+  /** When the next renewal charges, as an ISO 8601 timestamp. A date without a time means midnight UTC. It must fall after today in UTC. Later renewals follow on from this date. Automatic renewals on a variant billed every 30, 60, 90 ... 360 or 365 days stay on this day of the month, in UTC. When a month is shorter, they fall on its last day. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `renewal_price`. */
   current_period_end?: string | undefined;
   /** Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. */
   metadata?: unknown | undefined;
   /** The ID of a payment method the customer has saved with your account. Future renewals charge it, and an open past-due payment is retried on it right away. Requires the `member:payment_methods:manage` permission. */
   payment_method_id?: string | undefined;
-  /** The amount future renewals charge, in the membership's renewal currency. Can only lower the current renewal price; raising a price is not supported here. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Cannot be combined with other fields. */
+  /** The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`. */
   renewal_price?: number | undefined;
 }
 export interface V1ErrorResponseError {
