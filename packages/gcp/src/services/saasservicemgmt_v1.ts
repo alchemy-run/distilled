@@ -120,78 +120,78 @@ export type UnitVariableTypeEnum =
   | "LIST";
 /** UnitVariable describes a parameter for a Unit. */
 export interface UnitVariable {
+  /** Required. Immutable. Name of the variable from actuation configs. */
+  variable?: string | undefined;
   /** Optional. Immutable. Name of a supported variable type. Supported types are string, int, bool. */
   type?: UnitVariableTypeEnum | (string & {}) | undefined;
   /** Optional. String encoded value for the variable. */
   value?: string | undefined;
-  /** Required. Immutable. Name of the variable from actuation configs. */
-  variable?: string | undefined;
 }
 export type UnitVariableList = Array<UnitVariable>;
-export type StringMap = { [key: string]: string | undefined };
 /** Blueprints are OCI Images that contain all of the artifacts needed to provision a unit. Metadata such as, type of the engine used to actuate the blueprint (Terraform, for example) and version will come from the image manifest. If the hostname is omitted, it will be assumed to be the regional path to Artifact Registry (eg. us-east1-docker.pkg.dev). */
 export interface Blueprint {
-  /** Optional. Immutable. URI to a blueprint used by the Unit (required unless unitKind or release is set). */
-  package?: string | undefined;
   /** Output only. Type of the engine used to actuate the blueprint. (Terraform, for example) */
   engine?: string | undefined;
   /** Output only. Version metadata if present on the blueprint. */
   version?: string | undefined;
+  /** Optional. Immutable. URI to a blueprint used by the Unit (required unless unitKind or release is set). */
+  package?: string | undefined;
 }
-/** CompositeRef represents a reference to a composite resource. */
-export interface CompositeRef {
-  /** Output only. Reference to on-going AppTemplate import and replication operation (i.e. the operation_id for the long-running operation). This field is opaque for external usage. */
-  syncOperation?: string | undefined;
-  /** Required. Reference to the ApplicationTemplate resource. */
-  applicationTemplate?: string | undefined;
-  /** Optional. Revision of the ApplicationTemplate to use. Changes to revision will trigger manual resynchronization. If empty, ApplicationTemplate will be ignored. */
-  revision?: string | undefined;
-}
-/** ComponentRef represents a reference to a component resource. */
-export interface ComponentRef {
-  /** Optional. Name of the component in composite.Components */
-  component?: string | undefined;
-  /** Optional. Reference to the Composite ApplicationTemplate. */
-  compositeRef?: CompositeRef | undefined;
-  /** Optional. Revision of the component. If the component does not have a revision, this field will be explicitly set to the revision of the composite ApplicationTemplate. */
-  revision?: string | undefined;
-}
+export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
 /** Set of requirements to be fulfilled on the Unit when using this Release. */
 export interface ReleaseRequirements {
   /** Optional. A list of releases from which a unit can be upgraded to this one (optional). If left empty no constraints will be applied. When provided, unit upgrade requests to this release will check and enforce this constraint. */
   upgradeableFromReleases?: StringList | undefined;
 }
+/** CompositeRef represents a reference to a composite resource. */
+export interface CompositeRef {
+  /** Required. Reference to the ApplicationTemplate resource. */
+  applicationTemplate?: string | undefined;
+  /** Optional. Revision of the ApplicationTemplate to use. Changes to revision will trigger manual resynchronization. If empty, ApplicationTemplate will be ignored. */
+  revision?: string | undefined;
+  /** Output only. Reference to on-going AppTemplate import and replication operation (i.e. the operation_id for the long-running operation). This field is opaque for external usage. */
+  syncOperation?: string | undefined;
+}
+/** ComponentRef represents a reference to a component resource. */
+export interface ComponentRef {
+  /** Optional. Revision of the component. If the component does not have a revision, this field will be explicitly set to the revision of the composite ApplicationTemplate. */
+  revision?: string | undefined;
+  /** Optional. Name of the component in composite.Components */
+  component?: string | undefined;
+  /** Optional. Reference to the Composite ApplicationTemplate. */
+  compositeRef?: CompositeRef | undefined;
+}
 /** A new version to be propagated and deployed to units. This includes pointers to packaged blueprints for actuation via Artifact Registry. */
 export interface Release {
   /** Optional. Output only. List of output variables declared on the blueprint and can be present with their values on the unit status */
   outputVariables?: UnitVariableList | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/releases/{release}" */
-  name?: string | undefined;
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
-  /** Optional. Mapping of input variables to default values. Maximum 100 */
-  inputVariableDefaults?: UnitVariableList | undefined;
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
-  /** Optional. Output only. List of input variables declared on the blueprint and can be present with their values on the unit spec */
-  inputVariables?: UnitVariableList | undefined;
-  /** Required. Immutable. Reference to the UnitKind this Release corresponds to (required and immutable once created). */
-  unitKind?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
   /** Optional. Blueprints are OCI Images that contain all of the artifacts needed to provision a unit. */
   blueprint?: Blueprint | undefined;
-  /** Output only. Reference to component and revision in a composite ApplicationTemplate. */
-  applicationTemplateComponent?: ComponentRef | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
   /** Optional. Set of requirements to be fulfilled on the Unit when using this Release. */
   releaseRequirements?: ReleaseRequirements | undefined;
+  /** Optional. Output only. List of input variables declared on the blueprint and can be present with their values on the unit spec */
+  inputVariables?: UnitVariableList | undefined;
+  /** Optional. Mapping of input variables to default values. Maximum 100 */
+  inputVariableDefaults?: UnitVariableList | undefined;
+  /** Required. Immutable. Reference to the UnitKind this Release corresponds to (required and immutable once created). */
+  unitKind?: string | undefined;
   /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
   etag?: string | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/releases/{release}" */
+  name?: string | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
+  /** Output only. Reference to component and revision in a composite ApplicationTemplate. */
+  applicationTemplateComponent?: ComponentRef | undefined;
 }
 export interface CreateProjectsLocationsReleasesRequest extends Release {
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
@@ -202,6 +202,17 @@ export interface CreateProjectsLocationsReleasesRequest extends Release {
   requestId?: string | undefined;
   /** Required. The parent of the release. */
   parent: string;
+}
+export type RolloutKindUpdateUnitKindStrategyEnum =
+  | "UPDATE_UNIT_KIND_STRATEGY_UNSPECIFIED"
+  | "UPDATE_UNIT_KIND_STRATEGY_ON_START"
+  | "UPDATE_UNIT_KIND_STRATEGY_NEVER";
+/** The configuration for error budget. If the number of failed units exceeds max(allowed_count, allowed_ratio * total_units), the rollout will be paused. */
+export interface ErrorBudget {
+  /** Optional. The maximum number of failed units allowed in a location without pausing the rollout. */
+  allowedCount?: number | undefined;
+  /** Optional. The maximum percentage of units allowed to fail (0, 100] within a location without pausing the rollout. */
+  allowedPercentage?: number | undefined;
 }
 /** A representation of a decimal value, such as 2.5. Clients may convert values into language-native decimal formats, such as Java's [BigDecimal](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html) or Python's [decimal.Decimal](https://docs.python.org/3/library/decimal.html). */
 export interface Decimal {
@@ -215,55 +226,44 @@ export interface UnitUpdatePacing {
   /** Optional. The maximum percentage of total units in the scope that can be in-flight. Example: 10.5 for 10.5%. If both percent and count are provided, the system uses the MINIMUM (most restrictive). */
   maxConcurrentOperationsPercent?: Decimal | undefined;
 }
-export type RolloutKindUpdateUnitKindStrategyEnum =
-  | "UPDATE_UNIT_KIND_STRATEGY_UNSPECIFIED"
-  | "UPDATE_UNIT_KIND_STRATEGY_ON_START"
-  | "UPDATE_UNIT_KIND_STRATEGY_NEVER";
-/** The configuration for error budget. If the number of failed units exceeds max(allowed_count, allowed_ratio * total_units), the rollout will be paused. */
-export interface ErrorBudget {
-  /** Optional. The maximum percentage of units allowed to fail (0, 100] within a location without pausing the rollout. */
-  allowedPercentage?: number | undefined;
-  /** Optional. The maximum number of failed units allowed in a location without pausing the rollout. */
-  allowedCount?: number | undefined;
-}
 /** An object that describes various settings of Rollout execution. Includes built-in and customizable policies. */
 export interface RolloutKind {
   /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
   etag?: string | undefined;
-  /** Optional. [CEL](https://github.com/google/cel-spec) formatted filter string against Unit. The filter will be applied to determine the eligible unit population. This filter can only reduce, but not expand the scope of the rollout. */
-  unitFilter?: string | undefined;
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Immutable. UnitKind that this rollout kind corresponds to. Rollouts stemming from this rollout kind will target the units of this unit kind. In other words, this defines the population of target units to be upgraded by rollouts. */
-  unitKind?: string | undefined;
-  /** Optional. The strategy used for executing a Rollout. This is a required field. There are two supported values strategies which are used to control - "Google.Cloud.Simple.AllAtOnce" - "Google.Cloud.Simple.OneLocationAtATime" A rollout with one of these simple strategies will rollout across all locations defined in the associated UnitKind's Saas Locations. */
-  rolloutOrchestrationStrategy?: string | undefined;
-  /** Optional. Settings for controlling the pacing of rollouts i.e. the number of units to be rolled out in parallel in a region. */
-  unitUpdatePacing?: UnitUpdatePacing | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. The config for updating the unit kind. By default, the unit kind will be updated on the rollout start. */
-  updateUnitKindStrategy?: RolloutKindUpdateUnitKindStrategyEnum | (string & {}) | undefined;
-  /** Optional. The configuration for error budget. If the number of failed units exceeds max(allowed_count, allowed_ratio * total_units), the rollout will be paused. If not set, all units will be attempted to be updated regardless of the number of failures encountered. */
-  errorBudget?: ErrorBudget | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rolloutKinds/{rollout_kind_id}" */
   name?: string | undefined;
+  /** Optional. [CEL](https://github.com/google/cel-spec) formatted filter string against Unit. The filter will be applied to determine the eligible unit population. This filter can only reduce, but not expand the scope of the rollout. */
+  unitFilter?: string | undefined;
+  /** Optional. The config for updating the unit kind. By default, the unit kind will be updated on the rollout start. */
+  updateUnitKindStrategy?: RolloutKindUpdateUnitKindStrategyEnum | (string & {}) | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
+  /** Optional. The configuration for error budget. If the number of failed units exceeds max(allowed_count, allowed_ratio * total_units), the rollout will be paused. If not set, all units will be attempted to be updated regardless of the number of failures encountered. */
+  errorBudget?: ErrorBudget | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
+  /** Optional. Settings for controlling the pacing of rollouts i.e. the number of units to be rolled out in parallel in a region. */
+  unitUpdatePacing?: UnitUpdatePacing | undefined;
+  /** Optional. The strategy used for executing a Rollout. This is a required field. There are two supported values strategies which are used to control - "Google.Cloud.Simple.AllAtOnce" - "Google.Cloud.Simple.OneLocationAtATime" A rollout with one of these simple strategies will rollout across all locations defined in the associated UnitKind's Saas Locations. */
+  rolloutOrchestrationStrategy?: string | undefined;
+  /** Optional. Immutable. UnitKind that this rollout kind corresponds to. Rollouts stemming from this rollout kind will target the units of this unit kind. In other words, this defines the population of target units to be upgraded by rollouts. */
+  unitKind?: string | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsRolloutKindsRequest extends RolloutKind {
-  /** Required. The ID value for the new rollout kind. */
-  rolloutKindId?: string | undefined;
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
   /** Required. The parent of the rollout kind. */
   parent: string;
+  /** Required. The ID value for the new rollout kind. */
+  rolloutKindId?: string | undefined;
 }
 export type RolloutStateEnum =
   | "ROLLOUT_STATE_UNSPECIFIED"
@@ -310,50 +310,50 @@ export interface RolloutStats {
 }
 /** Represents a single rollout execution and its results */
 export interface Rollout {
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
+  /** Required. Immutable. Name of the RolloutKind this rollout is stemming from and adhering to. */
+  rolloutKind?: string | undefined;
+  /** Optional. Output only. The time when the rollout finished execution (regardless of success, failure, or cancellation). Will be empty if the rollout hasn't finished yet. Once set, the rollout is in terminal state and all the results are final. */
+  endTime?: string | undefined;
   /** Optional. Immutable. Name of the Release that gets rolled out to target Units. Required if no other type of release is specified. */
   release?: string | undefined;
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollout/{rollout_id}" */
-  name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
+  /** Optional. Output only. Output only snapshot of the effective unit filter at Rollout start time. Contains a CEL(https://github.com/google/cel-spec) expression consisting of a conjunction of Rollout.unit_filter and RolloutKind.unit_filter. This field captures the filter applied by the Rollout to determine the Unit population. If the associated RolloutKind's unit_filter is modified after the rollout is started, it will not be updated here. */
+  effectiveUnitFilter?: string | undefined;
+  /** Optional. Output only. The direct parent rollout that this rollout is stemming from. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollouts/{rollout_id}" */
+  parentRollout?: string | undefined;
+  /** Optional. CEL(https://github.com/google/cel-spec) formatted filter string against Unit. The filter will be applied to determine the eligible unit population. This filter can only reduce, but not expand the scope of the rollout. If not provided, the unit_filter from the RolloutKind will be used. */
+  unitFilter?: string | undefined;
+  /** Optional. Output only. The root rollout that this rollout is stemming from. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollouts/{rollout_id}" */
+  rootRollout?: string | undefined;
+  /** Optional. Output only. The time when the rollout transitioned into its current state. */
+  stateTransitionTime?: string | undefined;
   /** Output only. Human readable message indicating details about the last state transition. */
   stateMessage?: string | undefined;
   /** Output only. Current state of the rollout. */
   state?: RolloutStateEnum | (string & {}) | undefined;
-  /** Optional. Output only. The direct parent rollout that this rollout is stemming from. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollouts/{rollout_id}" */
-  parentRollout?: string | undefined;
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
   /** Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation). */
   deleteTime?: string | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
   /** Optional. Requested change to the execution of this rollout. Default RolloutControl.action is ROLLOUT_ACTION_RUN meaning the rollout will be executed to completion while progressing through all natural Rollout States (such as RUNNING -> SUCCEEDED or RUNNING -> FAILED). Requests can only be made when the Rollout is in a non-terminal state. */
   control?: RolloutControl | undefined;
-  /** Optional. Output only. The time when the rollout finished execution (regardless of success, failure, or cancellation). Will be empty if the rollout hasn't finished yet. Once set, the rollout is in terminal state and all the results are final. */
-  endTime?: string | undefined;
-  /** Optional. Output only. Output only snapshot of the effective unit filter at Rollout start time. Contains a CEL(https://github.com/google/cel-spec) expression consisting of a conjunction of Rollout.unit_filter and RolloutKind.unit_filter. This field captures the filter applied by the Rollout to determine the Unit population. If the associated RolloutKind's unit_filter is modified after the rollout is started, it will not be updated here. */
-  effectiveUnitFilter?: string | undefined;
-  /** Required. Immutable. Name of the RolloutKind this rollout is stemming from and adhering to. */
-  rolloutKind?: string | undefined;
-  /** Optional. Output only. Details about the progress of the rollout. */
-  stats?: RolloutStats | undefined;
   /** Optional. Output only. The time when the rollout started executing. Will be empty if the rollout hasn't started yet. */
   startTime?: string | undefined;
-  /** Optional. Output only. The time when the rollout transitioned into its current state. */
-  stateTransitionTime?: string | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
-  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
-  etag?: string | undefined;
   /** Optional. The strategy used for executing this Rollout. This strategy will override whatever strategy is specified in the RolloutKind. If not specified on creation, the strategy from RolloutKind will be used. There are two supported values strategies which are used to control - "Google.Cloud.Simple.AllAtOnce" - "Google.Cloud.Simple.OneLocationAtATime" A rollout with one of these simple strategies will rollout across all locations defined in the targeted UnitKind's Saas Locations. */
   rolloutOrchestrationStrategy?: string | undefined;
-  /** Optional. Output only. The root rollout that this rollout is stemming from. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollouts/{rollout_id}" */
-  rootRollout?: string | undefined;
-  /** Optional. CEL(https://github.com/google/cel-spec) formatted filter string against Unit. The filter will be applied to determine the eligible unit population. This filter can only reduce, but not expand the scope of the rollout. If not provided, the unit_filter from the RolloutKind will be used. */
-  unitFilter?: string | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollout/{rollout_id}" */
+  name?: string | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
+  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
+  etag?: string | undefined;
+  /** Optional. Output only. Details about the progress of the rollout. */
+  stats?: RolloutStats | undefined;
 }
 export interface CreateProjectsLocationsRolloutsRequest extends Rollout {
   /** Required. The parent of the rollout. */
@@ -369,12 +369,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
 }
 export type SaasConditionStatusEnum =
   | "STATUS_UNSPECIFIED"
@@ -384,14 +384,14 @@ export type SaasConditionStatusEnum =
 export type SaasConditionTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_READY" | "TYPE_SYNCHRONIZED";
 /** SaasCondition describes the status of a Saas. */
 export interface SaasCondition {
-  /** Required. Last time the condition transited from one status to another. */
-  lastTransitionTime?: string | undefined;
   /** Required. Status of the condition. */
   status?: SaasConditionStatusEnum | (string & {}) | undefined;
   /** Required. Brief reason for the condition's last transition. */
   reason?: string | undefined;
   /** Required. Human readable message indicating details about the last transition. */
   message?: string | undefined;
+  /** Required. Last time the condition transited from one status to another. */
+  lastTransitionTime?: string | undefined;
   /** Required. Type of the condition. */
   type?: SaasConditionTypeEnum | (string & {}) | undefined;
 }
@@ -410,73 +410,80 @@ export type SaasStateEnum =
   | "STATE_FAILED";
 /** Saas is a representation of a SaaS service managed by the Producer. */
 export interface Saas {
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
-  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
-  etag?: string | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
   /** Output only. If the state is `FAILED`, the corresponding error code and message. Defaults to code=OK for all other states. */
   error?: Status | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
   /** Optional. Reference to composite ApplicationTemplate. When specified, the template components will be imported into their equivalent UnitKind, Release and Blueprint resources. Deleted references will not delete imported resources. Should only be specified on source regions, and be unspecified on replica regions. */
   applicationTemplate?: CompositeRef | undefined;
+  /** Output only. Name of repository in Artifact Registry for system-generated Blueprints, eg. Blueprints of imported ApplicationTemplates. */
+  blueprintRepo?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
   /** Output only. A set of conditions which indicate the various conditions this resource can have. */
   conditions?: SaasConditionList | undefined;
   /** Optional. List of locations that the service is available in. Rollout refers to the list to generate a rollout plan. */
   locations?: LocationList | undefined;
-  /** Output only. Name of repository in Artifact Registry for system-generated Blueprints, eg. Blueprints of imported ApplicationTemplates. */
-  blueprintRepo?: string | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
+  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
+  etag?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/saas/{saas}" */
   name?: string | undefined;
   /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
   uid?: string | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
   /** Output only. State of the Saas. It is always in STATE_ACTIVE state if the application_template is empty. */
   state?: SaasStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsSaasRequest extends Saas {
-  /** Required. The parent of the saas. */
-  parent: string;
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
-  /** Required. The ID value for the new saas. */
-  saasId?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The parent of the saas. */
+  parent: string;
+  /** Required. The ID value for the new saas. */
+  saasId?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
 }
 /** Tenant represents the service producer side of an instance of the service created based on a request from a consumer. In a typical scenario a Tenant has a one-to-one mapping with a resource given out to a service consumer. Example: tenant: name: "projects/svc1/locations/loc/tenants/inst-068afff8" consumer_resource: "projects/gshoe/locations/loc/shoes/black-shoe" */
 export interface Tenant {
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Required. Immutable. A reference to the Saas that defines the product (managed service) that the producer wants to manage with App Lifecycle Manager. Part of the App Lifecycle Manager common data model. */
-  saas?: string | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
-  /** Optional. Immutable. A reference to the consumer resource this SaaS Tenant is representing. The relationship with a consumer resource can be used by App Lifecycle Manager for retrieving consumer-defined settings and policies such as maintenance policies (using Unified Maintenance Policy API). */
-  consumerResource?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/tenants/{tenant}" */
   name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
+  /** Required. Immutable. A reference to the Saas that defines the product (managed service) that the producer wants to manage with App Lifecycle Manager. Part of the App Lifecycle Manager common data model. */
+  saas?: string | undefined;
   /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
   etag?: string | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
   updateTime?: string | undefined;
+  /** Optional. Immutable. A reference to the consumer resource this SaaS Tenant is representing. The relationship with a consumer resource can be used by App Lifecycle Manager for retrieving consumer-defined settings and policies such as maintenance policies (using Unified Maintenance Policy API). */
+  consumerResource?: string | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsTenantsRequest extends Tenant {
-  /** Required. The ID value for the new tenant. */
-  tenantId?: string | undefined;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The ID value for the new tenant. */
+  tenantId?: string | undefined;
   /** Required. The parent of the tenant. */
   parent: string;
+}
+/** Output variables whose values will be passed on to dependencies */
+export interface FromMapping {
+  /** Required. Alias of the dependency that the outputVariable will pass its value to */
+  dependency?: string | undefined;
+  /** Required. Name of the outputVariable on the dependency */
+  outputVariable?: string | undefined;
 }
 /** Input variables whose values will be passed on to dependencies */
 export interface ToMapping {
@@ -487,36 +494,16 @@ export interface ToMapping {
   /** Required. Name of the inputVariable on the dependency */
   inputVariable?: string | undefined;
 }
-/** Output variables whose values will be passed on to dependencies */
-export interface FromMapping {
-  /** Required. Alias of the dependency that the outputVariable will pass its value to */
-  dependency?: string | undefined;
-  /** Required. Name of the outputVariable on the dependency */
-  outputVariable?: string | undefined;
-}
 /** Mapping of input variables to their respective output variable for depedenencies */
 export interface VariableMapping {
+  /** Optional. Output variables which will get their values from dependencies */
+  from?: FromMapping | undefined;
   /** Optional. Input variables whose values will be passed on to dependencies. */
   to?: ToMapping | undefined;
   /** Required. name of the variable */
   variable?: string | undefined;
-  /** Optional. Output variables which will get their values from dependencies */
-  from?: FromMapping | undefined;
 }
 export type VariableMappingList = Array<VariableMapping>;
-/** Dependency represent a single dependency with another unit kind by alias. */
-export interface Dependency {
-  /** Required. An alias for the dependency. Used for input variable mapping. */
-  alias?: string | undefined;
-  /** Required. Immutable. The unit kind of the dependency. */
-  unitKind?: string | undefined;
-}
-export type DependencyList = Array<Dependency>;
-/** DurationLimits defines the time-related constraints for a UnitOperation's execution. This allows users to control how long an operation can run before being cancelled by the system. */
-export interface DurationLimits {
-  /** Optional. The maximum duration a UnitOperation is allowed to execute in the RUNNING state. - Minimum value: 60 seconds (1 minute) - Maximum value: 604800 seconds (7 days) If this field is not set, or if the provided value falls outside the allowed range, the system will use a default timeout of 10800 seconds (3 hours). Upon exceeding this time limit, the UnitOperation will be best-effort cancelled, and its state will be set to FAILED. */
-  unitOperationTimeout?: string | undefined;
-}
 export type ScopeTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_REGIONAL" | "TYPE_GLOBAL";
 /** Scope of an application. */
 export interface Scope {
@@ -534,77 +521,71 @@ export type UnitKindBoundaryTypeEnum =
   | "BOUNDARY_TYPE_UNSPECIFIED"
   | "BOUNDARY_TYPE_TENANT_PROJECT"
   | "BOUNDARY_TYPE_MANAGED_PROJECT";
+/** DurationLimits defines the time-related constraints for a UnitOperation's execution. This allows users to control how long an operation can run before being cancelled by the system. */
+export interface DurationLimits {
+  /** Optional. The maximum duration a UnitOperation is allowed to execute in the RUNNING state. - Minimum value: 60 seconds (1 minute) - Maximum value: 604800 seconds (7 days) If this field is not set, or if the provided value falls outside the allowed range, the system will use a default timeout of 10800 seconds (3 hours). Upon exceeding this time limit, the UnitOperation will be best-effort cancelled, and its state will be set to FAILED. */
+  unitOperationTimeout?: string | undefined;
+}
+/** Dependency represent a single dependency with another unit kind by alias. */
+export interface Dependency {
+  /** Required. An alias for the dependency. Used for input variable mapping. */
+  alias?: string | undefined;
+  /** Required. Immutable. The unit kind of the dependency. */
+  unitKind?: string | undefined;
+}
+export type DependencyList = Array<Dependency>;
 /** Definition of a Unit. Units belonging to the same UnitKind are managed together; for example they follow the same release model (blueprints, versions etc.) and are typically rolled out together. */
 export interface UnitKind {
-  /** Optional. List of outputVariables for this unit kind will be passed to this unit's outputVariables. Maximum 100. */
-  outputVariableMappings?: VariableMappingList | undefined;
-  /** Required. Immutable. A reference to the Saas that defines the product (managed service) that the producer wants to manage with App Lifecycle Manager. Part of the App Lifecycle Manager common data model. Immutable once set. */
-  saas?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
-  etag?: string | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
-  /** Optional. Immutable. List of other unit kinds that this release will depend on. Dependencies will be automatically provisioned if not found. Maximum 10. */
-  dependencies?: DependencyList | undefined;
   /** Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation). */
   deleteTime?: string | undefined;
+  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
+  etag?: string | undefined;
   /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
   uid?: string | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitKinds/{unitKind}" */
+  name?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
+  /** Optional. List of outputVariables for this unit kind will be passed to this unit's outputVariables. Maximum 100. */
+  outputVariableMappings?: VariableMappingList | undefined;
+  /** Optional. AppParams contains the parameters for creating an AppHub Application. */
+  appParams?: AppParams | undefined;
+  /** Optional. Reference to component and revision in a composite ApplicationTemplate. */
+  applicationTemplateComponent?: ComponentRef | undefined;
+  /** Optional. List of inputVariables for this release that will either be retrieved from a dependency's outputVariables, or will be passed on to a dependency's inputVariables. Maximum 100. */
+  inputVariableMappings?: VariableMappingList | undefined;
+  /** Optional. Output only. BoundaryType describes the type of boundary the Unit Kind represents. */
+  boundaryType?: UnitKindBoundaryTypeEnum | (string & {}) | undefined;
+  /** Optional. A reference to the Release object to use as default for creating new units of this UnitKind (optional). If not specified, a new unit must explicitly reference which release to use for its creation. */
+  defaultRelease?: string | undefined;
+  /** Required. Immutable. A reference to the Saas that defines the product (managed service) that the producer wants to manage with App Lifecycle Manager. Part of the App Lifecycle Manager common data model. Immutable once set. */
+  saas?: string | undefined;
   /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
   annotations?: StringMap | undefined;
   /** Optional. Defines the default duration limits for UnitOperations created from this UnitKind. These settings provide a baseline for execution time constraints. The limits specified here can be overridden by more specific settings on an individual UnitOperation resource. See the DurationLimits message definition for details on the constraints like minimum, maximum, and system default values for unit_operation_timeout. If not set, UnitOperations will use the system default duration limits unless overridden on the UnitOperation. */
   durationLimits?: DurationLimits | undefined;
-  /** Optional. Reference to component and revision in a composite ApplicationTemplate. */
-  applicationTemplateComponent?: ComponentRef | undefined;
-  /** Optional. A reference to the Release object to use as default for creating new units of this UnitKind (optional). If not specified, a new unit must explicitly reference which release to use for its creation. */
-  defaultRelease?: string | undefined;
-  /** Optional. AppParams contains the parameters for creating an AppHub Application. */
-  appParams?: AppParams | undefined;
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitKinds/{unitKind}" */
-  name?: string | undefined;
-  /** Optional. Output only. BoundaryType describes the type of boundary the Unit Kind represents. */
-  boundaryType?: UnitKindBoundaryTypeEnum | (string & {}) | undefined;
-  /** Optional. List of inputVariables for this release that will either be retrieved from a dependency's outputVariables, or will be passed on to a dependency's inputVariables. Maximum 100. */
-  inputVariableMappings?: VariableMappingList | undefined;
+  /** Optional. Immutable. List of other unit kinds that this release will depend on. Dependencies will be automatically provisioned if not found. Maximum 10. */
+  dependencies?: DependencyList | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsUnitKindsRequest extends UnitKind {
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The ID value for the new unit kind. */
   unitKindId?: string | undefined;
   /** Required. The parent of the unit kind. */
   parent: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
-/** Deprovision is the unit operation that deprovision the underlying resources represented by a Unit. Can only execute if the Unit is currently provisioned. */
-export interface Deprovision {}
-export type UnitOperationStateEnum =
-  | "UNIT_OPERATION_STATE_UNKNOWN"
-  | "UNIT_OPERATION_STATE_PENDING"
-  | "UNIT_OPERATION_STATE_SCHEDULED"
-  | "UNIT_OPERATION_STATE_RUNNING"
-  | "UNIT_OPERATION_STATE_SUCCEEDED"
-  | "UNIT_OPERATION_STATE_FAILED"
-  | "UNIT_OPERATION_STATE_CANCELLED";
-/** Provision is the unit operation that provision the underlying resources represented by a Unit. Can only execute if the Unit is not currently provisioned. */
-export interface Provision {
-  /** Optional. Reference to the Release object to use for the Unit. (optional). */
-  release?: string | undefined;
-  /** Optional. Set of input variables. Maximum 100. (optional) */
-  inputVariables?: UnitVariableList | undefined;
-}
-export type UnitOperationErrorCategoryEnum =
-  | "UNIT_OPERATION_ERROR_CATEGORY_UNSPECIFIED"
-  | "NOT_APPLICABLE"
-  | "FATAL"
-  | "RETRIABLE"
-  | "IGNORABLE"
-  | "STANDARD";
+export type UnitOperationConditionStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "STATUS_UNKNOWN"
+  | "STATUS_TRUE"
+  | "STATUS_FALSE";
 export type UnitOperationConditionTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "TYPE_SCHEDULED"
@@ -614,137 +595,106 @@ export type UnitOperationConditionTypeEnum =
   | "TYPE_APP_CREATED"
   | "TYPE_APP_COMPONENTS_REGISTERED"
   | "TYPE_WORKLOAD_SUCCEEDED";
-export type UnitOperationConditionStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "STATUS_UNKNOWN"
-  | "STATUS_TRUE"
-  | "STATUS_FALSE";
 /** UnitOperationCondition describes the status of an Unit Operation. UnitOperationCondition is individual components that contribute to an overall state. */
 export interface UnitOperationCondition {
-  /** Required. Last time the condition transited from one status to another. */
-  lastTransitionTime?: string | undefined;
-  /** Required. Type of the condition. */
-  type?: UnitOperationConditionTypeEnum | (string & {}) | undefined;
-  /** Required. Brief reason for the condition's last transition. */
-  reason?: string | undefined;
   /** Required. Human readable message indicating details about the last transition. */
   message?: string | undefined;
+  /** Required. Brief reason for the condition's last transition. */
+  reason?: string | undefined;
   /** Required. Status of the condition. */
   status?: UnitOperationConditionStatusEnum | (string & {}) | undefined;
+  /** Required. Type of the condition. */
+  type?: UnitOperationConditionTypeEnum | (string & {}) | undefined;
+  /** Required. Last time the condition transited from one status to another. */
+  lastTransitionTime?: string | undefined;
 }
 export type UnitOperationConditionList = Array<UnitOperationCondition>;
-/** Upgrade is the unit operation that upgrades a provisioned unit, which may also include the underlying resources represented by a Unit. Can only execute if the Unit is currently provisioned. */
-export interface Upgrade {
-  /** Optional. Set of input variables. Maximum 100. (optional) */
-  inputVariables?: UnitVariableList | undefined;
+/** Provision is the unit operation that provision the underlying resources represented by a Unit. Can only execute if the Unit is not currently provisioned. */
+export interface Provision {
   /** Optional. Reference to the Release object to use for the Unit. (optional). */
   release?: string | undefined;
+  /** Optional. Set of input variables. Maximum 100. (optional) */
+  inputVariables?: UnitVariableList | undefined;
 }
+/** Upgrade is the unit operation that upgrades a provisioned unit, which may also include the underlying resources represented by a Unit. Can only execute if the Unit is currently provisioned. */
+export type Upgrade = Provision;
 /** A time specification to schedule the maintenance. */
 export interface Schedule {
   /** Optional. Start of operation. If not set, will be set to the start of the next window. (optional) */
   startTime?: string | undefined;
 }
+export type UnitOperationStateEnum =
+  | "UNIT_OPERATION_STATE_UNKNOWN"
+  | "UNIT_OPERATION_STATE_PENDING"
+  | "UNIT_OPERATION_STATE_SCHEDULED"
+  | "UNIT_OPERATION_STATE_RUNNING"
+  | "UNIT_OPERATION_STATE_SUCCEEDED"
+  | "UNIT_OPERATION_STATE_FAILED"
+  | "UNIT_OPERATION_STATE_CANCELLED";
+export type UnitOperationErrorCategoryEnum =
+  | "UNIT_OPERATION_ERROR_CATEGORY_UNSPECIFIED"
+  | "NOT_APPLICABLE"
+  | "FATAL"
+  | "RETRIABLE"
+  | "IGNORABLE"
+  | "STANDARD";
+/** Deprovision is the unit operation that deprovision the underlying resources represented by a Unit. Can only execute if the Unit is currently provisioned. */
+export interface Deprovision {}
 /** UnitOperation encapsulates the intent of changing/interacting with the service component represented by the specific Unit. Multiple UnitOperations can be created (requested) and scheduled in the future, however only one will be allowed to execute at a time (that can change in the future for non-mutating operations). UnitOperations allow different actors interacting with the same unit to focus only on the change they have requested. This is a base object that contains the common fields in all unit operations. */
 export interface UnitOperation {
-  /** Optional. Deprovision operation. */
-  deprovision?: Deprovision | undefined;
-  /** Optional. Reference to parent resource: UnitOperation. If an operation needs to create other operations as part of its workflow, each of the child operations should have this field set to the parent. This can be used for tracing. (Optional) */
-  parentUnitOperation?: string | undefined;
-  /** Optional. Output only. The engine state for on-going deployment engine operation(s). This field is opaque for external usage. */
-  engineState?: string | undefined;
-  /** Optional. Output only. UnitOperationState describes the current state of the unit operation. */
-  state?: UnitOperationStateEnum | (string & {}) | undefined;
-  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
-  etag?: string | undefined;
-  /** Optional. When true, attempt to cancel the operation. Cancellation may fail if the operation is already executing. (Optional) */
-  cancel?: boolean | undefined;
-  /** Optional. Provision operation. */
-  provision?: Provision | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Specifies which rollout created this Unit Operation. This cannot be modified and is used for filtering purposes only. If a dependent unit and unit operation are created as part of another unit operation, they will use the same rolloutId. */
-  rollout?: string | undefined;
-  /** Optional. Output only. UnitOperationErrorCategory describe the error category. */
-  errorCategory?: UnitOperationErrorCategoryEnum | (string & {}) | undefined;
   /** Optional. Output only. A set of conditions which indicate the various conditions this resource can have. */
   conditions?: UnitOperationConditionList | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
+  /** Optional. Specifies which rollout created this Unit Operation. This cannot be modified and is used for filtering purposes only. If a dependent unit and unit operation are created as part of another unit operation, they will use the same rolloutId. */
+  rollout?: string | undefined;
+  /** Optional. Provision operation. */
+  provision?: Provision | undefined;
+  /** Optional. Output only. The engine state for on-going deployment engine operation(s). This field is opaque for external usage. */
+  engineState?: string | undefined;
   /** Optional. Upgrade operation. */
-  upgrade?: Upgrade | undefined;
+  upgrade?: Provision | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
+  /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
+  etag?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitOperations/{unitOperation}" */
   name?: string | undefined;
   /** Optional. When to schedule this operation. */
   schedule?: Schedule | undefined;
   /** Required. Immutable. The Unit a given UnitOperation will act upon. */
   unit?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
+  /** Optional. When true, attempt to cancel the operation. Cancellation may fail if the operation is already executing. (Optional) */
+  cancel?: boolean | undefined;
+  /** Optional. Output only. UnitOperationState describes the current state of the unit operation. */
+  state?: UnitOperationStateEnum | (string & {}) | undefined;
   /** Optional. Defines the duration limits for this specific UnitOperation instance. These settings override any default duration limits set on the UnitKind. See the DurationLimits message definition for details on the constraints like minimum, maximum, and system default values for unit_operation_timeout. */
   durationLimits?: DurationLimits | undefined;
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation). */
-  deleteTime?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
   /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
   updateTime?: string | undefined;
+  /** Optional. Output only. UnitOperationErrorCategory describe the error category. */
+  errorCategory?: UnitOperationErrorCategoryEnum | (string & {}) | undefined;
+  /** Optional. Reference to parent resource: UnitOperation. If an operation needs to create other operations as part of its workflow, each of the child operations should have this field set to the parent. This can be used for tracing. (Optional) */
+  parentUnitOperation?: string | undefined;
+  /** Output only. The timestamp when the resource was marked for deletion (deletion is an asynchronous operation). */
+  deleteTime?: string | undefined;
+  /** Optional. Deprovision operation. */
+  deprovision?: Deprovision | undefined;
 }
 export interface CreateProjectsLocationsUnitOperationsRequest extends UnitOperation {
-  /** Required. The parent of the unit operation. */
-  parent: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
+  /** Required. The parent of the unit operation. */
+  parent: string;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID value for the new unit operation. */
   unitOperationId?: string | undefined;
 }
-/** Set of dependencies for this unit. Maximum 10. */
-export interface UnitDependency {
-  /** Output only. Alias for the name of the dependency. */
-  alias?: string | undefined;
-  /** Output only. A reference to the Unit object. */
-  unit?: string | undefined;
-}
-export type UnitDependencyList = Array<UnitDependency>;
-export type UnitConditionTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_READY"
-  | "TYPE_UPDATING"
-  | "TYPE_PROVISIONED"
-  | "TYPE_OPERATION_ERROR"
-  | "TYPE_FLAGS_CONFIG_INITIALIZED"
-  | "TYPE_APP_CREATED_OR_ALREADY_EXISTS"
-  | "TYPE_APP_COMPONENTS_REGISTERED";
-export type UnitConditionStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "STATUS_UNKNOWN"
-  | "STATUS_TRUE"
-  | "STATUS_FALSE";
-/** UnitCondition describes the status of an Unit. UnitCondition is individual components that contribute to an overall state. */
-export interface UnitCondition {
-  /** Required. Type of the condition. */
-  type?: UnitConditionTypeEnum | (string & {}) | undefined;
-  /** Required. Brief reason for the condition's last transition. */
-  reason?: string | undefined;
-  /** Required. Last time the condition transited from one status to another. */
-  lastTransitionTime?: string | undefined;
-  /** Required. Status of the condition. */
-  status?: UnitConditionStatusEnum | (string & {}) | undefined;
-  /** Required. Human readable message indicating details about the last transition. */
-  message?: string | undefined;
-}
-export type UnitConditionList = Array<UnitCondition>;
-export type UnitManagementModeEnum =
-  | "MANAGEMENT_MODE_UNSPECIFIED"
-  | "MANAGEMENT_MODE_USER"
-  | "MANAGEMENT_MODE_SYSTEM";
-export type UnitSystemManagedStateEnum =
-  | "SYSTEM_MANAGED_STATE_UNSPECIFIED"
-  | "SYSTEM_MANAGED_STATE_ACTIVE"
-  | "SYSTEM_MANAGED_STATE_INACTIVE"
-  | "SYSTEM_MANAGED_STATE_DECOMMISSIONED";
 /** Captures requested directives for performing future maintenance on the unit. This includes a request for the unit to skip maintenance for a period of time and remain pinned to its current release as well as controls for postponing maintenance scheduled in future. */
 export interface MaintenanceSettings {
   /** Optional. If present, it fixes the release on the unit until the given time; i.e. changes to the release field will be rejected. Rollouts should and will also respect this by not requesting an upgrade in the first place. */
@@ -758,152 +708,197 @@ export type UnitStateEnum =
   | "UNIT_STATE_DEPROVISIONING"
   | "UNIT_STATE_READY"
   | "UNIT_STATE_ERROR";
+export type UnitSystemManagedStateEnum =
+  | "SYSTEM_MANAGED_STATE_UNSPECIFIED"
+  | "SYSTEM_MANAGED_STATE_ACTIVE"
+  | "SYSTEM_MANAGED_STATE_INACTIVE"
+  | "SYSTEM_MANAGED_STATE_DECOMMISSIONED";
+export type UnitManagementModeEnum =
+  | "MANAGEMENT_MODE_UNSPECIFIED"
+  | "MANAGEMENT_MODE_USER"
+  | "MANAGEMENT_MODE_SYSTEM";
+/** Set of dependencies for this unit. Maximum 10. */
+export interface UnitDependency {
+  /** Output only. A reference to the Unit object. */
+  unit?: string | undefined;
+  /** Output only. Alias for the name of the dependency. */
+  alias?: string | undefined;
+}
+export type UnitDependencyList = Array<UnitDependency>;
+export type UnitConditionStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "STATUS_UNKNOWN"
+  | "STATUS_TRUE"
+  | "STATUS_FALSE";
+export type UnitConditionTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_READY"
+  | "TYPE_UPDATING"
+  | "TYPE_PROVISIONED"
+  | "TYPE_OPERATION_ERROR"
+  | "TYPE_FLAGS_CONFIG_INITIALIZED"
+  | "TYPE_APP_CREATED_OR_ALREADY_EXISTS"
+  | "TYPE_APP_COMPONENTS_REGISTERED";
+/** UnitCondition describes the status of an Unit. UnitCondition is individual components that contribute to an overall state. */
+export interface UnitCondition {
+  /** Required. Human readable message indicating details about the last transition. */
+  message?: string | undefined;
+  /** Required. Last time the condition transited from one status to another. */
+  lastTransitionTime?: string | undefined;
+  /** Required. Status of the condition. */
+  status?: UnitConditionStatusEnum | (string & {}) | undefined;
+  /** Required. Brief reason for the condition's last transition. */
+  reason?: string | undefined;
+  /** Required. Type of the condition. */
+  type?: UnitConditionTypeEnum | (string & {}) | undefined;
+}
+export type UnitConditionList = Array<UnitCondition>;
 /** A unit of deployment that has its lifecycle via a CRUD API using an actuation engine under the hood (e.g. based on Terraform, or a custom implementation provided by a service producer). A building block of a SaaS Tenant. */
 export interface Unit {
-  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
-  updateTime?: string | undefined;
-  /** Optional. Output only. List of concurrent UnitOperations that are operating on this Unit. */
-  ongoingOperations?: StringList | undefined;
-  /** Optional. Output only. Set of dependencies for this unit. Maximum 10. */
-  dependencies?: UnitDependencyList | undefined;
   /** Optional. Output only. The current Release object for this Unit. */
   release?: string | undefined;
-  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
-  uid?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. Output only. A set of conditions which indicate the various conditions this resource can have. */
-  conditions?: UnitConditionList | undefined;
-  /** Optional. Output only. List of scheduled UnitOperations for this unit. */
-  scheduledOperations?: StringList | undefined;
-  /** Optional. Output only. Indicates the current input variables deployed by the unit */
-  inputVariables?: UnitVariableList | undefined;
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/units/{unit}" */
-  name?: string | undefined;
-  /** Optional. Immutable. Indicates whether the Unit life cycle is controlled by the user or by the system. Immutable once created. */
-  managementMode?: UnitManagementModeEnum | (string & {}) | undefined;
-  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Output only. List of Units that depend on this unit. Unit can only be deprovisioned if this list is empty. Maximum 1000. */
-  dependents?: UnitDependencyList | undefined;
-  /** Optional. Reference to the Saas Tenant resource this unit belongs to. This for example informs the maintenance policies to use for scheduling future updates on a unit. (optional and immutable once created) */
-  tenant?: string | undefined;
-  /** Optional. Reference to the UnitKind this Unit belongs to. Immutable once set. */
-  unitKind?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Indicates whether the resource location satisfies Zone Separation constraints. This is false by default. */
-  satisfiesPzs?: boolean | undefined;
   /** Output only. An opaque value that uniquely identifies a version or generation of a resource. It can be used to confirm that the client and server agree on the ordering of a resource being written. */
   etag?: string | undefined;
-  /** Optional. Reference to the AppHub Application this unit belongs to. All resources deployed in this Unit will be associated with the specified Application. */
-  application?: string | undefined;
-  /** Optional. Output only. Indicates the system managed state of the unit. */
-  systemManagedState?: UnitSystemManagedStateEnum | (string & {}) | undefined;
   /** Optional. Captures requested directives for performing future maintenance on the unit. This includes a request for the unit to skip maintenance for a period of time and remain pinned to its current release as well as controls for postponing maintenance scheduled in future. */
   maintenance?: MaintenanceSettings | undefined;
-  /** Optional. Output only. List of pending (wait to be executed) UnitOperations for this unit. */
-  pendingOperations?: StringList | undefined;
-  /** Optional. Output only. If set, indicates the time when the system will start removing the unit. */
-  systemCleanupAt?: string | undefined;
-  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
-  annotations?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was last updated. Any change to the resource made by users must refresh this value. Changes to a resource made by the service should refresh this value. */
+  updateTime?: string | undefined;
   /** Optional. Output only. Current lifecycle state of the resource (e.g. if it's being created or ready to use). */
   state?: UnitStateEnum | (string & {}) | undefined;
+  /** Optional. Output only. Indicates the system managed state of the unit. */
+  systemManagedState?: UnitSystemManagedStateEnum | (string & {}) | undefined;
+  /** Output only. The unique identifier of the resource. UID is unique in the time and space for this resource within the scope of the service. It is typically generated by the server on successful creation of a resource and must not be changed. UID is used to uniquely identify resources with resource name reuses. This should be a UUID4. */
+  uid?: string | undefined;
+  /** Optional. Output only. List of pending (wait to be executed) UnitOperations for this unit. */
+  pendingOperations?: StringList | undefined;
+  /** Optional. Output only. List of concurrent UnitOperations that are operating on this Unit. */
+  ongoingOperations?: StringList | undefined;
+  /** Output only. Indicates whether the resource location satisfies Zone Separation constraints. This is false by default. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations */
+  annotations?: StringMap | undefined;
+  /** Optional. Immutable. Indicates whether the Unit life cycle is controlled by the user or by the system. Immutable once created. */
+  managementMode?: UnitManagementModeEnum | (string & {}) | undefined;
   /** Optional. Output only. Set of key/value pairs corresponding to output variables from execution of actuation templates. The variables are declared in actuation configs (in Terraform for example) and the values are fetched and returned by the actuation engine upon completion of execution. */
   outputVariables?: UnitVariableList | undefined;
+  /** Optional. Reference to the UnitKind this Unit belongs to. Immutable once set. */
+  unitKind?: string | undefined;
+  /** Optional. Output only. List of scheduled UnitOperations for this unit. */
+  scheduledOperations?: StringList | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/units/{unit}" */
+  name?: string | undefined;
+  /** Optional. Output only. Indicates the current input variables deployed by the unit */
+  inputVariables?: UnitVariableList | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Output only. Set of dependencies for this unit. Maximum 10. */
+  dependencies?: UnitDependencyList | undefined;
+  /** Optional. Output only. If set, indicates the time when the system will start removing the unit. */
+  systemCleanupAt?: string | undefined;
+  /** Optional. Reference to the AppHub Application this unit belongs to. All resources deployed in this Unit will be associated with the specified Application. */
+  application?: string | undefined;
+  /** Optional. Output only. List of Units that depend on this unit. Unit can only be deprovisioned if this list is empty. Maximum 1000. */
+  dependents?: UnitDependencyList | undefined;
+  /** Optional. The labels on the resource, which can be used for categorization. similar to Kubernetes resource labels. */
+  labels?: StringMap | undefined;
+  /** Optional. Output only. A set of conditions which indicate the various conditions this resource can have. */
+  conditions?: UnitConditionList | undefined;
+  /** Optional. Reference to the Saas Tenant resource this unit belongs to. This for example informs the maintenance policies to use for scheduling future updates on a unit. (optional and immutable once created) */
+  tenant?: string | undefined;
 }
 export interface CreateProjectsLocationsUnitsRequest extends Unit {
-  /** Required. The parent of the unit. */
-  parent: string;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID value for the new unit. */
   unitId?: string | undefined;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
+  /** Required. The parent of the unit. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsReleasesRequest {
+  /** Required. The resource name of the resource within a service. */
+  name: string;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** The etag known to the client for the expected state of the release. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the release. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
-  /** Required. The resource name of the resource within a service. */
-  name: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsRolloutKindsRequest {
-  /** Required. The resource name of the resource within a service. */
-  name: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
-  /** The etag known to the client for the expected state of the rollout kind. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the rollout kind. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
-  etag?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** The etag known to the client for the expected state of the rollout kind. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the rollout kind. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
+  etag?: string | undefined;
+  /** Required. The resource name of the resource within a service. */
+  name: string;
 }
 export interface DeleteProjectsLocationsRolloutsRequest {
+  /** Required. The resource name of the resource within a service. */
+  name: string;
   /** The etag known to the client for the expected state of the rollout. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the rollout. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
-  /** Required. The resource name of the resource within a service. */
-  name: string;
 }
 export interface DeleteProjectsLocationsSaasRequest {
   /** Required. The resource name of the resource within a service. */
   name: string;
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** The etag known to the client for the expected state of the saas. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the saas. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsTenantsRequest {
+  /** Required. The resource name of the resource within a service. */
+  name: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
   /** The etag known to the client for the expected state of the tenant. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the tenant. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
-  /** Required. The resource name of the resource within a service. */
-  name: string;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsUnitKindsRequest {
-  /** Required. The resource name of the resource within a service. */
-  name: string;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** The etag known to the client for the expected state of the unit kind. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the unit kind. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
-  etag?: string | undefined;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The resource name of the resource within a service. */
+  name: string;
+  /** The etag known to the client for the expected state of the unit kind. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the unit kind. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsUnitOperationsRequest {
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** The etag known to the client for the expected state of the unit operation. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the unit operation. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
   /** Required. The resource name of the resource within a service. */
   name: string;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsUnitsRequest {
   /** The etag known to the client for the expected state of the unit. This is used with state-changing methods to prevent accidental overwrites when multiple user agents might be acting in parallel on the same resource. An etag wildcard provide optimistic concurrency based on the expected existence of the unit. The Any wildcard (`*`) requires that the resource must already exists, and the Not Any wildcard (`!*`) requires that it must not. */
   etag?: string | undefined;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
   /** Required. The resource name of the resource within a service. */
   name: string;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -913,12 +908,12 @@ export interface GetProjectsLocationsRequest {
 export interface GoogleCloudLocationLocation {
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
 }
@@ -957,28 +952,28 @@ export interface GetProjectsLocationsUnitsRequest {
 export interface ListProjectsLocationsRequest {
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
 }
 export type GoogleCloudLocationLocationList = Array<GoogleCloudLocationLocation>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: GoogleCloudLocationLocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: GoogleCloudLocationLocationList | undefined;
 }
 export interface ListProjectsLocationsReleasesRequest {
-  /** Order results as specified in https://google.aip.dev/132. */
-  orderBy?: string | undefined;
   /** The maximum number of releases to send per page. */
   pageSize?: number | undefined;
+  /** Order results as specified in https://google.aip.dev/132. */
+  orderBy?: string | undefined;
   /** Filter the list as specified in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** Required. The parent of the release. */
@@ -999,14 +994,14 @@ export interface ListReleasesResponse {
 export interface ListProjectsLocationsRolloutKindsRequest {
   /** Required. The parent of the rollout kind. */
   parent: string;
-  /** Filter the list as specified in https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** The maximum number of rollout kinds to send per page. */
-  pageSize?: number | undefined;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
   /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of rollout kinds to send per page. */
+  pageSize?: number | undefined;
+  /** Filter the list as specified in https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type RolloutKindList = Array<RolloutKind>;
 /** The response structure for the ListRolloutKinds method. */
@@ -1019,124 +1014,124 @@ export interface ListRolloutKindsResponse {
   rolloutKinds?: RolloutKindList | undefined;
 }
 export interface ListProjectsLocationsRolloutsRequest {
-  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
-  pageToken?: string | undefined;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
-  /** Required. The parent of the rollout. */
-  parent: string;
   /** Filter the list as specified in https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of rollouts to send per page. */
   pageSize?: number | undefined;
+  /** Required. The parent of the rollout. */
+  parent: string;
 }
 export type RolloutList = Array<Rollout>;
 /** The response structure for the ListRollouts method. */
 export interface ListRolloutsResponse {
-  /** The resulting rollouts. */
-  rollouts?: RolloutList | undefined;
   /** If present, the next page token can be provided to a subsequent ListRollouts call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The resulting rollouts. */
+  rollouts?: RolloutList | undefined;
 }
 export interface ListProjectsLocationsSaasRequest {
-  /** The maximum number of saas to send per page. */
-  pageSize?: number | undefined;
   /** Filter the list as specified in https://google.aip.dev/160. */
   filter?: string | undefined;
-  /** Required. The parent of the saas. */
-  parent: string;
-  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
-  pageToken?: string | undefined;
+  /** The maximum number of saas to send per page. */
+  pageSize?: number | undefined;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
+  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The parent of the saas. */
+  parent: string;
 }
 export type SaasList = Array<Saas>;
 /** The response structure for the ListSaas method. */
 export interface ListSaasResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The resulting saas. */
   saas?: SaasList | undefined;
   /** If present, the next page token can be provided to a subsequent ListSaas call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTenantsRequest {
+  /** Filter the list as specified in https://google.aip.dev/160. */
+  filter?: string | undefined;
+  /** The maximum number of tenants to send per page. */
+  pageSize?: number | undefined;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
   /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
   pageToken?: string | undefined;
-  /** The maximum number of tenants to send per page. */
-  pageSize?: number | undefined;
   /** Required. The parent of the tenant. */
   parent: string;
-  /** Filter the list as specified in https://google.aip.dev/160. */
-  filter?: string | undefined;
 }
 export type TenantList = Array<Tenant>;
 /** The response structure for the ListTenants method. */
 export interface ListTenantsResponse {
-  /** If present, the next page token can be provided to a subsequent ListTenants call to list the next page. If empty, there are no more pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** If present, the next page token can be provided to a subsequent ListTenants call to list the next page. If empty, there are no more pages. */
+  nextPageToken?: string | undefined;
   /** The resulting tenants. */
   tenants?: TenantList | undefined;
 }
 export interface ListProjectsLocationsUnitKindsRequest {
   /** The maximum number of unit kinds to send per page. */
   pageSize?: number | undefined;
-  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
-  pageToken?: string | undefined;
   /** Filter the list as specified in https://google.aip.dev/160. */
   filter?: string | undefined;
-  /** Required. The parent of the unit kind. */
-  parent: string;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
+  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The parent of the unit kind. */
+  parent: string;
 }
 export type UnitKindList = Array<UnitKind>;
 /** The response structure for the ListUnitKinds method. */
 export interface ListUnitKindsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The resulting unit kinds. */
   unitKinds?: UnitKindList | undefined;
   /** If present, the next page token can be provided to a subsequent ListUnitKinds call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsUnitOperationsRequest {
+  /** Order results as specified in https://google.aip.dev/132. */
+  orderBy?: string | undefined;
+  /** The maximum number of unit operations to send per page. */
+  pageSize?: number | undefined;
+  /** Required. The parent of the unit operation. */
+  parent: string;
   /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
   pageToken?: string | undefined;
   /** Filter the list as specified in https://google.aip.dev/160. */
   filter?: string | undefined;
-  /** Required. The parent of the unit operation. */
-  parent: string;
-  /** The maximum number of unit operations to send per page. */
-  pageSize?: number | undefined;
-  /** Order results as specified in https://google.aip.dev/132. */
-  orderBy?: string | undefined;
 }
 export type UnitOperationList = Array<UnitOperation>;
 /** The response structure for the ListUnitOperations method. */
 export interface ListUnitOperationsResponse {
-  /** The resulting unit operations. */
-  unitOperations?: UnitOperationList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** If present, the next page token can be provided to a subsequent ListUnitOperations call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The resulting unit operations. */
+  unitOperations?: UnitOperationList | undefined;
 }
 export interface ListProjectsLocationsUnitsRequest {
-  /** Filter the list as specified in https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of units to send per page. */
-  pageSize?: number | undefined;
   /** Required. The parent of the unit. */
   parent: string;
+  /** The maximum number of units to send per page. */
+  pageSize?: number | undefined;
+  /** The page token: If the next_page_token from a previous response is provided, this request will send the subsequent page. */
+  pageToken?: string | undefined;
+  /** Filter the list as specified in https://google.aip.dev/160. */
+  filter?: string | undefined;
   /** Order results as specified in https://google.aip.dev/132. */
   orderBy?: string | undefined;
 }
@@ -1145,90 +1140,90 @@ export type UnitList = Array<Unit>;
 export interface ListUnitsResponse {
   /** If present, the next page token can be provided to a subsequent ListUnits call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The resulting units. */
   units?: UnitList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsReleasesRequest extends Omit<Release, "name"> {
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/releases/{release}" */
   name: string;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Field mask is used to specify the fields to be overwritten in the Release resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Release will be overwritten. */
   updateMask?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsRolloutKindsRequest extends Omit<RolloutKind, "name"> {
-  /** Field mask is used to specify the fields to be overwritten in the RolloutKind resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the RolloutKind will be overwritten. */
-  updateMask?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rolloutKinds/{rollout_kind_id}" */
   name: string;
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
+  /** Field mask is used to specify the fields to be overwritten in the RolloutKind resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the RolloutKind will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRolloutsRequest extends Omit<Rollout, "name"> {
-  /** Field mask is used to specify the fields to be overwritten in the Rollout resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Rollout will be overwritten. */
-  updateMask?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/rollout/{rollout_id}" */
   name: string;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
+  /** Field mask is used to specify the fields to be overwritten in the Rollout resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Rollout will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSaasRequest extends Omit<Saas, "name"> {
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
-  /** Field mask is used to specify the fields to be overwritten in the Saas resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Saas will be overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/saas/{saas}" */
   name: string;
-  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
-export interface PatchProjectsLocationsTenantsRequest extends Omit<Tenant, "name"> {
-  /** Field mask is used to specify the fields to be overwritten in the Tenant resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Tenant will be overwritten. */
+  /** Field mask is used to specify the fields to be overwritten in the Saas resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Saas will be overwritten. */
   updateMask?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
+}
+export interface PatchProjectsLocationsTenantsRequest extends Omit<Tenant, "name"> {
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/tenants/{tenant}" */
   name: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
-}
-export interface PatchProjectsLocationsUnitKindsRequest extends Omit<UnitKind, "name"> {
-  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
-  validateOnly?: boolean | undefined;
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitKinds/{unitKind}" */
-  name: string;
-  /** Field mask is used to specify the fields to be overwritten in the UnitKind resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the UnitKind will be overwritten. */
+  /** Field mask is used to specify the fields to be overwritten in the Tenant resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Tenant will be overwritten. */
   updateMask?: string | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
-export interface PatchProjectsLocationsUnitOperationsRequest extends Omit<UnitOperation, "name"> {
-  /** Field mask is used to specify the fields to be overwritten in the UnitOperation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the UnitOperation will be overwritten. */
+export interface PatchProjectsLocationsUnitKindsRequest extends Omit<UnitKind, "name"> {
+  /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Field mask is used to specify the fields to be overwritten in the UnitKind resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the UnitKind will be overwritten. */
   updateMask?: string | undefined;
+  /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
+  validateOnly?: boolean | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitKinds/{unitKind}" */
+  name: string;
+}
+export interface PatchProjectsLocationsUnitOperationsRequest extends Omit<UnitOperation, "name"> {
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/unitOperations/{unitOperation}" */
   name: string;
+  /** Field mask is used to specify the fields to be overwritten in the UnitOperation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the UnitOperation will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsUnitsRequest extends Omit<Unit, "name"> {
-  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/units/{unit}" */
-  name: string;
   /** An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Field mask is used to specify the fields to be overwritten in the Unit resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Unit will be overwritten. */
-  updateMask?: string | undefined;
+  /** Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project}/locations/{location}/units/{unit}" */
+  name: string;
   /** If "validate_only" is set to true, the service will try to validate that this request would succeed, but will not actually make changes. */
   validateOnly?: boolean | undefined;
+  /** Field mask is used to specify the fields to be overwritten in the Unit resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields in the Unit will be overwritten. */
+  updateMask?: string | undefined;
 }
 export type CreateProjectsLocationsReleasesError =
   | NotFound
@@ -1391,7 +1386,7 @@ export const createProjectsLocationsUnitOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateProjectsLocationsUnitOperationsRequest>,
-  output: __S(117, __c7, 5) as any as S.Schema<UnitOperation>,
+  output: __S(116, __c7, 4) as any as S.Schema<UnitOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1744,7 +1739,7 @@ export const getProjectsLocationsUnitOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetProjectsLocationsUnitOperationsRequest>,
-  output: __S(117, __c7, 5) as any as S.Schema<UnitOperation>,
+  output: __S(116, __c7, 4) as any as S.Schema<UnitOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2112,7 +2107,7 @@ export const patchProjectsLocationsUnitOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(688, __c43, 0) as any as S.Schema<PatchProjectsLocationsUnitOperationsRequest>,
-  output: __S(117, __c7, 5) as any as S.Schema<UnitOperation>,
+  output: __S(116, __c7, 4) as any as S.Schema<UnitOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2154,9 +2149,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
-            tenantId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            tenantId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2174,15 +2169,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(800, __c50, 0)),
-          saas: S.optional(S.String),
-          annotations: S.optional(__S(800, __c50, 0)),
-          consumerResource: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          uid: S.optional(S.String),
+          saas: S.optional(S.String),
           etag: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          consumerResource: S.optional(S.String),
+          uid: S.optional(S.String),
+          annotations: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "Tenant" });
   }
@@ -2194,10 +2189,10 @@ function __c2(j: number): any {
         S.Extend(
           __S(72, __c4, 8),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
             unitKindId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2225,23 +2220,23 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dependency: S.optional(S.String),
-          ignoreForLookup: S.optional(S.Boolean),
-          inputVariable: S.optional(S.String),
+          outputVariable: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ToMapping" });
+      ).annotate({ identifier: "FromMapping" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           dependency: S.optional(S.String),
-          outputVariable: S.optional(S.String),
+          ignoreForLookup: S.optional(S.Boolean),
+          inputVariable: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FromMapping" });
+      ).annotate({ identifier: "ToMapping" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          to: S.optional(__S(64, __c4, 0)),
+          from: S.optional(__S(64, __c4, 0)),
+          to: S.optional(__S(65, __c4, 1)),
           variable: S.optional(S.String),
-          from: S.optional(__S(65, __c4, 1)),
         }),
       ).annotate({ identifier: "VariableMapping" });
     case 3:
@@ -2249,45 +2244,45 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Scope" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          group: S.optional(S.String),
+          scope: S.optional(__S(68, __c4, 4)),
+        }),
+      ).annotate({ identifier: "AppParams" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           alias: S.optional(S.String),
           unitKind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dependency" });
-    case 5:
-      return S.Array(__S(68, __c4, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Scope" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          group: S.optional(S.String),
-          scope: S.optional(__S(70, __c4, 6)),
-        }),
-      ).annotate({ identifier: "AppParams" });
+      return S.Array(__S(70, __c4, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          outputVariableMappings: S.optional(__S(67, __c4, 3)),
-          saas: S.optional(S.String),
-          createTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
-          updateTime: S.optional(S.String),
-          dependencies: S.optional(__S(69, __c4, 5)),
           deleteTime: S.optional(S.String),
+          etag: S.optional(S.String),
           uid: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          outputVariableMappings: S.optional(__S(67, __c4, 3)),
+          appParams: S.optional(__S(69, __c4, 5)),
+          applicationTemplateComponent: S.optional(__S(736, __c46, 0)),
+          inputVariableMappings: S.optional(__S(67, __c4, 3)),
+          boundaryType: S.optional(S.String),
+          defaultRelease: S.optional(S.String),
+          saas: S.optional(S.String),
           annotations: S.optional(__S(800, __c50, 0)),
           durationLimits: S.optional(__S(48, __c3, 0)),
-          applicationTemplateComponent: S.optional(__S(736, __c46, 0)),
-          defaultRelease: S.optional(S.String),
-          appParams: S.optional(__S(71, __c4, 7)),
-          name: S.optional(S.String),
-          boundaryType: S.optional(S.String),
-          inputVariableMappings: S.optional(__S(67, __c4, 3)),
+          dependencies: S.optional(__S(71, __c4, 7)),
+          labels: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "UnitKind" });
   }
@@ -2297,10 +2292,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(117, __c7, 5),
+          __S(116, __c7, 4),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             unitOperationId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2325,59 +2320,52 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
+          reason: S.optional(S.String),
+          status: S.optional(S.String),
+          type: S.optional(S.String),
+          lastTransitionTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UnitOperationCondition" });
+    case 1:
+      return S.Array(__S(112, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           release: S.optional(S.String),
           inputVariables: S.optional(__S(753, __c47, 1)),
         }),
       ).annotate({ identifier: "Provision" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          lastTransitionTime: S.optional(S.String),
-          type: S.optional(S.String),
-          reason: S.optional(S.String),
-          message: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UnitOperationCondition" });
-    case 2:
-      return S.Array(__S(113, __c7, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          inputVariables: S.optional(__S(753, __c47, 1)),
-          release: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Upgrade" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Schedule" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          deprovision: S.optional(__S(96, __c6, 0)),
-          parentUnitOperation: S.optional(S.String),
-          engineState: S.optional(S.String),
-          state: S.optional(S.String),
-          etag: S.optional(S.String),
-          cancel: S.optional(S.Boolean),
-          provision: S.optional(__S(112, __c7, 0)),
-          labels: S.optional(__S(800, __c50, 0)),
-          rollout: S.optional(S.String),
-          errorCategory: S.optional(S.String),
-          conditions: S.optional(__S(114, __c7, 2)),
-          upgrade: S.optional(__S(115, __c7, 3)),
-          name: S.optional(S.String),
-          schedule: S.optional(__S(116, __c7, 4)),
-          unit: S.optional(S.String),
-          createTime: S.optional(S.String),
-          durationLimits: S.optional(__S(48, __c3, 0)),
+          conditions: S.optional(__S(113, __c7, 1)),
           uid: S.optional(S.String),
+          rollout: S.optional(S.String),
+          provision: S.optional(__S(114, __c7, 2)),
+          engineState: S.optional(S.String),
+          upgrade: S.optional(__S(114, __c7, 2)),
           annotations: S.optional(__S(800, __c50, 0)),
-          deleteTime: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
+          schedule: S.optional(__S(115, __c7, 3)),
+          unit: S.optional(S.String),
+          cancel: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          durationLimits: S.optional(__S(48, __c3, 0)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          errorCategory: S.optional(S.String),
+          parentUnitOperation: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          deprovision: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "UnitOperation" });
   }
@@ -2389,10 +2377,10 @@ function __c8(j: number): any {
         S.Extend(
           __S(149, __c9, 5),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             unitId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2409,59 +2397,59 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alias: S.optional(S.String),
-          unit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UnitDependency" });
-    case 1:
-      return S.Array(__S(144, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          reason: S.optional(S.String),
-          lastTransitionTime: S.optional(S.String),
-          status: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UnitCondition" });
-    case 3:
-      return S.Array(__S(146, __c9, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           pinnedUntilTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.String),
+          alias: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UnitDependency" });
+    case 2:
+      return S.Array(__S(145, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          lastTransitionTime: S.optional(S.String),
+          status: S.optional(S.String),
+          reason: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UnitCondition" });
+    case 4:
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          ongoingOperations: S.optional(__S(768, __c48, 0)),
-          dependencies: S.optional(__S(145, __c9, 1)),
           release: S.optional(S.String),
-          uid: S.optional(S.String),
-          createTime: S.optional(S.String),
-          conditions: S.optional(__S(147, __c9, 3)),
-          scheduledOperations: S.optional(__S(768, __c48, 0)),
-          inputVariables: S.optional(__S(753, __c47, 1)),
-          name: S.optional(S.String),
-          managementMode: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
-          dependents: S.optional(__S(145, __c9, 1)),
-          tenant: S.optional(S.String),
-          unitKind: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
           etag: S.optional(S.String),
-          application: S.optional(S.String),
-          systemManagedState: S.optional(S.String),
-          maintenance: S.optional(__S(148, __c9, 4)),
-          pendingOperations: S.optional(__S(768, __c48, 0)),
-          systemCleanupAt: S.optional(S.String),
-          annotations: S.optional(__S(800, __c50, 0)),
+          maintenance: S.optional(__S(144, __c9, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           state: S.optional(S.String),
+          systemManagedState: S.optional(S.String),
+          uid: S.optional(S.String),
+          pendingOperations: S.optional(__S(768, __c48, 0)),
+          ongoingOperations: S.optional(__S(768, __c48, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          annotations: S.optional(__S(800, __c50, 0)),
+          managementMode: S.optional(S.String),
           outputVariables: S.optional(__S(753, __c47, 1)),
+          unitKind: S.optional(S.String),
+          scheduledOperations: S.optional(__S(768, __c48, 0)),
+          name: S.optional(S.String),
+          inputVariables: S.optional(__S(753, __c47, 1)),
+          satisfiesPzi: S.optional(S.Boolean),
+          dependencies: S.optional(__S(146, __c9, 2)),
+          systemCleanupAt: S.optional(S.String),
+          application: S.optional(S.String),
+          dependents: S.optional(__S(146, __c9, 2)),
+          labels: S.optional(__S(800, __c50, 0)),
+          conditions: S.optional(__S(148, __c9, 4)),
+          tenant: S.optional(S.String),
         }),
       ).annotate({ identifier: "Unit" });
   }
@@ -2471,9 +2459,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2490,10 +2478,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2509,10 +2497,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2529,9 +2517,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2547,9 +2535,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2566,10 +2554,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          requestId: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2586,9 +2574,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2605,9 +2593,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2640,9 +2628,9 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
           locationId: S.optional(S.String),
           metadata: S.optional(__S(912, __c57, 0)),
-          name: S.optional(S.String),
           labels: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
@@ -2782,10 +2770,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(768, __c48, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2799,8 +2787,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(449, __c28, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -2810,8 +2798,8 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -2841,10 +2829,10 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2870,11 +2858,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2888,9 +2876,9 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rollouts: S.optional(__S(497, __c31, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(768, __c48, 0)),
+          rollouts: S.optional(__S(497, __c31, 1)),
         }),
       ).annotate({ identifier: "ListRolloutsResponse" });
   }
@@ -2900,11 +2888,11 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2918,9 +2906,9 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(768, __c48, 0)),
           saas: S.optional(__S(513, __c32, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(768, __c48, 0)),
         }),
       ).annotate({ identifier: "ListSaasResponse" });
   }
@@ -2930,11 +2918,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2948,8 +2936,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(768, __c48, 0)),
+          nextPageToken: S.optional(S.String),
           tenants: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "ListTenantsResponse" });
@@ -2961,10 +2949,10 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2978,9 +2966,9 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(768, __c48, 0)),
           unitKinds: S.optional(__S(545, __c34, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(768, __c48, 0)),
         }),
       ).annotate({ identifier: "ListUnitKindsResponse" });
   }
@@ -2990,11 +2978,11 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3004,13 +2992,13 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsUnitOperationsRequest" });
     case 1:
-      return S.Array(__S(117, __c7, 5));
+      return S.Array(__S(116, __c7, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unitOperations: S.optional(__S(561, __c35, 1)),
-          unreachable: S.optional(__S(768, __c48, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(768, __c48, 0)),
+          unitOperations: S.optional(__S(561, __c35, 1)),
         }),
       ).annotate({ identifier: "ListUnitOperationsResponse" });
   }
@@ -3020,10 +3008,10 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3039,8 +3027,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(768, __c48, 0)),
           units: S.optional(__S(577, __c36, 1)),
+          unreachable: S.optional(__S(768, __c48, 0)),
         }),
       ).annotate({ identifier: "ListUnitsResponse" });
   }
@@ -3052,10 +3040,10 @@ function __c37(j: number): any {
         S.Extend(
           __S(786, __c49, 2),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3074,10 +3062,10 @@ function __c38(j: number): any {
         S.Extend(
           __S(851, __c53, 3),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3096,10 +3084,10 @@ function __c39(j: number): any {
         S.Extend(
           __S(885, __c55, 5),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3118,10 +3106,10 @@ function __c40(j: number): any {
         S.Extend(
           __S(934, __c58, 6),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3140,10 +3128,10 @@ function __c41(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3162,10 +3150,10 @@ function __c42(j: number): any {
         S.Extend(
           __S(72, __c4, 8),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3182,12 +3170,12 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(117, __c7, 5),
+          __S(116, __c7, 4),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3206,10 +3194,10 @@ function __c44(j: number): any {
         S.Extend(
           __S(149, __c9, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3248,9 +3236,9 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          revision: S.optional(S.String),
           component: S.optional(S.String),
           compositeRef: S.optional(__S(816, __c51, 0)),
-          revision: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComponentRef" });
   }
@@ -3260,9 +3248,9 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          variable: S.optional(S.String),
           type: S.optional(S.String),
           value: S.optional(S.String),
-          variable: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnitVariable" });
     case 1:
@@ -3280,9 +3268,9 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          package: S.optional(S.String),
           engine: S.optional(S.String),
           version: S.optional(S.String),
+          package: S.optional(S.String),
         }),
       ).annotate({ identifier: "Blueprint" });
     case 1:
@@ -3295,19 +3283,19 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outputVariables: S.optional(__S(753, __c47, 1)),
-          annotations: S.optional(__S(800, __c50, 0)),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          inputVariableDefaults: S.optional(__S(753, __c47, 1)),
-          uid: S.optional(S.String),
-          inputVariables: S.optional(__S(753, __c47, 1)),
-          unitKind: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
           blueprint: S.optional(__S(784, __c49, 0)),
-          applicationTemplateComponent: S.optional(__S(736, __c46, 0)),
+          annotations: S.optional(__S(800, __c50, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
           releaseRequirements: S.optional(__S(785, __c49, 1)),
+          inputVariables: S.optional(__S(753, __c47, 1)),
+          inputVariableDefaults: S.optional(__S(753, __c47, 1)),
+          unitKind: S.optional(S.String),
           etag: S.optional(S.String),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          applicationTemplateComponent: S.optional(__S(736, __c46, 0)),
         }),
       ).annotate({ identifier: "Release" });
   }
@@ -3323,9 +3311,9 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          syncOperation: S.optional(S.String),
           applicationTemplate: S.optional(S.String),
           revision: S.optional(S.String),
+          syncOperation: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompositeRef" });
   }
@@ -3337,10 +3325,10 @@ function __c52(j: number): any {
         S.Extend(
           __S(851, __c53, 3),
           S.Struct({
-            rolloutKindId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            rolloutKindId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3357,39 +3345,39 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          allowedCount: S.optional(S.Number),
+          allowedPercentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Decimal" });
+      ).annotate({ identifier: "ErrorBudget" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxConcurrentOperationsCount: S.optional(S.Number),
-          maxConcurrentOperationsPercent: S.optional(__S(848, __c53, 0)),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UnitUpdatePacing" });
+      ).annotate({ identifier: "Decimal" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allowedPercentage: S.optional(S.Number),
-          allowedCount: S.optional(S.Number),
+          maxConcurrentOperationsCount: S.optional(S.Number),
+          maxConcurrentOperationsPercent: S.optional(__S(849, __c53, 1)),
         }),
-      ).annotate({ identifier: "ErrorBudget" });
+      ).annotate({ identifier: "UnitUpdatePacing" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          unitFilter: S.optional(S.String),
-          uid: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
-          unitKind: S.optional(S.String),
-          rolloutOrchestrationStrategy: S.optional(S.String),
-          unitUpdatePacing: S.optional(__S(849, __c53, 1)),
-          annotations: S.optional(__S(800, __c50, 0)),
-          createTime: S.optional(S.String),
-          updateUnitKindStrategy: S.optional(S.String),
-          errorBudget: S.optional(__S(850, __c53, 2)),
           name: S.optional(S.String),
+          unitFilter: S.optional(S.String),
+          updateUnitKindStrategy: S.optional(S.String),
+          uid: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
+          errorBudget: S.optional(__S(848, __c53, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          unitUpdatePacing: S.optional(__S(850, __c53, 2)),
+          rolloutOrchestrationStrategy: S.optional(S.String),
+          unitKind: S.optional(S.String),
+          annotations: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "RolloutKind" });
   }
@@ -3450,28 +3438,28 @@ function __c55(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
+          rolloutKind: S.optional(S.String),
+          endTime: S.optional(S.String),
           release: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
+          annotations: S.optional(__S(800, __c50, 0)),
+          effectiveUnitFilter: S.optional(S.String),
+          parentRollout: S.optional(S.String),
+          unitFilter: S.optional(S.String),
+          rootRollout: S.optional(S.String),
+          stateTransitionTime: S.optional(S.String),
           stateMessage: S.optional(S.String),
           state: S.optional(S.String),
-          parentRollout: S.optional(S.String),
-          updateTime: S.optional(S.String),
           deleteTime: S.optional(S.String),
+          uid: S.optional(S.String),
           control: S.optional(__S(881, __c55, 1)),
-          endTime: S.optional(S.String),
-          effectiveUnitFilter: S.optional(S.String),
-          rolloutKind: S.optional(S.String),
-          stats: S.optional(__S(884, __c55, 4)),
           startTime: S.optional(S.String),
-          stateTransitionTime: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
-          annotations: S.optional(__S(800, __c50, 0)),
-          etag: S.optional(S.String),
           rolloutOrchestrationStrategy: S.optional(S.String),
-          rootRollout: S.optional(S.String),
-          unitFilter: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          stats: S.optional(__S(884, __c55, 4)),
         }),
       ).annotate({ identifier: "Rollout" });
   }
@@ -3483,10 +3471,10 @@ function __c56(j: number): any {
         S.Extend(
           __S(934, __c58, 6),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            saasId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            saasId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3511,18 +3499,18 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(928, __c58, 0)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(928, __c58, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lastTransitionTime: S.optional(S.String),
           status: S.optional(S.String),
           reason: S.optional(S.String),
           message: S.optional(S.String),
+          lastTransitionTime: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SaasCondition" });
@@ -3539,18 +3527,18 @@ function __c58(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
+          labels: S.optional(__S(800, __c50, 0)),
           error: S.optional(__S(929, __c58, 1)),
-          createTime: S.optional(S.String),
           applicationTemplate: S.optional(__S(816, __c51, 0)),
+          blueprintRepo: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           conditions: S.optional(__S(931, __c58, 3)),
           locations: S.optional(__S(933, __c58, 5)),
-          blueprintRepo: S.optional(S.String),
-          labels: S.optional(__S(800, __c50, 0)),
+          annotations: S.optional(__S(800, __c50, 0)),
+          etag: S.optional(S.String),
           name: S.optional(S.String),
           uid: S.optional(S.String),
-          annotations: S.optional(__S(800, __c50, 0)),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Saas" });

@@ -90,6 +90,7 @@ export interface GoogleTypeLatLng {
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   longitude?: number | undefined;
 }
+export type StringList = Array<string>;
 /** A latitude-longitude viewport, represented as two diagonally opposite `low` and `high` points. A viewport is considered a closed region, i.e. it includes its boundary. The latitude bounds must range between -90 to 90 degrees inclusive, and the longitude bounds must range between -180 to 180 degrees inclusive. Various cases include: - If `low` = `high`, the viewport consists of that single point. - If `low.longitude` > `high.longitude`, the longitude range is inverted (the viewport crosses the 180 degree longitude line). - If `low.longitude` = -180 degrees and `high.longitude` = 180 degrees, the viewport includes all longitudes. - If `low.longitude` = 180 degrees and `high.longitude` = -180 degrees, the longitude range is empty. - If `low.latitude` > `high.latitude`, the latitude range is empty. Both `low` and `high` must be populated, and the represented box cannot be empty (as specified by the definitions above). An empty viewport will result in an error. For example, this viewport fully encloses New York City: { "low": { "latitude": 40.477398, "longitude": -74.259087 }, "high": { "latitude": 40.91618, "longitude": -73.70018 } } */
 export interface GoogleGeoTypeViewport {
   /** Required. The high point of the viewport. */
@@ -111,46 +112,49 @@ export interface GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias {
   /** A circle defined by a center point and radius. */
   circle?: GoogleMapsPlacesV1Circle | undefined;
 }
-export type StringList = Array<string>;
 /** The region to search. The results will be restricted to the specified region. */
-export type GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction =
-  GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias;
+export interface GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction {
+  /** A circle defined by a center point and radius. */
+  circle?: GoogleMapsPlacesV1Circle | undefined;
+  /** A viewport defined by a northeast and a southwest corner. */
+  rectangle?: GoogleGeoTypeViewport | undefined;
+}
 /** Request proto for AutocompletePlaces. */
 export interface GoogleMapsPlacesV1AutocompletePlacesRequest {
+  /** Optional. Include pure service area businesses if the field is set to true. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses do not have a physical address or location on Google Maps. Places will not return fields including `location`, `plus_code`, and other location related fields for these businesses. */
+  includePureServiceAreaBusinesses?: boolean | undefined;
+  /** Optional. The origin point from which to calculate geodesic distance to the destination (returned as `distance_meters`). If this value is omitted, geodesic distance will not be returned. */
+  origin?: GoogleTypeLatLng | undefined;
+  /** Required. The text string on which to search. */
+  input?: string | undefined;
+  /** Optional. The region code, specified as a CLDR two-character region code. This affects address formatting, result ranking, and may influence what results are returned. This does not restrict results to the specified region. To restrict results to a region, use `region_code_restriction`. */
+  regionCode?: string | undefined;
+  /** Optional. A zero-based Unicode character offset of `input` indicating the cursor position in `input`. The cursor position may influence what predictions are returned. If empty, defaults to the length of `input`. */
+  inputOffset?: number | undefined;
+  /** Optional. Only include results in the specified regions, specified as up to 15 CLDR two-character region codes. An empty set will not restrict the results. If both `location_restriction` and `included_region_codes` are set, the results will be located in the area of intersection. */
+  includedRegionCodes?: StringList | undefined;
   /** Optional. Bias results to a specified location. At most one of `location_bias` or `location_restriction` should be set. If neither are set, the results will be biased by IP address, meaning the IP address will be mapped to an imprecise location and used as a biasing signal. */
   locationBias?: GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias | undefined;
   /** Optional. Included primary Place type (for example, "restaurant" or "gas_station") in [Place Types](https://developers.google.com/maps/documentation/places/web-service/place-types), or only `(regions)`, or only `(cities)`. A Place is only returned if its primary type is included in this list. Up to 5 values can be specified. If no types are specified, all Place types are returned. */
   includedPrimaryTypes?: StringList | undefined;
-  /** Required. The text string on which to search. */
-  input?: string | undefined;
-  /** Optional. If true, the response will include both Place and query predictions. Otherwise the response will only return Place predictions. */
-  includeQueryPredictions?: boolean | undefined;
-  /** Optional. Restrict results to a specified location. At most one of `location_bias` or `location_restriction` should be set. If neither are set, the results will be biased by IP address, meaning the IP address will be mapped to an imprecise location and used as a biasing signal. */
-  locationRestriction?: GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias | undefined;
-  /** Optional. The origin point from which to calculate geodesic distance to the destination (returned as `distance_meters`). If this value is omitted, geodesic distance will not be returned. */
-  origin?: GoogleTypeLatLng | undefined;
-  /** Optional. The region code, specified as a CLDR two-character region code. This affects address formatting, result ranking, and may influence what results are returned. This does not restrict results to the specified region. To restrict results to a region, use `region_code_restriction`. */
-  regionCode?: string | undefined;
   /** Optional. A string which identifies an Autocomplete session for billing purposes. Must be a URL and filename safe base64 string with at most 36 ASCII characters in length. Otherwise an INVALID_ARGUMENT error is returned. The session begins when the user starts typing a query, and concludes when they select a place and a call to Place Details or Address Validation is made. Each session can have multiple queries, followed by one Place Details or Address Validation request. The credentials used for each request within a session must belong to the same Google Cloud Console project. Once a session has concluded, the token is no longer valid; your app must generate a fresh token for each session. If the `session_token` parameter is omitted, or if you reuse a session token, the session is charged as if no session token was provided (each request is billed separately). We recommend the following guidelines: * Use session tokens for all Place Autocomplete calls. * Generate a fresh token for each session. Using a version 4 UUID is recommended. * Ensure that the credentials used for all Place Autocomplete, Place Details, and Address Validation requests within a session belong to the same Cloud Console project. * Be sure to pass a unique session token for each new session. Using the same token for more than one session will result in each request being billed individually. */
   sessionToken?: string | undefined;
-  /** Optional. Only include results in the specified regions, specified as up to 15 CLDR two-character region codes. An empty set will not restrict the results. If both `location_restriction` and `included_region_codes` are set, the results will be located in the area of intersection. */
-  includedRegionCodes?: StringList | undefined;
-  /** Optional. A zero-based Unicode character offset of `input` indicating the cursor position in `input`. The cursor position may influence what predictions are returned. If empty, defaults to the length of `input`. */
-  inputOffset?: number | undefined;
-  /** Optional. Include pure service area businesses if the field is set to true. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses do not have a physical address or location on Google Maps. Places will not return fields including `location`, `plus_code`, and other location related fields for these businesses. */
-  includePureServiceAreaBusinesses?: boolean | undefined;
   /** Optional. The language in which to return results. Defaults to en-US. The results may be in mixed languages if the language used in `input` is different from `language_code` or if the returned Place does not have a translation from the local language to `language_code`. */
   languageCode?: string | undefined;
+  /** Optional. Restrict results to a specified location. At most one of `location_bias` or `location_restriction` should be set. If neither are set, the results will be biased by IP address, meaning the IP address will be mapped to an imprecise location and used as a biasing signal. */
+  locationRestriction?: GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction | undefined;
+  /** Optional. If true, the response will include both Place and query predictions. Otherwise the response will only return Place predictions. */
+  includeQueryPredictions?: boolean | undefined;
   /** Optional. If true, include businesses that are not yet open but will open in the future. */
   includeFutureOpeningBusinesses?: boolean | undefined;
 }
 export interface AutocompletePlacesRequest extends GoogleMapsPlacesV1AutocompletePlacesRequest {}
 /** Identifies a substring within a given text. */
 export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange {
-  /** Zero-based offset of the last Unicode character (exclusive). */
-  endOffset?: number | undefined;
   /** Zero-based offset of the first Unicode character of the string (inclusive). */
   startOffset?: number | undefined;
+  /** Zero-based offset of the last Unicode character (exclusive). */
+  endOffset?: number | undefined;
 }
 export type GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRangeList =
   Array<GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange>;
@@ -170,29 +174,29 @@ export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStructure
 }
 /** Prediction results for a Query Autocomplete prediction. */
 export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionQueryPrediction {
+  /** The predicted text. This text does not represent a Place, but rather a text query that could be used in a search endpoint (for example, Text Search). `text` is recommended for developers who wish to show a single UI element. Developers who wish to show two separate, but related, UI elements may want to use `structured_format` instead. They are two different ways to represent a query prediction. Users should not try to parse `structured_format` into `text` or vice versa. May be in mixed languages if the request `input` and `language_code` are in different languages or if part of the query does not have a translation from the local language to `language_code`. */
+  text?: GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionFormattableText | undefined;
   /** A breakdown of the query prediction into main text containing the query and secondary text containing additional disambiguating features (such as a city or region). `structured_format` is recommended for developers who wish to show two separate, but related, UI elements. Developers who wish to show a single UI element may want to use `text` instead. They are two different ways to represent a query prediction. Users should not try to parse `structured_format` into `text` or vice versa. */
   structuredFormat?:
     | GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStructuredFormat
     | undefined;
-  /** The predicted text. This text does not represent a Place, but rather a text query that could be used in a search endpoint (for example, Text Search). `text` is recommended for developers who wish to show a single UI element. Developers who wish to show two separate, but related, UI elements may want to use `structured_format` instead. They are two different ways to represent a query prediction. Users should not try to parse `structured_format` into `text` or vice versa. May be in mixed languages if the request `input` and `language_code` are in different languages or if part of the query does not have a translation from the local language to `language_code`. */
-  text?: GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionFormattableText | undefined;
 }
 /** Prediction results for a Place Autocomplete prediction. */
 export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionPlacePrediction {
   /** The unique identifier of the suggested Place. This identifier can be used in other APIs that accept Place IDs. */
   placeId?: string | undefined;
-  /** List of types that apply to this Place from Table A or Table B in https://developers.google.com/maps/documentation/places/web-service/place-types. A type is a categorization of a Place. Places with shared types will share similar characteristics. */
-  types?: StringList | undefined;
+  /** The length of the geodesic in meters from `origin` if `origin` is specified. Certain predictions such as routes may not populate this field. */
+  distanceMeters?: number | undefined;
   /** The resource name of the suggested Place. This name can be used in other APIs that accept Place names. */
   place?: string | undefined;
   /** Contains the human-readable name for the returned result. For establishment results, this is usually the business name and address. `text` is recommended for developers who wish to show a single UI element. Developers who wish to show two separate, but related, UI elements may want to use `structured_format` instead. They are two different ways to represent a Place prediction. Users should not try to parse `structured_format` into `text` or vice versa. This text may be different from the `display_name` returned by GetPlace. May be in mixed languages if the request `input` and `language_code` are in different languages or if the Place does not have a translation from the local language to `language_code`. */
   text?: GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionFormattableText | undefined;
+  /** List of types that apply to this Place from Table A or Table B in https://developers.google.com/maps/documentation/places/web-service/place-types. A type is a categorization of a Place. Places with shared types will share similar characteristics. */
+  types?: StringList | undefined;
   /** A breakdown of the Place prediction into main text containing the name of the Place and secondary text containing additional disambiguating features (such as a city or region). `structured_format` is recommended for developers who wish to show two separate, but related, UI elements. Developers who wish to show a single UI element may want to use `text` instead. They are two different ways to represent a Place prediction. Users should not try to parse `structured_format` into `text` or vice versa. */
   structuredFormat?:
     | GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStructuredFormat
     | undefined;
-  /** The length of the geodesic in meters from `origin` if `origin` is specified. Certain predictions such as routes may not populate this field. */
-  distanceMeters?: number | undefined;
 }
 /** An Autocomplete suggestion result. */
 export interface GoogleMapsPlacesV1AutocompletePlacesResponseSuggestion {
@@ -213,14 +217,14 @@ export interface GoogleMapsPlacesV1AutocompletePlacesResponse {
   suggestions?: GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionList | undefined;
 }
 export interface GetMediaPlacesPhotosRequest {
-  /** Required. The resource name of a photo media in the format: `places/{place_id}/photos/{photo_reference}/media`. The resource name of a photo as returned in a Place object's `photos.name` field comes with the format `places/{place_id}/photos/{photo_reference}`. You need to append `/media` at the end of the photo resource to get the photo media resource name. */
-  name: string;
   /** Optional. Specifies the maximum desired height, in pixels, of the image. If the image is smaller than the values specified, the original image will be returned. If the image is larger in either dimension, it will be scaled to match the smaller of the two dimensions, restricted to its original aspect ratio. Both the max_height_px and max_width_px properties accept an integer between 1 and 4800, inclusively. If the value is not within the allowed range, an INVALID_ARGUMENT error will be returned. At least one of max_height_px or max_width_px needs to be specified. If neither max_height_px nor max_width_px is specified, an INVALID_ARGUMENT error will be returned. */
   maxHeightPx?: number | undefined;
-  /** Optional. Specifies the maximum desired width, in pixels, of the image. If the image is smaller than the values specified, the original image will be returned. If the image is larger in either dimension, it will be scaled to match the smaller of the two dimensions, restricted to its original aspect ratio. Both the max_height_px and max_width_px properties accept an integer between 1 and 4800, inclusively. If the value is not within the allowed range, an INVALID_ARGUMENT error will be returned. At least one of max_height_px or max_width_px needs to be specified. If neither max_height_px nor max_width_px is specified, an INVALID_ARGUMENT error will be returned. */
-  maxWidthPx?: number | undefined;
   /** Optional. If set, skip the default HTTP redirect behavior and render a text format (for example, in JSON format for HTTP use case) response. If not set, an HTTP redirect will be issued to redirect the call to the image media. This option is ignored for non-HTTP requests. */
   skipHttpRedirect?: boolean | undefined;
+  /** Required. The resource name of a photo media in the format: `places/{place_id}/photos/{photo_reference}/media`. The resource name of a photo as returned in a Place object's `photos.name` field comes with the format `places/{place_id}/photos/{photo_reference}`. You need to append `/media` at the end of the photo resource to get the photo media resource name. */
+  name: string;
+  /** Optional. Specifies the maximum desired width, in pixels, of the image. If the image is smaller than the values specified, the original image will be returned. If the image is larger in either dimension, it will be scaled to match the smaller of the two dimensions, restricted to its original aspect ratio. Both the max_height_px and max_width_px properties accept an integer between 1 and 4800, inclusively. If the value is not within the allowed range, an INVALID_ARGUMENT error will be returned. At least one of max_height_px or max_width_px needs to be specified. If neither max_height_px nor max_width_px is specified, an INVALID_ARGUMENT error will be returned. */
+  maxWidthPx?: number | undefined;
 }
 /** A photo media from Places API. */
 export interface GoogleMapsPlacesV1PhotoMedia {
@@ -230,41 +234,24 @@ export interface GoogleMapsPlacesV1PhotoMedia {
   name?: string | undefined;
 }
 export interface GetPlacesRequest {
-  /** Optional. The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
-  regionCode?: string | undefined;
+  /** Optional. A string which identifies an Autocomplete session for billing purposes. Must be a URL and filename safe base64 string with at most 36 ASCII characters in length. Otherwise an INVALID_ARGUMENT error is returned. The session begins when the user starts typing a query, and concludes when they select a place and a call to Place Details or Address Validation is made. Each session can have multiple queries, followed by one Place Details or Address Validation request. The credentials used for each request within a session must belong to the same Google Cloud Console project. Once a session has concluded, the token is no longer valid; your app must generate a fresh token for each session. If the `session_token` parameter is omitted, or if you reuse a session token, the session is charged as if no session token was provided (each request is billed separately). We recommend the following guidelines: * Use session tokens for all Place Autocomplete calls. * Generate a fresh token for each session. Using a version 4 UUID is recommended. * Ensure that the credentials used for all Place Autocomplete, Place Details, and Address Validation requests within a session belong to the same Cloud Console project. * Be sure to pass a unique session token for each new session. Using the same token for more than one session will result in each request being billed individually. */
+  sessionToken?: string | undefined;
   /** Optional. Place details will be displayed with the preferred language if available. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
   languageCode?: string | undefined;
   /** Required. The resource name of a place, in the `places/{place_id}` format. */
   name: string;
-  /** Optional. A string which identifies an Autocomplete session for billing purposes. Must be a URL and filename safe base64 string with at most 36 ASCII characters in length. Otherwise an INVALID_ARGUMENT error is returned. The session begins when the user starts typing a query, and concludes when they select a place and a call to Place Details or Address Validation is made. Each session can have multiple queries, followed by one Place Details or Address Validation request. The credentials used for each request within a session must belong to the same Google Cloud Console project. Once a session has concluded, the token is no longer valid; your app must generate a fresh token for each session. If the `session_token` parameter is omitted, or if you reuse a session token, the session is charged as if no session token was provided (each request is billed separately). We recommend the following guidelines: * Use session tokens for all Place Autocomplete calls. * Generate a fresh token for each session. Using a version 4 UUID is recommended. * Ensure that the credentials used for all Place Autocomplete, Place Details, and Address Validation requests within a session belong to the same Cloud Console project. * Be sure to pass a unique session token for each new session. Using the same token for more than one session will result in each request being billed individually. */
-  sessionToken?: string | undefined;
+  /** Optional. The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
+  regionCode?: string | undefined;
 }
-/** Information about the author of the UGC data. Used in Photo, and Review. */
-export interface GoogleMapsPlacesV1AuthorAttribution {
-  /** Profile photo URI of the author of the Photo or Review. */
-  photoUri?: string | undefined;
-  /** URI of the author of the Photo or Review. */
-  uri?: string | undefined;
-  /** Name of the author of the Photo or Review. */
-  displayName?: string | undefined;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
-export type GoogleMapsPlacesV1AuthorAttributionList = Array<GoogleMapsPlacesV1AuthorAttribution>;
-/** Information about a photo of a place. */
-export interface GoogleMapsPlacesV1Photo {
-  /** This photo's authors. */
-  authorAttributions?: GoogleMapsPlacesV1AuthorAttributionList | undefined;
-  /** A link to show the photo on Google Maps. */
-  googleMapsUri?: string | undefined;
-  /** Identifier. A reference representing this place photo which may be used to look up this place photo again (also called the API "resource" name: `places/{place_id}/photos/{photo}`). */
-  name?: string | undefined;
-  /** The maximum available height, in pixels. */
-  heightPx?: number | undefined;
-  /** The maximum available width, in pixels. */
-  widthPx?: number | undefined;
-  /** A link where users can flag a problem with the photo. */
-  flagContentUri?: string | undefined;
-}
-export type GoogleMapsPlacesV1PhotoList = Array<GoogleMapsPlacesV1Photo>;
 /** Sub-destinations are specific places associated with a main place. These provide more specific destinations for users who are searching within a large or complex place, like an airport, national park, university, or stadium. For example, sub-destinations at an airport might include associated terminals and parking lots. Sub-destinations return the place ID and place resource name, which can be used in subsequent Place Details (New) requests to fetch richer details, including the sub-destination's display name and location. */
 export interface GoogleMapsPlacesV1PlaceSubDestination {
   /** The place id of the sub-destination. */
@@ -274,12 +261,381 @@ export interface GoogleMapsPlacesV1PlaceSubDestination {
 }
 export type GoogleMapsPlacesV1PlaceSubDestinationList =
   Array<GoogleMapsPlacesV1PlaceSubDestination>;
+/** Information about the author of the UGC data. Used in Photo, and Review. */
+export interface GoogleMapsPlacesV1AuthorAttribution {
+  /** URI of the author of the Photo or Review. */
+  uri?: string | undefined;
+  /** Name of the author of the Photo or Review. */
+  displayName?: string | undefined;
+  /** Profile photo URI of the author of the Photo or Review. */
+  photoUri?: string | undefined;
+}
+export type GoogleMapsPlacesV1AuthorAttributionList = Array<GoogleMapsPlacesV1AuthorAttribution>;
+/** Information about a photo of a place. */
+export interface GoogleMapsPlacesV1Photo {
+  /** A link to show the photo on Google Maps. */
+  googleMapsUri?: string | undefined;
+  /** The maximum available height, in pixels. */
+  heightPx?: number | undefined;
+  /** Identifier. A reference representing this place photo which may be used to look up this place photo again (also called the API "resource" name: `places/{place_id}/photos/{photo}`). */
+  name?: string | undefined;
+  /** This photo's authors. */
+  authorAttributions?: GoogleMapsPlacesV1AuthorAttributionList | undefined;
+  /** A link where users can flag a problem with the photo. */
+  flagContentUri?: string | undefined;
+  /** The maximum available width, in pixels. */
+  widthPx?: number | undefined;
+}
+export type GoogleMapsPlacesV1PhotoList = Array<GoogleMapsPlacesV1Photo>;
+/** Information about the accessibility options a place offers. */
+export interface GoogleMapsPlacesV1PlaceAccessibilityOptions {
+  /** Place has wheelchair accessible restroom. */
+  wheelchairAccessibleRestroom?: boolean | undefined;
+  /** Place has wheelchair accessible seating. */
+  wheelchairAccessibleSeating?: boolean | undefined;
+  /** Place offers wheelchair accessible parking. */
+  wheelchairAccessibleParking?: boolean | undefined;
+  /** Places has wheelchair accessible entrance. */
+  wheelchairAccessibleEntrance?: boolean | undefined;
+}
+/** Information about parking options for the place. A parking lot could support more than one option at the same time. */
+export interface GoogleMapsPlacesV1PlaceParkingOptions {
+  /** Place offers valet parking. */
+  valetParking?: boolean | undefined;
+  /** Place offers free garage parking. */
+  freeGarageParking?: boolean | undefined;
+  /** Place offers free parking lots. */
+  freeParkingLot?: boolean | undefined;
+  /** Place offers free street parking. */
+  freeStreetParking?: boolean | undefined;
+  /** Place offers paid street parking. */
+  paidStreetParking?: boolean | undefined;
+  /** Place offers paid garage parking. */
+  paidGarageParking?: boolean | undefined;
+  /** Place offers paid parking lots. */
+  paidParkingLot?: boolean | undefined;
+}
+/** Payment options the place accepts. */
+export interface GoogleMapsPlacesV1PlacePaymentOptions {
+  /** Place accepts cash only as payment. Places with this attribute may still accept other payment methods. */
+  acceptsCashOnly?: boolean | undefined;
+  /** Place accepts NFC payments. */
+  acceptsNfc?: boolean | undefined;
+  /** Place accepts credit cards as payment. */
+  acceptsCreditCards?: boolean | undefined;
+  /** Place accepts debit cards as payment. */
+  acceptsDebitCards?: boolean | undefined;
+}
+/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
+export interface GoogleTypePostalAddress {
+  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
+  addressLines?: StringList | undefined;
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
+  /** Optional. The name of the organization at the address. */
+  organization?: string | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
+  revision?: number | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
+  locality?: string | undefined;
+  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
+  postalCode?: string | undefined;
+  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
+  sortingCode?: string | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
+  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
+}
 /** Localized variant of a text in a particular language. */
 export interface GoogleTypeLocalizedText {
   /** Localized string in the language corresponding to language_code below. */
   text?: string | undefined;
   /** The text's BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
   languageCode?: string | undefined;
+}
+/** A block of content that can be served individually. */
+export interface GoogleMapsPlacesV1ContentBlock {
+  /** Content related to the topic. */
+  content?: GoogleTypeLocalizedText | undefined;
+  /** The list of resource names of the referenced places. This name can be used in other APIs that accept Place resource names. */
+  referencedPlaces?: StringList | undefined;
+}
+/** A summary of points of interest near the place. */
+export interface GoogleMapsPlacesV1PlaceNeighborhoodSummary {
+  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
+  disclosureText?: GoogleTypeLocalizedText | undefined;
+  /** An overview summary of the neighborhood. */
+  overview?: GoogleMapsPlacesV1ContentBlock | undefined;
+  /** A link where users can flag a problem with the summary. */
+  flagContentUri?: string | undefined;
+  /** A detailed description of the neighborhood. */
+  description?: GoogleMapsPlacesV1ContentBlock | undefined;
+}
+/** Structured information for special days that fall within the period that the returned opening hours cover. Special days are days that could impact the business hours of a place, e.g. Christmas day. */
+export interface GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay {
+  /** The date of this special day. */
+  date?: GoogleTypeDate | undefined;
+}
+export type GoogleMapsPlacesV1PlaceOpeningHoursSpecialDayList =
+  Array<GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay>;
+/** Status changing points. */
+export interface GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint {
+  /** Date in the local timezone for the place. */
+  date?: GoogleTypeDate | undefined;
+  /** A day of the week, as an integer in the range 0-6. 0 is Sunday, 1 is Monday, etc. */
+  day?: number | undefined;
+  /** Whether or not this endpoint was truncated. Truncation occurs when the real hours are outside the times we are willing to return hours between, so we truncate the hours back to these boundaries. This ensures that at most 24 * 7 hours from midnight of the day of the request are returned. */
+  truncated?: boolean | undefined;
+  /** The hour in 24 hour format. Ranges from 0 to 23. */
+  hour?: number | undefined;
+  /** The minute. Ranges from 0 to 59. */
+  minute?: number | undefined;
+}
+/** A period the place remains in open_now status. */
+export interface GoogleMapsPlacesV1PlaceOpeningHoursPeriod {
+  /** The time that the place starts to be open. */
+  open?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint | undefined;
+  /** The time that the place starts to be closed. */
+  close?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint | undefined;
+}
+export type GoogleMapsPlacesV1PlaceOpeningHoursPeriodList =
+  Array<GoogleMapsPlacesV1PlaceOpeningHoursPeriod>;
+export type GoogleMapsPlacesV1PlaceOpeningHoursSecondaryHoursTypeEnum =
+  | "SECONDARY_HOURS_TYPE_UNSPECIFIED"
+  | "DRIVE_THROUGH"
+  | "HAPPY_HOUR"
+  | "DELIVERY"
+  | "TAKEOUT"
+  | "KITCHEN"
+  | "BREAKFAST"
+  | "LUNCH"
+  | "DINNER"
+  | "BRUNCH"
+  | "PICKUP"
+  | "ACCESS"
+  | "SENIOR_HOURS"
+  | "ONLINE_SERVICE_HOURS";
+/** Information about business hour of the place. */
+export interface GoogleMapsPlacesV1PlaceOpeningHours {
+  /** The next time the current opening hours period ends up to 7 days in the future. This field is only populated if the opening hours period is active at the time of serving the request. */
+  nextCloseTime?: string | undefined;
+  /** Structured information for special days that fall within the period that the returned opening hours cover. Special days are days that could impact the business hours of a place, e.g. Christmas day. Set for current_opening_hours and current_secondary_opening_hours if there are exceptional hours. */
+  specialDays?: GoogleMapsPlacesV1PlaceOpeningHoursSpecialDayList | undefined;
+  /** Localized strings describing the opening hours of this place, one string for each day of the week. NOTE: The order of the days and the start of the week is determined by the locale (language and region). The ordering of the `periods` array is independent of the ordering of the `weekday_descriptions` array. Do not assume they will begin on the same day. Will be empty if the hours are unknown or could not be converted to localized text. Example: "Sun: 18:00-06:00" */
+  weekdayDescriptions?: StringList | undefined;
+  /** The periods that this place is open during the week. The periods are in chronological order, in the place-local timezone. An empty (but not absent) value indicates a place that is never open, e.g. because it is closed temporarily for renovations. The starting day of `periods` is NOT fixed and should not be assumed to be Sunday. The API determines the start day based on a variety of factors. For example, for a 24/7 business, the first period may begin on the day of the request. For other businesses, it might be the first day of the week that they are open. NOTE: The ordering of the `periods` array is independent of the ordering of the `weekday_descriptions` array. Do not assume they will begin on the same day. */
+  periods?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodList | undefined;
+  /** A type string used to identify the type of secondary hours. */
+  secondaryHoursType?: GoogleMapsPlacesV1PlaceOpeningHoursSecondaryHoursTypeEnum | undefined;
+  /** Whether the opening hours period is currently active. For regular opening hours and current opening hours, this field means whether the place is open. For secondary opening hours and current secondary opening hours, this field means whether the secondary hours of this place is active. */
+  openNow?: boolean | undefined;
+  /** The next time the current opening hours period starts up to 7 days in the future. This field is only populated if the opening hours period is not active at the time of serving the request. */
+  nextOpenTime?: string | undefined;
+}
+export type GoogleMapsPlacesV1PlaceOpeningHoursList = Array<GoogleMapsPlacesV1PlaceOpeningHours>;
+/** Links to trigger different Google Maps actions. */
+export interface GoogleMapsPlacesV1PlaceGoogleMapsLinks {
+  /** A link to show the directions to the place. The link only populates the destination location and uses the default travel mode `DRIVE`. */
+  directionsUri?: string | undefined;
+  /** A link to show this place. */
+  placeUri?: string | undefined;
+  /** A link to write a review for this place on Google Maps. */
+  writeAReviewUri?: string | undefined;
+  /** A link to show photos of this place on Google Maps. */
+  photosUri?: string | undefined;
+  /** A link to show reviews of this place on Google Maps. */
+  reviewsUri?: string | undefined;
+}
+/** AI-generated summary of the place using user reviews. */
+export interface GoogleMapsPlacesV1PlaceReviewSummary {
+  /** A link where users can flag a problem with the summary. */
+  flagContentUri?: string | undefined;
+  /** A link to show reviews of this place on Google Maps. */
+  reviewsUri?: string | undefined;
+  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
+  disclosureText?: GoogleTypeLocalizedText | undefined;
+  /** The summary of user reviews. */
+  text?: GoogleTypeLocalizedText | undefined;
+}
+/** AI-generated summary of the place. */
+export interface GoogleMapsPlacesV1PlaceGenerativeSummary {
+  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
+  disclosureText?: GoogleTypeLocalizedText | undefined;
+  /** The overview of the place. */
+  overview?: GoogleTypeLocalizedText | undefined;
+  /** A link where users can flag a problem with the overview summary. */
+  overviewFlagContentUri?: string | undefined;
+}
+/** Represents an amount of money with its currency type. */
+export interface GoogleTypeMoney {
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+}
+/** The price range associated with a Place. `end_price` could be unset, which indicates a range without upper bound (e.g. "More than $100"). */
+export interface GoogleMapsPlacesV1PriceRange {
+  /** The low end of the price range (inclusive). Price should be at or above this amount. */
+  startPrice?: GoogleTypeMoney | undefined;
+  /** The high end of the price range (exclusive). Price should be lower than this amount. */
+  endPrice?: GoogleTypeMoney | undefined;
+}
+export type GoogleMapsPlacesV1PlaceEntranceTagsItemEnum = "TAG_UNSPECIFIED" | "PREFERRED";
+export type GoogleMapsPlacesV1PlaceEntranceTagsItemEnumList =
+  Array<GoogleMapsPlacesV1PlaceEntranceTagsItemEnum>;
+/** An entrance is a single latitude/longitude coordinate pair that defines the location of an entry and exit point for a place. */
+export interface GoogleMapsPlacesV1PlaceEntrance {
+  /** A list of tags that describe the entrance. */
+  tags?: GoogleMapsPlacesV1PlaceEntranceTagsItemEnumList | undefined;
+  /** The location of the entrance. */
+  location?: GoogleTypeLatLng | undefined;
+}
+export type GoogleMapsPlacesV1PlaceEntranceList = Array<GoogleMapsPlacesV1PlaceEntrance>;
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface GoogleTypeTimeZone {
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+}
+export type GoogleMapsPlacesV1PlacePriceLevelEnum =
+  | "PRICE_LEVEL_UNSPECIFIED"
+  | "PRICE_LEVEL_FREE"
+  | "PRICE_LEVEL_INEXPENSIVE"
+  | "PRICE_LEVEL_MODERATE"
+  | "PRICE_LEVEL_EXPENSIVE"
+  | "PRICE_LEVEL_VERY_EXPENSIVE";
+/** Info about the place in which this place is located. */
+export interface GoogleMapsPlacesV1PlaceContainingPlace {
+  /** The place id of the place in which this place is located. */
+  id?: string | undefined;
+  /** The resource name of the place in which this place is located. */
+  name?: string | undefined;
+}
+export type GoogleMapsPlacesV1PlaceContainingPlaceList =
+  Array<GoogleMapsPlacesV1PlaceContainingPlace>;
+/** The structured components that form the formatted address, if this information is available. */
+export interface GoogleMapsPlacesV1PlaceAddressComponent {
+  /** The full text description or name of the address component. For example, an address component for the country Australia may have a long_name of "Australia". */
+  longText?: string | undefined;
+  /** The language used to format this components, in CLDR notation. */
+  languageCode?: string | undefined;
+  /** An array indicating the type(s) of the address component. */
+  types?: StringList | undefined;
+  /** An abbreviated textual name for the address component, if available. For example, an address component for the country of Australia may have a short_name of "AU". */
+  shortText?: string | undefined;
+}
+export type GoogleMapsPlacesV1PlaceAddressComponentList =
+  Array<GoogleMapsPlacesV1PlaceAddressComponent>;
+export type GoogleMapsPlacesV1AddressDescriptorLandmarkSpatialRelationshipEnum =
+  | "NEAR"
+  | "WITHIN"
+  | "BESIDE"
+  | "ACROSS_THE_ROAD"
+  | "DOWN_THE_ROAD"
+  | "AROUND_THE_CORNER"
+  | "BEHIND";
+/** Basic landmark information and the landmark's relationship with the target location. Landmarks are prominent places that can be used to describe a location. */
+export interface GoogleMapsPlacesV1AddressDescriptorLandmark {
+  /** The straight line distance, in meters, between the center point of the target and the center point of the landmark. In some situations, this value can be longer than `travel_distance_meters`. */
+  straightLineDistanceMeters?: number | undefined;
+  /** A set of type tags for this landmark. For a complete list of possible values, see https://developers.google.com/maps/documentation/places/web-service/place-types. */
+  types?: StringList | undefined;
+  /** Defines the spatial relationship between the target location and the landmark. */
+  spatialRelationship?:
+    | GoogleMapsPlacesV1AddressDescriptorLandmarkSpatialRelationshipEnum
+    | undefined;
+  /** The travel distance, in meters, along the road network from the target to the landmark, if known. This value does not take into account the mode of transportation, such as walking, driving, or biking. */
+  travelDistanceMeters?: number | undefined;
+  /** The landmark's resource name. */
+  name?: string | undefined;
+  /** The landmark's display name. */
+  displayName?: GoogleTypeLocalizedText | undefined;
+  /** The landmark's place id. */
+  placeId?: string | undefined;
+}
+export type GoogleMapsPlacesV1AddressDescriptorLandmarkList =
+  Array<GoogleMapsPlacesV1AddressDescriptorLandmark>;
+export type GoogleMapsPlacesV1AddressDescriptorAreaContainmentEnum =
+  | "CONTAINMENT_UNSPECIFIED"
+  | "WITHIN"
+  | "OUTSKIRTS"
+  | "NEAR";
+/** Area information and the area's relationship with the target location. Areas includes precise sublocality, neighborhoods, and large compounds that are useful for describing a location. */
+export interface GoogleMapsPlacesV1AddressDescriptorArea {
+  /** The area's place id. */
+  placeId?: string | undefined;
+  /** Defines the spatial relationship between the target location and the area. */
+  containment?: GoogleMapsPlacesV1AddressDescriptorAreaContainmentEnum | undefined;
+  /** The area's resource name. */
+  name?: string | undefined;
+  /** The area's display name. */
+  displayName?: GoogleTypeLocalizedText | undefined;
+}
+export type GoogleMapsPlacesV1AddressDescriptorAreaList =
+  Array<GoogleMapsPlacesV1AddressDescriptorArea>;
+/** A relational description of a location. Includes a ranked set of nearby landmarks and precise containing areas and their relationship to the target location. */
+export interface GoogleMapsPlacesV1AddressDescriptor {
+  /** A ranked list of nearby landmarks. The most recognizable and nearby landmarks are ranked first. */
+  landmarks?: GoogleMapsPlacesV1AddressDescriptorLandmarkList | undefined;
+  /** A ranked list of containing or adjacent areas. The most recognizable and precise areas are ranked first. */
+  areas?: GoogleMapsPlacesV1AddressDescriptorAreaList | undefined;
+}
+/** Information about a review of a place. */
+export interface GoogleMapsPlacesV1Review {
+  /** The date when the author visited the place. This is truncated to the year and month of the visit. */
+  visitDate?: GoogleTypeDate | undefined;
+  /** A link where users can flag a problem with the review. */
+  flagContentUri?: string | undefined;
+  /** A link to show the review on Google Maps. */
+  googleMapsUri?: string | undefined;
+  /** A number between 1.0 and 5.0, also called the number of stars. */
+  rating?: number | undefined;
+  /** A reference representing this place review which may be used to look up this place review again (also called the API "resource" name: `places/{place_id}/reviews/{review}`). */
+  name?: string | undefined;
+  /** Timestamp for the review. */
+  publishTime?: string | undefined;
+  /** A string of formatted recent time, expressing the review time relative to the current time in a form appropriate for the language and country. */
+  relativePublishTimeDescription?: string | undefined;
+  /** This review's author. */
+  authorAttribution?: GoogleMapsPlacesV1AuthorAttribution | undefined;
+  /** The review text in its original language. */
+  originalText?: GoogleTypeLocalizedText | undefined;
+  /** The localized text of the review. */
+  text?: GoogleTypeLocalizedText | undefined;
+}
+export type GoogleMapsPlacesV1ReviewList = Array<GoogleMapsPlacesV1Review>;
+/** The link to show together with the description to provide more information. */
+export interface GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink {
+  /** The title to show for the link. */
+  title?: string | undefined;
+  /** The uri of the link. */
+  uri?: string | undefined;
+}
+/** The details of the consumer alert message. */
+export interface GoogleMapsPlacesV1PlaceConsumerAlertDetails {
+  /** The description of the consumer alert message. */
+  description?: string | undefined;
+  /** The title to show together with the description. */
+  title?: string | undefined;
+  /** The link to show together with the description to provide more information. */
+  aboutLink?: GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink | undefined;
+}
+/** The consumer alert message for the place when we detect suspicious review activity on a business or a business violates our policies. */
+export interface GoogleMapsPlacesV1PlaceConsumerAlert {
+  /** The details of the consumer alert message. */
+  details?: GoogleMapsPlacesV1PlaceConsumerAlertDetails | undefined;
+  /** The language code of the consumer alert message. This is a BCP 47 language code. */
+  languageCode?: string | undefined;
+  /** The overview of the consumer alert message. */
+  overview?: string | undefined;
 }
 /** Icon for a transit line, vehicle, or agency. */
 export interface GoogleMapsPlacesV1TransitIcon {
@@ -313,56 +669,56 @@ export type GoogleMapsPlacesV1TransitLineVehicleTypeEnum =
   | "AIRPLANE";
 /** Represents a single transit line. */
 export interface GoogleMapsPlacesV1TransitLine {
-  /** The id of the transit line that can be used to uniquely identify the line among other transit lines in the same transit station. This identifier is not guaranteed to be stable across different responses. */
-  id?: string | undefined;
-  /** The text color of labels for this transit line in #RRGGBB hex format, e.g. #909CE1. */
-  textColor?: string | undefined;
   /** Icon identifier for this particular line (e.g. subway lines in New York). */
   icon?: GoogleMapsPlacesV1TransitIcon | undefined;
+  /** The id of the transit line that can be used to uniquely identify the line among other transit lines in the same transit station. This identifier is not guaranteed to be stable across different responses. */
+  id?: string | undefined;
   /** The URL of a webpage with details about this line. */
   url?: string | undefined;
-  /** Icon identifier for this particular vehicle type. */
-  vehicleIcon?: GoogleMapsPlacesV1TransitIcon | undefined;
   /** The background color of the labels for this transit line in #RRGGBB hex format, e.g. #909CE1. This color can also be used for drawing shapes for this transit line. */
   backgroundColor?: string | undefined;
-  /** The type of vehicle using this line. */
-  vehicleType?: GoogleMapsPlacesV1TransitLineVehicleTypeEnum | undefined;
   /** The long name for this transit line (e.g. "Sunnydale local"). */
   displayName?: GoogleTypeLocalizedText | undefined;
+  /** Icon identifier for this particular vehicle type. */
+  vehicleIcon?: GoogleMapsPlacesV1TransitIcon | undefined;
   /** The short name for this transit line (e.g. "S2"). */
   shortDisplayName?: GoogleTypeLocalizedText | undefined;
+  /** The type of vehicle using this line. */
+  vehicleType?: GoogleMapsPlacesV1TransitLineVehicleTypeEnum | undefined;
+  /** The text color of labels for this transit line in #RRGGBB hex format, e.g. #909CE1. */
+  textColor?: string | undefined;
 }
 export type GoogleMapsPlacesV1TransitLineList = Array<GoogleMapsPlacesV1TransitLine>;
 /** Represents a transit agency. */
 export interface GoogleMapsPlacesV1TransitAgency {
-  /** Icon identifier for localized branded icon of a transit system (e.g. London Underground) which should be used instead of TransitLine.vehicle_icon in the UI. */
-  icon?: GoogleMapsPlacesV1TransitIcon | undefined;
   /** The URL of the agency's homepage. */
   url?: string | undefined;
-  /** Agency name (e.g. "VTA") in the requested language. */
-  displayName?: GoogleTypeLocalizedText | undefined;
   /** The transit lines that are served by this agency. */
   lines?: GoogleMapsPlacesV1TransitLineList | undefined;
+  /** Icon identifier for localized branded icon of a transit system (e.g. London Underground) which should be used instead of TransitLine.vehicle_icon in the UI. */
+  icon?: GoogleMapsPlacesV1TransitIcon | undefined;
+  /** Agency name (e.g. "VTA") in the requested language. */
+  displayName?: GoogleTypeLocalizedText | undefined;
   /** The URL of the agency's fare details page. */
   fareUrl?: string | undefined;
 }
 export type GoogleMapsPlacesV1TransitAgencyList = Array<GoogleMapsPlacesV1TransitAgency>;
 /** Represents a transit stop within a station. This is a specific location where passengers board and alight transit vehicles, such as a platform or bus bay. This is distinct from a `Departure`, which is an event of a vehicle leaving a stop at a specific time. */
 export interface GoogleMapsPlacesV1TransitStop {
-  /** The id of the transit stop that can be used to uniquely identify the stop among other transit stops in the same transit station. This identifier is not guaranteed to be stable across different responses. */
-  id?: string | undefined;
-  /** The platform code represented by this stop. It can be formatted in any way. (eg: "2", "Platform 2", "2-4", or "1x"). */
-  platformCode?: GoogleTypeLocalizedText | undefined;
-  /** Wheelchair accessibility of this stop. This field indicates whether there is an accessible path from outside the station to the stop. It does not indicate whether it is possible to board a vehicle from the stop. */
-  wheelchairAccessibleEntrance?: boolean | undefined;
-  /** The stop's location. */
-  location?: GoogleTypeLatLng | undefined;
-  /** The name of the stop. */
-  displayName?: GoogleTypeLocalizedText | undefined;
   /** Human readable identifier of the stop, used by transit agencies to distinguish stops with the same name. */
   stopCode?: GoogleTypeLocalizedText | undefined;
+  /** The id of the transit stop that can be used to uniquely identify the stop among other transit stops in the same transit station. This identifier is not guaranteed to be stable across different responses. */
+  id?: string | undefined;
+  /** The stop's location. */
+  location?: GoogleTypeLatLng | undefined;
   /** The verbatim text written on the signboard for this platform, e.g. "Towards Central" or "East side & Brooklyn". When `platform_code` is absent, this field is potentially the only identifier for the platform; however, both `platform_code` and `signage_text` may be set simultaneously. */
   signageText?: GoogleTypeLocalizedText | undefined;
+  /** The platform code represented by this stop. It can be formatted in any way. (eg: "2", "Platform 2", "2-4", or "1x"). */
+  platformCode?: GoogleTypeLocalizedText | undefined;
+  /** The name of the stop. */
+  displayName?: GoogleTypeLocalizedText | undefined;
+  /** Wheelchair accessibility of this stop. This field indicates whether there is an accessible path from outside the station to the stop. It does not indicate whether it is possible to board a vehicle from the stop. */
+  wheelchairAccessibleEntrance?: boolean | undefined;
 }
 export type GoogleMapsPlacesV1TransitStopList = Array<GoogleMapsPlacesV1TransitStop>;
 /** Represents transit-specific information for a place. */
@@ -374,170 +730,6 @@ export interface GoogleMapsPlacesV1TransitStation {
   /** Transit stops at this station. */
   stops?: GoogleMapsPlacesV1TransitStopList | undefined;
 }
-/** The link to show together with the description to provide more information. */
-export interface GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink {
-  /** The title to show for the link. */
-  title?: string | undefined;
-  /** The uri of the link. */
-  uri?: string | undefined;
-}
-/** The details of the consumer alert message. */
-export interface GoogleMapsPlacesV1PlaceConsumerAlertDetails {
-  /** The description of the consumer alert message. */
-  description?: string | undefined;
-  /** The title to show together with the description. */
-  title?: string | undefined;
-  /** The link to show together with the description to provide more information. */
-  aboutLink?: GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink | undefined;
-}
-/** The consumer alert message for the place when we detect suspicious review activity on a business or a business violates our policies. */
-export interface GoogleMapsPlacesV1PlaceConsumerAlert {
-  /** The overview of the consumer alert message. */
-  overview?: string | undefined;
-  /** The language code of the consumer alert message. This is a BCP 47 language code. */
-  languageCode?: string | undefined;
-  /** The details of the consumer alert message. */
-  details?: GoogleMapsPlacesV1PlaceConsumerAlertDetails | undefined;
-}
-/** Payment options the place accepts. */
-export interface GoogleMapsPlacesV1PlacePaymentOptions {
-  /** Place accepts NFC payments. */
-  acceptsNfc?: boolean | undefined;
-  /** Place accepts credit cards as payment. */
-  acceptsCreditCards?: boolean | undefined;
-  /** Place accepts cash only as payment. Places with this attribute may still accept other payment methods. */
-  acceptsCashOnly?: boolean | undefined;
-  /** Place accepts debit cards as payment. */
-  acceptsDebitCards?: boolean | undefined;
-}
-/** Links to trigger different Google Maps actions. */
-export interface GoogleMapsPlacesV1PlaceGoogleMapsLinks {
-  /** A link to show the directions to the place. The link only populates the destination location and uses the default travel mode `DRIVE`. */
-  directionsUri?: string | undefined;
-  /** A link to show photos of this place on Google Maps. */
-  photosUri?: string | undefined;
-  /** A link to show reviews of this place on Google Maps. */
-  reviewsUri?: string | undefined;
-  /** A link to write a review for this place on Google Maps. */
-  writeAReviewUri?: string | undefined;
-  /** A link to show this place. */
-  placeUri?: string | undefined;
-}
-/** Information about parking options for the place. A parking lot could support more than one option at the same time. */
-export interface GoogleMapsPlacesV1PlaceParkingOptions {
-  /** Place offers paid parking lots. */
-  paidParkingLot?: boolean | undefined;
-  /** Place offers paid street parking. */
-  paidStreetParking?: boolean | undefined;
-  /** Place offers free parking lots. */
-  freeParkingLot?: boolean | undefined;
-  /** Place offers free garage parking. */
-  freeGarageParking?: boolean | undefined;
-  /** Place offers paid garage parking. */
-  paidGarageParking?: boolean | undefined;
-  /** Place offers free street parking. */
-  freeStreetParking?: boolean | undefined;
-  /** Place offers valet parking. */
-  valetParking?: boolean | undefined;
-}
-/** AI-generated summary of the place. */
-export interface GoogleMapsPlacesV1PlaceGenerativeSummary {
-  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
-  disclosureText?: GoogleTypeLocalizedText | undefined;
-  /** The overview of the place. */
-  overview?: GoogleTypeLocalizedText | undefined;
-  /** A link where users can flag a problem with the overview summary. */
-  overviewFlagContentUri?: string | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-}
-/** Information about data providers of this place. */
-export interface GoogleMapsPlacesV1PlaceAttribution {
-  /** Name of the Place's data provider. */
-  provider?: string | undefined;
-  /** URI to the Place's data provider. */
-  providerUri?: string | undefined;
-}
-export type GoogleMapsPlacesV1PlaceAttributionList = Array<GoogleMapsPlacesV1PlaceAttribution>;
-export type GoogleMapsPlacesV1PlaceEntranceTagsItemEnum = "TAG_UNSPECIFIED" | "PREFERRED";
-export type GoogleMapsPlacesV1PlaceEntranceTagsItemEnumList =
-  Array<GoogleMapsPlacesV1PlaceEntranceTagsItemEnum>;
-/** An entrance is a single latitude/longitude coordinate pair that defines the location of an entry and exit point for a place. */
-export interface GoogleMapsPlacesV1PlaceEntrance {
-  /** The location of the entrance. */
-  location?: GoogleTypeLatLng | undefined;
-  /** A list of tags that describe the entrance. */
-  tags?: GoogleMapsPlacesV1PlaceEntranceTagsItemEnumList | undefined;
-}
-export type GoogleMapsPlacesV1PlaceEntranceList = Array<GoogleMapsPlacesV1PlaceEntrance>;
-/** Structured information for special days that fall within the period that the returned opening hours cover. Special days are days that could impact the business hours of a place, e.g. Christmas day. */
-export interface GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay {
-  /** The date of this special day. */
-  date?: GoogleTypeDate | undefined;
-}
-export type GoogleMapsPlacesV1PlaceOpeningHoursSpecialDayList =
-  Array<GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay>;
-/** Status changing points. */
-export interface GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint {
-  /** A day of the week, as an integer in the range 0-6. 0 is Sunday, 1 is Monday, etc. */
-  day?: number | undefined;
-  /** The hour in 24 hour format. Ranges from 0 to 23. */
-  hour?: number | undefined;
-  /** Whether or not this endpoint was truncated. Truncation occurs when the real hours are outside the times we are willing to return hours between, so we truncate the hours back to these boundaries. This ensures that at most 24 * 7 hours from midnight of the day of the request are returned. */
-  truncated?: boolean | undefined;
-  /** The minute. Ranges from 0 to 59. */
-  minute?: number | undefined;
-  /** Date in the local timezone for the place. */
-  date?: GoogleTypeDate | undefined;
-}
-/** A period the place remains in open_now status. */
-export interface GoogleMapsPlacesV1PlaceOpeningHoursPeriod {
-  /** The time that the place starts to be open. */
-  open?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint | undefined;
-  /** The time that the place starts to be closed. */
-  close?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint | undefined;
-}
-export type GoogleMapsPlacesV1PlaceOpeningHoursPeriodList =
-  Array<GoogleMapsPlacesV1PlaceOpeningHoursPeriod>;
-export type GoogleMapsPlacesV1PlaceOpeningHoursSecondaryHoursTypeEnum =
-  | "SECONDARY_HOURS_TYPE_UNSPECIFIED"
-  | "DRIVE_THROUGH"
-  | "HAPPY_HOUR"
-  | "DELIVERY"
-  | "TAKEOUT"
-  | "KITCHEN"
-  | "BREAKFAST"
-  | "LUNCH"
-  | "DINNER"
-  | "BRUNCH"
-  | "PICKUP"
-  | "ACCESS"
-  | "SENIOR_HOURS"
-  | "ONLINE_SERVICE_HOURS";
-/** Information about business hour of the place. */
-export interface GoogleMapsPlacesV1PlaceOpeningHours {
-  /** Structured information for special days that fall within the period that the returned opening hours cover. Special days are days that could impact the business hours of a place, e.g. Christmas day. Set for current_opening_hours and current_secondary_opening_hours if there are exceptional hours. */
-  specialDays?: GoogleMapsPlacesV1PlaceOpeningHoursSpecialDayList | undefined;
-  /** Whether the opening hours period is currently active. For regular opening hours and current opening hours, this field means whether the place is open. For secondary opening hours and current secondary opening hours, this field means whether the secondary hours of this place is active. */
-  openNow?: boolean | undefined;
-  /** The periods that this place is open during the week. The periods are in chronological order, in the place-local timezone. An empty (but not absent) value indicates a place that is never open, e.g. because it is closed temporarily for renovations. The starting day of `periods` is NOT fixed and should not be assumed to be Sunday. The API determines the start day based on a variety of factors. For example, for a 24/7 business, the first period may begin on the day of the request. For other businesses, it might be the first day of the week that they are open. NOTE: The ordering of the `periods` array is independent of the ordering of the `weekday_descriptions` array. Do not assume they will begin on the same day. */
-  periods?: GoogleMapsPlacesV1PlaceOpeningHoursPeriodList | undefined;
-  /** A type string used to identify the type of secondary hours. */
-  secondaryHoursType?: GoogleMapsPlacesV1PlaceOpeningHoursSecondaryHoursTypeEnum | undefined;
-  /** Localized strings describing the opening hours of this place, one string for each day of the week. NOTE: The order of the days and the start of the week is determined by the locale (language and region). The ordering of the `periods` array is independent of the ordering of the `weekday_descriptions` array. Do not assume they will begin on the same day. Will be empty if the hours are unknown or could not be converted to localized text. Example: "Sun: 18:00-06:00" */
-  weekdayDescriptions?: StringList | undefined;
-  /** The next time the current opening hours period ends up to 7 days in the future. This field is only populated if the opening hours period is active at the time of serving the request. */
-  nextCloseTime?: string | undefined;
-  /** The next time the current opening hours period starts up to 7 days in the future. This field is only populated if the opening hours period is not active at the time of serving the request. */
-  nextOpenTime?: string | undefined;
-}
 /** Plus code (http://plus.codes) is a location reference with two formats: global code defining a 14mx14m (1/8000th of a degree) or smaller rectangle, and compound code, replacing the prefix with a reference location. */
 export interface GoogleMapsPlacesV1PlacePlusCode {
   /** Place's global (full) code, such as "9FWM33GV+HQ", representing an 1/8000 by 1/8000 degree area (~14 by 14 meters). */
@@ -545,17 +737,40 @@ export interface GoogleMapsPlacesV1PlacePlusCode {
   /** Place's compound code, such as "33GV+HQ, Ramberg, Norway", containing the suffix of the global code and replacing the prefix with a formatted name of a reference entity. */
   compoundCode?: string | undefined;
 }
-/** AI-generated summary of the place using user reviews. */
-export interface GoogleMapsPlacesV1PlaceReviewSummary {
-  /** A link to show reviews of this place on Google Maps. */
-  reviewsUri?: string | undefined;
-  /** The summary of user reviews. */
-  text?: GoogleTypeLocalizedText | undefined;
-  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
-  disclosureText?: GoogleTypeLocalizedText | undefined;
-  /** A link where users can flag a problem with the summary. */
-  flagContentUri?: string | undefined;
+export type GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnum =
+  | "TRAVEL_MODE_UNSPECIFIED"
+  | "DRIVE"
+  | "WALK";
+export type GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnumList =
+  Array<GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnum>;
+export type GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnum =
+  | "USAGE_UNSPECIFIED"
+  | "DROPOFF"
+  | "PICKUP"
+  | "PARKING";
+export type GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnumList =
+  Array<GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnum>;
+/** A navigation point is a location next to a road where navigation can end. */
+export interface GoogleMapsPlacesV1PlaceNavigationPoint {
+  /** The display name of this navigation point. For example, "5th Ave" or "Gate B". */
+  displayName?: GoogleTypeLocalizedText | undefined;
+  /** A point next to the road segment where navigation should end. The point is intentionally slightly offset from the road's centerline to clearly mark the side of the road where the place is located. */
+  location?: GoogleTypeLatLng | undefined;
+  /** A token that can be used to identify this navigation point. */
+  navigationPointToken?: string | undefined;
+  /** Travel modes that are appropriate for this navigation point. */
+  travelModes?: GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnumList | undefined;
+  /** Lists `usages` supported by this navigation point. If empty, it does not necessarily mean its usage is restricted in any way. All navigation points can be used for general navigation. */
+  usages?: GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnumList | undefined;
 }
+export type GoogleMapsPlacesV1PlaceNavigationPointList =
+  Array<GoogleMapsPlacesV1PlaceNavigationPoint>;
+export type GoogleMapsPlacesV1PlaceBusinessStatusEnum =
+  | "BUSINESS_STATUS_UNSPECIFIED"
+  | "OPERATIONAL"
+  | "CLOSED_TEMPORARILY"
+  | "CLOSED_PERMANENTLY"
+  | "FUTURE_OPENING";
 export type GoogleMapsPlacesV1FuelOptionsFuelPriceTypeEnum =
   | "FUEL_TYPE_UNSPECIFIED"
   | "DIESEL"
@@ -578,15 +793,6 @@ export type GoogleMapsPlacesV1FuelOptionsFuelPriceTypeEnum =
   | "METHANE"
   | "BIO_DIESEL"
   | "TRUCK_DIESEL";
-/** Represents an amount of money with its currency type. */
-export interface GoogleTypeMoney {
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-}
 /** Fuel price information for a given type. */
 export interface GoogleMapsPlacesV1FuelOptionsFuelPrice {
   /** The time the fuel price was last updated. This represents the time when the specific fuel price offer was last observed or updated by the data provider. */
@@ -603,21 +809,29 @@ export interface GoogleMapsPlacesV1FuelOptions {
   /** The last known fuel price for each type of fuel this station has. There is one entry per fuel type this station has. Order is not important. */
   fuelPrices?: GoogleMapsPlacesV1FuelOptionsFuelPriceList | undefined;
 }
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface GoogleTypeTimeZone {
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
+/** Information about data providers of this place. */
+export interface GoogleMapsPlacesV1PlaceAttribution {
+  /** Name of the Place's data provider. */
+  provider?: string | undefined;
+  /** URI to the Place's data provider. */
+  providerUri?: string | undefined;
 }
-export type GoogleMapsPlacesV1PlacePriceLevelEnum =
-  | "PRICE_LEVEL_UNSPECIFIED"
-  | "PRICE_LEVEL_FREE"
-  | "PRICE_LEVEL_INEXPENSIVE"
-  | "PRICE_LEVEL_MODERATE"
-  | "PRICE_LEVEL_EXPENSIVE"
-  | "PRICE_LEVEL_VERY_EXPENSIVE";
-export type GoogleMapsPlacesV1PlaceOpeningHoursList = Array<GoogleMapsPlacesV1PlaceOpeningHours>;
+export type GoogleMapsPlacesV1PlaceAttributionList = Array<GoogleMapsPlacesV1PlaceAttribution>;
+/** The summary of amenities near the EV charging station. This only applies to places with type `electric_vehicle_charging_station`. The `overview` field is guaranteed to be provided while the other fields are optional. */
+export interface GoogleMapsPlacesV1PlaceEvChargeAmenitySummary {
+  /** A summary of the nearby restaurants. */
+  restaurant?: GoogleMapsPlacesV1ContentBlock | undefined;
+  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
+  disclosureText?: GoogleTypeLocalizedText | undefined;
+  /** A summary of the nearby coffee options. */
+  coffee?: GoogleMapsPlacesV1ContentBlock | undefined;
+  /** A summary of the nearby stores. */
+  store?: GoogleMapsPlacesV1ContentBlock | undefined;
+  /** An overview of the available amenities. This is guaranteed to be provided. */
+  overview?: GoogleMapsPlacesV1ContentBlock | undefined;
+  /** A link where users can flag a problem with the summary. */
+  flagContentUri?: string | undefined;
+}
 export type GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationTypeEnum =
   | "EV_CONNECTOR_TYPE_UNSPECIFIED"
   | "EV_CONNECTOR_TYPE_OTHER"
@@ -632,441 +846,231 @@ export type GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationTypeEnum =
   | "EV_CONNECTOR_TYPE_NACS";
 /** EV charging information grouped by [type, max_charge_rate_kw]. Shows EV charge aggregation of connectors that have the same type and max charge rate in kw. */
 export interface GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation {
-  /** Number of connectors in this aggregation that are currently available. */
-  availableCount?: number | undefined;
   /** Number of connectors in this aggregation. */
   count?: number | undefined;
-  /** Number of connectors in this aggregation that are currently out of service. */
-  outOfServiceCount?: number | undefined;
-  /** The static max charging rate in kw of each connector in the aggregation. */
-  maxChargeRateKw?: number | undefined;
-  /** The timestamp when the connector availability information in this aggregation was last updated. */
-  availabilityLastUpdateTime?: string | undefined;
   /** The connector type of this aggregation. */
   type?: GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationTypeEnum | undefined;
+  /** The timestamp when the connector availability information in this aggregation was last updated. */
+  availabilityLastUpdateTime?: string | undefined;
+  /** The static max charging rate in kw of each connector in the aggregation. */
+  maxChargeRateKw?: number | undefined;
+  /** Number of connectors in this aggregation that are currently out of service. */
+  outOfServiceCount?: number | undefined;
+  /** Number of connectors in this aggregation that are currently available. */
+  availableCount?: number | undefined;
 }
 export type GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationList =
   Array<GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation>;
 /** Information about the EV Charge Station hosted in Place. Terminology follows https://afdc.energy.gov/fuels/electricity_infrastructure.html One port could charge one car at a time. One port has one or more connectors. One station has one or more ports. */
 export interface GoogleMapsPlacesV1EVChargeOptions {
-  /** A list of EV charging connector aggregations that contain connectors of the same type and same charge rate. */
-  connectorAggregation?: GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationList | undefined;
   /** Number of connectors at this station. However, because some ports can have multiple connectors but only be able to charge one car at a time (e.g.) the number of connectors may be greater than the total number of cars which can charge simultaneously. */
   connectorCount?: number | undefined;
-}
-export type GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnum =
-  | "TRAVEL_MODE_UNSPECIFIED"
-  | "DRIVE"
-  | "WALK";
-export type GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnumList =
-  Array<GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnum>;
-export type GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnum =
-  | "USAGE_UNSPECIFIED"
-  | "DROPOFF"
-  | "PICKUP"
-  | "PARKING";
-export type GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnumList =
-  Array<GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnum>;
-/** A navigation point is a location next to a road where navigation can end. */
-export interface GoogleMapsPlacesV1PlaceNavigationPoint {
-  /** The display name of this navigation point. For example, "5th Ave" or "Gate B". */
-  displayName?: GoogleTypeLocalizedText | undefined;
-  /** Travel modes that are appropriate for this navigation point. */
-  travelModes?: GoogleMapsPlacesV1PlaceNavigationPointTravelModesItemEnumList | undefined;
-  /** Lists `usages` supported by this navigation point. If empty, it does not necessarily mean its usage is restricted in any way. All navigation points can be used for general navigation. */
-  usages?: GoogleMapsPlacesV1PlaceNavigationPointUsagesItemEnumList | undefined;
-  /** A token that can be used to identify this navigation point. */
-  navigationPointToken?: string | undefined;
-  /** A point next to the road segment where navigation should end. The point is intentionally slightly offset from the road's centerline to clearly mark the side of the road where the place is located. */
-  location?: GoogleTypeLatLng | undefined;
-}
-export type GoogleMapsPlacesV1PlaceNavigationPointList =
-  Array<GoogleMapsPlacesV1PlaceNavigationPoint>;
-/** Information about the accessibility options a place offers. */
-export interface GoogleMapsPlacesV1PlaceAccessibilityOptions {
-  /** Place offers wheelchair accessible parking. */
-  wheelchairAccessibleParking?: boolean | undefined;
-  /** Place has wheelchair accessible seating. */
-  wheelchairAccessibleSeating?: boolean | undefined;
-  /** Place has wheelchair accessible restroom. */
-  wheelchairAccessibleRestroom?: boolean | undefined;
-  /** Places has wheelchair accessible entrance. */
-  wheelchairAccessibleEntrance?: boolean | undefined;
-}
-/** The price range associated with a Place. `end_price` could be unset, which indicates a range without upper bound (e.g. "More than $100"). */
-export interface GoogleMapsPlacesV1PriceRange {
-  /** The low end of the price range (inclusive). Price should be at or above this amount. */
-  startPrice?: GoogleTypeMoney | undefined;
-  /** The high end of the price range (exclusive). Price should be lower than this amount. */
-  endPrice?: GoogleTypeMoney | undefined;
-}
-export type GoogleMapsPlacesV1AddressDescriptorAreaContainmentEnum =
-  | "CONTAINMENT_UNSPECIFIED"
-  | "WITHIN"
-  | "OUTSKIRTS"
-  | "NEAR";
-/** Area information and the area's relationship with the target location. Areas includes precise sublocality, neighborhoods, and large compounds that are useful for describing a location. */
-export interface GoogleMapsPlacesV1AddressDescriptorArea {
-  /** The area's display name. */
-  displayName?: GoogleTypeLocalizedText | undefined;
-  /** Defines the spatial relationship between the target location and the area. */
-  containment?: GoogleMapsPlacesV1AddressDescriptorAreaContainmentEnum | undefined;
-  /** The area's resource name. */
-  name?: string | undefined;
-  /** The area's place id. */
-  placeId?: string | undefined;
-}
-export type GoogleMapsPlacesV1AddressDescriptorAreaList =
-  Array<GoogleMapsPlacesV1AddressDescriptorArea>;
-export type GoogleMapsPlacesV1AddressDescriptorLandmarkSpatialRelationshipEnum =
-  | "NEAR"
-  | "WITHIN"
-  | "BESIDE"
-  | "ACROSS_THE_ROAD"
-  | "DOWN_THE_ROAD"
-  | "AROUND_THE_CORNER"
-  | "BEHIND";
-/** Basic landmark information and the landmark's relationship with the target location. Landmarks are prominent places that can be used to describe a location. */
-export interface GoogleMapsPlacesV1AddressDescriptorLandmark {
-  /** Defines the spatial relationship between the target location and the landmark. */
-  spatialRelationship?:
-    | GoogleMapsPlacesV1AddressDescriptorLandmarkSpatialRelationshipEnum
-    | undefined;
-  /** The landmark's resource name. */
-  name?: string | undefined;
-  /** The straight line distance, in meters, between the center point of the target and the center point of the landmark. In some situations, this value can be longer than `travel_distance_meters`. */
-  straightLineDistanceMeters?: number | undefined;
-  /** The landmark's place id. */
-  placeId?: string | undefined;
-  /** A set of type tags for this landmark. For a complete list of possible values, see https://developers.google.com/maps/documentation/places/web-service/place-types. */
-  types?: StringList | undefined;
-  /** The travel distance, in meters, along the road network from the target to the landmark, if known. This value does not take into account the mode of transportation, such as walking, driving, or biking. */
-  travelDistanceMeters?: number | undefined;
-  /** The landmark's display name. */
-  displayName?: GoogleTypeLocalizedText | undefined;
-}
-export type GoogleMapsPlacesV1AddressDescriptorLandmarkList =
-  Array<GoogleMapsPlacesV1AddressDescriptorLandmark>;
-/** A relational description of a location. Includes a ranked set of nearby landmarks and precise containing areas and their relationship to the target location. */
-export interface GoogleMapsPlacesV1AddressDescriptor {
-  /** A ranked list of containing or adjacent areas. The most recognizable and precise areas are ranked first. */
-  areas?: GoogleMapsPlacesV1AddressDescriptorAreaList | undefined;
-  /** A ranked list of nearby landmarks. The most recognizable and nearby landmarks are ranked first. */
-  landmarks?: GoogleMapsPlacesV1AddressDescriptorLandmarkList | undefined;
-}
-/** Info about the place in which this place is located. */
-export interface GoogleMapsPlacesV1PlaceContainingPlace {
-  /** The resource name of the place in which this place is located. */
-  name?: string | undefined;
-  /** The place id of the place in which this place is located. */
-  id?: string | undefined;
-}
-export type GoogleMapsPlacesV1PlaceContainingPlaceList =
-  Array<GoogleMapsPlacesV1PlaceContainingPlace>;
-/** The structured components that form the formatted address, if this information is available. */
-export interface GoogleMapsPlacesV1PlaceAddressComponent {
-  /** The full text description or name of the address component. For example, an address component for the country Australia may have a long_name of "Australia". */
-  longText?: string | undefined;
-  /** An array indicating the type(s) of the address component. */
-  types?: StringList | undefined;
-  /** The language used to format this components, in CLDR notation. */
-  languageCode?: string | undefined;
-  /** An abbreviated textual name for the address component, if available. For example, an address component for the country of Australia may have a short_name of "AU". */
-  shortText?: string | undefined;
-}
-export type GoogleMapsPlacesV1PlaceAddressComponentList =
-  Array<GoogleMapsPlacesV1PlaceAddressComponent>;
-export type GoogleMapsPlacesV1PlaceBusinessStatusEnum =
-  | "BUSINESS_STATUS_UNSPECIFIED"
-  | "OPERATIONAL"
-  | "CLOSED_TEMPORARILY"
-  | "CLOSED_PERMANENTLY"
-  | "FUTURE_OPENING";
-/** A block of content that can be served individually. */
-export interface GoogleMapsPlacesV1ContentBlock {
-  /** Content related to the topic. */
-  content?: GoogleTypeLocalizedText | undefined;
-  /** The list of resource names of the referenced places. This name can be used in other APIs that accept Place resource names. */
-  referencedPlaces?: StringList | undefined;
-}
-/** The summary of amenities near the EV charging station. This only applies to places with type `electric_vehicle_charging_station`. The `overview` field is guaranteed to be provided while the other fields are optional. */
-export interface GoogleMapsPlacesV1PlaceEvChargeAmenitySummary {
-  /** A summary of the nearby coffee options. */
-  coffee?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** A summary of the nearby stores. */
-  store?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** An overview of the available amenities. This is guaranteed to be provided. */
-  overview?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** A summary of the nearby restaurants. */
-  restaurant?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
-  disclosureText?: GoogleTypeLocalizedText | undefined;
-  /** A link where users can flag a problem with the summary. */
-  flagContentUri?: string | undefined;
-}
-/** Information about a review of a place. */
-export interface GoogleMapsPlacesV1Review {
-  /** This review's author. */
-  authorAttribution?: GoogleMapsPlacesV1AuthorAttribution | undefined;
-  /** The localized text of the review. */
-  text?: GoogleTypeLocalizedText | undefined;
-  /** A string of formatted recent time, expressing the review time relative to the current time in a form appropriate for the language and country. */
-  relativePublishTimeDescription?: string | undefined;
-  /** A link where users can flag a problem with the review. */
-  flagContentUri?: string | undefined;
-  /** A reference representing this place review which may be used to look up this place review again (also called the API "resource" name: `places/{place_id}/reviews/{review}`). */
-  name?: string | undefined;
-  /** A number between 1.0 and 5.0, also called the number of stars. */
-  rating?: number | undefined;
-  /** A link to show the review on Google Maps. */
-  googleMapsUri?: string | undefined;
-  /** The review text in its original language. */
-  originalText?: GoogleTypeLocalizedText | undefined;
-  /** The date when the author visited the place. This is truncated to the year and month of the visit. */
-  visitDate?: GoogleTypeDate | undefined;
-  /** Timestamp for the review. */
-  publishTime?: string | undefined;
-}
-export type GoogleMapsPlacesV1ReviewList = Array<GoogleMapsPlacesV1Review>;
-/** A summary of points of interest near the place. */
-export interface GoogleMapsPlacesV1PlaceNeighborhoodSummary {
-  /** A link where users can flag a problem with the summary. */
-  flagContentUri?: string | undefined;
-  /** An overview summary of the neighborhood. */
-  overview?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** A detailed description of the neighborhood. */
-  description?: GoogleMapsPlacesV1ContentBlock | undefined;
-  /** The AI disclosure message "Summarized with Gemini" (and its localized variants). This will be in the language specified in the request if available. */
-  disclosureText?: GoogleTypeLocalizedText | undefined;
-}
-/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
-export interface GoogleTypePostalAddress {
-  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
-  revision?: number | undefined;
-  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
-  sortingCode?: string | undefined;
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. The name of the organization at the address. */
-  organization?: string | undefined;
-  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
-  addressLines?: StringList | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
-  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
-  postalCode?: string | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
-  locality?: string | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
-  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
+  /** A list of EV charging connector aggregations that contain connectors of the same type and same charge rate. */
+  connectorAggregation?: GoogleMapsPlacesV1EVChargeOptionsConnectorAggregationList | undefined;
 }
 /** All the information representing a Place. */
 export interface GoogleMapsPlacesV1Place {
-  /** Information (including references) about photos of this place. A maximum of 10 photos can be returned. */
-  photos?: GoogleMapsPlacesV1PhotoList | undefined;
-  /** Number of minutes this place's timezone is currently offset from UTC. This is expressed in minutes to support timezones that are offset by fractions of an hour, e.g. X hours and 15 minutes. */
-  utcOffsetMinutes?: number | undefined;
-  /** The position of this place. */
-  location?: GoogleTypeLatLng | undefined;
-  /** The total number of reviews (with or without text) for this place. */
-  userRatingCount?: number | undefined;
-  /** Place provides live music. */
-  liveMusic?: boolean | undefined;
-  /** The primary type of the given result. This type must be one of the Places API supported types. For example, "restaurant", "cafe", "airport", etc. A place can only have a single primary type. For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types. The primary type may be missing if the place's primary type is not a supported type. When a primary type is present, it is always one of the types in the `types` field. */
-  primaryType?: string | undefined;
-  /** A list of sub-destinations related to the place. */
-  subDestinations?: GoogleMapsPlacesV1PlaceSubDestinationList | undefined;
-  /** The transit station information for the place. */
-  transitStation?: GoogleMapsPlacesV1TransitStation | undefined;
-  /** The consumer alert message for the place when we detect suspicious review activity on a business or a business violates our policies. */
-  consumerAlert?: GoogleMapsPlacesV1PlaceConsumerAlert | undefined;
-  /** Place is good for children. */
-  goodForChildren?: boolean | undefined;
-  /** A viewport suitable for displaying the place on an average-sized map. This viewport should not be used as the physical boundary or the service area of the business. */
-  viewport?: GoogleGeoTypeViewport | undefined;
-  /** Specifies if the business supports indoor or outdoor seating options. */
-  dineIn?: boolean | undefined;
-  /** Payment options the place accepts. If a payment option data is not available, the payment option field will be unset. */
-  paymentOptions?: GoogleMapsPlacesV1PlacePaymentOptions | undefined;
-  /** Links to trigger different Google Maps actions. */
-  googleMapsLinks?: GoogleMapsPlacesV1PlaceGoogleMapsLinks | undefined;
-  /** Options of parking provided by the place. */
-  parkingOptions?: GoogleMapsPlacesV1PlaceParkingOptions | undefined;
-  /** The unique identifier of a place. */
-  id?: string | undefined;
-  /** Specifies if the place serves lunch. */
-  servesLunch?: boolean | undefined;
-  /** Place has a children's menu. */
-  menuForChildren?: boolean | undefined;
-  /** AI-generated summary of the place. */
-  generativeSummary?: GoogleMapsPlacesV1PlaceGenerativeSummary | undefined;
-  /** The date this place will open in the future. This field is only populated if the business status is FUTURE_OPENING. */
-  openingDate?: GoogleTypeDate | undefined;
-  /** A set of data provider that must be shown with this result. */
-  attributions?: GoogleMapsPlacesV1PlaceAttributionList | undefined;
-  /** A set of type tags for this result. For example, "political" and "locality". For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types */
-  types?: StringList | undefined;
-  /** Entrances for this destination. */
-  entrances?: GoogleMapsPlacesV1PlaceEntranceList | undefined;
-  /** The authoritative website for this place, e.g. a business' homepage. Note that for places that are part of a chain (e.g. an IKEA store), this will usually be the website for the individual store, not the overall chain. */
-  websiteUri?: string | undefined;
+  /** Specifies if the place supports reservations. */
+  reservable?: boolean | undefined;
   /** Specifies if the business supports delivery. */
   delivery?: boolean | undefined;
+  /** Specifies if the place serves brunch. */
+  servesBrunch?: boolean | undefined;
+  /** The date this place will open in the future. This field is only populated if the business status is FUTURE_OPENING. */
+  openingDate?: GoogleTypeDate | undefined;
+  /** A list of sub-destinations related to the place. */
+  subDestinations?: GoogleMapsPlacesV1PlaceSubDestinationList | undefined;
+  /** Information (including references) about photos of this place. A maximum of 10 photos can be returned. */
+  photos?: GoogleMapsPlacesV1PhotoList | undefined;
+  /** A truncated URL to an icon mask. User can access different icon type by appending type suffix to the end (eg, ".svg" or ".png"). */
+  iconMaskBaseUri?: string | undefined;
+  /** Specifies if the business supports curbside pickup. */
+  curbsidePickup?: boolean | undefined;
+  /** Information about the accessibility options a place offers. */
+  accessibilityOptions?: GoogleMapsPlacesV1PlaceAccessibilityOptions | undefined;
+  /** A viewport suitable for displaying the place on an average-sized map. This viewport should not be used as the physical boundary or the service area of the business. */
+  viewport?: GoogleGeoTypeViewport | undefined;
+  /** This Place's resource name, in `places/{place_id}` format. Can be used to look up the Place. */
+  name?: string | undefined;
+  /** Options of parking provided by the place. */
+  parkingOptions?: GoogleMapsPlacesV1PlaceParkingOptions | undefined;
+  /** Payment options the place accepts. If a payment option data is not available, the payment option field will be unset. */
+  paymentOptions?: GoogleMapsPlacesV1PlacePaymentOptions | undefined;
+  /** The address in postal address format. */
+  postalAddress?: GoogleTypePostalAddress | undefined;
+  /** Place has a children's menu. */
+  menuForChildren?: boolean | undefined;
+  /** A summary of points of interest near the place. */
+  neighborhoodSummary?: GoogleMapsPlacesV1PlaceNeighborhoodSummary | undefined;
+  /** Contains an array of entries for information about regular secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. */
+  regularSecondaryOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHoursList | undefined;
+  /** Links to trigger different Google Maps actions. */
+  googleMapsLinks?: GoogleMapsPlacesV1PlaceGoogleMapsLinks | undefined;
+  /** AI-generated summary of the place using user reviews. */
+  reviewSummary?: GoogleMapsPlacesV1PlaceReviewSummary | undefined;
+  /** Specifies if the place serves lunch. */
+  servesLunch?: boolean | undefined;
+  /** Specifies if the business supports takeout. */
+  takeout?: boolean | undefined;
+  /** AI-generated summary of the place. */
+  generativeSummary?: GoogleMapsPlacesV1PlaceGenerativeSummary | undefined;
+  /** Specifies if the place serves wine. */
+  servesWine?: boolean | undefined;
+  /** The price range associated with a Place. */
+  priceRange?: GoogleMapsPlacesV1PriceRange | undefined;
+  /** The primary type of the given result. This type must be one of the Places API supported types. For example, "restaurant", "cafe", "airport", etc. A place can only have a single primary type. For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types. The primary type may be missing if the place's primary type is not a supported type. When a primary type is present, it is always one of the types in the `types` field. */
+  primaryType?: string | undefined;
+  /** Entrances for this destination. */
+  entrances?: GoogleMapsPlacesV1PlaceEntranceList | undefined;
+  /** The display name of the primary type, localized to the request language if applicable. For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types. The primary type may be missing if the place's primary type is not a supported type. */
+  primaryTypeDisplayName?: GoogleTypeLocalizedText | undefined;
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  timeZone?: GoogleTypeTimeZone | undefined;
+  /** The place's address in adr microformat: http://microformats.org/wiki/adr. */
+  adrFormatAddress?: string | undefined;
+  /** The unique identifier of a place. */
+  id?: string | undefined;
+  /** Place is suitable for watching sports. */
+  goodForWatchingSports?: boolean | undefined;
+  /** Place provides live music. */
+  liveMusic?: boolean | undefined;
+  /** Place serves dessert. */
+  servesDessert?: boolean | undefined;
+  /** A rating between 1.0 and 5.0, based on user reviews of this place. */
+  rating?: number | undefined;
+  /** Place has restroom. */
+  restroom?: boolean | undefined;
+  /** If this Place is permanently closed and has moved to a new Place, this field contains the new Place's resource name, in `places/{place_id}` format. If this Place moved multiple times, this field will represent the first moved place. This field will not be populated if this Place has not moved. */
+  movedPlace?: string | undefined;
+  /** A human-readable phone number for the place, in national format. */
+  nationalPhoneNumber?: string | undefined;
+  /** Place serves coffee. */
+  servesCoffee?: boolean | undefined;
   /** A short, human-readable address for this place. */
   shortFormattedAddress?: string | undefined;
   /** The hours of operation for the next seven days (including today) incorporating any special opening hours. The time period starts at midnight on the date of the request and ends at 11:59 pm six days later. If the actual opening hours are outside of this range, the opening hours will be truncated. For example, if a place is open from 10pm yesterday to 6am today, the opening hours will be truncated to 12am today to 6am today. This field includes the special_days subfield of all hours, set for dates that have exceptional hours. */
   currentOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHours | undefined;
-  /** Place serves cocktails. */
-  servesCocktails?: boolean | undefined;
-  /** A human-readable phone number for the place, in national format. */
-  nationalPhoneNumber?: string | undefined;
-  /** This Place's resource name, in `places/{place_id}` format. Can be used to look up the Place. */
-  name?: string | undefined;
-  /** Plus code of the place location lat/long. */
-  plusCode?: GoogleMapsPlacesV1PlacePlusCode | undefined;
-  /** If this Place is permanently closed and has moved to a new Place, this field contains the new Place's place ID. If this Place moved multiple times, this field will represent the first moved Place. This field will not be populated if this Place has not moved. */
-  movedPlaceId?: string | undefined;
-  /** Specifies if the business supports takeout. */
-  takeout?: boolean | undefined;
-  /** Specifies if the place serves breakfast. */
-  servesBreakfast?: boolean | undefined;
-  /** A rating between 1.0 and 5.0, based on user reviews of this place. */
-  rating?: number | undefined;
-  /** A URL providing more information about this place. */
-  googleMapsUri?: string | undefined;
-  /** AI-generated summary of the place using user reviews. */
-  reviewSummary?: GoogleMapsPlacesV1PlaceReviewSummary | undefined;
-  /** The most recent information about fuel options in a gas station. This information is updated regularly. */
-  fuelOptions?: GoogleMapsPlacesV1FuelOptions | undefined;
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  timeZone?: GoogleTypeTimeZone | undefined;
   /** Price level of the place. */
   priceLevel?: GoogleMapsPlacesV1PlacePriceLevelEnum | undefined;
-  /** Specifies if the place serves beer. */
-  servesBeer?: boolean | undefined;
-  /** Background color for icon_mask in hex format, e.g. #909CE1. */
-  iconBackgroundColor?: string | undefined;
-  /** Place serves coffee. */
-  servesCoffee?: boolean | undefined;
-  /** Specifies if the place supports reservations. */
-  reservable?: boolean | undefined;
-  /** Indicates whether the place is a pure service area business. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses may not have a physical address or location on Google Maps. */
-  pureServiceAreaBusiness?: boolean | undefined;
-  /** A full, human-readable address for this place. */
-  formattedAddress?: string | undefined;
-  /** Place allows dogs. */
-  allowsDogs?: boolean | undefined;
-  /** Contains an array of entries for the next seven days including information about secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. This field includes the special_days subfield of all hours, set for dates that have exceptional hours. */
-  currentSecondaryOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHoursList | undefined;
-  /** The display name of the primary type, localized to the request language if applicable. For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types. The primary type may be missing if the place's primary type is not a supported type. */
-  primaryTypeDisplayName?: GoogleTypeLocalizedText | undefined;
-  /** Information of ev charging options. */
-  evChargeOptions?: GoogleMapsPlacesV1EVChargeOptions | undefined;
-  /** Navigation points for this destination. */
-  navigationPoints?: GoogleMapsPlacesV1PlaceNavigationPointList | undefined;
-  /** Information about the accessibility options a place offers. */
-  accessibilityOptions?: GoogleMapsPlacesV1PlaceAccessibilityOptions | undefined;
-  /** A human-readable phone number for the place, in international format. */
-  internationalPhoneNumber?: string | undefined;
-  /** The price range associated with a Place. */
-  priceRange?: GoogleMapsPlacesV1PriceRange | undefined;
-  /** Specifies if the place serves dinner. */
-  servesDinner?: boolean | undefined;
-  /** The localized name of the place, suitable as a short human-readable description. For example, "Google Sydney", "Starbucks", "Pyrmont", etc. */
-  displayName?: GoogleTypeLocalizedText | undefined;
-  /** Specifies if the place serves brunch. */
-  servesBrunch?: boolean | undefined;
-  /** The type label of the place on Google Maps, localized to the request language if applicable, for example, "Restaurant", "Cafe", "Airport", etc. The type label may be different from the primary type display name and may not be a supported type in [Places API Place Types table](https://developers.google.com/maps/documentation/places/web-service/place-types). */
-  googleMapsTypeLabel?: GoogleTypeLocalizedText | undefined;
-  /** Specifies if the place serves vegetarian food. */
-  servesVegetarianFood?: boolean | undefined;
-  /** The address descriptor of the place. Address descriptors include additional information that help describe a location using landmarks and areas. See address descriptor regional coverage in https://developers.google.com/maps/documentation/geocoding/address-descriptors/coverage. */
-  addressDescriptor?: GoogleMapsPlacesV1AddressDescriptor | undefined;
-  /** The place's address in adr microformat: http://microformats.org/wiki/adr. */
-  adrFormatAddress?: string | undefined;
+  /** Place is good for children. */
+  goodForChildren?: boolean | undefined;
   /** List of places in which the current place is located. */
   containingPlaces?: GoogleMapsPlacesV1PlaceContainingPlaceList | undefined;
-  /** Place provides outdoor seating. */
-  outdoorSeating?: boolean | undefined;
-  /** A truncated URL to an icon mask. User can access different icon type by appending type suffix to the end (eg, ".svg" or ".png"). */
-  iconMaskBaseUri?: string | undefined;
-  /** Contains an array of entries for information about regular secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. */
-  regularSecondaryOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHoursList | undefined;
-  /** The regular hours are the hours of operation for a place on a typical schedule. Note that if a place is always open (24 hours), the `close` field will not be set. Clients can rely on always open (24 hours) being represented as an [`open`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Period) period containing [`day`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, [`hour`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, and [`minute`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`. */
-  regularOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHours | undefined;
-  /** Place is suitable for watching sports. */
-  goodForWatchingSports?: boolean | undefined;
+  /** Place serves cocktails. */
+  servesCocktails?: boolean | undefined;
   /** Repeated components for each locality level. Note the following facts about the address_components[] array: - The array of address components may contain more components than the formatted_address. - The array does not necessarily include all the political entities that contain an address, apart from those included in the formatted_address. To retrieve all the political entities that contain a specific address, you should use reverse geocoding, passing the latitude/longitude of the address as a parameter to the request. - The format of the response is not guaranteed to remain the same between requests. In particular, the number of address_components varies based on the address requested and can change over time for the same address. A component can change position in the array. The type of the component can change. A particular component may be missing in a later response. */
   addressComponents?: GoogleMapsPlacesV1PlaceAddressComponentList | undefined;
-  /** The business status for the place. */
-  businessStatus?: GoogleMapsPlacesV1PlaceBusinessStatusEnum | undefined;
-  /** The summary of amenities near the EV charging station. */
-  evChargeAmenitySummary?: GoogleMapsPlacesV1PlaceEvChargeAmenitySummary | undefined;
-  /** Place has restroom. */
-  restroom?: boolean | undefined;
-  /** Specifies if the place serves wine. */
-  servesWine?: boolean | undefined;
-  /** Place accommodates groups. */
-  goodForGroups?: boolean | undefined;
+  /** Indicates whether the place is a pure service area business. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses may not have a physical address or location on Google Maps. */
+  pureServiceAreaBusiness?: boolean | undefined;
+  /** Specifies if the place serves dinner. */
+  servesDinner?: boolean | undefined;
+  /** Contains an array of entries for the next seven days including information about secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. This field includes the special_days subfield of all hours, set for dates that have exceptional hours. */
+  currentSecondaryOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHoursList | undefined;
+  /** The total number of reviews (with or without text) for this place. */
+  userRatingCount?: number | undefined;
+  /** Specifies if the place serves beer. */
+  servesBeer?: boolean | undefined;
+  /** The address descriptor of the place. Address descriptors include additional information that help describe a location using landmarks and areas. See address descriptor regional coverage in https://developers.google.com/maps/documentation/geocoding/address-descriptors/coverage. */
+  addressDescriptor?: GoogleMapsPlacesV1AddressDescriptor | undefined;
+  /** Specifies if the place serves vegetarian food. */
+  servesVegetarianFood?: boolean | undefined;
+  /** Number of minutes this place's timezone is currently offset from UTC. This is expressed in minutes to support timezones that are offset by fractions of an hour, e.g. X hours and 15 minutes. */
+  utcOffsetMinutes?: number | undefined;
+  /** A human-readable phone number for the place, in international format. */
+  internationalPhoneNumber?: string | undefined;
+  /** Background color for icon_mask in hex format, e.g. #909CE1. */
+  iconBackgroundColor?: string | undefined;
+  /** Specifies if the place serves breakfast. */
+  servesBreakfast?: boolean | undefined;
+  /** Place provides outdoor seating. */
+  outdoorSeating?: boolean | undefined;
   /** List of reviews about this place, sorted by relevance. A maximum of 5 reviews can be returned. */
   reviews?: GoogleMapsPlacesV1ReviewList | undefined;
-  /** Specifies if the business supports curbside pickup. */
-  curbsidePickup?: boolean | undefined;
+  /** A URL providing more information about this place. */
+  googleMapsUri?: string | undefined;
+  /** A set of type tags for this result. For example, "political" and "locality". For the complete list of possible values, see Table A and Table B at https://developers.google.com/maps/documentation/places/web-service/place-types */
+  types?: StringList | undefined;
   /** Contains a summary of the place. A summary is comprised of a textual overview, and also includes the language code for these if applicable. Summary text must be presented as-is and can not be modified or altered. */
   editorialSummary?: GoogleTypeLocalizedText | undefined;
-  /** A summary of points of interest near the place. */
-  neighborhoodSummary?: GoogleMapsPlacesV1PlaceNeighborhoodSummary | undefined;
-  /** If this Place is permanently closed and has moved to a new Place, this field contains the new Place's resource name, in `places/{place_id}` format. If this Place moved multiple times, this field will represent the first moved place. This field will not be populated if this Place has not moved. */
-  movedPlace?: string | undefined;
-  /** Place serves dessert. */
-  servesDessert?: boolean | undefined;
-  /** The address in postal address format. */
-  postalAddress?: GoogleTypePostalAddress | undefined;
+  /** The consumer alert message for the place when we detect suspicious review activity on a business or a business violates our policies. */
+  consumerAlert?: GoogleMapsPlacesV1PlaceConsumerAlert | undefined;
+  /** The transit station information for the place. */
+  transitStation?: GoogleMapsPlacesV1TransitStation | undefined;
+  /** The type label of the place on Google Maps, localized to the request language if applicable, for example, "Restaurant", "Cafe", "Airport", etc. The type label may be different from the primary type display name and may not be a supported type in [Places API Place Types table](https://developers.google.com/maps/documentation/places/web-service/place-types). */
+  googleMapsTypeLabel?: GoogleTypeLocalizedText | undefined;
+  /** If this Place is permanently closed and has moved to a new Place, this field contains the new Place's place ID. If this Place moved multiple times, this field will represent the first moved Place. This field will not be populated if this Place has not moved. */
+  movedPlaceId?: string | undefined;
+  /** Plus code of the place location lat/long. */
+  plusCode?: GoogleMapsPlacesV1PlacePlusCode | undefined;
+  /** The position of this place. */
+  location?: GoogleTypeLatLng | undefined;
+  /** Navigation points for this destination. */
+  navigationPoints?: GoogleMapsPlacesV1PlaceNavigationPointList | undefined;
+  /** A full, human-readable address for this place. */
+  formattedAddress?: string | undefined;
+  /** Place accommodates groups. */
+  goodForGroups?: boolean | undefined;
+  /** Place allows dogs. */
+  allowsDogs?: boolean | undefined;
+  /** The regular hours are the hours of operation for a place on a typical schedule. Note that if a place is always open (24 hours), the `close` field will not be set. Clients can rely on always open (24 hours) being represented as an [`open`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Period) period containing [`day`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, [`hour`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, and [`minute`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`. */
+  regularOpeningHours?: GoogleMapsPlacesV1PlaceOpeningHours | undefined;
+  /** The business status for the place. */
+  businessStatus?: GoogleMapsPlacesV1PlaceBusinessStatusEnum | undefined;
+  /** The localized name of the place, suitable as a short human-readable description. For example, "Google Sydney", "Starbucks", "Pyrmont", etc. */
+  displayName?: GoogleTypeLocalizedText | undefined;
+  /** The most recent information about fuel options in a gas station. This information is updated regularly. */
+  fuelOptions?: GoogleMapsPlacesV1FuelOptions | undefined;
+  /** A set of data provider that must be shown with this result. */
+  attributions?: GoogleMapsPlacesV1PlaceAttributionList | undefined;
+  /** Specifies if the business supports indoor or outdoor seating options. */
+  dineIn?: boolean | undefined;
+  /** The summary of amenities near the EV charging station. */
+  evChargeAmenitySummary?: GoogleMapsPlacesV1PlaceEvChargeAmenitySummary | undefined;
+  /** The authoritative website for this place, e.g. a business' homepage. Note that for places that are part of a chain (e.g. an IKEA store), this will usually be the website for the individual store, not the overall chain. */
+  websiteUri?: string | undefined;
+  /** Information of ev charging options. */
+  evChargeOptions?: GoogleMapsPlacesV1EVChargeOptions | undefined;
 }
-/** Encapsulates a set of optional conditions to satisfy when calculating the routes. */
-export interface GoogleMapsPlacesV1RouteModifiers {
-  /** Optional. When set to true, avoids highways where reasonable, giving preference to routes not containing highways. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
-  avoidHighways?: boolean | undefined;
-  /** Optional. When set to true, avoids toll roads where reasonable, giving preference to routes not containing toll roads. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
-  avoidTolls?: boolean | undefined;
-  /** Optional. When set to true, avoids navigating indoors where reasonable, giving preference to routes not containing indoor navigation. Applies only to the `WALK` `TravelMode`. */
-  avoidIndoor?: boolean | undefined;
-  /** Optional. When set to true, avoids ferries where reasonable, giving preference to routes not containing ferries. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
-  avoidFerries?: boolean | undefined;
+/** The region to search. */
+export interface GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction {
+  /** A circle defined by center point and radius. */
+  circle?: GoogleMapsPlacesV1Circle | undefined;
 }
-export type GoogleMapsPlacesV1RoutingParametersRoutingPreferenceEnum =
-  | "ROUTING_PREFERENCE_UNSPECIFIED"
-  | "TRAFFIC_UNAWARE"
-  | "TRAFFIC_AWARE"
-  | "TRAFFIC_AWARE_OPTIMAL";
 export type GoogleMapsPlacesV1RoutingParametersTravelModeEnum =
   | "TRAVEL_MODE_UNSPECIFIED"
   | "DRIVE"
   | "BICYCLE"
   | "WALK"
   | "TWO_WHEELER";
+export type GoogleMapsPlacesV1RoutingParametersRoutingPreferenceEnum =
+  | "ROUTING_PREFERENCE_UNSPECIFIED"
+  | "TRAFFIC_UNAWARE"
+  | "TRAFFIC_AWARE"
+  | "TRAFFIC_AWARE_OPTIMAL";
+/** Encapsulates a set of optional conditions to satisfy when calculating the routes. */
+export interface GoogleMapsPlacesV1RouteModifiers {
+  /** Optional. When set to true, avoids highways where reasonable, giving preference to routes not containing highways. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
+  avoidHighways?: boolean | undefined;
+  /** Optional. When set to true, avoids toll roads where reasonable, giving preference to routes not containing toll roads. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
+  avoidTolls?: boolean | undefined;
+  /** Optional. When set to true, avoids ferries where reasonable, giving preference to routes not containing ferries. Applies only to the `DRIVE` and `TWO_WHEELER` `TravelMode`. */
+  avoidFerries?: boolean | undefined;
+  /** Optional. When set to true, avoids navigating indoors where reasonable, giving preference to routes not containing indoor navigation. Applies only to the `WALK` `TravelMode`. */
+  avoidIndoor?: boolean | undefined;
+}
 /** Parameters to configure the routing calculations to the places in the response, both along a route (where result ranking will be influenced) and for calculating travel times on results. */
 export interface GoogleMapsPlacesV1RoutingParameters {
-  /** Optional. The route modifiers. */
-  routeModifiers?: GoogleMapsPlacesV1RouteModifiers | undefined;
+  /** Optional. The travel mode. */
+  travelMode?: GoogleMapsPlacesV1RoutingParametersTravelModeEnum | (string & {}) | undefined;
+  /** Optional. An explicit routing origin that overrides the origin defined in the polyline. By default, the polyline origin is used. */
+  origin?: GoogleTypeLatLng | undefined;
   /** Optional. Specifies how to compute the routing summaries. The server attempts to use the selected routing preference to compute the route. The traffic aware routing preference is only available for the `DRIVE` or `TWO_WHEELER` `travelMode`. */
   routingPreference?:
     | GoogleMapsPlacesV1RoutingParametersRoutingPreferenceEnum
     | (string & {})
     | undefined;
-  /** Optional. The travel mode. */
-  travelMode?: GoogleMapsPlacesV1RoutingParametersTravelModeEnum | (string & {}) | undefined;
-  /** Optional. An explicit routing origin that overrides the origin defined in the polyline. By default, the polyline origin is used. */
-  origin?: GoogleTypeLatLng | undefined;
-}
-/** The region to search. */
-export interface GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction {
-  /** A circle defined by center point and radius. */
-  circle?: GoogleMapsPlacesV1Circle | undefined;
+  /** Optional. The route modifiers. */
+  routeModifiers?: GoogleMapsPlacesV1RouteModifiers | undefined;
 }
 export type GoogleMapsPlacesV1SearchNearbyRequestRankPreferenceEnum =
   | "RANK_PREFERENCE_UNSPECIFIED"
@@ -1074,31 +1078,31 @@ export type GoogleMapsPlacesV1SearchNearbyRequestRankPreferenceEnum =
   | "POPULARITY";
 /** Request proto for Search Nearby. */
 export interface GoogleMapsPlacesV1SearchNearbyRequest {
-  /** Optional. Parameters that affect the routing to the search results. */
-  routingParameters?: GoogleMapsPlacesV1RoutingParameters | undefined;
-  /** Excluded primary Place type (e.g. "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting primary types, i.e. a type appears in both included_primary_types and excluded_primary_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
-  excludedPrimaryTypes?: StringList | undefined;
+  /** Excluded Place type (eg, "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If the client provides both included_types (e.g. restaurant) and excluded_types (e.g. cafe), then the response should include places that are restaurant but not cafe. The response includes places that match at least one of the included_types and none of the excluded_types. If there are any conflicting types, i.e. a type appears in both included_types and excluded_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
+  excludedTypes?: StringList | undefined;
   /** Optional. If true, include businesses that are not yet open but will open in the future. */
   includeFutureOpeningBusinesses?: boolean | undefined;
+  /** Maximum number of results to return. It must be between 1 and 20 (default), inclusively. If the number is unset, it falls back to the upper limit. If the number is set to negative or exceeds the upper limit, an INVALID_ARGUMENT error is returned. */
+  maxResultCount?: number | undefined;
+  /** Place details will be displayed with the preferred language if available. If the language code is unspecified or unrecognized, place details of any language may be returned, with a preference for English if such details exist. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
+  languageCode?: string | undefined;
   /** Required. The region to search. */
   locationRestriction?: GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction | undefined;
+  /** Included primary Place type (e.g. "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. A place can only have a single primary type from the supported types table associated with it. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting primary types, i.e. a type appears in both included_primary_types and excluded_primary_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
+  includedPrimaryTypes?: StringList | undefined;
+  /** Excluded primary Place type (e.g. "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting primary types, i.e. a type appears in both included_primary_types and excluded_primary_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
+  excludedPrimaryTypes?: StringList | undefined;
+  /** The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
+  regionCode?: string | undefined;
+  /** Included Place type (eg, "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting types, i.e. a type appears in both included_types and excluded_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
+  includedTypes?: StringList | undefined;
+  /** Optional. Parameters that affect the routing to the search results. */
+  routingParameters?: GoogleMapsPlacesV1RoutingParameters | undefined;
   /** How results will be ranked in the response. */
   rankPreference?:
     | GoogleMapsPlacesV1SearchNearbyRequestRankPreferenceEnum
     | (string & {})
     | undefined;
-  /** The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
-  regionCode?: string | undefined;
-  /** Included Place type (eg, "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting types, i.e. a type appears in both included_types and excluded_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
-  includedTypes?: StringList | undefined;
-  /** Place details will be displayed with the preferred language if available. If the language code is unspecified or unrecognized, place details of any language may be returned, with a preference for English if such details exist. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
-  languageCode?: string | undefined;
-  /** Included primary Place type (e.g. "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. A place can only have a single primary type from the supported types table associated with it. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If there are any conflicting primary types, i.e. a type appears in both included_primary_types and excluded_primary_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
-  includedPrimaryTypes?: StringList | undefined;
-  /** Maximum number of results to return. It must be between 1 and 20 (default), inclusively. If the number is unset, it falls back to the upper limit. If the number is set to negative or exceeds the upper limit, an INVALID_ARGUMENT error is returned. */
-  maxResultCount?: number | undefined;
-  /** Excluded Place type (eg, "restaurant" or "gas_station") from https://developers.google.com/maps/documentation/places/web-service/place-types. Up to 50 types from [Table A](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) may be specified. If the client provides both included_types (e.g. restaurant) and excluded_types (e.g. cafe), then the response should include places that are restaurant but not cafe. The response includes places that match at least one of the included_types and none of the excluded_types. If there are any conflicting types, i.e. a type appears in both included_types and excluded_types, an INVALID_ARGUMENT error is returned. If a Place type is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if we have {included_types = ["restaurant"], excluded_primary_types = ["restaurant"]}, the returned places provide "restaurant" related services but do not operate primarily as "restaurants". */
-  excludedTypes?: StringList | undefined;
 }
 export interface SearchNearbyPlacesRequest extends GoogleMapsPlacesV1SearchNearbyRequest {}
 export type GoogleMapsPlacesV1PlaceList = Array<GoogleMapsPlacesV1Place>;
@@ -1112,10 +1116,10 @@ export interface GoogleMapsPlacesV1RoutingSummaryLeg {
 export type GoogleMapsPlacesV1RoutingSummaryLegList = Array<GoogleMapsPlacesV1RoutingSummaryLeg>;
 /** The duration and distance from the routing origin to a place in the response, and a second leg from that place to the destination, if requested. **Note:** Adding `routingSummaries` in the field mask without also including either the `routingParameters.origin` parameter or the `searchAlongRouteParameters.polyline.encodedPolyline` parameter in the request causes an error. */
 export interface GoogleMapsPlacesV1RoutingSummary {
-  /** A link to show directions on Google Maps using the waypoints from the given routing summary. The route generated by this link is not guaranteed to be the same as the route used to generate the routing summary. The link uses information provided in the request, from fields including `routingParameters` and `searchAlongRouteParameters` when applicable, to generate the directions link. */
-  directionsUri?: string | undefined;
   /** The legs of the trip. When you calculate travel duration and distance from a set origin, `legs` contains a single leg containing the duration and distance from the origin to the destination. When you do a search along route, `legs` contains two legs: one from the origin to place, and one from the place to the destination. */
   legs?: GoogleMapsPlacesV1RoutingSummaryLegList | undefined;
+  /** A link to show directions on Google Maps using the waypoints from the given routing summary. The route generated by this link is not guaranteed to be the same as the route used to generate the routing summary. The link uses information provided in the request, from fields including `routingParameters` and `searchAlongRouteParameters` when applicable, to generate the directions link. */
+  directionsUri?: string | undefined;
 }
 export type GoogleMapsPlacesV1RoutingSummaryList = Array<GoogleMapsPlacesV1RoutingSummary>;
 /** Response proto for Search Nearby. */
@@ -1124,6 +1128,42 @@ export interface GoogleMapsPlacesV1SearchNearbyResponse {
   places?: GoogleMapsPlacesV1PlaceList | undefined;
   /** A list of routing summaries where each entry associates to the corresponding place in the same index in the `places` field. If the routing summary is not available for one of the places, it will contain an empty entry. This list should have as many entries as the list of places if requested. */
   routingSummaries?: GoogleMapsPlacesV1RoutingSummaryList | undefined;
+}
+/** The region to search. This location serves as a bias which means results around given location might be returned. */
+export interface GoogleMapsPlacesV1SearchTextRequestLocationBias {
+  /** A circle defined by center point and radius. */
+  circle?: GoogleMapsPlacesV1Circle | undefined;
+  /** A rectangle box defined by northeast and southwest corner. `rectangle.high()` must be the northeast point of the rectangle viewport. `rectangle.low()` must be the southwest point of the rectangle viewport. `rectangle.low().latitude()` cannot be greater than `rectangle.high().latitude()`. This will result in an empty latitude range. A rectangle viewport cannot be wider than 180 degrees. */
+  rectangle?: GoogleGeoTypeViewport | undefined;
+}
+export type GoogleMapsPlacesV1SearchTextRequestRankPreferenceEnum =
+  | "RANK_PREFERENCE_UNSPECIFIED"
+  | "DISTANCE"
+  | "RELEVANCE";
+/** The region to search. This location serves as a restriction which means results outside given location will not be returned. */
+export interface GoogleMapsPlacesV1SearchTextRequestLocationRestriction {
+  /** A rectangle box defined by northeast and southwest corner. `rectangle.high()` must be the northeast point of the rectangle viewport. `rectangle.low()` must be the southwest point of the rectangle viewport. `rectangle.low().latitude()` cannot be greater than `rectangle.high().latitude()`. This will result in an empty latitude range. A rectangle viewport cannot be wider than 180 degrees. */
+  rectangle?: GoogleGeoTypeViewport | undefined;
+}
+export type GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnum =
+  | "PRICE_LEVEL_UNSPECIFIED"
+  | "PRICE_LEVEL_FREE"
+  | "PRICE_LEVEL_INEXPENSIVE"
+  | "PRICE_LEVEL_MODERATE"
+  | "PRICE_LEVEL_EXPENSIVE"
+  | "PRICE_LEVEL_VERY_EXPENSIVE";
+export type GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnumList = Array<
+  GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnum | (string & {})
+>;
+/** A route polyline. Only supports an [encoded polyline](https://developers.google.com/maps/documentation/utilities/polylinealgorithm), which can be passed as a string and includes compression with minimal lossiness. This is the Routes API default output. */
+export interface GoogleMapsPlacesV1Polyline {
+  /** An [encoded polyline](https://developers.google.com/maps/documentation/utilities/polylinealgorithm), as returned by the [Routes API by default](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes#polylineencoding). See the [encoder](https://developers.google.com/maps/documentation/utilities/polylineutility) and [decoder](https://developers.google.com/maps/documentation/routes/polylinedecoder) tools. */
+  encodedPolyline?: string | undefined;
+}
+/** Specifies a precalculated polyline from the [Routes API](https://developers.google.com/maps/documentation/routes) defining the route to search. Searching along a route is similar to using the `locationBias` or `locationRestriction` request option to bias the search results. However, while the `locationBias` and `locationRestriction` options let you specify a region to bias the search results, this option lets you bias the results along a trip route. Results are not guaranteed to be along the route provided, but rather are ranked within the search area defined by the polyline and, optionally, by the `locationBias` or `locationRestriction` based on minimal detour times from origin to destination. The results might be along an alternate route, especially if the provided polyline does not define an optimal route from origin to destination. */
+export interface GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters {
+  /** Required. The route polyline. */
+  polyline?: GoogleMapsPlacesV1Polyline | undefined;
 }
 export type GoogleMapsPlacesV1SearchTextRequestEVOptionsConnectorTypesItemEnum =
   | "EV_CONNECTOR_TYPE_UNSPECIFIED"
@@ -1142,119 +1182,74 @@ export type GoogleMapsPlacesV1SearchTextRequestEVOptionsConnectorTypesItemEnumLi
 >;
 /** Searchable EV options of a place search request. */
 export interface GoogleMapsPlacesV1SearchTextRequestEVOptions {
+  /** Optional. Minimum required charging rate in kilowatts. A place with a charging rate less than the specified rate is filtered out. */
+  minimumChargingRateKw?: number | undefined;
   /** Optional. The list of preferred EV connector types. A place that does not support any of the listed connector types is filtered out. */
   connectorTypes?:
     | GoogleMapsPlacesV1SearchTextRequestEVOptionsConnectorTypesItemEnumList
     | undefined;
-  /** Optional. Minimum required charging rate in kilowatts. A place with a charging rate less than the specified rate is filtered out. */
-  minimumChargingRateKw?: number | undefined;
 }
-/** A route polyline. Only supports an [encoded polyline](https://developers.google.com/maps/documentation/utilities/polylinealgorithm), which can be passed as a string and includes compression with minimal lossiness. This is the Routes API default output. */
-export interface GoogleMapsPlacesV1Polyline {
-  /** An [encoded polyline](https://developers.google.com/maps/documentation/utilities/polylinealgorithm), as returned by the [Routes API by default](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes#polylineencoding). See the [encoder](https://developers.google.com/maps/documentation/utilities/polylineutility) and [decoder](https://developers.google.com/maps/documentation/routes/polylinedecoder) tools. */
-  encodedPolyline?: string | undefined;
-}
-/** Specifies a precalculated polyline from the [Routes API](https://developers.google.com/maps/documentation/routes) defining the route to search. Searching along a route is similar to using the `locationBias` or `locationRestriction` request option to bias the search results. However, while the `locationBias` and `locationRestriction` options let you specify a region to bias the search results, this option lets you bias the results along a trip route. Results are not guaranteed to be along the route provided, but rather are ranked within the search area defined by the polyline and, optionally, by the `locationBias` or `locationRestriction` based on minimal detour times from origin to destination. The results might be along an alternate route, especially if the provided polyline does not define an optimal route from origin to destination. */
-export interface GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters {
-  /** Required. The route polyline. */
-  polyline?: GoogleMapsPlacesV1Polyline | undefined;
-}
-/** The region to search. This location serves as a bias which means results around given location might be returned. */
-export interface GoogleMapsPlacesV1SearchTextRequestLocationBias {
-  /** A circle defined by center point and radius. */
-  circle?: GoogleMapsPlacesV1Circle | undefined;
-  /** A rectangle box defined by northeast and southwest corner. `rectangle.high()` must be the northeast point of the rectangle viewport. `rectangle.low()` must be the southwest point of the rectangle viewport. `rectangle.low().latitude()` cannot be greater than `rectangle.high().latitude()`. This will result in an empty latitude range. A rectangle viewport cannot be wider than 180 degrees. */
-  rectangle?: GoogleGeoTypeViewport | undefined;
-}
-export type GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnum =
-  | "PRICE_LEVEL_UNSPECIFIED"
-  | "PRICE_LEVEL_FREE"
-  | "PRICE_LEVEL_INEXPENSIVE"
-  | "PRICE_LEVEL_MODERATE"
-  | "PRICE_LEVEL_EXPENSIVE"
-  | "PRICE_LEVEL_VERY_EXPENSIVE";
-export type GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnumList = Array<
-  GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnum | (string & {})
->;
-/** The region to search. This location serves as a restriction which means results outside given location will not be returned. */
-export interface GoogleMapsPlacesV1SearchTextRequestLocationRestriction {
-  /** A rectangle box defined by northeast and southwest corner. `rectangle.high()` must be the northeast point of the rectangle viewport. `rectangle.low()` must be the southwest point of the rectangle viewport. `rectangle.low().latitude()` cannot be greater than `rectangle.high().latitude()`. This will result in an empty latitude range. A rectangle viewport cannot be wider than 180 degrees. */
-  rectangle?: GoogleGeoTypeViewport | undefined;
-}
-export type GoogleMapsPlacesV1SearchTextRequestRankPreferenceEnum =
-  | "RANK_PREFERENCE_UNSPECIFIED"
-  | "DISTANCE"
-  | "RELEVANCE";
 /** Request proto for SearchText. */
 export interface GoogleMapsPlacesV1SearchTextRequest {
-  /** Optional. Set the searchable EV options of a place search request. */
-  evOptions?: GoogleMapsPlacesV1SearchTextRequestEVOptions | undefined;
+  /** Optional. Include pure service area businesses if the field is set to true. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses do not have a physical address or location on Google Maps. Places will not return fields including `location`, `plus_code`, and other location related fields for these businesses. */
+  includePureServiceAreaBusinesses?: boolean | undefined;
+  /** The requested place type. Full list of types supported: https://developers.google.com/maps/documentation/places/web-service/place-types. Only support one included type. */
+  includedType?: string | undefined;
   /** Optional. Additional parameters for routing to results. */
   routingParameters?: GoogleMapsPlacesV1RoutingParameters | undefined;
-  /** The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
-  regionCode?: string | undefined;
-  /** Optional. Additional parameters proto for searching along a route. */
-  searchAlongRouteParameters?:
-    | GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters
-    | undefined;
+  /** Optional. A page token, received from a previous TextSearch call. Provide this to retrieve the subsequent page. When paginating, all parameters other than `page_token`, `page_size`, and `max_result_count` provided to TextSearch must match the initial call that provided the page token. Otherwise an INVALID_ARGUMENT error is returned. */
+  pageToken?: string | undefined;
   /** The region to search. This location serves as a bias which means results around given location might be returned. Cannot be set along with location_restriction. */
   locationBias?: GoogleMapsPlacesV1SearchTextRequestLocationBias | undefined;
-  /** Required. The text query for textual search. */
-  textQuery?: string | undefined;
-  /** Used to restrict the search to places that are marked as certain price levels. Users can choose any combinations of price levels. Default to select all price levels. */
-  priceLevels?: GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnumList | undefined;
   /** Used to restrict the search to places that are currently open. The default is false. */
   openNow?: boolean | undefined;
-  /** The region to search. This location serves as a restriction which means results outside given location will not be returned. Cannot be set along with location_bias. */
-  locationRestriction?: GoogleMapsPlacesV1SearchTextRequestLocationRestriction | undefined;
+  /** Place details will be displayed with the preferred language if available. If the language code is unspecified or unrecognized, place details of any language may be returned, with a preference for English if such details exist. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
+  languageCode?: string | undefined;
+  /** Used to set strict type filtering for included_type. If set to true, only results of the same type will be returned. Default to false. */
+  strictTypeFiltering?: boolean | undefined;
   /** How results will be ranked in the response. */
   rankPreference?:
     | GoogleMapsPlacesV1SearchTextRequestRankPreferenceEnum
     | (string & {})
     | undefined;
-  /** Optional. Include pure service area businesses if the field is set to true. Pure service area business is a business that visits or delivers to customers directly but does not serve customers at their business address. For example, businesses like cleaning services or plumbers. Those businesses do not have a physical address or location on Google Maps. Places will not return fields including `location`, `plus_code`, and other location related fields for these businesses. */
-  includePureServiceAreaBusinesses?: boolean | undefined;
-  /** The requested place type. Full list of types supported: https://developers.google.com/maps/documentation/places/web-service/place-types. Only support one included type. */
-  includedType?: string | undefined;
-  /** Optional. If true, include businesses that are not yet open but will open in the future. */
-  includeFutureOpeningBusinesses?: boolean | undefined;
-  /** Optional. The maximum number of results per page that can be returned. If the number of available results is larger than `page_size`, a `next_page_token` is returned which can be passed to `page_token` to get the next page of results in subsequent requests. If 0 or no value is provided, a default of 20 is used. The maximum value is 20; values above 20 will be set to 20. Negative values will return an INVALID_ARGUMENT error. If both `max_result_count` and `page_size` are specified, `max_result_count` will be ignored. */
-  pageSize?: number | undefined;
-  /** Deprecated: Use `page_size` instead. The maximum number of results per page that can be returned. If the number of available results is larger than `max_result_count`, a `next_page_token` is returned which can be passed to `page_token` to get the next page of results in subsequent requests. If 0 or no value is provided, a default of 20 is used. The maximum value is 20; values above 20 will be coerced to 20. Negative values will return an INVALID_ARGUMENT error. If both `max_result_count` and `page_size` are specified, `max_result_count` will be ignored. */
-  maxResultCount?: number | undefined;
-  /** Place details will be displayed with the preferred language if available. If the language code is unspecified or unrecognized, place details of any language may be returned, with a preference for English if such details exist. Current list of supported languages: https://developers.google.com/maps/faq#languagesupport. */
-  languageCode?: string | undefined;
+  /** The region to search. This location serves as a restriction which means results outside given location will not be returned. Cannot be set along with location_bias. */
+  locationRestriction?: GoogleMapsPlacesV1SearchTextRequestLocationRestriction | undefined;
   /** Filter out results whose average user rating is strictly less than this limit. A valid value must be a float between 0 and 5 (inclusively) at a 0.5 cadence i.e. [0, 0.5, 1.0, ... , 5.0] inclusively. The input rating will round up to the nearest 0.5(ceiling). For instance, a rating of 0.6 will eliminate all results with a less than 1.0 rating. */
   minRating?: number | undefined;
-  /** Optional. A page token, received from a previous TextSearch call. Provide this to retrieve the subsequent page. When paginating, all parameters other than `page_token`, `page_size`, and `max_result_count` provided to TextSearch must match the initial call that provided the page token. Otherwise an INVALID_ARGUMENT error is returned. */
-  pageToken?: string | undefined;
-  /** Used to set strict type filtering for included_type. If set to true, only results of the same type will be returned. Default to false. */
-  strictTypeFiltering?: boolean | undefined;
+  /** Optional. The maximum number of results per page that can be returned. If the number of available results is larger than `page_size`, a `next_page_token` is returned which can be passed to `page_token` to get the next page of results in subsequent requests. If 0 or no value is provided, a default of 20 is used. The maximum value is 20; values above 20 will be set to 20. Negative values will return an INVALID_ARGUMENT error. If both `max_result_count` and `page_size` are specified, `max_result_count` will be ignored. */
+  pageSize?: number | undefined;
+  /** Required. The text query for textual search. */
+  textQuery?: string | undefined;
+  /** The Unicode country/region code (CLDR) of the location where the request is coming from. This parameter is used to display the place details, like region-specific place name, if available. The parameter can affect results based on applicable law. For more information, see https://www.unicode.org/cldr/charts/latest/supplemental/territory_language_information.html. Note that 3-digit region codes are not currently supported. */
+  regionCode?: string | undefined;
+  /** Deprecated: Use `page_size` instead. The maximum number of results per page that can be returned. If the number of available results is larger than `max_result_count`, a `next_page_token` is returned which can be passed to `page_token` to get the next page of results in subsequent requests. If 0 or no value is provided, a default of 20 is used. The maximum value is 20; values above 20 will be coerced to 20. Negative values will return an INVALID_ARGUMENT error. If both `max_result_count` and `page_size` are specified, `max_result_count` will be ignored. */
+  maxResultCount?: number | undefined;
+  /** Used to restrict the search to places that are marked as certain price levels. Users can choose any combinations of price levels. Default to select all price levels. */
+  priceLevels?: GoogleMapsPlacesV1SearchTextRequestPriceLevelsItemEnumList | undefined;
+  /** Optional. Additional parameters proto for searching along a route. */
+  searchAlongRouteParameters?:
+    | GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters
+    | undefined;
+  /** Optional. Set the searchable EV options of a place search request. */
+  evOptions?: GoogleMapsPlacesV1SearchTextRequestEVOptions | undefined;
+  /** Optional. If true, include businesses that are not yet open but will open in the future. */
+  includeFutureOpeningBusinesses?: boolean | undefined;
 }
 export interface SearchTextPlacesRequest extends GoogleMapsPlacesV1SearchTextRequest {}
-/** BusinessAvailabilityAttributes justifications. This shows some attributes a business has that could interest an end user. */
-export interface GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification {
-  /** If a place provides delivery. */
-  delivery?: boolean | undefined;
-  /** If a place provides takeout. */
-  takeout?: boolean | undefined;
-  /** If a place provides dine-in. */
-  dineIn?: boolean | undefined;
-}
 /** The range of highlighted text. */
 export interface GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRange {
-  endIndex?: number | undefined;
   startIndex?: number | undefined;
+  endIndex?: number | undefined;
 }
 export type GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRangeList =
   Array<GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRange>;
 /** The text highlighted by the justification. This is a subset of the review itself. The exact word to highlight is marked by the HighlightedTextRange. There could be several words in the text being highlighted. */
 export interface GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedText {
+  text?: string | undefined;
   /** The list of the ranges of the highlighted text. */
   highlightedTextRanges?:
     | GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRangeList
     | undefined;
-  text?: string | undefined;
 }
 /** User review justifications. This highlights a section of the user review that would interest an end user. For instance, if the search query is "firewood pizza", the review justification highlights the text relevant to the search query. */
 export interface GoogleMapsPlacesV1ContextualContentJustificationReviewJustification {
@@ -1264,39 +1259,48 @@ export interface GoogleMapsPlacesV1ContextualContentJustificationReviewJustifica
   /** The review that the highlighted text is generated from. */
   review?: GoogleMapsPlacesV1Review | undefined;
 }
+/** BusinessAvailabilityAttributes justifications. This shows some attributes a business has that could interest an end user. */
+export interface GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification {
+  /** If a place provides delivery. */
+  delivery?: boolean | undefined;
+  /** If a place provides takeout. */
+  takeout?: boolean | undefined;
+  /** If a place provides dine-in. */
+  dineIn?: boolean | undefined;
+}
 /** Justifications for the place. Justifications answers the question of why a place could interest an end user. */
 export interface GoogleMapsPlacesV1ContextualContentJustification {
-  businessAvailabilityAttributesJustification?:
-    | GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification
-    | undefined;
   reviewJustification?:
     | GoogleMapsPlacesV1ContextualContentJustificationReviewJustification
+    | undefined;
+  businessAvailabilityAttributesJustification?:
+    | GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification
     | undefined;
 }
 export type GoogleMapsPlacesV1ContextualContentJustificationList =
   Array<GoogleMapsPlacesV1ContextualContentJustification>;
 /** Content that is contextual to the place query. */
 export interface GoogleMapsPlacesV1ContextualContent {
-  /** List of reviews about this place, contextual to the place query. */
-  reviews?: GoogleMapsPlacesV1ReviewList | undefined;
-  /** Justifications for the place. */
-  justifications?: GoogleMapsPlacesV1ContextualContentJustificationList | undefined;
   /** Information (including references) about photos of this place, contextual to the place query. */
   photos?: GoogleMapsPlacesV1PhotoList | undefined;
+  /** Justifications for the place. */
+  justifications?: GoogleMapsPlacesV1ContextualContentJustificationList | undefined;
+  /** List of reviews about this place, contextual to the place query. */
+  reviews?: GoogleMapsPlacesV1ReviewList | undefined;
 }
 export type GoogleMapsPlacesV1ContextualContentList = Array<GoogleMapsPlacesV1ContextualContent>;
 /** Response proto for SearchText. */
 export interface GoogleMapsPlacesV1SearchTextResponse {
   /** A list of routing summaries where each entry associates to the corresponding place in the same index in the `places` field. If the routing summary is not available for one of the places, it will contain an empty entry. This list will have as many entries as the list of places if requested. */
   routingSummaries?: GoogleMapsPlacesV1RoutingSummaryList | undefined;
-  /** A list of places that meet the user's text search criteria. */
-  places?: GoogleMapsPlacesV1PlaceList | undefined;
   /** A link allows the user to search with the same text query as specified in the request on Google Maps. */
   searchUri?: string | undefined;
   /** Experimental: See https://developers.google.com/maps/documentation/places/web-service/experimental/places-generative for more details. A list of contextual contents where each entry associates to the corresponding place in the same index in the places field. The contents that are relevant to the `text_query` in the request are preferred. If the contextual content is not available for one of the places, it will return non-contextual content. It will be empty only when the content is unavailable for this place. This list will have as many entries as the list of places if requested. */
   contextualContents?: GoogleMapsPlacesV1ContextualContentList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted or empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of places that meet the user's text search criteria. */
+  places?: GoogleMapsPlacesV1PlaceList | undefined;
 }
 export type AutocompletePlacesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Returns predictions for the given input. */
@@ -1324,8 +1328,8 @@ export const getMediaPlacesPhotos: API.OperationMethod<
   GetMediaPlacesPhotosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetMediaPlacesPhotosRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<GoogleMapsPlacesV1PhotoMedia>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetMediaPlacesPhotosRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<GoogleMapsPlacesV1PhotoMedia>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1342,8 +1346,8 @@ export const getPlaces: API.OperationMethod<
   GetPlacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetPlacesRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GoogleMapsPlacesV1Place>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetPlacesRequest>,
+  output: __S(254, __c7, 30) as any as S.Schema<GoogleMapsPlacesV1Place>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1378,8 +1382,8 @@ export const searchTextPlaces: API.OperationMethod<
   SearchTextPlacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(326, __c10, 6) as any as S.Schema<SearchTextPlacesRequest>,
-  output: __S(336, __c10, 16) as any as S.Schema<GoogleMapsPlacesV1SearchTextResponse>,
+  input: __S(325, __c10, 5) as any as S.Schema<SearchTextPlacesRequest>,
+  output: __S(335, __c10, 15) as any as S.Schema<GoogleMapsPlacesV1SearchTextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1394,25 +1398,25 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rectangle: S.optional(__S(33, __c1, 1)),
+          rectangle: S.optional(__S(34, __c1, 2)),
           circle: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locationBias: S.optional(__S(0, __c0, 0)),
-          includedPrimaryTypes: S.optional(__S(34, __c1, 2)),
-          input: S.optional(S.String),
-          includeQueryPredictions: S.optional(S.Boolean),
-          locationRestriction: S.optional(__S(0, __c0, 0)),
-          origin: S.optional(__S(32, __c1, 0)),
-          regionCode: S.optional(S.String),
-          sessionToken: S.optional(S.String),
-          includedRegionCodes: S.optional(__S(34, __c1, 2)),
-          inputOffset: S.optional(S.Number),
           includePureServiceAreaBusinesses: S.optional(S.Boolean),
+          origin: S.optional(__S(32, __c1, 0)),
+          input: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          inputOffset: S.optional(S.Number),
+          includedRegionCodes: S.optional(__S(33, __c1, 1)),
+          locationBias: S.optional(__S(0, __c0, 0)),
+          includedPrimaryTypes: S.optional(__S(33, __c1, 1)),
+          sessionToken: S.optional(S.String),
           languageCode: S.optional(S.String),
+          locationRestriction: S.optional(__S(96, __c3, 0)),
+          includeQueryPredictions: S.optional(S.Boolean),
           includeFutureOpeningBusinesses: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1AutocompletePlacesRequest" });
@@ -1429,8 +1433,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endOffset: S.optional(S.Number),
           startOffset: S.optional(S.Number),
+          endOffset: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange",
@@ -1458,8 +1462,8 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          structuredFormat: S.optional(__S(6, __c0, 6)),
           text: S.optional(__S(5, __c0, 5)),
+          structuredFormat: S.optional(__S(6, __c0, 6)),
         }),
       ).annotate({
         identifier: "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionQueryPrediction",
@@ -1468,11 +1472,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           placeId: S.optional(S.String),
-          types: S.optional(__S(34, __c1, 2)),
+          distanceMeters: S.optional(S.Number),
           place: S.optional(S.String),
           text: S.optional(__S(5, __c0, 5)),
+          types: S.optional(__S(33, __c1, 1)),
           structuredFormat: S.optional(__S(6, __c0, 6)),
-          distanceMeters: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionPlacePrediction",
@@ -1504,14 +1508,14 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "GoogleTypeLatLng" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           high: S.optional(__S(32, __c1, 0)),
           low: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleGeoTypeViewport" });
-    case 2:
-      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -1530,10 +1534,21 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          circle: S.optional(__S(64, __c2, 0)),
+          rectangle: S.optional(__S(34, __c1, 2)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           maxHeightPx: S.optional(S.Number.pipe(T.Query())),
-          maxWidthPx: S.optional(S.Number.pipe(T.Query())),
           skipHttpRedirect: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          maxWidthPx: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://places.googleapis.com/" }),
         ),
@@ -1547,461 +1562,244 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GoogleMapsPlacesV1PhotoMedia" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String.pipe(T.Query())),
+          sessionToken: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          sessionToken: S.optional(S.String.pipe(T.Query())),
+          regionCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://places.googleapis.com/" }),
         ),
       ).annotate({ identifier: "GetPlacesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          photoUri: S.optional(S.String),
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
+          month: S.optional(S.Number),
+          day: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1AuthorAttribution" });
+      ).annotate({ identifier: "GoogleTypeDate" });
     case 1:
-      return S.Array(__S(160, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          authorAttributions: S.optional(__S(161, __c5, 1)),
-          googleMapsUri: S.optional(S.String),
-          name: S.optional(S.String),
-          heightPx: S.optional(S.Number),
-          widthPx: S.optional(S.Number),
-          flagContentUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1Photo" });
-    case 3:
-      return S.Array(__S(162, __c5, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1PlaceSubDestination" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          photoUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1AuthorAttribution" });
+    case 4:
+      return S.Array(__S(195, __c6, 3));
     case 5:
-      return S.Array(__S(164, __c5, 4));
+      return S.suspend(() =>
+        S.Struct({
+          googleMapsUri: S.optional(S.String),
+          heightPx: S.optional(S.Number),
+          name: S.optional(S.String),
+          authorAttributions: S.optional(__S(196, __c6, 4)),
+          flagContentUri: S.optional(S.String),
+          widthPx: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1Photo" });
     case 6:
+      return S.Array(__S(197, __c6, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          wheelchairAccessibleRestroom: S.optional(S.Boolean),
+          wheelchairAccessibleSeating: S.optional(S.Boolean),
+          wheelchairAccessibleParking: S.optional(S.Boolean),
+          wheelchairAccessibleEntrance: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAccessibilityOptions" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          valetParking: S.optional(S.Boolean),
+          freeGarageParking: S.optional(S.Boolean),
+          freeParkingLot: S.optional(S.Boolean),
+          freeStreetParking: S.optional(S.Boolean),
+          paidStreetParking: S.optional(S.Boolean),
+          paidGarageParking: S.optional(S.Boolean),
+          paidParkingLot: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceParkingOptions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          acceptsCashOnly: S.optional(S.Boolean),
+          acceptsNfc: S.optional(S.Boolean),
+          acceptsCreditCards: S.optional(S.Boolean),
+          acceptsDebitCards: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlacePaymentOptions" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          addressLines: S.optional(__S(33, __c1, 1)),
+          administrativeArea: S.optional(S.String),
+          organization: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          revision: S.optional(S.Number),
+          locality: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          sortingCode: S.optional(S.String),
+          sublocality: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          recipients: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "GoogleTypePostalAddress" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
           languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeLocalizedText" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          nameIncluded: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1TransitIcon" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          textColor: S.optional(S.String),
-          icon: S.optional(__S(167, __c5, 7)),
-          url: S.optional(S.String),
-          vehicleIcon: S.optional(__S(167, __c5, 7)),
-          backgroundColor: S.optional(S.String),
-          vehicleType: S.optional(S.String),
-          displayName: S.optional(__S(166, __c5, 6)),
-          shortDisplayName: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1TransitLine" });
-    case 9:
-      return S.Array(__S(168, __c5, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          icon: S.optional(__S(167, __c5, 7)),
-          url: S.optional(S.String),
-          displayName: S.optional(__S(166, __c5, 6)),
-          lines: S.optional(__S(169, __c5, 9)),
-          fareUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1TransitAgency" });
-    case 11:
-      return S.Array(__S(170, __c5, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          platformCode: S.optional(__S(166, __c5, 6)),
-          wheelchairAccessibleEntrance: S.optional(S.Boolean),
-          location: S.optional(__S(32, __c1, 0)),
-          displayName: S.optional(__S(166, __c5, 6)),
-          stopCode: S.optional(__S(166, __c5, 6)),
-          signageText: S.optional(__S(166, __c5, 6)),
+          content: S.optional(__S(203, __c6, 11)),
+          referencedPlaces: S.optional(__S(33, __c1, 1)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1TransitStop" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1ContentBlock" });
     case 13:
-      return S.Array(__S(172, __c5, 12));
+      return S.suspend(() =>
+        S.Struct({
+          disclosureText: S.optional(__S(203, __c6, 11)),
+          overview: S.optional(__S(204, __c6, 12)),
+          flagContentUri: S.optional(S.String),
+          description: S.optional(__S(204, __c6, 12)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceNeighborhoodSummary" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(__S(166, __c5, 6)),
-          agencies: S.optional(__S(171, __c5, 11)),
-          stops: S.optional(__S(173, __c5, 13)),
+          date: S.optional(__S(192, __c6, 0)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1TransitStation" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay" });
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink" });
+      return S.Array(__S(206, __c6, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          aboutLink: S.optional(__S(175, __c5, 15)),
+          date: S.optional(__S(192, __c6, 0)),
+          day: S.optional(S.Number),
+          truncated: S.optional(S.Boolean),
+          hour: S.optional(S.Number),
+          minute: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlertDetails" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          overview: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          details: S.optional(__S(176, __c5, 16)),
+          open: S.optional(__S(208, __c6, 16)),
+          close: S.optional(__S(208, __c6, 16)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlert" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursPeriod" });
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          acceptsNfc: S.optional(S.Boolean),
-          acceptsCreditCards: S.optional(S.Boolean),
-          acceptsCashOnly: S.optional(S.Boolean),
-          acceptsDebitCards: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlacePaymentOptions" });
+      return S.Array(__S(209, __c6, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          directionsUri: S.optional(S.String),
-          photosUri: S.optional(S.String),
-          reviewsUri: S.optional(S.String),
-          writeAReviewUri: S.optional(S.String),
-          placeUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceGoogleMapsLinks" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          paidParkingLot: S.optional(S.Boolean),
-          paidStreetParking: S.optional(S.Boolean),
-          freeParkingLot: S.optional(S.Boolean),
-          freeGarageParking: S.optional(S.Boolean),
-          paidGarageParking: S.optional(S.Boolean),
-          freeStreetParking: S.optional(S.Boolean),
-          valetParking: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceParkingOptions" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          disclosureText: S.optional(__S(166, __c5, 6)),
-          overview: S.optional(__S(166, __c5, 6)),
-          overviewFlagContentUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceGenerativeSummary" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.Number),
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleTypeDate" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.optional(S.String),
-          providerUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAttribution" });
-    case 24:
-      return S.Array(__S(183, __c5, 23));
-    case 25:
-      return S.Array(S.String);
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(185, __c5, 25)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceEntrance" });
-    case 27:
-      return S.Array(__S(186, __c5, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(__S(182, __c5, 22)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay" });
-    case 29:
-      return S.Array(__S(188, __c5, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.Number),
-          hour: S.optional(S.Number),
-          truncated: S.optional(S.Boolean),
-          minute: S.optional(S.Number),
-          date: S.optional(__S(182, __c5, 22)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          open: S.optional(__S(190, __c5, 30)),
-          close: S.optional(__S(190, __c5, 30)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHoursPeriod" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(191, __c5, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          specialDays: S.optional(__S(189, __c5, 29)),
-          openNow: S.optional(S.Boolean),
-          periods: S.optional(__S(192, __c6, 0)),
-          secondaryHoursType: S.optional(S.String),
-          weekdayDescriptions: S.optional(__S(34, __c1, 2)),
           nextCloseTime: S.optional(S.String),
+          specialDays: S.optional(__S(207, __c6, 15)),
+          weekdayDescriptions: S.optional(__S(33, __c1, 1)),
+          periods: S.optional(__S(210, __c6, 18)),
+          secondaryHoursType: S.optional(S.String),
+          openNow: S.optional(S.Boolean),
           nextOpenTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1PlaceOpeningHours" });
-    case 2:
+    case 20:
+      return S.Array(__S(211, __c6, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          globalCode: S.optional(S.String),
-          compoundCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlacePlusCode" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
+          directionsUri: S.optional(S.String),
+          placeUri: S.optional(S.String),
+          writeAReviewUri: S.optional(S.String),
+          photosUri: S.optional(S.String),
           reviewsUri: S.optional(S.String),
-          text: S.optional(__S(166, __c5, 6)),
-          disclosureText: S.optional(__S(166, __c5, 6)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceGoogleMapsLinks" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
           flagContentUri: S.optional(S.String),
+          reviewsUri: S.optional(S.String),
+          disclosureText: S.optional(__S(203, __c6, 11)),
+          text: S.optional(__S(203, __c6, 11)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1PlaceReviewSummary" });
-    case 4:
+    case 23:
       return S.suspend(() =>
         S.Struct({
+          disclosureText: S.optional(__S(203, __c6, 11)),
+          overview: S.optional(__S(203, __c6, 11)),
+          overviewFlagContentUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceGenerativeSummary" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          units: S.optional(S.String),
           currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
-          units: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeMoney" });
-    case 5:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          type: S.optional(S.String),
-          price: S.optional(__S(196, __c6, 4)),
+          startPrice: S.optional(__S(216, __c6, 24)),
+          endPrice: S.optional(__S(216, __c6, 24)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1FuelOptionsFuelPrice" });
-    case 6:
-      return S.Array(__S(197, __c6, 5));
-    case 7:
+      ).annotate({ identifier: "GoogleMapsPlacesV1PriceRange" });
+    case 26:
+      return S.Array(S.String);
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          fuelPrices: S.optional(__S(198, __c6, 6)),
+          tags: S.optional(__S(218, __c6, 26)),
+          location: S.optional(__S(32, __c1, 0)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1FuelOptions" });
-    case 8:
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceEntrance" });
+    case 28:
+      return S.Array(__S(219, __c6, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeTimeZone" });
-    case 9:
-      return S.Array(__S(193, __c6, 1));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          availableCount: S.optional(S.Number),
-          count: S.optional(S.Number),
-          outOfServiceCount: S.optional(S.Number),
-          maxChargeRateKw: S.optional(S.Number),
-          availabilityLastUpdateTime: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation" });
-    case 11:
-      return S.Array(__S(202, __c6, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          connectorAggregation: S.optional(__S(203, __c6, 11)),
-          connectorCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1EVChargeOptions" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(__S(166, __c5, 6)),
-          travelModes: S.optional(__S(185, __c5, 25)),
-          usages: S.optional(__S(185, __c5, 25)),
-          navigationPointToken: S.optional(S.String),
-          location: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceNavigationPoint" });
-    case 14:
-      return S.Array(__S(205, __c6, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          wheelchairAccessibleParking: S.optional(S.Boolean),
-          wheelchairAccessibleSeating: S.optional(S.Boolean),
-          wheelchairAccessibleRestroom: S.optional(S.Boolean),
-          wheelchairAccessibleEntrance: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAccessibilityOptions" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          startPrice: S.optional(__S(196, __c6, 4)),
-          endPrice: S.optional(__S(196, __c6, 4)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PriceRange" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(__S(166, __c5, 6)),
-          containment: S.optional(S.String),
-          name: S.optional(S.String),
-          placeId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptorArea" });
-    case 18:
-      return S.Array(__S(209, __c6, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          spatialRelationship: S.optional(S.String),
-          name: S.optional(S.String),
-          straightLineDistanceMeters: S.optional(S.Number),
-          placeId: S.optional(S.String),
-          types: S.optional(__S(34, __c1, 2)),
-          travelDistanceMeters: S.optional(S.Number),
-          displayName: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptorLandmark" });
-    case 20:
-      return S.Array(__S(211, __c6, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          areas: S.optional(__S(210, __c6, 18)),
-          landmarks: S.optional(__S(212, __c6, 20)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptor" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceContainingPlace" });
-    case 23:
-      return S.Array(__S(214, __c6, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          longText: S.optional(S.String),
-          types: S.optional(__S(34, __c1, 2)),
-          languageCode: S.optional(S.String),
-          shortText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAddressComponent" });
-    case 25:
-      return S.Array(__S(216, __c6, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(__S(166, __c5, 6)),
-          referencedPlaces: S.optional(__S(34, __c1, 2)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1ContentBlock" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          coffee: S.optional(__S(218, __c6, 26)),
-          store: S.optional(__S(218, __c6, 26)),
-          overview: S.optional(__S(218, __c6, 26)),
-          restaurant: S.optional(__S(218, __c6, 26)),
-          disclosureText: S.optional(__S(166, __c5, 6)),
-          flagContentUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceEvChargeAmenitySummary" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          authorAttribution: S.optional(__S(160, __c5, 0)),
-          text: S.optional(__S(166, __c5, 6)),
-          relativePublishTimeDescription: S.optional(S.String),
-          flagContentUri: S.optional(S.String),
-          name: S.optional(S.String),
-          rating: S.optional(S.Number),
-          googleMapsUri: S.optional(S.String),
-          originalText: S.optional(__S(166, __c5, 6)),
-          visitDate: S.optional(__S(182, __c5, 22)),
-          publishTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1Review" });
-    case 29:
-      return S.Array(__S(220, __c6, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          flagContentUri: S.optional(S.String),
-          overview: S.optional(__S(218, __c6, 26)),
-          description: S.optional(__S(218, __c6, 26)),
-          disclosureText: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceNeighborhoodSummary" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          revision: S.optional(S.Number),
-          sortingCode: S.optional(S.String),
-          recipients: S.optional(__S(34, __c1, 2)),
-          organization: S.optional(S.String),
-          addressLines: S.optional(__S(34, __c1, 2)),
+          longText: S.optional(S.String),
           languageCode: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          locality: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          sublocality: S.optional(S.String),
+          types: S.optional(__S(33, __c1, 1)),
+          shortText: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleTypePostalAddress" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAddressComponent" });
+    case 31:
+      return S.Array(__S(222, __c6, 30));
   }
 }
 function __c7(j: number): any {
@@ -2009,86 +1807,290 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          photos: S.optional(__S(163, __c5, 3)),
-          utcOffsetMinutes: S.optional(S.Number),
-          location: S.optional(__S(32, __c1, 0)),
-          userRatingCount: S.optional(S.Number),
-          liveMusic: S.optional(S.Boolean),
-          primaryType: S.optional(S.String),
-          subDestinations: S.optional(__S(165, __c5, 5)),
-          transitStation: S.optional(__S(174, __c5, 14)),
-          consumerAlert: S.optional(__S(177, __c5, 17)),
-          goodForChildren: S.optional(S.Boolean),
-          viewport: S.optional(__S(33, __c1, 1)),
-          dineIn: S.optional(S.Boolean),
-          paymentOptions: S.optional(__S(178, __c5, 18)),
-          googleMapsLinks: S.optional(__S(179, __c5, 19)),
-          parkingOptions: S.optional(__S(180, __c5, 20)),
-          id: S.optional(S.String),
-          servesLunch: S.optional(S.Boolean),
-          menuForChildren: S.optional(S.Boolean),
-          generativeSummary: S.optional(__S(181, __c5, 21)),
-          openingDate: S.optional(__S(182, __c5, 22)),
-          attributions: S.optional(__S(184, __c5, 24)),
-          types: S.optional(__S(34, __c1, 2)),
-          entrances: S.optional(__S(187, __c5, 27)),
-          websiteUri: S.optional(S.String),
-          delivery: S.optional(S.Boolean),
-          shortFormattedAddress: S.optional(S.String),
-          currentOpeningHours: S.optional(__S(193, __c6, 1)),
-          servesCocktails: S.optional(S.Boolean),
-          nationalPhoneNumber: S.optional(S.String),
+          straightLineDistanceMeters: S.optional(S.Number),
+          types: S.optional(__S(33, __c1, 1)),
+          spatialRelationship: S.optional(S.String),
+          travelDistanceMeters: S.optional(S.Number),
           name: S.optional(S.String),
-          plusCode: S.optional(__S(194, __c6, 2)),
-          movedPlaceId: S.optional(S.String),
-          takeout: S.optional(S.Boolean),
-          servesBreakfast: S.optional(S.Boolean),
-          rating: S.optional(S.Number),
+          displayName: S.optional(__S(203, __c6, 11)),
+          placeId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptorLandmark" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          placeId: S.optional(S.String),
+          containment: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(__S(203, __c6, 11)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptorArea" });
+    case 3:
+      return S.Array(__S(226, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          landmarks: S.optional(__S(225, __c7, 1)),
+          areas: S.optional(__S(227, __c7, 3)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1AddressDescriptor" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          visitDate: S.optional(__S(192, __c6, 0)),
+          flagContentUri: S.optional(S.String),
           googleMapsUri: S.optional(S.String),
-          reviewSummary: S.optional(__S(195, __c6, 3)),
-          fuelOptions: S.optional(__S(199, __c6, 7)),
-          timeZone: S.optional(__S(200, __c6, 8)),
-          priceLevel: S.optional(S.String),
-          servesBeer: S.optional(S.Boolean),
-          iconBackgroundColor: S.optional(S.String),
-          servesCoffee: S.optional(S.Boolean),
+          rating: S.optional(S.Number),
+          name: S.optional(S.String),
+          publishTime: S.optional(S.String),
+          relativePublishTimeDescription: S.optional(S.String),
+          authorAttribution: S.optional(__S(195, __c6, 3)),
+          originalText: S.optional(__S(203, __c6, 11)),
+          text: S.optional(__S(203, __c6, 11)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1Review" });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          title: S.optional(S.String),
+          aboutLink: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlertDetails" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(__S(232, __c7, 8)),
+          languageCode: S.optional(S.String),
+          overview: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceConsumerAlert" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          nameIncluded: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1TransitIcon" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          icon: S.optional(__S(234, __c7, 10)),
+          id: S.optional(S.String),
+          url: S.optional(S.String),
+          backgroundColor: S.optional(S.String),
+          displayName: S.optional(__S(203, __c6, 11)),
+          vehicleIcon: S.optional(__S(234, __c7, 10)),
+          shortDisplayName: S.optional(__S(203, __c6, 11)),
+          vehicleType: S.optional(S.String),
+          textColor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1TransitLine" });
+    case 12:
+      return S.Array(__S(235, __c7, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          lines: S.optional(__S(236, __c7, 12)),
+          icon: S.optional(__S(234, __c7, 10)),
+          displayName: S.optional(__S(203, __c6, 11)),
+          fareUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1TransitAgency" });
+    case 14:
+      return S.Array(__S(237, __c7, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          stopCode: S.optional(__S(203, __c6, 11)),
+          id: S.optional(S.String),
+          location: S.optional(__S(32, __c1, 0)),
+          signageText: S.optional(__S(203, __c6, 11)),
+          platformCode: S.optional(__S(203, __c6, 11)),
+          displayName: S.optional(__S(203, __c6, 11)),
+          wheelchairAccessibleEntrance: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1TransitStop" });
+    case 16:
+      return S.Array(__S(239, __c7, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(__S(203, __c6, 11)),
+          agencies: S.optional(__S(238, __c7, 14)),
+          stops: S.optional(__S(240, __c7, 16)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1TransitStation" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          globalCode: S.optional(S.String),
+          compoundCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlacePlusCode" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(__S(203, __c6, 11)),
+          location: S.optional(__S(32, __c1, 0)),
+          navigationPointToken: S.optional(S.String),
+          travelModes: S.optional(__S(218, __c6, 26)),
+          usages: S.optional(__S(218, __c6, 26)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceNavigationPoint" });
+    case 20:
+      return S.Array(__S(243, __c7, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          updateTime: S.optional(S.String),
+          type: S.optional(S.String),
+          price: S.optional(__S(216, __c6, 24)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1FuelOptionsFuelPrice" });
+    case 22:
+      return S.Array(__S(245, __c7, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          fuelPrices: S.optional(__S(246, __c7, 22)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1FuelOptions" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceAttribution" });
+    case 25:
+      return S.Array(__S(248, __c7, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          restaurant: S.optional(__S(204, __c6, 12)),
+          disclosureText: S.optional(__S(203, __c6, 11)),
+          coffee: S.optional(__S(204, __c6, 12)),
+          store: S.optional(__S(204, __c6, 12)),
+          overview: S.optional(__S(204, __c6, 12)),
+          flagContentUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1PlaceEvChargeAmenitySummary" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          type: S.optional(S.String),
+          availabilityLastUpdateTime: S.optional(S.String),
+          maxChargeRateKw: S.optional(S.Number),
+          outOfServiceCount: S.optional(S.Number),
+          availableCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation" });
+    case 28:
+      return S.Array(__S(251, __c7, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          connectorCount: S.optional(S.Number),
+          connectorAggregation: S.optional(__S(252, __c7, 28)),
+        }),
+      ).annotate({ identifier: "GoogleMapsPlacesV1EVChargeOptions" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
           reservable: S.optional(S.Boolean),
-          pureServiceAreaBusiness: S.optional(S.Boolean),
-          formattedAddress: S.optional(S.String),
-          allowsDogs: S.optional(S.Boolean),
-          currentSecondaryOpeningHours: S.optional(__S(201, __c6, 9)),
-          primaryTypeDisplayName: S.optional(__S(166, __c5, 6)),
-          evChargeOptions: S.optional(__S(204, __c6, 12)),
-          navigationPoints: S.optional(__S(206, __c6, 14)),
-          accessibilityOptions: S.optional(__S(207, __c6, 15)),
-          internationalPhoneNumber: S.optional(S.String),
-          priceRange: S.optional(__S(208, __c6, 16)),
-          servesDinner: S.optional(S.Boolean),
-          displayName: S.optional(__S(166, __c5, 6)),
+          delivery: S.optional(S.Boolean),
           servesBrunch: S.optional(S.Boolean),
-          googleMapsTypeLabel: S.optional(__S(166, __c5, 6)),
-          servesVegetarianFood: S.optional(S.Boolean),
-          addressDescriptor: S.optional(__S(213, __c6, 21)),
-          adrFormatAddress: S.optional(S.String),
-          containingPlaces: S.optional(__S(215, __c6, 23)),
-          outdoorSeating: S.optional(S.Boolean),
+          openingDate: S.optional(__S(192, __c6, 0)),
+          subDestinations: S.optional(__S(194, __c6, 2)),
+          photos: S.optional(__S(198, __c6, 6)),
           iconMaskBaseUri: S.optional(S.String),
-          regularSecondaryOpeningHours: S.optional(__S(201, __c6, 9)),
-          regularOpeningHours: S.optional(__S(193, __c6, 1)),
-          goodForWatchingSports: S.optional(S.Boolean),
-          addressComponents: S.optional(__S(217, __c6, 25)),
-          businessStatus: S.optional(S.String),
-          evChargeAmenitySummary: S.optional(__S(219, __c6, 27)),
-          restroom: S.optional(S.Boolean),
-          servesWine: S.optional(S.Boolean),
-          goodForGroups: S.optional(S.Boolean),
-          reviews: S.optional(__S(221, __c6, 29)),
           curbsidePickup: S.optional(S.Boolean),
-          editorialSummary: S.optional(__S(166, __c5, 6)),
-          neighborhoodSummary: S.optional(__S(222, __c6, 30)),
-          movedPlace: S.optional(S.String),
+          accessibilityOptions: S.optional(__S(199, __c6, 7)),
+          viewport: S.optional(__S(34, __c1, 2)),
+          name: S.optional(S.String),
+          parkingOptions: S.optional(__S(200, __c6, 8)),
+          paymentOptions: S.optional(__S(201, __c6, 9)),
+          postalAddress: S.optional(__S(202, __c6, 10)),
+          menuForChildren: S.optional(S.Boolean),
+          neighborhoodSummary: S.optional(__S(205, __c6, 13)),
+          regularSecondaryOpeningHours: S.optional(__S(212, __c6, 20)),
+          googleMapsLinks: S.optional(__S(213, __c6, 21)),
+          reviewSummary: S.optional(__S(214, __c6, 22)),
+          servesLunch: S.optional(S.Boolean),
+          takeout: S.optional(S.Boolean),
+          generativeSummary: S.optional(__S(215, __c6, 23)),
+          servesWine: S.optional(S.Boolean),
+          priceRange: S.optional(__S(217, __c6, 25)),
+          primaryType: S.optional(S.String),
+          entrances: S.optional(__S(220, __c6, 28)),
+          primaryTypeDisplayName: S.optional(__S(203, __c6, 11)),
+          timeZone: S.optional(__S(221, __c6, 29)),
+          adrFormatAddress: S.optional(S.String),
+          id: S.optional(S.String),
+          goodForWatchingSports: S.optional(S.Boolean),
+          liveMusic: S.optional(S.Boolean),
           servesDessert: S.optional(S.Boolean),
-          postalAddress: S.optional(__S(223, __c6, 31)),
+          rating: S.optional(S.Number),
+          restroom: S.optional(S.Boolean),
+          movedPlace: S.optional(S.String),
+          nationalPhoneNumber: S.optional(S.String),
+          servesCoffee: S.optional(S.Boolean),
+          shortFormattedAddress: S.optional(S.String),
+          currentOpeningHours: S.optional(__S(211, __c6, 19)),
+          priceLevel: S.optional(S.String),
+          goodForChildren: S.optional(S.Boolean),
+          containingPlaces: S.optional(__S(194, __c6, 2)),
+          servesCocktails: S.optional(S.Boolean),
+          addressComponents: S.optional(__S(223, __c6, 31)),
+          pureServiceAreaBusiness: S.optional(S.Boolean),
+          servesDinner: S.optional(S.Boolean),
+          currentSecondaryOpeningHours: S.optional(__S(212, __c6, 20)),
+          userRatingCount: S.optional(S.Number),
+          servesBeer: S.optional(S.Boolean),
+          addressDescriptor: S.optional(__S(228, __c7, 4)),
+          servesVegetarianFood: S.optional(S.Boolean),
+          utcOffsetMinutes: S.optional(S.Number),
+          internationalPhoneNumber: S.optional(S.String),
+          iconBackgroundColor: S.optional(S.String),
+          servesBreakfast: S.optional(S.Boolean),
+          outdoorSeating: S.optional(S.Boolean),
+          reviews: S.optional(__S(230, __c7, 6)),
+          googleMapsUri: S.optional(S.String),
+          types: S.optional(__S(33, __c1, 1)),
+          editorialSummary: S.optional(__S(203, __c6, 11)),
+          consumerAlert: S.optional(__S(233, __c7, 9)),
+          transitStation: S.optional(__S(241, __c7, 17)),
+          googleMapsTypeLabel: S.optional(__S(203, __c6, 11)),
+          movedPlaceId: S.optional(S.String),
+          plusCode: S.optional(__S(242, __c7, 18)),
+          location: S.optional(__S(32, __c1, 0)),
+          navigationPoints: S.optional(__S(244, __c7, 20)),
+          formattedAddress: S.optional(S.String),
+          goodForGroups: S.optional(S.Boolean),
+          allowsDogs: S.optional(S.Boolean),
+          regularOpeningHours: S.optional(__S(211, __c6, 19)),
+          businessStatus: S.optional(S.String),
+          displayName: S.optional(__S(203, __c6, 11)),
+          fuelOptions: S.optional(__S(247, __c7, 23)),
+          attributions: S.optional(__S(249, __c7, 25)),
+          dineIn: S.optional(S.Boolean),
+          evChargeAmenitySummary: S.optional(__S(250, __c7, 26)),
+          websiteUri: S.optional(S.String),
+          evChargeOptions: S.optional(__S(253, __c7, 29)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1Place" });
   }
@@ -2104,17 +2106,17 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routingParameters: S.optional(__S(289, __c9, 1)),
-          excludedPrimaryTypes: S.optional(__S(34, __c1, 2)),
+          excludedTypes: S.optional(__S(33, __c1, 1)),
           includeFutureOpeningBusinesses: S.optional(S.Boolean),
-          locationRestriction: S.optional(__S(256, __c8, 0)),
-          rankPreference: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          includedTypes: S.optional(__S(34, __c1, 2)),
-          languageCode: S.optional(S.String),
-          includedPrimaryTypes: S.optional(__S(34, __c1, 2)),
           maxResultCount: S.optional(S.Number),
-          excludedTypes: S.optional(__S(34, __c1, 2)),
+          languageCode: S.optional(S.String),
+          locationRestriction: S.optional(__S(256, __c8, 0)),
+          includedPrimaryTypes: S.optional(__S(33, __c1, 1)),
+          excludedPrimaryTypes: S.optional(__S(33, __c1, 1)),
+          regionCode: S.optional(S.String),
+          includedTypes: S.optional(__S(33, __c1, 1)),
+          routingParameters: S.optional(__S(289, __c9, 1)),
+          rankPreference: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1SearchNearbyRequest" });
     case 2:
@@ -2143,21 +2145,21 @@ function __c9(j: number): any {
         S.Struct({
           avoidHighways: S.optional(S.Boolean),
           avoidTolls: S.optional(S.Boolean),
-          avoidIndoor: S.optional(S.Boolean),
           avoidFerries: S.optional(S.Boolean),
+          avoidIndoor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1RouteModifiers" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routeModifiers: S.optional(__S(288, __c9, 0)),
-          routingPreference: S.optional(S.String),
           travelMode: S.optional(S.String),
           origin: S.optional(__S(32, __c1, 0)),
+          routingPreference: S.optional(S.String),
+          routeModifiers: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1RoutingParameters" });
     case 2:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(254, __c7, 30));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2170,8 +2172,8 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          directionsUri: S.optional(S.String),
           legs: S.optional(__S(292, __c9, 4)),
+          directionsUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1RoutingSummary" });
     case 6:
@@ -2183,10 +2185,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectorTypes: S.optional(__S(185, __c5, 25)),
-          minimumChargingRateKw: S.optional(S.Number),
+          rectangle: S.optional(__S(34, __c1, 2)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequestEVOptions" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequestLocationRestriction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2202,43 +2203,37 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          circle: S.optional(__S(64, __c2, 0)),
-          rectangle: S.optional(__S(33, __c1, 1)),
+          minimumChargingRateKw: S.optional(S.Number),
+          connectorTypes: S.optional(__S(218, __c6, 26)),
         }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequestLocationBias" });
+      ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequestEVOptions" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rectangle: S.optional(__S(33, __c1, 1)),
-        }),
-      ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequestLocationRestriction" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          evOptions: S.optional(__S(320, __c10, 0)),
-          routingParameters: S.optional(__S(289, __c9, 1)),
-          regionCode: S.optional(S.String),
-          searchAlongRouteParameters: S.optional(__S(322, __c10, 2)),
-          locationBias: S.optional(__S(323, __c10, 3)),
-          textQuery: S.optional(S.String),
-          priceLevels: S.optional(__S(185, __c5, 25)),
-          openNow: S.optional(S.Boolean),
-          locationRestriction: S.optional(__S(324, __c10, 4)),
-          rankPreference: S.optional(S.String),
           includePureServiceAreaBusinesses: S.optional(S.Boolean),
           includedType: S.optional(S.String),
-          includeFutureOpeningBusinesses: S.optional(S.Boolean),
-          pageSize: S.optional(S.Number),
-          maxResultCount: S.optional(S.Number),
-          languageCode: S.optional(S.String),
-          minRating: S.optional(S.Number),
+          routingParameters: S.optional(__S(289, __c9, 1)),
           pageToken: S.optional(S.String),
+          locationBias: S.optional(__S(96, __c3, 0)),
+          openNow: S.optional(S.Boolean),
+          languageCode: S.optional(S.String),
           strictTypeFiltering: S.optional(S.Boolean),
+          rankPreference: S.optional(S.String),
+          locationRestriction: S.optional(__S(320, __c10, 0)),
+          minRating: S.optional(S.Number),
+          pageSize: S.optional(S.Number),
+          textQuery: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          maxResultCount: S.optional(S.Number),
+          priceLevels: S.optional(__S(218, __c6, 26)),
+          searchAlongRouteParameters: S.optional(__S(322, __c10, 2)),
+          evOptions: S.optional(__S(323, __c10, 3)),
+          includeFutureOpeningBusinesses: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextRequest" });
-    case 6:
+    case 5:
       return S.suspend(() =>
-        S.Extend(__S(325, __c10, 5), S.Struct({})).pipe(
+        S.Extend(__S(324, __c10, 4), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/places:searchText",
@@ -2246,7 +2241,38 @@ function __c10(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchTextPlacesRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          startIndex: S.optional(S.Number),
+          endIndex: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRange",
+      });
     case 7:
+      return S.Array(__S(326, __c10, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          highlightedTextRanges: S.optional(__S(327, __c10, 7)),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedText",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          highlightedText: S.optional(__S(328, __c10, 8)),
+          review: S.optional(__S(229, __c7, 5)),
+        }),
+      ).annotate({
+        identifier: "GoogleMapsPlacesV1ContextualContentJustificationReviewJustification",
+      });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           delivery: S.optional(S.Boolean),
@@ -2257,64 +2283,33 @@ function __c10(j: number): any {
         identifier:
           "GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttributesJustification",
       });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          endIndex: S.optional(S.Number),
-          startIndex: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedTextHighlightedTextRange",
-      });
-    case 9:
-      return S.Array(__S(328, __c10, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          highlightedTextRanges: S.optional(__S(329, __c10, 9)),
-          text: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlightedText",
-      });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          highlightedText: S.optional(__S(330, __c10, 10)),
-          review: S.optional(__S(220, __c6, 28)),
-        }),
-      ).annotate({
-        identifier: "GoogleMapsPlacesV1ContextualContentJustificationReviewJustification",
-      });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          businessAvailabilityAttributesJustification: S.optional(__S(327, __c10, 7)),
-          reviewJustification: S.optional(__S(331, __c10, 11)),
+          reviewJustification: S.optional(__S(329, __c10, 9)),
+          businessAvailabilityAttributesJustification: S.optional(__S(330, __c10, 10)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1ContextualContentJustification" });
+    case 12:
+      return S.Array(__S(331, __c10, 11));
     case 13:
-      return S.Array(__S(332, __c10, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          reviews: S.optional(__S(221, __c6, 29)),
-          justifications: S.optional(__S(333, __c10, 13)),
-          photos: S.optional(__S(163, __c5, 3)),
+          photos: S.optional(__S(198, __c6, 6)),
+          justifications: S.optional(__S(332, __c10, 12)),
+          reviews: S.optional(__S(230, __c7, 6)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1ContextualContent" });
+    case 14:
+      return S.Array(__S(333, __c10, 13));
     case 15:
-      return S.Array(__S(334, __c10, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
           routingSummaries: S.optional(__S(294, __c9, 6)),
-          places: S.optional(__S(290, __c9, 2)),
           searchUri: S.optional(S.String),
-          contextualContents: S.optional(__S(335, __c10, 15)),
+          contextualContents: S.optional(__S(334, __c10, 14)),
           nextPageToken: S.optional(S.String),
+          places: S.optional(__S(290, __c9, 2)),
         }),
       ).annotate({ identifier: "GoogleMapsPlacesV1SearchTextResponse" });
   }

@@ -89,42 +89,42 @@ export interface AccessEnvironmentInfoProjectsLocationsBatchesSparkApplicationsR
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
+export type StringMap = { [key: string]: string | undefined };
 export interface SparkRuntimeInfo {
   scalaVersion?: string | undefined;
   javaHome?: string | undefined;
   javaVersion?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+/** Resources used per task created by the application. */
+export interface TaskResourceRequest {
+  amount?: number | undefined;
+  resourceName?: string | undefined;
+}
+export type TaskResourceRequestMap = { [key: string]: TaskResourceRequest | undefined };
 /** Resources used per executor used by the application. */
 export interface ExecutorResourceRequest {
   resourceName?: string | undefined;
-  amount?: string | undefined;
   discoveryScript?: string | undefined;
+  amount?: string | undefined;
   vendor?: string | undefined;
 }
 export type ExecutorResourceRequestMap = { [key: string]: ExecutorResourceRequest | undefined };
-/** Resources used per task created by the application. */
-export interface TaskResourceRequest {
-  resourceName?: string | undefined;
-  amount?: number | undefined;
-}
-export type TaskResourceRequestMap = { [key: string]: TaskResourceRequest | undefined };
 /** Resource profile that contains information about all the resources required by executors and tasks. */
 export interface ResourceProfileInfo {
   resourceProfileId?: number | undefined;
-  executorResources?: ExecutorResourceRequestMap | undefined;
   taskResources?: TaskResourceRequestMap | undefined;
+  executorResources?: ExecutorResourceRequestMap | undefined;
 }
 export type ResourceProfileInfoList = Array<ResourceProfileInfo>;
 /** Details about the Environment that the application is running in. */
 export interface ApplicationEnvironmentInfo {
-  runtime?: SparkRuntimeInfo | undefined;
-  sparkProperties?: StringMap | undefined;
   hadoopProperties?: StringMap | undefined;
+  runtime?: SparkRuntimeInfo | undefined;
+  resourceProfiles?: ResourceProfileInfoList | undefined;
+  sparkProperties?: StringMap | undefined;
+  metricsProperties?: StringMap | undefined;
   systemProperties?: StringMap | undefined;
   classpathEntries?: StringMap | undefined;
-  resourceProfiles?: ResourceProfileInfoList | undefined;
-  metricsProperties?: StringMap | undefined;
 }
 /** Environment details of a Saprk Application. */
 export interface AccessSparkApplicationEnvironmentInfoResponse {
@@ -143,46 +143,46 @@ export interface AccessSessionSparkApplicationEnvironmentInfoResponse {
   applicationEnvironmentInfo?: ApplicationEnvironmentInfo | undefined;
 }
 export interface AccessJobProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
-  /** Required. Job ID to fetch data for. */
-  jobId?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
+  /** Required. Job ID to fetch data for. */
+  jobId?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
-export type IntegerMap = { [key: string]: number | undefined };
-export type StringList = Array<string>;
-export type IntegerList = Array<number>;
 export type JobDataStatusEnum =
   | "JOB_EXECUTION_STATUS_UNSPECIFIED"
   | "JOB_EXECUTION_STATUS_RUNNING"
   | "JOB_EXECUTION_STATUS_SUCCEEDED"
   | "JOB_EXECUTION_STATUS_FAILED"
   | "JOB_EXECUTION_STATUS_UNKNOWN";
+export type StringList = Array<string>;
+export type IntegerList = Array<number>;
+export type IntegerMap = { [key: string]: number | undefined };
 /** Data corresponding to a spark job. */
 export interface JobData {
-  killTasksSummary?: IntegerMap | undefined;
-  numKilledTasks?: number | undefined;
-  numCompletedStages?: number | undefined;
-  numTasks?: number | undefined;
-  numSkippedTasks?: number | undefined;
-  stageIds?: StringList | undefined;
-  description?: string | undefined;
-  numActiveTasks?: number | undefined;
+  status?: JobDataStatusEnum | (string & {}) | undefined;
   name?: string | undefined;
-  submissionTime?: string | undefined;
-  numFailedTasks?: number | undefined;
+  numCompletedTasks?: number | undefined;
   jobGroup?: string | undefined;
-  numActiveStages?: number | undefined;
+  numActiveTasks?: number | undefined;
+  numCompletedStages?: number | undefined;
+  stageIds?: StringList | undefined;
   numSkippedStages?: number | undefined;
-  numCompletedIndices?: number | undefined;
-  numFailedStages?: number | undefined;
-  completionTime?: string | undefined;
   jobId?: string | undefined;
   skippedStages?: IntegerList | undefined;
+  numKilledTasks?: number | undefined;
+  completionTime?: string | undefined;
+  numFailedTasks?: number | undefined;
+  numSkippedTasks?: number | undefined;
+  submissionTime?: string | undefined;
+  numTasks?: number | undefined;
+  numFailedStages?: number | undefined;
   sqlExecutionId?: string | undefined;
-  numCompletedTasks?: number | undefined;
-  status?: JobDataStatusEnum | (string & {}) | undefined;
+  killTasksSummary?: IntegerMap | undefined;
+  numCompletedIndices?: number | undefined;
+  numActiveStages?: number | undefined;
+  description?: string | undefined;
 }
 /** Details of a particular job associated with Spark Application */
 export interface AccessSparkApplicationJobResponse {
@@ -217,10 +217,10 @@ export interface BuildInfo {
 }
 export type BuildInfoList = Array<BuildInfo>;
 export interface NativeBuildInfoUiData {
-  /** Optional. Build class of Native. */
-  buildClass?: string | undefined;
   /** Optional. Build related details. */
   buildInfo?: BuildInfoList | undefined;
+  /** Optional. Build class of Native. */
+  buildClass?: string | undefined;
 }
 /** Details of Native Build Info for a Spark Application */
 export interface AccessSparkApplicationNativeBuildInfoResponse {
@@ -228,10 +228,10 @@ export interface AccessSparkApplicationNativeBuildInfoResponse {
   buildInfo?: NativeBuildInfoUiData | undefined;
 }
 export interface AccessNativeBuildInfoProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Details of a native build info for a Spark Application */
 export interface AccessSessionSparkApplicationNativeBuildInfoResponse {
@@ -239,35 +239,35 @@ export interface AccessSessionSparkApplicationNativeBuildInfoResponse {
   executionData?: NativeBuildInfoUiData | undefined;
 }
 export interface AccessNativeSqlQueryProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. Execution ID */
-  executionId?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
+  /** Required. Execution ID */
+  executionId?: string | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
 /** Native SQL Execution Data */
 export interface FallbackReason {
-  /** Optional. Fallback to Spark reason. */
-  fallbackReason?: string | undefined;
   /** Optional. Fallback node information. */
   fallbackNode?: string | undefined;
+  /** Optional. Fallback to Spark reason. */
+  fallbackReason?: string | undefined;
 }
 export type FallbackReasonList = Array<FallbackReason>;
 /** Native SQL Execution Data */
 export interface NativeSqlExecutionUiData {
+  /** Optional. Description of the execution. */
+  description?: string | undefined;
+  /** Optional. Description of the fallback. */
+  fallbackDescription?: string | undefined;
   /** Optional. Number of nodes fallen back to Spark. */
   numFallbackNodes?: number | undefined;
   /** Optional. Fallback node to reason. */
   fallbackNodeToReason?: FallbackReasonList | undefined;
-  /** Required. Execution ID of the Native SQL Execution. */
-  executionId?: string | undefined;
-  /** Optional. Description of the fallback. */
-  fallbackDescription?: string | undefined;
   /** Optional. Number of nodes in Native. */
   numNativeNodes?: number | undefined;
-  /** Optional. Description of the execution. */
-  description?: string | undefined;
+  /** Required. Execution ID of the Native SQL Execution. */
+  executionId?: string | undefined;
 }
 /** Details of a query for a Spark Application */
 export interface AccessSparkApplicationNativeSqlQueryResponse {
@@ -275,12 +275,12 @@ export interface AccessSparkApplicationNativeSqlQueryResponse {
   executionData?: NativeSqlExecutionUiData | undefined;
 }
 export interface AccessNativeSqlQueryProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Execution ID */
   executionId?: string | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Details of a native query for a Spark Application */
 export interface AccessSessionSparkApplicationNativeSqlQueryResponse {
@@ -302,16 +302,16 @@ export type ApplicationInfoApplicationContextIngestionStatusEnum =
   | "APPLICATION_CONTEXT_INGESTION_STATUS_COMPLETED";
 /** Specific attempt of an application. */
 export interface ApplicationAttemptInfo {
-  endTime?: string | undefined;
+  startTime?: string | undefined;
+  lastUpdated?: string | undefined;
   /** Output only. The event log path for the application attempt. */
   eventLogPath?: string | undefined;
-  completed?: boolean | undefined;
-  durationMillis?: string | undefined;
-  lastUpdated?: string | undefined;
-  startTime?: string | undefined;
-  appSparkVersion?: string | undefined;
   attemptId?: string | undefined;
   sparkUser?: string | undefined;
+  endTime?: string | undefined;
+  durationMillis?: string | undefined;
+  appSparkVersion?: string | undefined;
+  completed?: boolean | undefined;
 }
 export type ApplicationAttemptInfoList = Array<ApplicationAttemptInfo>;
 /** High level information corresponding to an application. */
@@ -321,13 +321,13 @@ export interface ApplicationInfo {
     | ApplicationInfoApplicationContextIngestionStatusEnum
     | (string & {})
     | undefined;
-  coresPerExecutor?: number | undefined;
-  attempts?: ApplicationAttemptInfoList | undefined;
-  applicationId?: string | undefined;
-  coresGranted?: number | undefined;
-  memoryPerExecutorMb?: number | undefined;
-  name?: string | undefined;
   maxCores?: number | undefined;
+  attempts?: ApplicationAttemptInfoList | undefined;
+  memoryPerExecutorMb?: number | undefined;
+  coresGranted?: number | undefined;
+  applicationId?: string | undefined;
+  coresPerExecutor?: number | undefined;
+  name?: string | undefined;
 }
 /** A summary of Spark Application */
 export interface AccessSparkApplicationResponse {
@@ -348,36 +348,36 @@ export interface AccessSessionSparkApplicationResponse {
 export interface AccessSqlPlanProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Execution ID */
   executionId?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Metrics related to SQL execution. */
 export interface SqlPlanMetric {
-  name?: string | undefined;
   accumulatorId?: string | undefined;
+  name?: string | undefined;
   metricType?: string | undefined;
 }
 export type SqlPlanMetricList = Array<SqlPlanMetric>;
 /** Represents a tree of spark plan. */
 export interface SparkPlanGraphCluster {
+  sparkPlanGraphClusterId?: string | undefined;
+  metrics?: SqlPlanMetricList | undefined;
+  desc?: string | undefined;
   /** Optional. Additional metadata for the spark plan graph cluster. */
   metadata?: StringMap | undefined;
   nodes?: SparkPlanGraphNodeWrapperList | undefined;
-  metrics?: SqlPlanMetricList | undefined;
-  sparkPlanGraphClusterId?: string | undefined;
   name?: string | undefined;
-  desc?: string | undefined;
 }
 /** Represents a node in the spark plan tree. */
 export interface SparkPlanGraphNode {
+  name?: string | undefined;
+  metrics?: SqlPlanMetricList | undefined;
   /** Optional. Additional metadata for the spark plan graph cluster. */
   metadata?: StringMap | undefined;
-  name?: string | undefined;
-  desc?: string | undefined;
   sparkPlanGraphNodeId?: string | undefined;
-  metrics?: SqlPlanMetricList | undefined;
+  desc?: string | undefined;
 }
 /** Wrapper user to represent either a node or a cluster. */
 export interface SparkPlanGraphNodeWrapper {
@@ -387,8 +387,8 @@ export interface SparkPlanGraphNodeWrapper {
 export type SparkPlanGraphNodeWrapperList = Array<SparkPlanGraphNodeWrapper>;
 /** Represents a directed edge in the spark plan tree from child to parent. */
 export interface SparkPlanGraphEdge {
-  toId?: string | undefined;
   fromId?: string | undefined;
+  toId?: string | undefined;
 }
 export type SparkPlanGraphEdgeList = Array<SparkPlanGraphEdge>;
 /** A graph used for storing information of an executionPlan of DataFrame. */
@@ -403,12 +403,12 @@ export interface AccessSparkApplicationSqlSparkPlanGraphResponse {
   sparkPlanGraph?: SparkPlanGraph | undefined;
 }
 export interface AccessSqlPlanProjectsLocationsSessionsSparkApplicationsRequest {
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Required. Execution ID */
   executionId?: string | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
 }
 /** SparkPlanGraph for a Spark Application execution limited to maximum 10000 clusters. */
 export interface AccessSessionSparkApplicationSqlSparkPlanGraphResponse {
@@ -416,16 +416,16 @@ export interface AccessSessionSparkApplicationSqlSparkPlanGraphResponse {
   sparkPlanGraph?: SparkPlanGraph | undefined;
 }
 export interface AccessSqlQueryProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
   /** Optional. Enables/ disables physical plan description on demand */
   planDescription?: boolean | undefined;
-  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
-  details?: boolean | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Execution ID */
   executionId?: string | undefined;
+  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
+  details?: boolean | undefined;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
 }
 export type SqlExecutionUiDataJobsValueEnum =
   | "JOB_EXECUTION_STATUS_UNSPECIFIED"
@@ -438,20 +438,20 @@ export type SqlExecutionUiDataJobsValueEnumMap = {
 };
 /** SQL Execution Data */
 export interface SqlExecutionUiData {
-  details?: string | undefined;
-  description?: string | undefined;
-  physicalPlanDescription?: string | undefined;
-  metrics?: SqlPlanMetricList | undefined;
-  metricValues?: StringMap | undefined;
-  executionId?: string | undefined;
-  stages?: StringList | undefined;
-  completionTime?: string | undefined;
-  metricValuesIsNull?: boolean | undefined;
-  rootExecutionId?: string | undefined;
   submissionTime?: string | undefined;
-  jobs?: SqlExecutionUiDataJobsValueEnumMap | undefined;
-  errorMessage?: string | undefined;
+  completionTime?: string | undefined;
   modifiedConfigs?: StringMap | undefined;
+  jobs?: SqlExecutionUiDataJobsValueEnumMap | undefined;
+  metricValues?: StringMap | undefined;
+  details?: string | undefined;
+  physicalPlanDescription?: string | undefined;
+  metricValuesIsNull?: boolean | undefined;
+  description?: string | undefined;
+  stages?: StringList | undefined;
+  executionId?: string | undefined;
+  metrics?: SqlPlanMetricList | undefined;
+  errorMessage?: string | undefined;
+  rootExecutionId?: string | undefined;
 }
 /** Details of a query for a Spark Application */
 export interface AccessSparkApplicationSqlQueryResponse {
@@ -459,16 +459,16 @@ export interface AccessSparkApplicationSqlQueryResponse {
   executionData?: SqlExecutionUiData | undefined;
 }
 export interface AccessSqlQueryProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
-  details?: boolean | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Execution ID */
   executionId?: string | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. Enables/ disables physical plan description on demand */
   planDescription?: boolean | undefined;
+  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
+  details?: boolean | undefined;
 }
 /** Details of a query for a Spark Application */
 export interface AccessSessionSparkApplicationSqlQueryResponse {
@@ -476,219 +476,17 @@ export interface AccessSessionSparkApplicationSqlQueryResponse {
   executionData?: SqlExecutionUiData | undefined;
 }
 export interface AccessStageAttemptProjectsLocationsBatchesSparkApplicationsRequest {
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
   summaryMetricsMask?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Stage ID */
   stageId?: string | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
 }
-/** Details of the speculation task when speculative execution is enabled. */
-export interface SpeculationStageSummary {
-  numTasks?: number | undefined;
-  numFailedTasks?: number | undefined;
-  numKilledTasks?: number | undefined;
-  numActiveTasks?: number | undefined;
-  stageId?: string | undefined;
-  stageAttemptId?: number | undefined;
-  numCompletedTasks?: number | undefined;
-}
-export interface AccumulableInfo {
-  value?: string | undefined;
-  update?: string | undefined;
-  name?: string | undefined;
-  accumullableInfoId?: string | undefined;
-}
-export type AccumulableInfoList = Array<AccumulableInfo>;
-export interface ExecutorMetrics {
-  metrics?: StringMap | undefined;
-}
-/** Metrics about the output written by the stage. */
-export interface StageOutputMetrics {
-  bytesWritten?: string | undefined;
-  recordsWritten?: string | undefined;
-}
-/** Shuffle data written for the stage. */
-export interface StageShuffleWriteMetrics {
-  bytesWritten?: string | undefined;
-  writeTimeNanos?: string | undefined;
-  recordsWritten?: string | undefined;
-}
-/** Metrics about the input read by the stage. */
-export interface StageInputMetrics {
-  recordsRead?: string | undefined;
-  bytesRead?: string | undefined;
-}
-export interface StageShufflePushReadMetrics {
-  remoteMergedReqsDuration?: string | undefined;
-  corruptMergedBlockChunks?: string | undefined;
-  localMergedChunksFetched?: string | undefined;
-  localMergedBytesRead?: string | undefined;
-  remoteMergedBlocksFetched?: string | undefined;
-  remoteMergedBytesRead?: string | undefined;
-  localMergedBlocksFetched?: string | undefined;
-  remoteMergedChunksFetched?: string | undefined;
-  mergedFetchFallbackCount?: string | undefined;
-}
-/** Shuffle data read for the stage. */
-export interface StageShuffleReadMetrics {
-  remoteBlocksFetched?: string | undefined;
-  recordsRead?: string | undefined;
-  stageShufflePushReadMetrics?: StageShufflePushReadMetrics | undefined;
-  remoteBytesReadToDisk?: string | undefined;
-  localBlocksFetched?: string | undefined;
-  remoteReqsDuration?: string | undefined;
-  remoteBytesRead?: string | undefined;
-  fetchWaitTimeMillis?: string | undefined;
-  bytesRead?: string | undefined;
-  localBytesRead?: string | undefined;
-}
-/** Stage Level Aggregated Metrics */
-export interface StageMetrics {
-  stageOutputMetrics?: StageOutputMetrics | undefined;
-  memoryBytesSpilled?: string | undefined;
-  resultSize?: string | undefined;
-  stageShuffleWriteMetrics?: StageShuffleWriteMetrics | undefined;
-  executorRunTimeMillis?: string | undefined;
-  stageInputMetrics?: StageInputMetrics | undefined;
-  diskBytesSpilled?: string | undefined;
-  peakExecutionMemoryBytes?: string | undefined;
-  executorCpuTimeNanos?: string | undefined;
-  executorDeserializeTimeMillis?: string | undefined;
-  jvmGcTimeMillis?: string | undefined;
-  stageShuffleReadMetrics?: StageShuffleReadMetrics | undefined;
-  resultSerializationTimeMillis?: string | undefined;
-  executorDeserializeCpuTimeNanos?: string | undefined;
-}
-/** Executor resources consumed by a stage. */
-export interface ExecutorStageSummary {
-  inputRecords?: string | undefined;
-  shuffleWrite?: string | undefined;
-  shuffleWriteRecords?: string | undefined;
-  taskTimeMillis?: string | undefined;
-  diskBytesSpilled?: string | undefined;
-  executorId?: string | undefined;
-  shuffleRead?: string | undefined;
-  stageAttemptId?: number | undefined;
-  inputBytes?: string | undefined;
-  isExcludedForStage?: boolean | undefined;
-  outputRecords?: string | undefined;
-  killedTasks?: number | undefined;
-  succeededTasks?: number | undefined;
-  peakMemoryMetrics?: ExecutorMetrics | undefined;
-  memoryBytesSpilled?: string | undefined;
-  stageId?: string | undefined;
-  outputBytes?: string | undefined;
-  shuffleReadRecords?: string | undefined;
-  failedTasks?: number | undefined;
-}
-export type ExecutorStageSummaryMap = { [key: string]: ExecutorStageSummary | undefined };
-export type DoubleList = Array<number>;
-export type ExecutorMetricsList = Array<ExecutorMetrics>;
-export interface ExecutorPeakMetricsDistributions {
-  executorMetrics?: ExecutorMetricsList | undefined;
-  quantiles?: DoubleList | undefined;
-}
-export interface ExecutorMetricsDistributions {
-  failedTasks?: DoubleList | undefined;
-  quantiles?: DoubleList | undefined;
-  outputRecords?: DoubleList | undefined;
-  inputBytes?: DoubleList | undefined;
-  outputBytes?: DoubleList | undefined;
-  diskBytesSpilled?: DoubleList | undefined;
-  succeededTasks?: DoubleList | undefined;
-  inputRecords?: DoubleList | undefined;
-  shuffleWrite?: DoubleList | undefined;
-  killedTasks?: DoubleList | undefined;
-  shuffleRead?: DoubleList | undefined;
-  shuffleReadRecords?: DoubleList | undefined;
-  memoryBytesSpilled?: DoubleList | undefined;
-  shuffleWriteRecords?: DoubleList | undefined;
-  taskTimeMillis?: DoubleList | undefined;
-  peakMemoryMetrics?: ExecutorPeakMetricsDistributions | undefined;
-}
-/** Metrics about the data written by the task. */
-export type OutputMetrics = StageOutputMetrics;
-/** Metrics about the input data read by the task. */
-export interface InputMetrics {
-  bytesRead?: string | undefined;
-  recordsRead?: string | undefined;
-}
-export interface ShufflePushReadMetrics {
-  remoteMergedChunksFetched?: string | undefined;
-  localMergedBytesRead?: string | undefined;
-  localMergedBlocksFetched?: string | undefined;
-  remoteMergedBytesRead?: string | undefined;
-  mergedFetchFallbackCount?: string | undefined;
-  corruptMergedBlockChunks?: string | undefined;
-  localMergedChunksFetched?: string | undefined;
-  remoteMergedBlocksFetched?: string | undefined;
-  remoteMergedReqsDuration?: string | undefined;
-}
-/** Shuffle data read by the task. */
-export interface ShuffleReadMetrics {
-  shufflePushReadMetrics?: ShufflePushReadMetrics | undefined;
-  remoteReqsDuration?: string | undefined;
-  localBytesRead?: string | undefined;
-  remoteBlocksFetched?: string | undefined;
-  remoteBytesRead?: string | undefined;
-  recordsRead?: string | undefined;
-  remoteBytesReadToDisk?: string | undefined;
-  fetchWaitTimeMillis?: string | undefined;
-  localBlocksFetched?: string | undefined;
-}
-/** Shuffle data written by task. */
-export interface ShuffleWriteMetrics {
-  writeTimeNanos?: string | undefined;
-  recordsWritten?: string | undefined;
-  bytesWritten?: string | undefined;
-}
-/** Executor Task Metrics */
-export interface TaskMetrics {
-  outputMetrics?: StageOutputMetrics | undefined;
-  inputMetrics?: InputMetrics | undefined;
-  memoryBytesSpilled?: string | undefined;
-  resultSize?: string | undefined;
-  jvmGcTimeMillis?: string | undefined;
-  executorDeserializeTimeMillis?: string | undefined;
-  peakExecutionMemoryBytes?: string | undefined;
-  executorDeserializeCpuTimeNanos?: string | undefined;
-  shuffleReadMetrics?: ShuffleReadMetrics | undefined;
-  resultSerializationTimeMillis?: string | undefined;
-  diskBytesSpilled?: string | undefined;
-  executorRunTimeMillis?: string | undefined;
-  shuffleWriteMetrics?: ShuffleWriteMetrics | undefined;
-  executorCpuTimeNanos?: string | undefined;
-}
-/** Data corresponding to tasks created by spark. */
-export interface TaskData {
-  status?: string | undefined;
-  accumulatorUpdates?: AccumulableInfoList | undefined;
-  resultFetchStart?: string | undefined;
-  speculative?: boolean | undefined;
-  taskLocality?: string | undefined;
-  taskId?: string | undefined;
-  schedulerDelayMillis?: string | undefined;
-  launchTime?: string | undefined;
-  errorMessage?: string | undefined;
-  stageId?: string | undefined;
-  executorId?: string | undefined;
-  host?: string | undefined;
-  index?: number | undefined;
-  executorLogs?: StringMap | undefined;
-  partitionId?: number | undefined;
-  gettingResultTimeMillis?: string | undefined;
-  hasMetrics?: boolean | undefined;
-  taskMetrics?: TaskMetrics | undefined;
-  durationMillis?: string | undefined;
-  stageAttemptId?: number | undefined;
-  attempt?: number | undefined;
-}
-export type TaskDataMap = { [key: string]: TaskData | undefined };
 export type StageDataStatusEnum =
   | "STAGE_STATUS_UNSPECIFIED"
   | "STAGE_STATUS_ACTIVE"
@@ -696,107 +494,309 @@ export type StageDataStatusEnum =
   | "STAGE_STATUS_FAILED"
   | "STAGE_STATUS_PENDING"
   | "STAGE_STATUS_SKIPPED";
+export type DoubleList = Array<number>;
+export interface ExecutorMetrics {
+  metrics?: StringMap | undefined;
+}
+export type ExecutorMetricsList = Array<ExecutorMetrics>;
+export interface ExecutorPeakMetricsDistributions {
+  executorMetrics?: ExecutorMetricsList | undefined;
+  quantiles?: DoubleList | undefined;
+}
+export interface ExecutorMetricsDistributions {
+  shuffleReadRecords?: DoubleList | undefined;
+  shuffleWrite?: DoubleList | undefined;
+  diskBytesSpilled?: DoubleList | undefined;
+  inputBytes?: DoubleList | undefined;
+  killedTasks?: DoubleList | undefined;
+  succeededTasks?: DoubleList | undefined;
+  shuffleWriteRecords?: DoubleList | undefined;
+  outputRecords?: DoubleList | undefined;
+  memoryBytesSpilled?: DoubleList | undefined;
+  outputBytes?: DoubleList | undefined;
+  quantiles?: DoubleList | undefined;
+  failedTasks?: DoubleList | undefined;
+  peakMemoryMetrics?: ExecutorPeakMetricsDistributions | undefined;
+  shuffleRead?: DoubleList | undefined;
+  taskTimeMillis?: DoubleList | undefined;
+  inputRecords?: DoubleList | undefined;
+}
+/** Metrics about the data written by the task. */
+export interface OutputMetrics {
+  bytesWritten?: string | undefined;
+  recordsWritten?: string | undefined;
+}
+/** Metrics about the input data read by the task. */
+export interface InputMetrics {
+  bytesRead?: string | undefined;
+  recordsRead?: string | undefined;
+}
+/** Shuffle data written by task. */
+export interface ShuffleWriteMetrics {
+  recordsWritten?: string | undefined;
+  writeTimeNanos?: string | undefined;
+  bytesWritten?: string | undefined;
+}
+export interface ShufflePushReadMetrics {
+  corruptMergedBlockChunks?: string | undefined;
+  remoteMergedBytesRead?: string | undefined;
+  remoteMergedReqsDuration?: string | undefined;
+  localMergedChunksFetched?: string | undefined;
+  remoteMergedChunksFetched?: string | undefined;
+  remoteMergedBlocksFetched?: string | undefined;
+  localMergedBytesRead?: string | undefined;
+  localMergedBlocksFetched?: string | undefined;
+  mergedFetchFallbackCount?: string | undefined;
+}
+/** Shuffle data read by the task. */
+export interface ShuffleReadMetrics {
+  remoteReqsDuration?: string | undefined;
+  localBlocksFetched?: string | undefined;
+  shufflePushReadMetrics?: ShufflePushReadMetrics | undefined;
+  fetchWaitTimeMillis?: string | undefined;
+  localBytesRead?: string | undefined;
+  remoteBytesRead?: string | undefined;
+  remoteBytesReadToDisk?: string | undefined;
+  remoteBlocksFetched?: string | undefined;
+  recordsRead?: string | undefined;
+}
+/** Executor Task Metrics */
+export interface TaskMetrics {
+  resultSerializationTimeMillis?: string | undefined;
+  executorDeserializeCpuTimeNanos?: string | undefined;
+  diskBytesSpilled?: string | undefined;
+  peakExecutionMemoryBytes?: string | undefined;
+  executorRunTimeMillis?: string | undefined;
+  jvmGcTimeMillis?: string | undefined;
+  resultSize?: string | undefined;
+  outputMetrics?: OutputMetrics | undefined;
+  executorCpuTimeNanos?: string | undefined;
+  executorDeserializeTimeMillis?: string | undefined;
+  inputMetrics?: InputMetrics | undefined;
+  shuffleWriteMetrics?: ShuffleWriteMetrics | undefined;
+  memoryBytesSpilled?: string | undefined;
+  shuffleReadMetrics?: ShuffleReadMetrics | undefined;
+}
+export interface AccumulableInfo {
+  name?: string | undefined;
+  update?: string | undefined;
+  value?: string | undefined;
+  accumullableInfoId?: string | undefined;
+}
+export type AccumulableInfoList = Array<AccumulableInfo>;
+/** Data corresponding to tasks created by spark. */
+export interface TaskData {
+  durationMillis?: string | undefined;
+  executorLogs?: StringMap | undefined;
+  taskId?: string | undefined;
+  partitionId?: number | undefined;
+  executorId?: string | undefined;
+  taskLocality?: string | undefined;
+  host?: string | undefined;
+  taskMetrics?: TaskMetrics | undefined;
+  resultFetchStart?: string | undefined;
+  attempt?: number | undefined;
+  hasMetrics?: boolean | undefined;
+  stageId?: string | undefined;
+  gettingResultTimeMillis?: string | undefined;
+  launchTime?: string | undefined;
+  speculative?: boolean | undefined;
+  stageAttemptId?: number | undefined;
+  status?: string | undefined;
+  index?: number | undefined;
+  schedulerDelayMillis?: string | undefined;
+  errorMessage?: string | undefined;
+  accumulatorUpdates?: AccumulableInfoList | undefined;
+}
+export type TaskDataMap = { [key: string]: TaskData | undefined };
+/** Metrics about the output written by the stage. */
+export type StageOutputMetrics = OutputMetrics;
+/** Shuffle data written for the stage. */
+export interface StageShuffleWriteMetrics {
+  bytesWritten?: string | undefined;
+  recordsWritten?: string | undefined;
+  writeTimeNanos?: string | undefined;
+}
+/** Metrics about the input read by the stage. */
+export interface StageInputMetrics {
+  recordsRead?: string | undefined;
+  bytesRead?: string | undefined;
+}
+export interface StageShufflePushReadMetrics {
+  corruptMergedBlockChunks?: string | undefined;
+  remoteMergedReqsDuration?: string | undefined;
+  localMergedChunksFetched?: string | undefined;
+  remoteMergedChunksFetched?: string | undefined;
+  localMergedBytesRead?: string | undefined;
+  remoteMergedBlocksFetched?: string | undefined;
+  localMergedBlocksFetched?: string | undefined;
+  remoteMergedBytesRead?: string | undefined;
+  mergedFetchFallbackCount?: string | undefined;
+}
+/** Shuffle data read for the stage. */
+export interface StageShuffleReadMetrics {
+  remoteBytesReadToDisk?: string | undefined;
+  fetchWaitTimeMillis?: string | undefined;
+  localBytesRead?: string | undefined;
+  remoteBytesRead?: string | undefined;
+  recordsRead?: string | undefined;
+  stageShufflePushReadMetrics?: StageShufflePushReadMetrics | undefined;
+  remoteBlocksFetched?: string | undefined;
+  bytesRead?: string | undefined;
+  localBlocksFetched?: string | undefined;
+  remoteReqsDuration?: string | undefined;
+}
+/** Stage Level Aggregated Metrics */
+export interface StageMetrics {
+  executorRunTimeMillis?: string | undefined;
+  stageOutputMetrics?: OutputMetrics | undefined;
+  resultSerializationTimeMillis?: string | undefined;
+  resultSize?: string | undefined;
+  stageShuffleWriteMetrics?: StageShuffleWriteMetrics | undefined;
+  executorDeserializeCpuTimeNanos?: string | undefined;
+  executorCpuTimeNanos?: string | undefined;
+  executorDeserializeTimeMillis?: string | undefined;
+  peakExecutionMemoryBytes?: string | undefined;
+  memoryBytesSpilled?: string | undefined;
+  diskBytesSpilled?: string | undefined;
+  stageInputMetrics?: StageInputMetrics | undefined;
+  stageShuffleReadMetrics?: StageShuffleReadMetrics | undefined;
+  jvmGcTimeMillis?: string | undefined;
+}
 /** Quantile metrics data related to Tasks. Units can be seconds, bytes, milliseconds, etc depending on the message type. */
 export interface Quantiles {
+  percentile75?: string | undefined;
+  count?: string | undefined;
   percentile50?: string | undefined;
+  sum?: string | undefined;
+  minimum?: string | undefined;
   percentile25?: string | undefined;
   maximum?: string | undefined;
-  percentile75?: string | undefined;
-  minimum?: string | undefined;
-  sum?: string | undefined;
-  count?: string | undefined;
 }
-export interface InputQuantileMetrics {
-  recordsRead?: Quantiles | undefined;
-  bytesRead?: Quantiles | undefined;
-}
-export interface ShuffleWriteQuantileMetrics {
-  writeRecords?: Quantiles | undefined;
-  writeBytes?: Quantiles | undefined;
-  writeTimeNanos?: Quantiles | undefined;
+export interface OutputQuantileMetrics {
+  bytesWritten?: Quantiles | undefined;
+  recordsWritten?: Quantiles | undefined;
 }
 export interface ShufflePushReadQuantileMetrics {
+  remoteMergedBytesRead?: Quantiles | undefined;
   localMergedBytesRead?: Quantiles | undefined;
-  corruptMergedBlockChunks?: Quantiles | undefined;
+  remoteMergedBlocksFetched?: Quantiles | undefined;
   localMergedChunksFetched?: Quantiles | undefined;
   remoteMergedReqsDuration?: Quantiles | undefined;
-  remoteMergedBytesRead?: Quantiles | undefined;
-  remoteMergedChunksFetched?: Quantiles | undefined;
-  localMergedBlocksFetched?: Quantiles | undefined;
+  corruptMergedBlockChunks?: Quantiles | undefined;
   mergedFetchFallbackCount?: Quantiles | undefined;
-  remoteMergedBlocksFetched?: Quantiles | undefined;
+  localMergedBlocksFetched?: Quantiles | undefined;
+  remoteMergedChunksFetched?: Quantiles | undefined;
 }
 export interface ShuffleReadQuantileMetrics {
   remoteReqsDuration?: Quantiles | undefined;
-  readBytes?: Quantiles | undefined;
+  localBlocksFetched?: Quantiles | undefined;
   shufflePushReadMetrics?: ShufflePushReadQuantileMetrics | undefined;
+  fetchWaitTimeMillis?: Quantiles | undefined;
   remoteBytesReadToDisk?: Quantiles | undefined;
+  remoteBytesRead?: Quantiles | undefined;
+  readBytes?: Quantiles | undefined;
+  totalBlocksFetched?: Quantiles | undefined;
   remoteBlocksFetched?: Quantiles | undefined;
   readRecords?: Quantiles | undefined;
-  fetchWaitTimeMillis?: Quantiles | undefined;
-  totalBlocksFetched?: Quantiles | undefined;
-  localBlocksFetched?: Quantiles | undefined;
-  remoteBytesRead?: Quantiles | undefined;
 }
-export interface OutputQuantileMetrics {
-  recordsWritten?: Quantiles | undefined;
-  bytesWritten?: Quantiles | undefined;
+export interface InputQuantileMetrics {
+  bytesRead?: Quantiles | undefined;
+  recordsRead?: Quantiles | undefined;
+}
+export interface ShuffleWriteQuantileMetrics {
+  writeTimeNanos?: Quantiles | undefined;
+  writeRecords?: Quantiles | undefined;
+  writeBytes?: Quantiles | undefined;
 }
 export interface TaskQuantileMetrics {
+  resultSize?: Quantiles | undefined;
+  resultSerializationTimeMillis?: Quantiles | undefined;
+  jvmGcTimeMillis?: Quantiles | undefined;
+  outputMetrics?: OutputQuantileMetrics | undefined;
+  executorCpuTimeNanos?: Quantiles | undefined;
+  peakExecutionMemoryBytes?: Quantiles | undefined;
+  gettingResultTimeMillis?: Quantiles | undefined;
+  durationMillis?: Quantiles | undefined;
+  memoryBytesSpilled?: Quantiles | undefined;
+  diskBytesSpilled?: Quantiles | undefined;
+  executorDeserializeTimeMillis?: Quantiles | undefined;
+  shuffleReadMetrics?: ShuffleReadQuantileMetrics | undefined;
+  executorRunTimeMillis?: Quantiles | undefined;
   inputMetrics?: InputQuantileMetrics | undefined;
   shuffleWriteMetrics?: ShuffleWriteQuantileMetrics | undefined;
   schedulerDelayMillis?: Quantiles | undefined;
-  shuffleReadMetrics?: ShuffleReadQuantileMetrics | undefined;
-  durationMillis?: Quantiles | undefined;
   executorDeserializeCpuTimeNanos?: Quantiles | undefined;
-  diskBytesSpilled?: Quantiles | undefined;
-  resultSerializationTimeMillis?: Quantiles | undefined;
-  outputMetrics?: OutputQuantileMetrics | undefined;
-  jvmGcTimeMillis?: Quantiles | undefined;
-  peakExecutionMemoryBytes?: Quantiles | undefined;
-  executorRunTimeMillis?: Quantiles | undefined;
-  resultSize?: Quantiles | undefined;
-  gettingResultTimeMillis?: Quantiles | undefined;
-  memoryBytesSpilled?: Quantiles | undefined;
-  executorDeserializeTimeMillis?: Quantiles | undefined;
-  executorCpuTimeNanos?: Quantiles | undefined;
 }
+/** Details of the speculation task when speculative execution is enabled. */
+export interface SpeculationStageSummary {
+  numKilledTasks?: number | undefined;
+  stageAttemptId?: number | undefined;
+  numActiveTasks?: number | undefined;
+  numTasks?: number | undefined;
+  numFailedTasks?: number | undefined;
+  stageId?: string | undefined;
+  numCompletedTasks?: number | undefined;
+}
+/** Executor resources consumed by a stage. */
+export interface ExecutorStageSummary {
+  inputRecords?: string | undefined;
+  memoryBytesSpilled?: string | undefined;
+  diskBytesSpilled?: string | undefined;
+  stageId?: string | undefined;
+  taskTimeMillis?: string | undefined;
+  killedTasks?: number | undefined;
+  inputBytes?: string | undefined;
+  executorId?: string | undefined;
+  outputRecords?: string | undefined;
+  isExcludedForStage?: boolean | undefined;
+  outputBytes?: string | undefined;
+  failedTasks?: number | undefined;
+  shuffleReadRecords?: string | undefined;
+  peakMemoryMetrics?: ExecutorMetrics | undefined;
+  succeededTasks?: number | undefined;
+  shuffleWriteRecords?: string | undefined;
+  stageAttemptId?: number | undefined;
+  shuffleWrite?: string | undefined;
+  shuffleRead?: string | undefined;
+}
+export type ExecutorStageSummaryMap = { [key: string]: ExecutorStageSummary | undefined };
 /** Data corresponding to a stage. */
 export interface StageData {
-  failureReason?: string | undefined;
-  speculationSummary?: SpeculationStageSummary | undefined;
-  stageAttemptId?: number | undefined;
-  schedulingPool?: string | undefined;
+  status?: StageDataStatusEnum | (string & {}) | undefined;
+  completionTime?: string | undefined;
+  rddIds?: StringList | undefined;
+  shuffleMergersCount?: number | undefined;
+  details?: string | undefined;
+  executorMetricsDistributions?: ExecutorMetricsDistributions | undefined;
+  numKilledTasks?: number | undefined;
+  firstTaskLaunchedTime?: string | undefined;
+  isShufflePushEnabled?: boolean | undefined;
+  parentStageIds?: StringList | undefined;
+  numActiveTasks?: number | undefined;
+  tasks?: TaskDataMap | undefined;
   description?: string | undefined;
-  submissionTime?: string | undefined;
+  schedulingPool?: string | undefined;
   name?: string | undefined;
-  accumulatorUpdates?: AccumulableInfoList | undefined;
-  numTasks?: number | undefined;
+  stageId?: string | undefined;
+  stageMetrics?: StageMetrics | undefined;
+  jobIds?: StringList | undefined;
   numCompletedIndices?: number | undefined;
   peakExecutorMetrics?: ExecutorMetrics | undefined;
-  stageMetrics?: StageMetrics | undefined;
-  isShufflePushEnabled?: boolean | undefined;
-  executorSummary?: ExecutorStageSummaryMap | undefined;
-  numActiveTasks?: number | undefined;
-  executorMetricsDistributions?: ExecutorMetricsDistributions | undefined;
-  numCompleteTasks?: number | undefined;
-  resourceProfileId?: number | undefined;
-  numFailedTasks?: number | undefined;
-  tasks?: TaskDataMap | undefined;
-  locality?: StringMap | undefined;
-  parentStageIds?: StringList | undefined;
-  jobIds?: StringList | undefined;
-  completionTime?: string | undefined;
-  killedTasksSummary?: IntegerMap | undefined;
-  status?: StageDataStatusEnum | (string & {}) | undefined;
-  stageId?: string | undefined;
   /** Summary metrics fields. These are included in response only if present in summary_metrics_mask field in request */
   taskQuantileMetrics?: TaskQuantileMetrics | undefined;
-  numKilledTasks?: number | undefined;
-  shuffleMergersCount?: number | undefined;
-  firstTaskLaunchedTime?: string | undefined;
-  details?: string | undefined;
-  rddIds?: StringList | undefined;
+  speculationSummary?: SpeculationStageSummary | undefined;
+  numFailedTasks?: number | undefined;
+  submissionTime?: string | undefined;
+  locality?: StringMap | undefined;
+  executorSummary?: ExecutorStageSummaryMap | undefined;
+  accumulatorUpdates?: AccumulableInfoList | undefined;
+  numCompleteTasks?: number | undefined;
+  resourceProfileId?: number | undefined;
+  numTasks?: number | undefined;
+  stageAttemptId?: number | undefined;
+  failureReason?: string | undefined;
+  killedTasksSummary?: IntegerMap | undefined;
 }
 /** Stage Attempt for a Stage of a Spark Application */
 export interface AccessSparkApplicationStageAttemptResponse {
@@ -804,16 +804,16 @@ export interface AccessSparkApplicationStageAttemptResponse {
   stageData?: StageData | undefined;
 }
 export interface AccessStageAttemptProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
-  summaryMetricsMask?: string | undefined;
-  /** Required. Stage Attempt ID */
-  stageAttemptId?: number | undefined;
-  /** Required. Stage ID */
-  stageId?: string | undefined;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Required. Stage ID */
+  stageId?: string | undefined;
+  /** Required. Stage Attempt ID */
+  stageAttemptId?: number | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
+  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
+  summaryMetricsMask?: string | undefined;
 }
 /** Stage Attempt for a Stage of a Spark Application */
 export interface AccessSessionSparkApplicationStageAttemptResponse {
@@ -821,38 +821,12 @@ export interface AccessSessionSparkApplicationStageAttemptResponse {
   stageData?: StageData | undefined;
 }
 export interface AccessStageRddGraphProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. Stage ID */
-  stageId?: string | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Required. Stage ID */
+  stageId?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
-}
-export type RddOperationNodeOutputDeterministicLevelEnum =
-  | "DETERMINISTIC_LEVEL_UNSPECIFIED"
-  | "DETERMINISTIC_LEVEL_DETERMINATE"
-  | "DETERMINISTIC_LEVEL_UNORDERED"
-  | "DETERMINISTIC_LEVEL_INDETERMINATE";
-/** A node in the RDD operation graph. Corresponds to a single RDD. */
-export interface RddOperationNode {
-  nodeId?: number | undefined;
-  barrier?: boolean | undefined;
-  cached?: boolean | undefined;
-  name?: string | undefined;
-  callsite?: string | undefined;
-  outputDeterministicLevel?:
-    | RddOperationNodeOutputDeterministicLevelEnum
-    | (string & {})
-    | undefined;
-}
-export type RddOperationNodeList = Array<RddOperationNode>;
-export type RddOperationClusterList = Array<RddOperationCluster>;
-/** A grouping of nodes representing higher level constructs (stage, job etc.). */
-export interface RddOperationCluster {
-  rddClusterId?: string | undefined;
-  name?: string | undefined;
-  childNodes?: RddOperationNodeList | undefined;
-  childClusters?: RddOperationClusterList | undefined;
 }
 /** A directed edge representing dependency between two RDDs. */
 export interface RddOperationEdge {
@@ -860,13 +834,39 @@ export interface RddOperationEdge {
   toId?: number | undefined;
 }
 export type RddOperationEdgeList = Array<RddOperationEdge>;
+export type RddOperationClusterList = Array<RddOperationCluster>;
+export type RddOperationNodeOutputDeterministicLevelEnum =
+  | "DETERMINISTIC_LEVEL_UNSPECIFIED"
+  | "DETERMINISTIC_LEVEL_DETERMINATE"
+  | "DETERMINISTIC_LEVEL_UNORDERED"
+  | "DETERMINISTIC_LEVEL_INDETERMINATE";
+/** A node in the RDD operation graph. Corresponds to a single RDD. */
+export interface RddOperationNode {
+  callsite?: string | undefined;
+  barrier?: boolean | undefined;
+  nodeId?: number | undefined;
+  outputDeterministicLevel?:
+    | RddOperationNodeOutputDeterministicLevelEnum
+    | (string & {})
+    | undefined;
+  name?: string | undefined;
+  cached?: boolean | undefined;
+}
+export type RddOperationNodeList = Array<RddOperationNode>;
+/** A grouping of nodes representing higher level constructs (stage, job etc.). */
+export interface RddOperationCluster {
+  childClusters?: RddOperationClusterList | undefined;
+  name?: string | undefined;
+  childNodes?: RddOperationNodeList | undefined;
+  rddClusterId?: string | undefined;
+}
 /** Graph representing RDD dependencies. Consists of edges and a root cluster. */
 export interface RddOperationGraph {
-  rootCluster?: RddOperationCluster | undefined;
+  stageId?: string | undefined;
+  edges?: RddOperationEdgeList | undefined;
   outgoingEdges?: RddOperationEdgeList | undefined;
   incomingEdges?: RddOperationEdgeList | undefined;
-  edges?: RddOperationEdgeList | undefined;
-  stageId?: string | undefined;
+  rootCluster?: RddOperationCluster | undefined;
 }
 /** RDD operation graph for a Spark Application Stage limited to maximum 10000 clusters. */
 export interface AccessSparkApplicationStageRddOperationGraphResponse {
@@ -874,10 +874,10 @@ export interface AccessSparkApplicationStageRddOperationGraphResponse {
   rddOperationGraph?: RddOperationGraph | undefined;
 }
 export interface AccessStageRddGraphProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
   /** Required. Stage ID */
   stageId?: string | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -912,14 +912,14 @@ export interface Status {
 export interface Operation {
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the name should be a resource name ending with operations/{unique_id}. */
   name?: string | undefined;
-  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
+  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
   response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export interface CancelProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be cancelled. */
@@ -930,14 +930,23 @@ export interface Empty {}
 /** A request to cancel a job. */
 export interface CancelJobRequest {}
 export interface CancelProjectsRegionsJobsRequest {
+  /** Required. The Dataproc region in which to handle the request. */
+  region: string;
   /** Required. The job ID. */
   jobId: string;
   /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
   projectId: string;
-  /** Required. The Dataproc region in which to handle the request. */
-  region: string;
   /** Request body */
   body?: CancelJobRequest | undefined;
+}
+/** Dataproc job config. */
+export interface JobPlacement {
+  /** Output only. A cluster UUID generated by the Dataproc service when the job is submitted. */
+  clusterUuid?: string | undefined;
+  /** Optional. Cluster labels to identify a cluster where the job will be submitted. */
+  clusterLabels?: StringMap | undefined;
+  /** Required. The name of the cluster where the job will be submitted. */
+  clusterName?: string | undefined;
 }
 /** A list of queries to run on a cluster. */
 export interface QueryList {
@@ -962,23 +971,37 @@ export interface LoggingConfig {
   /** The per-package log levels for the driver. This can include "root" package name to configure rootLogger. Examples: - 'com.google = FATAL' - 'root = INFO' - 'org.apache = DEBUG' */
   driverLogLevels?: LoggingConfigDriverLogLevelsValueEnumMap | undefined;
 }
-/** A Dataproc job for running Presto (https://prestosql.io/) queries. IMPORTANT: The Dataproc Presto Optional Component (https://cloud.google.com/dataproc/docs/concepts/components/presto) must be enabled when the cluster is created to submit a Presto job to the cluster. */
-export interface PrestoJob {
-  /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
-  continueOnFailure?: boolean | undefined;
-  /** Optional. A mapping of property names to values. Used to set Presto session properties (https://prestodb.io/docs/current/sql/set-session.html) Equivalent to using the --session flag in the Presto CLI */
-  properties?: StringMap | undefined;
-  /** A list of queries. */
-  queryList?: QueryList | undefined;
-  /** Optional. The runtime log config for job execution. */
-  loggingConfig?: LoggingConfig | undefined;
+/** A Dataproc job for running Apache Spark SQL (https://spark.apache.org/sql/) queries. */
+export interface SparkSqlJob {
   /** The HCFS URI of the script that contains SQL queries. */
   queryFileUri?: string | undefined;
-  /** Optional. The format in which query output will be displayed. See the Presto documentation for supported output formats */
-  outputFormat?: string | undefined;
-  /** Optional. Presto client tags to attach to this query */
-  clientTags?: StringList | undefined;
+  /** Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH. */
+  jarFileUris?: StringList | undefined;
+  /** Optional. Mapping of query variable names to values (equivalent to the Spark SQL command: SET name="value";). */
+  scriptVariables?: StringMap | undefined;
+  /** A list of queries. */
+  queryList?: QueryList | undefined;
+  /** Optional. A mapping of property names to values, used to configure Spark SQL's SparkConf. Properties that conflict with values set by the Dataproc API might be overwritten. */
+  properties?: StringMap | undefined;
+  /** Optional. The runtime log config for job execution. */
+  loggingConfig?: LoggingConfig | undefined;
 }
+/** A Dataproc job for running Apache SparkR (https://spark.apache.org/docs/latest/sparkr.html) applications on YARN. */
+export interface SparkRJob {
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
+  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision may occur that causes an incorrect job submission. */
+  args?: StringList | undefined;
+  /** Optional. The runtime log config for job execution. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Optional. A mapping of property names to values, used to configure SparkR. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
+  properties?: StringMap | undefined;
+  /** Required. The HCFS URI of the main R file to use as the driver. Must be a .R file. */
+  mainRFileUri?: string | undefined;
+  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. Useful for naively parallel tasks. */
+  fileUris?: StringList | undefined;
+}
+export type JobStatusSubstateEnum = "UNSPECIFIED" | "SUBMITTED" | "QUEUED" | "STALE_STATUS";
 export type JobStatusStateEnum =
   | "STATE_UNSPECIFIED"
   | "PENDING"
@@ -990,104 +1013,81 @@ export type JobStatusStateEnum =
   | "DONE"
   | "ERROR"
   | "ATTEMPT_FAILURE";
-export type JobStatusSubstateEnum = "UNSPECIFIED" | "SUBMITTED" | "QUEUED" | "STALE_STATUS";
 /** Dataproc job status. */
 export interface JobStatus {
-  /** Output only. The time when this state was entered. */
-  stateStartTime?: string | undefined;
-  /** Output only. A state message specifying the overall job state. */
-  state?: JobStatusStateEnum | (string & {}) | undefined;
   /** Output only. Additional state information, which includes status reported by the agent. */
   substate?: JobStatusSubstateEnum | (string & {}) | undefined;
+  /** Output only. A state message specifying the overall job state. */
+  state?: JobStatusStateEnum | (string & {}) | undefined;
+  /** Output only. The time when this state was entered. */
+  stateStartTime?: string | undefined;
   /** Optional. Job state details, such as an error description if the state is ERROR. */
   details?: string | undefined;
 }
 /** Driver scheduling configuration. */
 export interface DriverSchedulingConfig {
-  /** Required. The number of vCPUs the driver is requesting. */
-  vcores?: number | undefined;
   /** Required. The amount of memory in MB the driver is requesting. */
   memoryMb?: number | undefined;
+  /** Required. The number of vCPUs the driver is requesting. */
+  vcores?: number | undefined;
 }
-/** A Dataproc job for running Apache Spark SQL (https://spark.apache.org/sql/) queries. */
-export interface SparkSqlJob {
-  /** Optional. A mapping of property names to values, used to configure Spark SQL's SparkConf. Properties that conflict with values set by the Dataproc API might be overwritten. */
-  properties?: StringMap | undefined;
-  /** Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH. */
+/** A Dataproc job for running Apache Hive (https://hive.apache.org/) queries on YARN. */
+export interface HiveJob {
+  /** Optional. HCFS URIs of jar files to add to the CLASSPATH of the Hive server and Hadoop MapReduce (MR) tasks. Can contain Hive SerDes and UDFs. */
   jarFileUris?: StringList | undefined;
-  /** Optional. Mapping of query variable names to values (equivalent to the Spark SQL command: SET name="value";). */
-  scriptVariables?: StringMap | undefined;
+  /** Optional. A mapping of property names and values, used to configure Hive. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site.xml, /etc/hive/conf/hive-site.xml, and classes in user code. */
+  properties?: StringMap | undefined;
   /** A list of queries. */
   queryList?: QueryList | undefined;
-  /** Optional. The runtime log config for job execution. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** The HCFS URI of the script that contains SQL queries. */
+  /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
+  continueOnFailure?: boolean | undefined;
+  /** The HCFS URI of the script that contains Hive queries. */
   queryFileUri?: string | undefined;
+  /** Optional. Mapping of query variable names to values (equivalent to the Hive command: SET name="value";). */
+  scriptVariables?: StringMap | undefined;
 }
 /** Encapsulates the full scoping used to reference a job. */
 export interface JobReference {
-  /** Optional. The job ID, which must be unique within the project.The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or hyphens (-). The maximum length is 100 characters.If not specified by the caller, the job ID will be provided by the server. */
-  jobId?: string | undefined;
   /** Optional. The ID of the Google Cloud Platform project that the job belongs to. If specified, must match the request project ID. */
   projectId?: string | undefined;
+  /** Optional. The job ID, which must be unique within the project.The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), or hyphens (-). The maximum length is 100 characters.If not specified by the caller, the job ID will be provided by the server. */
+  jobId?: string | undefined;
 }
 /** A Dataproc job for running Trino (https://trino.io/) queries. IMPORTANT: The Dataproc Trino Optional Component (https://cloud.google.com/dataproc/docs/concepts/components/trino) must be enabled when the cluster is created to submit a Trino job to the cluster. */
 export interface TrinoJob {
-  /** Optional. The runtime log config for job execution. */
-  loggingConfig?: LoggingConfig | undefined;
+  /** Optional. Trino client tags to attach to this query */
+  clientTags?: StringList | undefined;
   /** Optional. A mapping of property names to values. Used to set Trino session properties (https://trino.io/docs/current/sql/set-session.html) Equivalent to using the --session flag in the Trino CLI */
   properties?: StringMap | undefined;
+  /** Optional. The runtime log config for job execution. */
+  loggingConfig?: LoggingConfig | undefined;
   /** The HCFS URI of the script that contains SQL queries. */
   queryFileUri?: string | undefined;
+  /** A list of queries. */
+  queryList?: QueryList | undefined;
   /** Optional. The format in which query output will be displayed. See the Trino documentation for supported output formats */
   outputFormat?: string | undefined;
   /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
   continueOnFailure?: boolean | undefined;
-  /** Optional. Trino client tags to attach to this query */
-  clientTags?: StringList | undefined;
-  /** A list of queries. */
-  queryList?: QueryList | undefined;
 }
-/** Dataproc job config. */
-export interface JobPlacement {
-  /** Optional. Cluster labels to identify a cluster where the job will be submitted. */
-  clusterLabels?: StringMap | undefined;
-  /** Required. The name of the cluster where the job will be submitted. */
-  clusterName?: string | undefined;
-  /** Output only. A cluster UUID generated by the Dataproc service when the job is submitted. */
-  clusterUuid?: string | undefined;
-}
-/** A Dataproc job for running Apache Pig (https://pig.apache.org/) queries on YARN. */
-export interface PigJob {
-  /** The HCFS URI of the script that contains the Pig queries. */
-  queryFileUri?: string | undefined;
-  /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
-  continueOnFailure?: boolean | undefined;
+/** A Dataproc job for running Apache Hadoop MapReduce (https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html) jobs on Apache Hadoop YARN (https://hadoop.apache.org/docs/r2.7.1/hadoop-yarn/hadoop-yarn-site/YARN.html). */
+export interface HadoopJob {
   /** Optional. The runtime log config for job execution. */
   loggingConfig?: LoggingConfig | undefined;
-  /** Optional. A mapping of property names to values, used to configure Pig. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site.xml, /etc/pig/conf/pig.properties, and classes in user code. */
-  properties?: StringMap | undefined;
-  /** A list of queries. */
-  queryList?: QueryList | undefined;
-  /** Optional. Mapping of query variable names to values (equivalent to the Pig command: name=[value]). */
-  scriptVariables?: StringMap | undefined;
-  /** Optional. HCFS URIs of jar files to add to the CLASSPATH of the Pig Client and Hadoop MapReduce (MR) tasks. Can contain Pig UDFs. */
-  jarFileUris?: StringList | undefined;
-}
-/** A Dataproc job for running Apache SparkR (https://spark.apache.org/docs/latest/sparkr.html) applications on YARN. */
-export interface SparkRJob {
-  /** Required. The HCFS URI of the main R file to use as the driver. Must be a .R file. */
-  mainRFileUri?: string | undefined;
-  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. Useful for naively parallel tasks. */
+  /** Optional. HCFS (Hadoop Compatible Filesystem) URIs of files to be copied to the working directory of Hadoop drivers and distributed tasks. Useful for naively parallel tasks. */
   fileUris?: StringList | undefined;
-  /** Optional. The runtime log config for job execution. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  /** The HCFS URI of the jar file containing the main class. Examples: 'gs://foo-bucket/analytics-binaries/extract-useful-metrics-mr.jar' 'hdfs:/tmp/test-samples/custom-wordcount.jar' 'file:///home/usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar' */
+  mainJarFileUri?: string | undefined;
+  /** The name of the driver's main class. The jar file containing the class must be in the default CLASSPATH or specified in jar_file_uris. */
+  mainClass?: string | undefined;
+  /** Optional. HCFS URIs of archives to be extracted in the working directory of Hadoop drivers and tasks. Supported file types: .jar, .tar, .tar.gz, .tgz, or .zip. */
   archiveUris?: StringList | undefined;
-  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision may occur that causes an incorrect job submission. */
-  args?: StringList | undefined;
-  /** Optional. A mapping of property names to values, used to configure SparkR. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
+  /** Optional. A mapping of property names to values, used to configure Hadoop. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site and classes in user code. */
   properties?: StringMap | undefined;
+  /** Optional. Jar file URIs to add to the CLASSPATHs of the Hadoop driver and tasks. */
+  jarFileUris?: StringList | undefined;
+  /** Optional. The arguments to pass to the driver. Do not include arguments, such as -libjars or -Dfoo=bar, that can be set as job properties, since a collision might occur that causes an incorrect job submission. */
+  args?: StringList | undefined;
 }
 export type YarnApplicationStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1101,252 +1101,350 @@ export type YarnApplicationStateEnum =
   | "KILLED";
 /** A YARN application created by a job. Application information is a subset of org.apache.hadoop.yarn.proto.YarnProtos.ApplicationReportProto.Beta Feature: This report is available for testing purposes only. It may be changed before final release. */
 export interface YarnApplication {
-  /** Required. The numerical progress of the application, from 1 to 100. */
-  progress?: number | undefined;
-  /** Optional. The cumulative memory usage of the application for a job, measured in mb-seconds. */
-  memoryMbSeconds?: string | undefined;
   /** Required. The application state. */
   state?: YarnApplicationStateEnum | (string & {}) | undefined;
   /** Required. The application name. */
   name?: string | undefined;
+  /** Optional. The cumulative memory usage of the application for a job, measured in mb-seconds. */
+  memoryMbSeconds?: string | undefined;
   /** Optional. The HTTP URL of the ApplicationMaster, HistoryServer, or TimelineServer that provides application-specific information. The URL uses the internal hostname, and requires a proxy server for resolution and, possibly, access. */
   trackingUrl?: string | undefined;
   /** Optional. The cumulative CPU time consumed by the application for a job, measured in vcore-seconds. */
   vcoreSeconds?: string | undefined;
+  /** Required. The numerical progress of the application, from 1 to 100. */
+  progress?: number | undefined;
 }
 export type YarnApplicationList = Array<YarnApplication>;
-/** A Dataproc job for running Apache Spark (https://spark.apache.org/) applications on YARN. */
-export interface SparkJob {
+/** A Dataproc job for running Apache Flink applications on YARN. */
+export interface FlinkJob {
   /** The HCFS URI of the jar file that contains the main class. */
   mainJarFileUri?: string | undefined;
-  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision may occur that causes an incorrect job submission. */
-  args?: StringList | undefined;
   /** Optional. The runtime log config for job execution. */
   loggingConfig?: LoggingConfig | undefined;
-  /** Optional. A mapping of property names to values, used to configure Spark. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
-  properties?: StringMap | undefined;
-  /** The name of the driver's main class. The jar file that contains the class must be in the default CLASSPATH or specified in SparkJob.jar_file_uris. */
-  mainClass?: string | undefined;
-  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. Useful for naively parallel tasks. */
-  fileUris?: StringList | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Spark driver and tasks. */
+  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Flink driver and tasks. */
   jarFileUris?: StringList | undefined;
-}
-/** A Dataproc job for running Apache Hadoop MapReduce (https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html) jobs on Apache Hadoop YARN (https://hadoop.apache.org/docs/r2.7.1/hadoop-yarn/hadoop-yarn-site/YARN.html). */
-export interface HadoopJob {
-  /** Optional. HCFS (Hadoop Compatible Filesystem) URIs of files to be copied to the working directory of Hadoop drivers and distributed tasks. Useful for naively parallel tasks. */
-  fileUris?: StringList | undefined;
-  /** Optional. A mapping of property names to values, used to configure Hadoop. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site and classes in user code. */
-  properties?: StringMap | undefined;
-  /** Optional. HCFS URIs of archives to be extracted in the working directory of Hadoop drivers and tasks. Supported file types: .jar, .tar, .tar.gz, .tgz, or .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. Jar file URIs to add to the CLASSPATHs of the Hadoop driver and tasks. */
-  jarFileUris?: StringList | undefined;
-  /** The HCFS URI of the jar file containing the main class. Examples: 'gs://foo-bucket/analytics-binaries/extract-useful-metrics-mr.jar' 'hdfs:/tmp/test-samples/custom-wordcount.jar' 'file:///home/usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar' */
-  mainJarFileUri?: string | undefined;
-  /** Optional. The arguments to pass to the driver. Do not include arguments, such as -libjars or -Dfoo=bar, that can be set as job properties, since a collision might occur that causes an incorrect job submission. */
+  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision might occur that causes an incorrect job submission. */
   args?: StringList | undefined;
-  /** The name of the driver's main class. The jar file containing the class must be in the default CLASSPATH or specified in jar_file_uris. */
+  /** Optional. A mapping of property names to values, used to configure Flink. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/flink/conf/flink-defaults.conf and classes in user code. */
+  properties?: StringMap | undefined;
+  /** The name of the driver's main class. The jar file that contains the class must be in the default CLASSPATH or specified in jarFileUris. */
   mainClass?: string | undefined;
-  /** Optional. The runtime log config for job execution. */
-  loggingConfig?: LoggingConfig | undefined;
+  /** Optional. HCFS URI of the savepoint, which contains the last saved progress for starting the current job. */
+  savepointUri?: string | undefined;
 }
-/** Job scheduling options. */
-export interface JobScheduling {
-  /** Optional. Maximum number of times per hour a driver can be restarted as a result of driver exiting with non-zero code before job is reported failed.A job might be reported as thrashing if the driver exits with a non-zero code four times within a 10-minute window.Maximum value is 10.Note: This restartable job option is not supported in Dataproc workflow templates (https://cloud.google.com/dataproc/docs/concepts/workflows/using-workflows#adding_jobs_to_a_template). */
-  maxFailuresPerHour?: number | undefined;
-  /** Optional. Maximum total number of times a driver can be restarted as a result of the driver exiting with a non-zero code. After the maximum number is reached, the job will be reported as failed.Maximum value is 240.Note: Currently, this restartable job option is not supported in Dataproc workflow templates (https://cloud.google.com/dataproc/docs/concepts/workflows/using-workflows#adding_jobs_to_a_template). */
-  maxFailuresTotal?: number | undefined;
-}
-export type JobStatusList = Array<JobStatus>;
 /** A Dataproc job for running Apache PySpark (https://spark.apache.org/docs/latest/api/python/index.html#pyspark-overview) applications on YARN. */
 export interface PySparkJob {
-  /** Required. The HCFS URI of the main Python file to use as the driver. Must be a .py file. */
-  mainPythonFileUri?: string | undefined;
-  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Python driver and tasks. */
-  jarFileUris?: StringList | undefined;
   /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip.Note: Spark applications must be deployed in cluster mode (https://spark.apache.org/docs/latest/cluster-overview.html) for correct environment propagation. */
   archiveUris?: StringList | undefined;
-  /** Optional. HCFS file URIs of Python files to pass to the PySpark framework. Supported file types: .py, .egg, and .zip. */
-  pythonFileUris?: StringList | undefined;
   /** Optional. The runtime log config for job execution. */
   loggingConfig?: LoggingConfig | undefined;
-  /** Optional. A mapping of property names to values, used to configure PySpark. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
-  properties?: StringMap | undefined;
+  /** Optional. HCFS file URIs of Python files to pass to the PySpark framework. Supported file types: .py, .egg, and .zip. */
+  pythonFileUris?: StringList | undefined;
   /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision may occur that causes an incorrect job submission. */
   args?: StringList | undefined;
+  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Python driver and tasks. */
+  jarFileUris?: StringList | undefined;
   /** Optional. HCFS URIs of files to be placed in the working directory of each executor. Useful for naively parallel tasks. */
   fileUris?: StringList | undefined;
+  /** Optional. A mapping of property names to values, used to configure PySpark. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
+  properties?: StringMap | undefined;
+  /** Required. The HCFS URI of the main Python file to use as the driver. Must be a .py file. */
+  mainPythonFileUri?: string | undefined;
 }
-/** A Dataproc job for running Apache Hive (https://hive.apache.org/) queries on YARN. */
-export interface HiveJob {
+/** A Dataproc job for running Presto (https://prestosql.io/) queries. IMPORTANT: The Dataproc Presto Optional Component (https://cloud.google.com/dataproc/docs/concepts/components/presto) must be enabled when the cluster is created to submit a Presto job to the cluster. */
+export interface PrestoJob {
+  /** A list of queries. */
+  queryList?: QueryList | undefined;
+  /** The HCFS URI of the script that contains SQL queries. */
+  queryFileUri?: string | undefined;
+  /** Optional. A mapping of property names to values. Used to set Presto session properties (https://prestodb.io/docs/current/sql/set-session.html) Equivalent to using the --session flag in the Presto CLI */
+  properties?: StringMap | undefined;
+  /** Optional. The format in which query output will be displayed. See the Presto documentation for supported output formats */
+  outputFormat?: string | undefined;
+  /** Optional. Presto client tags to attach to this query */
+  clientTags?: StringList | undefined;
+  /** Optional. The runtime log config for job execution. */
+  loggingConfig?: LoggingConfig | undefined;
   /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
   continueOnFailure?: boolean | undefined;
-  /** Optional. A mapping of property names and values, used to configure Hive. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site.xml, /etc/hive/conf/hive-site.xml, and classes in user code. */
+}
+/** A Dataproc job for running Apache Pig (https://pig.apache.org/) queries on YARN. */
+export interface PigJob {
+  /** Optional. A mapping of property names to values, used to configure Pig. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/hadoop/conf/*-site.xml, /etc/pig/conf/pig.properties, and classes in user code. */
   properties?: StringMap | undefined;
-  /** Optional. HCFS URIs of jar files to add to the CLASSPATH of the Hive server and Hadoop MapReduce (MR) tasks. Can contain Hive SerDes and UDFs. */
-  jarFileUris?: StringList | undefined;
-  /** The HCFS URI of the script that contains Hive queries. */
-  queryFileUri?: string | undefined;
-  /** Optional. Mapping of query variable names to values (equivalent to the Hive command: SET name="value";). */
+  /** Optional. Mapping of query variable names to values (equivalent to the Pig command: name=[value]). */
   scriptVariables?: StringMap | undefined;
+  /** The HCFS URI of the script that contains the Pig queries. */
+  queryFileUri?: string | undefined;
+  /** Optional. The runtime log config for job execution. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Optional. HCFS URIs of jar files to add to the CLASSPATH of the Pig Client and Hadoop MapReduce (MR) tasks. Can contain Pig UDFs. */
+  jarFileUris?: StringList | undefined;
+  /** Optional. Whether to continue executing queries if a query fails. The default value is false. Setting to true can be useful when executing independent parallel queries. */
+  continueOnFailure?: boolean | undefined;
   /** A list of queries. */
   queryList?: QueryList | undefined;
 }
-/** A Dataproc job for running Apache Flink applications on YARN. */
-export interface FlinkJob {
-  /** Optional. HCFS URI of the savepoint, which contains the last saved progress for starting the current job. */
-  savepointUri?: string | undefined;
-  /** The HCFS URI of the jar file that contains the main class. */
-  mainJarFileUri?: string | undefined;
-  /** The name of the driver's main class. The jar file that contains the class must be in the default CLASSPATH or specified in jarFileUris. */
-  mainClass?: string | undefined;
-  /** Optional. A mapping of property names to values, used to configure Flink. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/flink/conf/flink-defaults.conf and classes in user code. */
-  properties?: StringMap | undefined;
-  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision might occur that causes an incorrect job submission. */
-  args?: StringList | undefined;
-  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Flink driver and tasks. */
+/** Job scheduling options. */
+export interface JobScheduling {
+  /** Optional. Maximum total number of times a driver can be restarted as a result of the driver exiting with a non-zero code. After the maximum number is reached, the job will be reported as failed.Maximum value is 240.Note: Currently, this restartable job option is not supported in Dataproc workflow templates (https://cloud.google.com/dataproc/docs/concepts/workflows/using-workflows#adding_jobs_to_a_template). */
+  maxFailuresTotal?: number | undefined;
+  /** Optional. Maximum number of times per hour a driver can be restarted as a result of driver exiting with non-zero code before job is reported failed.A job might be reported as thrashing if the driver exits with a non-zero code four times within a 10-minute window.Maximum value is 10.Note: This restartable job option is not supported in Dataproc workflow templates (https://cloud.google.com/dataproc/docs/concepts/workflows/using-workflows#adding_jobs_to_a_template). */
+  maxFailuresPerHour?: number | undefined;
+}
+export type JobStatusList = Array<JobStatus>;
+/** A Dataproc job for running Apache Spark (https://spark.apache.org/) applications on YARN. */
+export interface SparkJob {
+  /** Optional. HCFS URIs of jar files to add to the CLASSPATHs of the Spark driver and tasks. */
   jarFileUris?: StringList | undefined;
+  /** The name of the driver's main class. The jar file that contains the class must be in the default CLASSPATH or specified in SparkJob.jar_file_uris. */
+  mainClass?: string | undefined;
   /** Optional. The runtime log config for job execution. */
   loggingConfig?: LoggingConfig | undefined;
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
+  /** Optional. The arguments to pass to the driver. Do not include arguments, such as --conf, that can be set as job properties, since a collision may occur that causes an incorrect job submission. */
+  args?: StringList | undefined;
+  /** Optional. A mapping of property names to values, used to configure Spark. Properties that conflict with values set by the Dataproc API might be overwritten. Can include properties set in /etc/spark/conf/spark-defaults.conf and classes in user code. */
+  properties?: StringMap | undefined;
+  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. Useful for naively parallel tasks. */
+  fileUris?: StringList | undefined;
+  /** The HCFS URI of the jar file that contains the main class. */
+  mainJarFileUri?: string | undefined;
 }
 /** A Dataproc job resource. */
 export interface Job {
-  /** Optional. Job is a Presto job. */
-  prestoJob?: PrestoJob | undefined;
-  /** Output only. The job status. Additional application-specific status information might be contained in the type_job and yarn_applications fields. */
-  status?: JobStatus | undefined;
-  /** Optional. The labels to associate with this job. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a job. */
-  labels?: StringMap | undefined;
-  /** Optional. Driver scheduling configuration. */
-  driverSchedulingConfig?: DriverSchedulingConfig | undefined;
-  /** Output only. If present, the location of miscellaneous control files which can be used as part of job setup and handling. If not present, control files might be placed in the same location as driver_output_uri. */
-  driverControlFilesUri?: string | undefined;
-  /** Optional. Job is a SparkSql job. */
-  sparkSqlJob?: SparkSqlJob | undefined;
-  /** Optional. The fully qualified reference to the job, which can be used to obtain the equivalent REST path of the job resource. If this property is not specified when a job is created, the server generates a job_id. */
-  reference?: JobReference | undefined;
-  /** Optional. Job is a Trino job. */
-  trinoJob?: TrinoJob | undefined;
+  /** Output only. A UUID that uniquely identifies a job within the project over time. This is in contrast to a user-settable reference.job_id that might be reused over time. */
+  jobUuid?: string | undefined;
   /** Required. Job information, including how, when, and where to run the job. */
   placement?: JobPlacement | undefined;
-  /** Optional. Job is a Pig job. */
-  pigJob?: PigJob | undefined;
-  /** Optional. Job is a SparkR job. */
-  sparkRJob?: SparkRJob | undefined;
-  /** Output only. The collection of YARN applications spun up by this job.Beta Feature: This report is available for testing purposes only. It might be changed before final release. */
-  yarnApplications?: YarnApplicationList | undefined;
-  /** Optional. Job is a Spark job. */
-  sparkJob?: SparkJob | undefined;
   /** Output only. A URI pointing to the location of the stdout of the job's driver program. */
   driverOutputResourceUri?: string | undefined;
+  /** Optional. Job is a SparkSql job. */
+  sparkSqlJob?: SparkSqlJob | undefined;
+  /** Optional. Job is a SparkR job. */
+  sparkRJob?: SparkRJob | undefined;
+  /** Output only. The job status. Additional application-specific status information might be contained in the type_job and yarn_applications fields. */
+  status?: JobStatus | undefined;
+  /** Optional. Driver scheduling configuration. */
+  driverSchedulingConfig?: DriverSchedulingConfig | undefined;
+  /** Optional. Job is a Hive job. */
+  hiveJob?: HiveJob | undefined;
+  /** Optional. The fully qualified reference to the job, which can be used to obtain the equivalent REST path of the job resource. If this property is not specified when a job is created, the server generates a job_id. */
+  reference?: JobReference | undefined;
+  /** Optional. The labels to associate with this job. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a job. */
+  labels?: StringMap | undefined;
+  /** Output only. If present, the location of miscellaneous control files which can be used as part of job setup and handling. If not present, control files might be placed in the same location as driver_output_uri. */
+  driverControlFilesUri?: string | undefined;
+  /** Optional. Job is a Trino job. */
+  trinoJob?: TrinoJob | undefined;
+  /** Output only. Indicates whether the job is completed. If the value is false, the job is still in progress. If true, the job is completed, and status.state field will indicate if it was successful, failed, or cancelled. */
+  done?: boolean | undefined;
   /** Optional. Job is a Hadoop job. */
   hadoopJob?: HadoopJob | undefined;
+  /** Output only. The collection of YARN applications spun up by this job.Beta Feature: This report is available for testing purposes only. It might be changed before final release. */
+  yarnApplications?: YarnApplicationList | undefined;
+  /** Optional. Job is a Flink job. */
+  flinkJob?: FlinkJob | undefined;
+  /** Optional. Job is a PySpark job. */
+  pysparkJob?: PySparkJob | undefined;
+  /** Optional. Job is a Presto job. */
+  prestoJob?: PrestoJob | undefined;
+  /** Optional. Job is a Pig job. */
+  pigJob?: PigJob | undefined;
   /** Optional. Job scheduling configuration. */
   scheduling?: JobScheduling | undefined;
   /** Output only. The previous job status. */
   statusHistory?: JobStatusList | undefined;
-  /** Output only. Indicates whether the job is completed. If the value is false, the job is still in progress. If true, the job is completed, and status.state field will indicate if it was successful, failed, or cancelled. */
-  done?: boolean | undefined;
-  /** Optional. Job is a PySpark job. */
-  pysparkJob?: PySparkJob | undefined;
-  /** Output only. A UUID that uniquely identifies a job within the project over time. This is in contrast to a user-settable reference.job_id that might be reused over time. */
-  jobUuid?: string | undefined;
-  /** Optional. Job is a Hive job. */
-  hiveJob?: HiveJob | undefined;
-  /** Optional. Job is a Flink job. */
-  flinkJob?: FlinkJob | undefined;
+  /** Optional. Job is a Spark job. */
+  sparkJob?: SparkJob | undefined;
 }
 export interface CancelProjectsRegionsOperationsRequest {
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 export interface ComputeTuningConfigProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. Spark semantic query ID. */
-  semanticQueryId?: string | undefined;
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
   /** Required. The fully qualified name of the spark application to retrieve autotuning configuration for in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
   /** Required. Spark execution ID for the query. */
   executionId?: string | undefined;
+  /** Required. Spark semantic query ID. */
+  semanticQueryId?: string | undefined;
 }
 /** Response for ComputeTuningConfig RPC. */
 export interface ComputeTuningConfigResponse {
   /** Recommended Spark properties for the query (e.g., {"spark.sql.shuffle.partitions": "500"}). */
   recommendedProperties?: StringMap | undefined;
 }
-export type AutoscalingPolicyClusterTypeEnum =
-  | "CLUSTER_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "ZERO_SCALE";
 /** Configuration for the size bounds of an instance group, including its proportional size to other groups. */
 export interface InstanceGroupAutoscalingPolicyConfig {
-  /** Optional. Weight for the instance group, which is used to determine the fraction of total workers in the cluster from this instance group. For example, if primary workers have weight 2, and secondary workers have weight 1, the cluster will have approximately 2 primary workers for each secondary worker.The cluster may not reach the specified balance if constrained by min/max bounds or other autoscaling settings. For example, if max_instances for secondary workers is 0, then only primary workers will be added. The cluster can also be out of balance when created.If weight is not set on any instance group, the cluster will default to equal weight for all groups: the cluster will attempt to maintain an equal number of workers in each group within the configured size bounds for each group. If weight is set for one group only, the cluster will default to zero weight on the unset group. For example if weight is set only on primary workers, the cluster will use primary workers only and no secondary workers. */
-  weight?: number | undefined;
   /** Optional. Minimum number of instances for this group.Primary workers - Bounds: 2, max_instances. Default: 2. Secondary workers - Bounds: 0, max_instances. Default: 0. */
   minInstances?: number | undefined;
   /** Required. Maximum number of instances for this group. Required for primary workers. Note that by default, clusters will not use secondary workers. Required for secondary workers if the minimum secondary instances is set.Primary workers - Bounds: [min_instances, ). Secondary workers - Bounds: [min_instances, ). Default: 0. */
   maxInstances?: number | undefined;
+  /** Optional. Weight for the instance group, which is used to determine the fraction of total workers in the cluster from this instance group. For example, if primary workers have weight 2, and secondary workers have weight 1, the cluster will have approximately 2 primary workers for each secondary worker.The cluster may not reach the specified balance if constrained by min/max bounds or other autoscaling settings. For example, if max_instances for secondary workers is 0, then only primary workers will be added. The cluster can also be out of balance when created.If weight is not set on any instance group, the cluster will default to equal weight for all groups: the cluster will attempt to maintain an equal number of workers in each group within the configured size bounds for each group. If weight is set for one group only, the cluster will default to zero weight on the unset group. For example if weight is set only on primary workers, the cluster will use primary workers only and no secondary workers. */
+  weight?: number | undefined;
+}
+/** Basic autoscaling configurations for Spark Standalone. */
+export interface SparkStandaloneAutoscalingConfig {
+  /** Optional. Minimum scale-up threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2-worker scale-up for the cluster to scale. A threshold of 0 means the autoscaler will scale up on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
+  scaleUpMinWorkerFraction?: number | undefined;
+  /** Required. Fraction of required workers to add to Spark Standalone clusters. A scale-up factor of 1.0 will result in scaling up so that there are no more required workers for the Spark Job (more aggressive scaling). A scale-up factor closer to 0 will result in a smaller magnitude of scaling up (less aggressive scaling).Bounds: 0.0, 1.0. */
+  scaleUpFactor?: number | undefined;
+  /** Required. Fraction of required executors to remove from Spark Serverless clusters. A scale-down factor of 1.0 will result in scaling down so that there are no more executors for the Spark Job.(more aggressive scaling). A scale-down factor closer to 0 will result in a smaller magnitude of scaling donw (less aggressive scaling).Bounds: 0.0, 1.0. */
+  scaleDownFactor?: number | undefined;
+  /** Required. Timeout for Spark graceful decommissioning of spark workers. Specifies the duration to wait for spark worker to complete spark decommissioning tasks before forcefully removing workers. Only applicable to downscaling operations.Bounds: 0s, 1d. */
+  gracefulDecommissionTimeout?: string | undefined;
+  /** Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
+  scaleDownMinWorkerFraction?: number | undefined;
+  /** Optional. Remove only idle workers when scaling down cluster */
+  removeOnlyIdleWorkers?: boolean | undefined;
 }
 /** Basic autoscaling configurations for YARN. */
 export interface BasicYarnAutoscalingConfig {
   /** Optional. Minimum scale-up threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2-worker scale-up for the cluster to scale. A threshold of 0 means the autoscaler will scale up on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
   scaleUpMinWorkerFraction?: number | undefined;
-  /** Required. Fraction of average YARN pending memory in the last cooldown period for which to remove workers. A scale-down factor of 1 will result in scaling down so that there is no available memory remaining after the update (more aggressive scaling). A scale-down factor of 0 disables removing workers, which can be beneficial for autoscaling a single job. See How autoscaling works (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/autoscaling#how_autoscaling_works) for more information.Bounds: 0.0, 1.0. */
-  scaleDownFactor?: number | undefined;
-  /** Required. Timeout for YARN graceful decommissioning of Node Managers. Specifies the duration to wait for jobs to complete before forcefully removing workers (and potentially interrupting jobs). Only applicable to downscaling operations.Bounds: 0s, 1d. */
-  gracefulDecommissionTimeout?: string | undefined;
+  /** Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
+  scaleDownMinWorkerFraction?: number | undefined;
   /** Required. Fraction of average YARN pending memory in the last cooldown period for which to add workers. A scale-up factor of 1.0 will result in scaling up so that there is no pending memory remaining after the update (more aggressive scaling). A scale-up factor closer to 0 will result in a smaller magnitude of scaling up (less aggressive scaling). See How autoscaling works (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/autoscaling#how_autoscaling_works) for more information.Bounds: 0.0, 1.0. */
   scaleUpFactor?: number | undefined;
-  /** Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
-  scaleDownMinWorkerFraction?: number | undefined;
-}
-/** Basic autoscaling configurations for Spark Standalone. */
-export interface SparkStandaloneAutoscalingConfig {
-  /** Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
-  scaleDownMinWorkerFraction?: number | undefined;
-  /** Required. Fraction of required executors to remove from Spark Serverless clusters. A scale-down factor of 1.0 will result in scaling down so that there are no more executors for the Spark Job.(more aggressive scaling). A scale-down factor closer to 0 will result in a smaller magnitude of scaling donw (less aggressive scaling).Bounds: 0.0, 1.0. */
-  scaleDownFactor?: number | undefined;
-  /** Required. Timeout for Spark graceful decommissioning of spark workers. Specifies the duration to wait for spark worker to complete spark decommissioning tasks before forcefully removing workers. Only applicable to downscaling operations.Bounds: 0s, 1d. */
+  /** Required. Timeout for YARN graceful decommissioning of Node Managers. Specifies the duration to wait for jobs to complete before forcefully removing workers (and potentially interrupting jobs). Only applicable to downscaling operations.Bounds: 0s, 1d. */
   gracefulDecommissionTimeout?: string | undefined;
-  /** Optional. Minimum scale-up threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2-worker scale-up for the cluster to scale. A threshold of 0 means the autoscaler will scale up on any recommended change.Bounds: 0.0, 1.0. Default: 0.0. */
-  scaleUpMinWorkerFraction?: number | undefined;
-  /** Optional. Remove only idle workers when scaling down cluster */
-  removeOnlyIdleWorkers?: boolean | undefined;
-  /** Required. Fraction of required workers to add to Spark Standalone clusters. A scale-up factor of 1.0 will result in scaling up so that there are no more required workers for the Spark Job (more aggressive scaling). A scale-up factor closer to 0 will result in a smaller magnitude of scaling up (less aggressive scaling).Bounds: 0.0, 1.0. */
-  scaleUpFactor?: number | undefined;
+  /** Required. Fraction of average YARN pending memory in the last cooldown period for which to remove workers. A scale-down factor of 1 will result in scaling down so that there is no available memory remaining after the update (more aggressive scaling). A scale-down factor of 0 disables removing workers, which can be beneficial for autoscaling a single job. See How autoscaling works (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/autoscaling#how_autoscaling_works) for more information.Bounds: 0.0, 1.0. */
+  scaleDownFactor?: number | undefined;
 }
 /** Basic algorithm for autoscaling. */
 export interface BasicAutoscalingAlgorithm {
-  /** Optional. YARN autoscaling configuration. */
-  yarnConfig?: BasicYarnAutoscalingConfig | undefined;
-  /** Optional. Duration between scaling events. A scaling period starts after the update operation from the previous event has completed.Bounds: 2m, 1d. Default: 2m. */
-  cooldownPeriod?: string | undefined;
   /** Optional. Spark Standalone autoscaling configuration */
   sparkStandaloneConfig?: SparkStandaloneAutoscalingConfig | undefined;
+  /** Optional. Duration between scaling events. A scaling period starts after the update operation from the previous event has completed.Bounds: 2m, 1d. Default: 2m. */
+  cooldownPeriod?: string | undefined;
+  /** Optional. YARN autoscaling configuration. */
+  yarnConfig?: BasicYarnAutoscalingConfig | undefined;
 }
+export type AutoscalingPolicyClusterTypeEnum =
+  | "CLUSTER_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "ZERO_SCALE";
 /** Describes an autoscaling policy for Dataproc cluster autoscaler. */
 export interface AutoscalingPolicy {
+  /** Optional. Describes how the autoscaler will operate for secondary workers. */
+  secondaryWorkerConfig?: InstanceGroupAutoscalingPolicyConfig | undefined;
   /** Optional. The labels to associate with this autoscaling policy. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with an autoscaling policy. */
   labels?: StringMap | undefined;
+  /** Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id}/locations/{location}/autoscalingPolicies/{policy_id} */
+  name?: string | undefined;
+  basicAlgorithm?: BasicAutoscalingAlgorithm | undefined;
   /** Optional. The type of the clusters for which this autoscaling policy is to be configured. */
   clusterType?: AutoscalingPolicyClusterTypeEnum | (string & {}) | undefined;
   /** Required. The policy id.The id must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). Cannot begin or end with underscore or hyphen. Must consist of between 3 and 50 characters. */
   id?: string | undefined;
-  /** Optional. Describes how the autoscaler will operate for secondary workers. */
-  secondaryWorkerConfig?: InstanceGroupAutoscalingPolicyConfig | undefined;
-  /** Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id}/locations/{location}/autoscalingPolicies/{policy_id} */
-  name?: string | undefined;
   /** Required. Describes how the autoscaler will operate for primary workers. */
   workerConfig?: InstanceGroupAutoscalingPolicyConfig | undefined;
-  basicAlgorithm?: BasicAutoscalingAlgorithm | undefined;
 }
 export interface CreateProjectsLocationsAutoscalingPoliciesRequest extends AutoscalingPolicy {
   /** Required. The "resource name" of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies.create, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.autoscalingPolicies.create, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
   parent: string;
+}
+/** A configuration for running an Apache SparkR (https://spark.apache.org/docs/latest/sparkr.html) batch workload. */
+export interface SparkRBatch {
+  /** Optional. The arguments to pass to the Spark driver. Do not include arguments that can be set as batch properties, such as --conf, since a collision can occur that causes an incorrect batch submission. */
+  args?: StringList | undefined;
+  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. */
+  fileUris?: StringList | undefined;
+  /** Required. The HCFS URI of the main R file to use as the driver. Must be a .R or .r file. */
+  mainRFileUri?: string | undefined;
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
+}
+/** Spark History Server configuration for the workload. */
+export interface SparkHistoryServerConfig {
+  /** Optional. Resource name of an existing Dataproc Cluster to act as a Spark History Server for the workload.Example: projects/[project_id]/regions/[region]/clusters/[cluster_name] */
+  dataprocCluster?: string | undefined;
+}
+/** Auxiliary services configuration for a workload. */
+export interface PeripheralsConfig {
+  /** Optional. Resource name of an existing Dataproc Metastore service.Example: projects/[project_id]/locations/[region]/services/[service_id] */
+  metastoreService?: string | undefined;
+  /** Optional. The Spark History Server configuration for the workload. */
+  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
+}
+export type AuthenticationConfigUserWorkloadAuthenticationTypeEnum =
+  | "AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "SERVICE_ACCOUNT"
+  | "END_USER_CREDENTIALS";
+/** Authentication configuration for a workload is used to set the default identity for the workload execution. The config specifies the type of identity (service account or user) that will be used by workloads to access resources on the project(s). */
+export interface AuthenticationConfig {
+  /** Optional. Authentication type for the user workload running in containers. */
+  userWorkloadAuthenticationType?:
+    | AuthenticationConfigUserWorkloadAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+}
+/** Execution configuration for a workload. */
+export interface ExecutionConfig {
+  /** Optional. Service account that used to execute workload. */
+  serviceAccount?: string | undefined;
+  /** Optional. Associates Resource Manager tags with the workload nodes. There is a max limit of 30 tags. Keys and values can be either in numeric format, such as tagKeys/{tag_key_id} and tagValues/{tag_value_id}, or in namespaced format, such as {org_id|project_id}/{tag_key_short_name} and {tag_value_short_name}. */
+  resourceManagerTags?: StringMap | undefined;
+  /** Optional. Tags used for network traffic control. */
+  networkTags?: StringList | undefined;
+  /** Optional. The duration after which the workload will be terminated, specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a batch workload, the workload will be allowed to run until it exits naturally (or run forever without exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes; maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first. */
+  ttl?: string | undefined;
+  /** Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first. */
+  idleTtl?: string | undefined;
+  /** Optional. The Cloud KMS key to use for encryption. */
+  kmsKey?: string | undefined;
+  /** Optional. A Cloud Storage bucket used to stage workload dependencies, config files, and store workload output and other ephemeral data, such as Spark history files. If you do not specify a staging bucket, Cloud Dataproc will determine a Cloud Storage location according to the region where your workload is running, and then create and manage project-level, per-location staging and temporary buckets. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
+  stagingBucket?: string | undefined;
+  /** Optional. Network URI to connect workload to. */
+  networkUri?: string | undefined;
+  /** Optional. Authentication configuration used to set the default identity for the workload execution. The config specifies the type of identity (service account or user) that will be used by workloads to access resources on the project(s). */
+  authenticationConfig?: AuthenticationConfig | undefined;
+  /** Optional. Subnetwork URI to connect workload to. */
+  subnetworkUri?: string | undefined;
+}
+/** Environment configuration for a workload. */
+export interface EnvironmentConfig {
+  /** Optional. Peripherals configuration that workload has access to. */
+  peripheralsConfig?: PeripheralsConfig | undefined;
+  /** Optional. Execution configuration for a workload. */
+  executionConfig?: ExecutionConfig | undefined;
+}
+/** A configuration for running a PySpark Notebook batch workload. */
+export interface PySparkNotebookBatch {
+  /** Optional. HCFS URIs of Python files to pass to the PySpark framework. */
+  pythonFileUris?: StringList | undefined;
+  /** Optional. The parameters to pass to the notebook. */
+  params?: StringMap | undefined;
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
+  /** Optional. HCFS URIs of files to be placed in the working directory of each executor */
+  fileUris?: StringList | undefined;
+  /** Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH. */
+  jarFileUris?: StringList | undefined;
+  /** Required. The HCFS URI of the notebook file to execute. */
+  notebookFileUri?: string | undefined;
+}
+export type BatchStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "CANCELLING"
+  | "CANCELLED"
+  | "SUCCEEDED"
+  | "FAILED";
+/** Configuration for PyPi repository */
+export interface PyPiRepositoryConfig {
+  /** Optional. The PyPi repository address. Note: This field is not available for batch workloads. */
+  pypiRepository?: string | undefined;
+}
+/** Configuration for dependency repositories */
+export interface RepositoryConfig {
+  /** Optional. Configuration for PyPi repository. */
+  pypiRepositoryConfig?: PyPiRepositoryConfig | undefined;
 }
 export type AutotuningConfigScenariosItemEnum =
   | "SCENARIO_UNSPECIFIED"
@@ -1363,68 +1461,20 @@ export interface AutotuningConfig {
   /** Optional. Scenarios for which tunings are applied. */
   scenarios?: AutotuningConfigScenariosItemEnumList | undefined;
 }
-/** Configuration for PyPi repository */
-export interface PyPiRepositoryConfig {
-  /** Optional. The PyPi repository address. Note: This field is not available for batch workloads. */
-  pypiRepository?: string | undefined;
-}
-/** Configuration for dependency repositories */
-export interface RepositoryConfig {
-  /** Optional. Configuration for PyPi repository. */
-  pypiRepositoryConfig?: PyPiRepositoryConfig | undefined;
-}
 /** Runtime configuration for a workload. */
 export interface RuntimeConfig {
-  /** Optional. A mapping of property names to values, which are used to configure workload execution. */
-  properties?: StringMap | undefined;
-  /** Optional. Autotuning configuration of the workload. */
-  autotuningConfig?: AutotuningConfig | undefined;
-  /** Optional. Optional custom container image for the job runtime environment. If not specified, a default container image will be used. */
-  containerImage?: string | undefined;
   /** Optional. Version of the batch runtime. */
   version?: string | undefined;
-  /** Optional. Cohort identifier. Identifies families of the workloads that have the same shape, for example, daily ETL jobs. */
-  cohort?: string | undefined;
   /** Optional. Dependency repository configuration. */
   repositoryConfig?: RepositoryConfig | undefined;
-}
-/** A configuration for running an Apache Spark (https://spark.apache.org/) batch workload. */
-export interface SparkBatch {
-  /** Optional. The name of the driver main class. The jar file that contains the class must be in the classpath or specified in jar_file_uris. */
-  mainClass?: string | undefined;
-  /** Optional. The HCFS URI of the jar file that contains the main class. */
-  mainJarFileUri?: string | undefined;
-  /** Optional. The arguments to pass to the driver. Do not include arguments that can be set as batch properties, such as --conf, since a collision can occur that causes an incorrect batch submission. */
-  args?: StringList | undefined;
-  /** Optional. HCFS URIs of jar files to add to the classpath of the Spark driver and tasks. */
-  jarFileUris?: StringList | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. */
-  fileUris?: StringList | undefined;
-}
-export type BatchStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "CANCELLING"
-  | "CANCELLED"
-  | "SUCCEEDED"
-  | "FAILED";
-/** A configuration for running a PySpark Notebook batch workload. */
-export interface PySparkNotebookBatch {
-  /** Optional. The parameters to pass to the notebook. */
-  params?: StringMap | undefined;
-  /** Optional. HCFS URIs of Python files to pass to the PySpark framework. */
-  pythonFileUris?: StringList | undefined;
-  /** Required. The HCFS URI of the notebook file to execute. */
-  notebookFileUri?: string | undefined;
-  /** Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH. */
-  jarFileUris?: StringList | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. HCFS URIs of files to be placed in the working directory of each executor */
-  fileUris?: StringList | undefined;
+  /** Optional. A mapping of property names to values, which are used to configure workload execution. */
+  properties?: StringMap | undefined;
+  /** Optional. Cohort identifier. Identifies families of the workloads that have the same shape, for example, daily ETL jobs. */
+  cohort?: string | undefined;
+  /** Optional. Optional custom container image for the job runtime environment. If not specified, a default container image will be used. */
+  containerImage?: string | undefined;
+  /** Optional. Autotuning configuration of the workload. */
+  autotuningConfig?: AutotuningConfig | undefined;
 }
 /** A configuration for running an Apache PySpark (https://spark.apache.org/docs/latest/api/python/getting_started/quickstart.html) batch workload. */
 export interface PySparkBatch {
@@ -1432,105 +1482,38 @@ export interface PySparkBatch {
   jarFileUris?: StringList | undefined;
   /** Optional. HCFS URIs of files to be placed in the working directory of each executor. */
   fileUris?: StringList | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. HCFS file URIs of Python files to pass to the PySpark framework. Supported file types: .py, .egg, and .zip. */
-  pythonFileUris?: StringList | undefined;
   /** Required. The HCFS URI of the main Python file to use as the Spark driver. Must be a .py file. */
   mainPythonFileUri?: string | undefined;
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
   /** Optional. The arguments to pass to the driver. Do not include arguments that can be set as batch properties, such as --conf, since a collision can occur that causes an incorrect batch submission. */
   args?: StringList | undefined;
+  /** Optional. HCFS file URIs of Python files to pass to the PySpark framework. Supported file types: .py, .egg, and .zip. */
+  pythonFileUris?: StringList | undefined;
+}
+/** A configuration for running an Apache Spark (https://spark.apache.org/) batch workload. */
+export interface SparkBatch {
+  /** Optional. The HCFS URI of the jar file that contains the main class. */
+  mainJarFileUri?: string | undefined;
+  /** Optional. HCFS URIs of jar files to add to the classpath of the Spark driver and tasks. */
+  jarFileUris?: StringList | undefined;
+  /** Optional. The name of the driver main class. The jar file that contains the class must be in the classpath or specified in jar_file_uris. */
+  mainClass?: string | undefined;
+  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. */
+  fileUris?: StringList | undefined;
+  /** Optional. The arguments to pass to the driver. Do not include arguments that can be set as batch properties, such as --conf, since a collision can occur that causes an incorrect batch submission. */
+  args?: StringList | undefined;
+  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
+  archiveUris?: StringList | undefined;
 }
 /** A configuration for running Apache Spark SQL (https://spark.apache.org/sql/) queries as a batch workload. */
 export interface SparkSqlBatch {
-  /** Required. The HCFS URI of the script that contains Spark SQL queries to execute. */
-  queryFileUri?: string | undefined;
   /** Optional. Mapping of query variable names to values (equivalent to the Spark SQL command: SET name="value";). */
   queryVariables?: StringMap | undefined;
   /** Optional. HCFS URIs of jar files to be added to the Spark CLASSPATH. */
   jarFileUris?: StringList | undefined;
-}
-/** The usage snapshot represents the resources consumed by a workload at a specified time. */
-export interface UsageSnapshot {
-  /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
-  acceleratorType?: string | undefined;
-  /** Optional. Milli (one-thousandth) accelerator for A100-80 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorA10080?: string | undefined;
-  /** Optional. Shuffle Storage in gigabytes (GB). (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  shuffleStorageGb?: string | undefined;
-  /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcu?: string | undefined;
-  /** Optional. The timestamp of the usage snapshot. */
-  snapshotTime?: string | undefined;
-  /** Optional. Shuffle Storage in gigabytes (GB) charged at premium tier. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  shuffleStorageGbPremium?: string | undefined;
-  /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) charged at premium tier (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcuPremium?: string | undefined;
-  /** Optional. Milli (one-thousandth) accelerator for L4 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorL4?: string | undefined;
-  /** Optional. Milli (one-thousandth) accelerator for A100-40 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorA10040?: string | undefined;
-  /** Optional. Milli (one-thousandth) accelerator. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) Deprecated: This field is only used in runtime versions below 3.0. */
-  milliAccelerator?: string | undefined;
-}
-/** Usage metrics represent approximate total resources consumed by a workload. */
-export interface UsageMetrics {
-  /** Optional. L4 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsL4?: string | undefined;
-  /** Optional. The timestamp of the usage metrics. */
-  updateTime?: string | undefined;
-  /** Optional. A100-40 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsA10040?: string | undefined;
-  /** Optional. Shuffle storage usage in (GB x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  shuffleStorageGbSeconds?: string | undefined;
-  /** Optional. Accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). Deprecated: This field is only used in runtime versions below 3.0. */
-  milliAcceleratorSeconds?: string | undefined;
-  /** Optional. DCU (Dataproc Compute Units) usage in (milliDCU x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcuSeconds?: string | undefined;
-  /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
-  acceleratorType?: string | undefined;
-  /** Optional. A100-80 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsA10080?: string | undefined;
-}
-export type CohortInfoCohortSourceEnum = "COHORT_SOURCE_UNSPECIFIED" | "USER_PROVIDED" | "AIRFLOW";
-/** Information about the cohort that the workload belongs to. */
-export interface CohortInfo {
-  /** Output only. Final cohort that was used to tune the workload. */
-  cohort?: string | undefined;
-  /** Output only. Source of the cohort. */
-  cohortSource?: CohortInfoCohortSourceEnum | (string & {}) | undefined;
-}
-/** Annotatated property value. */
-export interface ValueInfo {
-  /** Property value. */
-  value?: string | undefined;
-  /** Optional. Value which was replaced by the corresponding component. */
-  overriddenValue?: string | undefined;
-  /** Annotation, comment or explanation why the property was set. */
-  annotation?: string | undefined;
-}
-export type ValueInfoMap = { [key: string]: ValueInfo | undefined };
-/** Properties of the workload organized by origin. */
-export interface PropertiesInfo {
-  /** Output only. Properties set by autotuning engine. */
-  autotuningProperties?: ValueInfoMap | undefined;
-}
-/** Runtime information about workload execution. */
-export interface RuntimeInfo {
-  /** Output only. Snapshot of current workload resource usage. */
-  currentUsage?: UsageSnapshot | undefined;
-  /** Output only. Approximate workload resource usage, calculated when the workload completes (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)).Note: This metric calculation may change in the future, for example, to capture cumulative workload resource consumption during workload execution (see the Dataproc Serverless release notes (https://cloud.google.com/dataproc-serverless/docs/release-notes) for announcements, changes, fixes and other Dataproc developments). */
-  approximateUsage?: UsageMetrics | undefined;
-  /** Output only. A URI pointing to the location of the diagnostics tarball. */
-  diagnosticOutputUri?: string | undefined;
-  /** Output only. Information about the cohort that the workload belongs to. */
-  cohortInfo?: CohortInfo | undefined;
-  /** Output only. Map of remote access endpoints (such as web interfaces and APIs) to their URIs. */
-  endpoints?: StringMap | undefined;
-  /** Output only. A URI pointing to the location of the stdout and stderr of the workload. */
-  outputUri?: string | undefined;
-  /** Optional. Properties of the workload organized by origin. */
-  propertiesInfo?: PropertiesInfo | undefined;
+  /** Required. The HCFS URI of the script that contains Spark SQL queries to execute. */
+  queryFileUri?: string | undefined;
 }
 export type StateHistoryStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1542,117 +1525,134 @@ export type StateHistoryStateEnum =
   | "FAILED";
 /** Historical state information. */
 export interface StateHistory {
-  /** Output only. The state of the batch at this point in history. */
-  state?: StateHistoryStateEnum | (string & {}) | undefined;
-  /** Output only. The time when the batch entered the historical state. */
-  stateStartTime?: string | undefined;
   /** Output only. Details about the state at this point in history. */
   stateMessage?: string | undefined;
+  /** Output only. The time when the batch entered the historical state. */
+  stateStartTime?: string | undefined;
+  /** Output only. The state of the batch at this point in history. */
+  state?: StateHistoryStateEnum | (string & {}) | undefined;
 }
 export type StateHistoryList = Array<StateHistory>;
-/** A configuration for running an Apache SparkR (https://spark.apache.org/docs/latest/sparkr.html) batch workload. */
-export interface SparkRBatch {
-  /** Optional. The arguments to pass to the Spark driver. Do not include arguments that can be set as batch properties, such as --conf, since a collision can occur that causes an incorrect batch submission. */
-  args?: StringList | undefined;
-  /** Optional. HCFS URIs of archives to be extracted into the working directory of each executor. Supported file types: .jar, .tar, .tar.gz, .tgz, and .zip. */
-  archiveUris?: StringList | undefined;
-  /** Optional. HCFS URIs of files to be placed in the working directory of each executor. */
-  fileUris?: StringList | undefined;
-  /** Required. The HCFS URI of the main R file to use as the driver. Must be a .R or .r file. */
-  mainRFileUri?: string | undefined;
+export type CohortInfoCohortSourceEnum = "COHORT_SOURCE_UNSPECIFIED" | "USER_PROVIDED" | "AIRFLOW";
+/** Information about the cohort that the workload belongs to. */
+export interface CohortInfo {
+  /** Output only. Source of the cohort. */
+  cohortSource?: CohortInfoCohortSourceEnum | (string & {}) | undefined;
+  /** Output only. Final cohort that was used to tune the workload. */
+  cohort?: string | undefined;
 }
-export type AuthenticationConfigUserWorkloadAuthenticationTypeEnum =
-  | "AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "SERVICE_ACCOUNT"
-  | "END_USER_CREDENTIALS";
-/** Authentication configuration for a workload is used to set the default identity for the workload execution. The config specifies the type of identity (service account or user) that will be used by workloads to access resources on the project(s). */
-export interface AuthenticationConfig {
-  /** Optional. Authentication type for the user workload running in containers. */
-  userWorkloadAuthenticationType?:
-    | AuthenticationConfigUserWorkloadAuthenticationTypeEnum
-    | (string & {})
-    | undefined;
+/** Annotatated property value. */
+export interface ValueInfo {
+  /** Property value. */
+  value?: string | undefined;
+  /** Annotation, comment or explanation why the property was set. */
+  annotation?: string | undefined;
+  /** Optional. Value which was replaced by the corresponding component. */
+  overriddenValue?: string | undefined;
 }
-/** Execution configuration for a workload. */
-export interface ExecutionConfig {
-  /** Optional. Authentication configuration used to set the default identity for the workload execution. The config specifies the type of identity (service account or user) that will be used by workloads to access resources on the project(s). */
-  authenticationConfig?: AuthenticationConfig | undefined;
-  /** Optional. Network URI to connect workload to. */
-  networkUri?: string | undefined;
-  /** Optional. Tags used for network traffic control. */
-  networkTags?: StringList | undefined;
-  /** Optional. A Cloud Storage bucket used to stage workload dependencies, config files, and store workload output and other ephemeral data, such as Spark history files. If you do not specify a staging bucket, Cloud Dataproc will determine a Cloud Storage location according to the region where your workload is running, and then create and manage project-level, per-location staging and temporary buckets. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
-  stagingBucket?: string | undefined;
-  /** Optional. Subnetwork URI to connect workload to. */
-  subnetworkUri?: string | undefined;
-  /** Optional. The duration after which the workload will be terminated, specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a batch workload, the workload will be allowed to run until it exits naturally (or run forever without exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes; maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first. */
-  ttl?: string | undefined;
-  /** Optional. The Cloud KMS key to use for encryption. */
-  kmsKey?: string | undefined;
-  /** Optional. Associates Resource Manager tags with the workload nodes. There is a max limit of 30 tags. Keys and values can be either in numeric format, such as tagKeys/{tag_key_id} and tagValues/{tag_value_id}, or in namespaced format, such as {org_id|project_id}/{tag_key_short_name} and {tag_value_short_name}. */
-  resourceManagerTags?: StringMap | undefined;
-  /** Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first. */
-  idleTtl?: string | undefined;
-  /** Optional. Service account that used to execute workload. */
-  serviceAccount?: string | undefined;
+export type ValueInfoMap = { [key: string]: ValueInfo | undefined };
+/** Properties of the workload organized by origin. */
+export interface PropertiesInfo {
+  /** Output only. Properties set by autotuning engine. */
+  autotuningProperties?: ValueInfoMap | undefined;
 }
-/** Spark History Server configuration for the workload. */
-export interface SparkHistoryServerConfig {
-  /** Optional. Resource name of an existing Dataproc Cluster to act as a Spark History Server for the workload.Example: projects/[project_id]/regions/[region]/clusters/[cluster_name] */
-  dataprocCluster?: string | undefined;
+/** Usage metrics represent approximate total resources consumed by a workload. */
+export interface UsageMetrics {
+  /** Optional. DCU (Dataproc Compute Units) usage in (milliDCU x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliDcuSeconds?: string | undefined;
+  /** Optional. The timestamp of the usage metrics. */
+  updateTime?: string | undefined;
+  /** Optional. A100-40 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliAcceleratorSecondsA10040?: string | undefined;
+  /** Optional. L4 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliAcceleratorSecondsL4?: string | undefined;
+  /** Optional. A100-80 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliAcceleratorSecondsA10080?: string | undefined;
+  /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
+  acceleratorType?: string | undefined;
+  /** Optional. Shuffle storage usage in (GB x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  shuffleStorageGbSeconds?: string | undefined;
+  /** Optional. Accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). Deprecated: This field is only used in runtime versions below 3.0. */
+  milliAcceleratorSeconds?: string | undefined;
 }
-/** Auxiliary services configuration for a workload. */
-export interface PeripheralsConfig {
-  /** Optional. Resource name of an existing Dataproc Metastore service.Example: projects/[project_id]/locations/[region]/services/[service_id] */
-  metastoreService?: string | undefined;
-  /** Optional. The Spark History Server configuration for the workload. */
-  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
+/** The usage snapshot represents the resources consumed by a workload at a specified time. */
+export interface UsageSnapshot {
+  /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliDcu?: string | undefined;
+  /** Optional. Shuffle Storage in gigabytes (GB). (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
+  shuffleStorageGb?: string | undefined;
+  /** Optional. Milli (one-thousandth) accelerator for A100-80 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
+  milliAcceleratorA10080?: string | undefined;
+  /** Optional. The timestamp of the usage snapshot. */
+  snapshotTime?: string | undefined;
+  /** Optional. Milli (one-thousandth) accelerator for L4 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
+  milliAcceleratorL4?: string | undefined;
+  /** Optional. Milli (one-thousandth) accelerator. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) Deprecated: This field is only used in runtime versions below 3.0. */
+  milliAccelerator?: string | undefined;
+  /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) charged at premium tier (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
+  milliDcuPremium?: string | undefined;
+  /** Optional. Shuffle Storage in gigabytes (GB) charged at premium tier. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
+  shuffleStorageGbPremium?: string | undefined;
+  /** Optional. Milli (one-thousandth) accelerator for A100-40 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
+  milliAcceleratorA10040?: string | undefined;
+  /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
+  acceleratorType?: string | undefined;
 }
-/** Environment configuration for a workload. */
-export interface EnvironmentConfig {
-  /** Optional. Execution configuration for a workload. */
-  executionConfig?: ExecutionConfig | undefined;
-  /** Optional. Peripherals configuration that workload has access to. */
-  peripheralsConfig?: PeripheralsConfig | undefined;
+/** Runtime information about workload execution. */
+export interface RuntimeInfo {
+  /** Output only. A URI pointing to the location of the diagnostics tarball. */
+  diagnosticOutputUri?: string | undefined;
+  /** Output only. Information about the cohort that the workload belongs to. */
+  cohortInfo?: CohortInfo | undefined;
+  /** Optional. Properties of the workload organized by origin. */
+  propertiesInfo?: PropertiesInfo | undefined;
+  /** Output only. A URI pointing to the location of the stdout and stderr of the workload. */
+  outputUri?: string | undefined;
+  /** Output only. Approximate workload resource usage, calculated when the workload completes (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)).Note: This metric calculation may change in the future, for example, to capture cumulative workload resource consumption during workload execution (see the Dataproc Serverless release notes (https://cloud.google.com/dataproc-serverless/docs/release-notes) for announcements, changes, fixes and other Dataproc developments). */
+  approximateUsage?: UsageMetrics | undefined;
+  /** Output only. Map of remote access endpoints (such as web interfaces and APIs) to their URIs. */
+  endpoints?: StringMap | undefined;
+  /** Output only. Snapshot of current workload resource usage. */
+  currentUsage?: UsageSnapshot | undefined;
 }
 /** A representation of a batch workload in the service. */
 export interface Batch {
-  /** Optional. Runtime configuration for the batch execution. */
-  runtimeConfig?: RuntimeConfig | undefined;
+  /** Optional. SparkR batch config. */
+  sparkRBatch?: SparkRBatch | undefined;
   /** Output only. Batch state details, such as a failure description if the state is FAILED. */
   stateMessage?: string | undefined;
-  /** Optional. Spark batch config. */
-  sparkBatch?: SparkBatch | undefined;
-  /** Output only. The state of the batch. */
-  state?: BatchStateEnum | (string & {}) | undefined;
-  /** Output only. The resource name of the batch. */
-  name?: string | undefined;
-  /** Output only. The email address of the user who created the batch. */
-  creator?: string | undefined;
+  /** Optional. Environment configuration for the batch execution. */
+  environmentConfig?: EnvironmentConfig | undefined;
   /** Optional. PySpark notebook batch config. */
   pysparkNotebookBatch?: PySparkNotebookBatch | undefined;
+  /** Output only. The state of the batch. */
+  state?: BatchStateEnum | (string & {}) | undefined;
+  /** Optional. Runtime configuration for the batch execution. */
+  runtimeConfig?: RuntimeConfig | undefined;
+  /** Output only. The time when the batch entered a current state. */
+  stateTime?: string | undefined;
+  /** Output only. The email address of the user who created the batch. */
+  creator?: string | undefined;
   /** Optional. PySpark batch config. */
   pysparkBatch?: PySparkBatch | undefined;
-  /** Optional. SparkSql batch config. */
-  sparkSqlBatch?: SparkSqlBatch | undefined;
   /** Output only. The resource name of the operation associated with this batch. */
   operation?: string | undefined;
   /** Output only. The time when the batch was created. */
   createTime?: string | undefined;
-  /** Output only. The time when the batch entered a current state. */
-  stateTime?: string | undefined;
-  /** Output only. Runtime information about batch execution. */
-  runtimeInfo?: RuntimeInfo | undefined;
-  /** Output only. Historical state information for the batch. */
-  stateHistory?: StateHistoryList | undefined;
-  /** Optional. SparkR batch config. */
-  sparkRBatch?: SparkRBatch | undefined;
-  /** Optional. The labels to associate with this batch. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a batch. */
-  labels?: StringMap | undefined;
-  /** Optional. Environment configuration for the batch execution. */
-  environmentConfig?: EnvironmentConfig | undefined;
+  /** Optional. Spark batch config. */
+  sparkBatch?: SparkBatch | undefined;
   /** Output only. A batch UUID (Unique Universal Identifier). The service generates this value when it creates the batch. */
   uuid?: string | undefined;
+  /** Optional. SparkSql batch config. */
+  sparkSqlBatch?: SparkSqlBatch | undefined;
+  /** Output only. The resource name of the batch. */
+  name?: string | undefined;
+  /** Output only. Historical state information for the batch. */
+  stateHistory?: StateHistoryList | undefined;
+  /** Output only. Runtime information about batch execution. */
+  runtimeInfo?: RuntimeInfo | undefined;
+  /** Optional. The labels to associate with this batch. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a batch. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsBatchesRequest extends Batch {
   /** Optional. The ID to use for the batch, which will become the final component of the batch's resource name.This value must be 4-63 characters. Valid characters are /[a-z][0-9]-/. */
@@ -1661,14 +1661,6 @@ export interface CreateProjectsLocationsBatchesRequest extends Batch {
   requestId?: string | undefined;
   /** Required. The parent resource where this batch will be created. */
   parent: string;
-}
-export type JupyterConfigKernelEnum = "KERNEL_UNSPECIFIED" | "PYTHON" | "SCALA";
-/** Jupyter configuration for an interactive session. */
-export interface JupyterConfig {
-  /** Optional. Kernel */
-  kernel?: JupyterConfigKernelEnum | (string & {}) | undefined;
-  /** Optional. Display name, shown in the Jupyter kernelspec card. */
-  displayName?: string | undefined;
 }
 export type SessionStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1679,6 +1671,14 @@ export type SessionStateEnum =
   | "FAILED";
 /** Spark connect configuration for an interactive session. */
 export type SparkConnectConfig = CancelJobRequest;
+export type JupyterConfigKernelEnum = "KERNEL_UNSPECIFIED" | "PYTHON" | "SCALA";
+/** Jupyter configuration for an interactive session. */
+export interface JupyterConfig {
+  /** Optional. Kernel */
+  kernel?: JupyterConfigKernelEnum | (string & {}) | undefined;
+  /** Optional. Display name, shown in the Jupyter kernelspec card. */
+  displayName?: string | undefined;
+}
 export type SessionStateHistoryStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -1688,83 +1688,83 @@ export type SessionStateHistoryStateEnum =
   | "FAILED";
 /** Historical state information. */
 export interface SessionStateHistory {
-  /** Output only. Details about the state at this point in the session history. */
-  stateMessage?: string | undefined;
   /** Output only. The state of the session at this point in the session history. */
   state?: SessionStateHistoryStateEnum | (string & {}) | undefined;
+  /** Output only. Details about the state at this point in the session history. */
+  stateMessage?: string | undefined;
   /** Output only. The time when the session entered the historical state. */
   stateStartTime?: string | undefined;
 }
 export type SessionStateHistoryList = Array<SessionStateHistory>;
 /** A representation of a session. */
 export interface Session {
-  /** Output only. The email address of the user who created the session. */
-  creator?: string | undefined;
-  /** Output only. Session state details, such as the failure description if the state is FAILED. */
-  stateMessage?: string | undefined;
-  /** Optional. The labels to associate with the session. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a session. */
-  labels?: StringMap | undefined;
-  /** Optional. Jupyter session config. */
-  jupyterSession?: JupyterConfig | undefined;
-  /** Output only. A session UUID (Unique Universal Identifier). The service generates this value when it creates the session. */
-  uuid?: string | undefined;
-  /** Output only. The time when the session was created. */
-  createTime?: string | undefined;
   /** Output only. A state of the session. */
   state?: SessionStateEnum | (string & {}) | undefined;
-  /** Optional. Spark connect session config. */
-  sparkConnectSession?: CancelJobRequest | undefined;
-  /** Output only. The time when the session entered the current state. */
-  stateTime?: string | undefined;
-  /** Optional. Environment configuration for the session execution. */
-  environmentConfig?: EnvironmentConfig | undefined;
-  /** Output only. Historical state information for the session. */
-  stateHistory?: SessionStateHistoryList | undefined;
+  /** Output only. Session state details, such as the failure description if the state is FAILED. */
+  stateMessage?: string | undefined;
   /** Optional. Runtime configuration for the session execution. */
   runtimeConfig?: RuntimeConfig | undefined;
-  /** Optional. The session template used by the session.Resource names and short template IDs are valid. Examples: * projects/[project_id]/locations/[dataproc_region]/sessionTemplates/[template_id] * [template_id]The template must be in the same project and Dataproc region as the session. */
-  sessionTemplate?: string | undefined;
-  /** Identifier. The resource name of the session. */
-  name?: string | undefined;
   /** Optional. The email address of the user who owns the session. */
   user?: string | undefined;
+  /** Output only. The time when the session was created. */
+  createTime?: string | undefined;
+  /** Output only. The email address of the user who created the session. */
+  creator?: string | undefined;
+  /** Optional. The session template used by the session.Resource names and short template IDs are valid. Examples: * projects/[project_id]/locations/[dataproc_region]/sessionTemplates/[template_id] * [template_id]The template must be in the same project and Dataproc region as the session. */
+  sessionTemplate?: string | undefined;
+  /** Output only. A session UUID (Unique Universal Identifier). The service generates this value when it creates the session. */
+  uuid?: string | undefined;
+  /** Optional. Environment configuration for the session execution. */
+  environmentConfig?: EnvironmentConfig | undefined;
+  /** Optional. Spark connect session config. */
+  sparkConnectSession?: CancelJobRequest | undefined;
+  /** Optional. Jupyter session config. */
+  jupyterSession?: JupyterConfig | undefined;
   /** Output only. Runtime information about session execution. */
   runtimeInfo?: RuntimeInfo | undefined;
+  /** Output only. The time when the session entered the current state. */
+  stateTime?: string | undefined;
+  /** Output only. Historical state information for the session. */
+  stateHistory?: SessionStateHistoryList | undefined;
+  /** Optional. The labels to associate with the session. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a session. */
+  labels?: StringMap | undefined;
+  /** Identifier. The resource name of the session. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsSessionsRequest extends Session {
-  /** Required. The ID to use for the session, which becomes the final component of the session's resource name.This value must be 4-63 characters. Valid characters are /a-z-/. */
-  sessionId?: string | undefined;
   /** Required. The parent resource where this session will be created. */
   parent: string;
   /** Optional. A unique ID used to identify the request. If the service receives two CreateSessionRequests (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.CreateSessionRequest)s with the same ID, the second request is ignored, and the first Session is created and stored in the backend.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The value must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
+  /** Required. The ID to use for the session, which becomes the final component of the session's resource name.This value must be 4-63 characters. Valid characters are /a-z-/. */
+  sessionId?: string | undefined;
 }
 /** A representation of a session template. */
 export interface SessionTemplate {
-  /** Optional. Environment configuration for session execution. */
-  environmentConfig?: EnvironmentConfig | undefined;
-  /** Optional. User-friendly display name for the session template. Can be up to 63 characters. */
-  displayName?: string | undefined;
-  /** Optional. Spark connect session config. */
-  sparkConnectSession?: CancelJobRequest | undefined;
-  /** Output only. A session template UUID (Unique Universal Identifier). The service generates this value when it creates the session template. */
-  uuid?: string | undefined;
-  /** Optional. Labels to associate with sessions created using this template. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty, but, if present, must contain 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a session. */
-  labels?: StringMap | undefined;
-  /** Optional. Jupyter session config. */
-  jupyterSession?: JupyterConfig | undefined;
-  /** Output only. The time when the template was created. */
-  createTime?: string | undefined;
-  /** Output only. The email address of the user who created the template. */
-  creator?: string | undefined;
-  /** Optional. Brief description of the template. */
-  description?: string | undefined;
-  /** Output only. The time the template was last updated. */
-  updateTime?: string | undefined;
   /** Optional. Runtime configuration for session execution. */
   runtimeConfig?: RuntimeConfig | undefined;
   /** Required. Identifier. The resource name of the session template. */
   name?: string | undefined;
+  /** Optional. Environment configuration for session execution. */
+  environmentConfig?: EnvironmentConfig | undefined;
+  /** Optional. Spark connect session config. */
+  sparkConnectSession?: CancelJobRequest | undefined;
+  /** Optional. Labels to associate with sessions created using this template. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty, but, if present, must contain 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a session. */
+  labels?: StringMap | undefined;
+  /** Optional. Brief description of the template. */
+  description?: string | undefined;
+  /** Output only. The time when the template was created. */
+  createTime?: string | undefined;
+  /** Output only. The time the template was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The email address of the user who created the template. */
+  creator?: string | undefined;
+  /** Optional. User-friendly display name for the session template. Can be up to 63 characters. */
+  displayName?: string | undefined;
+  /** Output only. A session template UUID (Unique Universal Identifier). The service generates this value when it creates the session template. */
+  uuid?: string | undefined;
+  /** Optional. Jupyter session config. */
+  jupyterSession?: JupyterConfig | undefined;
 }
 export interface CreateProjectsLocationsSessionTemplatesRequest extends SessionTemplate {
   /** Required. The parent resource where this session template will be created. */
@@ -1775,192 +1775,75 @@ export interface GoogleCloudDataprocV1WorkflowTemplateEncryptionConfig {
   /** Optional. The Cloud KMS key name to use for encrypting workflow template job arguments.When this this key is provided, the following workflow template job arguments (https://cloud.google.com/dataproc/docs/concepts/workflows/use-workflows#adding_jobs_to_a_template), if present, are CMEK encrypted (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_workflow_template_data): FlinkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/FlinkJob) HadoopJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/HadoopJob) SparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkJob) SparkRJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkRJob) PySparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/PySparkJob) SparkSqlJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkSqlJob) scriptVariables and queryList.queries HiveJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/HiveJob) scriptVariables and queryList.queries PigJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PigJob) scriptVariables and queryList.queries PrestoJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PrestoJob) scriptVariables and queryList.queries */
   kmsKey?: string | undefined;
 }
-/** Validation based on a list of allowed values. */
-export interface ValueValidation {
-  /** Required. List of allowed values for the parameter. */
-  values?: StringList | undefined;
-}
-/** Validation based on regular expressions. */
-export interface RegexValidation {
-  /** Required. RE2 regular expressions used to validate the parameter's value. The value must match the regex in its entirety (substring matches are not sufficient). */
-  regexes?: StringList | undefined;
-}
-/** Configuration for parameter validation. */
-export interface ParameterValidation {
-  /** Validation based on a list of allowed values. */
-  values?: ValueValidation | undefined;
-  /** Validation based on regular expressions. */
-  regex?: RegexValidation | undefined;
-}
-/** A configurable parameter that replaces one or more fields in the template. Parameterizable fields: - Labels - File uris - Job properties - Job arguments - Script variables - Main class (in HadoopJob and SparkJob) - Zone (in ClusterSelector) */
-export interface TemplateParameter {
-  /** Required. Paths to all fields that the parameter replaces. A field is allowed to appear in at most one parameter's list of field paths.A field path is similar in syntax to a google.protobuf.FieldMask. For example, a field path that references the zone field of a workflow template's cluster selector would be specified as placement.clusterSelector.zone.Also, field paths can reference fields using the following syntax: Values in maps can be referenced by key: labels'key' placement.clusterSelector.clusterLabels'key' placement.managedCluster.labels'key' placement.clusterSelector.clusterLabels'key' jobs'step-id'.labels'key' Jobs in the jobs list can be referenced by step-id: jobs'step-id'.hadoopJob.mainJarFileUri jobs'step-id'.hiveJob.queryFileUri jobs'step-id'.pySparkJob.mainPythonFileUri jobs'step-id'.hadoopJob.jarFileUris0 jobs'step-id'.hadoopJob.archiveUris0 jobs'step-id'.hadoopJob.fileUris0 jobs'step-id'.pySparkJob.pythonFileUris0 Items in repeated fields can be referenced by a zero-based index: jobs'step-id'.sparkJob.args0 Other examples: jobs'step-id'.hadoopJob.properties'key' jobs'step-id'.hadoopJob.args0 jobs'step-id'.hiveJob.scriptVariables'key' jobs'step-id'.hadoopJob.mainJarFileUri placement.clusterSelector.zoneIt may not be possible to parameterize maps and repeated fields in their entirety since only individual map values and individual items in repeated fields can be referenced. For example, the following field paths are invalid: placement.clusterSelector.clusterLabels jobs'step-id'.sparkJob.args */
-  fields?: StringList | undefined;
-  /** Required. Parameter name. The parameter name is used as the key, and paired with the parameter value, which are passed to the template when the template is instantiated. The name must contain only capital letters (A-Z), numbers (0-9), and underscores (_), and must not start with a number. The maximum length is 40 characters. */
-  name?: string | undefined;
-  /** Optional. Validation rules to be applied to this parameter's value. */
-  validation?: ParameterValidation | undefined;
-  /** Optional. Brief description of the parameter. Must not exceed 1024 characters. */
-  description?: string | undefined;
-}
-export type TemplateParameterList = Array<TemplateParameter>;
-/** A job executed by the workflow. */
-export interface OrderedJob {
-  /** Optional. Job is a Spark job. */
-  sparkJob?: SparkJob | undefined;
-  /** Optional. Job is a SparkSql job. */
-  sparkSqlJob?: SparkSqlJob | undefined;
-  /** Optional. Job is a Presto job. */
-  prestoJob?: PrestoJob | undefined;
-  /** Optional. The optional list of prerequisite job step_ids. If not specified, the job will start at the beginning of workflow. */
-  prerequisiteStepIds?: StringList | undefined;
-  /** Optional. Job is a Hive job. */
-  hiveJob?: HiveJob | undefined;
-  /** Optional. Job is a Flink job. */
-  flinkJob?: FlinkJob | undefined;
-  /** Optional. The labels to associate with this job.Label keys must be between 1 and 63 characters long, and must conform to the following regular expression: \p{Ll}\p{Lo}{0,62}Label values must be between 1 and 63 characters long, and must conform to the following regular expression: \p{Ll}\p{Lo}\p{N}_-{0,63}No more than 32 labels can be associated with a given job. */
-  labels?: StringMap | undefined;
-  /** Required. The step id. The id must be unique among all jobs within the template.The step id is used as prefix for job id, as job goog-dataproc-workflow-step-id label, and in prerequisiteStepIds field from other steps.The id must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). Cannot begin or end with underscore or hyphen. Must consist of between 3 and 50 characters. */
-  stepId?: string | undefined;
-  /** Optional. Job scheduling configuration. */
-  scheduling?: JobScheduling | undefined;
-  /** Optional. Job is a SparkR job. */
-  sparkRJob?: SparkRJob | undefined;
-  /** Optional. Job is a Trino job. */
-  trinoJob?: TrinoJob | undefined;
-  /** Optional. Job is a Pig job. */
-  pigJob?: PigJob | undefined;
-  /** Optional. Job is a PySpark job. */
-  pysparkJob?: PySparkJob | undefined;
-  /** Optional. Job is a Hadoop job. */
-  hadoopJob?: HadoopJob | undefined;
-}
-export type OrderedJobList = Array<OrderedJob>;
 /** Specifies an executable to run on a fully configured node and a timeout period for executable completion. */
 export interface NodeInitializationAction {
-  /** Required. Cloud Storage URI of executable file. */
-  executableFile?: string | undefined;
   /** Optional. Amount of time executable has to complete. Default is 10 minutes (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).Cluster creation fails with an explanatory error message (the name of the executable that caused the error and the exceeded timeout period) if the executable is not completed at end of the timeout period. */
   executionTimeout?: string | undefined;
+  /** Required. Cloud Storage URI of executable file. */
+  executableFile?: string | undefined;
 }
 export type NodeInitializationActionList = Array<NodeInitializationAction>;
-/** Deprecated. Used only for the deprecated beta. A full, namespace-isolated deployment target for an existing GKE cluster. */
-export interface NamespacedGkeDeploymentTarget {
-  /** Optional. The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}' */
-  targetGkeCluster?: string | undefined;
-  /** Optional. A namespace within the GKE cluster to deploy into. */
-  clusterNamespace?: string | undefined;
+/** Specifies Kerberos related configuration. */
+export interface KerberosConfig {
+  /** Optional. The Cloud Storage URI of the truststore file used for SSL encryption. If not provided, the service will provide a self-signed certificate. */
+  truststoreUri?: string | undefined;
+  /** Optional. The name of the on-cluster Kerberos realm. If not specified, the uppercased domain of hostnames will be the realm. */
+  realm?: string | undefined;
+  /** Optional. Flag to indicate whether to Kerberize the cluster (default: false). Set this field to true to enable Kerberos on a cluster. */
+  enableKerberos?: boolean | undefined;
+  /** Optional. The admin server (IP or hostname) for the remote trusted realm in a cross realm trust relationship. */
+  crossRealmTrustAdminServer?: string | undefined;
+  /** Optional. The remote realm the on-cluster KDC will trust, should the user enable cross realm trust. */
+  crossRealmTrustRealm?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided truststore. For the self-signed certificate, this password is generated by the service. */
+  truststorePasswordUri?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided keystore. For the self-signed certificate, this password is generated by the service. */
+  keystorePasswordUri?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the shared password between the on-cluster Kerberos realm and the remote trusted realm, in a cross realm trust relationship. */
+  crossRealmTrustSharedPasswordUri?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the root principal password. */
+  rootPrincipalPasswordUri?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the master key of the KDC database. */
+  kdcDbKeyUri?: string | undefined;
+  /** Optional. The lifetime of the ticket granting ticket, in hours. If not specified, or user specifies 0, then default value 10 will be used. */
+  tgtLifetimeHours?: number | undefined;
+  /** Optional. The Cloud Storage URI of the keystore file used for SSL encryption. If not provided, the service will provide a self-signed certificate. */
+  keystoreUri?: string | undefined;
+  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided key. For the self-signed certificate, this password is generated by the service. */
+  keyPasswordUri?: string | undefined;
+  /** Optional. The KDC (IP or hostname) for the remote trusted realm in a cross realm trust relationship. */
+  crossRealmTrustKdc?: string | undefined;
+  /** Optional. The URI of the KMS key used to encrypt sensitive files. */
+  kmsKeyUri?: string | undefined;
 }
-export type GkeNodePoolTargetRolesItemEnum =
-  | "ROLE_UNSPECIFIED"
-  | "DEFAULT"
-  | "CONTROLLER"
-  | "SPARK_DRIVER"
-  | "SPARK_EXECUTOR";
-export type GkeNodePoolTargetRolesItemEnumList = Array<
-  GkeNodePoolTargetRolesItemEnum | (string & {})
->;
-/** A GkeNodeConfigAcceleratorConfig represents a Hardware Accelerator request for a node pool. */
-export interface GkeNodePoolAcceleratorConfig {
-  /** Size of partitions to create on the GPU. Valid values are described in the NVIDIA mig user guide (https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#partitioning). */
-  gpuPartitionSize?: string | undefined;
-  /** The accelerator type resource namename (see GPUs on Compute Engine). */
-  acceleratorType?: string | undefined;
-  /** The number of accelerator cards exposed to an instance. */
-  acceleratorCount?: string | undefined;
+/** Identity related configuration, including service account based secure multi-tenancy user mappings. */
+export interface IdentityConfig {
+  /** Optional. Whether to enable SSH access for the cluster. The default is true for image versions prior to 3.1 and false for image versions 3.1 and later. The default behavior can be changed when creating clusters using image versions 2.3.30 and later. */
+  enableSsh?: boolean | undefined;
+  /** Required. Map of user to service account. */
+  userServiceAccountMapping?: StringMap | undefined;
 }
-export type GkeNodePoolAcceleratorConfigList = Array<GkeNodePoolAcceleratorConfig>;
-/** Parameters that describe cluster nodes. */
-export interface GkeNodeConfig {
-  /** Optional. Specifies the service account (https://cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-iam) to be used by the node pools. Specify the email address of the service account or its full resource name.Format: projects/{project}/serviceAccounts/{service_account_email} or {service_account_email}. */
-  serviceAccount?: string | undefined;
-  /** Optional. The Customer Managed Encryption Key (CMEK) (https://cloud.google.com/kubernetes-engine/docs/how-to/using-cmek) used to encrypt the boot disk attached to each node in the node pool. Specify the key using the following format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key} */
-  bootDiskKmsKey?: string | undefined;
-  /** Optional. The name of a Compute Engine machine type (https://cloud.google.com/compute/docs/machine-types). */
-  machineType?: string | undefined;
-  /** Optional. The number of local SSD disks to attach to the node, which is limited by the maximum number of disks allowable per zone (see Adding Local SSDs (https://cloud.google.com/compute/docs/disks/local-ssd)). */
-  localSsdCount?: number | undefined;
-  /** Optional. Whether the nodes are created as legacy preemptible VM instances (https://cloud.google.com/compute/docs/instances/preemptible). Also see Spot VMs, preemptible VM instances without a maximum lifetime. Legacy and Spot preemptible nodes cannot be used in a node pool with the CONTROLLER role or in the DEFAULT node pool if the CONTROLLER role is not assigned (the DEFAULT node pool will assume the CONTROLLER role). */
-  preemptible?: boolean | undefined;
-  /** Optional. Minimum CPU platform (https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform) to be used by this instance. The instance may be scheduled on the specified or a newer CPU platform. Specify the friendly names of CPU platforms, such as "Intel Haswell"` or Intel Sandy Bridge". */
-  minCpuPlatform?: string | undefined;
-  /** Optional. A list of hardware accelerators (https://cloud.google.com/compute/docs/gpus) to attach to each node. */
-  accelerators?: GkeNodePoolAcceleratorConfigList | undefined;
-  /** Optional. Whether the nodes are created as Spot VM instances (https://cloud.google.com/compute/docs/instances/spot). Spot VMs are the latest update to legacy preemptible VMs. Spot VMs do not have a maximum lifetime. Legacy and Spot preemptible nodes cannot be used in a node pool with the CONTROLLER role or in the DEFAULT node pool if the CONTROLLER role is not assigned (the DEFAULT node pool will assume the CONTROLLER role). */
-  spot?: boolean | undefined;
+/** Security related configuration, including encryption, Kerberos, etc. */
+export interface SecurityConfig {
+  /** Optional. Kerberos related configuration. */
+  kerberosConfig?: KerberosConfig | undefined;
+  /** Optional. Identity related configuration, including service account based secure multi-tenancy user mappings. */
+  identityConfig?: IdentityConfig | undefined;
 }
-/** GkeNodePoolAutoscaling contains information the cluster autoscaler needs to adjust the size of the node pool to the current cluster usage. */
-export interface GkeNodePoolAutoscalingConfig {
-  /** The maximum number of nodes in the node pool. Must be >= min_node_count, and must be > 0. Note: Quota must be sufficient to scale up the cluster. */
-  maxNodeCount?: number | undefined;
-  /** The minimum number of nodes in the node pool. Must be >= 0 and <= max_node_count. */
-  minNodeCount?: number | undefined;
-}
-/** The configuration of a GKE node pool used by a Dataproc-on-GKE cluster (https://cloud.google.com/dataproc/docs/concepts/jobs/dataproc-gke#create-a-dataproc-on-gke-cluster). */
-export interface GkeNodePoolConfig {
-  /** Optional. The node pool configuration. */
-  config?: GkeNodeConfig | undefined;
-  /** Optional. The autoscaler configuration for this node pool. The autoscaler is enabled only when a valid configuration is present. */
-  autoscaling?: GkeNodePoolAutoscalingConfig | undefined;
-  /** Optional. The list of Compute Engine zones (https://cloud.google.com/compute/docs/zones#available) where node pool nodes associated with a Dataproc on GKE virtual cluster will be located.Note: All node pools associated with a virtual cluster must be located in the same region as the virtual cluster, and they must be located in the same zone within that region.If a location is not specified during node pool creation, Dataproc on GKE will choose the zone. */
-  locations?: StringList | undefined;
-}
-/** GKE node pools that Dataproc workloads run on. */
-export interface GkeNodePoolTarget {
-  /** Required. The roles associated with the GKE node pool. */
-  roles?: GkeNodePoolTargetRolesItemEnumList | undefined;
-  /** Input only. The configuration for the GKE node pool.If specified, Dataproc attempts to create a node pool with the specified shape. If one with the same name already exists, it is verified against all specified fields. If a field differs, the virtual cluster creation will fail.If omitted, any node pool with the specified name is used. If a node pool with the specified name does not exist, Dataproc create a node pool with default values.This is an input only field. It will not be returned by the API. */
-  nodePoolConfig?: GkeNodePoolConfig | undefined;
-  /** Required. The target GKE node pool. Format: 'projects/{project}/locations/{location}/clusters/{cluster}/nodePools/{node_pool}' */
-  nodePool?: string | undefined;
-}
-export type GkeNodePoolTargetList = Array<GkeNodePoolTarget>;
-/** The cluster's GKE config. */
-export interface GkeClusterConfig {
-  /** Optional. Deprecated. Use gkeClusterTarget. Used only for the deprecated beta. A target for the deployment. */
-  namespacedGkeDeploymentTarget?: NamespacedGkeDeploymentTarget | undefined;
-  /** Optional. A target GKE cluster to deploy to. It must be in the same project and region as the Dataproc cluster (the GKE cluster can be zonal or regional). Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}' */
-  gkeClusterTarget?: string | undefined;
-  /** Optional. GKE node pools where workloads will be scheduled. At least one node pool must be assigned the DEFAULT GkeNodePoolTarget.Role. If a GkeNodePoolTarget is not specified, Dataproc constructs a DEFAULT GkeNodePoolTarget. Each role can be given to only one GkeNodePoolTarget. All node pools must have the same location settings. */
-  nodePoolTarget?: GkeNodePoolTargetList | undefined;
-}
-/** Autoscaling Policy config associated with the cluster. */
-export interface AutoscalingConfig {
-  /** Optional. The autoscaling policy used by the cluster.Only resource names including projectid and location (region) are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/locations/[dataproc_region]/autoscalingPolicies/[policy_id] projects/[project_id]/locations/[dataproc_region]/autoscalingPolicies/[policy_id]Note that the policy must be in the same project and region. */
-  policyUri?: string | undefined;
-}
-/** Configuration to handle the startup of instances during cluster create and update process. */
-export interface StartupConfig {
-  /** Optional. The config setting to enable cluster creation/ updation to be successful only after required_registration_fraction of instances are up and running. This configuration is applicable to only secondary workers for now. The cluster will fail if required_registration_fraction of instances are not available. This will include instance creation, agent registration, and service registration (if enabled). */
-  requiredRegistrationFraction?: number | undefined;
-}
-/** Specifies the type and number of accelerator cards attached to the instances of an instance. See GPUs on Compute Engine (https://cloud.google.com/compute/docs/gpus/). */
-export interface AcceleratorConfig {
-  /** The number of the accelerator cards of this type exposed to this instance. */
-  acceleratorCount?: number | undefined;
-  /** Full URL, partial URI, or short name of the accelerator type resource to expose to this instance. See Compute Engine AcceleratorTypes (https://cloud.google.com/compute/docs/reference/v1/acceleratorTypes).Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-t4 projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-t4 nvidia-tesla-t4Auto Zone Exception: If you are using Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement), you must use the short name of the accelerator type resource, for example, nvidia-tesla-t4. */
-  acceleratorTypeUri?: string | undefined;
-}
-export type AcceleratorConfigList = Array<AcceleratorConfig>;
-export type InstanceGroupConfigPreemptibilityEnum =
-  | "PREEMPTIBILITY_UNSPECIFIED"
-  | "NON_PREEMPTIBLE"
-  | "PREEMPTIBLE"
-  | "SPOT";
 /** Defines a mapping from machine types to the number of VMs that are created with each machine type. */
 export interface InstanceSelectionResult {
-  /** Output only. Number of VM provisioned with the machine_type. */
-  vmCount?: number | undefined;
   /** Output only. Full machine-type names, e.g. "n1-standard-16". */
   machineType?: string | undefined;
+  /** Output only. Number of VM provisioned with the machine_type. */
+  vmCount?: number | undefined;
 }
 export type InstanceSelectionResultList = Array<InstanceSelectionResult>;
 /** Defines how to create VMs with a mixture of provisioning models. */
 export interface ProvisioningModelMix {
-  /** Optional. The base capacity that will always use Standard VMs to avoid risk of more preemption than the minimum capacity you need. The service will create only standard VMs until it reaches standard_capacity_base, then it will start using standard_capacity_percent_above_base to mix Spot with Standard VMs. eg. If 15 instances are requested and standard_capacity_base is 5, the service will create 5 standard VMs and thenstart mixing spot and standard VMs for remaining 10 instances. */
-  standardCapacityBase?: number | undefined;
   /** Optional. The percentage of target capacity that should use Standard VM. The remaining percentage will use Spot VMs. The percentage applies only to the capacity above standard_capacity_base. eg. If 15 instances are requested and standard_capacity_base is 5 and standard_capacity_percent_above_base is 30, the service will create 5 standard VMs and then start mixing spot and standard VMs for remaining 10 instances. The mix will be 30% standard and 70% spot. */
   standardCapacityPercentAboveBase?: number | undefined;
+  /** Optional. The base capacity that will always use Standard VMs to avoid risk of more preemption than the minimum capacity you need. The service will create only standard VMs until it reaches standard_capacity_base, then it will start using standard_capacity_percent_above_base to mix Spot with Standard VMs. eg. If 15 instances are requested and standard_capacity_base is 5, the service will create 5 standard VMs and thenstart mixing spot and standard VMs for remaining 10 instances. */
+  standardCapacityBase?: number | undefined;
 }
 export type AttachedDiskConfigDiskTypeEnum =
   | "DISK_TYPE_UNSPECIFIED"
@@ -1974,114 +1857,132 @@ export interface AttachedDiskConfig {
   provisionedIops?: string | undefined;
   /** Optional. Disk size in GB. */
   diskSizeGb?: number | undefined;
-  /** Optional. Indicates how much throughput to provision for the attached disk. This sets the number of throughput mb per second that the disk can handle. See https://cloud.google.com/compute/docs/disks/hyperdisks#hyperdisk-features */
-  provisionedThroughput?: string | undefined;
   /** Optional. Deprecated: Use type instead. */
   diskType?: AttachedDiskConfigDiskTypeEnum | (string & {}) | undefined;
+  /** Optional. Indicates how much throughput to provision for the attached disk. This sets the number of throughput mb per second that the disk can handle. See https://cloud.google.com/compute/docs/disks/hyperdisks#hyperdisk-features */
+  provisionedThroughput?: string | undefined;
   /** Optional. Attached disk type. Currently only supports Hyperdisks. See https://cloud.google.com/compute/docs/disks/hyperdisks. Note: Hyperdisk Balanced High Availability is not supported.Allowed values are: hyperdisk-balanced hyperdisk-extreme hyperdisk-ml hyperdisk-throughput */
   type?: string | undefined;
 }
 export type AttachedDiskConfigList = Array<AttachedDiskConfig>;
 /** Specifies the config of boot disk and attached disk options for a group of VM instances. */
 export interface DiskConfig {
-  /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. This field is supported only if boot_disk_type is hyperdisk-balanced. */
-  bootDiskProvisionedIops?: string | undefined;
-  /** Optional. Size in GB of the boot disk (default is 500GB). */
-  bootDiskSizeGb?: number | undefined;
-  /** Optional. A list of attached disk configs for a group of VM instances. */
-  attachedDiskConfigs?: AttachedDiskConfigList | undefined;
   /** Optional. Type of the boot disk (default is pd-standard). Valid values: pd-balanced (Persistent Disk Balanced Solid State Drive), pd-ssd (Persistent Disk Solid State Drive), or pd-standard (Persistent Disk Hard Disk Drive). See Disk types (https://cloud.google.com/compute/docs/disks#disk-types). */
   bootDiskType?: string | undefined;
   /** Optional. Number of attached SSDs, from 0 to 8 (default is 0). If SSDs are not attached, the boot disk is used to store runtime logs and HDFS (https://hadoop.apache.org/docs/r1.2.1/hdfs_user_guide.html) data. If one or more SSDs are attached, this runtime bulk data is spread across them, and the boot disk contains only basic config and installed binaries.Note: Local SSD options may vary by machine type and number of vCPUs selected. */
   numLocalSsds?: number | undefined;
-  /** Optional. Interface type of local SSDs (default is scsi). Valid values: scsi (Small Computer System Interface), nvme (Non-Volatile Memory Express). See local SSD performance (https://cloud.google.com/compute/docs/disks/local-ssd#performance). */
-  localSsdInterface?: string | undefined;
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput mb per second that the disk can handle. Values must be greater than or equal to 1. This field is supported only if boot_disk_type is hyperdisk-balanced. */
   bootDiskProvisionedThroughput?: string | undefined;
+  /** Optional. A list of attached disk configs for a group of VM instances. */
+  attachedDiskConfigs?: AttachedDiskConfigList | undefined;
+  /** Optional. Interface type of local SSDs (default is scsi). Valid values: scsi (Small Computer System Interface), nvme (Non-Volatile Memory Express). See local SSD performance (https://cloud.google.com/compute/docs/disks/local-ssd#performance). */
+  localSsdInterface?: string | undefined;
+  /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. This field is supported only if boot_disk_type is hyperdisk-balanced. */
+  bootDiskProvisionedIops?: string | undefined;
+  /** Optional. Size in GB of the boot disk (default is 500GB). */
+  bootDiskSizeGb?: number | undefined;
 }
 /** Defines machines types and a rank to which the machines types belong. */
 export interface InstanceSelection {
+  /** Optional. Disk configuration to apply to the instances in this instance selection. If specified on any entry in instanceSelectionList, then it must be specified on every entry in instanceSelectionList and the instanceGroupConfig must not specify any diskConfig. */
+  diskConfig?: DiskConfig | undefined;
   /** Optional. Preference of this instance selection. Lower number means higher preference. The service will first try to create a VM based on the machine-type with priority rank and fallback to next rank based on availability. Machine types and instance selections with the same priority have the same preference. */
   rank?: number | undefined;
   /** Optional. Full machine-type names, e.g. "n1-standard-16". */
   machineTypes?: StringList | undefined;
-  /** Optional. Disk configuration to apply to the instances in this instance selection. If specified on any entry in instanceSelectionList, then it must be specified on every entry in instanceSelectionList and the instanceGroupConfig must not specify any diskConfig. */
-  diskConfig?: DiskConfig | undefined;
 }
 export type InstanceSelectionList = Array<InstanceSelection>;
 /** Instance flexibility Policy allowing a mixture of VM shapes and provisioning models. */
 export interface InstanceFlexibilityPolicy {
   /** Output only. A list of instance selection results in the group. */
   instanceSelectionResults?: InstanceSelectionResultList | undefined;
+  /** Output only. A map of instance short name to machine type. The key is the short name of the Compute Engine instance, and the value is the full machine-type name (e.g., 'n1-standard-16'). See Machine types for more information on valid machine type strings. */
+  instanceMachineTypes?: StringMap | undefined;
   /** Optional. Defines how the Group selects the provisioning model to ensure required reliability. */
   provisioningModelMix?: ProvisioningModelMix | undefined;
   /** Optional. List of instance selection options that the group will use when creating new VMs. */
   instanceSelectionList?: InstanceSelectionList | undefined;
-  /** Output only. A map of instance short name to machine type. The key is the short name of the Compute Engine instance, and the value is the full machine-type name (e.g., 'n1-standard-16'). See Machine types for more information on valid machine type strings. */
-  instanceMachineTypes?: StringMap | undefined;
 }
-/** Specifies the resources used to actively manage an instance group. */
-export interface ManagedGroupConfig {
-  /** Output only. The name of the Instance Template used for the Managed Instance Group. */
-  instanceTemplateName?: string | undefined;
-  /** Output only. The name of the Instance Group Manager for this group. */
-  instanceGroupManagerName?: string | undefined;
-  /** Output only. The partial URI to the instance group manager for this group. E.g. projects/my-project/regions/us-central1/instanceGroupManagers/my-igm. */
-  instanceGroupManagerUri?: string | undefined;
+export type InstanceGroupConfigPreemptibilityEnum =
+  | "PREEMPTIBILITY_UNSPECIFIED"
+  | "NON_PREEMPTIBLE"
+  | "PREEMPTIBLE"
+  | "SPOT";
+/** Configuration to handle the startup of instances during cluster create and update process. */
+export interface StartupConfig {
+  /** Optional. The config setting to enable cluster creation/ updation to be successful only after required_registration_fraction of instances are up and running. This configuration is applicable to only secondary workers for now. The cluster will fail if required_registration_fraction of instances are not available. This will include instance creation, agent registration, and service registration (if enabled). */
+  requiredRegistrationFraction?: number | undefined;
 }
+/** Specifies the type and number of accelerator cards attached to the instances of an instance. See GPUs on Compute Engine (https://cloud.google.com/compute/docs/gpus/). */
+export interface AcceleratorConfig {
+  /** The number of the accelerator cards of this type exposed to this instance. */
+  acceleratorCount?: number | undefined;
+  /** Full URL, partial URI, or short name of the accelerator type resource to expose to this instance. See Compute Engine AcceleratorTypes (https://cloud.google.com/compute/docs/reference/v1/acceleratorTypes).Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-t4 projects/[project_id]/zones/[zone]/acceleratorTypes/nvidia-tesla-t4 nvidia-tesla-t4Auto Zone Exception: If you are using Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement), you must use the short name of the accelerator type resource, for example, nvidia-tesla-t4. */
+  acceleratorTypeUri?: string | undefined;
+}
+export type AcceleratorConfigList = Array<AcceleratorConfig>;
 /** A reference to a Compute Engine instance. */
 export interface InstanceReference {
   /** The public RSA key used for sharing data with this instance. */
   publicKey?: string | undefined;
+  /** The public ECIES key used for sharing data with this instance. */
+  publicEciesKey?: string | undefined;
   /** The user-friendly name of the Compute Engine instance. */
   instanceName?: string | undefined;
   /** The unique identifier of the Compute Engine instance. */
   instanceId?: string | undefined;
-  /** The public ECIES key used for sharing data with this instance. */
-  publicEciesKey?: string | undefined;
 }
 export type InstanceReferenceList = Array<InstanceReference>;
+/** Specifies the resources used to actively manage an instance group. */
+export interface ManagedGroupConfig {
+  /** Output only. The name of the Instance Group Manager for this group. */
+  instanceGroupManagerName?: string | undefined;
+  /** Output only. The partial URI to the instance group manager for this group. E.g. projects/my-project/regions/us-central1/instanceGroupManagers/my-igm. */
+  instanceGroupManagerUri?: string | undefined;
+  /** Output only. The name of the Instance Template used for the Managed Instance Group. */
+  instanceTemplateName?: string | undefined;
+}
 /** The config settings for Compute Engine resources in an instance group, such as a master or worker group. */
 export interface InstanceGroupConfig {
+  /** Output only. The list of instance names, derived from cluster_name, num_instances, and the instance group. */
+  instanceNames?: StringList | undefined;
+  /** Optional. Instance flexibility Policy allowing a mixture of VM shapes and provisioning models. */
+  instanceFlexibilityPolicy?: InstanceFlexibilityPolicy | undefined;
+  /** Optional. Specifies the preemptibility of the instance group.The default value for master and worker groups is NON_PREEMPTIBLE. This default cannot be changed.The default value for secondary instances is PREEMPTIBLE. */
+  preemptibility?: InstanceGroupConfigPreemptibilityEnum | (string & {}) | undefined;
   /** Optional. Configuration to handle the startup of instances during cluster create and update process. */
   startupConfig?: StartupConfig | undefined;
   /** Optional. The Compute Engine accelerator configuration for these instances. */
   accelerators?: AcceleratorConfigList | undefined;
-  /** Optional. The Compute Engine machine type used for cluster instances.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/machineTypes/n1-standard-2 projects/[project_id]/zones/[zone]/machineTypes/n1-standard-2 n1-standard-2Auto Zone Exception: If you are using Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement), you must use the short name of the machine type resource, for example, n1-standard-2. */
-  machineTypeUri?: string | undefined;
-  /** Optional. Specifies the preemptibility of the instance group.The default value for master and worker groups is NON_PREEMPTIBLE. This default cannot be changed.The default value for secondary instances is PREEMPTIBLE. */
-  preemptibility?: InstanceGroupConfigPreemptibilityEnum | (string & {}) | undefined;
-  /** Output only. Specifies that this instance group contains preemptible instances. */
-  isPreemptible?: boolean | undefined;
-  /** Optional. Instance flexibility Policy allowing a mixture of VM shapes and provisioning models. */
-  instanceFlexibilityPolicy?: InstanceFlexibilityPolicy | undefined;
-  /** Optional. Specifies the minimum cpu platform for the Instance Group. See Minimum CPU Platform (https://cloud.google.com/dataproc/docs/concepts/compute/dataproc-min-cpu). */
-  minCpuPlatform?: string | undefined;
-  /** Optional. The Compute Engine image resource used for cluster instances.The URI can represent an image or image family.Image examples: https://www.googleapis.com/compute/v1/projects/[project_id]/global/images/[image-id] projects/[project_id]/global/images/[image-id] image-idImage family examples. The service will use the most recent image from the family: https://www.googleapis.com/compute/v1/projects/[project_id]/global/images/family/[custom-image-family-name] projects/[project_id]/global/images/family/[custom-image-family-name]If the URI is unspecified, it will be inferred from SoftwareConfig.image_version or the system default. */
-  imageUri?: string | undefined;
-  /** Output only. The config for Compute Engine Instance Group Manager that manages this group. This is only used for preemptible instance groups. */
-  managedGroupConfig?: ManagedGroupConfig | undefined;
-  /** Output only. List of references to Compute Engine instances. */
-  instanceReferences?: InstanceReferenceList | undefined;
-  /** Optional. Disk option config settings. */
-  diskConfig?: DiskConfig | undefined;
-  /** Output only. The list of instance names, derived from cluster_name, num_instances, and the instance group. */
-  instanceNames?: StringList | undefined;
   /** Optional. The minimum number of primary worker instances to create. If min_num_instances is set, cluster creation will succeed if the number of primary workers created is at least equal to the min_num_instances number.Example: Cluster creation request with num_instances = 5 and min_num_instances = 3: If 4 VMs are created and 1 instance fails, the failed VM is deleted. The cluster is resized to 4 instances and placed in a RUNNING state. If 2 instances are created and 3 instances fail, the cluster in placed in an ERROR state. The failed VMs are not deleted. */
   minNumInstances?: number | undefined;
   /** Optional. The number of VM instances in the instance group. For HA cluster master_config groups, must be set to 3. For standard cluster master_config groups, must be set to 1. */
   numInstances?: number | undefined;
+  /** Output only. Specifies that this instance group contains preemptible instances. */
+  isPreemptible?: boolean | undefined;
+  /** Optional. The Compute Engine image resource used for cluster instances.The URI can represent an image or image family.Image examples: https://www.googleapis.com/compute/v1/projects/[project_id]/global/images/[image-id] projects/[project_id]/global/images/[image-id] image-idImage family examples. The service will use the most recent image from the family: https://www.googleapis.com/compute/v1/projects/[project_id]/global/images/family/[custom-image-family-name] projects/[project_id]/global/images/family/[custom-image-family-name]If the URI is unspecified, it will be inferred from SoftwareConfig.image_version or the system default. */
+  imageUri?: string | undefined;
+  /** Output only. List of references to Compute Engine instances. */
+  instanceReferences?: InstanceReferenceList | undefined;
+  /** Optional. Specifies the minimum cpu platform for the Instance Group. See Minimum CPU Platform (https://cloud.google.com/dataproc/docs/concepts/compute/dataproc-min-cpu). */
+  minCpuPlatform?: string | undefined;
+  /** Optional. The Compute Engine machine type used for cluster instances.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/machineTypes/n1-standard-2 projects/[project_id]/zones/[zone]/machineTypes/n1-standard-2 n1-standard-2Auto Zone Exception: If you are using Auto Zone Placement (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/auto-zone#using_auto_zone_placement), you must use the short name of the machine type resource, for example, n1-standard-2. */
+  machineTypeUri?: string | undefined;
+  /** Optional. Disk option config settings. */
+  diskConfig?: DiskConfig | undefined;
+  /** Output only. The config for Compute Engine Instance Group Manager that manages this group. This is only used for preemptible instance groups. */
+  managedGroupConfig?: ManagedGroupConfig | undefined;
 }
 export type NodeGroupRolesItemEnum = "ROLE_UNSPECIFIED" | "DRIVER";
 export type NodeGroupRolesItemEnumList = Array<NodeGroupRolesItemEnum | (string & {})>;
 /** Node Group. The NodeGroup resource is not related to the NodeGroupAffinity resource. */
 export interface NodeGroup {
+  /** Optional. Node group labels. Label keys must consist of from 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty. If specified, they must consist of from 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). The node group must have no more than 32 labels. */
+  labels?: StringMap | undefined;
   /** Optional. The node group instance group configuration. */
   nodeGroupConfig?: InstanceGroupConfig | undefined;
   /** The Node group resource name (https://aip.dev/122). */
   name?: string | undefined;
-  /** Optional. Node group labels. Label keys must consist of from 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values can be empty. If specified, they must consist of from 1 to 63 characters and conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). The node group must have no more than 32 labels. */
-  labels?: StringMap | undefined;
   /** Required. Node group roles. */
   roles?: NodeGroupRolesItemEnumList | undefined;
 }
@@ -2093,27 +1994,49 @@ export interface AuxiliaryNodeGroup {
   nodeGroupId?: string | undefined;
 }
 export type AuxiliaryNodeGroupList = Array<AuxiliaryNodeGroup>;
-/** Config for scheduling the request to create Compute Engine resources for the cluster, when available. */
-export interface SchedulingConfig {
-  /** Optional. How long to wait for worker resources to be allocated before failing the cluster creation request. Max/Default value: 13 days */
-  schedulingTimeout?: string | undefined;
-  /** Optional. Required lifetime of the resources, once provisioned. Min 10 mins, Max/Default 7 days . Note that the cluster can still be deleted before reaching this time. This time is a maximum amount of time before the cluster is forcibly deleted. Lower times are more likely to start running sooner. */
-  requestedRunDuration?: string | undefined;
-}
 export type FlexibleInstanceGroupConfigHardwareClassEnum =
   | "HARDWARE_CLASS_UNSPECIFIED"
   | "STANDARD"
   | "PERFORMANCE";
 /** The configuration for High Obtainability (HO) flexible instance groups. Flexible instance group configs serve as the single source of truth for desired state. */
 export interface FlexibleInstanceGroupConfig {
-  /** Optional. The number of VM instances requested.For master instances, this must be 1. For worker and secondary worker instances, this represents the desired capacity of the group and is mutable via cluster update operations and autoscaling. */
-  numInstances?: number | undefined;
-  /** Optional. The boot disk size in GB. This is a create-time specification and is not currently mutable via update masks. */
-  bootDiskSizeGb?: number | undefined;
   /** Optional. The number of vCPUs per instance. Must be a power of 2 (2, 4, 8, 16, 32). This is a create-time specification and is not currently mutable via update masks. */
   coreCount?: number | undefined;
   /** Optional. The hardware class of the instances. This is a create-time specification and is not currently mutable via update masks. */
   hardwareClass?: FlexibleInstanceGroupConfigHardwareClassEnum | (string & {}) | undefined;
+  /** Optional. The boot disk size in GB. This is a create-time specification and is not currently mutable via update masks. */
+  bootDiskSizeGb?: number | undefined;
+  /** Optional. The number of VM instances requested.For master instances, this must be 1. For worker and secondary worker instances, this represents the desired capacity of the group and is mutable via cluster update operations and autoscaling. */
+  numInstances?: number | undefined;
+}
+export type ClusterConfigClusterTypeEnum =
+  | "CLUSTER_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "SINGLE_NODE"
+  | "ZERO_SCALE";
+/** Specifies the cluster auto-delete schedule configuration. */
+export interface LifecycleConfig {
+  /** Optional. The time when cluster will be auto-deleted (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  autoDeleteTime?: string | undefined;
+  /** Optional. The lifetime duration of the cluster. The cluster will be auto-stopped at the end of this period, calculated from the time of submission of the create or update cluster request. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  autoStopTtl?: string | undefined;
+  /** Optional. The duration to keep the cluster alive while idling (when no jobs are running). Passing this threshold will cause the cluster to be deleted. Minimum value is 5 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  idleDeleteTtl?: string | undefined;
+  /** Optional. The duration to keep the cluster started while idling (when no jobs are running). Passing this threshold will cause the cluster to be stopped. Minimum value is 5 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  idleStopTtl?: string | undefined;
+  /** Output only. The time when cluster became idle (most recent job finished) and became eligible for deletion due to idleness (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  idleStartTime?: string | undefined;
+  /** Optional. The lifetime duration of cluster. The cluster will be auto-deleted at the end of this period. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  autoDeleteTtl?: string | undefined;
+  /** Optional. The time when cluster will be auto-stopped (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
+  autoStopTime?: string | undefined;
+}
+/** Endpoint config for this cluster */
+export interface EndpointConfig {
+  /** Output only. The map of port descriptions to URLs. Will only be populated if enable_http_port_access is true. */
+  httpPorts?: StringMap | undefined;
+  /** Optional. If true, enable http access to specific ports on the cluster from external sources. Defaults to false. */
+  enableHttpPortAccess?: boolean | undefined;
 }
 export type MetricMetricSourceEnum =
   | "METRIC_SOURCE_UNSPECIFIED"
@@ -2138,94 +2061,192 @@ export interface DataprocMetricConfig {
   /** Required. Metrics sources to enable. */
   metrics?: MetricList | undefined;
 }
-/** Encryption settings for the cluster. */
-export interface EncryptionConfig {
-  /** Optional. The Cloud KMS key resource name to use for cluster persistent disk and job argument encryption. See Use CMEK with cluster data (https://cloud.google.com//dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data) for more information.When this key resource name is provided, the following job arguments of the following job types submitted to the cluster are encrypted using CMEK: FlinkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/FlinkJob) HadoopJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/HadoopJob) SparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkJob) SparkRJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkRJob) PySparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/PySparkJob) SparkSqlJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkSqlJob) scriptVariables and queryList.queries HiveJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/HiveJob) scriptVariables and queryList.queries PigJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PigJob) scriptVariables and queryList.queries PrestoJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PrestoJob) scriptVariables and queryList.queries */
-  kmsKey?: string | undefined;
-  /** Optional. The Cloud KMS key resource name to use for persistent disk encryption for all instances in the cluster. See Use CMEK with cluster data (https://cloud.google.com//dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data) for more information. */
-  gcePdKmsKeyName?: string | undefined;
+export type ConfidentialInstanceConfigConfidentialInstanceTypeEnum =
+  | "CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED"
+  | "SEV"
+  | "SEV_SNP"
+  | "TDX";
+/** Confidential Instance Config for clusters using Confidential VMs (https://cloud.google.com/confidential-computing/confidential-vm/docs) */
+export interface ConfidentialInstanceConfig {
+  /** Optional. Deprecated: Use 'confidential_instance_type' instead. Defines whether the instance should have confidential compute enabled. */
+  enableConfidentialCompute?: boolean | undefined;
+  /** Optional. Defines the type of Confidential Compute technology to use. */
+  confidentialInstanceType?:
+    | ConfidentialInstanceConfigConfidentialInstanceTypeEnum
+    | (string & {})
+    | undefined;
 }
-/** Specifies a Metastore configuration. */
-export interface MetastoreConfig {
-  /** Required. Resource name of an existing Metastore service.Example: projects/[project_id]/locations/[dataproc_region]/services/[service-name] */
-  dataprocMetastoreService?: string | undefined;
+export type MultiZoneConfigTargetShapeEnum = "TARGET_SHAPE_UNSPECIFIED" | "ANY";
+/** Configuration for multi-zonal clusters that can create instances across multiple Zones within the Region. */
+export interface MultiZoneConfig {
+  /** Optional. The distribution shape of the nodes in the multi-zonal cluster. */
+  targetShape?: MultiZoneConfigTargetShapeEnum | (string & {}) | undefined;
 }
-export type ClusterConfigEngineEnum = "ENGINE_UNSPECIFIED" | "DEFAULT" | "LIGHTNING";
-/** Specifies the cluster auto-delete schedule configuration. */
-export interface LifecycleConfig {
-  /** Optional. The lifetime duration of cluster. The cluster will be auto-deleted at the end of this period. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  autoDeleteTtl?: string | undefined;
-  /** Optional. The duration to keep the cluster started while idling (when no jobs are running). Passing this threshold will cause the cluster to be stopped. Minimum value is 5 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  idleStopTtl?: string | undefined;
-  /** Optional. The lifetime duration of the cluster. The cluster will be auto-stopped at the end of this period, calculated from the time of submission of the create or update cluster request. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  autoStopTtl?: string | undefined;
-  /** Optional. The time when cluster will be auto-deleted (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  autoDeleteTime?: string | undefined;
-  /** Optional. The time when cluster will be auto-stopped (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  autoStopTime?: string | undefined;
-  /** Optional. The duration to keep the cluster alive while idling (when no jobs are running). Passing this threshold will cause the cluster to be deleted. Minimum value is 5 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  idleDeleteTtl?: string | undefined;
-  /** Output only. The time when cluster became idle (most recent job finished) and became eligible for deletion due to idleness (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
-  idleStartTime?: string | undefined;
+export type GceClusterConfigPrivateIpv6GoogleAccessEnum =
+  | "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
+  | "INHERIT_FROM_SUBNETWORK"
+  | "OUTBOUND"
+  | "BIDIRECTIONAL";
+export type ReservationAffinityConsumeReservationTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "NO_RESERVATION"
+  | "ANY_RESERVATION"
+  | "SPECIFIC_RESERVATION";
+/** Reservation Affinity for consuming Zonal reservation. */
+export interface ReservationAffinity {
+  /** Optional. Type of reservation to consume */
+  consumeReservationType?:
+    | ReservationAffinityConsumeReservationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Corresponds to the label values of reservation resource. */
+  values?: StringList | undefined;
+  /** Optional. Corresponds to the label key of reservation resource. */
+  key?: string | undefined;
 }
-/** Specifies Kerberos related configuration. */
-export interface KerberosConfig {
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided truststore. For the self-signed certificate, this password is generated by the service. */
-  truststorePasswordUri?: string | undefined;
-  /** Optional. The Cloud Storage URI of the truststore file used for SSL encryption. If not provided, the service will provide a self-signed certificate. */
-  truststoreUri?: string | undefined;
-  /** Optional. The URI of the KMS key used to encrypt sensitive files. */
-  kmsKeyUri?: string | undefined;
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the master key of the KDC database. */
-  kdcDbKeyUri?: string | undefined;
-  /** Optional. The name of the on-cluster Kerberos realm. If not specified, the uppercased domain of hostnames will be the realm. */
-  realm?: string | undefined;
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided keystore. For the self-signed certificate, this password is generated by the service. */
-  keystorePasswordUri?: string | undefined;
-  /** Optional. The Cloud Storage URI of the keystore file used for SSL encryption. If not provided, the service will provide a self-signed certificate. */
-  keystoreUri?: string | undefined;
-  /** Optional. Flag to indicate whether to Kerberize the cluster (default: false). Set this field to true to enable Kerberos on a cluster. */
-  enableKerberos?: boolean | undefined;
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the root principal password. */
-  rootPrincipalPasswordUri?: string | undefined;
-  /** Optional. The KDC (IP or hostname) for the remote trusted realm in a cross realm trust relationship. */
-  crossRealmTrustKdc?: string | undefined;
-  /** Optional. The lifetime of the ticket granting ticket, in hours. If not specified, or user specifies 0, then default value 10 will be used. */
-  tgtLifetimeHours?: number | undefined;
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the password to the user provided key. For the self-signed certificate, this password is generated by the service. */
-  keyPasswordUri?: string | undefined;
-  /** Optional. The Cloud Storage URI of a KMS encrypted file containing the shared password between the on-cluster Kerberos realm and the remote trusted realm, in a cross realm trust relationship. */
-  crossRealmTrustSharedPasswordUri?: string | undefined;
-  /** Optional. The admin server (IP or hostname) for the remote trusted realm in a cross realm trust relationship. */
-  crossRealmTrustAdminServer?: string | undefined;
-  /** Optional. The remote realm the on-cluster KDC will trust, should the user enable cross realm trust. */
-  crossRealmTrustRealm?: string | undefined;
+/** Shielded Instance Config for clusters using Compute Engine Shielded VMs (https://cloud.google.com/security/shielded-cloud/shielded-vm). */
+export interface ShieldedInstanceConfig {
+  /** Optional. Defines whether instances have the vTPM enabled. */
+  enableVtpm?: boolean | undefined;
+  /** Optional. Defines whether instances have Secure Boot enabled. */
+  enableSecureBoot?: boolean | undefined;
+  /** Optional. Defines whether instances have integrity monitoring enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
 }
-/** Identity related configuration, including service account based secure multi-tenancy user mappings. */
-export interface IdentityConfig {
-  /** Optional. Whether to enable SSH access for the cluster. The default is true for image versions prior to 3.1 and false for image versions 3.1 and later. The default behavior can be changed when creating clusters using image versions 2.3.30 and later. */
-  enableSsh?: boolean | undefined;
-  /** Required. Map of user to service account. */
-  userServiceAccountMapping?: StringMap | undefined;
+/** Node Group Affinity for clusters using sole-tenant node groups. The NodeGroupAffinity resource is not related to the NodeGroup resource. */
+export interface NodeGroupAffinity {
+  /** Required. The URI of a sole-tenant node group resource (https://cloud.google.com/compute/docs/reference/rest/v1/nodeGroups) that the cluster will be created on.A full URL, partial URI, or node group name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/nodeGroups/node-group-1 projects/[project_id]/zones/[zone]/nodeGroups/node-group-1 node-group-1 */
+  nodeGroupUri?: string | undefined;
 }
-/** Security related configuration, including encryption, Kerberos, etc. */
-export interface SecurityConfig {
-  /** Optional. Kerberos related configuration. */
-  kerberosConfig?: KerberosConfig | undefined;
-  /** Optional. Identity related configuration, including service account based secure multi-tenancy user mappings. */
-  identityConfig?: IdentityConfig | undefined;
+/** Common config settings for resources of Compute Engine cluster instances, applicable to all instances in the cluster. */
+export interface GceClusterConfig {
+  /** Optional. The Compute Engine metadata entries to add to all instances (see Project and instance metadata (https://cloud.google.com/compute/docs/storing-retrieving-metadata#project_and_instance_metadata)). */
+  metadata?: StringMap | undefined;
+  /** Optional. Confidential Instance Config for clusters using Confidential VMs (https://cloud.google.com/confidential-computing/confidential-vm/docs). */
+  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
+  /** Optional. This setting applies to subnetwork-enabled networks. It is set to true by default in clusters created with image versions 2.2.x.When set to true: All cluster VMs have internal IP addresses. Google Private Access (https://cloud.google.com/vpc/docs/private-google-access) must be enabled to access the Dataproc API and other Google Cloud APIs. Off-cluster dependencies must be configured to be accessible without external IP addresses.When set to false: Cluster VMs are not restricted to internal IP addresses. Ephemeral external IP addresses are assigned to each cluster VM. */
+  internalIpOnly?: boolean | undefined;
+  /** Optional. Controls how instances within this Cluster are allowed to exist in multiple Zones within the Region. Only one of zone_uri or multi_zone_config must be set. */
+  multiZoneConfig?: MultiZoneConfig | undefined;
+  /** Optional. The type of IPv6 access for a cluster. */
+  privateIpv6GoogleAccess?: GceClusterConfigPrivateIpv6GoogleAccessEnum | (string & {}) | undefined;
+  /** Optional. Reservation Affinity for consuming Zonal reservation. */
+  reservationAffinity?: ReservationAffinity | undefined;
+  /** Optional. Shielded Instance Config for clusters using Compute Engine Shielded VMs (https://cloud.google.com/security/shielded-cloud/shielded-vm). */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
+  /** Optional. The Compute Engine subnetwork to be used for machine communications. Cannot be specified with network_uri.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/regions/[region]/subnetworks/sub0 projects/[project_id]/regions/[region]/subnetworks/sub0 sub0 */
+  subnetworkUri?: string | undefined;
+  /** Optional. The VM service account (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/service-accounts#service_accounts_in_dataproc) (also see VM Data Plane identity (https://cloud.google.com/dataproc/docs/concepts/iam/dataproc-principals#vm_service_account_data_plane_identity)) used by cluster VM instances to access Google Cloud Platform services.If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. */
+  serviceAccount?: string | undefined;
+  /** Optional. Node Group Affinity for sole-tenant clusters. */
+  nodeGroupAffinity?: NodeGroupAffinity | undefined;
+  /** Optional. An optional list of Compute Engine zones where the cluster will not be located when Auto Zone is enabled. Only one of zone_uri or auto_zone_exclude_zone_uris can be set. If both are omitted, the service will pick a zone in the cluster Compute Engine region. If auto_zone_exclude_zone_uris is set and there is more than one non-excluded zone, the service will pick one of the non-excluded zones. Otherwise, cluster creation will fail with INVALID_ARGUMENT error.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone] projects/[project_id]/zones/[zone] [zone] */
+  autoZoneExcludeZoneUris?: StringList | undefined;
+  /** The Compute Engine network tags to add to all instances (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). */
+  tags?: StringList | undefined;
+  /** Optional. The URIs of service account scopes to be included in Compute Engine instances. The following base set of scopes is always included: https://www.googleapis.com/auth/cloud.useraccounts.readonly https://www.googleapis.com/auth/devstorage.read_write https://www.googleapis.com/auth/logging.writeIf no scopes are specified, the following defaults are also provided: https://www.googleapis.com/auth/bigquery https://www.googleapis.com/auth/bigtable.admin.table https://www.googleapis.com/auth/bigtable.data https://www.googleapis.com/auth/devstorage.full_control */
+  serviceAccountScopes?: StringList | undefined;
+  /** Optional. The Compute Engine network to be used for machine communications. Cannot be specified with subnetwork_uri. If neither network_uri nor subnetwork_uri is specified, the "default" network of the project is used, if it exists. Cannot be a Custom Subnet Network (see Using Subnetworks (https://cloud.google.com/compute/docs/subnetworks) for more information).A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/global/networks/default projects/[project_id]/global/networks/default default */
+  networkUri?: string | undefined;
+  /** Optional. Resource manager tags (https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing) to add to all instances (see Use secure tags (https://cloud.google.com/dataproc/docs/guides/use-secure-tags)). */
+  resourceManagerTags?: StringMap | undefined;
+  /** Optional. The Compute Engine zone where the cluster will be located. If omitted, the service will pick a zone in the cluster's Compute Engine region. On a get request, zone will always be present.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone] projects/[project_id]/zones/[zone] [zone] */
+  zoneUri?: string | undefined;
 }
-/** Endpoint config for this cluster */
-export interface EndpointConfig {
-  /** Output only. The map of port descriptions to URLs. Will only be populated if enable_http_port_access is true. */
-  httpPorts?: StringMap | undefined;
-  /** Optional. If true, enable http access to specific ports on the cluster from external sources. Defaults to false. */
-  enableHttpPortAccess?: boolean | undefined;
+/** Deprecated. Used only for the deprecated beta. A full, namespace-isolated deployment target for an existing GKE cluster. */
+export interface NamespacedGkeDeploymentTarget {
+  /** Optional. The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}' */
+  targetGkeCluster?: string | undefined;
+  /** Optional. A namespace within the GKE cluster to deploy into. */
+  clusterNamespace?: string | undefined;
+}
+export type GkeNodePoolTargetRolesItemEnum =
+  | "ROLE_UNSPECIFIED"
+  | "DEFAULT"
+  | "CONTROLLER"
+  | "SPARK_DRIVER"
+  | "SPARK_EXECUTOR";
+export type GkeNodePoolTargetRolesItemEnumList = Array<
+  GkeNodePoolTargetRolesItemEnum | (string & {})
+>;
+/** GkeNodePoolAutoscaling contains information the cluster autoscaler needs to adjust the size of the node pool to the current cluster usage. */
+export interface GkeNodePoolAutoscalingConfig {
+  /** The minimum number of nodes in the node pool. Must be >= 0 and <= max_node_count. */
+  minNodeCount?: number | undefined;
+  /** The maximum number of nodes in the node pool. Must be >= min_node_count, and must be > 0. Note: Quota must be sufficient to scale up the cluster. */
+  maxNodeCount?: number | undefined;
+}
+/** A GkeNodeConfigAcceleratorConfig represents a Hardware Accelerator request for a node pool. */
+export interface GkeNodePoolAcceleratorConfig {
+  /** The accelerator type resource namename (see GPUs on Compute Engine). */
+  acceleratorType?: string | undefined;
+  /** The number of accelerator cards exposed to an instance. */
+  acceleratorCount?: string | undefined;
+  /** Size of partitions to create on the GPU. Valid values are described in the NVIDIA mig user guide (https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#partitioning). */
+  gpuPartitionSize?: string | undefined;
+}
+export type GkeNodePoolAcceleratorConfigList = Array<GkeNodePoolAcceleratorConfig>;
+/** Parameters that describe cluster nodes. */
+export interface GkeNodeConfig {
+  /** Optional. Specifies the service account (https://cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-iam) to be used by the node pools. Specify the email address of the service account or its full resource name.Format: projects/{project}/serviceAccounts/{service_account_email} or {service_account_email}. */
+  serviceAccount?: string | undefined;
+  /** Optional. Whether the nodes are created as legacy preemptible VM instances (https://cloud.google.com/compute/docs/instances/preemptible). Also see Spot VMs, preemptible VM instances without a maximum lifetime. Legacy and Spot preemptible nodes cannot be used in a node pool with the CONTROLLER role or in the DEFAULT node pool if the CONTROLLER role is not assigned (the DEFAULT node pool will assume the CONTROLLER role). */
+  preemptible?: boolean | undefined;
+  /** Optional. The name of a Compute Engine machine type (https://cloud.google.com/compute/docs/machine-types). */
+  machineType?: string | undefined;
+  /** Optional. Whether the nodes are created as Spot VM instances (https://cloud.google.com/compute/docs/instances/spot). Spot VMs are the latest update to legacy preemptible VMs. Spot VMs do not have a maximum lifetime. Legacy and Spot preemptible nodes cannot be used in a node pool with the CONTROLLER role or in the DEFAULT node pool if the CONTROLLER role is not assigned (the DEFAULT node pool will assume the CONTROLLER role). */
+  spot?: boolean | undefined;
+  /** Optional. The Customer Managed Encryption Key (CMEK) (https://cloud.google.com/kubernetes-engine/docs/how-to/using-cmek) used to encrypt the boot disk attached to each node in the node pool. Specify the key using the following format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key} */
+  bootDiskKmsKey?: string | undefined;
+  /** Optional. A list of hardware accelerators (https://cloud.google.com/compute/docs/gpus) to attach to each node. */
+  accelerators?: GkeNodePoolAcceleratorConfigList | undefined;
+  /** Optional. The number of local SSD disks to attach to the node, which is limited by the maximum number of disks allowable per zone (see Adding Local SSDs (https://cloud.google.com/compute/docs/disks/local-ssd)). */
+  localSsdCount?: number | undefined;
+  /** Optional. Minimum CPU platform (https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform) to be used by this instance. The instance may be scheduled on the specified or a newer CPU platform. Specify the friendly names of CPU platforms, such as "Intel Haswell"` or Intel Sandy Bridge". */
+  minCpuPlatform?: string | undefined;
+}
+/** The configuration of a GKE node pool used by a Dataproc-on-GKE cluster (https://cloud.google.com/dataproc/docs/concepts/jobs/dataproc-gke#create-a-dataproc-on-gke-cluster). */
+export interface GkeNodePoolConfig {
+  /** Optional. The autoscaler configuration for this node pool. The autoscaler is enabled only when a valid configuration is present. */
+  autoscaling?: GkeNodePoolAutoscalingConfig | undefined;
+  /** Optional. The list of Compute Engine zones (https://cloud.google.com/compute/docs/zones#available) where node pool nodes associated with a Dataproc on GKE virtual cluster will be located.Note: All node pools associated with a virtual cluster must be located in the same region as the virtual cluster, and they must be located in the same zone within that region.If a location is not specified during node pool creation, Dataproc on GKE will choose the zone. */
+  locations?: StringList | undefined;
+  /** Optional. The node pool configuration. */
+  config?: GkeNodeConfig | undefined;
+}
+/** GKE node pools that Dataproc workloads run on. */
+export interface GkeNodePoolTarget {
+  /** Required. The target GKE node pool. Format: 'projects/{project}/locations/{location}/clusters/{cluster}/nodePools/{node_pool}' */
+  nodePool?: string | undefined;
+  /** Required. The roles associated with the GKE node pool. */
+  roles?: GkeNodePoolTargetRolesItemEnumList | undefined;
+  /** Input only. The configuration for the GKE node pool.If specified, Dataproc attempts to create a node pool with the specified shape. If one with the same name already exists, it is verified against all specified fields. If a field differs, the virtual cluster creation will fail.If omitted, any node pool with the specified name is used. If a node pool with the specified name does not exist, Dataproc create a node pool with default values.This is an input only field. It will not be returned by the API. */
+  nodePoolConfig?: GkeNodePoolConfig | undefined;
+}
+export type GkeNodePoolTargetList = Array<GkeNodePoolTarget>;
+/** The cluster's GKE config. */
+export interface GkeClusterConfig {
+  /** Optional. A target GKE cluster to deploy to. It must be in the same project and region as the Dataproc cluster (the GKE cluster can be zonal or regional). Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}' */
+  gkeClusterTarget?: string | undefined;
+  /** Optional. Deprecated. Use gkeClusterTarget. Used only for the deprecated beta. A target for the deployment. */
+  namespacedGkeDeploymentTarget?: NamespacedGkeDeploymentTarget | undefined;
+  /** Optional. GKE node pools where workloads will be scheduled. At least one node pool must be assigned the DEFAULT GkeNodePoolTarget.Role. If a GkeNodePoolTarget is not specified, Dataproc constructs a DEFAULT GkeNodePoolTarget. Each role can be given to only one GkeNodePoolTarget. All node pools must have the same location settings. */
+  nodePoolTarget?: GkeNodePoolTargetList | undefined;
+}
+/** Autoscaling Policy config associated with the cluster. */
+export interface AutoscalingConfig {
+  /** Optional. The autoscaling policy used by the cluster.Only resource names including projectid and location (region) are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/locations/[dataproc_region]/autoscalingPolicies/[policy_id] projects/[project_id]/locations/[dataproc_region]/autoscalingPolicies/[policy_id]Note that the policy must be in the same project and region. */
+  policyUri?: string | undefined;
 }
 export type ClusterConfigClusterTierEnum =
   | "CLUSTER_TIER_UNSPECIFIED"
   | "CLUSTER_TIER_STANDARD"
   | "CLUSTER_TIER_PREMIUM";
+/** Specifies a Metastore configuration. */
+export interface MetastoreConfig {
+  /** Required. Resource name of an existing Metastore service.Example: projects/[project_id]/locations/[dataproc_region]/services/[service-name] */
+  dataprocMetastoreService?: string | undefined;
+}
 export type SoftwareConfigOptionalComponentsItemEnum =
   | "COMPONENT_UNSPECIFIED"
   | "ALLOYDB_CONNECTOR"
@@ -2252,178 +2273,96 @@ export type SoftwareConfigOptionalComponentsItemEnumList = Array<
 >;
 /** Specifies the selection and config of software inside the cluster. */
 export interface SoftwareConfig {
-  /** Optional. The properties to set on daemon config files.Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. The following are supported prefixes and their mappings: capacity-scheduler: capacity-scheduler.xml core: core-site.xml distcp: distcp-default.xml hdfs: hdfs-site.xml hive: hive-site.xml mapred: mapred-site.xml pig: pig.properties spark: spark-defaults.conf yarn: yarn-site.xmlFor more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties). */
-  properties?: StringMap | undefined;
   /** Optional. The version of software inside the cluster. It must be one of the supported Image Versions (https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions#supported-dataproc-image-versions), such as "1.2" (including a subminor version, such as "1.2.29"), or the "preview" version (https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions#other_versions). If unspecified, it defaults to the latest Debian version. */
   imageVersion?: string | undefined;
   /** Optional. The set of components to activate on the cluster. */
   optionalComponents?: SoftwareConfigOptionalComponentsItemEnumList | undefined;
+  /** Optional. The properties to set on daemon config files.Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. The following are supported prefixes and their mappings: capacity-scheduler: capacity-scheduler.xml core: core-site.xml distcp: distcp-default.xml hdfs: hdfs-site.xml hive: hive-site.xml mapred: mapred-site.xml pig: pig.properties spark: spark-defaults.conf yarn: yarn-site.xmlFor more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties). */
+  properties?: StringMap | undefined;
 }
-export type ClusterConfigClusterTypeEnum =
-  | "CLUSTER_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "SINGLE_NODE"
-  | "ZERO_SCALE";
-export type GceClusterConfigPrivateIpv6GoogleAccessEnum =
-  | "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
-  | "INHERIT_FROM_SUBNETWORK"
-  | "OUTBOUND"
-  | "BIDIRECTIONAL";
-export type ReservationAffinityConsumeReservationTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "NO_RESERVATION"
-  | "ANY_RESERVATION"
-  | "SPECIFIC_RESERVATION";
-/** Reservation Affinity for consuming Zonal reservation. */
-export interface ReservationAffinity {
-  /** Optional. Corresponds to the label values of reservation resource. */
-  values?: StringList | undefined;
-  /** Optional. Type of reservation to consume */
-  consumeReservationType?:
-    | ReservationAffinityConsumeReservationTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Corresponds to the label key of reservation resource. */
-  key?: string | undefined;
+export type ClusterConfigEngineEnum = "ENGINE_UNSPECIFIED" | "DEFAULT" | "LIGHTNING";
+/** Config for scheduling the request to create Compute Engine resources for the cluster, when available. */
+export interface SchedulingConfig {
+  /** Optional. How long to wait for worker resources to be allocated before failing the cluster creation request. Max/Default value: 13 days */
+  schedulingTimeout?: string | undefined;
+  /** Optional. Required lifetime of the resources, once provisioned. Min 10 mins, Max/Default 7 days . Note that the cluster can still be deleted before reaching this time. This time is a maximum amount of time before the cluster is forcibly deleted. Lower times are more likely to start running sooner. */
+  requestedRunDuration?: string | undefined;
 }
-/** Shielded Instance Config for clusters using Compute Engine Shielded VMs (https://cloud.google.com/security/shielded-cloud/shielded-vm). */
-export interface ShieldedInstanceConfig {
-  /** Optional. Defines whether instances have the vTPM enabled. */
-  enableVtpm?: boolean | undefined;
-  /** Optional. Defines whether instances have integrity monitoring enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Optional. Defines whether instances have Secure Boot enabled. */
-  enableSecureBoot?: boolean | undefined;
-}
-export type MultiZoneConfigTargetShapeEnum = "TARGET_SHAPE_UNSPECIFIED" | "ANY";
-/** Configuration for multi-zonal clusters that can create instances across multiple Zones within the Region. */
-export interface MultiZoneConfig {
-  /** Optional. The distribution shape of the nodes in the multi-zonal cluster. */
-  targetShape?: MultiZoneConfigTargetShapeEnum | (string & {}) | undefined;
-}
-export type ConfidentialInstanceConfigConfidentialInstanceTypeEnum =
-  | "CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED"
-  | "SEV"
-  | "SEV_SNP"
-  | "TDX";
-/** Confidential Instance Config for clusters using Confidential VMs (https://cloud.google.com/confidential-computing/confidential-vm/docs) */
-export interface ConfidentialInstanceConfig {
-  /** Optional. Defines the type of Confidential Compute technology to use. */
-  confidentialInstanceType?:
-    | ConfidentialInstanceConfigConfidentialInstanceTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Deprecated: Use 'confidential_instance_type' instead. Defines whether the instance should have confidential compute enabled. */
-  enableConfidentialCompute?: boolean | undefined;
-}
-/** Node Group Affinity for clusters using sole-tenant node groups. The NodeGroupAffinity resource is not related to the NodeGroup resource. */
-export interface NodeGroupAffinity {
-  /** Required. The URI of a sole-tenant node group resource (https://cloud.google.com/compute/docs/reference/rest/v1/nodeGroups) that the cluster will be created on.A full URL, partial URI, or node group name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone]/nodeGroups/node-group-1 projects/[project_id]/zones/[zone]/nodeGroups/node-group-1 node-group-1 */
-  nodeGroupUri?: string | undefined;
-}
-/** Common config settings for resources of Compute Engine cluster instances, applicable to all instances in the cluster. */
-export interface GceClusterConfig {
-  /** Optional. The type of IPv6 access for a cluster. */
-  privateIpv6GoogleAccess?: GceClusterConfigPrivateIpv6GoogleAccessEnum | (string & {}) | undefined;
-  /** Optional. The Compute Engine network to be used for machine communications. Cannot be specified with subnetwork_uri. If neither network_uri nor subnetwork_uri is specified, the "default" network of the project is used, if it exists. Cannot be a Custom Subnet Network (see Using Subnetworks (https://cloud.google.com/compute/docs/subnetworks) for more information).A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/global/networks/default projects/[project_id]/global/networks/default default */
-  networkUri?: string | undefined;
-  /** Optional. Reservation Affinity for consuming Zonal reservation. */
-  reservationAffinity?: ReservationAffinity | undefined;
-  /** The Compute Engine network tags to add to all instances (see Tagging instances (https://cloud.google.com/vpc/docs/add-remove-network-tags)). */
-  tags?: StringList | undefined;
-  /** Optional. The Compute Engine metadata entries to add to all instances (see Project and instance metadata (https://cloud.google.com/compute/docs/storing-retrieving-metadata#project_and_instance_metadata)). */
-  metadata?: StringMap | undefined;
-  /** Optional. Resource manager tags (https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing) to add to all instances (see Use secure tags (https://cloud.google.com/dataproc/docs/guides/use-secure-tags)). */
-  resourceManagerTags?: StringMap | undefined;
-  /** Optional. Shielded Instance Config for clusters using Compute Engine Shielded VMs (https://cloud.google.com/security/shielded-cloud/shielded-vm). */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** Optional. The Compute Engine zone where the cluster will be located. If omitted, the service will pick a zone in the cluster's Compute Engine region. On a get request, zone will always be present.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone] projects/[project_id]/zones/[zone] [zone] */
-  zoneUri?: string | undefined;
-  /** Optional. This setting applies to subnetwork-enabled networks. It is set to true by default in clusters created with image versions 2.2.x.When set to true: All cluster VMs have internal IP addresses. Google Private Access (https://cloud.google.com/vpc/docs/private-google-access) must be enabled to access the Dataproc API and other Google Cloud APIs. Off-cluster dependencies must be configured to be accessible without external IP addresses.When set to false: Cluster VMs are not restricted to internal IP addresses. Ephemeral external IP addresses are assigned to each cluster VM. */
-  internalIpOnly?: boolean | undefined;
-  /** Optional. The VM service account (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/service-accounts#service_accounts_in_dataproc) (also see VM Data Plane identity (https://cloud.google.com/dataproc/docs/concepts/iam/dataproc-principals#vm_service_account_data_plane_identity)) used by cluster VM instances to access Google Cloud Platform services.If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. */
-  serviceAccount?: string | undefined;
-  /** Optional. Controls how instances within this Cluster are allowed to exist in multiple Zones within the Region. Only one of zone_uri or multi_zone_config must be set. */
-  multiZoneConfig?: MultiZoneConfig | undefined;
-  /** Optional. Confidential Instance Config for clusters using Confidential VMs (https://cloud.google.com/confidential-computing/confidential-vm/docs). */
-  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
-  /** Optional. Node Group Affinity for sole-tenant clusters. */
-  nodeGroupAffinity?: NodeGroupAffinity | undefined;
-  /** Optional. The Compute Engine subnetwork to be used for machine communications. Cannot be specified with network_uri.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/regions/[region]/subnetworks/sub0 projects/[project_id]/regions/[region]/subnetworks/sub0 sub0 */
-  subnetworkUri?: string | undefined;
-  /** Optional. The URIs of service account scopes to be included in Compute Engine instances. The following base set of scopes is always included: https://www.googleapis.com/auth/cloud.useraccounts.readonly https://www.googleapis.com/auth/devstorage.read_write https://www.googleapis.com/auth/logging.writeIf no scopes are specified, the following defaults are also provided: https://www.googleapis.com/auth/bigquery https://www.googleapis.com/auth/bigtable.admin.table https://www.googleapis.com/auth/bigtable.data https://www.googleapis.com/auth/devstorage.full_control */
-  serviceAccountScopes?: StringList | undefined;
-  /** Optional. An optional list of Compute Engine zones where the cluster will not be located when Auto Zone is enabled. Only one of zone_uri or auto_zone_exclude_zone_uris can be set. If both are omitted, the service will pick a zone in the cluster Compute Engine region. If auto_zone_exclude_zone_uris is set and there is more than one non-excluded zone, the service will pick one of the non-excluded zones. Otherwise, cluster creation will fail with INVALID_ARGUMENT error.A full URL, partial URI, or short name are valid. Examples: https://www.googleapis.com/compute/v1/projects/[project_id]/zones/[zone] projects/[project_id]/zones/[zone] [zone] */
-  autoZoneExcludeZoneUris?: StringList | undefined;
+/** Encryption settings for the cluster. */
+export interface EncryptionConfig {
+  /** Optional. The Cloud KMS key resource name to use for persistent disk encryption for all instances in the cluster. See Use CMEK with cluster data (https://cloud.google.com//dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data) for more information. */
+  gcePdKmsKeyName?: string | undefined;
+  /** Optional. The Cloud KMS key resource name to use for cluster persistent disk and job argument encryption. See Use CMEK with cluster data (https://cloud.google.com//dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data) for more information.When this key resource name is provided, the following job arguments of the following job types submitted to the cluster are encrypted using CMEK: FlinkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/FlinkJob) HadoopJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/HadoopJob) SparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkJob) SparkRJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkRJob) PySparkJob args (https://cloud.google.com/dataproc/docs/reference/rest/v1/PySparkJob) SparkSqlJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/SparkSqlJob) scriptVariables and queryList.queries HiveJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/HiveJob) scriptVariables and queryList.queries PigJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PigJob) scriptVariables and queryList.queries PrestoJob (https://cloud.google.com/dataproc/docs/reference/rest/v1/PrestoJob) scriptVariables and queryList.queries */
+  kmsKey?: string | undefined;
 }
 /** The cluster config. */
 export interface ClusterConfig {
   /** Optional. Commands to execute on each node after config is completed. By default, executables are run on master and all worker nodes. You can test a node's role metadata to run an executable on a master or worker node, as shown below using curl (you can also use wget): ROLE=$(curl -H Metadata-Flavor:Google http://metadata/computeMetadata/v1/instance/attributes/dataproc-role) if [[ "${ROLE}" == 'Master' ]]; then ... master specific actions ... else ... worker specific actions ... fi */
   initializationActions?: NodeInitializationActionList | undefined;
-  /** Optional. A Cloud Storage bucket used to collect checkpoint diagnostic data (https://cloud.google.com/dataproc/docs/support/diagnose-clusters#checkpoint_diagnostic_data). If you do not specify a diagnostic bucket, The service will use the temp bucket to collect the checkpoint diagnostic data. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
-  diagnosticBucket?: string | undefined;
+  /** Optional. Security settings for the cluster. */
+  securityConfig?: SecurityConfig | undefined;
+  /** Optional. The node group settings. */
+  auxiliaryNodeGroups?: AuxiliaryNodeGroupList | undefined;
+  /** Optional. The High Obtainability (HO) config settings for the cluster's worker instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration. num_instances represents the desired capacity of the worker group and is mutable via cluster updates and autoscaling.Only one of worker_config or worker_flexible_config can be set.In High Obtainability (HO) mode, for multi-node (standard) clusters, both master_flexible_config and worker_flexible_config must be specified. Mixing standard and flexible configs across node groups is not allowed. Single-node clusters do not specify worker configs. */
+  workerFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
+  /** Optional. The type of the cluster. */
+  clusterType?: ClusterConfigClusterTypeEnum | (string & {}) | undefined;
+  /** Optional. Lifecycle setting for the cluster. */
+  lifecycleConfig?: LifecycleConfig | undefined;
+  /** Optional. The High Obtainability (HO) config settings for the cluster's master instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration across node groups: * For single-node clusters: master_flexible_config must be specified, and no worker configs should be set. * For multi-node (standard) clusters: both master_flexible_config and worker_flexible_config must be specified. Mixing standard and flexible configs across node groups is not allowed.Only one of master_config or master_flexible_config can be set. */
+  masterFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
+  /** Optional. The Compute Engine config settings for a cluster's secondary worker instances */
+  secondaryWorkerConfig?: InstanceGroupConfig | undefined;
+  /** Optional. Port/endpoint configuration for this cluster */
+  endpointConfig?: EndpointConfig | undefined;
+  /** Optional. The config for metrics. */
+  dataprocMetricConfig?: DataprocMetricConfig | undefined;
+  /** Optional. A Cloud Storage bucket used to store ephemeral cluster and jobs data, such as Spark and MapReduce history files. If you do not specify a temp bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's temp bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket. The default bucket has a TTL of 90 days, but you can use any TTL (or none) if you specify a bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
+  tempBucket?: string | undefined;
+  /** Optional. The shared Compute Engine config settings for all instances in a cluster. */
+  gceClusterConfig?: GceClusterConfig | undefined;
   /** Optional. BETA. The Kubernetes Engine config for clusters deployed to Kubernetes. These config settings are mutually exclusive with Compute Engine-based options, such as gce_cluster_config, master_config, worker_config, secondary_worker_config, and autoscaling_config. */
   gkeClusterConfig?: GkeClusterConfig | undefined;
   /** Optional. Autoscaling config for the policy associated with the cluster. Cluster does not autoscale if this field is unset. */
   autoscalingConfig?: AutoscalingConfig | undefined;
-  /** Optional. The node group settings. */
-  auxiliaryNodeGroups?: AuxiliaryNodeGroupList | undefined;
-  /** Optional. Config for scheduling the resources to be allocated when available. */
-  schedulingConfig?: SchedulingConfig | undefined;
-  /** Optional. The High Obtainability (HO) config settings for a cluster's secondary worker instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration. num_instances represents the desired capacity of the secondary worker group and is mutable via cluster updates and autoscaling.Only one of secondary_worker_config or secondary_worker_flexible_config can be set.In High Obtainability (HO) mode, secondary workers are optional. If secondary workers are used in an HO cluster, they must be configured using secondary_worker_flexible_config (not secondary_worker_config). */
-  secondaryWorkerFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
-  /** Optional. A Cloud Storage bucket used to store ephemeral cluster and jobs data, such as Spark and MapReduce history files. If you do not specify a temp bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's temp bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket. The default bucket has a TTL of 90 days, but you can use any TTL (or none) if you specify a bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
-  tempBucket?: string | undefined;
-  /** Optional. A Cloud Storage bucket used to stage job dependencies, config files, and job driver console output. If you do not specify a staging bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's staging bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
-  configBucket?: string | undefined;
-  /** Optional. The config for metrics. */
-  dataprocMetricConfig?: DataprocMetricConfig | undefined;
-  /** Optional. Encryption settings for the cluster. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Optional. The Compute Engine config settings for a cluster's secondary worker instances */
-  secondaryWorkerConfig?: InstanceGroupConfig | undefined;
-  /** Optional. The High Obtainability (HO) config settings for the cluster's worker instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration. num_instances represents the desired capacity of the worker group and is mutable via cluster updates and autoscaling.Only one of worker_config or worker_flexible_config can be set.In High Obtainability (HO) mode, for multi-node (standard) clusters, both master_flexible_config and worker_flexible_config must be specified. Mixing standard and flexible configs across node groups is not allowed. Single-node clusters do not specify worker configs. */
-  workerFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
-  /** Optional. Metastore configuration. */
-  metastoreConfig?: MetastoreConfig | undefined;
-  /** Optional. The High Obtainability (HO) config settings for the cluster's master instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration across node groups: * For single-node clusters: master_flexible_config must be specified, and no worker configs should be set. * For multi-node (standard) clusters: both master_flexible_config and worker_flexible_config must be specified. Mixing standard and flexible configs across node groups is not allowed.Only one of master_config or master_flexible_config can be set. */
-  masterFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
-  /** Optional. The cluster engine. */
-  engine?: ClusterConfigEngineEnum | (string & {}) | undefined;
-  /** Optional. Lifecycle setting for the cluster. */
-  lifecycleConfig?: LifecycleConfig | undefined;
-  /** Optional. Security settings for the cluster. */
-  securityConfig?: SecurityConfig | undefined;
-  /** Optional. Port/endpoint configuration for this cluster */
-  endpointConfig?: EndpointConfig | undefined;
   /** Optional. The cluster tier. */
   clusterTier?: ClusterConfigClusterTierEnum | (string & {}) | undefined;
-  /** Optional. The Compute Engine config settings for the cluster's worker instances. */
-  workerConfig?: InstanceGroupConfig | undefined;
+  /** Optional. Metastore configuration. */
+  metastoreConfig?: MetastoreConfig | undefined;
+  /** Optional. A Cloud Storage bucket used to collect checkpoint diagnostic data (https://cloud.google.com/dataproc/docs/support/diagnose-clusters#checkpoint_diagnostic_data). If you do not specify a diagnostic bucket, The service will use the temp bucket to collect the checkpoint diagnostic data. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
+  diagnosticBucket?: string | undefined;
   /** Optional. The config settings for cluster software. */
   softwareConfig?: SoftwareConfig | undefined;
-  /** Optional. The type of the cluster. */
-  clusterType?: ClusterConfigClusterTypeEnum | (string & {}) | undefined;
-  /** Optional. The shared Compute Engine config settings for all instances in a cluster. */
-  gceClusterConfig?: GceClusterConfig | undefined;
+  /** Optional. The cluster engine. */
+  engine?: ClusterConfigEngineEnum | (string & {}) | undefined;
+  /** Optional. The High Obtainability (HO) config settings for a cluster's secondary worker instances.In High Obtainability (HO) mode, flexible configs are the single source of truth for desired cluster configuration. num_instances represents the desired capacity of the secondary worker group and is mutable via cluster updates and autoscaling.Only one of secondary_worker_config or secondary_worker_flexible_config can be set.In High Obtainability (HO) mode, secondary workers are optional. If secondary workers are used in an HO cluster, they must be configured using secondary_worker_flexible_config (not secondary_worker_config). */
+  secondaryWorkerFlexibleConfig?: FlexibleInstanceGroupConfig | undefined;
+  /** Optional. A Cloud Storage bucket used to stage job dependencies, config files, and job driver console output. If you do not specify a staging bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's staging bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
+  configBucket?: string | undefined;
+  /** Optional. Config for scheduling the resources to be allocated when available. */
+  schedulingConfig?: SchedulingConfig | undefined;
+  /** Optional. Encryption settings for the cluster. */
+  encryptionConfig?: EncryptionConfig | undefined;
+  /** Optional. The Compute Engine config settings for the cluster's worker instances. */
+  workerConfig?: InstanceGroupConfig | undefined;
   /** Optional. The Compute Engine config settings for the cluster's master instance. */
   masterConfig?: InstanceGroupConfig | undefined;
 }
 /** Cluster that is managed by the workflow. */
 export interface ManagedCluster {
-  /** Optional. The labels to associate with this cluster.Label keys must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62}Label values must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}\p{N}_-{0,63}No more than 32 labels can be associated with a given cluster. */
-  labels?: StringMap | undefined;
   /** Required. The cluster configuration. */
   config?: ClusterConfig | undefined;
+  /** Optional. The labels to associate with this cluster.Label keys must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62}Label values must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}\p{N}_-{0,63}No more than 32 labels can be associated with a given cluster. */
+  labels?: StringMap | undefined;
   /** Required. The cluster name prefix. A unique cluster name will be formed by appending a random suffix.The name must contain only lower-case letters (a-z), numbers (0-9), and hyphens (-). Must begin with a letter. Cannot begin or end with hyphen. Must consist of between 2 and 35 characters. */
   clusterName?: string | undefined;
 }
 /** A selector that chooses target cluster for jobs based on metadata. */
 export interface ClusterSelector {
-  /** Required. The cluster labels. Cluster must have all labels to match. */
-  clusterLabels?: StringMap | undefined;
   /** Optional. The zone where workflow process executes. This parameter does not affect the selection of the cluster.If unspecified, the zone of the first cluster matching the selector is used. */
   zone?: string | undefined;
+  /** Required. The cluster labels. Cluster must have all labels to match. */
+  clusterLabels?: StringMap | undefined;
 }
 /** Specifies workflow execution target.Either managed_cluster or cluster_selector is required. */
 export interface WorkflowTemplatePlacement {
@@ -2432,29 +2371,90 @@ export interface WorkflowTemplatePlacement {
   /** Optional. A selector that chooses target cluster for jobs based on metadata.The selector is evaluated at the time each job is submitted. */
   clusterSelector?: ClusterSelector | undefined;
 }
+/** Validation based on regular expressions. */
+export interface RegexValidation {
+  /** Required. RE2 regular expressions used to validate the parameter's value. The value must match the regex in its entirety (substring matches are not sufficient). */
+  regexes?: StringList | undefined;
+}
+/** Validation based on a list of allowed values. */
+export interface ValueValidation {
+  /** Required. List of allowed values for the parameter. */
+  values?: StringList | undefined;
+}
+/** Configuration for parameter validation. */
+export interface ParameterValidation {
+  /** Validation based on regular expressions. */
+  regex?: RegexValidation | undefined;
+  /** Validation based on a list of allowed values. */
+  values?: ValueValidation | undefined;
+}
+/** A configurable parameter that replaces one or more fields in the template. Parameterizable fields: - Labels - File uris - Job properties - Job arguments - Script variables - Main class (in HadoopJob and SparkJob) - Zone (in ClusterSelector) */
+export interface TemplateParameter {
+  /** Optional. Brief description of the parameter. Must not exceed 1024 characters. */
+  description?: string | undefined;
+  /** Optional. Validation rules to be applied to this parameter's value. */
+  validation?: ParameterValidation | undefined;
+  /** Required. Parameter name. The parameter name is used as the key, and paired with the parameter value, which are passed to the template when the template is instantiated. The name must contain only capital letters (A-Z), numbers (0-9), and underscores (_), and must not start with a number. The maximum length is 40 characters. */
+  name?: string | undefined;
+  /** Required. Paths to all fields that the parameter replaces. A field is allowed to appear in at most one parameter's list of field paths.A field path is similar in syntax to a google.protobuf.FieldMask. For example, a field path that references the zone field of a workflow template's cluster selector would be specified as placement.clusterSelector.zone.Also, field paths can reference fields using the following syntax: Values in maps can be referenced by key: labels'key' placement.clusterSelector.clusterLabels'key' placement.managedCluster.labels'key' placement.clusterSelector.clusterLabels'key' jobs'step-id'.labels'key' Jobs in the jobs list can be referenced by step-id: jobs'step-id'.hadoopJob.mainJarFileUri jobs'step-id'.hiveJob.queryFileUri jobs'step-id'.pySparkJob.mainPythonFileUri jobs'step-id'.hadoopJob.jarFileUris0 jobs'step-id'.hadoopJob.archiveUris0 jobs'step-id'.hadoopJob.fileUris0 jobs'step-id'.pySparkJob.pythonFileUris0 Items in repeated fields can be referenced by a zero-based index: jobs'step-id'.sparkJob.args0 Other examples: jobs'step-id'.hadoopJob.properties'key' jobs'step-id'.hadoopJob.args0 jobs'step-id'.hiveJob.scriptVariables'key' jobs'step-id'.hadoopJob.mainJarFileUri placement.clusterSelector.zoneIt may not be possible to parameterize maps and repeated fields in their entirety since only individual map values and individual items in repeated fields can be referenced. For example, the following field paths are invalid: placement.clusterSelector.clusterLabels jobs'step-id'.sparkJob.args */
+  fields?: StringList | undefined;
+}
+export type TemplateParameterList = Array<TemplateParameter>;
+/** A job executed by the workflow. */
+export interface OrderedJob {
+  /** Optional. Job is a SparkR job. */
+  sparkRJob?: SparkRJob | undefined;
+  /** Optional. The optional list of prerequisite job step_ids. If not specified, the job will start at the beginning of workflow. */
+  prerequisiteStepIds?: StringList | undefined;
+  /** Optional. Job is a Flink job. */
+  flinkJob?: FlinkJob | undefined;
+  /** Required. The step id. The id must be unique among all jobs within the template.The step id is used as prefix for job id, as job goog-dataproc-workflow-step-id label, and in prerequisiteStepIds field from other steps.The id must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). Cannot begin or end with underscore or hyphen. Must consist of between 3 and 50 characters. */
+  stepId?: string | undefined;
+  /** Optional. Job is a Pig job. */
+  pigJob?: PigJob | undefined;
+  /** Optional. Job is a Hadoop job. */
+  hadoopJob?: HadoopJob | undefined;
+  /** Optional. Job is a PySpark job. */
+  pysparkJob?: PySparkJob | undefined;
+  /** Optional. Job is a Spark job. */
+  sparkJob?: SparkJob | undefined;
+  /** Optional. Job scheduling configuration. */
+  scheduling?: JobScheduling | undefined;
+  /** Optional. Job is a Hive job. */
+  hiveJob?: HiveJob | undefined;
+  /** Optional. Job is a Presto job. */
+  prestoJob?: PrestoJob | undefined;
+  /** Optional. Job is a SparkSql job. */
+  sparkSqlJob?: SparkSqlJob | undefined;
+  /** Optional. The labels to associate with this job.Label keys must be between 1 and 63 characters long, and must conform to the following regular expression: \p{Ll}\p{Lo}{0,62}Label values must be between 1 and 63 characters long, and must conform to the following regular expression: \p{Ll}\p{Lo}\p{N}_-{0,63}No more than 32 labels can be associated with a given job. */
+  labels?: StringMap | undefined;
+  /** Optional. Job is a Trino job. */
+  trinoJob?: TrinoJob | undefined;
+}
+export type OrderedJobList = Array<OrderedJob>;
 /** A Dataproc workflow template resource. */
 export interface WorkflowTemplate {
-  /** Output only. The time template was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Encryption settings for encrypting workflow template job arguments. */
-  encryptionConfig?: GoogleCloudDataprocV1WorkflowTemplateEncryptionConfig | undefined;
-  /** Output only. The time template was created. */
-  createTime?: string | undefined;
-  id?: string | undefined;
-  /** Optional. Template parameters whose values are substituted into the template. Values for parameters must be provided when the template is instantiated. */
-  parameters?: TemplateParameterList | undefined;
-  /** Required. The Directed Acyclic Graph of Jobs to submit. */
-  jobs?: OrderedJobList | undefined;
-  /** Required. WorkflowTemplate scheduling information. */
-  placement?: WorkflowTemplatePlacement | undefined;
-  /** Optional. Timeout duration for the DAG of jobs, expressed in seconds (see JSON representation of duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). The timeout duration must be from 10 minutes ("600s") to 24 hours ("86400s"). The timer begins when the first job is submitted. If the workflow is running at the end of the timeout period, any remaining jobs are cancelled, the workflow is ended, and if the workflow was running on a managed cluster, the cluster is deleted. */
-  dagTimeout?: string | undefined;
-  /** Optional. The labels to associate with this template. These labels will be propagated to all jobs and clusters created by the workflow instance.Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt).Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt).No more than 32 labels can be associated with a template. */
-  labels?: StringMap | undefined;
-  /** Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
-  name?: string | undefined;
   /** Optional. Used to perform a consistent read-modify-write.This field should be left blank for a CreateWorkflowTemplate request. It is required for an UpdateWorkflowTemplate request, and must match the current server version. A typical update template flow would fetch the current template with a GetWorkflowTemplate request, which will return the current template with the version field filled in with the current server version. The user updates other fields in the template, then returns it as part of the UpdateWorkflowTemplate request. */
   version?: number | undefined;
+  id?: string | undefined;
+  /** Optional. Timeout duration for the DAG of jobs, expressed in seconds (see JSON representation of duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). The timeout duration must be from 10 minutes ("600s") to 24 hours ("86400s"). The timer begins when the first job is submitted. If the workflow is running at the end of the timeout period, any remaining jobs are cancelled, the workflow is ended, and if the workflow was running on a managed cluster, the cluster is deleted. */
+  dagTimeout?: string | undefined;
+  /** Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
+  name?: string | undefined;
+  /** Optional. Encryption settings for encrypting workflow template job arguments. */
+  encryptionConfig?: GoogleCloudDataprocV1WorkflowTemplateEncryptionConfig | undefined;
+  /** Optional. The labels to associate with this template. These labels will be propagated to all jobs and clusters created by the workflow instance.Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt).Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt).No more than 32 labels can be associated with a template. */
+  labels?: StringMap | undefined;
+  /** Required. WorkflowTemplate scheduling information. */
+  placement?: WorkflowTemplatePlacement | undefined;
+  /** Output only. The time template was created. */
+  createTime?: string | undefined;
+  /** Optional. Template parameters whose values are substituted into the template. Values for parameters must be provided when the template is instantiated. */
+  parameters?: TemplateParameterList | undefined;
+  /** Output only. The time template was last updated. */
+  updateTime?: string | undefined;
+  /** Required. The Directed Acyclic Graph of Jobs to submit. */
+  jobs?: OrderedJobList | undefined;
 }
 export interface CreateProjectsLocationsWorkflowTemplatesRequest extends WorkflowTemplate {
   /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.create, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.create, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
@@ -2468,7 +2468,45 @@ export type CreateProjectsRegionsClustersActionOnFailedPrimaryWorkersEnum =
   | "FAILURE_ACTION_UNSPECIFIED"
   | "NO_ACTION"
   | "DELETE";
-export type ClusterStatusSubstateEnum = "UNSPECIFIED" | "UNHEALTHY" | "STALE_STATUS";
+/** Contains cluster daemon metrics, such as HDFS and YARN stats.Beta Feature: This report is available for testing purposes only. It may be changed before final release. */
+export interface ClusterMetrics {
+  /** The HDFS metrics. */
+  hdfsMetrics?: StringMap | undefined;
+  /** YARN metrics. */
+  yarnMetrics?: StringMap | undefined;
+}
+/** The software configuration for this Dataproc cluster running on Kubernetes. */
+export interface KubernetesSoftwareConfig {
+  /** The components that should be installed in this Dataproc cluster. The key must be a string from the KubernetesComponent enumeration. The value is the version of the software to be installed. At least one entry must be specified. */
+  componentVersion?: StringMap | undefined;
+  /** The properties to set on daemon config files.Property keys are specified in prefix:property format, for example spark:spark.kubernetes.container.image. The following are supported prefixes and their mappings: spark: spark-defaults.confFor more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties). */
+  properties?: StringMap | undefined;
+}
+/** The configuration for running the Dataproc cluster on Kubernetes. */
+export interface KubernetesClusterConfig {
+  /** Optional. A namespace within the Kubernetes cluster to deploy into. If this namespace does not exist, it is created. If it exists, Dataproc verifies that another Dataproc VirtualCluster is not installed into it. If not specified, the name of the Dataproc Cluster is used. */
+  kubernetesNamespace?: string | undefined;
+  /** Optional. The software configuration for this Dataproc cluster running on Kubernetes. */
+  kubernetesSoftwareConfig?: KubernetesSoftwareConfig | undefined;
+  /** Required. The configuration for running the Dataproc cluster on GKE. */
+  gkeClusterConfig?: GkeClusterConfig | undefined;
+}
+/** Auxiliary services configuration for a Cluster. */
+export interface AuxiliaryServicesConfig {
+  /** Optional. The Hive Metastore configuration for this workload. */
+  metastoreConfig?: MetastoreConfig | undefined;
+  /** Optional. The Spark History Server configuration for the workload. */
+  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
+}
+/** The cluster config for a cluster that does not directly control the underlying compute resources, such as a GKE cluster (https://cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-overview). */
+export interface VirtualClusterConfig {
+  /** Required. The configuration for running the cluster on Kubernetes. */
+  kubernetesClusterConfig?: KubernetesClusterConfig | undefined;
+  /** Optional. Configuration of auxiliary services used by this cluster. */
+  auxiliaryServicesConfig?: AuxiliaryServicesConfig | undefined;
+  /** Optional. A Cloud Storage bucket used to stage job dependencies, config files, and job driver console output. If you do not specify a staging bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's staging bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
+  stagingBucket?: string | undefined;
+}
 export type ClusterStatusStateEnum =
   | "UNKNOWN"
   | "CREATING"
@@ -2482,81 +2520,45 @@ export type ClusterStatusStateEnum =
   | "STARTING"
   | "REPAIRING"
   | "SCHEDULED";
+export type ClusterStatusSubstateEnum = "UNSPECIFIED" | "UNHEALTHY" | "STALE_STATUS";
 /** The status of a cluster and its instances. */
 export interface ClusterStatus {
+  /** Output only. The cluster's state. */
+  state?: ClusterStatusStateEnum | (string & {}) | undefined;
+  /** Output only. Additional state information that includes status reported by the agent. */
+  substate?: ClusterStatusSubstateEnum | (string & {}) | undefined;
   /** Output only. Time when this state was entered (see JSON representation of Timestamp (https://developers.google.com/protocol-buffers/docs/proto3#json)). */
   stateStartTime?: string | undefined;
   /** Optional. Details of cluster's state. */
   detail?: string | undefined;
-  /** Output only. Additional state information that includes status reported by the agent. */
-  substate?: ClusterStatusSubstateEnum | (string & {}) | undefined;
-  /** Output only. The cluster's state. */
-  state?: ClusterStatusStateEnum | (string & {}) | undefined;
 }
 export type ClusterStatusList = Array<ClusterStatus>;
-/** Contains cluster daemon metrics, such as HDFS and YARN stats.Beta Feature: This report is available for testing purposes only. It may be changed before final release. */
-export interface ClusterMetrics {
-  /** The HDFS metrics. */
-  hdfsMetrics?: StringMap | undefined;
-  /** YARN metrics. */
-  yarnMetrics?: StringMap | undefined;
-}
-/** The software configuration for this Dataproc cluster running on Kubernetes. */
-export interface KubernetesSoftwareConfig {
-  /** The properties to set on daemon config files.Property keys are specified in prefix:property format, for example spark:spark.kubernetes.container.image. The following are supported prefixes and their mappings: spark: spark-defaults.confFor more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties). */
-  properties?: StringMap | undefined;
-  /** The components that should be installed in this Dataproc cluster. The key must be a string from the KubernetesComponent enumeration. The value is the version of the software to be installed. At least one entry must be specified. */
-  componentVersion?: StringMap | undefined;
-}
-/** The configuration for running the Dataproc cluster on Kubernetes. */
-export interface KubernetesClusterConfig {
-  /** Optional. A namespace within the Kubernetes cluster to deploy into. If this namespace does not exist, it is created. If it exists, Dataproc verifies that another Dataproc VirtualCluster is not installed into it. If not specified, the name of the Dataproc Cluster is used. */
-  kubernetesNamespace?: string | undefined;
-  /** Optional. The software configuration for this Dataproc cluster running on Kubernetes. */
-  kubernetesSoftwareConfig?: KubernetesSoftwareConfig | undefined;
-  /** Required. The configuration for running the Dataproc cluster on GKE. */
-  gkeClusterConfig?: GkeClusterConfig | undefined;
-}
-/** Auxiliary services configuration for a Cluster. */
-export interface AuxiliaryServicesConfig {
-  /** Optional. The Spark History Server configuration for the workload. */
-  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
-  /** Optional. The Hive Metastore configuration for this workload. */
-  metastoreConfig?: MetastoreConfig | undefined;
-}
-/** The cluster config for a cluster that does not directly control the underlying compute resources, such as a GKE cluster (https://cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-overview). */
-export interface VirtualClusterConfig {
-  /** Optional. A Cloud Storage bucket used to stage job dependencies, config files, and job driver console output. If you do not specify a staging bucket, the service will determine a Cloud Storage location (US, ASIA, or EU) for your cluster's staging bucket according to the Compute Engine zone where your cluster is deployed, and then create and manage this project-level, per-location bucket (see staging and temp buckets (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/staging-bucket)). This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket. */
-  stagingBucket?: string | undefined;
-  /** Required. The configuration for running the cluster on Kubernetes. */
-  kubernetesClusterConfig?: KubernetesClusterConfig | undefined;
-  /** Optional. Configuration of auxiliary services used by this cluster. */
-  auxiliaryServicesConfig?: AuxiliaryServicesConfig | undefined;
-}
 /** Describes the identifying information, config, and status of a cluster */
 export interface Cluster {
-  /** Output only. A cluster UUID (Unique Universal Identifier). The service generates this value when it creates the cluster. */
-  clusterUuid?: string | undefined;
-  /** Output only. The previous cluster status. */
-  statusHistory?: ClusterStatusList | undefined;
-  /** Optional. The cluster config for a cluster of Compute Engine Instances. Note that the service may set default values, and values may change when clusters are updated.Exactly one of ClusterConfig or VirtualClusterConfig must be specified. */
-  config?: ClusterConfig | undefined;
+  /** Required. The Google Cloud Platform project ID that the cluster belongs to. */
+  projectId?: string | undefined;
   /** Output only. Contains cluster daemon metrics such as HDFS and YARN stats.Beta Feature: This report is available for testing purposes only. It may be changed before final release. */
   metrics?: ClusterMetrics | undefined;
   /** Optional. The virtual cluster config is used when creating a cluster that does not directly control the underlying compute resources, for example, when creating a GKE cluster (https://cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-overview). the service may set default values, and values may change when clusters are updated. Exactly one of config or virtual_cluster_config must be specified. */
   virtualClusterConfig?: VirtualClusterConfig | undefined;
-  /** Required. The cluster name, which must be unique within a project. The name must start with a lowercase letter, and can contain up to 51 lowercase letters, numbers, and hyphens. It cannot end with a hyphen. The name of a deleted cluster can be reused. */
-  clusterName?: string | undefined;
+  /** Output only. The previous cluster status. */
+  statusHistory?: ClusterStatusList | undefined;
   /** Output only. Cluster status. */
   status?: ClusterStatus | undefined;
-  /** Required. The Google Cloud Platform project ID that the cluster belongs to. */
-  projectId?: string | undefined;
+  /** Optional. The cluster config for a cluster of Compute Engine Instances. Note that the service may set default values, and values may change when clusters are updated.Exactly one of ClusterConfig or VirtualClusterConfig must be specified. */
+  config?: ClusterConfig | undefined;
   /** Optional. The labels to associate with this cluster. Label keys must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label values may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a cluster. */
   labels?: StringMap | undefined;
+  /** Required. The cluster name, which must be unique within a project. The name must start with a lowercase letter, and can contain up to 51 lowercase letters, numbers, and hyphens. It cannot end with a hyphen. The name of a deleted cluster can be reused. */
+  clusterName?: string | undefined;
+  /** Output only. A cluster UUID (Unique Universal Identifier). The service generates this value when it creates the cluster. */
+  clusterUuid?: string | undefined;
 }
 export interface CreateProjectsRegionsClustersRequest extends Omit<Cluster, "projectId"> {
   /** Required. The region in which to handle the request. */
   region: string;
+  /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
+  projectId: string;
   /** Optional. A unique ID used to identify the request. If the server receives two CreateClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.CreateClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
   /** Optional. Failure action when primary worker creation fails. */
@@ -2564,18 +2566,16 @@ export interface CreateProjectsRegionsClustersRequest extends Omit<Cluster, "pro
     | CreateProjectsRegionsClustersActionOnFailedPrimaryWorkersEnum
     | (string & {})
     | undefined;
-  /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
-  projectId: string;
 }
 export interface CreateProjectsRegionsClustersNodeGroupsRequest extends NodeGroup {
-  /** Required. The parent resource where this node group will be created. Format: projects/{project}/regions/{region}/clusters/{cluster} */
-  parent: string;
-  /** Optional. An optional node group ID. Generated if not specified.The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). Cannot begin or end with underscore or hyphen. Must consist of from 3 to 33 characters. */
-  nodeGroupId?: string | undefined;
   /** Optional. A unique ID used to identify the request. If the server receives two CreateNodeGroupRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.CreateNodeGroupRequest) with the same ID, the second request is ignored and the first google.longrunning.Operation created and stored in the backend is returned.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
   /** Optional. operation id of the parent operation sending the create request */
   parentOperationId?: string | undefined;
+  /** Optional. An optional node group ID. Generated if not specified.The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). Cannot begin or end with underscore or hyphen. Must consist of from 3 to 33 characters. */
+  nodeGroupId?: string | undefined;
+  /** Required. The parent resource where this node group will be created. Format: projects/{project}/regions/{region}/clusters/{cluster} */
+  parent: string;
 }
 export interface CreateProjectsRegionsWorkflowTemplatesRequest extends WorkflowTemplate {
   /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.create, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.create, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
@@ -2604,34 +2604,34 @@ export interface DeleteProjectsLocationsSessionTemplatesRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsWorkflowTemplatesRequest {
-  /** Required. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.delete, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
-  name: string;
   /** Optional. The version of workflow template to delete. If specified, will only delete the template if the current server version matches specified version. */
   version?: number | undefined;
+  /** Required. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.delete, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
+  name: string;
 }
 export interface DeleteProjectsRegionsAutoscalingPoliciesRequest {
   /** Required. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies.delete, the resource name of the policy has the following format: projects/{project_id}/regions/{region}/autoscalingPolicies/{policy_id} For projects.locations.autoscalingPolicies.delete, the resource name of the policy has the following format: projects/{project_id}/locations/{location}/autoscalingPolicies/{policy_id} */
   name: string;
 }
 export interface DeleteProjectsRegionsClustersRequest {
-  /** Optional. A unique ID used to identify the request. If the server receives two DeleteClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.DeleteClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
-  requestId?: string | undefined;
+  /** Optional. The graceful termination timeout for the deletion of the cluster. Indicate the time the request will wait to complete the running jobs on the cluster before its forceful deletion. Default value is 0 indicating that the user has not enabled the graceful termination. Value can be between 60 second and 6 Hours, in case the graceful termination is enabled. (There is no separate flag to check the enabling or disabling of graceful termination, it can be checked by the values in the field). */
+  gracefulTerminationTimeout?: string | undefined;
+  /** Optional. Specifying the cluster_uuid means the RPC should fail (with error NOT_FOUND) if cluster with specified UUID does not exist. */
+  clusterUuid?: string | undefined;
   /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
   projectId: string;
+  /** Optional. A unique ID used to identify the request. If the server receives two DeleteClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.DeleteClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
+  requestId?: string | undefined;
   /** Required. The region in which to handle the request. */
   region: string;
   /** Required. The cluster name. */
   clusterName: string;
-  /** Optional. Specifying the cluster_uuid means the RPC should fail (with error NOT_FOUND) if cluster with specified UUID does not exist. */
-  clusterUuid?: string | undefined;
-  /** Optional. The graceful termination timeout for the deletion of the cluster. Indicate the time the request will wait to complete the running jobs on the cluster before its forceful deletion. Default value is 0 indicating that the user has not enabled the graceful termination. Value can be between 60 second and 6 Hours, in case the graceful termination is enabled. (There is no separate flag to check the enabling or disabling of graceful termination, it can be checked by the values in the field). */
-  gracefulTerminationTimeout?: string | undefined;
 }
 export interface DeleteProjectsRegionsJobsRequest {
-  /** Required. The Dataproc region in which to handle the request. */
-  region: string;
   /** Required. The job ID. */
   jobId: string;
+  /** Required. The Dataproc region in which to handle the request. */
+  region: string;
   /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
   projectId: string;
 }
@@ -2640,11 +2640,15 @@ export interface DeleteProjectsRegionsOperationsRequest {
   name: string;
 }
 export interface DeleteProjectsRegionsWorkflowTemplatesRequest {
-  /** Required. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.delete, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
-  name: string;
   /** Optional. The version of workflow template to delete. If specified, will only delete the template if the current server version matches specified version. */
   version?: number | undefined;
+  /** Required. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.delete, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
+  name: string;
 }
+export type DiagnoseClusterRequestTarballAccessEnum =
+  | "TARBALL_ACCESS_UNSPECIFIED"
+  | "GOOGLE_CLOUD_SUPPORT"
+  | "GOOGLE_DATAPROC_DIAGNOSE";
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive).The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
   /** Optional. Inclusive start of the interval.If specified, a Timestamp matching this interval will have to be the same or after the start. */
@@ -2652,34 +2656,30 @@ export interface Interval {
   /** Optional. Exclusive end of the interval.If specified, a Timestamp matching this interval will have to be before the end. */
   endTime?: string | undefined;
 }
-export type DiagnoseClusterRequestTarballAccessEnum =
-  | "TARBALL_ACCESS_UNSPECIFIED"
-  | "GOOGLE_CLOUD_SUPPORT"
-  | "GOOGLE_DATAPROC_DIAGNOSE";
 /** A request to collect cluster diagnostic information. */
 export interface DiagnoseClusterRequest {
-  /** Optional. Time interval in which diagnosis should be carried out on the cluster. */
-  diagnosisInterval?: Interval | undefined;
-  /** Optional. Specifies a list of jobs on which diagnosis is to be performed. Format: projects/{project}/regions/{region}/jobs/{job} */
-  jobs?: StringList | undefined;
   /** Optional. DEPRECATED Specifies the job on which diagnosis is to be performed. Format: projects/{project}/regions/{region}/jobs/{job} */
   job?: string | undefined;
-  /** Optional. DEPRECATED Specifies the yarn application on which diagnosis is to be performed. */
-  yarnApplicationId?: string | undefined;
   /** Optional. (Optional) The access type to the diagnostic tarball. If not specified, falls back to default access of the bucket */
   tarballAccess?: DiagnoseClusterRequestTarballAccessEnum | (string & {}) | undefined;
-  /** Optional. Specifies a list of yarn applications on which diagnosis is to be performed. */
-  yarnApplicationIds?: StringList | undefined;
+  /** Optional. Specifies a list of jobs on which diagnosis is to be performed. Format: projects/{project}/regions/{region}/jobs/{job} */
+  jobs?: StringList | undefined;
   /** Optional. (Optional) The output Cloud Storage directory for the diagnostic tarball. If not specified, a task-specific directory in the cluster's staging bucket will be used. */
   tarballGcsDir?: string | undefined;
+  /** Optional. DEPRECATED Specifies the yarn application on which diagnosis is to be performed. */
+  yarnApplicationId?: string | undefined;
+  /** Optional. Time interval in which diagnosis should be carried out on the cluster. */
+  diagnosisInterval?: Interval | undefined;
+  /** Optional. Specifies a list of yarn applications on which diagnosis is to be performed. */
+  yarnApplicationIds?: StringList | undefined;
 }
 export interface DiagnoseProjectsRegionsClustersRequest extends DiagnoseClusterRequest {
+  /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
+  projectId: string;
   /** Required. The cluster name. */
   clusterName: string;
   /** Required. The region in which to handle the request. */
   region: string;
-  /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
-  projectId: string;
 }
 /** Encapsulates settings provided to GetIamPolicy. */
 export interface GetPolicyOptions {
@@ -2697,33 +2697,33 @@ export interface GetIamPolicyProjectsLocationsAutoscalingPoliciesRequest extends
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec.Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
 }
 /** Associates members, or principals, with a role. */
 export interface Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. members can have the following values: allUsers: A special identifier that represents anyone who is on the internet; with or without a Google account. allAuthenticatedUsers: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. user:{emailid}: An email address that represents a specific Google account. For example, alice@example.com . serviceAccount:{emailid}: An email address that represents a Google service account. For example, my-other-app@appspot.gserviceaccount.com. serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]: An identifier for a Kubernetes service account (https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, my-project.svc.id.goog[my-namespace/my-kubernetes-sa]. group:{emailid}: An email address that represents a Google group. For example, admins@example.com. domain:{domain}: The G Suite domain (primary) that represents all the users of that domain. For example, google.com or example.com. principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}: A single identity in a workforce identity pool. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}: All workforce identities in a group. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}: All workforce identities with a specific attribute value. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*: All identities in a workforce identity pool. principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}: A single identity in a workload identity pool. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}: A workload identity pool group. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}: All identities in a workload identity pool with a certain attribute. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*: All identities in a workload identity pool. deleted:user:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a user that has been recently deleted. For example, alice@example.com?uid=123456789012345678901. If the user is recovered, this value reverts to user:{emailid} and the recovered user retains the role in the binding. deleted:serviceAccount:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901. If the service account is undeleted, this value reverts to serviceAccount:{emailid} and the undeleted service account retains the role in the binding. deleted:group:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, admins@example.com?uid=123456789012345678901. If the group is recovered, this value reverts to group:{emailid} and the recovered group retains the role in the binding. deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}: Deleted single identity in a workforce identity pool. For example, deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value. */
-  members?: StringList | undefined;
   /** Role that is assigned to the list of members, or principals. For example, roles/viewer, roles/editor, or roles/owner.For an overview of the IAM roles and permissions, see the IAM documentation (https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see here (https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. members can have the following values: allUsers: A special identifier that represents anyone who is on the internet; with or without a Google account. allAuthenticatedUsers: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. user:{emailid}: An email address that represents a specific Google account. For example, alice@example.com . serviceAccount:{emailid}: An email address that represents a Google service account. For example, my-other-app@appspot.gserviceaccount.com. serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]: An identifier for a Kubernetes service account (https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, my-project.svc.id.goog[my-namespace/my-kubernetes-sa]. group:{emailid}: An email address that represents a Google group. For example, admins@example.com. domain:{domain}: The G Suite domain (primary) that represents all the users of that domain. For example, google.com or example.com. principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}: A single identity in a workforce identity pool. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}: All workforce identities in a group. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}: All workforce identities with a specific attribute value. principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*: All identities in a workforce identity pool. principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}: A single identity in a workload identity pool. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}: A workload identity pool group. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}: All identities in a workload identity pool with a certain attribute. principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*: All identities in a workload identity pool. deleted:user:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a user that has been recently deleted. For example, alice@example.com?uid=123456789012345678901. If the user is recovered, this value reverts to user:{emailid} and the recovered user retains the role in the binding. deleted:serviceAccount:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901. If the service account is undeleted, this value reverts to serviceAccount:{emailid} and the undeleted service account retains the role in the binding. deleted:group:{emailid}?uid={uniqueid}: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, admins@example.com?uid=123456789012345678901. If the group is recovered, this value reverts to group:{emailid} and the recovered group retains the role in the binding. deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}: Deleted single identity in a workforce identity pool. For example, deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value. */
+  members?: StringList | undefined;
   /** The condition that is associated with this binding.If the condition evaluates to true, then this binding applies to the current request.If the condition evaluates to false, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding.To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources.A Policy is a collection of bindings. A binding binds one or more members, or principals, to a single role. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A role is a named list of permissions; each role can be an IAM predefined role or a user-created custom role.For some types of Google Cloud resources, a binding can also specify a condition, which is a logical expression that allows access to a resource only if the expression evaluates to true. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies).JSON example: { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } YAML example: bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy.Valid values are 0, 1, and 3. Requests that specify an invalid value are rejected.Any operation that affects conditional role bindings must specify version 3. This requirement applies to the following operations: Getting a policy that includes a conditional role binding Adding a conditional role binding to a policy Changing a conditional role binding in a policy Removing any role binding, with or without a condition, from a policy that includes conditionsImportant: If you use IAM Conditions, you must include the etag field whenever you call setIamPolicy. If you omit this field, then IAM allows you to overwrite a version 3 policy with a version 1 policy, and all of the conditions in the version 3 policy are lost.If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset.To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** etag is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the etag in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An etag is returned in the response to getIamPolicy, and systems are expected to put that etag in the request to setIamPolicy to ensure that their change will be applied to the same version of the policy.Important: If you use IAM Conditions, you must include the etag field whenever you call setIamPolicy. If you omit this field, then IAM allows you to overwrite a version 3 policy with a version 1 policy, and all of the conditions in the version 3 policy are lost. */
   etag?: string | undefined;
   /** Associates a list of members, or principals, with a role. Optionally, may specify a condition that determines how and when the bindings are applied. Each of the bindings must contain at least one principal.The bindings in a Policy can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the bindings grant 50 different roles to user:alice@example.com, and not to any other principal, then you can add another 1,450 principals to the bindings in the Policy. */
   bindings?: BindingList | undefined;
+  /** Specifies the format of the policy.Valid values are 0, 1, and 3. Requests that specify an invalid value are rejected.Any operation that affects conditional role bindings must specify version 3. This requirement applies to the following operations: Getting a policy that includes a conditional role binding Adding a conditional role binding to a policy Changing a conditional role binding in a policy Removing any role binding, with or without a condition, from a policy that includes conditionsImportant: If you use IAM Conditions, you must include the etag field whenever you call setIamPolicy. If you omit this field, then IAM allows you to overwrite a version 3 policy with a version 1 policy, and all of the conditions in the version 3 policy are lost.If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset.To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsWorkflowTemplatesRequest extends GetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -2780,24 +2780,24 @@ export interface GetProjectsRegionsAutoscalingPoliciesRequest {
   name: string;
 }
 export interface GetProjectsRegionsClustersRequest {
+  /** Required. The cluster name. */
+  clusterName: string;
   /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
   projectId: string;
   /** Required. The region in which to handle the request. */
   region: string;
-  /** Required. The cluster name. */
-  clusterName: string;
 }
 export interface GetProjectsRegionsClustersNodeGroupsRequest {
   /** Required. The name of the node group to retrieve. Format: projects/{project}/regions/{region}/clusters/{cluster}/nodeGroups/{nodeGroup} */
   name: string;
 }
 export interface GetProjectsRegionsJobsRequest {
+  /** Required. The Dataproc region in which to handle the request. */
+  region: string;
   /** Required. The job ID. */
   jobId: string;
   /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
   projectId: string;
-  /** Required. The Dataproc region in which to handle the request. */
-  region: string;
 }
 export interface GetProjectsRegionsOperationsRequest {
   /** The name of the operation resource. */
@@ -2811,39 +2811,39 @@ export interface GetProjectsRegionsWorkflowTemplatesRequest {
 }
 /** A request to inject credentials into a cluster. */
 export interface InjectCredentialsRequest {
-  /** Required. The encrypted credentials being injected in to the cluster.The client is responsible for encrypting the credentials in a way that is supported by the cluster.A wrapped value is used here so that the actual contents of the encrypted credentials are not written to audit logs. */
-  credentialsCiphertext?: string | undefined;
   /** Required. The cluster UUID. */
   clusterUuid?: string | undefined;
+  /** Required. The encrypted credentials being injected in to the cluster.The client is responsible for encrypting the credentials in a way that is supported by the cluster.A wrapped value is used here so that the actual contents of the encrypted credentials are not written to audit logs. */
+  credentialsCiphertext?: string | undefined;
 }
 export interface InjectCredentialsProjectsRegionsClustersRequest extends InjectCredentialsRequest {
   /** Required. The ID of the Google Cloud Platform project the cluster belongs to, of the form projects/. */
   project: string;
-  /** Required. The region containing the cluster, of the form regions/. */
-  region: string;
   /** Required. The cluster, in the form clusters/. */
   cluster: string;
+  /** Required. The region containing the cluster, of the form regions/. */
+  region: string;
 }
 export interface InstantiateInlineProjectsLocationsWorkflowTemplatesRequest extends WorkflowTemplate {
-  /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,instantiateinline, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.instantiateinline, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
-  parent: string;
   /** Optional. A tag that prevents multiple concurrent workflow instances with the same tag from running. This mitigates risk of concurrent instances started due to retries.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The tag must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
+  /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,instantiateinline, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.instantiateinline, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
+  parent: string;
 }
 export interface InstantiateInlineProjectsRegionsWorkflowTemplatesRequest extends WorkflowTemplate {
-  /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,instantiateinline, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.instantiateinline, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
-  parent: string;
   /** Optional. A tag that prevents multiple concurrent workflow instances with the same tag from running. This mitigates risk of concurrent instances started due to retries.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The tag must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
+  /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,instantiateinline, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.instantiateinline, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
+  parent: string;
 }
 /** A request to instantiate a workflow template. */
 export interface InstantiateWorkflowTemplateRequest {
   /** Optional. A tag that prevents multiple concurrent workflow instances with the same tag from running. This mitigates risk of concurrent instances started due to retries.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The tag must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
-  /** Optional. The version of workflow template to instantiate. If specified, the workflow will be instantiated only if the current version of the workflow template has the supplied version.This option cannot be used to instantiate a previous version of workflow template. */
-  version?: number | undefined;
   /** Optional. Map from parameter names to values that should be used for those parameters. Values may not exceed 1000 characters. */
   parameters?: StringMap | undefined;
+  /** Optional. The version of workflow template to instantiate. If specified, the workflow will be instantiated only if the current version of the workflow template has the supplied version.This option cannot be used to instantiate a previous version of workflow template. */
+  version?: number | undefined;
 }
 export interface InstantiateProjectsLocationsWorkflowTemplatesRequest extends InstantiateWorkflowTemplateRequest {
   /** Required. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates.instantiate, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
@@ -2856,10 +2856,10 @@ export interface InstantiateProjectsRegionsWorkflowTemplatesRequest extends Inst
 export interface ListProjectsLocationsAutoscalingPoliciesRequest {
   /** Optional. The maximum number of results to return in each response. Must be less than or equal to 1000. Defaults to 100. */
   pageSize?: number | undefined;
-  /** Required. The "resource name" of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies.list, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.autoscalingPolicies.list, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
-  parent: string;
   /** Optional. The page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
+  /** Required. The "resource name" of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies.list, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.autoscalingPolicies.list, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
+  parent: string;
 }
 export type AutoscalingPolicyList = Array<AutoscalingPolicy>;
 /** A response to a request to list autoscaling policies in a project. */
@@ -2870,114 +2870,112 @@ export interface ListAutoscalingPoliciesResponse {
   policies?: AutoscalingPolicyList | undefined;
 }
 export interface ListProjectsLocationsBatchesRequest {
+  /** Required. The parent, which owns this collection of batches. */
+  parent: string;
+  /** Optional. A filter for the batches to return in the response.A filter is a logical expression constraining the values of various fields in each batch resource. Filters are case sensitive, and may contain multiple clauses combined with logical operators (AND/OR). Supported fields: * batch_id * batch_uuid * state * create_time * labels * runtime_info.cohort_info.cohort e.g. state = RUNNING and create_time < "2023-01-01T00:00:00Z" filters for batches in state RUNNING that were created before 2023-01-01. state = RUNNING and labels.environment=production filters for batches in state in a RUNNING state that have a production environment label.See https://google.aip.dev/assets/misc/ebnf-filtering.txt for a detailed description of the filter syntax and a list of supported comparisons. */
+  filter?: string | undefined;
   /** Optional. The maximum number of batches to return in each response. The service may return fewer than this value. The default page size is 20; the maximum page size is 1000. */
   pageSize?: number | undefined;
   /** Optional. Field(s) on which to sort the list of batches.Currently the only supported sort orders are unspecified (empty) and create_time desc to sort by most recently created batches first.See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Optional. A filter for the batches to return in the response.A filter is a logical expression constraining the values of various fields in each batch resource. Filters are case sensitive, and may contain multiple clauses combined with logical operators (AND/OR). Supported fields: * batch_id * batch_uuid * state * create_time * labels * runtime_info.cohort_info.cohort e.g. state = RUNNING and create_time < "2023-01-01T00:00:00Z" filters for batches in state RUNNING that were created before 2023-01-01. state = RUNNING and labels.environment=production filters for batches in state in a RUNNING state that have a production environment label.See https://google.aip.dev/assets/misc/ebnf-filtering.txt for a detailed description of the filter syntax and a list of supported comparisons. */
-  filter?: string | undefined;
   /** Optional. A page token received from a previous ListBatches call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of batches. */
-  parent: string;
 }
 export type BatchList = Array<Batch>;
 /** A list of batch workloads. */
 export interface ListBatchesResponse {
-  /** Output only. The batches from the specified collection. */
-  batches?: BatchList | undefined;
   /** Output only. List of Batches that could not be included in the response. Attempting to get one of these resources may indicate why it was not included in the list response. */
   unreachable?: StringList | undefined;
+  /** Output only. The batches from the specified collection. */
+  batches?: BatchList | undefined;
   /** A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets ListOperationsRequest.return_partial_success and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets ListOperationsRequest.return_partial_success and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSessionsRequest {
+  /** Optional. A page token received from a previous ListSessions call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of sessions. */
+  parent: string;
   /** Optional. A filter for the sessions to return in the response.A filter is a logical expression constraining the values of various fields in each session resource. Filters are case sensitive, and may contain multiple clauses combined with logical operators (AND, OR). Supported fields are session_id, session_uuid, state, create_time, and labels.Example: state = ACTIVE and create_time < "2023-01-01T00:00:00Z" is a filter for sessions in an ACTIVE state that were created before 2023-01-01. state = ACTIVE and labels.environment=production is a filter for sessions in an ACTIVE state that have a production environment label.See https://google.aip.dev/assets/misc/ebnf-filtering.txt for a detailed description of the filter syntax and a list of supported comparators. */
   filter?: string | undefined;
   /** Optional. The maximum number of sessions to return in each response. The service may return fewer than this value. */
   pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of sessions. */
-  parent: string;
-  /** Optional. A page token received from a previous ListSessions call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type SessionList = Array<Session>;
 /** A list of interactive sessions. */
 export interface ListSessionsResponse {
-  /** Output only. The sessions from the specified collection. */
-  sessions?: SessionList | undefined;
   /** A token, which can be sent as page_token, to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. The sessions from the specified collection. */
+  sessions?: SessionList | undefined;
 }
 export interface ListProjectsLocationsSessionTemplatesRequest {
-  /** Required. The parent that owns this collection of session templates. */
-  parent: string;
-  /** Optional. The maximum number of sessions to return in each response. The service may return fewer than this value. */
-  pageSize?: number | undefined;
-  /** Optional. A filter for the session templates to return in the response. Filters are case sensitive and have the following syntax:field = value AND field = value ... */
-  filter?: string | undefined;
   /** Optional. A page token received from a previous ListSessions call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of sessions to return in each response. The service may return fewer than this value. */
+  pageSize?: number | undefined;
+  /** Required. The parent that owns this collection of session templates. */
+  parent: string;
+  /** Optional. A filter for the session templates to return in the response. Filters are case sensitive and have the following syntax:field = value AND field = value ... */
+  filter?: string | undefined;
 }
 export type SessionTemplateList = Array<SessionTemplate>;
 /** A list of session templates. */
 export interface ListSessionTemplatesResponse {
-  /** Output only. Session template list */
-  sessionTemplates?: SessionTemplateList | undefined;
   /** A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. Session template list */
+  sessionTemplates?: SessionTemplateList | undefined;
 }
 export interface ListProjectsLocationsWorkflowTemplatesRequest {
-  /** Optional. The maximum number of results to return in each response. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,list, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.list, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
   parent: string;
+  /** Optional. The maximum number of results to return in each response. */
+  pageSize?: number | undefined;
   /** Optional. The page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
 }
 export type WorkflowTemplateList = Array<WorkflowTemplate>;
 /** A response to a request to list workflow templates in a project. */
 export interface ListWorkflowTemplatesResponse {
-  /** Output only. WorkflowTemplates list. */
-  templates?: WorkflowTemplateList | undefined;
-  /** Output only. This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent ListWorkflowTemplatesRequest. */
-  nextPageToken?: string | undefined;
   /** Output only. List of workflow templates that could not be included in the response. Attempting to get one of these resources may indicate why it was not included in the list response. */
   unreachable?: StringList | undefined;
+  /** Output only. This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent ListWorkflowTemplatesRequest. */
+  nextPageToken?: string | undefined;
+  /** Output only. WorkflowTemplates list. */
+  templates?: WorkflowTemplateList | undefined;
 }
 export interface ListProjectsRegionsAutoscalingPoliciesRequest {
+  /** Optional. The maximum number of results to return in each response. Must be less than or equal to 1000. Defaults to 100. */
+  pageSize?: number | undefined;
   /** Optional. The page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
   /** Required. The "resource name" of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies.list, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.autoscalingPolicies.list, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
   parent: string;
-  /** Optional. The maximum number of results to return in each response. Must be less than or equal to 1000. Defaults to 100. */
-  pageSize?: number | undefined;
 }
 export interface ListProjectsRegionsClustersRequest {
-  /** Optional. The maximum number of clusters to return in each response. The service may return fewer than this value. If unspecified, the default value is 200. The maximum value is 1000. */
-  pageSize?: number | undefined;
   /** Optional. A page token received from a previous ListClusters call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The ID of the Google Cloud Platform project that the cluster belongs to. */
@@ -2986,6 +2984,8 @@ export interface ListProjectsRegionsClustersRequest {
   region: string;
   /** Optional. A filter constraining the clusters to list. Filters are case-sensitive and have the following syntax:field = value AND field = value ...where field is one of status.state, clusterName, or labels.[KEY], and [KEY] is a label key. value can be "*" to match all values. status.state can be one of the following: ACTIVE, INACTIVE, CREATING, RUNNING, ERROR, DELETING, UPDATING, STOPPING, or STOPPED. ACTIVE contains the CREATING, UPDATING, and RUNNING states. INACTIVE contains the DELETING, ERROR, STOPPING, and STOPPED states. clusterName is the name of the cluster provided at creation time. Only the logical AND operator is supported; space-separated items are treated as having an implicit AND operator.Example filter:status.state = ACTIVE AND clusterName = mycluster AND labels.env = staging AND labels.starred = * */
   filter?: string | undefined;
+  /** Optional. The maximum number of clusters to return in each response. The service may return fewer than this value. If unspecified, the default value is 200. The maximum value is 1000. */
+  pageSize?: number | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** The list of all clusters in a project. */
@@ -2997,50 +2997,50 @@ export interface ListClustersResponse {
 }
 export type ListProjectsRegionsJobsJobStateMatcherEnum = "ALL" | "ACTIVE" | "NON_ACTIVE";
 export interface ListProjectsRegionsJobsRequest {
-  /** Optional. A filter constraining the jobs to list. Filters are case-sensitive and have the following syntax:field = value AND field = value ...where field is status.state or insertTime, or labels.[KEY], and [KEY] is a label key. value can be * to match all values. status.state can be either ACTIVE or NON_ACTIVE. Allows insertTime to be a timestamp in RFC 3339 format in double quotes, such as 2025-01-01T00:00:00Z. Only the logical AND operator is supported; space-separated items are treated as having an implicit AND operator.Example filter:status.state = ACTIVE AND labels.env = staging AND labels.starred = * AND insertTime <= "2025-01-01T00:00:00Z" */
-  filter?: string | undefined;
+  /** Optional. The number of results to return in each response. */
+  pageSize?: number | undefined;
   /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
   projectId: string;
   /** Required. The Dataproc region in which to handle the request. */
   region: string;
+  /** Optional. A filter constraining the jobs to list. Filters are case-sensitive and have the following syntax:field = value AND field = value ...where field is status.state or insertTime, or labels.[KEY], and [KEY] is a label key. value can be * to match all values. status.state can be either ACTIVE or NON_ACTIVE. Allows insertTime to be a timestamp in RFC 3339 format in double quotes, such as 2025-01-01T00:00:00Z. Only the logical AND operator is supported; space-separated items are treated as having an implicit AND operator.Example filter:status.state = ACTIVE AND labels.env = staging AND labels.starred = * AND insertTime <= "2025-01-01T00:00:00Z" */
+  filter?: string | undefined;
   /** Optional. The page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
   /** Optional. If set, the returned jobs list includes only jobs that were submitted to the named cluster. */
   clusterName?: string | undefined;
   /** Optional. Specifies enumerated categories of jobs to list. (default = match ALL jobs).If filter is provided, jobStateMatcher will be ignored. */
   jobStateMatcher?: ListProjectsRegionsJobsJobStateMatcherEnum | (string & {}) | undefined;
-  /** Optional. The number of results to return in each response. */
-  pageSize?: number | undefined;
 }
 export type JobList = Array<Job>;
 /** A list of jobs in a project. */
 export interface ListJobsResponse {
+  /** Output only. Jobs list. */
+  jobs?: JobList | undefined;
   /** Optional. This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent ListJobsRequest. */
   nextPageToken?: string | undefined;
   /** Output only. List of jobs with kms_key-encrypted parameters that could not be decrypted. A response to a jobs.get request may indicate the reason for the decryption failure for a specific job. */
   unreachable?: StringList | undefined;
-  /** Output only. Jobs list. */
-  jobs?: JobList | undefined;
 }
 export interface ListProjectsRegionsOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
 }
 export interface ListProjectsRegionsWorkflowTemplatesRequest {
-  /** Optional. The page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
   /** Required. The resource name of the region or location, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates,list, the resource name of the region has the following format: projects/{project_id}/regions/{region} For projects.locations.workflowTemplates.list, the resource name of the location has the following format: projects/{project_id}/locations/{location} */
   parent: string;
   /** Optional. The maximum number of results to return in each response. */
   pageSize?: number | undefined;
+  /** Optional. The page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsSessionTemplatesRequest extends Omit<
   SessionTemplate,
@@ -3051,40 +3051,40 @@ export interface PatchProjectsLocationsSessionTemplatesRequest extends Omit<
 }
 export interface PatchProjectsRegionsClustersRequest extends Omit<
   Cluster,
-  "clusterName" | "projectId"
+  "projectId" | "clusterName"
 > {
-  /** Optional. A unique ID used to identify the request. If the server receives two UpdateClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.UpdateClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
-  requestId?: string | undefined;
   /** Optional. Timeout for graceful YARN decommissioning. Graceful decommissioning allows removing nodes from the cluster without interrupting jobs in progress. Timeout specifies how long to wait for jobs in progress to finish before forcefully removing nodes (and potentially interrupting jobs). Default timeout is 0 (for forceful decommission), and the maximum allowed timeout is 1 day. (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).Supported in image versions 1.2 and higher. */
   gracefulDecommissionTimeout?: string | undefined;
-  /** Required. The ID of the Google Cloud Platform project the cluster belongs to. */
-  projectId: string;
-  /** Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" } } } Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } *Note:* Currently, only the following fields can be updated: *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize primary worker group *config.secondary_worker_config.num_instances* Resize secondary worker group config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies */
-  updateMask?: string | undefined;
-  /** Required. The cluster name. */
-  clusterName: string;
   /** Required. The region in which to handle the request. */
   region: string;
+  /** Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" } } } Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } *Note:* Currently, only the following fields can be updated: *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize primary worker group *config.secondary_worker_config.num_instances* Resize secondary worker group config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies */
+  updateMask?: string | undefined;
+  /** Required. The ID of the Google Cloud Platform project the cluster belongs to. */
+  projectId: string;
+  /** Optional. A unique ID used to identify the request. If the server receives two UpdateClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.UpdateClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
+  requestId?: string | undefined;
+  /** Required. The cluster name. */
+  clusterName: string;
 }
 export interface PatchProjectsRegionsJobsRequest extends Job {
   /** Required. The job ID. */
   jobId: string;
+  /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
+  projectId: string;
   /** Required. The Dataproc region in which to handle the request. */
   region: string;
   /** Required. Specifies the path, relative to Job, of the field to update. For example, to update the labels of a Job the update_mask parameter would be specified as labels, and the PATCH request body would specify the new value. *Note:* Currently, labels is the only field that can be updated. */
   updateMask?: string | undefined;
-  /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
-  projectId: string;
 }
 export type NodePoolRepairActionEnum = "REPAIR_ACTION_UNSPECIFIED" | "DELETE";
 /** indicating a list of workers of same type */
 export interface NodePool {
-  /** Required. A unique id of the node pool. Primary and Secondary workers can be specified using special reserved ids PRIMARY_WORKER_POOL and SECONDARY_WORKER_POOL respectively. Aux node pools can be referenced using corresponding pool id. */
-  id?: string | undefined;
   /** Required. Repair action to take on specified resources of the node pool. */
   repairAction?: NodePoolRepairActionEnum | (string & {}) | undefined;
   /** Name of instances to be repaired. These instances must belong to specified node pool. */
   instanceNames?: StringList | undefined;
+  /** Required. A unique id of the node pool. Primary and Secondary workers can be specified using special reserved ids PRIMARY_WORKER_POOL and SECONDARY_WORKER_POOL respectively. Aux node pools can be referenced using corresponding pool id. */
+  id?: string | undefined;
 }
 export type NodePoolList = Array<NodePool>;
 export type ClusterToRepairClusterRepairActionEnum =
@@ -3099,35 +3099,35 @@ export interface ClusterToRepair {
 export interface RepairClusterRequest {
   /** Optional. Node pools and corresponding repair action to be taken. All node pools should be unique in this request. i.e. Multiple entries for the same node pool id are not allowed. */
   nodePools?: NodePoolList | undefined;
-  /** Optional. Whether the request is submitted by a super user. If true, IAM will check 'dataproc.clusters.repair' permission instead of 'dataproc.clusters.update' permission. This is to give Dataproc superuser the ability to repair clusters without granting the overly broad update permission. */
-  dataprocSuperUser?: boolean | undefined;
-  /** Optional. Timeout for graceful YARN decommissioning. Graceful decommissioning facilitates the removal of cluster nodes without interrupting jobs in progress. The timeout specifies the amount of time to wait for jobs finish before forcefully removing nodes. The default timeout is 0 for forceful decommissioning, and the maximum timeout period is 1 day. (see JSON Mapping--Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).graceful_decommission_timeout is supported in image versions 1.2+. */
-  gracefulDecommissionTimeout?: string | undefined;
-  /** Optional. operation id of the parent operation sending the repair request */
-  parentOperationId?: string | undefined;
   /** Optional. A unique ID used to identify the request. If the server receives two RepairClusterRequests with the same ID, the second request is ignored, and the first google.longrunning.Operation created and stored in the backend is returned.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
   /** Optional. Specifying the cluster_uuid means the RPC will fail (with error NOT_FOUND) if a cluster with the specified UUID does not exist. */
   clusterUuid?: string | undefined;
+  /** Optional. Timeout for graceful YARN decommissioning. Graceful decommissioning facilitates the removal of cluster nodes without interrupting jobs in progress. The timeout specifies the amount of time to wait for jobs finish before forcefully removing nodes. The default timeout is 0 for forceful decommissioning, and the maximum timeout period is 1 day. (see JSON Mapping--Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).graceful_decommission_timeout is supported in image versions 1.2+. */
+  gracefulDecommissionTimeout?: string | undefined;
+  /** Optional. Whether the request is submitted by a super user. If true, IAM will check 'dataproc.clusters.repair' permission instead of 'dataproc.clusters.update' permission. This is to give Dataproc superuser the ability to repair clusters without granting the overly broad update permission. */
+  dataprocSuperUser?: boolean | undefined;
   /** Optional. Cluster to be repaired */
   cluster?: ClusterToRepair | undefined;
+  /** Optional. operation id of the parent operation sending the repair request */
+  parentOperationId?: string | undefined;
 }
 export interface RepairProjectsRegionsClustersRequest extends RepairClusterRequest {
+  /** Required. The cluster name. */
+  clusterName: string;
   /** Required. The ID of the Google Cloud Platform project the cluster belongs to. */
   projectId: string;
   /** Required. The region in which to handle the request. */
   region: string;
-  /** Required. The cluster name. */
-  clusterName: string;
 }
 export type RepairNodeGroupRequestRepairActionEnum = "REPAIR_ACTION_UNSPECIFIED" | "REPLACE";
 export interface RepairNodeGroupRequest {
+  /** Required. Repair action to take on specified resources of the node pool. */
+  repairAction?: RepairNodeGroupRequestRepairActionEnum | (string & {}) | undefined;
   /** Optional. A unique ID used to identify the request. If the server receives two RepairNodeGroupRequest with the same ID, the second request is ignored and the first google.longrunning.Operation created and stored in the backend is returned.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
   /** Required. Name of instances to be repaired. These instances must belong to specified node pool. */
   instanceNames?: StringList | undefined;
-  /** Required. Repair action to take on specified resources of the node pool. */
-  repairAction?: RepairNodeGroupRequestRepairActionEnum | (string & {}) | undefined;
 }
 export interface RepairProjectsRegionsClustersNodeGroupsRequest extends RepairNodeGroupRequest {
   /** Required. The name of the node group to resize. Format: projects/{project}/regions/{region}/clusters/{cluster}/nodeGroups/{nodeGroup} */
@@ -3137,12 +3137,12 @@ export interface RepairProjectsRegionsClustersNodeGroupsRequest extends RepairNo
 export interface ResizeNodeGroupRequest {
   /** Optional. A unique ID used to identify the request. If the server receives two ResizeNodeGroupRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.ResizeNodeGroupRequests) with the same ID, the second request is ignored and the first google.longrunning.Operation created and stored in the backend is returned.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
-  /** Optional. Timeout for graceful YARN decommissioning. Graceful decommissioning (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/scaling-clusters#graceful_decommissioning) allows the removal of nodes from the Compute Engine node group without interrupting jobs in progress. This timeout specifies how long to wait for jobs in progress to finish before forcefully removing nodes (and potentially interrupting jobs). Default timeout is 0 (for forceful decommission), and the maximum allowed timeout is 1 day. (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).Only supported on Dataproc image versions 1.2 and higher. */
-  gracefulDecommissionTimeout?: string | undefined;
-  /** Required. The number of running instances for the node group to maintain. The group adds or removes instances to maintain the number of instances specified by this parameter. */
-  size?: number | undefined;
   /** Optional. operation id of the parent operation sending the resize request */
   parentOperationId?: string | undefined;
+  /** Required. The number of running instances for the node group to maintain. The group adds or removes instances to maintain the number of instances specified by this parameter. */
+  size?: number | undefined;
+  /** Optional. Timeout for graceful YARN decommissioning. Graceful decommissioning (https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/scaling-clusters#graceful_decommissioning) allows the removal of nodes from the Compute Engine node group without interrupting jobs in progress. This timeout specifies how long to wait for jobs in progress to finish before forcefully removing nodes (and potentially interrupting jobs). Default timeout is 0 (for forceful decommission), and the maximum allowed timeout is 1 day. (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)).Only supported on Dataproc image versions 1.2 and higher. */
+  gracefulDecommissionTimeout?: string | undefined;
 }
 export interface ResizeProjectsRegionsClustersNodeGroupsRequest extends ResizeNodeGroupRequest {
   /** Required. The name of the node group to resize. Format: projects/{project}/regions/{region}/clusters/{cluster}/nodeGroups/{nodeGroup} */
@@ -3153,62 +3153,62 @@ export type SearchExecutorsProjectsLocationsBatchesSparkApplicationsExecutorStat
   | "EXECUTOR_STATUS_ACTIVE"
   | "EXECUTOR_STATUS_DEAD";
 export interface SearchExecutorsProjectsLocationsBatchesSparkApplicationsRequest {
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
   /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. A page token received from a previous AccessSparkApplicationExecutorsList call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. Filter to select whether active/ dead or all executors should be selected. */
   executorStatus?:
     | SearchExecutorsProjectsLocationsBatchesSparkApplicationsExecutorStatusEnum
     | (string & {})
     | undefined;
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
+}
+export interface MemoryMetrics {
+  totalOffHeapStorageMemory?: string | undefined;
+  usedOffHeapStorageMemory?: string | undefined;
+  totalOnHeapStorageMemory?: string | undefined;
+  usedOnHeapStorageMemory?: string | undefined;
 }
 export interface ResourceInformation {
   addresses?: StringList | undefined;
   name?: string | undefined;
 }
 export type ResourceInformationMap = { [key: string]: ResourceInformation | undefined };
-export interface MemoryMetrics {
-  totalOnHeapStorageMemory?: string | undefined;
-  usedOffHeapStorageMemory?: string | undefined;
-  totalOffHeapStorageMemory?: string | undefined;
-  usedOnHeapStorageMemory?: string | undefined;
-}
 /** Details about executors used by the application. */
 export interface ExecutorSummary {
-  isActive?: boolean | undefined;
-  totalInputBytes?: string | undefined;
-  rddBlocks?: number | undefined;
-  addTime?: string | undefined;
+  memoryUsed?: string | undefined;
+  completedTasks?: number | undefined;
+  totalShuffleRead?: string | undefined;
   activeTasks?: number | undefined;
   peakMemoryMetrics?: ExecutorMetrics | undefined;
-  removeReason?: string | undefined;
-  totalShuffleRead?: string | undefined;
-  excludedInStages?: StringList | undefined;
-  attributes?: StringMap | undefined;
-  failedTasks?: number | undefined;
+  addTime?: string | undefined;
   hostPort?: string | undefined;
-  resourceProfileId?: number | undefined;
-  diskUsed?: string | undefined;
-  executorId?: string | undefined;
-  memoryUsed?: string | undefined;
-  totalCores?: number | undefined;
-  maxTasks?: number | undefined;
-  completedTasks?: number | undefined;
-  totalShuffleWrite?: string | undefined;
-  executorLogs?: StringMap | undefined;
-  resources?: ResourceInformationMap | undefined;
-  totalTasks?: number | undefined;
-  memoryMetrics?: MemoryMetrics | undefined;
-  maxMemory?: string | undefined;
   isExcluded?: boolean | undefined;
-  totalGcTimeMillis?: string | undefined;
-  removeTime?: string | undefined;
+  memoryMetrics?: MemoryMetrics | undefined;
+  excludedInStages?: StringList | undefined;
+  maxTasks?: number | undefined;
+  totalCores?: number | undefined;
+  totalShuffleWrite?: string | undefined;
+  attributes?: StringMap | undefined;
+  removeReason?: string | undefined;
+  totalInputBytes?: string | undefined;
+  executorLogs?: StringMap | undefined;
+  diskUsed?: string | undefined;
   totalDurationMillis?: string | undefined;
+  totalTasks?: number | undefined;
+  failedTasks?: number | undefined;
+  resources?: ResourceInformationMap | undefined;
+  resourceProfileId?: number | undefined;
+  isActive?: boolean | undefined;
+  executorId?: string | undefined;
+  totalGcTimeMillis?: string | undefined;
+  rddBlocks?: number | undefined;
+  removeTime?: string | undefined;
+  maxMemory?: string | undefined;
 }
 export type ExecutorSummaryList = Array<ExecutorSummary>;
 /** List of Executors associated with a Spark Application. */
@@ -3223,14 +3223,14 @@ export type SearchExecutorsProjectsLocationsSessionsSparkApplicationsExecutorSta
   | "EXECUTOR_STATUS_ACTIVE"
   | "EXECUTOR_STATUS_DEAD";
 export interface SearchExecutorsProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
   /** Optional. A page token received from a previous SearchSessionSparkApplicationExecutors call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
   /** Optional. Filter to select whether active/ dead or all executors should be selected. */
   executorStatus?:
     | SearchExecutorsProjectsLocationsSessionsSparkApplicationsExecutorStatusEnum
@@ -3239,24 +3239,24 @@ export interface SearchExecutorsProjectsLocationsSessionsSparkApplicationsReques
 }
 /** List of Executors associated with a Spark Application. */
 export interface SearchSessionSparkApplicationExecutorsResponse {
-  /** Details about executors used by the application. */
-  sparkApplicationExecutors?: ExecutorSummaryList | undefined;
   /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationExecutorsRequest. */
   nextPageToken?: string | undefined;
+  /** Details about executors used by the application. */
+  sparkApplicationExecutors?: ExecutorSummaryList | undefined;
 }
 export interface SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Optional. A page token received from a previous AccessSparkApplicationExecutorsList call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Required. Stage ID */
-  stageId?: string | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
+  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. Stage ID */
+  stageId?: string | undefined;
 }
 export type ExecutorStageSummaryList = Array<ExecutorStageSummary>;
 /** List of Executors associated with a Spark Application Stage. */
@@ -3267,18 +3267,18 @@ export interface SearchSparkApplicationExecutorStageSummaryResponse {
   nextPageToken?: string | undefined;
 }
 export interface SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplicationsRequest {
+  /** Optional. A page token received from a previous SearchSessionSparkApplicationExecutorStageSummary call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
+  /** Required. Stage ID */
+  stageId?: string | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
-  /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
-  /** Required. Stage ID */
-  stageId?: string | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplicationExecutorStageSummary call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 /** List of Executors associated with a Spark Application Stage. */
 export interface SearchSessionSparkApplicationExecutorStageSummaryResponse {
@@ -3296,17 +3296,17 @@ export type SearchJobsProjectsLocationsBatchesSparkApplicationsJobStatusEnum =
 export interface SearchJobsProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Optional. A page token received from a previous SearchSparkApplicationJobs call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. List only jobs in the specific state. */
   jobStatus?:
     | SearchJobsProjectsLocationsBatchesSparkApplicationsJobStatusEnum
     | (string & {})
     | undefined;
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
-  /** Optional. A page token received from a previous SearchSparkApplicationJobs call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of jobs to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
 }
 export type JobDataList = Array<JobData>;
 /** A list of Jobs associated with a Spark Application. */
@@ -3323,38 +3323,38 @@ export type SearchJobsProjectsLocationsSessionsSparkApplicationsJobStatusEnum =
   | "JOB_EXECUTION_STATUS_FAILED"
   | "JOB_EXECUTION_STATUS_UNKNOWN";
 export interface SearchJobsProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Optional. List of Job IDs to filter by if provided. */
+  jobIds?: StringList | undefined;
+  /** Optional. Maximum number of jobs to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
+  /** Optional. A page token received from a previous SearchSessionSparkApplicationJobs call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. List only jobs in the specific state. */
   jobStatus?:
     | SearchJobsProjectsLocationsSessionsSparkApplicationsJobStatusEnum
     | (string & {})
     | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplicationJobs call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. List of Job IDs to filter by if provided. */
-  jobIds?: StringList | undefined;
-  /** Optional. Maximum number of jobs to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
 }
 /** A list of Jobs associated with a Spark Application. */
 export interface SearchSessionSparkApplicationJobsResponse {
-  /** Output only. Data corresponding to a spark job. */
-  sparkApplicationJobs?: JobDataList | undefined;
   /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationJobsRequest. */
   nextPageToken?: string | undefined;
+  /** Output only. Data corresponding to a spark job. */
+  sparkApplicationJobs?: JobDataList | undefined;
 }
 export interface SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest {
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. Maximum number of queries to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. A page token received from a previous SearchSparkApplicationNativeSqlQueries call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
 }
 export type NativeSqlExecutionUiDataList = Array<NativeSqlExecutionUiData>;
 /** List of all Native SQL queries details for a Spark Application. */
@@ -3365,61 +3365,61 @@ export interface SearchSparkApplicationNativeSqlQueriesResponse {
   nextPageToken?: string | undefined;
 }
 export interface SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest {
+  /** Optional. A page token received from a previous SearchSessionSparkApplicationSqlQueries call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of queries to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
-  /** Optional. Maximum number of queries to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplicationSqlQueries call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 /** List of all Native queries for a Spark Application. */
 export interface SearchSessionSparkApplicationNativeSqlQueriesResponse {
-  /** Output only. Native SQL Execution Data */
-  sparkApplicationNativeSqlQueries?: NativeSqlExecutionUiDataList | undefined;
   /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationSqlQueriesRequest. */
   nextPageToken?: string | undefined;
+  /** Output only. Native SQL Execution Data */
+  sparkApplicationNativeSqlQueries?: NativeSqlExecutionUiDataList | undefined;
 }
 export type SearchProjectsLocationsBatchesSparkApplicationsApplicationStatusEnum =
   | "APPLICATION_STATUS_UNSPECIFIED"
   | "APPLICATION_STATUS_RUNNING"
   | "APPLICATION_STATUS_COMPLETED";
 export interface SearchProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID" */
-  parent: string;
   /** Optional. Earliest end timestamp to list. */
   minEndTime?: string | undefined;
   /** Optional. Maximum number of applications to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
-  /** Optional. Latest end timestamp to list. */
-  maxEndTime?: string | undefined;
+  /** Optional. A page token received from a previous SearchSparkApplications call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Earliest start timestamp to list. */
   minTime?: string | undefined;
-  /** Optional. Latest start timestamp to list. */
-  maxTime?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID" */
+  parent: string;
   /** Optional. Search only applications in the chosen state. */
   applicationStatus?:
     | SearchProjectsLocationsBatchesSparkApplicationsApplicationStatusEnum
     | (string & {})
     | undefined;
-  /** Optional. A page token received from a previous SearchSparkApplications call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Optional. Latest start timestamp to list. */
+  maxTime?: string | undefined;
+  /** Optional. Latest end timestamp to list. */
+  maxEndTime?: string | undefined;
 }
 /** A summary of Spark Application */
 export interface SparkApplication {
-  /** Output only. High level information corresponding to an application. */
-  application?: ApplicationInfo | undefined;
   /** Identifier. Name of the spark application */
   name?: string | undefined;
+  /** Output only. High level information corresponding to an application. */
+  application?: ApplicationInfo | undefined;
 }
 export type SparkApplicationList = Array<SparkApplication>;
 /** A list of summary of Spark Applications */
 export interface SearchSparkApplicationsResponse {
-  /** Output only. High level information corresponding to an application. */
-  sparkApplications?: SparkApplicationList | undefined;
   /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSparkApplicationsRequest. */
   nextPageToken?: string | undefined;
+  /** Output only. High level information corresponding to an application. */
+  sparkApplications?: SparkApplicationList | undefined;
 }
 export type SearchProjectsLocationsSessionsSparkApplicationsApplicationStatusEnum =
   | "APPLICATION_STATUS_UNSPECIFIED"
@@ -3430,8 +3430,12 @@ export interface SearchProjectsLocationsSessionsSparkApplicationsRequest {
   maxEndTime?: string | undefined;
   /** Optional. Earliest start timestamp to list. */
   minTime?: string | undefined;
-  /** Optional. Latest start timestamp to list. */
-  maxTime?: string | undefined;
+  /** Optional. A page token received from a previous SearchSessionSparkApplications call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of applications to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID" */
+  parent: string;
   /** Optional. Search only applications in the chosen state. */
   applicationStatus?:
     | SearchProjectsLocationsSessionsSparkApplicationsApplicationStatusEnum
@@ -3439,12 +3443,8 @@ export interface SearchProjectsLocationsSessionsSparkApplicationsRequest {
     | undefined;
   /** Optional. Earliest end timestamp to list. */
   minEndTime?: string | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplications call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Maximum number of applications to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID" */
-  parent: string;
+  /** Optional. Latest start timestamp to list. */
+  maxTime?: string | undefined;
 }
 /** A list of summary of Spark Applications */
 export interface SearchSessionSparkApplicationsResponse {
@@ -3454,18 +3454,18 @@ export interface SearchSessionSparkApplicationsResponse {
   sparkApplications?: SparkApplicationList | undefined;
 }
 export interface SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
-  details?: boolean | undefined;
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
+  /** Optional. Enables/ disables physical plan description on demand */
+  planDescription?: boolean | undefined;
   /** Optional. A page token received from a previous SearchSparkApplicationSqlQueries call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
-  /** Optional. Enables/ disables physical plan description on demand */
-  planDescription?: boolean | undefined;
   /** Optional. Maximum number of queries to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
+  /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
+  details?: boolean | undefined;
 }
 export type SqlExecutionUiDataList = Array<SqlExecutionUiData>;
 /** List of all queries for a Spark Application. */
@@ -3480,66 +3480,66 @@ export interface SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsReque
   operationIds?: StringList | undefined;
   /** Optional. Maximum number of queries to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Optional. Lists/ hides details of Spark plan nodes. True is set to list and false to hide. */
   details?: boolean | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplicationSqlQueries call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. Enables/ disables physical plan description on demand */
   planDescription?: boolean | undefined;
+  /** Optional. A page token received from a previous SearchSessionSparkApplicationSqlQueries call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
 }
 /** List of all queries for a Spark Application. */
 export interface SearchSessionSparkApplicationSqlQueriesResponse {
-  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationSqlQueriesRequest. */
-  nextPageToken?: string | undefined;
   /** Output only. SQL Execution Data */
   sparkApplicationSqlQueries?: SqlExecutionUiDataList | undefined;
+  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationSqlQueriesRequest. */
+  nextPageToken?: string | undefined;
 }
 export interface SearchStageAttemptsProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Optional. A page token received from a previous SearchSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
   summaryMetricsMask?: string | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
+  /** Required. Stage ID for which attempts are to be fetched */
+  stageId?: string | undefined;
+  /** Optional. A page token received from a previous SearchSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Optional. Maximum number of stage attempts (paging based on stage_attempt_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
-  /** Required. Stage ID for which attempts are to be fetched */
-  stageId?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 export type StageDataList = Array<StageData>;
 /** A list of Stage Attempts for a Stage of a Spark Application. */
 export interface SearchSparkApplicationStageAttemptsResponse {
-  /** Output only. Data corresponding to a stage attempts */
-  sparkApplicationStageAttempts?: StageDataList | undefined;
   /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent ListSparkApplicationStageAttemptsRequest. */
   nextPageToken?: string | undefined;
+  /** Output only. Data corresponding to a stage attempts */
+  sparkApplicationStageAttempts?: StageDataList | undefined;
 }
 export interface SearchStageAttemptsProjectsLocationsSessionsSparkApplicationsRequest {
   /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
   summaryMetricsMask?: string | undefined;
-  /** Optional. A page token received from a previous SearchSessionSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
+  /** Optional. A page token received from a previous SearchSessionSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Required. Stage ID for which attempts are to be fetched */
   stageId?: string | undefined;
   /** Optional. Maximum number of stage attempts (paging based on stage_attempt_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
 }
 /** A list of Stage Attempts for a Stage of a Spark Application. */
 export interface SearchSessionSparkApplicationStageAttemptsResponse {
-  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationStageAttemptsRequest. */
-  nextPageToken?: string | undefined;
   /** Output only. Data corresponding to a stage attempts */
   sparkApplicationStageAttempts?: StageDataList | undefined;
+  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationStageAttemptsRequest. */
+  nextPageToken?: string | undefined;
 }
 export type SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsTaskStatusEnum =
   | "TASK_STATUS_UNSPECIFIED"
@@ -3549,6 +3549,8 @@ export type SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsTask
   | "TASK_STATUS_KILLED"
   | "TASK_STATUS_PENDING";
 export interface SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsRequest {
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
   /** Optional. Stage Attempt ID */
   stageAttemptId?: number | undefined;
   /** Optional. List only tasks in the state. */
@@ -3556,10 +3558,6 @@ export interface SearchStageAttemptTasksProjectsLocationsBatchesSparkApplication
     | SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsTaskStatusEnum
     | (string & {})
     | undefined;
-  /** Optional. Sort the tasks by runtime. */
-  sortRuntime?: boolean | undefined;
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Optional. Maximum number of tasks to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. Stage ID */
@@ -3568,6 +3566,8 @@ export interface SearchStageAttemptTasksProjectsLocationsBatchesSparkApplication
   parent?: string | undefined;
   /** Optional. A page token received from a previous ListSparkApplicationStageAttemptTasks call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Sort the tasks by runtime. */
+  sortRuntime?: boolean | undefined;
 }
 export type TaskDataList = Array<TaskData>;
 /** List of tasks for a stage of a Spark Application */
@@ -3585,32 +3585,32 @@ export type SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsTas
   | "TASK_STATUS_KILLED"
   | "TASK_STATUS_PENDING";
 export interface SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. Stage Attempt ID */
-  stageAttemptId?: number | undefined;
+  /** Optional. Stage ID */
+  stageId?: string | undefined;
   /** Optional. List only tasks in the state. */
   taskStatus?:
     | SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsTaskStatusEnum
     | (string & {})
     | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
-  /** Optional. Maximum number of tasks to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
-  /** Optional. Stage ID */
-  stageId?: string | undefined;
+  /** Optional. Stage Attempt ID */
+  stageAttemptId?: number | undefined;
   /** Optional. A page token received from a previous SearchSessionSparkApplicationStageAttemptTasks call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Sort the tasks by runtime. */
   sortRuntime?: boolean | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
+  /** Optional. Maximum number of tasks to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** List of tasks for a stage of a Spark Application */
 export interface SearchSessionSparkApplicationStageAttemptTasksResponse {
-  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationStageAttemptTasksRequest. */
-  nextPageToken?: string | undefined;
   /** Output only. Data corresponding to tasks created by spark. */
   sparkApplicationStageAttemptTasks?: TaskDataList | undefined;
+  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSessionSparkApplicationStageAttemptTasksRequest. */
+  nextPageToken?: string | undefined;
 }
 export type SearchStagesProjectsLocationsBatchesSparkApplicationsStageStatusEnum =
   | "STAGE_STATUS_UNSPECIFIED"
@@ -3620,14 +3620,8 @@ export type SearchStagesProjectsLocationsBatchesSparkApplicationsStageStatusEnum
   | "STAGE_STATUS_PENDING"
   | "STAGE_STATUS_SKIPPED";
 export interface SearchStagesProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
-  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
-  summaryMetricsMask?: string | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
-  /** Optional. Maximum number of stages (paging based on stage_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
-  pageSize?: number | undefined;
   /** Optional. List only stages in the given state. */
   stageStatus?:
     | SearchStagesProjectsLocationsBatchesSparkApplicationsStageStatusEnum
@@ -3635,13 +3629,19 @@ export interface SearchStagesProjectsLocationsBatchesSparkApplicationsRequest {
     | undefined;
   /** Optional. A page token received from a previous FetchSparkApplicationStagesList call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
+  summaryMetricsMask?: string | undefined;
+  /** Optional. Maximum number of stages (paging based on stage_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
+  pageSize?: number | undefined;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
 }
 /** A list of stages associated with a Spark Application. */
 export interface SearchSparkApplicationStagesResponse {
-  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSparkApplicationStages. */
-  nextPageToken?: string | undefined;
   /** Output only. Data corresponding to a stage. */
   sparkApplicationStages?: StageDataList | undefined;
+  /** This token is included in the response if there are more results to fetch. To fetch additional results, provide this value as the page_token in a subsequent SearchSparkApplicationStages. */
+  nextPageToken?: string | undefined;
 }
 export type SearchStagesProjectsLocationsSessionsSparkApplicationsStageStatusEnum =
   | "STAGE_STATUS_UNSPECIFIED"
@@ -3651,23 +3651,23 @@ export type SearchStagesProjectsLocationsSessionsSparkApplicationsStageStatusEnu
   | "STAGE_STATUS_PENDING"
   | "STAGE_STATUS_SKIPPED";
 export interface SearchStagesProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. List of Stage IDs to filter by if provided. */
-  stageIds?: StringList | undefined;
   /** Optional. List only stages in the given state. */
   stageStatus?:
     | SearchStagesProjectsLocationsSessionsSparkApplicationsStageStatusEnum
     | (string & {})
     | undefined;
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
-  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
-  summaryMetricsMask?: string | undefined;
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Optional. Maximum number of stages (paging based on stage_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. A page token received from a previous SearchSessionSparkApplicationStages call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
+  /** Optional. List of Stage IDs to filter by if provided. */
+  stageIds?: StringList | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
+  /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
+  summaryMetricsMask?: string | undefined;
 }
 /** A list of stages associated with a Spark Application. */
 export interface SearchSessionSparkApplicationStagesResponse {
@@ -3717,19 +3717,19 @@ export interface StartClusterRequest {
   requestId?: string | undefined;
 }
 export interface StartProjectsRegionsClustersRequest extends StartClusterRequest {
+  /** Required. The cluster name. */
+  clusterName: string;
   /** Required. The ID of the Google Cloud Platform project the cluster belongs to. */
   projectId: string;
   /** Required. The region in which to handle the request. */
   region: string;
-  /** Required. The cluster name. */
-  clusterName: string;
 }
 /** A request to stop a cluster. */
 export interface StopClusterRequest {
-  /** Optional. Specifying the cluster_uuid means the RPC will fail (with error NOT_FOUND) if a cluster with the specified UUID does not exist. */
-  clusterUuid?: string | undefined;
   /** Optional. A unique ID used to identify the request. If the server receives two StopClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.StopClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.Recommendation: Set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
   requestId?: string | undefined;
+  /** Optional. Specifying the cluster_uuid means the RPC will fail (with error NOT_FOUND) if a cluster with the specified UUID does not exist. */
+  clusterUuid?: string | undefined;
 }
 export interface StopProjectsRegionsClustersRequest extends StopClusterRequest {
   /** Required. The ID of the Google Cloud Platform project the cluster belongs to. */
@@ -3741,16 +3741,16 @@ export interface StopProjectsRegionsClustersRequest extends StopClusterRequest {
 }
 /** A request to submit a job. */
 export interface SubmitJobRequest {
-  /** Optional. A unique id used to identify the request. If the server receives two SubmitJobRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.SubmitJobRequest)s with the same id, then the second request will be ignored and the first Job created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The id must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
-  requestId?: string | undefined;
   /** Required. The job resource. */
   job?: Job | undefined;
+  /** Optional. A unique id used to identify the request. If the server receives two SubmitJobRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.SubmitJobRequest)s with the same id, then the second request will be ignored and the first Job created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The id must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters. */
+  requestId?: string | undefined;
 }
 export interface SubmitAsOperationProjectsRegionsJobsRequest extends SubmitJobRequest {
-  /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
-  projectId: string;
   /** Required. The Dataproc region in which to handle the request. */
   region: string;
+  /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
+  projectId: string;
 }
 export interface SubmitProjectsRegionsJobsRequest extends SubmitJobRequest {
   /** Required. The ID of the Google Cloud Platform project that the job belongs to. */
@@ -3759,58 +3759,58 @@ export interface SubmitProjectsRegionsJobsRequest extends SubmitJobRequest {
   region: string;
 }
 export interface SummarizeExecutorsProjectsLocationsBatchesSparkApplicationsRequest {
-  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
+  /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Consolidated summary about executors used by the application. */
 export interface ConsolidatedExecutorSummary {
-  activeTasks?: number | undefined;
-  totalTasks?: number | undefined;
-  diskUsed?: string | undefined;
   rddBlocks?: number | undefined;
-  totalGcTimeMillis?: string | undefined;
-  totalDurationMillis?: string | undefined;
-  totalCores?: number | undefined;
-  memoryUsed?: string | undefined;
-  completedTasks?: number | undefined;
-  count?: number | undefined;
-  memoryMetrics?: MemoryMetrics | undefined;
-  maxMemory?: string | undefined;
-  totalShuffleWrite?: string | undefined;
-  failedTasks?: number | undefined;
   totalInputBytes?: string | undefined;
-  isExcluded?: number | undefined;
+  maxMemory?: string | undefined;
   totalShuffleRead?: string | undefined;
+  totalCores?: number | undefined;
+  totalDurationMillis?: string | undefined;
+  totalTasks?: number | undefined;
+  memoryMetrics?: MemoryMetrics | undefined;
+  totalGcTimeMillis?: string | undefined;
+  diskUsed?: string | undefined;
+  failedTasks?: number | undefined;
+  completedTasks?: number | undefined;
+  isExcluded?: number | undefined;
+  activeTasks?: number | undefined;
+  totalShuffleWrite?: string | undefined;
+  count?: number | undefined;
+  memoryUsed?: string | undefined;
 }
 /** Consolidated summary of executors for a Spark Application. */
 export interface SummarizeSparkApplicationExecutorsResponse {
   /** Consolidated summary for active executors. */
   activeExecutorSummary?: ConsolidatedExecutorSummary | undefined;
-  /** Overall consolidated summary for all executors. */
-  totalExecutorSummary?: ConsolidatedExecutorSummary | undefined;
   /** Consolidated summary for dead executors. */
   deadExecutorSummary?: ConsolidatedExecutorSummary | undefined;
+  /** Overall consolidated summary for all executors. */
+  totalExecutorSummary?: ConsolidatedExecutorSummary | undefined;
   /** Spark Application Id */
   applicationId?: string | undefined;
 }
 export interface SummarizeExecutorsProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Consolidated summary of executors for a Spark Application. */
 export interface SummarizeSessionSparkApplicationExecutorsResponse {
-  /** Consolidated summary for dead executors. */
-  deadExecutorSummary?: ConsolidatedExecutorSummary | undefined;
-  /** Overall consolidated summary for all executors. */
-  totalExecutorSummary?: ConsolidatedExecutorSummary | undefined;
-  /** Spark Application Id */
-  applicationId?: string | undefined;
   /** Consolidated summary for active executors. */
   activeExecutorSummary?: ConsolidatedExecutorSummary | undefined;
+  /** Consolidated summary for dead executors. */
+  deadExecutorSummary?: ConsolidatedExecutorSummary | undefined;
+  /** Spark Application Id */
+  applicationId?: string | undefined;
+  /** Overall consolidated summary for all executors. */
+  totalExecutorSummary?: ConsolidatedExecutorSummary | undefined;
 }
 export interface SummarizeJobsProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
@@ -3822,16 +3822,16 @@ export interface SummarizeJobsProjectsLocationsBatchesSparkApplicationsRequest {
 export interface JobsSummary {
   /** Number of failed jobs */
   failedJobs?: number | undefined;
+  /** Attempts info */
+  attempts?: ApplicationAttemptInfoList | undefined;
   /** Spark Application Id */
   applicationId?: string | undefined;
   /** Spark Scheduling mode */
   schedulingMode?: string | undefined;
-  /** Number of active jobs */
-  activeJobs?: number | undefined;
   /** Number of completed jobs */
   completedJobs?: number | undefined;
-  /** Attempts info */
-  attempts?: ApplicationAttemptInfoList | undefined;
+  /** Number of active jobs */
+  activeJobs?: number | undefined;
 }
 /** Summary of a Spark Application jobs. */
 export interface SummarizeSparkApplicationJobsResponse {
@@ -3839,12 +3839,12 @@ export interface SummarizeSparkApplicationJobsResponse {
   jobsSummary?: JobsSummary | undefined;
 }
 export interface SummarizeJobsProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
-  name: string;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Optional. List of Job IDs to filter by if provided. */
   jobIds?: StringList | undefined;
+  /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
+  name: string;
 }
 /** Summary of a Spark Application jobs. */
 export interface SummarizeSessionSparkApplicationJobsResponse {
@@ -3854,24 +3854,24 @@ export interface SummarizeSessionSparkApplicationJobsResponse {
 export interface SummarizeStageAttemptTasksProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. Stage ID */
   stageId?: string | undefined;
-  /** Required. Parent (Batch) resource reference. */
-  parent?: string | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Required. Parent (Batch) resource reference. */
+  parent?: string | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
 }
 /** Data related to tasks summary for a Spark Stage Attempt */
 export interface StageAttemptTasksSummary {
-  numRunningTasks?: number | undefined;
-  stageId?: string | undefined;
-  numPendingTasks?: number | undefined;
-  numSuccessTasks?: number | undefined;
   numTasks?: number | undefined;
-  stageAttemptId?: number | undefined;
-  numFailedTasks?: number | undefined;
+  stageId?: string | undefined;
   numKilledTasks?: number | undefined;
+  numRunningTasks?: number | undefined;
+  numSuccessTasks?: number | undefined;
+  numFailedTasks?: number | undefined;
+  numPendingTasks?: number | undefined;
   applicationId?: string | undefined;
+  stageAttemptId?: number | undefined;
 }
 /** Summary of tasks for a Spark Application stage attempt. */
 export interface SummarizeSparkApplicationStageAttemptTasksResponse {
@@ -3879,14 +3879,14 @@ export interface SummarizeSparkApplicationStageAttemptTasksResponse {
   stageAttemptTasksSummary?: StageAttemptTasksSummary | undefined;
 }
 export interface SummarizeStageAttemptTasksProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Required. Parent (Session) resource reference. */
-  parent?: string | undefined;
-  /** Required. Stage Attempt ID */
-  stageAttemptId?: number | undefined;
-  /** Required. Stage ID */
-  stageId?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
+  /** Required. Stage Attempt ID */
+  stageAttemptId?: number | undefined;
+  /** Required. Parent (Session) resource reference. */
+  parent?: string | undefined;
+  /** Required. Stage ID */
+  stageId?: string | undefined;
 }
 /** Summary of tasks for a Spark Application stage attempt. */
 export interface SummarizeSessionSparkApplicationStageAttemptTasksResponse {
@@ -3901,12 +3901,12 @@ export interface SummarizeStagesProjectsLocationsBatchesSparkApplicationsRequest
 }
 /** Data related to Stages page summary */
 export interface StagesSummary {
-  numPendingStages?: number | undefined;
   numActiveStages?: number | undefined;
-  numFailedStages?: number | undefined;
   numCompletedStages?: number | undefined;
-  applicationId?: string | undefined;
+  numFailedStages?: number | undefined;
   numSkippedStages?: number | undefined;
+  applicationId?: string | undefined;
+  numPendingStages?: number | undefined;
 }
 /** Summary of a Spark Application stages. */
 export interface SummarizeSparkApplicationStagesResponse {
@@ -3914,10 +3914,10 @@ export interface SummarizeSparkApplicationStagesResponse {
   stagesSummary?: StagesSummary | undefined;
 }
 export interface SummarizeStagesProjectsLocationsSessionsSparkApplicationsRequest {
-  /** Optional. List of Stage IDs to filter by if provided. */
-  stageIds?: StringList | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
+  /** Optional. List of Stage IDs to filter by if provided. */
+  stageIds?: StringList | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -4001,6 +4001,116 @@ export interface UpdateProjectsRegionsWorkflowTemplatesRequest extends Omit<
   /** Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/regions/{region}/workflowTemplates/{template_id} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id}/locations/{location}/workflowTemplates/{template_id} */
   name: string;
 }
+export interface StateOperatorProgress {
+  numRowsUpdated?: string | undefined;
+  commitTimeMs?: string | undefined;
+  operatorName?: string | undefined;
+  allUpdatesTimeMs?: string | undefined;
+  numShufflePartitions?: string | undefined;
+  allRemovalsTimeMs?: string | undefined;
+  numRowsDroppedByWatermark?: string | undefined;
+  memoryUsedBytes?: string | undefined;
+  numStateStoreInstances?: string | undefined;
+  numRowsTotal?: string | undefined;
+  numRowsRemoved?: string | undefined;
+  customMetrics?: StringMap | undefined;
+}
+export type StateOperatorProgressList = Array<StateOperatorProgress>;
+export interface SinkProgress {
+  metrics?: StringMap | undefined;
+  description?: string | undefined;
+  numOutputRows?: string | undefined;
+}
+export interface SourceProgress {
+  description?: string | undefined;
+  inputRowsPerSecond?: number | undefined;
+  metrics?: StringMap | undefined;
+  numInputRows?: string | undefined;
+  endOffset?: string | undefined;
+  processedRowsPerSecond?: number | undefined;
+  startOffset?: string | undefined;
+  latestOffset?: string | undefined;
+}
+export type SourceProgressList = Array<SourceProgress>;
+export interface StreamingQueryProgress {
+  timestamp?: string | undefined;
+  stateOperators?: StateOperatorProgressList | undefined;
+  streamingQueryProgressId?: string | undefined;
+  observedMetrics?: StringMap | undefined;
+  name?: string | undefined;
+  eventTime?: StringMap | undefined;
+  runId?: string | undefined;
+  sink?: SinkProgress | undefined;
+  sources?: SourceProgressList | undefined;
+  batchDuration?: string | undefined;
+  durationMillis?: StringMap | undefined;
+  batchId?: string | undefined;
+}
+export interface AppSummary {
+  numCompletedJobs?: number | undefined;
+  numCompletedStages?: number | undefined;
+}
+/** Information about RDD partitions. */
+export interface RddPartitionInfo {
+  executors?: StringList | undefined;
+  storageLevel?: string | undefined;
+  memoryUsed?: string | undefined;
+  blockName?: string | undefined;
+  diskUsed?: string | undefined;
+}
+export type RddPartitionInfoList = Array<RddPartitionInfo>;
+/** Details about RDD usage. */
+export interface RddDataDistribution {
+  address?: string | undefined;
+  offHeapMemoryUsed?: string | undefined;
+  diskUsed?: string | undefined;
+  memoryUsed?: string | undefined;
+  memoryRemaining?: string | undefined;
+  offHeapMemoryRemaining?: string | undefined;
+  onHeapMemoryRemaining?: string | undefined;
+  onHeapMemoryUsed?: string | undefined;
+}
+export type RddDataDistributionList = Array<RddDataDistribution>;
+/** Overall data about RDD storage. */
+export interface RddStorageInfo {
+  numCachedPartitions?: number | undefined;
+  name?: string | undefined;
+  diskUsed?: string | undefined;
+  memoryUsed?: string | undefined;
+  partitions?: RddPartitionInfoList | undefined;
+  rddStorageId?: number | undefined;
+  numPartitions?: number | undefined;
+  dataDistribution?: RddDataDistributionList | undefined;
+  storageLevel?: string | undefined;
+}
+/** Represents session-level information for Spark Connect */
+export interface SparkConnectSessionInfo {
+  /** User ID of the user who started the session. */
+  userId?: string | undefined;
+  /** Required. Session ID of the session. */
+  sessionId?: string | undefined;
+  /** Optional. Total number of executions in the session. */
+  totalExecution?: string | undefined;
+  /** Timestamp when the session started. */
+  startTimestamp?: string | undefined;
+  /** Timestamp when the session finished. */
+  finishTimestamp?: string | undefined;
+}
+/** Pool Data */
+export interface PoolData {
+  stageIds?: StringList | undefined;
+  name?: string | undefined;
+}
+/** Streaming */
+export interface StreamingQueryData {
+  endTimestamp?: string | undefined;
+  name?: string | undefined;
+  startTimestamp?: string | undefined;
+  isActive?: boolean | undefined;
+  streamingQueryId?: string | undefined;
+  runId?: string | undefined;
+  exception?: string | undefined;
+}
 export type SparkConnectExecutionInfoStateEnum =
   | "EXECUTION_STATE_UNKNOWN"
   | "EXECUTION_STATE_STARTED"
@@ -4012,198 +4122,88 @@ export type SparkConnectExecutionInfoStateEnum =
   | "EXECUTION_STATE_CLOSED";
 /** Represents the lifecycle and details of an Execution via Spark Connect */
 export interface SparkConnectExecutionInfo {
-  /** Optional. List of sql execution ids associated with the execution. */
-  sqlExecIds?: StringList | undefined;
-  /** Optional. List of job ids associated with the execution. */
-  jobIds?: StringList | undefined;
-  /** Required. Job tag of the execution. */
-  jobTag?: string | undefined;
-  /** statement of the execution. */
-  statement?: string | undefined;
-  /** User ID of the user who started the execution. */
-  userId?: string | undefined;
-  /** Detailed information about the execution. */
-  detail?: string | undefined;
-  /** Required. Session ID, ties the execution to a specific Spark Connect session. */
-  sessionId?: string | undefined;
-  /** Timestamp when the execution finished. */
-  finishTimestamp?: string | undefined;
-  /** Optional. Tags associated with the Spark session. */
-  sparkSessionTags?: StringList | undefined;
-  /** Timestamp when the execution started. */
-  startTimestamp?: string | undefined;
-  /** Timestamp when the execution was closed. */
-  closeTimestamp?: string | undefined;
   /** Output only. Current state of the execution. */
   state?: SparkConnectExecutionInfoStateEnum | (string & {}) | undefined;
+  /** Required. Job tag of the execution. */
+  jobTag?: string | undefined;
+  /** Detailed information about the execution. */
+  detail?: string | undefined;
+  /** Optional. List of job ids associated with the execution. */
+  jobIds?: StringList | undefined;
+  /** statement of the execution. */
+  statement?: string | undefined;
+  /** Required. Session ID, ties the execution to a specific Spark Connect session. */
+  sessionId?: string | undefined;
+  /** Timestamp when the execution was closed. */
+  closeTimestamp?: string | undefined;
+  /** Optional. List of sql execution ids associated with the execution. */
+  sqlExecIds?: StringList | undefined;
   /** Unique identifier for the operation. */
   operationId?: string | undefined;
-}
-/** Represents session-level information for Spark Connect */
-export interface SparkConnectSessionInfo {
-  /** Optional. Total number of executions in the session. */
-  totalExecution?: string | undefined;
-  /** Required. Session ID of the session. */
-  sessionId?: string | undefined;
-  /** Timestamp when the session started. */
-  startTimestamp?: string | undefined;
-  /** User ID of the user who started the session. */
+  /** User ID of the user who started the execution. */
   userId?: string | undefined;
-  /** Timestamp when the session finished. */
-  finishTimestamp?: string | undefined;
-}
-export interface AppSummary {
-  numCompletedJobs?: number | undefined;
-  numCompletedStages?: number | undefined;
-}
-/** Information about RDD partitions. */
-export interface RddPartitionInfo {
-  memoryUsed?: string | undefined;
-  executors?: StringList | undefined;
-  diskUsed?: string | undefined;
-  storageLevel?: string | undefined;
-  blockName?: string | undefined;
-}
-export type RddPartitionInfoList = Array<RddPartitionInfo>;
-/** Details about RDD usage. */
-export interface RddDataDistribution {
-  onHeapMemoryRemaining?: string | undefined;
-  memoryRemaining?: string | undefined;
-  address?: string | undefined;
-  onHeapMemoryUsed?: string | undefined;
-  memoryUsed?: string | undefined;
-  diskUsed?: string | undefined;
-  offHeapMemoryUsed?: string | undefined;
-  offHeapMemoryRemaining?: string | undefined;
-}
-export type RddDataDistributionList = Array<RddDataDistribution>;
-/** Overall data about RDD storage. */
-export interface RddStorageInfo {
-  partitions?: RddPartitionInfoList | undefined;
-  dataDistribution?: RddDataDistributionList | undefined;
-  name?: string | undefined;
-  diskUsed?: string | undefined;
-  numPartitions?: number | undefined;
-  rddStorageId?: number | undefined;
-  numCachedPartitions?: number | undefined;
-  storageLevel?: string | undefined;
-  memoryUsed?: string | undefined;
-}
-/** Pool Data */
-export interface PoolData {
-  name?: string | undefined;
-  stageIds?: StringList | undefined;
-}
-/** Stream Block Data. */
-export interface StreamBlockData {
-  executorId?: string | undefined;
-  diskSize?: string | undefined;
-  useDisk?: boolean | undefined;
-  hostPort?: string | undefined;
-  deserialized?: boolean | undefined;
-  memSize?: string | undefined;
-  useMemory?: boolean | undefined;
-  name?: string | undefined;
-  storageLevel?: string | undefined;
-}
-/** Streaming */
-export interface StreamingQueryData {
-  streamingQueryId?: string | undefined;
-  name?: string | undefined;
-  isActive?: boolean | undefined;
+  /** Timestamp when the execution started. */
   startTimestamp?: string | undefined;
-  endTimestamp?: string | undefined;
-  runId?: string | undefined;
-  exception?: string | undefined;
+  /** Optional. Tags associated with the Spark session. */
+  sparkSessionTags?: StringList | undefined;
+  /** Timestamp when the execution finished. */
+  finishTimestamp?: string | undefined;
 }
 /** Process Summary */
 export interface ProcessSummary {
+  processId?: string | undefined;
+  processLogs?: StringMap | undefined;
   addTime?: string | undefined;
   removeTime?: string | undefined;
-  hostPort?: string | undefined;
   isActive?: boolean | undefined;
-  processId?: string | undefined;
+  hostPort?: string | undefined;
   totalCores?: number | undefined;
-  processLogs?: StringMap | undefined;
 }
-export interface StateOperatorProgress {
-  numStateStoreInstances?: string | undefined;
-  numRowsDroppedByWatermark?: string | undefined;
-  allRemovalsTimeMs?: string | undefined;
-  operatorName?: string | undefined;
-  customMetrics?: StringMap | undefined;
-  numRowsTotal?: string | undefined;
-  numRowsUpdated?: string | undefined;
-  memoryUsedBytes?: string | undefined;
-  numRowsRemoved?: string | undefined;
-  numShufflePartitions?: string | undefined;
-  allUpdatesTimeMs?: string | undefined;
-  commitTimeMs?: string | undefined;
-}
-export type StateOperatorProgressList = Array<StateOperatorProgress>;
-export interface SourceProgress {
-  metrics?: StringMap | undefined;
-  latestOffset?: string | undefined;
-  numInputRows?: string | undefined;
-  description?: string | undefined;
-  endOffset?: string | undefined;
-  inputRowsPerSecond?: number | undefined;
-  startOffset?: string | undefined;
-  processedRowsPerSecond?: number | undefined;
-}
-export type SourceProgressList = Array<SourceProgress>;
-export interface SinkProgress {
-  description?: string | undefined;
-  numOutputRows?: string | undefined;
-  metrics?: StringMap | undefined;
-}
-export interface StreamingQueryProgress {
-  stateOperators?: StateOperatorProgressList | undefined;
-  streamingQueryProgressId?: string | undefined;
-  timestamp?: string | undefined;
-  eventTime?: StringMap | undefined;
+/** Stream Block Data. */
+export interface StreamBlockData {
   name?: string | undefined;
-  durationMillis?: StringMap | undefined;
-  sources?: SourceProgressList | undefined;
-  observedMetrics?: StringMap | undefined;
-  sink?: SinkProgress | undefined;
-  runId?: string | undefined;
-  batchId?: string | undefined;
-  batchDuration?: string | undefined;
+  executorId?: string | undefined;
+  memSize?: string | undefined;
+  useMemory?: boolean | undefined;
+  hostPort?: string | undefined;
+  deserialized?: boolean | undefined;
+  storageLevel?: string | undefined;
+  useDisk?: boolean | undefined;
+  diskSize?: string | undefined;
 }
 /** Outer message that contains the data obtained from spark listener, packaged with information that is required to process it. */
 export interface SparkWrapperObject {
-  applicationInfo?: ApplicationInfo | undefined;
-  /** Spark Connect Execution Info */
-  sparkConnectExecutionInfo?: SparkConnectExecutionInfo | undefined;
-  /** Application Id created by Spark. */
-  applicationId?: string | undefined;
-  /** Spark Connect Session Info */
-  sparkConnectSessionInfo?: SparkConnectSessionInfo | undefined;
-  appSummary?: AppSummary | undefined;
-  /** VM Timestamp associated with the data object. */
-  eventTimestamp?: string | undefined;
-  stageData?: StageData | undefined;
-  sparkPlanGraph?: SparkPlanGraph | undefined;
-  /** Native Build Info */
-  nativeBuildInfoUiData?: NativeBuildInfoUiData | undefined;
-  resourceProfileInfo?: ResourceProfileInfo | undefined;
-  taskData?: TaskData | undefined;
-  rddStorageInfo?: RddStorageInfo | undefined;
-  executorStageSummary?: ExecutorStageSummary | undefined;
-  poolData?: PoolData | undefined;
-  rddOperationGraph?: RddOperationGraph | undefined;
-  streamBlockData?: StreamBlockData | undefined;
-  sqlExecutionUiData?: SqlExecutionUiData | undefined;
-  streamingQueryData?: StreamingQueryData | undefined;
-  processSummary?: ProcessSummary | undefined;
   /** Native SQL Execution Info */
   nativeSqlExecutionUiData?: NativeSqlExecutionUiData | undefined;
   speculationStageSummary?: SpeculationStageSummary | undefined;
-  executorSummary?: ExecutorSummary | undefined;
   streamingQueryProgress?: StreamingQueryProgress | undefined;
+  appSummary?: AppSummary | undefined;
+  rddStorageInfo?: RddStorageInfo | undefined;
+  /** Spark Connect Session Info */
+  sparkConnectSessionInfo?: SparkConnectSessionInfo | undefined;
+  sparkPlanGraph?: SparkPlanGraph | undefined;
+  executorStageSummary?: ExecutorStageSummary | undefined;
+  poolData?: PoolData | undefined;
+  /** VM Timestamp associated with the data object. */
+  eventTimestamp?: string | undefined;
+  rddOperationGraph?: RddOperationGraph | undefined;
   jobData?: JobData | undefined;
+  executorSummary?: ExecutorSummary | undefined;
+  stageData?: StageData | undefined;
+  streamingQueryData?: StreamingQueryData | undefined;
+  taskData?: TaskData | undefined;
   applicationEnvironmentInfo?: ApplicationEnvironmentInfo | undefined;
+  /** Application Id created by Spark. */
+  applicationId?: string | undefined;
+  /** Spark Connect Execution Info */
+  sparkConnectExecutionInfo?: SparkConnectExecutionInfo | undefined;
+  processSummary?: ProcessSummary | undefined;
+  /** Native Build Info */
+  nativeBuildInfoUiData?: NativeBuildInfoUiData | undefined;
+  resourceProfileInfo?: ResourceProfileInfo | undefined;
+  sqlExecutionUiData?: SqlExecutionUiData | undefined;
+  applicationInfo?: ApplicationInfo | undefined;
+  streamBlockData?: StreamBlockData | undefined;
 }
 export type SparkWrapperObjectList = Array<SparkWrapperObject>;
 /** Write Spark Application data to internal storage systems */
@@ -4220,10 +4220,10 @@ export interface WriteProjectsLocationsBatchesSparkApplicationsRequest extends W
 export interface WriteSparkApplicationContextResponse {}
 /** Write Spark Application data to internal storage systems */
 export interface WriteSessionSparkApplicationContextRequest {
-  /** Required. The batch of spark application context objects sent for ingestion. */
-  sparkWrapperObjects?: SparkWrapperObjectList | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
+  /** Required. The batch of spark application context objects sent for ingestion. */
+  sparkWrapperObjects?: SparkWrapperObjectList | undefined;
 }
 export interface WriteProjectsLocationsSessionsSparkApplicationsRequest extends WriteSessionSparkApplicationContextRequest {
   /** Required. The fully qualified name of the spark application to write data about in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
@@ -4426,8 +4426,8 @@ export const accessNativeSqlQueryProjectsLocationsSessionsSparkApplications: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    512,
-    __c16,
+    544,
+    __c17,
     0,
   ) as any as S.Schema<AccessNativeSqlQueryProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AccessSessionSparkApplicationNativeSqlQueryResponse>,
@@ -6204,7 +6204,7 @@ export const searchExecutorsProjectsLocationsBatchesSparkApplications: API.Pagin
     __c185,
     0,
   ) as any as S.Schema<SearchExecutorsProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<SearchSparkApplicationExecutorsResponse>,
+  output: __S(5921, __c185, 1) as any as S.Schema<SearchSparkApplicationExecutorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6231,7 +6231,7 @@ export const searchExecutorsProjectsLocationsSessionsSparkApplications: API.Pagi
     __c190,
     0,
   ) as any as S.Schema<SearchExecutorsProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<SearchSessionSparkApplicationExecutorsResponse>,
+  output: __S(6081, __c190, 1) as any as S.Schema<SearchSessionSparkApplicationExecutorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6320,7 +6320,7 @@ export const searchJobsProjectsLocationsBatchesSparkApplications: API.PaginatedO
     __c194,
     0,
   ) as any as S.Schema<SearchJobsProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<SearchSparkApplicationJobsResponse>,
+  output: __S(6209, __c194, 1) as any as S.Schema<SearchSparkApplicationJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6347,7 +6347,7 @@ export const searchJobsProjectsLocationsSessionsSparkApplications: API.Paginated
     __c196,
     0,
   ) as any as S.Schema<SearchJobsProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<SearchSessionSparkApplicationJobsResponse>,
+  output: __S(6273, __c196, 1) as any as S.Schema<SearchSessionSparkApplicationJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6374,7 +6374,7 @@ export const searchNativeSqlQueriesProjectsLocationsBatchesSparkApplications: AP
     __c197,
     0,
   ) as any as S.Schema<SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6337, __c198, 1) as any as S.Schema<SearchSparkApplicationNativeSqlQueriesResponse>,
+  output: __S(6305, __c197, 1) as any as S.Schema<SearchSparkApplicationNativeSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6402,8 +6402,8 @@ export const searchNativeSqlQueriesProjectsLocationsSessionsSparkApplications: A
     0,
   ) as any as S.Schema<SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    6337,
-    __c198,
+    6369,
+    __c199,
     1,
   ) as any as S.Schema<SearchSessionSparkApplicationNativeSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
@@ -6432,7 +6432,7 @@ export const searchProjectsLocationsBatchesSparkApplications: API.PaginatedOpera
     __c200,
     0,
   ) as any as S.Schema<SearchProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6401, __c200, 1) as any as S.Schema<SearchSparkApplicationsResponse>,
+  output: __S(6434, __c201, 2) as any as S.Schema<SearchSparkApplicationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6459,7 +6459,7 @@ export const searchProjectsLocationsSessionsSparkApplications: API.PaginatedOper
     __c202,
     0,
   ) as any as S.Schema<SearchProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(6465, __c202, 1) as any as S.Schema<SearchSessionSparkApplicationsResponse>,
+  output: __S(6434, __c201, 2) as any as S.Schema<SearchSessionSparkApplicationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6486,7 +6486,7 @@ export const searchSqlQueriesProjectsLocationsBatchesSparkApplications: API.Pagi
     __c203,
     0,
   ) as any as S.Schema<SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6497, __c203, 1) as any as S.Schema<SearchSparkApplicationSqlQueriesResponse>,
+  output: __S(6529, __c204, 1) as any as S.Schema<SearchSparkApplicationSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6513,7 +6513,7 @@ export const searchSqlQueriesProjectsLocationsSessionsSparkApplications: API.Pag
     __c3,
     0,
   ) as any as S.Schema<SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<SearchSessionSparkApplicationSqlQueriesResponse>,
+  output: __S(6529, __c204, 1) as any as S.Schema<SearchSessionSparkApplicationSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6594,7 +6594,7 @@ export const searchStageAttemptTasksProjectsLocationsBatchesSparkApplications: A
     __c7,
     0,
   ) as any as S.Schema<SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<SearchSparkApplicationStageAttemptTasksResponse>,
+  output: __S(257, __c8, 1) as any as S.Schema<SearchSparkApplicationStageAttemptTasksResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6622,8 +6622,8 @@ export const searchStageAttemptTasksProjectsLocationsSessionsSparkApplications: 
     0,
   ) as any as S.Schema<SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    289,
-    __c9,
+    257,
+    __c8,
     1,
   ) as any as S.Schema<SearchSessionSparkApplicationStageAttemptTasksResponse>,
   errors: [NotFound, Forbidden],
@@ -6652,7 +6652,7 @@ export const searchStagesProjectsLocationsBatchesSparkApplications: API.Paginate
     __c10,
     0,
   ) as any as S.Schema<SearchStagesProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<SearchSparkApplicationStagesResponse>,
+  output: __S(352, __c11, 0) as any as S.Schema<SearchSparkApplicationStagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6675,11 +6675,11 @@ export const searchStagesProjectsLocationsSessionsSparkApplications: API.Paginat
   SearchSessionSparkApplicationStagesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    352,
-    __c11,
+    384,
+    __c12,
     0,
   ) as any as S.Schema<SearchStagesProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<SearchSessionSparkApplicationStagesResponse>,
+  output: __S(352, __c11, 0) as any as S.Schema<SearchSessionSparkApplicationStagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6703,8 +6703,8 @@ export const setIamPolicyProjectsLocationsAutoscalingPolicies: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c12,
+    416,
+    __c13,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsAutoscalingPoliciesRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
@@ -6730,8 +6730,8 @@ export const setIamPolicyProjectsLocationsWorkflowTemplates: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    448,
-    __c14,
+    480,
+    __c15,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsWorkflowTemplatesRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
@@ -6757,8 +6757,8 @@ export const setIamPolicyProjectsRegionsAutoscalingPolicies: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    480,
-    __c15,
+    512,
+    __c16,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsRegionsAutoscalingPoliciesRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
@@ -6783,7 +6783,7 @@ export const setIamPolicyProjectsRegionsClusters: API.OperationMethod<
   SetIamPolicyProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<SetIamPolicyProjectsRegionsClustersRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<SetIamPolicyProjectsRegionsClustersRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6806,7 +6806,7 @@ export const setIamPolicyProjectsRegionsJobs: API.OperationMethod<
   SetIamPolicyProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<SetIamPolicyProjectsRegionsJobsRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<SetIamPolicyProjectsRegionsJobsRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6829,7 +6829,7 @@ export const setIamPolicyProjectsRegionsOperations: API.OperationMethod<
   SetIamPolicyProjectsRegionsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<SetIamPolicyProjectsRegionsOperationsRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<SetIamPolicyProjectsRegionsOperationsRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6852,7 +6852,7 @@ export const setIamPolicyProjectsRegionsWorkflowTemplates: API.OperationMethod<
   SetIamPolicyProjectsRegionsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<SetIamPolicyProjectsRegionsWorkflowTemplatesRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<SetIamPolicyProjectsRegionsWorkflowTemplatesRequest>,
   output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6875,7 +6875,7 @@ export const startProjectsRegionsClusters: API.OperationMethod<
   StartProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<StartProjectsRegionsClustersRequest>,
+  input: __S(705, __c22, 1) as any as S.Schema<StartProjectsRegionsClustersRequest>,
   output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6898,7 +6898,7 @@ export const stopProjectsRegionsClusters: API.OperationMethod<
   StopProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<StopProjectsRegionsClustersRequest>,
+  input: __S(737, __c23, 1) as any as S.Schema<StopProjectsRegionsClustersRequest>,
   output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7468,9 +7468,9 @@ export const writeProjectsLocationsBatchesSparkApplications: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1825,
+    1824,
     __c57,
-    1,
+    0,
   ) as any as S.Schema<WriteProjectsLocationsBatchesSparkApplicationsRequest>,
   output: __S(2688, __c84, 0) as any as S.Schema<WriteSparkApplicationContextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7495,9 +7495,9 @@ export const writeProjectsLocationsSessionsSparkApplications: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1889,
+    1888,
     __c59,
-    1,
+    0,
   ) as any as S.Schema<WriteProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(2688, __c84, 0) as any as S.Schema<WriteSessionSparkApplicationContextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7514,8 +7514,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executionId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7544,8 +7544,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fallbackReason: S.optional(S.String),
           fallbackNode: S.optional(S.String),
+          fallbackReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "FallbackReason" });
     case 1:
@@ -7553,12 +7553,12 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
+          fallbackDescription: S.optional(S.String),
           numFallbackNodes: S.optional(S.Number),
           fallbackNodeToReason: S.optional(__S(65, __c2, 1)),
-          executionId: S.optional(S.String),
-          fallbackDescription: S.optional(S.String),
           numNativeNodes: S.optional(S.Number),
-          description: S.optional(S.String),
+          executionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "NativeSqlExecutionUiData" });
   }
@@ -7570,11 +7570,11 @@ function __c3(j: number): any {
         S.Struct({
           operationIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           details: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           planDescription: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7585,13 +7585,6 @@ function __c3(j: number): any {
       ).annotate({
         identifier: "SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          sparkApplicationSqlQueries: S.optional(__S(6528, __c204, 0)),
-        }),
-      ).annotate({ identifier: "SearchSessionSparkApplicationSqlQueriesResponse" });
   }
 }
 function __c4(j: number): any {
@@ -7599,12 +7592,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          stageId: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7618,8 +7611,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationStageAttempts: S.optional(__S(160, __c5, 0)),
           nextPageToken: S.optional(S.String),
+          sparkApplicationStageAttempts: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "SearchSparkApplicationStageAttemptsResponse" });
   }
@@ -7636,11 +7629,11 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          parent: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           stageId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7654,8 +7647,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           sparkApplicationStageAttempts: S.optional(__S(160, __c5, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSessionSparkApplicationStageAttemptsResponse" });
   }
@@ -7665,14 +7658,14 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           taskStatus: S.optional(S.String.pipe(T.Query())),
-          sortRuntime: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           stageId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          sortRuntime: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7683,6 +7676,12 @@ function __c7(j: number): any {
       ).annotate({
         identifier: "SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsRequest",
       });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2312, __c72, 8));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7692,25 +7691,19 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SearchSparkApplicationStageAttemptTasksResponse" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2312, __c72, 8));
-  }
-}
 function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
-          taskStatus: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           stageId: S.optional(S.String.pipe(T.Query())),
+          taskStatus: S.optional(S.String.pipe(T.Query())),
+          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortRuntime: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7721,13 +7714,6 @@ function __c9(j: number): any {
       ).annotate({
         identifier: "SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsRequest",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          sparkApplicationStageAttemptTasks: S.optional(__S(256, __c8, 0)),
-        }),
-      ).annotate({ identifier: "SearchSessionSparkApplicationStageAttemptTasksResponse" });
   }
 }
 function __c10(j: number): any {
@@ -7735,12 +7721,12 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String.pipe(T.Query())),
-          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           stageStatus: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7749,13 +7735,6 @@ function __c10(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchStagesProjectsLocationsBatchesSparkApplicationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          sparkApplicationStages: S.optional(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "SearchSparkApplicationStagesResponse" });
   }
 }
 function __c11(j: number): any {
@@ -7763,13 +7742,24 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          sparkApplicationStages: S.optional(__S(160, __c5, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchSparkApplicationStagesResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           stageStatus: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
-          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7778,21 +7768,14 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchStagesProjectsLocationsSessionsSparkApplicationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sparkApplicationStages: S.optional(__S(160, __c5, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchSessionSparkApplicationStagesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7806,7 +7789,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7816,12 +7799,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7835,12 +7818,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7854,14 +7837,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           executionId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7874,12 +7857,12 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7893,12 +7876,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsRegionsClustersRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7912,12 +7895,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsRegionsJobsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7931,12 +7914,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsRegionsOperationsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(416, __c13, 0),
+          __S(448, __c14, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7950,16 +7933,23 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterUuid: S.optional(S.String),
+          requestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartClusterRequest" });
+    case 1:
       return S.suspend(() =>
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            clusterName: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
-            clusterName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7971,23 +7961,19 @@ function __c21(j: number): any {
       ).annotate({ identifier: "StartProjectsRegionsClustersRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clusterUuid: S.optional(S.String),
-          requestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartClusterRequest" });
-  }
-}
 function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          requestId: S.optional(S.String),
+          clusterUuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StopClusterRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(704, __c22, 0),
+          __S(736, __c23, 0),
           S.Struct({
             projectId: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
@@ -8010,8 +7996,8 @@ function __c24(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
-            projectId: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8028,8 +8014,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
           job: S.optional(__S(2791, __c87, 7)),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubmitJobRequest" });
   }
@@ -8059,8 +8045,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8075,8 +8061,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           activeExecutorSummary: S.optional(__S(896, __c28, 0)),
-          totalExecutorSummary: S.optional(__S(896, __c28, 0)),
           deadExecutorSummary: S.optional(__S(896, __c28, 0)),
+          totalExecutorSummary: S.optional(__S(896, __c28, 0)),
           applicationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SummarizeSparkApplicationExecutorsResponse" });
@@ -8087,23 +8073,23 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          activeTasks: S.optional(S.Number),
-          totalTasks: S.optional(S.Number),
-          diskUsed: S.optional(S.String),
           rddBlocks: S.optional(S.Number),
-          totalGcTimeMillis: S.optional(S.String),
-          totalDurationMillis: S.optional(S.String),
-          totalCores: S.optional(S.Number),
-          memoryUsed: S.optional(S.String),
-          completedTasks: S.optional(S.Number),
-          count: S.optional(S.Number),
-          memoryMetrics: S.optional(__S(5984, __c187, 0)),
-          maxMemory: S.optional(S.String),
-          totalShuffleWrite: S.optional(S.String),
-          failedTasks: S.optional(S.Number),
           totalInputBytes: S.optional(S.String),
-          isExcluded: S.optional(S.Number),
+          maxMemory: S.optional(S.String),
           totalShuffleRead: S.optional(S.String),
+          totalCores: S.optional(S.Number),
+          totalDurationMillis: S.optional(S.String),
+          totalTasks: S.optional(S.Number),
+          memoryMetrics: S.optional(__S(5984, __c187, 0)),
+          totalGcTimeMillis: S.optional(S.String),
+          diskUsed: S.optional(S.String),
+          failedTasks: S.optional(S.Number),
+          completedTasks: S.optional(S.Number),
+          isExcluded: S.optional(S.Number),
+          activeTasks: S.optional(S.Number),
+          totalShuffleWrite: S.optional(S.String),
+          count: S.optional(S.Number),
+          memoryUsed: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsolidatedExecutorSummary" });
   }
@@ -8113,8 +8099,8 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8128,10 +8114,10 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deadExecutorSummary: S.optional(__S(896, __c28, 0)),
-          totalExecutorSummary: S.optional(__S(896, __c28, 0)),
-          applicationId: S.optional(S.String),
           activeExecutorSummary: S.optional(__S(896, __c28, 0)),
+          deadExecutorSummary: S.optional(__S(896, __c28, 0)),
+          applicationId: S.optional(S.String),
+          totalExecutorSummary: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "SummarizeSessionSparkApplicationExecutorsResponse" });
   }
@@ -8168,15 +8154,15 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          eventLogPath: S.optional(S.String),
-          completed: S.optional(S.Boolean),
-          durationMillis: S.optional(S.String),
-          lastUpdated: S.optional(S.String),
           startTime: S.optional(S.String),
-          appSparkVersion: S.optional(S.String),
+          lastUpdated: S.optional(S.String),
+          eventLogPath: S.optional(S.String),
           attemptId: S.optional(S.String),
           sparkUser: S.optional(S.String),
+          endTime: S.optional(S.String),
+          durationMillis: S.optional(S.String),
+          appSparkVersion: S.optional(S.String),
+          completed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ApplicationAttemptInfo" });
     case 1:
@@ -8190,13 +8176,13 @@ function __c33(j: number): any {
         S.Struct({
           quantileDataStatus: S.optional(S.String),
           applicationContextIngestionStatus: S.optional(S.String),
-          coresPerExecutor: S.optional(S.Number),
-          attempts: S.optional(__S(1025, __c32, 1)),
-          applicationId: S.optional(S.String),
-          coresGranted: S.optional(S.Number),
-          memoryPerExecutorMb: S.optional(S.Number),
-          name: S.optional(S.String),
           maxCores: S.optional(S.Number),
+          attempts: S.optional(__S(1025, __c32, 1)),
+          memoryPerExecutorMb: S.optional(S.Number),
+          coresGranted: S.optional(S.Number),
+          applicationId: S.optional(S.String),
+          coresPerExecutor: S.optional(S.Number),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationInfo" });
   }
@@ -8224,11 +8210,11 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           failedJobs: S.optional(S.Number),
+          attempts: S.optional(__S(1025, __c32, 1)),
           applicationId: S.optional(S.String),
           schedulingMode: S.optional(S.String),
-          activeJobs: S.optional(S.Number),
           completedJobs: S.optional(S.Number),
-          attempts: S.optional(__S(1025, __c32, 1)),
+          activeJobs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "JobsSummary" });
     case 1:
@@ -8244,9 +8230,9 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
           jobIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8263,8 +8249,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stageId: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          parent: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8283,15 +8269,15 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          numRunningTasks: S.optional(S.Number),
-          stageId: S.optional(S.String),
-          numPendingTasks: S.optional(S.Number),
-          numSuccessTasks: S.optional(S.Number),
           numTasks: S.optional(S.Number),
-          stageAttemptId: S.optional(S.Number),
-          numFailedTasks: S.optional(S.Number),
+          stageId: S.optional(S.String),
           numKilledTasks: S.optional(S.Number),
+          numRunningTasks: S.optional(S.Number),
+          numSuccessTasks: S.optional(S.Number),
+          numFailedTasks: S.optional(S.Number),
+          numPendingTasks: S.optional(S.Number),
           applicationId: S.optional(S.String),
+          stageAttemptId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StageAttemptTasksSummary" });
     case 1:
@@ -8307,10 +8293,10 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String.pipe(T.Query())),
-          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8345,12 +8331,12 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          numPendingStages: S.optional(S.Number),
           numActiveStages: S.optional(S.Number),
-          numFailedStages: S.optional(S.Number),
           numCompletedStages: S.optional(S.Number),
-          applicationId: S.optional(S.String),
+          numFailedStages: S.optional(S.Number),
           numSkippedStages: S.optional(S.Number),
+          applicationId: S.optional(S.String),
+          numPendingStages: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StagesSummary" });
     case 1:
@@ -8366,8 +8352,8 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8630,15 +8616,8 @@ function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          parent: S.optional(S.String),
-          sparkWrapperObjects: S.optional(__S(1875, __c58, 19)),
-        }),
-      ).annotate({ identifier: "WriteSparkApplicationContextRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(1824, __c57, 0),
+          __S(1876, __c58, 20),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -8657,230 +8636,230 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sqlExecIds: S.optional(__S(4672, __c146, 0)),
-          jobIds: S.optional(__S(4672, __c146, 0)),
-          jobTag: S.optional(S.String),
-          statement: S.optional(S.String),
-          userId: S.optional(S.String),
-          detail: S.optional(S.String),
-          sessionId: S.optional(S.String),
-          finishTimestamp: S.optional(S.String),
-          sparkSessionTags: S.optional(__S(4672, __c146, 0)),
-          startTimestamp: S.optional(S.String),
-          closeTimestamp: S.optional(S.String),
-          state: S.optional(S.String),
-          operationId: S.optional(S.String),
+          numRowsUpdated: S.optional(S.String),
+          commitTimeMs: S.optional(S.String),
+          operatorName: S.optional(S.String),
+          allUpdatesTimeMs: S.optional(S.String),
+          numShufflePartitions: S.optional(S.String),
+          allRemovalsTimeMs: S.optional(S.String),
+          numRowsDroppedByWatermark: S.optional(S.String),
+          memoryUsedBytes: S.optional(S.String),
+          numStateStoreInstances: S.optional(S.String),
+          numRowsTotal: S.optional(S.String),
+          numRowsRemoved: S.optional(S.String),
+          customMetrics: S.optional(__S(3840, __c120, 0)),
         }),
-      ).annotate({ identifier: "SparkConnectExecutionInfo" });
+      ).annotate({ identifier: "StateOperatorProgress" });
     case 1:
+      return S.Array(__S(1856, __c58, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          totalExecution: S.optional(S.String),
-          sessionId: S.optional(S.String),
-          startTimestamp: S.optional(S.String),
-          userId: S.optional(S.String),
-          finishTimestamp: S.optional(S.String),
+          metrics: S.optional(__S(3840, __c120, 0)),
+          description: S.optional(S.String),
+          numOutputRows: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SparkConnectSessionInfo" });
-    case 2:
+      ).annotate({ identifier: "SinkProgress" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          inputRowsPerSecond: S.optional(S.Number),
+          metrics: S.optional(__S(3840, __c120, 0)),
+          numInputRows: S.optional(S.String),
+          endOffset: S.optional(S.String),
+          processedRowsPerSecond: S.optional(S.Number),
+          startOffset: S.optional(S.String),
+          latestOffset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SourceProgress" });
+    case 4:
+      return S.Array(__S(1859, __c58, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.optional(S.String),
+          stateOperators: S.optional(__S(1857, __c58, 1)),
+          streamingQueryProgressId: S.optional(S.String),
+          observedMetrics: S.optional(__S(3840, __c120, 0)),
+          name: S.optional(S.String),
+          eventTime: S.optional(__S(3840, __c120, 0)),
+          runId: S.optional(S.String),
+          sink: S.optional(__S(1858, __c58, 2)),
+          sources: S.optional(__S(1860, __c58, 4)),
+          batchDuration: S.optional(S.String),
+          durationMillis: S.optional(__S(3840, __c120, 0)),
+          batchId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamingQueryProgress" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           numCompletedJobs: S.optional(S.Number),
           numCompletedStages: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AppSummary" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          memoryUsed: S.optional(S.String),
-          executors: S.optional(__S(4672, __c146, 0)),
-          diskUsed: S.optional(S.String),
-          storageLevel: S.optional(S.String),
-          blockName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RddPartitionInfo" });
-    case 4:
-      return S.Array(__S(1859, __c58, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          onHeapMemoryRemaining: S.optional(S.String),
-          memoryRemaining: S.optional(S.String),
-          address: S.optional(S.String),
-          onHeapMemoryUsed: S.optional(S.String),
-          memoryUsed: S.optional(S.String),
-          diskUsed: S.optional(S.String),
-          offHeapMemoryUsed: S.optional(S.String),
-          offHeapMemoryRemaining: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RddDataDistribution" });
-    case 6:
-      return S.Array(__S(1861, __c58, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          partitions: S.optional(__S(1860, __c58, 4)),
-          dataDistribution: S.optional(__S(1862, __c58, 6)),
-          name: S.optional(S.String),
-          diskUsed: S.optional(S.String),
-          numPartitions: S.optional(S.Number),
-          rddStorageId: S.optional(S.Number),
-          numCachedPartitions: S.optional(S.Number),
+          executors: S.optional(__S(4672, __c146, 0)),
           storageLevel: S.optional(S.String),
           memoryUsed: S.optional(S.String),
+          blockName: S.optional(S.String),
+          diskUsed: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RddStorageInfo" });
+      ).annotate({ identifier: "RddPartitionInfo" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          stageIds: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "PoolData" });
+      return S.Array(__S(1863, __c58, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          executorId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          useDisk: S.optional(S.Boolean),
-          hostPort: S.optional(S.String),
-          deserialized: S.optional(S.Boolean),
-          memSize: S.optional(S.String),
-          useMemory: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          storageLevel: S.optional(S.String),
+          address: S.optional(S.String),
+          offHeapMemoryUsed: S.optional(S.String),
+          diskUsed: S.optional(S.String),
+          memoryUsed: S.optional(S.String),
+          memoryRemaining: S.optional(S.String),
+          offHeapMemoryRemaining: S.optional(S.String),
+          onHeapMemoryRemaining: S.optional(S.String),
+          onHeapMemoryUsed: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StreamBlockData" });
+      ).annotate({ identifier: "RddDataDistribution" });
     case 10:
+      return S.Array(__S(1865, __c58, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          streamingQueryId: S.optional(S.String),
+          numCachedPartitions: S.optional(S.Number),
           name: S.optional(S.String),
-          isActive: S.optional(S.Boolean),
+          diskUsed: S.optional(S.String),
+          memoryUsed: S.optional(S.String),
+          partitions: S.optional(__S(1864, __c58, 8)),
+          rddStorageId: S.optional(S.Number),
+          numPartitions: S.optional(S.Number),
+          dataDistribution: S.optional(__S(1866, __c58, 10)),
+          storageLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RddStorageInfo" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          totalExecution: S.optional(S.String),
           startTimestamp: S.optional(S.String),
+          finishTimestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SparkConnectSessionInfo" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          stageIds: S.optional(__S(4672, __c146, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PoolData" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           endTimestamp: S.optional(S.String),
+          name: S.optional(S.String),
+          startTimestamp: S.optional(S.String),
+          isActive: S.optional(S.Boolean),
+          streamingQueryId: S.optional(S.String),
           runId: S.optional(S.String),
           exception: S.optional(S.String),
         }),
       ).annotate({ identifier: "StreamingQueryData" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          addTime: S.optional(S.String),
-          removeTime: S.optional(S.String),
-          hostPort: S.optional(S.String),
-          isActive: S.optional(S.Boolean),
-          processId: S.optional(S.String),
-          totalCores: S.optional(S.Number),
-          processLogs: S.optional(__S(3840, __c120, 0)),
-        }),
-      ).annotate({ identifier: "ProcessSummary" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          numStateStoreInstances: S.optional(S.String),
-          numRowsDroppedByWatermark: S.optional(S.String),
-          allRemovalsTimeMs: S.optional(S.String),
-          operatorName: S.optional(S.String),
-          customMetrics: S.optional(__S(3840, __c120, 0)),
-          numRowsTotal: S.optional(S.String),
-          numRowsUpdated: S.optional(S.String),
-          memoryUsedBytes: S.optional(S.String),
-          numRowsRemoved: S.optional(S.String),
-          numShufflePartitions: S.optional(S.String),
-          allUpdatesTimeMs: S.optional(S.String),
-          commitTimeMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StateOperatorProgress" });
-    case 13:
-      return S.Array(__S(1868, __c58, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: S.optional(__S(3840, __c120, 0)),
-          latestOffset: S.optional(S.String),
-          numInputRows: S.optional(S.String),
-          description: S.optional(S.String),
-          endOffset: S.optional(S.String),
-          inputRowsPerSecond: S.optional(S.Number),
-          startOffset: S.optional(S.String),
-          processedRowsPerSecond: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SourceProgress" });
     case 15:
-      return S.Array(__S(1870, __c58, 14));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          jobTag: S.optional(S.String),
+          detail: S.optional(S.String),
+          jobIds: S.optional(__S(4672, __c146, 0)),
+          statement: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          closeTimestamp: S.optional(S.String),
+          sqlExecIds: S.optional(__S(4672, __c146, 0)),
+          operationId: S.optional(S.String),
+          userId: S.optional(S.String),
+          startTimestamp: S.optional(S.String),
+          sparkSessionTags: S.optional(__S(4672, __c146, 0)),
+          finishTimestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SparkConnectExecutionInfo" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          numOutputRows: S.optional(S.String),
-          metrics: S.optional(__S(3840, __c120, 0)),
+          processId: S.optional(S.String),
+          processLogs: S.optional(__S(3840, __c120, 0)),
+          addTime: S.optional(S.String),
+          removeTime: S.optional(S.String),
+          isActive: S.optional(S.Boolean),
+          hostPort: S.optional(S.String),
+          totalCores: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SinkProgress" });
+      ).annotate({ identifier: "ProcessSummary" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          stateOperators: S.optional(__S(1869, __c58, 13)),
-          streamingQueryProgressId: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          eventTime: S.optional(__S(3840, __c120, 0)),
           name: S.optional(S.String),
-          durationMillis: S.optional(__S(3840, __c120, 0)),
-          sources: S.optional(__S(1871, __c58, 15)),
-          observedMetrics: S.optional(__S(3840, __c120, 0)),
-          sink: S.optional(__S(1872, __c58, 16)),
-          runId: S.optional(S.String),
-          batchId: S.optional(S.String),
-          batchDuration: S.optional(S.String),
+          executorId: S.optional(S.String),
+          memSize: S.optional(S.String),
+          useMemory: S.optional(S.Boolean),
+          hostPort: S.optional(S.String),
+          deserialized: S.optional(S.Boolean),
+          storageLevel: S.optional(S.String),
+          useDisk: S.optional(S.Boolean),
+          diskSize: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StreamingQueryProgress" });
+      ).annotate({ identifier: "StreamBlockData" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          applicationInfo: S.optional(__S(1056, __c33, 0)),
-          sparkConnectExecutionInfo: S.optional(__S(1856, __c58, 0)),
-          applicationId: S.optional(S.String),
-          sparkConnectSessionInfo: S.optional(__S(1857, __c58, 1)),
-          appSummary: S.optional(__S(1858, __c58, 2)),
-          eventTimestamp: S.optional(S.String),
-          stageData: S.optional(__S(2354, __c73, 18)),
+          nativeSqlExecutionUiData: S.optional(__S(66, __c2, 2)),
+          speculationStageSummary: S.optional(__S(2352, __c73, 16)),
+          streamingQueryProgress: S.optional(__S(1861, __c58, 5)),
+          appSummary: S.optional(__S(1862, __c58, 6)),
+          rddStorageInfo: S.optional(__S(1867, __c58, 11)),
+          sparkConnectSessionInfo: S.optional(__S(1868, __c58, 12)),
           sparkPlanGraph: S.optional(__S(1990, __c62, 6)),
+          executorStageSummary: S.optional(__S(2400, __c75, 0)),
+          poolData: S.optional(__S(1869, __c58, 13)),
+          eventTimestamp: S.optional(S.String),
+          rddOperationGraph: S.optional(__S(2534, __c79, 6)),
+          jobData: S.optional(__S(4736, __c148, 0)),
+          executorSummary: S.optional(__S(6018, __c188, 2)),
+          stageData: S.optional(__S(2354, __c73, 18)),
+          streamingQueryData: S.optional(__S(1870, __c58, 14)),
+          taskData: S.optional(__S(2312, __c72, 8)),
+          applicationEnvironmentInfo: S.optional(__S(3815, __c119, 7)),
+          applicationId: S.optional(S.String),
+          sparkConnectExecutionInfo: S.optional(__S(1871, __c58, 15)),
+          processSummary: S.optional(__S(1872, __c58, 16)),
           nativeBuildInfoUiData: S.optional(__S(5602, __c175, 2)),
           resourceProfileInfo: S.optional(__S(3813, __c119, 5)),
-          taskData: S.optional(__S(2312, __c72, 8)),
-          rddStorageInfo: S.optional(__S(1863, __c58, 7)),
-          executorStageSummary: S.optional(__S(2400, __c75, 0)),
-          poolData: S.optional(__S(1864, __c58, 8)),
-          rddOperationGraph: S.optional(__S(2534, __c79, 6)),
-          streamBlockData: S.optional(__S(1865, __c58, 9)),
           sqlExecutionUiData: S.optional(__S(2176, __c68, 0)),
-          streamingQueryData: S.optional(__S(1866, __c58, 10)),
-          processSummary: S.optional(__S(1867, __c58, 11)),
-          nativeSqlExecutionUiData: S.optional(__S(66, __c2, 2)),
-          speculationStageSummary: S.optional(__S(2336, __c73, 0)),
-          executorSummary: S.optional(__S(6018, __c188, 2)),
-          streamingQueryProgress: S.optional(__S(1873, __c58, 17)),
-          jobData: S.optional(__S(4736, __c148, 0)),
-          applicationEnvironmentInfo: S.optional(__S(3815, __c119, 7)),
+          applicationInfo: S.optional(__S(1056, __c33, 0)),
+          streamBlockData: S.optional(__S(1873, __c58, 17)),
         }),
       ).annotate({ identifier: "SparkWrapperObject" });
     case 19:
       return S.Array(__S(1874, __c58, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.optional(S.String),
+          sparkWrapperObjects: S.optional(__S(1875, __c58, 19)),
+        }),
+      ).annotate({ identifier: "WriteSparkApplicationContextRequest" });
   }
 }
 function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          sparkWrapperObjects: S.optional(__S(1875, __c58, 19)),
-          parent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WriteSessionSparkApplicationContextRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(1888, __c59, 0),
+          __S(1876, __c58, 20),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -8900,8 +8879,8 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           executionId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8927,22 +8906,22 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sparkPlanGraphClusterId: S.optional(S.String),
+          metrics: S.optional(__S(2017, __c63, 1)),
+          desc: S.optional(S.String),
           metadata: S.optional(__S(3840, __c120, 0)),
           nodes: S.optional(S.suspend(() => __S(1987, __c62, 3))),
-          metrics: S.optional(__S(2017, __c63, 1)),
-          sparkPlanGraphClusterId: S.optional(S.String),
           name: S.optional(S.String),
-          desc: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkPlanGraphCluster" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(3840, __c120, 0)),
           name: S.optional(S.String),
-          desc: S.optional(S.String),
-          sparkPlanGraphNodeId: S.optional(S.String),
           metrics: S.optional(__S(2017, __c63, 1)),
+          metadata: S.optional(__S(3840, __c120, 0)),
+          sparkPlanGraphNodeId: S.optional(S.String),
+          desc: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkPlanGraphNode" });
     case 2:
@@ -8957,8 +8936,8 @@ function __c62(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          toId: S.optional(S.String),
           fromId: S.optional(S.String),
+          toId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkPlanGraphEdge" });
     case 5:
@@ -8978,8 +8957,8 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           accumulatorId: S.optional(S.String),
+          name: S.optional(S.String),
           metricType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlPlanMetric" });
@@ -8992,9 +8971,9 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           executionId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9010,11 +8989,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String.pipe(T.Query())),
           planDescription: S.optional(S.Boolean.pipe(T.Query())),
-          details: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           executionId: S.optional(S.String.pipe(T.Query())),
+          details: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9046,20 +9025,20 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.String),
-          description: S.optional(S.String),
-          physicalPlanDescription: S.optional(S.String),
-          metrics: S.optional(__S(2017, __c63, 1)),
-          metricValues: S.optional(__S(3840, __c120, 0)),
-          executionId: S.optional(S.String),
-          stages: S.optional(__S(4672, __c146, 0)),
-          completionTime: S.optional(S.String),
-          metricValuesIsNull: S.optional(S.Boolean),
-          rootExecutionId: S.optional(S.String),
           submissionTime: S.optional(S.String),
-          jobs: S.optional(__S(2144, __c67, 0)),
-          errorMessage: S.optional(S.String),
+          completionTime: S.optional(S.String),
           modifiedConfigs: S.optional(__S(3840, __c120, 0)),
+          jobs: S.optional(__S(2144, __c67, 0)),
+          metricValues: S.optional(__S(3840, __c120, 0)),
+          details: S.optional(S.String),
+          physicalPlanDescription: S.optional(S.String),
+          metricValuesIsNull: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          stages: S.optional(__S(4672, __c146, 0)),
+          executionId: S.optional(S.String),
+          metrics: S.optional(__S(2017, __c63, 1)),
+          errorMessage: S.optional(S.String),
+          rootExecutionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlExecutionUiData" });
   }
@@ -9069,11 +9048,11 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           executionId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           planDescription: S.optional(S.Boolean.pipe(T.Query())),
+          details: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9089,9 +9068,9 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           stageId: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -9121,107 +9100,107 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          update: S.optional(S.String),
-          name: S.optional(S.String),
-          accumullableInfoId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccumulableInfo" });
-    case 1:
-      return S.Array(__S(2304, __c72, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           bytesWritten: S.optional(S.String),
           recordsWritten: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StageOutputMetrics" });
-    case 3:
+      ).annotate({ identifier: "OutputMetrics" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           bytesRead: S.optional(S.String),
           recordsRead: S.optional(S.String),
         }),
       ).annotate({ identifier: "InputMetrics" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          remoteMergedChunksFetched: S.optional(S.String),
-          localMergedBytesRead: S.optional(S.String),
-          localMergedBlocksFetched: S.optional(S.String),
-          remoteMergedBytesRead: S.optional(S.String),
-          mergedFetchFallbackCount: S.optional(S.String),
-          corruptMergedBlockChunks: S.optional(S.String),
-          localMergedChunksFetched: S.optional(S.String),
-          remoteMergedBlocksFetched: S.optional(S.String),
-          remoteMergedReqsDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ShufflePushReadMetrics" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          shufflePushReadMetrics: S.optional(__S(2308, __c72, 4)),
-          remoteReqsDuration: S.optional(S.String),
-          localBytesRead: S.optional(S.String),
-          remoteBlocksFetched: S.optional(S.String),
-          remoteBytesRead: S.optional(S.String),
-          recordsRead: S.optional(S.String),
-          remoteBytesReadToDisk: S.optional(S.String),
-          fetchWaitTimeMillis: S.optional(S.String),
-          localBlocksFetched: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ShuffleReadMetrics" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          writeTimeNanos: S.optional(S.String),
           recordsWritten: S.optional(S.String),
+          writeTimeNanos: S.optional(S.String),
           bytesWritten: S.optional(S.String),
         }),
       ).annotate({ identifier: "ShuffleWriteMetrics" });
-    case 7:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          outputMetrics: S.optional(__S(2306, __c72, 2)),
-          inputMetrics: S.optional(__S(2307, __c72, 3)),
-          memoryBytesSpilled: S.optional(S.String),
-          resultSize: S.optional(S.String),
-          jvmGcTimeMillis: S.optional(S.String),
-          executorDeserializeTimeMillis: S.optional(S.String),
-          peakExecutionMemoryBytes: S.optional(S.String),
-          executorDeserializeCpuTimeNanos: S.optional(S.String),
-          shuffleReadMetrics: S.optional(__S(2309, __c72, 5)),
+          corruptMergedBlockChunks: S.optional(S.String),
+          remoteMergedBytesRead: S.optional(S.String),
+          remoteMergedReqsDuration: S.optional(S.String),
+          localMergedChunksFetched: S.optional(S.String),
+          remoteMergedChunksFetched: S.optional(S.String),
+          remoteMergedBlocksFetched: S.optional(S.String),
+          localMergedBytesRead: S.optional(S.String),
+          localMergedBlocksFetched: S.optional(S.String),
+          mergedFetchFallbackCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ShufflePushReadMetrics" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          remoteReqsDuration: S.optional(S.String),
+          localBlocksFetched: S.optional(S.String),
+          shufflePushReadMetrics: S.optional(__S(2307, __c72, 3)),
+          fetchWaitTimeMillis: S.optional(S.String),
+          localBytesRead: S.optional(S.String),
+          remoteBytesRead: S.optional(S.String),
+          remoteBytesReadToDisk: S.optional(S.String),
+          remoteBlocksFetched: S.optional(S.String),
+          recordsRead: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ShuffleReadMetrics" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           resultSerializationTimeMillis: S.optional(S.String),
+          executorDeserializeCpuTimeNanos: S.optional(S.String),
           diskBytesSpilled: S.optional(S.String),
+          peakExecutionMemoryBytes: S.optional(S.String),
           executorRunTimeMillis: S.optional(S.String),
-          shuffleWriteMetrics: S.optional(__S(2310, __c72, 6)),
+          jvmGcTimeMillis: S.optional(S.String),
+          resultSize: S.optional(S.String),
+          outputMetrics: S.optional(__S(2304, __c72, 0)),
           executorCpuTimeNanos: S.optional(S.String),
+          executorDeserializeTimeMillis: S.optional(S.String),
+          inputMetrics: S.optional(__S(2305, __c72, 1)),
+          shuffleWriteMetrics: S.optional(__S(2306, __c72, 2)),
+          memoryBytesSpilled: S.optional(S.String),
+          shuffleReadMetrics: S.optional(__S(2308, __c72, 4)),
         }),
       ).annotate({ identifier: "TaskMetrics" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          update: S.optional(S.String),
+          value: S.optional(S.String),
+          accumullableInfoId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccumulableInfo" });
+    case 7:
+      return S.Array(__S(2310, __c72, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
-          accumulatorUpdates: S.optional(__S(2305, __c72, 1)),
-          resultFetchStart: S.optional(S.String),
-          speculative: S.optional(S.Boolean),
-          taskLocality: S.optional(S.String),
-          taskId: S.optional(S.String),
-          schedulerDelayMillis: S.optional(S.String),
-          launchTime: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          stageId: S.optional(S.String),
-          executorId: S.optional(S.String),
-          host: S.optional(S.String),
-          index: S.optional(S.Number),
-          executorLogs: S.optional(__S(3840, __c120, 0)),
-          partitionId: S.optional(S.Number),
-          gettingResultTimeMillis: S.optional(S.String),
-          hasMetrics: S.optional(S.Boolean),
-          taskMetrics: S.optional(__S(2311, __c72, 7)),
           durationMillis: S.optional(S.String),
-          stageAttemptId: S.optional(S.Number),
+          executorLogs: S.optional(__S(3840, __c120, 0)),
+          taskId: S.optional(S.String),
+          partitionId: S.optional(S.Number),
+          executorId: S.optional(S.String),
+          taskLocality: S.optional(S.String),
+          host: S.optional(S.String),
+          taskMetrics: S.optional(__S(2309, __c72, 5)),
+          resultFetchStart: S.optional(S.String),
           attempt: S.optional(S.Number),
+          hasMetrics: S.optional(S.Boolean),
+          stageId: S.optional(S.String),
+          gettingResultTimeMillis: S.optional(S.String),
+          launchTime: S.optional(S.String),
+          speculative: S.optional(S.Boolean),
+          stageAttemptId: S.optional(S.Number),
+          status: S.optional(S.String),
+          index: S.optional(S.Number),
+          schedulerDelayMillis: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          accumulatorUpdates: S.optional(__S(2311, __c72, 7)),
         }),
       ).annotate({ identifier: "TaskData" });
   }
@@ -9229,235 +9208,235 @@ function __c72(j: number): any {
 function __c73(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          numTasks: S.optional(S.Number),
-          numFailedTasks: S.optional(S.Number),
-          numKilledTasks: S.optional(S.Number),
-          numActiveTasks: S.optional(S.Number),
-          stageId: S.optional(S.String),
-          stageAttemptId: S.optional(S.Number),
-          numCompletedTasks: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SpeculationStageSummary" });
+      return S.Array(__S(2368, __c74, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          executorMetrics: S.optional(__S(2336, __c73, 0)),
+          quantiles: S.optional(__S(4704, __c147, 0)),
+        }),
+      ).annotate({ identifier: "ExecutorPeakMetricsDistributions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          shuffleReadRecords: S.optional(__S(4704, __c147, 0)),
+          shuffleWrite: S.optional(__S(4704, __c147, 0)),
+          diskBytesSpilled: S.optional(__S(4704, __c147, 0)),
+          inputBytes: S.optional(__S(4704, __c147, 0)),
+          killedTasks: S.optional(__S(4704, __c147, 0)),
+          succeededTasks: S.optional(__S(4704, __c147, 0)),
+          shuffleWriteRecords: S.optional(__S(4704, __c147, 0)),
+          outputRecords: S.optional(__S(4704, __c147, 0)),
+          memoryBytesSpilled: S.optional(__S(4704, __c147, 0)),
+          outputBytes: S.optional(__S(4704, __c147, 0)),
+          quantiles: S.optional(__S(4704, __c147, 0)),
+          failedTasks: S.optional(__S(4704, __c147, 0)),
+          peakMemoryMetrics: S.optional(__S(2337, __c73, 1)),
+          shuffleRead: S.optional(__S(4704, __c147, 0)),
+          taskTimeMillis: S.optional(__S(4704, __c147, 0)),
+          inputRecords: S.optional(__S(4704, __c147, 0)),
+        }),
+      ).annotate({ identifier: "ExecutorMetricsDistributions" });
+    case 3:
+      return S.Record(S.String, __S(2312, __c72, 8));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           bytesWritten: S.optional(S.String),
-          writeTimeNanos: S.optional(S.String),
           recordsWritten: S.optional(S.String),
+          writeTimeNanos: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageShuffleWriteMetrics" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           recordsRead: S.optional(S.String),
           bytesRead: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageInputMetrics" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          remoteMergedReqsDuration: S.optional(S.String),
           corruptMergedBlockChunks: S.optional(S.String),
+          remoteMergedReqsDuration: S.optional(S.String),
           localMergedChunksFetched: S.optional(S.String),
+          remoteMergedChunksFetched: S.optional(S.String),
           localMergedBytesRead: S.optional(S.String),
           remoteMergedBlocksFetched: S.optional(S.String),
-          remoteMergedBytesRead: S.optional(S.String),
           localMergedBlocksFetched: S.optional(S.String),
-          remoteMergedChunksFetched: S.optional(S.String),
+          remoteMergedBytesRead: S.optional(S.String),
           mergedFetchFallbackCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageShufflePushReadMetrics" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          remoteBlocksFetched: S.optional(S.String),
-          recordsRead: S.optional(S.String),
-          stageShufflePushReadMetrics: S.optional(__S(2339, __c73, 3)),
           remoteBytesReadToDisk: S.optional(S.String),
+          fetchWaitTimeMillis: S.optional(S.String),
+          localBytesRead: S.optional(S.String),
+          remoteBytesRead: S.optional(S.String),
+          recordsRead: S.optional(S.String),
+          stageShufflePushReadMetrics: S.optional(__S(2342, __c73, 6)),
+          remoteBlocksFetched: S.optional(S.String),
+          bytesRead: S.optional(S.String),
           localBlocksFetched: S.optional(S.String),
           remoteReqsDuration: S.optional(S.String),
-          remoteBytesRead: S.optional(S.String),
-          fetchWaitTimeMillis: S.optional(S.String),
-          bytesRead: S.optional(S.String),
-          localBytesRead: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageShuffleReadMetrics" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          stageOutputMetrics: S.optional(__S(2306, __c72, 2)),
-          memoryBytesSpilled: S.optional(S.String),
-          resultSize: S.optional(S.String),
-          stageShuffleWriteMetrics: S.optional(__S(2337, __c73, 1)),
-          executorRunTimeMillis: S.optional(S.String),
-          stageInputMetrics: S.optional(__S(2338, __c73, 2)),
-          diskBytesSpilled: S.optional(S.String),
-          peakExecutionMemoryBytes: S.optional(S.String),
-          executorCpuTimeNanos: S.optional(S.String),
-          executorDeserializeTimeMillis: S.optional(S.String),
-          jvmGcTimeMillis: S.optional(S.String),
-          stageShuffleReadMetrics: S.optional(__S(2340, __c73, 4)),
-          resultSerializationTimeMillis: S.optional(S.String),
-          executorDeserializeCpuTimeNanos: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StageMetrics" });
-    case 6:
-      return S.Record(S.String, __S(2400, __c75, 0));
-    case 7:
-      return S.Array(__S(2368, __c74, 0));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          executorMetrics: S.optional(__S(2343, __c73, 7)),
-          quantiles: S.optional(__S(4705, __c147, 1)),
+          executorRunTimeMillis: S.optional(S.String),
+          stageOutputMetrics: S.optional(__S(2304, __c72, 0)),
+          resultSerializationTimeMillis: S.optional(S.String),
+          resultSize: S.optional(S.String),
+          stageShuffleWriteMetrics: S.optional(__S(2340, __c73, 4)),
+          executorDeserializeCpuTimeNanos: S.optional(S.String),
+          executorCpuTimeNanos: S.optional(S.String),
+          executorDeserializeTimeMillis: S.optional(S.String),
+          peakExecutionMemoryBytes: S.optional(S.String),
+          memoryBytesSpilled: S.optional(S.String),
+          diskBytesSpilled: S.optional(S.String),
+          stageInputMetrics: S.optional(__S(2341, __c73, 5)),
+          stageShuffleReadMetrics: S.optional(__S(2343, __c73, 7)),
+          jvmGcTimeMillis: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExecutorPeakMetricsDistributions" });
+      ).annotate({ identifier: "StageMetrics" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          failedTasks: S.optional(__S(4705, __c147, 1)),
-          quantiles: S.optional(__S(4705, __c147, 1)),
-          outputRecords: S.optional(__S(4705, __c147, 1)),
-          inputBytes: S.optional(__S(4705, __c147, 1)),
-          outputBytes: S.optional(__S(4705, __c147, 1)),
-          diskBytesSpilled: S.optional(__S(4705, __c147, 1)),
-          succeededTasks: S.optional(__S(4705, __c147, 1)),
-          inputRecords: S.optional(__S(4705, __c147, 1)),
-          shuffleWrite: S.optional(__S(4705, __c147, 1)),
-          killedTasks: S.optional(__S(4705, __c147, 1)),
-          shuffleRead: S.optional(__S(4705, __c147, 1)),
-          shuffleReadRecords: S.optional(__S(4705, __c147, 1)),
-          memoryBytesSpilled: S.optional(__S(4705, __c147, 1)),
-          shuffleWriteRecords: S.optional(__S(4705, __c147, 1)),
-          taskTimeMillis: S.optional(__S(4705, __c147, 1)),
-          peakMemoryMetrics: S.optional(__S(2344, __c73, 8)),
+          percentile75: S.optional(S.String),
+          count: S.optional(S.String),
+          percentile50: S.optional(S.String),
+          sum: S.optional(S.String),
+          minimum: S.optional(S.String),
+          percentile25: S.optional(S.String),
+          maximum: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExecutorMetricsDistributions" });
+      ).annotate({ identifier: "Quantiles" });
     case 10:
-      return S.Record(S.String, __S(2312, __c72, 8));
+      return S.suspend(() =>
+        S.Struct({
+          bytesWritten: S.optional(__S(2345, __c73, 9)),
+          recordsWritten: S.optional(__S(2345, __c73, 9)),
+        }),
+      ).annotate({ identifier: "OutputQuantileMetrics" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          percentile50: S.optional(S.String),
-          percentile25: S.optional(S.String),
-          maximum: S.optional(S.String),
-          percentile75: S.optional(S.String),
-          minimum: S.optional(S.String),
-          sum: S.optional(S.String),
-          count: S.optional(S.String),
+          remoteMergedBytesRead: S.optional(__S(2345, __c73, 9)),
+          localMergedBytesRead: S.optional(__S(2345, __c73, 9)),
+          remoteMergedBlocksFetched: S.optional(__S(2345, __c73, 9)),
+          localMergedChunksFetched: S.optional(__S(2345, __c73, 9)),
+          remoteMergedReqsDuration: S.optional(__S(2345, __c73, 9)),
+          corruptMergedBlockChunks: S.optional(__S(2345, __c73, 9)),
+          mergedFetchFallbackCount: S.optional(__S(2345, __c73, 9)),
+          localMergedBlocksFetched: S.optional(__S(2345, __c73, 9)),
+          remoteMergedChunksFetched: S.optional(__S(2345, __c73, 9)),
         }),
-      ).annotate({ identifier: "Quantiles" });
+      ).annotate({ identifier: "ShufflePushReadQuantileMetrics" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          recordsRead: S.optional(__S(2347, __c73, 11)),
-          bytesRead: S.optional(__S(2347, __c73, 11)),
+          remoteReqsDuration: S.optional(__S(2345, __c73, 9)),
+          localBlocksFetched: S.optional(__S(2345, __c73, 9)),
+          shufflePushReadMetrics: S.optional(__S(2347, __c73, 11)),
+          fetchWaitTimeMillis: S.optional(__S(2345, __c73, 9)),
+          remoteBytesReadToDisk: S.optional(__S(2345, __c73, 9)),
+          remoteBytesRead: S.optional(__S(2345, __c73, 9)),
+          readBytes: S.optional(__S(2345, __c73, 9)),
+          totalBlocksFetched: S.optional(__S(2345, __c73, 9)),
+          remoteBlocksFetched: S.optional(__S(2345, __c73, 9)),
+          readRecords: S.optional(__S(2345, __c73, 9)),
         }),
-      ).annotate({ identifier: "InputQuantileMetrics" });
+      ).annotate({ identifier: "ShuffleReadQuantileMetrics" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          writeRecords: S.optional(__S(2347, __c73, 11)),
-          writeBytes: S.optional(__S(2347, __c73, 11)),
-          writeTimeNanos: S.optional(__S(2347, __c73, 11)),
+          bytesRead: S.optional(__S(2345, __c73, 9)),
+          recordsRead: S.optional(__S(2345, __c73, 9)),
         }),
-      ).annotate({ identifier: "ShuffleWriteQuantileMetrics" });
+      ).annotate({ identifier: "InputQuantileMetrics" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          localMergedBytesRead: S.optional(__S(2347, __c73, 11)),
-          corruptMergedBlockChunks: S.optional(__S(2347, __c73, 11)),
-          localMergedChunksFetched: S.optional(__S(2347, __c73, 11)),
-          remoteMergedReqsDuration: S.optional(__S(2347, __c73, 11)),
-          remoteMergedBytesRead: S.optional(__S(2347, __c73, 11)),
-          remoteMergedChunksFetched: S.optional(__S(2347, __c73, 11)),
-          localMergedBlocksFetched: S.optional(__S(2347, __c73, 11)),
-          mergedFetchFallbackCount: S.optional(__S(2347, __c73, 11)),
-          remoteMergedBlocksFetched: S.optional(__S(2347, __c73, 11)),
+          writeTimeNanos: S.optional(__S(2345, __c73, 9)),
+          writeRecords: S.optional(__S(2345, __c73, 9)),
+          writeBytes: S.optional(__S(2345, __c73, 9)),
         }),
-      ).annotate({ identifier: "ShufflePushReadQuantileMetrics" });
+      ).annotate({ identifier: "ShuffleWriteQuantileMetrics" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          remoteReqsDuration: S.optional(__S(2347, __c73, 11)),
-          readBytes: S.optional(__S(2347, __c73, 11)),
-          shufflePushReadMetrics: S.optional(__S(2350, __c73, 14)),
-          remoteBytesReadToDisk: S.optional(__S(2347, __c73, 11)),
-          remoteBlocksFetched: S.optional(__S(2347, __c73, 11)),
-          readRecords: S.optional(__S(2347, __c73, 11)),
-          fetchWaitTimeMillis: S.optional(__S(2347, __c73, 11)),
-          totalBlocksFetched: S.optional(__S(2347, __c73, 11)),
-          localBlocksFetched: S.optional(__S(2347, __c73, 11)),
-          remoteBytesRead: S.optional(__S(2347, __c73, 11)),
+          resultSize: S.optional(__S(2345, __c73, 9)),
+          resultSerializationTimeMillis: S.optional(__S(2345, __c73, 9)),
+          jvmGcTimeMillis: S.optional(__S(2345, __c73, 9)),
+          outputMetrics: S.optional(__S(2346, __c73, 10)),
+          executorCpuTimeNanos: S.optional(__S(2345, __c73, 9)),
+          peakExecutionMemoryBytes: S.optional(__S(2345, __c73, 9)),
+          gettingResultTimeMillis: S.optional(__S(2345, __c73, 9)),
+          durationMillis: S.optional(__S(2345, __c73, 9)),
+          memoryBytesSpilled: S.optional(__S(2345, __c73, 9)),
+          diskBytesSpilled: S.optional(__S(2345, __c73, 9)),
+          executorDeserializeTimeMillis: S.optional(__S(2345, __c73, 9)),
+          shuffleReadMetrics: S.optional(__S(2348, __c73, 12)),
+          executorRunTimeMillis: S.optional(__S(2345, __c73, 9)),
+          inputMetrics: S.optional(__S(2349, __c73, 13)),
+          shuffleWriteMetrics: S.optional(__S(2350, __c73, 14)),
+          schedulerDelayMillis: S.optional(__S(2345, __c73, 9)),
+          executorDeserializeCpuTimeNanos: S.optional(__S(2345, __c73, 9)),
         }),
-      ).annotate({ identifier: "ShuffleReadQuantileMetrics" });
+      ).annotate({ identifier: "TaskQuantileMetrics" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          recordsWritten: S.optional(__S(2347, __c73, 11)),
-          bytesWritten: S.optional(__S(2347, __c73, 11)),
+          numKilledTasks: S.optional(S.Number),
+          stageAttemptId: S.optional(S.Number),
+          numActiveTasks: S.optional(S.Number),
+          numTasks: S.optional(S.Number),
+          numFailedTasks: S.optional(S.Number),
+          stageId: S.optional(S.String),
+          numCompletedTasks: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OutputQuantileMetrics" });
+      ).annotate({ identifier: "SpeculationStageSummary" });
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          inputMetrics: S.optional(__S(2348, __c73, 12)),
-          shuffleWriteMetrics: S.optional(__S(2349, __c73, 13)),
-          schedulerDelayMillis: S.optional(__S(2347, __c73, 11)),
-          shuffleReadMetrics: S.optional(__S(2351, __c73, 15)),
-          durationMillis: S.optional(__S(2347, __c73, 11)),
-          executorDeserializeCpuTimeNanos: S.optional(__S(2347, __c73, 11)),
-          diskBytesSpilled: S.optional(__S(2347, __c73, 11)),
-          resultSerializationTimeMillis: S.optional(__S(2347, __c73, 11)),
-          outputMetrics: S.optional(__S(2352, __c73, 16)),
-          jvmGcTimeMillis: S.optional(__S(2347, __c73, 11)),
-          peakExecutionMemoryBytes: S.optional(__S(2347, __c73, 11)),
-          executorRunTimeMillis: S.optional(__S(2347, __c73, 11)),
-          resultSize: S.optional(__S(2347, __c73, 11)),
-          gettingResultTimeMillis: S.optional(__S(2347, __c73, 11)),
-          memoryBytesSpilled: S.optional(__S(2347, __c73, 11)),
-          executorDeserializeTimeMillis: S.optional(__S(2347, __c73, 11)),
-          executorCpuTimeNanos: S.optional(__S(2347, __c73, 11)),
-        }),
-      ).annotate({ identifier: "TaskQuantileMetrics" });
+      return S.Record(S.String, __S(2400, __c75, 0));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          failureReason: S.optional(S.String),
-          speculationSummary: S.optional(__S(2336, __c73, 0)),
-          stageAttemptId: S.optional(S.Number),
-          schedulingPool: S.optional(S.String),
+          status: S.optional(S.String),
+          completionTime: S.optional(S.String),
+          rddIds: S.optional(__S(4672, __c146, 0)),
+          shuffleMergersCount: S.optional(S.Number),
+          details: S.optional(S.String),
+          executorMetricsDistributions: S.optional(__S(2338, __c73, 2)),
+          numKilledTasks: S.optional(S.Number),
+          firstTaskLaunchedTime: S.optional(S.String),
+          isShufflePushEnabled: S.optional(S.Boolean),
+          parentStageIds: S.optional(__S(4672, __c146, 0)),
+          numActiveTasks: S.optional(S.Number),
+          tasks: S.optional(__S(2339, __c73, 3)),
           description: S.optional(S.String),
-          submissionTime: S.optional(S.String),
+          schedulingPool: S.optional(S.String),
           name: S.optional(S.String),
-          accumulatorUpdates: S.optional(__S(2305, __c72, 1)),
-          numTasks: S.optional(S.Number),
+          stageId: S.optional(S.String),
+          stageMetrics: S.optional(__S(2344, __c73, 8)),
+          jobIds: S.optional(__S(4672, __c146, 0)),
           numCompletedIndices: S.optional(S.Number),
           peakExecutorMetrics: S.optional(__S(2368, __c74, 0)),
-          stageMetrics: S.optional(__S(2341, __c73, 5)),
-          isShufflePushEnabled: S.optional(S.Boolean),
-          executorSummary: S.optional(__S(2342, __c73, 6)),
-          numActiveTasks: S.optional(S.Number),
-          executorMetricsDistributions: S.optional(__S(2345, __c73, 9)),
+          taskQuantileMetrics: S.optional(__S(2351, __c73, 15)),
+          speculationSummary: S.optional(__S(2352, __c73, 16)),
+          numFailedTasks: S.optional(S.Number),
+          submissionTime: S.optional(S.String),
+          locality: S.optional(__S(3840, __c120, 0)),
+          executorSummary: S.optional(__S(2353, __c73, 17)),
+          accumulatorUpdates: S.optional(__S(2311, __c72, 7)),
           numCompleteTasks: S.optional(S.Number),
           resourceProfileId: S.optional(S.Number),
-          numFailedTasks: S.optional(S.Number),
-          tasks: S.optional(__S(2346, __c73, 10)),
-          locality: S.optional(__S(3840, __c120, 0)),
-          parentStageIds: S.optional(__S(4672, __c146, 0)),
-          jobIds: S.optional(__S(4672, __c146, 0)),
-          completionTime: S.optional(S.String),
-          killedTasksSummary: S.optional(__S(4704, __c147, 0)),
-          status: S.optional(S.String),
-          stageId: S.optional(S.String),
-          taskQuantileMetrics: S.optional(__S(2353, __c73, 17)),
-          numKilledTasks: S.optional(S.Number),
-          shuffleMergersCount: S.optional(S.Number),
-          firstTaskLaunchedTime: S.optional(S.String),
-          details: S.optional(S.String),
-          rddIds: S.optional(__S(4672, __c146, 0)),
+          numTasks: S.optional(S.Number),
+          stageAttemptId: S.optional(S.Number),
+          failureReason: S.optional(S.String),
+          killedTasksSummary: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "StageData" });
   }
@@ -9478,24 +9457,24 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inputRecords: S.optional(S.String),
-          shuffleWrite: S.optional(S.String),
-          shuffleWriteRecords: S.optional(S.String),
-          taskTimeMillis: S.optional(S.String),
-          diskBytesSpilled: S.optional(S.String),
-          executorId: S.optional(S.String),
-          shuffleRead: S.optional(S.String),
-          stageAttemptId: S.optional(S.Number),
-          inputBytes: S.optional(S.String),
-          isExcludedForStage: S.optional(S.Boolean),
-          outputRecords: S.optional(S.String),
-          killedTasks: S.optional(S.Number),
-          succeededTasks: S.optional(S.Number),
-          peakMemoryMetrics: S.optional(__S(2368, __c74, 0)),
           memoryBytesSpilled: S.optional(S.String),
+          diskBytesSpilled: S.optional(S.String),
           stageId: S.optional(S.String),
+          taskTimeMillis: S.optional(S.String),
+          killedTasks: S.optional(S.Number),
+          inputBytes: S.optional(S.String),
+          executorId: S.optional(S.String),
+          outputRecords: S.optional(S.String),
+          isExcludedForStage: S.optional(S.Boolean),
           outputBytes: S.optional(S.String),
-          shuffleReadRecords: S.optional(S.String),
           failedTasks: S.optional(S.Number),
+          shuffleReadRecords: S.optional(S.String),
+          peakMemoryMetrics: S.optional(__S(2368, __c74, 0)),
+          succeededTasks: S.optional(S.Number),
+          shuffleWriteRecords: S.optional(S.String),
+          stageAttemptId: S.optional(S.Number),
+          shuffleWrite: S.optional(S.String),
+          shuffleRead: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutorStageSummary" });
   }
@@ -9505,11 +9484,11 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
-          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          stageId: S.optional(S.String.pipe(T.Query())),
+          stageAttemptId: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9527,8 +9506,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stageId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          stageId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9557,44 +9536,44 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodeId: S.optional(S.Number),
-          barrier: S.optional(S.Boolean),
-          cached: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          callsite: S.optional(S.String),
-          outputDeterministicLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RddOperationNode" });
-    case 1:
-      return S.Array(__S(2528, __c79, 0));
-    case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2531, __c79, 3)));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rddClusterId: S.optional(S.String),
-          name: S.optional(S.String),
-          childNodes: S.optional(__S(2529, __c79, 1)),
-          childClusters: S.optional(__S(2530, __c79, 2)),
-        }),
-      ).annotate({ identifier: "RddOperationCluster" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           fromId: S.optional(S.Number),
           toId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RddOperationEdge" });
+    case 1:
+      return S.Array(__S(2528, __c79, 0));
+    case 2:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2533, __c79, 5)));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          callsite: S.optional(S.String),
+          barrier: S.optional(S.Boolean),
+          nodeId: S.optional(S.Number),
+          outputDeterministicLevel: S.optional(S.String),
+          name: S.optional(S.String),
+          cached: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RddOperationNode" });
+    case 4:
+      return S.Array(__S(2531, __c79, 3));
     case 5:
-      return S.Array(__S(2532, __c79, 4));
+      return S.suspend(() =>
+        S.Struct({
+          childClusters: S.optional(__S(2530, __c79, 2)),
+          name: S.optional(S.String),
+          childNodes: S.optional(__S(2532, __c79, 4)),
+          rddClusterId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RddOperationCluster" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rootCluster: S.optional(__S(2531, __c79, 3)),
-          outgoingEdges: S.optional(__S(2533, __c79, 5)),
-          incomingEdges: S.optional(__S(2533, __c79, 5)),
-          edges: S.optional(__S(2533, __c79, 5)),
           stageId: S.optional(S.String),
+          edges: S.optional(__S(2529, __c79, 1)),
+          outgoingEdges: S.optional(__S(2529, __c79, 1)),
+          incomingEdges: S.optional(__S(2529, __c79, 1)),
+          rootCluster: S.optional(__S(2533, __c79, 5)),
         }),
       ).annotate({ identifier: "RddOperationGraph" });
   }
@@ -9604,8 +9583,8 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String.pipe(T.Query())),
           stageId: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9663,10 +9642,10 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(2626, __c82, 2)),
           metadata: S.optional(__S(2624, __c82, 0)),
+          done: S.optional(S.Boolean),
           response: S.optional(__S(2624, __c82, 0)),
+          error: S.optional(__S(2626, __c82, 2)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -9698,9 +9677,9 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
-          region: S.String.pipe(T.Label()),
           body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -9729,130 +9708,130 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          continueOnFailure: S.optional(S.Boolean),
-          properties: S.optional(__S(3840, __c120, 0)),
-          queryList: S.optional(__S(2752, __c86, 0)),
-          loggingConfig: S.optional(__S(2753, __c86, 1)),
           queryFileUri: S.optional(S.String),
-          outputFormat: S.optional(S.String),
-          clientTags: S.optional(__S(4672, __c146, 0)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          scriptVariables: S.optional(__S(3840, __c120, 0)),
+          queryList: S.optional(__S(2752, __c86, 0)),
+          properties: S.optional(__S(3840, __c120, 0)),
+          loggingConfig: S.optional(__S(2753, __c86, 1)),
         }),
-      ).annotate({ identifier: "PrestoJob" });
+      ).annotate({ identifier: "SparkSqlJob" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3840, __c120, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
-          queryList: S.optional(__S(2752, __c86, 0)),
+          archiveUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
           loggingConfig: S.optional(__S(2753, __c86, 1)),
-          queryFileUri: S.optional(S.String),
+          properties: S.optional(__S(3840, __c120, 0)),
+          mainRFileUri: S.optional(S.String),
+          fileUris: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "SparkSqlJob" });
+      ).annotate({ identifier: "SparkRJob" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
           properties: S.optional(__S(3840, __c120, 0)),
-          queryFileUri: S.optional(S.String),
-          outputFormat: S.optional(S.String),
-          continueOnFailure: S.optional(S.Boolean),
-          clientTags: S.optional(__S(4672, __c146, 0)),
           queryList: S.optional(__S(2752, __c86, 0)),
+          continueOnFailure: S.optional(S.Boolean),
+          queryFileUri: S.optional(S.String),
+          scriptVariables: S.optional(__S(3840, __c120, 0)),
         }),
-      ).annotate({ identifier: "TrinoJob" });
+      ).annotate({ identifier: "HiveJob" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          queryFileUri: S.optional(S.String),
-          continueOnFailure: S.optional(S.Boolean),
-          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          clientTags: S.optional(__S(4672, __c146, 0)),
           properties: S.optional(__S(3840, __c120, 0)),
+          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          queryFileUri: S.optional(S.String),
           queryList: S.optional(__S(2752, __c86, 0)),
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          outputFormat: S.optional(S.String),
+          continueOnFailure: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PigJob" });
+      ).annotate({ identifier: "TrinoJob" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          mainRFileUri: S.optional(S.String),
-          fileUris: S.optional(__S(4672, __c146, 0)),
           loggingConfig: S.optional(__S(2753, __c86, 1)),
+          fileUris: S.optional(__S(4672, __c146, 0)),
+          mainJarFileUri: S.optional(S.String),
+          mainClass: S.optional(S.String),
           archiveUris: S.optional(__S(4672, __c146, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
           properties: S.optional(__S(3840, __c120, 0)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "SparkRJob" });
+      ).annotate({ identifier: "HadoopJob" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           mainJarFileUri: S.optional(S.String),
-          args: S.optional(__S(4672, __c146, 0)),
           loggingConfig: S.optional(__S(2753, __c86, 1)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
           properties: S.optional(__S(3840, __c120, 0)),
           mainClass: S.optional(S.String),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          savepointUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SparkJob" });
+      ).annotate({ identifier: "FlinkJob" });
     case 8:
       return S.suspend(() =>
         S.Struct({
+          archiveUris: S.optional(__S(4672, __c146, 0)),
+          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          pythonFileUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
           fileUris: S.optional(__S(4672, __c146, 0)),
           properties: S.optional(__S(3840, __c120, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          mainJarFileUri: S.optional(S.String),
-          args: S.optional(__S(4672, __c146, 0)),
-          mainClass: S.optional(S.String),
-          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          mainPythonFileUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HadoopJob" });
+      ).annotate({ identifier: "PySparkJob" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          maxFailuresPerHour: S.optional(S.Number),
-          maxFailuresTotal: S.optional(S.Number),
+          queryList: S.optional(__S(2752, __c86, 0)),
+          queryFileUri: S.optional(S.String),
+          properties: S.optional(__S(3840, __c120, 0)),
+          outputFormat: S.optional(S.String),
+          clientTags: S.optional(__S(4672, __c146, 0)),
+          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          continueOnFailure: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "JobScheduling" });
+      ).annotate({ identifier: "PrestoJob" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          mainPythonFileUri: S.optional(S.String),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          pythonFileUris: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2753, __c86, 1)),
           properties: S.optional(__S(3840, __c120, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
+          scriptVariables: S.optional(__S(3840, __c120, 0)),
+          queryFileUri: S.optional(S.String),
+          loggingConfig: S.optional(__S(2753, __c86, 1)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          continueOnFailure: S.optional(S.Boolean),
+          queryList: S.optional(__S(2752, __c86, 0)),
         }),
-      ).annotate({ identifier: "PySparkJob" });
+      ).annotate({ identifier: "PigJob" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          continueOnFailure: S.optional(S.Boolean),
-          properties: S.optional(__S(3840, __c120, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          queryFileUri: S.optional(S.String),
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
-          queryList: S.optional(__S(2752, __c86, 0)),
+          maxFailuresTotal: S.optional(S.Number),
+          maxFailuresPerHour: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "HiveJob" });
+      ).annotate({ identifier: "JobScheduling" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          savepointUri: S.optional(S.String),
-          mainJarFileUri: S.optional(S.String),
-          mainClass: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
           jarFileUris: S.optional(__S(4672, __c146, 0)),
+          mainClass: S.optional(S.String),
           loggingConfig: S.optional(__S(2753, __c86, 1)),
+          archiveUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
+          properties: S.optional(__S(3840, __c120, 0)),
+          fileUris: S.optional(__S(4672, __c146, 0)),
+          mainJarFileUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FlinkJob" });
+      ).annotate({ identifier: "SparkJob" });
   }
 }
 function __c87(j: number): any {
@@ -9860,74 +9839,74 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateStartTime: S.optional(S.String),
-          state: S.optional(S.String),
-          substate: S.optional(S.String),
-          details: S.optional(S.String),
+          clusterUuid: S.optional(S.String),
+          clusterLabels: S.optional(__S(3840, __c120, 0)),
+          clusterName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "JobStatus" });
+      ).annotate({ identifier: "JobPlacement" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vcores: S.optional(S.Number),
-          memoryMb: S.optional(S.Number),
+          substate: S.optional(S.String),
+          state: S.optional(S.String),
+          stateStartTime: S.optional(S.String),
+          details: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DriverSchedulingConfig" });
+      ).annotate({ identifier: "JobStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.optional(S.String),
-          projectId: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          vcores: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "JobReference" });
+      ).annotate({ identifier: "DriverSchedulingConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusterLabels: S.optional(__S(3840, __c120, 0)),
-          clusterName: S.optional(S.String),
-          clusterUuid: S.optional(S.String),
+          projectId: S.optional(S.String),
+          jobId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "JobPlacement" });
+      ).annotate({ identifier: "JobReference" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          progress: S.optional(S.Number),
-          memoryMbSeconds: S.optional(S.String),
           state: S.optional(S.String),
           name: S.optional(S.String),
+          memoryMbSeconds: S.optional(S.String),
           trackingUrl: S.optional(S.String),
           vcoreSeconds: S.optional(S.String),
+          progress: S.optional(S.Number),
         }),
       ).annotate({ identifier: "YarnApplication" });
     case 5:
       return S.Array(__S(2788, __c87, 4));
     case 6:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2785, __c87, 1));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          prestoJob: S.optional(__S(2754, __c86, 2)),
-          status: S.optional(__S(2784, __c87, 0)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          driverSchedulingConfig: S.optional(__S(2785, __c87, 1)),
-          driverControlFilesUri: S.optional(S.String),
-          sparkSqlJob: S.optional(__S(2755, __c86, 3)),
-          reference: S.optional(__S(2786, __c87, 2)),
-          trinoJob: S.optional(__S(2756, __c86, 4)),
-          placement: S.optional(__S(2787, __c87, 3)),
-          pigJob: S.optional(__S(2757, __c86, 5)),
-          sparkRJob: S.optional(__S(2758, __c86, 6)),
-          yarnApplications: S.optional(__S(2789, __c87, 5)),
-          sparkJob: S.optional(__S(2759, __c86, 7)),
-          driverOutputResourceUri: S.optional(S.String),
-          hadoopJob: S.optional(__S(2760, __c86, 8)),
-          scheduling: S.optional(__S(2761, __c86, 9)),
-          statusHistory: S.optional(__S(2790, __c87, 6)),
-          done: S.optional(S.Boolean),
-          pysparkJob: S.optional(__S(2762, __c86, 10)),
           jobUuid: S.optional(S.String),
-          hiveJob: S.optional(__S(2763, __c86, 11)),
-          flinkJob: S.optional(__S(2764, __c86, 12)),
+          placement: S.optional(__S(2784, __c87, 0)),
+          driverOutputResourceUri: S.optional(S.String),
+          sparkSqlJob: S.optional(__S(2754, __c86, 2)),
+          sparkRJob: S.optional(__S(2755, __c86, 3)),
+          status: S.optional(__S(2785, __c87, 1)),
+          driverSchedulingConfig: S.optional(__S(2786, __c87, 2)),
+          hiveJob: S.optional(__S(2756, __c86, 4)),
+          reference: S.optional(__S(2787, __c87, 3)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          driverControlFilesUri: S.optional(S.String),
+          trinoJob: S.optional(__S(2757, __c86, 5)),
+          done: S.optional(S.Boolean),
+          hadoopJob: S.optional(__S(2758, __c86, 6)),
+          yarnApplications: S.optional(__S(2789, __c87, 5)),
+          flinkJob: S.optional(__S(2759, __c86, 7)),
+          pysparkJob: S.optional(__S(2760, __c86, 8)),
+          prestoJob: S.optional(__S(2761, __c86, 9)),
+          pigJob: S.optional(__S(2762, __c86, 10)),
+          scheduling: S.optional(__S(2763, __c86, 11)),
+          statusHistory: S.optional(__S(2790, __c87, 6)),
+          sparkJob: S.optional(__S(2764, __c86, 12)),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -9953,10 +9932,10 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          semanticQueryId: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          parent: S.optional(S.String.pipe(T.Query())),
           executionId: S.optional(S.String.pipe(T.Query())),
+          semanticQueryId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9999,50 +9978,50 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          weight: S.optional(S.Number),
           minInstances: S.optional(S.Number),
           maxInstances: S.optional(S.Number),
+          weight: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceGroupAutoscalingPolicyConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           scaleUpMinWorkerFraction: S.optional(S.Number),
+          scaleUpFactor: S.optional(S.Number),
           scaleDownFactor: S.optional(S.Number),
           gracefulDecommissionTimeout: S.optional(S.String),
-          scaleUpFactor: S.optional(S.Number),
           scaleDownMinWorkerFraction: S.optional(S.Number),
+          removeOnlyIdleWorkers: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BasicYarnAutoscalingConfig" });
+      ).annotate({ identifier: "SparkStandaloneAutoscalingConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scaleDownMinWorkerFraction: S.optional(S.Number),
-          scaleDownFactor: S.optional(S.Number),
-          gracefulDecommissionTimeout: S.optional(S.String),
           scaleUpMinWorkerFraction: S.optional(S.Number),
-          removeOnlyIdleWorkers: S.optional(S.Boolean),
+          scaleDownMinWorkerFraction: S.optional(S.Number),
           scaleUpFactor: S.optional(S.Number),
+          gracefulDecommissionTimeout: S.optional(S.String),
+          scaleDownFactor: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SparkStandaloneAutoscalingConfig" });
+      ).annotate({ identifier: "BasicYarnAutoscalingConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          yarnConfig: S.optional(__S(2913, __c91, 1)),
+          sparkStandaloneConfig: S.optional(__S(2913, __c91, 1)),
           cooldownPeriod: S.optional(S.String),
-          sparkStandaloneConfig: S.optional(__S(2914, __c91, 2)),
+          yarnConfig: S.optional(__S(2914, __c91, 2)),
         }),
       ).annotate({ identifier: "BasicAutoscalingAlgorithm" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          secondaryWorkerConfig: S.optional(__S(2912, __c91, 0)),
           labels: S.optional(__S(3840, __c120, 0)),
+          name: S.optional(S.String),
+          basicAlgorithm: S.optional(__S(2915, __c91, 3)),
           clusterType: S.optional(S.String),
           id: S.optional(S.String),
-          secondaryWorkerConfig: S.optional(__S(2912, __c91, 0)),
-          name: S.optional(S.String),
           workerConfig: S.optional(__S(2912, __c91, 0)),
-          basicAlgorithm: S.optional(__S(2915, __c91, 3)),
         }),
       ).annotate({ identifier: "AutoscalingPolicy" });
   }
@@ -10089,67 +10068,67 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scenarios: S.optional(__S(2976, __c93, 0)),
+          metastoreService: S.optional(S.String),
+          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
         }),
-      ).annotate({ identifier: "AutotuningConfig" });
+      ).annotate({ identifier: "PeripheralsConfig" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pypiRepository: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PyPiRepositoryConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          pypiRepositoryConfig: S.optional(__S(3041, __c95, 1)),
-        }),
-      ).annotate({ identifier: "RepositoryConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(3840, __c120, 0)),
-          autotuningConfig: S.optional(__S(3040, __c95, 0)),
-          containerImage: S.optional(S.String),
-          version: S.optional(S.String),
-          cohort: S.optional(S.String),
-          repositoryConfig: S.optional(__S(3042, __c95, 2)),
-        }),
-      ).annotate({ identifier: "RuntimeConfig" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           userWorkloadAuthenticationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthenticationConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccount: S.optional(S.String),
+          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
+          networkTags: S.optional(__S(4672, __c146, 0)),
+          ttl: S.optional(S.String),
+          idleTtl: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          stagingBucket: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          authenticationConfig: S.optional(__S(3041, __c95, 1)),
+          subnetworkUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExecutionConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          peripheralsConfig: S.optional(__S(3040, __c95, 0)),
+          executionConfig: S.optional(__S(3042, __c95, 2)),
+        }),
+      ).annotate({ identifier: "EnvironmentConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          pypiRepository: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PyPiRepositoryConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          authenticationConfig: S.optional(__S(3044, __c95, 4)),
-          networkUri: S.optional(S.String),
-          networkTags: S.optional(__S(4672, __c146, 0)),
-          stagingBucket: S.optional(S.String),
-          subnetworkUri: S.optional(S.String),
-          ttl: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
-          idleTtl: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
+          pypiRepositoryConfig: S.optional(__S(3044, __c95, 4)),
         }),
-      ).annotate({ identifier: "ExecutionConfig" });
+      ).annotate({ identifier: "RepositoryConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          metastoreService: S.optional(S.String),
-          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
+          scenarios: S.optional(__S(2976, __c93, 0)),
         }),
-      ).annotate({ identifier: "PeripheralsConfig" });
+      ).annotate({ identifier: "AutotuningConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          executionConfig: S.optional(__S(3045, __c95, 5)),
-          peripheralsConfig: S.optional(__S(3046, __c95, 6)),
+          version: S.optional(S.String),
+          repositoryConfig: S.optional(__S(3045, __c95, 5)),
+          properties: S.optional(__S(3840, __c120, 0)),
+          cohort: S.optional(S.String),
+          containerImage: S.optional(S.String),
+          autotuningConfig: S.optional(__S(3046, __c95, 6)),
         }),
-      ).annotate({ identifier: "EnvironmentConfig" });
+      ).annotate({ identifier: "RuntimeConfig" });
   }
 }
 function __c96(j: number): any {
@@ -10157,64 +10136,64 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          acceleratorType: S.optional(S.String),
-          milliAcceleratorA10080: S.optional(S.String),
-          shuffleStorageGb: S.optional(S.String),
-          milliDcu: S.optional(S.String),
-          snapshotTime: S.optional(S.String),
-          shuffleStorageGbPremium: S.optional(S.String),
-          milliDcuPremium: S.optional(S.String),
-          milliAcceleratorL4: S.optional(S.String),
-          milliAcceleratorA10040: S.optional(S.String),
-          milliAccelerator: S.optional(S.String),
+          cohortSource: S.optional(S.String),
+          cohort: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UsageSnapshot" });
+      ).annotate({ identifier: "CohortInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          milliAcceleratorSecondsL4: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          milliAcceleratorSecondsA10040: S.optional(S.String),
-          shuffleStorageGbSeconds: S.optional(S.String),
-          milliAcceleratorSeconds: S.optional(S.String),
-          milliDcuSeconds: S.optional(S.String),
-          acceleratorType: S.optional(S.String),
-          milliAcceleratorSecondsA10080: S.optional(S.String),
+          value: S.optional(S.String),
+          annotation: S.optional(S.String),
+          overriddenValue: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UsageMetrics" });
+      ).annotate({ identifier: "ValueInfo" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cohort: S.optional(S.String),
-          cohortSource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CohortInfo" });
+      return S.Record(S.String, __S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          overriddenValue: S.optional(S.String),
-          annotation: S.optional(S.String),
+          autotuningProperties: S.optional(__S(3074, __c96, 2)),
         }),
-      ).annotate({ identifier: "ValueInfo" });
+      ).annotate({ identifier: "PropertiesInfo" });
     case 4:
-      return S.Record(S.String, __S(3075, __c96, 3));
+      return S.suspend(() =>
+        S.Struct({
+          milliDcuSeconds: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          milliAcceleratorSecondsA10040: S.optional(S.String),
+          milliAcceleratorSecondsL4: S.optional(S.String),
+          milliAcceleratorSecondsA10080: S.optional(S.String),
+          acceleratorType: S.optional(S.String),
+          shuffleStorageGbSeconds: S.optional(S.String),
+          milliAcceleratorSeconds: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UsageMetrics" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          autotuningProperties: S.optional(__S(3076, __c96, 4)),
+          milliDcu: S.optional(S.String),
+          shuffleStorageGb: S.optional(S.String),
+          milliAcceleratorA10080: S.optional(S.String),
+          snapshotTime: S.optional(S.String),
+          milliAcceleratorL4: S.optional(S.String),
+          milliAccelerator: S.optional(S.String),
+          milliDcuPremium: S.optional(S.String),
+          shuffleStorageGbPremium: S.optional(S.String),
+          milliAcceleratorA10040: S.optional(S.String),
+          acceleratorType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PropertiesInfo" });
+      ).annotate({ identifier: "UsageSnapshot" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          currentUsage: S.optional(__S(3072, __c96, 0)),
-          approximateUsage: S.optional(__S(3073, __c96, 1)),
           diagnosticOutputUri: S.optional(S.String),
-          cohortInfo: S.optional(__S(3074, __c96, 2)),
-          endpoints: S.optional(__S(3840, __c120, 0)),
+          cohortInfo: S.optional(__S(3072, __c96, 0)),
+          propertiesInfo: S.optional(__S(3075, __c96, 3)),
           outputUri: S.optional(S.String),
-          propertiesInfo: S.optional(__S(3077, __c96, 5)),
+          approximateUsage: S.optional(__S(3076, __c96, 4)),
+          endpoints: S.optional(__S(3840, __c120, 0)),
+          currentUsage: S.optional(__S(3077, __c96, 5)),
         }),
       ).annotate({ identifier: "RuntimeInfo" });
   }
@@ -10224,23 +10203,21 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mainClass: S.optional(S.String),
-          mainJarFileUri: S.optional(S.String),
           args: S.optional(__S(4672, __c146, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
           fileUris: S.optional(__S(4672, __c146, 0)),
+          mainRFileUri: S.optional(S.String),
+          archiveUris: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "SparkBatch" });
+      ).annotate({ identifier: "SparkRBatch" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(3840, __c120, 0)),
           pythonFileUris: S.optional(__S(4672, __c146, 0)),
-          notebookFileUri: S.optional(S.String),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          params: S.optional(__S(3840, __c120, 0)),
           archiveUris: S.optional(__S(4672, __c146, 0)),
           fileUris: S.optional(__S(4672, __c146, 0)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          notebookFileUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "PySparkNotebookBatch" });
     case 2:
@@ -10248,60 +10225,62 @@ function __c97(j: number): any {
         S.Struct({
           jarFileUris: S.optional(__S(4672, __c146, 0)),
           fileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          pythonFileUris: S.optional(__S(4672, __c146, 0)),
           mainPythonFileUri: S.optional(S.String),
+          archiveUris: S.optional(__S(4672, __c146, 0)),
           args: S.optional(__S(4672, __c146, 0)),
+          pythonFileUris: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "PySparkBatch" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          queryFileUri: S.optional(S.String),
-          queryVariables: S.optional(__S(3840, __c120, 0)),
+          mainJarFileUri: S.optional(S.String),
           jarFileUris: S.optional(__S(4672, __c146, 0)),
+          mainClass: S.optional(S.String),
+          fileUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(4672, __c146, 0)),
+          archiveUris: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "SparkSqlBatch" });
+      ).annotate({ identifier: "SparkBatch" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          stateStartTime: S.optional(S.String),
-          stateMessage: S.optional(S.String),
+          queryVariables: S.optional(__S(3840, __c120, 0)),
+          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          queryFileUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StateHistory" });
+      ).annotate({ identifier: "SparkSqlBatch" });
     case 5:
-      return S.Array(__S(3108, __c97, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          mainRFileUri: S.optional(S.String),
+          stateMessage: S.optional(S.String),
+          stateStartTime: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SparkRBatch" });
+      ).annotate({ identifier: "StateHistory" });
+    case 6:
+      return S.Array(__S(3109, __c97, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
+          sparkRBatch: S.optional(__S(3104, __c97, 0)),
           stateMessage: S.optional(S.String),
-          sparkBatch: S.optional(__S(3104, __c97, 0)),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-          creator: S.optional(S.String),
+          environmentConfig: S.optional(__S(3043, __c95, 3)),
           pysparkNotebookBatch: S.optional(__S(3105, __c97, 1)),
+          state: S.optional(S.String),
+          runtimeConfig: S.optional(__S(3047, __c95, 7)),
+          stateTime: S.optional(S.String),
+          creator: S.optional(S.String),
           pysparkBatch: S.optional(__S(3106, __c97, 2)),
-          sparkSqlBatch: S.optional(__S(3107, __c97, 3)),
           operation: S.optional(S.String),
           createTime: S.optional(S.String),
-          stateTime: S.optional(S.String),
-          runtimeInfo: S.optional(__S(3078, __c96, 6)),
-          stateHistory: S.optional(__S(3109, __c97, 5)),
-          sparkRBatch: S.optional(__S(3110, __c97, 6)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
+          sparkBatch: S.optional(__S(3107, __c97, 3)),
           uuid: S.optional(S.String),
+          sparkSqlBatch: S.optional(__S(3108, __c97, 4)),
+          name: S.optional(S.String),
+          stateHistory: S.optional(__S(3110, __c97, 6)),
+          runtimeInfo: S.optional(__S(3078, __c96, 6)),
+          labels: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "Batch" });
   }
@@ -10313,9 +10292,9 @@ function __c98(j: number): any {
         S.Extend(
           __S(3202, __c100, 2),
           S.Struct({
-            sessionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            sessionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10343,8 +10322,8 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateMessage: S.optional(S.String),
           state: S.optional(S.String),
+          stateMessage: S.optional(S.String),
           stateStartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionStateHistory" });
@@ -10353,22 +10332,22 @@ function __c100(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          creator: S.optional(S.String),
-          stateMessage: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
-          jupyterSession: S.optional(__S(3168, __c99, 0)),
-          uuid: S.optional(S.String),
-          createTime: S.optional(S.String),
           state: S.optional(S.String),
-          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
-          stateTime: S.optional(S.String),
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
-          stateHistory: S.optional(__S(3201, __c100, 1)),
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
-          sessionTemplate: S.optional(S.String),
-          name: S.optional(S.String),
+          stateMessage: S.optional(S.String),
+          runtimeConfig: S.optional(__S(3047, __c95, 7)),
           user: S.optional(S.String),
+          createTime: S.optional(S.String),
+          creator: S.optional(S.String),
+          sessionTemplate: S.optional(S.String),
+          uuid: S.optional(S.String),
+          environmentConfig: S.optional(__S(3043, __c95, 3)),
+          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
+          jupyterSession: S.optional(__S(3168, __c99, 0)),
           runtimeInfo: S.optional(__S(3078, __c96, 6)),
+          stateTime: S.optional(S.String),
+          stateHistory: S.optional(__S(3201, __c100, 1)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Session" });
   }
@@ -10397,18 +10376,18 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
-          displayName: S.optional(S.String),
-          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
-          uuid: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
-          jupyterSession: S.optional(__S(3168, __c99, 0)),
-          createTime: S.optional(S.String),
-          creator: S.optional(S.String),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
+          runtimeConfig: S.optional(__S(3047, __c95, 7)),
           name: S.optional(S.String),
+          environmentConfig: S.optional(__S(3043, __c95, 3)),
+          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          creator: S.optional(S.String),
+          displayName: S.optional(S.String),
+          uuid: S.optional(S.String),
+          jupyterSession: S.optional(__S(3168, __c99, 0)),
         }),
       ).annotate({ identifier: "SessionTemplate" });
   }
@@ -10437,121 +10416,121 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          machineType: S.optional(S.String),
+          vmCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "InstanceSelectionResult" });
+    case 1:
+      return S.Array(__S(3328, __c104, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          standardCapacityPercentAboveBase: S.optional(S.Number),
+          standardCapacityBase: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ProvisioningModelMix" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          provisionedIops: S.optional(S.String),
+          diskSizeGb: S.optional(S.Number),
+          diskType: S.optional(S.String),
+          provisionedThroughput: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AttachedDiskConfig" });
+    case 4:
+      return S.Array(__S(3331, __c104, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          bootDiskType: S.optional(S.String),
+          numLocalSsds: S.optional(S.Number),
+          bootDiskProvisionedThroughput: S.optional(S.String),
+          attachedDiskConfigs: S.optional(__S(3332, __c104, 4)),
+          localSsdInterface: S.optional(S.String),
+          bootDiskProvisionedIops: S.optional(S.String),
+          bootDiskSizeGb: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DiskConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          diskConfig: S.optional(__S(3333, __c104, 5)),
+          rank: S.optional(S.Number),
+          machineTypes: S.optional(__S(4672, __c146, 0)),
+        }),
+      ).annotate({ identifier: "InstanceSelection" });
+    case 7:
+      return S.Array(__S(3334, __c104, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          instanceSelectionResults: S.optional(__S(3329, __c104, 1)),
+          instanceMachineTypes: S.optional(__S(3840, __c120, 0)),
+          provisioningModelMix: S.optional(__S(3330, __c104, 2)),
+          instanceSelectionList: S.optional(__S(3335, __c104, 7)),
+        }),
+      ).annotate({ identifier: "InstanceFlexibilityPolicy" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           requiredRegistrationFraction: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StartupConfig" });
-    case 1:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           acceleratorCount: S.optional(S.Number),
           acceleratorTypeUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcceleratorConfig" });
-    case 2:
-      return S.Array(__S(3329, __c104, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          vmCount: S.optional(S.Number),
-          machineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstanceSelectionResult" });
-    case 4:
-      return S.Array(__S(3331, __c104, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          standardCapacityBase: S.optional(S.Number),
-          standardCapacityPercentAboveBase: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ProvisioningModelMix" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          provisionedIops: S.optional(S.String),
-          diskSizeGb: S.optional(S.Number),
-          provisionedThroughput: S.optional(S.String),
-          diskType: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AttachedDiskConfig" });
-    case 7:
-      return S.Array(__S(3334, __c104, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          bootDiskProvisionedIops: S.optional(S.String),
-          bootDiskSizeGb: S.optional(S.Number),
-          attachedDiskConfigs: S.optional(__S(3335, __c104, 7)),
-          bootDiskType: S.optional(S.String),
-          numLocalSsds: S.optional(S.Number),
-          localSsdInterface: S.optional(S.String),
-          bootDiskProvisionedThroughput: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          rank: S.optional(S.Number),
-          machineTypes: S.optional(__S(4672, __c146, 0)),
-          diskConfig: S.optional(__S(3336, __c104, 8)),
-        }),
-      ).annotate({ identifier: "InstanceSelection" });
-    case 10:
-      return S.Array(__S(3337, __c104, 9));
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          instanceSelectionResults: S.optional(__S(3332, __c104, 4)),
-          provisioningModelMix: S.optional(__S(3333, __c104, 5)),
-          instanceSelectionList: S.optional(__S(3338, __c104, 10)),
-          instanceMachineTypes: S.optional(__S(3840, __c120, 0)),
-        }),
-      ).annotate({ identifier: "InstanceFlexibilityPolicy" });
+      return S.Array(__S(3338, __c104, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          instanceTemplateName: S.optional(S.String),
-          instanceGroupManagerName: S.optional(S.String),
-          instanceGroupManagerUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedGroupConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
           publicKey: S.optional(S.String),
+          publicEciesKey: S.optional(S.String),
           instanceName: S.optional(S.String),
           instanceId: S.optional(S.String),
-          publicEciesKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceReference" });
+    case 13:
+      return S.Array(__S(3340, __c104, 12));
     case 14:
-      return S.Array(__S(3341, __c104, 13));
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupManagerName: S.optional(S.String),
+          instanceGroupManagerUri: S.optional(S.String),
+          instanceTemplateName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedGroupConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          startupConfig: S.optional(__S(3328, __c104, 0)),
-          accelerators: S.optional(__S(3330, __c104, 2)),
-          machineTypeUri: S.optional(S.String),
-          preemptibility: S.optional(S.String),
-          isPreemptible: S.optional(S.Boolean),
-          instanceFlexibilityPolicy: S.optional(__S(3339, __c104, 11)),
-          minCpuPlatform: S.optional(S.String),
-          imageUri: S.optional(S.String),
-          managedGroupConfig: S.optional(__S(3340, __c104, 12)),
-          instanceReferences: S.optional(__S(3342, __c104, 14)),
-          diskConfig: S.optional(__S(3336, __c104, 8)),
           instanceNames: S.optional(__S(4672, __c146, 0)),
+          instanceFlexibilityPolicy: S.optional(__S(3336, __c104, 8)),
+          preemptibility: S.optional(S.String),
+          startupConfig: S.optional(__S(3337, __c104, 9)),
+          accelerators: S.optional(__S(3339, __c104, 11)),
           minNumInstances: S.optional(S.Number),
           numInstances: S.optional(S.Number),
+          isPreemptible: S.optional(S.Boolean),
+          imageUri: S.optional(S.String),
+          instanceReferences: S.optional(__S(3341, __c104, 13)),
+          minCpuPlatform: S.optional(S.String),
+          machineTypeUri: S.optional(S.String),
+          diskConfig: S.optional(__S(3333, __c104, 5)),
+          managedGroupConfig: S.optional(__S(3342, __c104, 14)),
         }),
       ).annotate({ identifier: "InstanceGroupConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(3840, __c120, 0)),
           nodeGroupConfig: S.optional(__S(3343, __c104, 15)),
           name: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
           roles: S.optional(__S(2976, __c93, 0)),
         }),
       ).annotate({ identifier: "NodeGroup" });
@@ -10562,8 +10541,8 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executableFile: S.optional(S.String),
           executionTimeout: S.optional(S.String),
+          executableFile: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeInitializationAction" });
     case 1:
@@ -10571,221 +10550,235 @@ function __c105(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetGkeCluster: S.optional(S.String),
-          clusterNamespace: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NamespacedGkeDeploymentTarget" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          gpuPartitionSize: S.optional(S.String),
-          acceleratorType: S.optional(S.String),
-          acceleratorCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GkeNodePoolAcceleratorConfig" });
-    case 4:
-      return S.Array(__S(3363, __c105, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccount: S.optional(S.String),
-          bootDiskKmsKey: S.optional(S.String),
-          machineType: S.optional(S.String),
-          localSsdCount: S.optional(S.Number),
-          preemptible: S.optional(S.Boolean),
-          minCpuPlatform: S.optional(S.String),
-          accelerators: S.optional(__S(3364, __c105, 4)),
-          spot: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GkeNodeConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          maxNodeCount: S.optional(S.Number),
-          minNodeCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GkeNodePoolAutoscalingConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(3365, __c105, 5)),
-          autoscaling: S.optional(__S(3366, __c105, 6)),
-          locations: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "GkeNodePoolConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          roles: S.optional(__S(2976, __c93, 0)),
-          nodePoolConfig: S.optional(__S(3367, __c105, 7)),
-          nodePool: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GkeNodePoolTarget" });
-    case 9:
-      return S.Array(__S(3368, __c105, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          namespacedGkeDeploymentTarget: S.optional(__S(3362, __c105, 2)),
-          gkeClusterTarget: S.optional(S.String),
-          nodePoolTarget: S.optional(__S(3369, __c105, 9)),
-        }),
-      ).annotate({ identifier: "GkeClusterConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          policyUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AutoscalingConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          nodeGroup: S.optional(__S(3344, __c104, 16)),
-          nodeGroupId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuxiliaryNodeGroup" });
-    case 13:
-      return S.Array(__S(3372, __c105, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          schedulingTimeout: S.optional(S.String),
-          requestedRunDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SchedulingConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          numInstances: S.optional(S.Number),
-          bootDiskSizeGb: S.optional(S.Number),
-          coreCount: S.optional(S.Number),
-          hardwareClass: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlexibleInstanceGroupConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          metricSource: S.optional(S.String),
-          metricOverrides: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "Metric" });
-    case 17:
-      return S.Array(__S(3376, __c105, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: S.optional(__S(3377, __c105, 17)),
-        }),
-      ).annotate({ identifier: "DataprocMetricConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          kmsKey: S.optional(S.String),
-          gcePdKmsKeyName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EncryptionConfig" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          dataprocMetastoreService: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MetastoreConfig" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          autoDeleteTtl: S.optional(S.String),
-          idleStopTtl: S.optional(S.String),
-          autoStopTtl: S.optional(S.String),
-          autoDeleteTime: S.optional(S.String),
-          autoStopTime: S.optional(S.String),
-          idleDeleteTtl: S.optional(S.String),
-          idleStartTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LifecycleConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          truststorePasswordUri: S.optional(S.String),
           truststoreUri: S.optional(S.String),
-          kmsKeyUri: S.optional(S.String),
-          kdcDbKeyUri: S.optional(S.String),
           realm: S.optional(S.String),
-          keystorePasswordUri: S.optional(S.String),
-          keystoreUri: S.optional(S.String),
           enableKerberos: S.optional(S.Boolean),
-          rootPrincipalPasswordUri: S.optional(S.String),
-          crossRealmTrustKdc: S.optional(S.String),
-          tgtLifetimeHours: S.optional(S.Number),
-          keyPasswordUri: S.optional(S.String),
-          crossRealmTrustSharedPasswordUri: S.optional(S.String),
           crossRealmTrustAdminServer: S.optional(S.String),
           crossRealmTrustRealm: S.optional(S.String),
+          truststorePasswordUri: S.optional(S.String),
+          keystorePasswordUri: S.optional(S.String),
+          crossRealmTrustSharedPasswordUri: S.optional(S.String),
+          rootPrincipalPasswordUri: S.optional(S.String),
+          kdcDbKeyUri: S.optional(S.String),
+          tgtLifetimeHours: S.optional(S.Number),
+          keystoreUri: S.optional(S.String),
+          keyPasswordUri: S.optional(S.String),
+          crossRealmTrustKdc: S.optional(S.String),
+          kmsKeyUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "KerberosConfig" });
-    case 23:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           enableSsh: S.optional(S.Boolean),
           userServiceAccountMapping: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "IdentityConfig" });
-    case 24:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          kerberosConfig: S.optional(__S(3382, __c105, 22)),
-          identityConfig: S.optional(__S(3383, __c105, 23)),
+          kerberosConfig: S.optional(__S(3362, __c105, 2)),
+          identityConfig: S.optional(__S(3363, __c105, 3)),
         }),
       ).annotate({ identifier: "SecurityConfig" });
-    case 25:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          nodeGroup: S.optional(__S(3344, __c104, 16)),
+          nodeGroupId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuxiliaryNodeGroup" });
+    case 6:
+      return S.Array(__S(3365, __c105, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          coreCount: S.optional(S.Number),
+          hardwareClass: S.optional(S.String),
+          bootDiskSizeGb: S.optional(S.Number),
+          numInstances: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FlexibleInstanceGroupConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          autoDeleteTime: S.optional(S.String),
+          autoStopTtl: S.optional(S.String),
+          idleDeleteTtl: S.optional(S.String),
+          idleStopTtl: S.optional(S.String),
+          idleStartTime: S.optional(S.String),
+          autoDeleteTtl: S.optional(S.String),
+          autoStopTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LifecycleConfig" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           httpPorts: S.optional(__S(3840, __c120, 0)),
           enableHttpPortAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EndpointConfig" });
-    case 26:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3840, __c120, 0)),
-          imageVersion: S.optional(S.String),
-          optionalComponents: S.optional(__S(2976, __c93, 0)),
+          metricSource: S.optional(S.String),
+          metricOverrides: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "SoftwareConfig" });
-    case 27:
+      ).annotate({ identifier: "Metric" });
+    case 11:
+      return S.Array(__S(3370, __c105, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4672, __c146, 0)),
-          consumeReservationType: S.optional(S.String),
-          key: S.optional(S.String),
+          metrics: S.optional(__S(3371, __c105, 11)),
         }),
-      ).annotate({ identifier: "ReservationAffinity" });
-    case 28:
+      ).annotate({ identifier: "DataprocMetricConfig" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          enableVtpm: S.optional(S.Boolean),
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          enableSecureBoot: S.optional(S.Boolean),
+          enableConfidentialCompute: S.optional(S.Boolean),
+          confidentialInstanceType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ShieldedInstanceConfig" });
-    case 29:
+      ).annotate({ identifier: "ConfidentialInstanceConfig" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
           targetShape: S.optional(S.String),
         }),
       ).annotate({ identifier: "MultiZoneConfig" });
-    case 30:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          confidentialInstanceType: S.optional(S.String),
-          enableConfidentialCompute: S.optional(S.Boolean),
+          consumeReservationType: S.optional(S.String),
+          values: S.optional(__S(4672, __c146, 0)),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfidentialInstanceConfig" });
-    case 31:
+      ).annotate({ identifier: "ReservationAffinity" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          enableVtpm: S.optional(S.Boolean),
+          enableSecureBoot: S.optional(S.Boolean),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ShieldedInstanceConfig" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           nodeGroupUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeGroupAffinity" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(__S(3840, __c120, 0)),
+          confidentialInstanceConfig: S.optional(__S(3373, __c105, 13)),
+          internalIpOnly: S.optional(S.Boolean),
+          multiZoneConfig: S.optional(__S(3374, __c105, 14)),
+          privateIpv6GoogleAccess: S.optional(S.String),
+          reservationAffinity: S.optional(__S(3375, __c105, 15)),
+          shieldedInstanceConfig: S.optional(__S(3376, __c105, 16)),
+          subnetworkUri: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          nodeGroupAffinity: S.optional(__S(3377, __c105, 17)),
+          autoZoneExcludeZoneUris: S.optional(__S(4672, __c146, 0)),
+          tags: S.optional(__S(4672, __c146, 0)),
+          serviceAccountScopes: S.optional(__S(4672, __c146, 0)),
+          networkUri: S.optional(S.String),
+          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
+          zoneUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GceClusterConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          targetGkeCluster: S.optional(S.String),
+          clusterNamespace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NamespacedGkeDeploymentTarget" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          minNodeCount: S.optional(S.Number),
+          maxNodeCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GkeNodePoolAutoscalingConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          acceleratorType: S.optional(S.String),
+          acceleratorCount: S.optional(S.String),
+          gpuPartitionSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GkeNodePoolAcceleratorConfig" });
+    case 22:
+      return S.Array(__S(3381, __c105, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccount: S.optional(S.String),
+          preemptible: S.optional(S.Boolean),
+          machineType: S.optional(S.String),
+          spot: S.optional(S.Boolean),
+          bootDiskKmsKey: S.optional(S.String),
+          accelerators: S.optional(__S(3382, __c105, 22)),
+          localSsdCount: S.optional(S.Number),
+          minCpuPlatform: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GkeNodeConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          autoscaling: S.optional(__S(3380, __c105, 20)),
+          locations: S.optional(__S(4672, __c146, 0)),
+          config: S.optional(__S(3383, __c105, 23)),
+        }),
+      ).annotate({ identifier: "GkeNodePoolConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          nodePool: S.optional(S.String),
+          roles: S.optional(__S(2976, __c93, 0)),
+          nodePoolConfig: S.optional(__S(3384, __c105, 24)),
+        }),
+      ).annotate({ identifier: "GkeNodePoolTarget" });
+    case 26:
+      return S.Array(__S(3385, __c105, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          gkeClusterTarget: S.optional(S.String),
+          namespacedGkeDeploymentTarget: S.optional(__S(3379, __c105, 19)),
+          nodePoolTarget: S.optional(__S(3386, __c105, 26)),
+        }),
+      ).annotate({ identifier: "GkeClusterConfig" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          policyUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutoscalingConfig" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          dataprocMetastoreService: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MetastoreConfig" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          imageVersion: S.optional(S.String),
+          optionalComponents: S.optional(__S(2976, __c93, 0)),
+          properties: S.optional(__S(3840, __c120, 0)),
+        }),
+      ).annotate({ identifier: "SoftwareConfig" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          schedulingTimeout: S.optional(S.String),
+          requestedRunDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SchedulingConfig" });
   }
 }
 function __c106(j: number): any {
@@ -10793,51 +10786,37 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          privateIpv6GoogleAccess: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          reservationAffinity: S.optional(__S(3387, __c105, 27)),
-          tags: S.optional(__S(4672, __c146, 0)),
-          metadata: S.optional(__S(3840, __c120, 0)),
-          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
-          shieldedInstanceConfig: S.optional(__S(3388, __c105, 28)),
-          zoneUri: S.optional(S.String),
-          internalIpOnly: S.optional(S.Boolean),
-          serviceAccount: S.optional(S.String),
-          multiZoneConfig: S.optional(__S(3389, __c105, 29)),
-          confidentialInstanceConfig: S.optional(__S(3390, __c105, 30)),
-          nodeGroupAffinity: S.optional(__S(3391, __c105, 31)),
-          subnetworkUri: S.optional(S.String),
-          serviceAccountScopes: S.optional(__S(4672, __c146, 0)),
-          autoZoneExcludeZoneUris: S.optional(__S(4672, __c146, 0)),
+          gcePdKmsKeyName: S.optional(S.String),
+          kmsKey: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GceClusterConfig" });
+      ).annotate({ identifier: "EncryptionConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           initializationActions: S.optional(__S(3361, __c105, 1)),
-          diagnosticBucket: S.optional(S.String),
-          gkeClusterConfig: S.optional(__S(3370, __c105, 10)),
-          autoscalingConfig: S.optional(__S(3371, __c105, 11)),
-          auxiliaryNodeGroups: S.optional(__S(3373, __c105, 13)),
-          schedulingConfig: S.optional(__S(3374, __c105, 14)),
-          secondaryWorkerFlexibleConfig: S.optional(__S(3375, __c105, 15)),
-          tempBucket: S.optional(S.String),
-          configBucket: S.optional(S.String),
-          dataprocMetricConfig: S.optional(__S(3378, __c105, 18)),
-          encryptionConfig: S.optional(__S(3379, __c105, 19)),
-          secondaryWorkerConfig: S.optional(__S(3343, __c104, 15)),
-          workerFlexibleConfig: S.optional(__S(3375, __c105, 15)),
-          metastoreConfig: S.optional(__S(3380, __c105, 20)),
-          masterFlexibleConfig: S.optional(__S(3375, __c105, 15)),
-          engine: S.optional(S.String),
-          lifecycleConfig: S.optional(__S(3381, __c105, 21)),
-          securityConfig: S.optional(__S(3384, __c105, 24)),
-          endpointConfig: S.optional(__S(3385, __c105, 25)),
-          clusterTier: S.optional(S.String),
-          workerConfig: S.optional(__S(3343, __c104, 15)),
-          softwareConfig: S.optional(__S(3386, __c105, 26)),
+          securityConfig: S.optional(__S(3364, __c105, 4)),
+          auxiliaryNodeGroups: S.optional(__S(3366, __c105, 6)),
+          workerFlexibleConfig: S.optional(__S(3367, __c105, 7)),
           clusterType: S.optional(S.String),
-          gceClusterConfig: S.optional(__S(3392, __c106, 0)),
+          lifecycleConfig: S.optional(__S(3368, __c105, 8)),
+          masterFlexibleConfig: S.optional(__S(3367, __c105, 7)),
+          secondaryWorkerConfig: S.optional(__S(3343, __c104, 15)),
+          endpointConfig: S.optional(__S(3369, __c105, 9)),
+          dataprocMetricConfig: S.optional(__S(3372, __c105, 12)),
+          tempBucket: S.optional(S.String),
+          gceClusterConfig: S.optional(__S(3378, __c105, 18)),
+          gkeClusterConfig: S.optional(__S(3387, __c105, 27)),
+          autoscalingConfig: S.optional(__S(3388, __c105, 28)),
+          clusterTier: S.optional(S.String),
+          metastoreConfig: S.optional(__S(3389, __c105, 29)),
+          diagnosticBucket: S.optional(S.String),
+          softwareConfig: S.optional(__S(3390, __c105, 30)),
+          engine: S.optional(S.String),
+          secondaryWorkerFlexibleConfig: S.optional(__S(3367, __c105, 7)),
+          configBucket: S.optional(S.String),
+          schedulingConfig: S.optional(__S(3391, __c105, 31)),
+          encryptionConfig: S.optional(__S(3392, __c106, 0)),
+          workerConfig: S.optional(__S(3343, __c104, 15)),
           masterConfig: S.optional(__S(3343, __c104, 15)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
@@ -10854,90 +10833,90 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4672, __c146, 0)),
+          config: S.optional(__S(3393, __c106, 1)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          clusterName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ValueValidation" });
+      ).annotate({ identifier: "ManagedCluster" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String),
+          clusterLabels: S.optional(__S(3840, __c120, 0)),
+        }),
+      ).annotate({ identifier: "ClusterSelector" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          managedCluster: S.optional(__S(3425, __c107, 1)),
+          clusterSelector: S.optional(__S(3426, __c107, 2)),
+        }),
+      ).annotate({ identifier: "WorkflowTemplatePlacement" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           regexes: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "RegexValidation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(3425, __c107, 1)),
-          regex: S.optional(__S(3426, __c107, 2)),
-        }),
-      ).annotate({ identifier: "ParameterValidation" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(4672, __c146, 0)),
-          name: S.optional(S.String),
-          validation: S.optional(__S(3427, __c107, 3)),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TemplateParameter" });
     case 5:
-      return S.Array(__S(3428, __c107, 4));
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(4672, __c146, 0)),
+        }),
+      ).annotate({ identifier: "ValueValidation" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          sparkJob: S.optional(__S(2759, __c86, 7)),
-          sparkSqlJob: S.optional(__S(2755, __c86, 3)),
-          prestoJob: S.optional(__S(2754, __c86, 2)),
-          prerequisiteStepIds: S.optional(__S(4672, __c146, 0)),
-          hiveJob: S.optional(__S(2763, __c86, 11)),
-          flinkJob: S.optional(__S(2764, __c86, 12)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          stepId: S.optional(S.String),
-          scheduling: S.optional(__S(2761, __c86, 9)),
-          sparkRJob: S.optional(__S(2758, __c86, 6)),
-          trinoJob: S.optional(__S(2756, __c86, 4)),
-          pigJob: S.optional(__S(2757, __c86, 5)),
-          pysparkJob: S.optional(__S(2762, __c86, 10)),
-          hadoopJob: S.optional(__S(2760, __c86, 8)),
+          regex: S.optional(__S(3428, __c107, 4)),
+          values: S.optional(__S(3429, __c107, 5)),
         }),
-      ).annotate({ identifier: "OrderedJob" });
+      ).annotate({ identifier: "ParameterValidation" });
     case 7:
-      return S.Array(__S(3430, __c107, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3840, __c120, 0)),
-          config: S.optional(__S(3393, __c106, 1)),
-          clusterName: S.optional(S.String),
+          description: S.optional(S.String),
+          validation: S.optional(__S(3430, __c107, 6)),
+          name: S.optional(S.String),
+          fields: S.optional(__S(4672, __c146, 0)),
         }),
-      ).annotate({ identifier: "ManagedCluster" });
+      ).annotate({ identifier: "TemplateParameter" });
+    case 8:
+      return S.Array(__S(3431, __c107, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          clusterLabels: S.optional(__S(3840, __c120, 0)),
-          zone: S.optional(S.String),
+          sparkRJob: S.optional(__S(2755, __c86, 3)),
+          prerequisiteStepIds: S.optional(__S(4672, __c146, 0)),
+          flinkJob: S.optional(__S(2759, __c86, 7)),
+          stepId: S.optional(S.String),
+          pigJob: S.optional(__S(2762, __c86, 10)),
+          hadoopJob: S.optional(__S(2758, __c86, 6)),
+          pysparkJob: S.optional(__S(2760, __c86, 8)),
+          sparkJob: S.optional(__S(2764, __c86, 12)),
+          scheduling: S.optional(__S(2763, __c86, 11)),
+          hiveJob: S.optional(__S(2756, __c86, 4)),
+          prestoJob: S.optional(__S(2761, __c86, 9)),
+          sparkSqlJob: S.optional(__S(2754, __c86, 2)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          trinoJob: S.optional(__S(2757, __c86, 5)),
         }),
-      ).annotate({ identifier: "ClusterSelector" });
+      ).annotate({ identifier: "OrderedJob" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          managedCluster: S.optional(__S(3432, __c107, 8)),
-          clusterSelector: S.optional(__S(3433, __c107, 9)),
-        }),
-      ).annotate({ identifier: "WorkflowTemplatePlacement" });
+      return S.Array(__S(3433, __c107, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          encryptionConfig: S.optional(__S(3424, __c107, 0)),
-          createTime: S.optional(S.String),
-          id: S.optional(S.String),
-          parameters: S.optional(__S(3429, __c107, 5)),
-          jobs: S.optional(__S(3431, __c107, 7)),
-          placement: S.optional(__S(3434, __c107, 10)),
-          dagTimeout: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
-          name: S.optional(S.String),
           version: S.optional(S.Number),
+          id: S.optional(S.String),
+          dagTimeout: S.optional(S.String),
+          name: S.optional(S.String),
+          encryptionConfig: S.optional(__S(3424, __c107, 0)),
+          labels: S.optional(__S(3840, __c120, 0)),
+          placement: S.optional(__S(3427, __c107, 3)),
+          createTime: S.optional(S.String),
+          parameters: S.optional(__S(3432, __c107, 8)),
+          updateTime: S.optional(S.String),
+          jobs: S.optional(__S(3434, __c107, 10)),
         }),
       ).annotate({ identifier: "WorkflowTemplate" });
   }
@@ -10969,9 +10948,9 @@ function __c109(j: number): any {
           __S(3527, __c110, 7),
           S.Struct({
             region: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             actionOnFailedPrimaryWorkers: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10988,63 +10967,63 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateStartTime: S.optional(S.String),
-          detail: S.optional(S.String),
-          substate: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterStatus" });
-    case 1:
-      return S.Array(__S(3520, __c110, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           hdfsMetrics: S.optional(__S(3840, __c120, 0)),
           yarnMetrics: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "ClusterMetrics" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3840, __c120, 0)),
           componentVersion: S.optional(__S(3840, __c120, 0)),
+          properties: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "KubernetesSoftwareConfig" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           kubernetesNamespace: S.optional(S.String),
-          kubernetesSoftwareConfig: S.optional(__S(3523, __c110, 3)),
-          gkeClusterConfig: S.optional(__S(3370, __c105, 10)),
+          kubernetesSoftwareConfig: S.optional(__S(3521, __c110, 1)),
+          gkeClusterConfig: S.optional(__S(3387, __c105, 27)),
         }),
       ).annotate({ identifier: "KubernetesClusterConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metastoreConfig: S.optional(__S(3389, __c105, 29)),
+          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "AuxiliaryServicesConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kubernetesClusterConfig: S.optional(__S(3522, __c110, 2)),
+          auxiliaryServicesConfig: S.optional(__S(3523, __c110, 3)),
+          stagingBucket: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VirtualClusterConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
-          metastoreConfig: S.optional(__S(3380, __c105, 20)),
+          state: S.optional(S.String),
+          substate: S.optional(S.String),
+          stateStartTime: S.optional(S.String),
+          detail: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuxiliaryServicesConfig" });
+      ).annotate({ identifier: "ClusterStatus" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          stagingBucket: S.optional(S.String),
-          kubernetesClusterConfig: S.optional(__S(3524, __c110, 4)),
-          auxiliaryServicesConfig: S.optional(__S(3525, __c110, 5)),
-        }),
-      ).annotate({ identifier: "VirtualClusterConfig" });
+      return S.Array(__S(3525, __c110, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          clusterUuid: S.optional(S.String),
-          statusHistory: S.optional(__S(3521, __c110, 1)),
-          config: S.optional(__S(3393, __c106, 1)),
-          metrics: S.optional(__S(3522, __c110, 2)),
-          virtualClusterConfig: S.optional(__S(3526, __c110, 6)),
-          clusterName: S.optional(S.String),
-          status: S.optional(__S(3520, __c110, 0)),
           projectId: S.optional(S.String),
+          metrics: S.optional(__S(3520, __c110, 0)),
+          virtualClusterConfig: S.optional(__S(3524, __c110, 4)),
+          statusHistory: S.optional(__S(3526, __c110, 6)),
+          status: S.optional(__S(3525, __c110, 5)),
+          config: S.optional(__S(3393, __c106, 1)),
           labels: S.optional(__S(3840, __c120, 0)),
+          clusterName: S.optional(S.String),
+          clusterUuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -11056,10 +11035,10 @@ function __c111(j: number): any {
         S.Extend(
           __S(3344, __c104, 16),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            nodeGroupId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parentOperationId: S.optional(S.String.pipe(T.Query())),
+            nodeGroupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11197,29 +11176,29 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          amount: S.optional(S.Number),
           resourceName: S.optional(S.String),
-          amount: S.optional(S.String),
-          discoveryScript: S.optional(S.String),
-          vendor: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExecutorResourceRequest" });
+      ).annotate({ identifier: "TaskResourceRequest" });
     case 2:
       return S.Record(S.String, __S(3809, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          amount: S.optional(S.Number),
+          discoveryScript: S.optional(S.String),
+          amount: S.optional(S.String),
+          vendor: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TaskResourceRequest" });
+      ).annotate({ identifier: "ExecutorResourceRequest" });
     case 4:
       return S.Record(S.String, __S(3811, __c119, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           resourceProfileId: S.optional(S.Number),
-          executorResources: S.optional(__S(3810, __c119, 2)),
-          taskResources: S.optional(__S(3812, __c119, 4)),
+          taskResources: S.optional(__S(3810, __c119, 2)),
+          executorResources: S.optional(__S(3812, __c119, 4)),
         }),
       ).annotate({ identifier: "ResourceProfileInfo" });
     case 6:
@@ -11227,13 +11206,13 @@ function __c119(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          runtime: S.optional(__S(3808, __c119, 0)),
-          sparkProperties: S.optional(__S(3840, __c120, 0)),
           hadoopProperties: S.optional(__S(3840, __c120, 0)),
+          runtime: S.optional(__S(3808, __c119, 0)),
+          resourceProfiles: S.optional(__S(3814, __c119, 6)),
+          sparkProperties: S.optional(__S(3840, __c120, 0)),
+          metricsProperties: S.optional(__S(3840, __c120, 0)),
           systemProperties: S.optional(__S(3840, __c120, 0)),
           classpathEntries: S.optional(__S(3840, __c120, 0)),
-          resourceProfiles: S.optional(__S(3814, __c119, 6)),
-          metricsProperties: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "ApplicationEnvironmentInfo" });
   }
@@ -11265,8 +11244,8 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           version: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11298,12 +11277,12 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
+          gracefulTerminationTimeout: S.optional(S.String.pipe(T.Query())),
+          clusterUuid: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
           region: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          clusterUuid: S.optional(S.String.pipe(T.Query())),
-          gracefulTerminationTimeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11319,8 +11298,8 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          region: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
+          region: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11353,8 +11332,8 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           version: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11377,13 +11356,13 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          diagnosisInterval: S.optional(__S(4096, __c128, 0)),
-          jobs: S.optional(__S(4672, __c146, 0)),
           job: S.optional(S.String),
-          yarnApplicationId: S.optional(S.String),
           tarballAccess: S.optional(S.String),
-          yarnApplicationIds: S.optional(__S(4672, __c146, 0)),
+          jobs: S.optional(__S(4672, __c146, 0)),
           tarballGcsDir: S.optional(S.String),
+          yarnApplicationId: S.optional(S.String),
+          diagnosisInterval: S.optional(__S(4096, __c128, 0)),
+          yarnApplicationIds: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "DiagnoseClusterRequest" });
     case 2:
@@ -11391,9 +11370,9 @@ function __c128(j: number): any {
         S.Extend(
           __S(4097, __c128, 1),
           S.Struct({
+            projectId: S.String.pipe(T.Label()),
             clusterName: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11445,17 +11424,17 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          location: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+          expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(4672, __c146, 0)),
           role: S.optional(S.String),
+          members: S.optional(__S(4672, __c146, 0)),
           condition: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "Binding" });
@@ -11464,9 +11443,9 @@ function __c131(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           etag: S.optional(S.String),
           bindings: S.optional(__S(4194, __c131, 2)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -11669,9 +11648,9 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          jobId: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          jobId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11701,9 +11680,9 @@ function __c146(j: number): any {
 function __c147(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Number);
-    case 1:
       return S.Array(S.Number);
+    case 1:
+      return S.Record(S.String, S.Number);
   }
 }
 function __c148(j: number): any {
@@ -11711,28 +11690,28 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          killTasksSummary: S.optional(__S(4704, __c147, 0)),
-          numKilledTasks: S.optional(S.Number),
-          numCompletedStages: S.optional(S.Number),
-          numTasks: S.optional(S.Number),
-          numSkippedTasks: S.optional(S.Number),
-          stageIds: S.optional(__S(4672, __c146, 0)),
-          description: S.optional(S.String),
-          numActiveTasks: S.optional(S.Number),
-          name: S.optional(S.String),
-          submissionTime: S.optional(S.String),
-          numFailedTasks: S.optional(S.Number),
-          jobGroup: S.optional(S.String),
-          numActiveStages: S.optional(S.Number),
-          numSkippedStages: S.optional(S.Number),
-          numCompletedIndices: S.optional(S.Number),
-          numFailedStages: S.optional(S.Number),
-          completionTime: S.optional(S.String),
-          jobId: S.optional(S.String),
-          skippedStages: S.optional(__S(4705, __c147, 1)),
-          sqlExecutionId: S.optional(S.String),
-          numCompletedTasks: S.optional(S.Number),
           status: S.optional(S.String),
+          name: S.optional(S.String),
+          numCompletedTasks: S.optional(S.Number),
+          jobGroup: S.optional(S.String),
+          numActiveTasks: S.optional(S.Number),
+          numCompletedStages: S.optional(S.Number),
+          stageIds: S.optional(__S(4672, __c146, 0)),
+          numSkippedStages: S.optional(S.Number),
+          jobId: S.optional(S.String),
+          skippedStages: S.optional(__S(4704, __c147, 0)),
+          numKilledTasks: S.optional(S.Number),
+          completionTime: S.optional(S.String),
+          numFailedTasks: S.optional(S.Number),
+          numSkippedTasks: S.optional(S.Number),
+          submissionTime: S.optional(S.String),
+          numTasks: S.optional(S.Number),
+          numFailedStages: S.optional(S.Number),
+          sqlExecutionId: S.optional(S.String),
+          killTasksSummary: S.optional(__S(4705, __c147, 1)),
+          numCompletedIndices: S.optional(S.Number),
+          numActiveStages: S.optional(S.Number),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobData" });
   }
@@ -11767,9 +11746,9 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          clusterName: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11797,9 +11776,9 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region: S.String.pipe(T.Label()),
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
-          region: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11840,8 +11819,8 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentialsCiphertext: S.optional(S.String),
           clusterUuid: S.optional(S.String),
+          credentialsCiphertext: S.optional(S.String),
         }),
       ).annotate({ identifier: "InjectCredentialsRequest" });
     case 1:
@@ -11850,8 +11829,8 @@ function __c156(j: number): any {
           __S(4992, __c156, 0),
           S.Struct({
             project: S.String.pipe(T.Label()),
-            region: S.String.pipe(T.Label()),
             cluster: S.String.pipe(T.Label()),
+            region: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11870,8 +11849,8 @@ function __c157(j: number): any {
         S.Extend(
           __S(3435, __c107, 11),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11890,8 +11869,8 @@ function __c158(j: number): any {
         S.Extend(
           __S(3435, __c107, 11),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11946,8 +11925,8 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          version: S.optional(S.Number),
           parameters: S.optional(__S(3840, __c120, 0)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstantiateWorkflowTemplateRequest" });
   }
@@ -11977,8 +11956,8 @@ function __c163(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12007,11 +11986,11 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12025,8 +12004,8 @@ function __c165(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          batches: S.optional(__S(5281, __c165, 1)),
           unreachable: S.optional(__S(4672, __c146, 0)),
+          batches: S.optional(__S(5281, __c165, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBatchesResponse" });
@@ -12037,10 +12016,10 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://dataproc.googleapis.com/" }),
@@ -12055,9 +12034,9 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(4672, __c146, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(5344, __c167, 0)),
+          unreachable: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -12067,10 +12046,10 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12084,8 +12063,8 @@ function __c168(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(__S(5377, __c168, 1)),
           nextPageToken: S.optional(S.String),
+          sessions: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
@@ -12095,10 +12074,10 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12112,8 +12091,8 @@ function __c169(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessionTemplates: S.optional(__S(5409, __c169, 1)),
           nextPageToken: S.optional(S.String),
+          sessionTemplates: S.optional(__S(5409, __c169, 1)),
         }),
       ).annotate({ identifier: "ListSessionTemplatesResponse" });
   }
@@ -12123,8 +12102,8 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12143,9 +12122,9 @@ function __c171(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          templates: S.optional(__S(5472, __c171, 0)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(4672, __c146, 0)),
+          nextPageToken: S.optional(S.String),
+          templates: S.optional(__S(5472, __c171, 0)),
         }),
       ).annotate({ identifier: "ListWorkflowTemplatesResponse" });
   }
@@ -12155,9 +12134,9 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12173,11 +12152,11 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12236,8 +12215,8 @@ function __c175(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildClass: S.optional(S.String),
           buildInfo: S.optional(__S(5601, __c175, 1)),
+          buildClass: S.optional(S.String),
         }),
       ).annotate({ identifier: "NativeBuildInfoUiData" });
   }
@@ -12247,13 +12226,13 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           clusterName: S.optional(S.String.pipe(T.Query())),
           jobStateMatcher: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12267,9 +12246,9 @@ function __c176(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          jobs: S.optional(__S(5633, __c176, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(4672, __c146, 0)),
-          jobs: S.optional(__S(5633, __c176, 1)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -12279,10 +12258,10 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://dataproc.googleapis.com/" }),
@@ -12295,9 +12274,9 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12334,12 +12313,12 @@ function __c180(j: number): any {
         S.Extend(
           __S(3527, __c110, 7),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             gracefulDecommissionTimeout: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            clusterName: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            projectId: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            clusterName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12359,9 +12338,9 @@ function __c181(j: number): any {
           __S(2791, __c87, 7),
           S.Struct({
             jobId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12378,9 +12357,9 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           repairAction: S.optional(S.String),
           instanceNames: S.optional(__S(4672, __c146, 0)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodePool" });
     case 1:
@@ -12395,12 +12374,12 @@ function __c182(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodePools: S.optional(__S(5825, __c182, 1)),
-          dataprocSuperUser: S.optional(S.Boolean),
-          gracefulDecommissionTimeout: S.optional(S.String),
-          parentOperationId: S.optional(S.String),
           requestId: S.optional(S.String),
           clusterUuid: S.optional(S.String),
+          gracefulDecommissionTimeout: S.optional(S.String),
+          dataprocSuperUser: S.optional(S.Boolean),
           cluster: S.optional(__S(5826, __c182, 2)),
+          parentOperationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RepairClusterRequest" });
     case 4:
@@ -12408,9 +12387,9 @@ function __c182(j: number): any {
         S.Extend(
           __S(5827, __c182, 3),
           S.Struct({
+            clusterName: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
             region: S.String.pipe(T.Label()),
-            clusterName: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12427,9 +12406,9 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          repairAction: S.optional(S.String),
           requestId: S.optional(S.String),
           instanceNames: S.optional(__S(4672, __c146, 0)),
-          repairAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "RepairNodeGroupRequest" });
     case 1:
@@ -12455,9 +12434,9 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          gracefulDecommissionTimeout: S.optional(S.String),
-          size: S.optional(S.Number),
           parentOperationId: S.optional(S.String),
+          size: S.optional(S.Number),
+          gracefulDecommissionTimeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResizeNodeGroupRequest" });
     case 1:
@@ -12482,11 +12461,11 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          executorStatus: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          executorStatus: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12495,12 +12474,6 @@ function __c185(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchExecutorsProjectsLocationsBatchesSparkApplicationsRequest" });
-  }
-}
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6018, __c188, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -12510,14 +12483,20 @@ function __c186(j: number): any {
       ).annotate({ identifier: "SearchSparkApplicationExecutorsResponse" });
   }
 }
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(6018, __c188, 2));
+  }
+}
 function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalOnHeapStorageMemory: S.optional(S.String),
-          usedOffHeapStorageMemory: S.optional(S.String),
           totalOffHeapStorageMemory: S.optional(S.String),
+          usedOffHeapStorageMemory: S.optional(S.String),
+          totalOnHeapStorageMemory: S.optional(S.String),
           usedOnHeapStorageMemory: S.optional(S.String),
         }),
       ).annotate({ identifier: "MemoryMetrics" });
@@ -12537,35 +12516,35 @@ function __c188(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isActive: S.optional(S.Boolean),
-          totalInputBytes: S.optional(S.String),
-          rddBlocks: S.optional(S.Number),
-          addTime: S.optional(S.String),
+          memoryUsed: S.optional(S.String),
+          completedTasks: S.optional(S.Number),
+          totalShuffleRead: S.optional(S.String),
           activeTasks: S.optional(S.Number),
           peakMemoryMetrics: S.optional(__S(2368, __c74, 0)),
-          removeReason: S.optional(S.String),
-          totalShuffleRead: S.optional(S.String),
-          excludedInStages: S.optional(__S(4672, __c146, 0)),
-          attributes: S.optional(__S(3840, __c120, 0)),
-          failedTasks: S.optional(S.Number),
+          addTime: S.optional(S.String),
           hostPort: S.optional(S.String),
-          resourceProfileId: S.optional(S.Number),
-          diskUsed: S.optional(S.String),
-          executorId: S.optional(S.String),
-          memoryUsed: S.optional(S.String),
-          totalCores: S.optional(S.Number),
-          maxTasks: S.optional(S.Number),
-          completedTasks: S.optional(S.Number),
-          totalShuffleWrite: S.optional(S.String),
-          executorLogs: S.optional(__S(3840, __c120, 0)),
-          resources: S.optional(__S(6017, __c188, 1)),
-          totalTasks: S.optional(S.Number),
-          memoryMetrics: S.optional(__S(5984, __c187, 0)),
-          maxMemory: S.optional(S.String),
           isExcluded: S.optional(S.Boolean),
-          totalGcTimeMillis: S.optional(S.String),
-          removeTime: S.optional(S.String),
+          memoryMetrics: S.optional(__S(5984, __c187, 0)),
+          excludedInStages: S.optional(__S(4672, __c146, 0)),
+          maxTasks: S.optional(S.Number),
+          totalCores: S.optional(S.Number),
+          totalShuffleWrite: S.optional(S.String),
+          attributes: S.optional(__S(3840, __c120, 0)),
+          removeReason: S.optional(S.String),
+          totalInputBytes: S.optional(S.String),
+          executorLogs: S.optional(__S(3840, __c120, 0)),
+          diskUsed: S.optional(S.String),
           totalDurationMillis: S.optional(S.String),
+          totalTasks: S.optional(S.Number),
+          failedTasks: S.optional(S.Number),
+          resources: S.optional(__S(6017, __c188, 1)),
+          resourceProfileId: S.optional(S.Number),
+          isActive: S.optional(S.Boolean),
+          executorId: S.optional(S.String),
+          totalGcTimeMillis: S.optional(S.String),
+          rddBlocks: S.optional(S.Number),
+          removeTime: S.optional(S.String),
+          maxMemory: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutorSummary" });
   }
@@ -12575,8 +12554,8 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12600,10 +12579,10 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
           executorStatus: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12615,6 +12594,13 @@ function __c190(j: number): any {
       ).annotate({
         identifier: "SearchExecutorsProjectsLocationsSessionsSparkApplicationsRequest",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          sparkApplicationExecutors: S.optional(__S(5952, __c186, 0)),
+        }),
+      ).annotate({ identifier: "SearchSessionSparkApplicationExecutorsResponse" });
   }
 }
 function __c191(j: number): any {
@@ -12622,12 +12608,12 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          stageId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12658,12 +12644,12 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          stageId: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12689,10 +12675,10 @@ function __c194(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          jobStatus: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          jobStatus: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12701,12 +12687,6 @@ function __c194(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchJobsProjectsLocationsBatchesSparkApplicationsRequest" });
-  }
-}
-function __c195(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4736, __c148, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -12716,17 +12696,23 @@ function __c195(j: number): any {
       ).annotate({ identifier: "SearchSparkApplicationJobsResponse" });
   }
 }
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4736, __c148, 0));
+  }
+}
 function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
-          jobStatus: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           jobIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          jobStatus: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12735,6 +12721,13 @@ function __c196(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchJobsProjectsLocationsSessionsSparkApplicationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          sparkApplicationJobs: S.optional(__S(6240, __c195, 0)),
+        }),
+      ).annotate({ identifier: "SearchSessionSparkApplicationJobsResponse" });
   }
 }
 function __c197(j: number): any {
@@ -12742,10 +12735,10 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12756,12 +12749,6 @@ function __c197(j: number): any {
       ).annotate({
         identifier: "SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest",
       });
-  }
-}
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(66, __c2, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -12771,15 +12758,21 @@ function __c198(j: number): any {
       ).annotate({ identifier: "SearchSparkApplicationNativeSqlQueriesResponse" });
   }
 }
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(66, __c2, 2));
+  }
+}
 function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12790,6 +12783,13 @@ function __c199(j: number): any {
       ).annotate({
         identifier: "SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          sparkApplicationNativeSqlQueries: S.optional(__S(6336, __c198, 0)),
+        }),
+      ).annotate({ identifier: "SearchSessionSparkApplicationNativeSqlQueriesResponse" });
   }
 }
 function __c200(j: number): any {
@@ -12797,14 +12797,14 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           minEndTime: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          maxEndTime: S.optional(S.String.pipe(T.Query())),
-          minTime: S.optional(S.String.pipe(T.Query())),
-          maxTime: S.optional(S.String.pipe(T.Query())),
-          applicationStatus: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          minTime: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          applicationStatus: S.optional(S.String.pipe(T.Query())),
+          maxTime: S.optional(S.String.pipe(T.Query())),
+          maxEndTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12813,13 +12813,6 @@ function __c200(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchProjectsLocationsBatchesSparkApplicationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sparkApplications: S.optional(__S(6433, __c201, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchSparkApplicationsResponse" });
   }
 }
 function __c201(j: number): any {
@@ -12827,12 +12820,19 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(__S(1056, __c33, 0)),
           name: S.optional(S.String),
+          application: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "SparkApplication" });
     case 1:
       return S.Array(__S(6432, __c201, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          sparkApplications: S.optional(__S(6433, __c201, 1)),
+        }),
+      ).annotate({ identifier: "SearchSparkApplicationsResponse" });
   }
 }
 function __c202(j: number): any {
@@ -12842,12 +12842,12 @@ function __c202(j: number): any {
         S.Struct({
           maxEndTime: S.optional(S.String.pipe(T.Query())),
           minTime: S.optional(S.String.pipe(T.Query())),
-          maxTime: S.optional(S.String.pipe(T.Query())),
-          applicationStatus: S.optional(S.String.pipe(T.Query())),
-          minEndTime: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          applicationStatus: S.optional(S.String.pipe(T.Query())),
+          minEndTime: S.optional(S.String.pipe(T.Query())),
+          maxTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12856,13 +12856,6 @@ function __c202(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchProjectsLocationsSessionsSparkApplicationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          sparkApplications: S.optional(__S(6433, __c201, 1)),
-        }),
-      ).annotate({ identifier: "SearchSessionSparkApplicationsResponse" });
   }
 }
 function __c203(j: number): any {
@@ -12870,12 +12863,12 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
+          planDescription: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          planDescription: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          details: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12886,6 +12879,12 @@ function __c203(j: number): any {
       ).annotate({
         identifier: "SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest",
       });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2176, __c68, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -12893,12 +12892,6 @@ function __c203(j: number): any {
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSparkApplicationSqlQueriesResponse" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2176, __c68, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
