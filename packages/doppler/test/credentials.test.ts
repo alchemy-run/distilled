@@ -37,10 +37,13 @@ describe("Doppler credentials", () => {
   test.each([
     "",
     "fixture token",
+    "fixture\n",
     "fixture\r\nInjected: value",
     "fixture\u0000",
     "fixture\u007f",
     "fixture\u{1f600}",
+    // Untyped JavaScript callers must not accidentally pass regex coercion.
+    123 as unknown as string,
   ])("rejects an invalid token during layer setup", async (token) => {
     const result = await Effect.runPromise(
       Effect.flip(
@@ -95,6 +98,18 @@ describe("Doppler credentials", () => {
       _tag: "ConfigError",
       message: "Doppler API token is unavailable",
     });
+  });
+
+  test("rejects a non-string endpoint even when coercion produces a valid URL", async () => {
+    const apiBaseUrl = { toString: () => "https://doppler.invalid" } as unknown as string;
+    const result = await Effect.runPromise(
+      Effect.flip(
+        Effect.flatten(Credentials).pipe(
+          Effect.provide(fromApiKey({ apiKey: Redacted.make("fixture"), apiBaseUrl })),
+        ),
+      ),
+    );
+    expect(result).toMatchObject({ _tag: "ConfigError" });
   });
 
   test.each([

@@ -1,5 +1,9 @@
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+} from "@distilled.cloud/core/protocol-rest";
 /**
  * DopplerProtocol -- hand-written.
  *
@@ -31,14 +35,12 @@ import { UnknownDopplerError, DopplerParseError, type DopplerServiceError } from
  * Doppler's error envelope is shared by authenticated and anonymous
  * endpoints. The API returns either a single message or a messages array.
  */
-const errorEnvelope = (body: unknown) => {
+const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (!Predicate.isObject(body)) return undefined;
-  const code = Record.get(body, "code").pipe(
-    Option.filter(Predicate.isString),
-    Option.orElse(() => Record.get(body, "error").pipe(Option.filter(Predicate.isString))),
-  );
-  const message = Record.get(body, "message").pipe(
-    Option.filter(Predicate.isString),
+  const stringMember = (key: string) =>
+    Record.get(body, key).pipe(Option.filter(Predicate.isString));
+  const code = stringMember("code").pipe(Option.orElse(() => stringMember("error")));
+  const message = stringMember("message").pipe(
     Option.orElse(() =>
       Record.get(body, "messages").pipe(
         Option.flatMap((messages) =>

@@ -11,8 +11,10 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Filter from "effect/Filter";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
 import * as Redacted from "effect/Redacted";
 import * as Str from "effect/String";
 
@@ -28,6 +30,33 @@ export class Credentials
     "DopplerCredentials",
   ) {}
 
+/** The credential string is checked without retaining or reporting its value. */
+const isApiToken = /*@__PURE__*/ Filter.toPredicate(
+  /*@__PURE__*/ Filter.compose(
+    Filter.string,
+    /*@__PURE__*/ Filter.fromPredicate((token: string) => /^[!-~]+$/.test(token)),
+  ),
+);
+
+// WHATWG URL parsing also accepts shorthand such as "https:host" and
+// silently removes tabs/newlines and empty userinfo. Require an explicit
+// HTTP(S) authority without userinfo before normalizing the URL.
+const isEndpointText = /*@__PURE__*/ Filter.toPredicate(
+  /*@__PURE__*/ Filter.compose(
+    Filter.string,
+    /*@__PURE__*/ Filter.fromPredicate(
+      (url: string) =>
+        /^https?:\/\/[^/?#\\\s@]+(?:[/?#]|$)/i.test(url) && !/[\\\s\p{Cc}]/u.test(url),
+    ),
+  ),
+);
+
+const invalidUrl = () =>
+  new ConfigError({
+    message:
+      "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
+  });
+
 /**
  * Validate configuration before constructing a credentials layer.
  *
@@ -39,45 +68,33 @@ export class Credentials
  *
  * Custom credentials layers must use this check as well.
  */
-export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
-  Effect.gen(function* () {
-    const token = yield* Effect.try({
-      try: () => Redacted.value(config.apiKey),
-      catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
-    });
-    if (!/^[!-~]+$/.test(token)) {
-      return yield* new ConfigError({
-        message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
-      });
-    }
-    const invalidUrl = () =>
-      new ConfigError({
-        message:
-          "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
-      });
-    // WHATWG URL parsing also accepts shorthand such as "https:host" and
-    // silently removes tabs/newlines and empty userinfo. Require an explicit
-    // HTTP(S) authority without userinfo before normalizing the URL.
-    if (
-      !/^https?:\/\/[^/?#\\\s@]+(?:[/?#]|$)/i.test(config.apiBaseUrl) ||
-      /[\\\s\p{Cc}]/u.test(config.apiBaseUrl)
-    ) {
-      return yield* invalidUrl();
-    }
-    const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
-      Effect.mapError(invalidUrl),
-    );
-    if (
-      (url.protocol !== "http:" && url.protocol !== "https:") ||
-      Str.isNonEmpty(url.username) ||
-      Str.isNonEmpty(url.password) ||
-      Str.includes("?")(url.href) ||
-      Str.includes("#")(url.href)
-    ) {
-      return yield* invalidUrl();
-    }
-    return { ...config, apiBaseUrl: Str.replace(/\/+$/, "")(url.href) } as Checked<Config>;
+export const check = /*@__PURE__*/ Effect.fnUntraced(function* (config: Config) {
+  const token = yield* Effect.try({
+    try: () => Redacted.value(config.apiKey),
+    catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
   });
+  if (!isApiToken(token)) {
+    return yield* new ConfigError({
+      message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
+    });
+  }
+  if (!isEndpointText(config.apiBaseUrl)) {
+    return yield* invalidUrl();
+  }
+  const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
+    Effect.mapError(invalidUrl),
+  );
+  if (
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    Str.isNonEmpty(url.username) ||
+    Str.isNonEmpty(url.password) ||
+    Str.includes("?")(url.href) ||
+    Str.includes("#")(url.href)
+  ) {
+    return yield* invalidUrl();
+  }
+  return { ...config, apiBaseUrl: Str.replace(/\/+$/, "")(url.href) } as Checked<Config>;
+});
 
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
   Layer.effect(Credentials, Effect.map(Effect.flatMap(config, check), Effect.succeed));
@@ -114,12 +131,15 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ envConfig.pipe(
     /*@__PURE__*/ Effect.mapError((error) =>
-      error._tag === "ConfigError"
-        ? new ConfigError({
+      Match.valueTags(error, {
+        ConfigError: (error) =>
+          new ConfigError({
             key: error.key,
             message: "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required",
-          })
-        : new ConfigError({ message: "Unable to read Doppler credential configuration" }),
+          }),
+        SourceError: () =>
+          new ConfigError({ message: "Unable to read Doppler credential configuration" }),
+      }),
     ),
   ),
 );

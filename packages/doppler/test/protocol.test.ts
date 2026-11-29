@@ -35,6 +35,7 @@ describe("Doppler protocol", () => {
   test.each([
     [{ messages: ["fixture identity rejected"] }, "fixture identity rejected"],
     [{ messages: [null, 7, "fixture identity rejected"] }, "fixture identity rejected"],
+    [{ message: 7, messages: [null, "fixture fallback"] }, "fixture fallback"],
     [{ message: "fixture message", messages: ["fixture fallback"] }, "fixture message"],
     [{ messages: { message: "fixture" } }, "HTTP 401"],
     [null, "HTTP 401"],
