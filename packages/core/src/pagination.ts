@@ -22,14 +22,12 @@ import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import { SdkError } from "./sdk-error.ts";
 
-/**
- * Get a value from an object using a dot-separated path (e.g.
- * `"resultInfo.page"`). Used for pagination traits and nested access.
- */
-export const getPath = (obj: unknown, path: string): unknown => {
+/** Walk a path, optionally stopping at its first collection. */
+const walkPath = (obj: unknown, path: string, stopAtArray: boolean): unknown => {
   const parts = path.split(".");
   let current: unknown = obj;
   for (const part of parts) {
+    if (stopAtArray && Array.isArray(current)) return current;
     if (current == null || typeof current !== "object") {
       return undefined;
     }
@@ -37,6 +35,12 @@ export const getPath = (obj: unknown, path: string): unknown => {
   }
   return current;
 };
+
+/**
+ * Get a value from an object using a dot-separated path (e.g.
+ * `"resultInfo.page"`). Used for pagination traits and nested access.
+ */
+export const getPath = (obj: unknown, path: string): unknown => walkPath(obj, path, false);
 
 /**
  * Collect the items a dot-separated path selects, flattening arrays as it
@@ -148,7 +152,9 @@ export const paginateSingle: PaginationStrategy = (operation, input) =>
  * `outputToken` when it advances; otherwise the page number is incremented.
  * When no output token is declared, an items path is required and traversal
  * terminates on an empty page, not on a short page. The items path must
- * resolve to an array (or null); the page number must advance as a
+ * lead to an array (or null). If it crosses an array, that first array
+ * determines whether the page is empty; nullable or filtered-out items
+ * do not terminate traversal early. The page number must advance as a
  * non-negative safe integer. A dotted input token updates its nested
  * member without changing the caller's input.
  */
@@ -199,14 +205,16 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       // *advancing* page number; otherwise advance by one and terminate when
       // a page comes back with no items (or the token is absent). A `null`
       // items member (e.g. `result: null`) is an empty page, as in `getItems`.
-      // RawResponseRoot operations return the list itself, not its synthetic
-      // Smithy wrapper member (for example, Doppler change requests).
-      const items =
-        !outputToken && Array.isArray(response)
-          ? response
-          : pagination.items
-            ? (getPath(response, pagination.items) as readonly unknown[] | null | undefined)
-            : undefined;
+      // For items-only pagination, stop at the first array along the path.
+      // RawResponseRoot operations return the array itself; paths crossing
+      // arrays (e.g. edges.node) also use the underlying page's length.
+      // The items stream still extracts values using getItems.
+      const items = pagination.items
+        ? (walkPath(response, pagination.items, !outputToken) as
+            | readonly unknown[]
+            | null
+            | undefined)
+        : undefined;
       if (!outputToken && items !== null && !Array.isArray(items)) {
         return yield* Effect.fail(
           new SdkError({

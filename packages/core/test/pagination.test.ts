@@ -118,6 +118,25 @@ describe("page-number pagination without a continuation token", () => {
     expect(requests).toEqual([Number.MAX_SAFE_INTEGER]);
   });
 
+  test("uses the page array, not the extracted item count, for paths crossing arrays", async () => {
+    const requests: number[] = [];
+    const pages = [[{ node: null }], [{ node: 42 }], []];
+    const stream = paginatePageNumber(
+      (input: { page?: number }) =>
+        Effect.sync(() => {
+          const page = input.page ?? 1;
+          requests.push(page);
+          return { result: { edges: pages[page - 1] ?? [] } };
+        }),
+      {},
+      { ...trait, items: "result.edges.node" },
+    );
+    expect(
+      await Effect.runPromise(Stream.runCollect(extractItems(stream, "result.edges.node"))),
+    ).toEqual([42]);
+    expect(requests).toEqual([1, 2, 3]);
+  });
+
   test("handles raw array responses without a synthetic wrapper", async () => {
     const requests: number[] = [];
     const stream = paginatePageNumber(
