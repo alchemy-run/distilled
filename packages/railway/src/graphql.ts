@@ -433,6 +433,7 @@ export type ActiveProjectFeatureFlag =
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
   | "TRACING_AUTO_INSTRUMENTATION"
+  | "VM_CRON"
   | "VM_NEW_SERVICES"
   | "VM_VOLUMES"
   | "VOLUME_AUTO_GROW"
@@ -573,6 +574,8 @@ export type DeploymentEventStep =
   | "PUBLISH_IMAGE"
   | "SNAPSHOT_CODE"
   | "WAIT_FOR_DEPENDENCIES";
+
+export type DeploymentInstanceExecutionTrigger = "MANUAL" | "SCHEDULED";
 
 export type DeploymentInstanceStatus =
   | "CRASHED"
@@ -1604,6 +1607,7 @@ export interface ProjectFeatureFlagToggleInput {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VM_CRON"
     | "VM_NEW_SERVICES"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
@@ -3071,7 +3075,9 @@ export interface DeploymentInstanceExecution {
   readonly createdAt: string;
   readonly deploymentId: string;
   readonly deploymentMeta: unknown;
+  readonly exitCode: number | null;
   readonly id: string;
+  readonly scheduledFor: string | null;
   readonly status:
     | "CRASHED"
     | "CREATED"
@@ -3083,6 +3089,8 @@ export interface DeploymentInstanceExecution {
     | "RUNNING"
     | "SKIPPED"
     | "STOPPED";
+  readonly statusReason: string | null;
+  readonly trigger: "MANUAL" | "SCHEDULED" | null;
   readonly updatedAt: string;
 }
 
@@ -4277,6 +4285,7 @@ export interface Project {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VM_CRON"
     | "VM_NEW_SERVICES"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
@@ -5153,6 +5162,7 @@ export interface ServiceInstance {
   readonly tracingEnabled: boolean;
   readonly updatedAt: string;
   readonly upstreamUrl: string | null;
+  readonly vmCronPhaseSeconds: number | null;
   readonly watchPatterns: ReadonlyArray<string>;
 }
 
@@ -9188,8 +9198,12 @@ const DeploymentInstanceExecutionFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   deploymentId: scalarField("deploymentId"),
   deploymentMeta: scalarField("deploymentMeta"),
+  exitCode: scalarField("exitCode"),
   id: scalarField("id"),
+  scheduledFor: scalarField("scheduledFor"),
   status: scalarField("status"),
+  statusReason: scalarField("statusReason"),
+  trigger: scalarField("trigger"),
   updatedAt: scalarField("updatedAt"),
 };
 
@@ -11088,6 +11102,7 @@ const ServiceInstanceFields: TypeMeta["fields"] = {
   tracingEnabled: scalarField("tracingEnabled"),
   updatedAt: scalarField("updatedAt"),
   upstreamUrl: scalarField("upstreamUrl"),
+  vmCronPhaseSeconds: scalarField("vmCronPhaseSeconds"),
   watchPatterns: scalarField("watchPatterns"),
 };
 
