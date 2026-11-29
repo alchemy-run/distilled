@@ -234,6 +234,37 @@ describe("pagination over a bare-array response", () => {
     );
   });
 
+  test("an explicit page-number strategy accepts an items-only pagination trait", () => {
+    const operation = model.shapes["ns#ListThings"];
+    const numbered = {
+      ...model,
+      shapes: {
+        ...model.shapes,
+        "ns#ListThings": {
+          ...operation,
+          traits: {
+            ...operation.traits,
+            "smithy.api#paginated": {
+              ...operation.traits["smithy.api#paginated"],
+              mode: "page",
+            },
+          },
+        },
+      },
+    };
+    const { code } = generateService(numbered, {
+      ...pageSpec,
+      paginationProfiles: {
+        page: { strategy: "paginatePageNumber", itemsFallback: "" },
+      },
+    });
+    expect(code).toContain("export type ListThingsResponse = ThingList;");
+    expect(code).toMatch(
+      /PaginatedOperationMethod<\s*ListThingsRequest,\s*ListThingsResponse,\s*ListThingsError,\s*ExampleContext,\s*Thing\s*>/,
+    );
+    expect(code).toContain("paginatePageNumber");
+  });
+
   test("a profile that injects a page member keeps the struct form", () => {
     const { code } = generateService(model, {
       ...pageSpec,

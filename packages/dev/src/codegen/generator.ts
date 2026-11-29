@@ -47,8 +47,8 @@ import {
 } from "./operations.ts";
 import {
   assertPaginationFields,
-  CORE_STRATEGY_FIELDS,
   defaultStrategyFields,
+  strategyFields,
   type PaginationField,
   validatePaginated,
 } from "./pagination.ts";
@@ -1055,7 +1055,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           profile.requires?.(pg) ??
           (profile.strategy === undefined
             ? defaultStrategyFields(pg)
-            : CORE_STRATEGY_FIELDS[profile.strategy]);
+            : strategyFields(profile.strategy, pg));
         if (fields === undefined) {
           throw new Error(
             `pagination profile "${profileName}": ${strategy} is not a core strategy; ` +
