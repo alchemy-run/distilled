@@ -92,9 +92,9 @@ export interface ReadRequest {
   count?: number | undefined;
   /** Metered bytes limit. Non-streaming reads are capped by the default limit of 1 MiB. */
   bytes?: number | undefined;
-  /** Exclusive timestamp to read until. */
+  /** Exclusive timestamp to read until. Since record timestamps never decrease, a read at the tail stops without waiting once `tail.timestamp >= until`. */
   until?: number | undefined;
-  /** Duration in seconds to wait for new records. The default duration is 0 if there is a bound on `count`, `bytes`, or `until`, and otherwise infinite. Non-streaming reads are always bounded on `count` and `bytes`, so you can achieve long poll semantics by specifying a non-zero duration up to 60 seconds. In the context of an SSE or S2S streaming read, the duration will bound how much time can elapse between records throughout the lifetime of the session. When `wait` is 0 (explicitly or by default), a unary read that reaches the tail with no records returns `416`. A streaming read that reaches the tail before `count`, `bytes`, or `until` stops it ends cleanly after a message carrying the tail, as it also does once `wait` elapses. */
+  /** Duration in seconds to wait for new records. The default duration is 0 if there is a bound on `count`, `bytes`, or `until`, and otherwise infinite. Non-streaming reads are always bounded on `count` and `bytes`, so you can achieve long poll semantics by specifying a non-zero duration up to 60 seconds. In the context of an SSE or S2S streaming read, the duration will bound how much time can elapse between records throughout the lifetime of the session. When `wait` is 0 (explicitly or by default), a unary read that reaches the tail with no records returns `416` unless stopped first by `count`, `bytes`, or `until`. When a streaming read ends cleanly at the tail without exhausting `count` or `bytes`, its final message carries `tail` (see `ReadBatch.tail`). */
   wait?: number | undefined;
   /** Defines the interpretation of record data (header name, header value, and body) with the JSON content type. Use `raw` (default) for efficient transmission and storage of Unicode data -- storage will be in UTF-8. Use `base64` for safe transmission with efficient storage of binary data. */
   s2Format?: Format | (string & {}) | undefined;
