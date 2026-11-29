@@ -75,11 +75,18 @@ const MODE_STRATEGY: Readonly<Record<string, string>> = {
   single: "paginateSingle",
 };
 
+/** The fields a named core strategy reads for the given trait. */
+export const strategyFields = (
+  strategy: string,
+  trait: Partial<PaginatedTrait>,
+): readonly PaginationField[] | undefined =>
+  strategy === "paginatePageNumber" && !trait.outputToken
+    ? ["inputToken", "items"]
+    : CORE_STRATEGY_FIELDS[strategy];
+
 /** The fields core's `paginateWithDefaults` reads for the trait's mode (default `token`). */
 export const defaultStrategyFields = (trait: Partial<PaginatedTrait>): readonly PaginationField[] =>
-  trait.mode === "page" && !trait.outputToken
-    ? ["inputToken", "items"]
-    : CORE_STRATEGY_FIELDS[MODE_STRATEGY[trait.mode ?? "token"] ?? "paginateToken"]!;
+  strategyFields(MODE_STRATEGY[trait.mode ?? "token"] ?? "paginateToken", trait)!;
 
 /**
  * Throws when a paginated op's trait lacks a field its strategy reads: the
