@@ -1157,7 +1157,14 @@ export interface ConfigProviderSettings {
   [key: string]: unknown;
 }
 export type ConfigProviderEncodedHeadersMap = { [key: string]: string | undefined };
-export type ModelTypeCase0 = "chat" | "decision" | "image" | "video";
+export type ModelTypeCase0 =
+  | "chat"
+  | "decision"
+  | "image"
+  | "video"
+  | "realtime"
+  | "embedding"
+  | "transcription";
 export type ModelType = ModelTypeCase0 | string;
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
@@ -1170,6 +1177,7 @@ export interface ModelCompatibility {
   cacheFormat?: ModelCacheFormat | undefined;
   supportsThinkingBlockBinding?: boolean | undefined;
   supportsEffortUpdates?: boolean | undefined;
+  supportsSystemUpdates?: boolean | undefined;
   mediaInput?: ModelMediaInput | undefined;
 }
 export interface ConfigModelSettings {
@@ -1319,7 +1327,6 @@ export interface ConfigInfoEncodedExperimental {
   artifacts?: boolean | undefined;
   console_watches?: boolean | undefined;
   recommended_api?: boolean | undefined;
-  model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
@@ -7489,6 +7496,7 @@ function __c104(j: number): any {
           cacheFormat: S.optional(S.String),
           supportsThinkingBlockBinding: S.optional(S.Boolean),
           supportsEffortUpdates: S.optional(S.Boolean),
+          supportsSystemUpdates: S.optional(S.Boolean),
           mediaInput: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelCompatibility" });
