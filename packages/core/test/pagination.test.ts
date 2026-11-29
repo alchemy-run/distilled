@@ -50,6 +50,74 @@ describe("page-number pagination without a continuation token", () => {
     expect(result).toMatchObject({ _tag: "SdkError" });
   });
 
+  test("advances a nested page member without changing the original input", async () => {
+    const input = { pagination: { page: 0, per_page: 2 }, filter: "active" };
+    const requests: Array<typeof input> = [];
+    const stream = paginatePageNumber(
+      (request: typeof input) =>
+        Effect.sync(() => {
+          requests.push(request);
+          return {
+            result: { items: request.pagination.page < 2 ? [request.pagination.page] : [] },
+          };
+        }),
+      input,
+      {
+        ...trait,
+        inputToken: "pagination.page",
+        pageSize: "pagination.per_page",
+        items: "result.items",
+      },
+    );
+    expect(
+      await Effect.runPromise(Stream.runCollect(extractItems(stream, "result.items"))),
+    ).toEqual([0, 1]);
+    expect(requests).toEqual(
+      [0, 1, 2].map((page) => ({
+        pagination: { page, per_page: 2 },
+        filter: "active",
+      })),
+    );
+    expect(input).toEqual({ pagination: { page: 0, per_page: 2 }, filter: "active" });
+  });
+
+  test.each([-1, 0.5, Number.NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, "1"])(
+    "rejects an invalid starting page before invoking the operation (%s)",
+    async (page) => {
+      let requests = 0;
+      const stream = paginatePageNumber(
+        () =>
+          Effect.sync(() => {
+            requests++;
+            return { items: [] };
+          }),
+        { page },
+        trait,
+      );
+      expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
+        _tag: "SdkError",
+      });
+      expect(requests).toBe(0);
+    },
+  );
+
+  test("fails rather than requesting a page outside the safe integer range", async () => {
+    const requests: number[] = [];
+    const stream = paginatePageNumber(
+      (input: { page: number }) =>
+        Effect.sync(() => {
+          requests.push(input.page);
+          return { items: [1] };
+        }),
+      { page: Number.MAX_SAFE_INTEGER },
+      trait,
+    );
+    expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
+      _tag: "SdkError",
+    });
+    expect(requests).toEqual([Number.MAX_SAFE_INTEGER]);
+  });
+
   test("handles raw array responses without a synthetic wrapper", async () => {
     const requests: number[] = [];
     const stream = paginatePageNumber(

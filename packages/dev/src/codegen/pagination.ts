@@ -53,7 +53,9 @@ export type PaginationField = "inputToken" | "outputToken" | "items";
 
 /**
  * The trait fields each core strategy reads (`core/src/pagination.ts`).
- * A strategy given a trait without them dies on the first page.
+ * A strategy given a trait without its required fields fails on the first
+ * page. Page-number traversal may require items instead of an output token;
+ * use `strategyFields` when resolving a concrete trait.
  */
 export const CORE_STRATEGY_FIELDS: Readonly<Record<string, readonly PaginationField[]>> = {
   paginateToken: ["inputToken", "outputToken"],
@@ -90,7 +92,7 @@ export const defaultStrategyFields = (trait: Partial<PaginatedTrait>): readonly 
 
 /**
  * Throws when a paginated op's trait lacks a field its strategy reads: the
- * op would otherwise ship and die on its first `.pages()` call.
+ * op would otherwise ship and fail on its first `.pages()` call.
  */
 export const assertPaginationFields = (
   operation: string,

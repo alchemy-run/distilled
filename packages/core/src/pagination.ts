@@ -147,7 +147,10 @@ export const paginateSingle: PaginationStrategy = (operation, input) =>
  * Stream of pages using page-number pagination. The next page is taken from
  * `outputToken` when it advances; otherwise the page number is incremented.
  * When no output token is declared, an items path is required and traversal
- * terminates on an empty page, not on a short page.
+ * terminates on an empty page, not on a short page. The items path must
+ * resolve to an array (or null); the page number must advance as a
+ * non-negative safe integer. A dotted input token updates its nested
+ * member without changing the caller's input.
  */
 export const paginatePageNumber = <Input extends Record<string, unknown>, Output, E, R>(
   operation: (input: Input) => Effect.Effect<Output, E, R>,
@@ -162,13 +165,28 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
     );
   }
   type State = { page: number; done: boolean };
-  const startPage = typeof input[inputToken] === "number" ? (input[inputToken] as number) : 1;
+  const suppliedPage = getPath(input, inputToken);
+  const startPage = typeof suppliedPage === "number" ? suppliedPage : 1;
 
   return Stream.unfold({ page: startPage, done: false } as State, (state) =>
     Effect.gen(function* () {
       if (state.done) return undefined;
 
-      const requestPayload = { ...input, [inputToken]: state.page } as Input;
+      // An items-only traversal has no server-supplied next token to
+      // correct an invalid or no-longer-advancing numeric page.
+      if (
+        !outputToken &&
+        (!Number.isSafeInteger(state.page) ||
+          state.page < 0 ||
+          (suppliedPage != null && typeof suppliedPage !== "number"))
+      ) {
+        return yield* Effect.fail(
+          new SdkError({
+            message: "Page-number pagination requires a non-negative safe integer page",
+          }) as E,
+        );
+      }
+      const requestPayload = setPath(input, inputToken, state.page) as Input;
       const response = yield* operation(requestPayload);
 
       const nextPage = outputToken
