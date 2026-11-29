@@ -332,11 +332,11 @@ export type ActiveFeatureFlag =
   | "CLOUD_AGENTS"
   | "CLOUD_AGENT_BUILDER"
   | "CLOUD_AGENT_CHAT"
+  | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
   | "DATABASE_AGENT_TOOLS"
   | "HA_FOR_MONGO"
-  | "IN_DASHBOARD_SUPPORT"
   | "MAGIC_CONFIG"
   | "MANAGED_DATABASE_EDIT_WARNING"
   | "MANAGED_DATABASE_SETUP"
@@ -381,7 +381,6 @@ export type ActivePlatformFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
-  | "IN_DASHBOARD_SUPPORT"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -434,6 +433,7 @@ export type ActiveProjectFeatureFlag =
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
   | "TRACING_AUTO_INSTRUMENTATION"
+  | "VM_CRON"
   | "VM_NEW_SERVICES"
   | "VM_VOLUMES"
   | "VOLUME_AUTO_GROW"
@@ -575,6 +575,8 @@ export type DeploymentEventStep =
   | "SNAPSHOT_CODE"
   | "WAIT_FOR_DEPENDENCIES";
 
+export type DeploymentInstanceExecutionTrigger = "MANUAL" | "SCHEDULED";
+
 export type DeploymentInstanceStatus =
   | "CRASHED"
   | "CREATED"
@@ -611,6 +613,8 @@ export type EventSeverity = "CRITICAL" | "INFO" | "NOTICE" | "WARNING";
 
 /** Supported function runtime environments */
 export type FunctionRuntimeName = "bun";
+
+export type HealthcheckType = "EXEC" | "HTTP" | "TCP";
 
 /** A named reading of history, not a peer of the filter's own fields: a mode expands into them. */
 export type HistoryFilterMode = "ACTIVITY_FEED";
@@ -764,7 +768,6 @@ export type PlatformFeatureFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
-  | "IN_DASHBOARD_SUPPORT"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -1167,6 +1170,7 @@ export interface CloudAgentTaskDispatchInput {
   readonly cloudAgentId?: string | null | undefined;
   readonly context?: unknown | null | undefined;
   readonly conversationKey?: string | null | undefined;
+  readonly dashboardHandoff?: boolean | null | undefined;
   readonly environmentId: string;
   readonly externalRef?: string | null | undefined;
   readonly idempotencyKey?: string | null | undefined;
@@ -1413,11 +1417,11 @@ export interface FeatureFlagToggleInput {
     | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_CHAT"
+    | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "DATABASE_AGENT_TOOLS"
     | "HA_FOR_MONGO"
-    | "IN_DASHBOARD_SUPPORT"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -1603,6 +1607,7 @@ export interface ProjectFeatureFlagToggleInput {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VM_CRON"
     | "VM_NEW_SERVICES"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
@@ -1767,7 +1772,7 @@ export interface SandboxCreateInput {
   readonly resources?: SandboxResourcesInput | null | undefined;
   readonly sourceSandboxId?: string | null | undefined;
   readonly template?: SandboxTemplateInput | null | undefined;
-  readonly variables?: unknown | null | undefined;
+  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface SandboxDomainInput {
@@ -1784,7 +1789,7 @@ export interface SandboxTemplateInput {
   readonly instructions?: ReadonlyArray<string> | null | undefined;
   readonly name?: string | null | undefined;
   readonly region?: string | null | undefined;
-  readonly variables?: unknown | null | undefined;
+  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface ServiceConnectInput {
@@ -1797,13 +1802,14 @@ export interface ServiceCreateInput {
   readonly branch?: string | null | undefined;
   readonly environmentId?: string | null | undefined;
   readonly icon?: string | null | undefined;
+  readonly kind?: "WEBSITE" | null | undefined;
   readonly name?: string | null | undefined;
   readonly projectId: string;
   readonly registryCredentials?: RegistryCredentialsInput | null | undefined;
   readonly source?: ServiceSourceInput | null | undefined;
   readonly templateId?: string | null | undefined;
   readonly templateServiceId?: string | null | undefined;
-  readonly variables?: unknown | null | undefined;
+  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
 }
 
 export interface ServiceDomainCreateInput {
@@ -1858,8 +1864,11 @@ export interface ServiceInstanceUpdateInput {
   readonly cronSchedule?: string | null | undefined;
   readonly dockerfilePath?: string | null | undefined;
   readonly drainingSeconds?: number | null | undefined;
+  readonly healthcheckCommand?: string | null | undefined;
   readonly healthcheckPath?: string | null | undefined;
   readonly healthcheckTimeout?: number | null | undefined;
+  readonly healthcheckType?: "EXEC" | "HTTP" | "TCP" | null | undefined;
+  readonly hideUnhealthyReplicas?: boolean | null | undefined;
   readonly ipv6EgressEnabled?: boolean | null | undefined;
   readonly multiRegionConfig?: unknown | null | undefined;
   readonly nixpacksPlan?: unknown | null | undefined;
@@ -1878,6 +1887,11 @@ export interface ServiceInstanceUpdateInput {
   readonly startCommand?: string | null | undefined;
   readonly tracingEnabled?: boolean | null | undefined;
   readonly watchPatterns?: ReadonlyArray<string> | null | undefined;
+}
+
+export interface ServiceKindUpdateInput {
+  readonly kind?: "WEBSITE" | null | undefined;
+  readonly serviceId: string;
 }
 
 export interface ServiceSourceInput {
@@ -2030,7 +2044,7 @@ export interface TemplateDeployService {
   readonly tcpProxyApplicationPort?: number | null | undefined;
   readonly tcpProxyApplicationPorts?: ReadonlyArray<number> | null | undefined;
   readonly template: string;
-  readonly variables?: unknown | null | undefined;
+  readonly variables?: unknown | Redacted.Redacted<unknown> | null | undefined;
   readonly volumes?: ReadonlyArray<unknown> | null | undefined;
 }
 
@@ -2144,7 +2158,7 @@ export interface VariableCollectionUpsertInput {
   readonly replace?: boolean | null | undefined;
   readonly serviceId?: string | null | undefined;
   readonly skipDeploys?: boolean | null | undefined;
-  readonly variables: unknown;
+  readonly variables: unknown | Redacted.Redacted<unknown>;
 }
 
 export interface VariableDeleteInput {
@@ -2160,7 +2174,7 @@ export interface VariableUpsertInput {
   readonly projectId: string;
   readonly serviceId?: string | null | undefined;
   readonly skipDeploys?: boolean | null | undefined;
-  readonly value: string;
+  readonly value: string | Redacted.Redacted<string>;
 }
 
 export interface VolumeCreateInput {
@@ -2650,6 +2664,7 @@ export interface CloudAgentTaskCancelResult {
 
 export interface CloudAgentTaskHandle {
   readonly cloudAgentId: string;
+  readonly dashboardRunUrl: string | null;
   readonly deliveredAsReply: boolean;
   readonly replayed: boolean;
   readonly sessionId: string;
@@ -3060,7 +3075,9 @@ export interface DeploymentInstanceExecution {
   readonly createdAt: string;
   readonly deploymentId: string;
   readonly deploymentMeta: unknown;
+  readonly exitCode: number | null;
   readonly id: string;
+  readonly scheduledFor: string | null;
   readonly status:
     | "CRASHED"
     | "CREATED"
@@ -3072,6 +3089,8 @@ export interface DeploymentInstanceExecution {
     | "RUNNING"
     | "SKIPPED"
     | "STOPPED";
+  readonly statusReason: string | null;
+  readonly trigger: "MANUAL" | "SCHEDULED" | null;
   readonly updatedAt: string;
 }
 
@@ -3079,7 +3098,7 @@ export interface DeploymentSnapshot {
   readonly createdAt: string;
   readonly id: string;
   readonly updatedAt: string;
-  readonly variables: unknown;
+  readonly variables: Redacted.Redacted<unknown>;
   readonly variablesRedacted: boolean;
 }
 
@@ -4052,7 +4071,6 @@ export interface PlatformFeatureFlagStatus {
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
-    | "IN_DASHBOARD_SUPPORT"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -4267,6 +4285,7 @@ export interface Project {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VM_CRON"
     | "VM_NEW_SERVICES"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
@@ -5112,8 +5131,11 @@ export interface ServiceInstance {
   readonly edgeConfig: EdgeConfig | null;
   readonly environmentId: string;
   readonly hasEverDeployed: boolean;
+  readonly healthcheckCommand: string | null;
   readonly healthcheckPath: string | null;
   readonly healthcheckTimeout: number | null;
+  readonly healthcheckType: "EXEC" | "HTTP" | "TCP" | null;
+  readonly hideUnhealthyReplicas: boolean;
   readonly id: string;
   readonly ipv6EgressEnabled: boolean | null;
   readonly isUpdatable: boolean;
@@ -5140,6 +5162,7 @@ export interface ServiceInstance {
   readonly tracingEnabled: boolean;
   readonly updatedAt: string;
   readonly upstreamUrl: string | null;
+  readonly vmCronPhaseSeconds: number | null;
   readonly watchPatterns: ReadonlyArray<string>;
 }
 
@@ -5337,11 +5360,11 @@ export interface TeamMember {
     | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_CHAT"
+    | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "DATABASE_AGENT_TOOLS"
     | "HA_FOR_MONGO"
-    | "IN_DASHBOARD_SUPPORT"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -5594,11 +5617,11 @@ export interface User {
     | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_CHAT"
+    | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "DATABASE_AGENT_TOOLS"
     | "HA_FOR_MONGO"
-    | "IN_DASHBOARD_SUPPORT"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -5654,7 +5677,6 @@ export interface User {
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
-    | "IN_DASHBOARD_SUPPORT"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -6006,11 +6028,11 @@ export interface WorkspaceMember {
     | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_CHAT"
+    | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "DATABASE_AGENT_TOOLS"
     | "HA_FOR_MONGO"
-    | "IN_DASHBOARD_SUPPORT"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -8844,6 +8866,7 @@ const CloudAgentTaskCancelResultFields: TypeMeta["fields"] = {
 
 const CloudAgentTaskHandleFields: TypeMeta["fields"] = {
   cloudAgentId: scalarField("cloudAgentId"),
+  dashboardRunUrl: scalarField("dashboardRunUrl"),
   deliveredAsReply: scalarField("deliveredAsReply"),
   replayed: scalarField("replayed"),
   sessionId: scalarField("sessionId"),
@@ -9175,8 +9198,12 @@ const DeploymentInstanceExecutionFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   deploymentId: scalarField("deploymentId"),
   deploymentMeta: scalarField("deploymentMeta"),
+  exitCode: scalarField("exitCode"),
   id: scalarField("id"),
+  scheduledFor: scalarField("scheduledFor"),
   status: scalarField("status"),
+  statusReason: scalarField("statusReason"),
+  trigger: scalarField("trigger"),
   updatedAt: scalarField("updatedAt"),
 };
 
@@ -9184,7 +9211,7 @@ const DeploymentSnapshotFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   id: scalarField("id"),
   updatedAt: scalarField("updatedAt"),
-  variables: scalarField("variables"),
+  variables: scalarField("variables", { sensitive: true }),
   variablesRedacted: scalarField("variablesRedacted"),
 };
 
@@ -11044,8 +11071,11 @@ const ServiceInstanceFields: TypeMeta["fields"] = {
   edgeConfig: objectField("edgeConfig", EdgeConfig),
   environmentId: scalarField("environmentId"),
   hasEverDeployed: scalarField("hasEverDeployed"),
+  healthcheckCommand: scalarField("healthcheckCommand"),
   healthcheckPath: scalarField("healthcheckPath"),
   healthcheckTimeout: scalarField("healthcheckTimeout"),
+  healthcheckType: scalarField("healthcheckType"),
+  hideUnhealthyReplicas: scalarField("hideUnhealthyReplicas"),
   id: scalarField("id"),
   ipv6EgressEnabled: scalarField("ipv6EgressEnabled"),
   isUpdatable: scalarField("isUpdatable"),
@@ -11072,6 +11102,7 @@ const ServiceInstanceFields: TypeMeta["fields"] = {
   tracingEnabled: scalarField("tracingEnabled"),
   updatedAt: scalarField("updatedAt"),
   upstreamUrl: scalarField("upstreamUrl"),
+  vmCronPhaseSeconds: scalarField("vmCronPhaseSeconds"),
   watchPatterns: scalarField("watchPatterns"),
 };
 
@@ -13897,7 +13928,7 @@ export const Railway = {
     readonly projectId: string;
     readonly serviceId?: string | null | undefined;
     readonly unrendered?: boolean | null | undefined;
-  }): Query<unknown, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Redacted.Redacted<unknown>, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "query",
       "variables",
@@ -13910,12 +13941,13 @@ export const Railway = {
         unrendered: "Boolean",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { sensitive: true },
     ),
   variablesForServiceDeployment: (args: {
     readonly environmentId: string;
     readonly projectId: string;
     readonly serviceId: string;
-  }): Query<unknown, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Redacted.Redacted<unknown>, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "query",
       "variablesForServiceDeployment",
@@ -13923,6 +13955,7 @@ export const Railway = {
       args,
       { environmentId: "String!", projectId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { sensitive: true },
     ),
   volumeInstance: (args: {
     readonly id: string;
@@ -15984,6 +16017,17 @@ export const Railway = {
       false,
       args,
       { environmentId: "String!", serviceId: "String!" },
+      globalErrors,
+    ),
+  serviceKindUpdate: (args: {
+    readonly input: ServiceKindUpdateInput;
+  }): Query<boolean, RailwayGlobalError> =>
+    rootLeaf(
+      "mutation",
+      "serviceKindUpdate",
+      false,
+      args,
+      { input: "ServiceKindUpdateInput!" },
       globalErrors,
     ),
   serviceRemoveUpstreamUrl: (args: { readonly id: string }): Query<Service, RailwayGlobalError> =>

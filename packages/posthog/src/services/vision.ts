@@ -883,6 +883,8 @@ export interface SignalScoutConfigOptions {
   report_actions?: SignalScoutConfigOptionsReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day?: number | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -968,6 +970,36 @@ export type SignalScoutConfigPauseReasonEnum =
   | "background_removed";
 /** * `team` - Team * `background` - Background */
 export type SignalScoutConfigManagedByEnum = "team" | "background";
+/** * `slack_dm` - Slack direct message * `slack_channel` - Slack channel */
+export type SignalScoutMessageDeliveryTargetTypeEnum = "slack_dm" | "slack_channel";
+export interface SignalScoutMessageTarget {
+  type: SignalScoutMessageDeliveryTargetTypeEnum;
+  /** Slack member ID, for `slack_dm`. */
+  user?: string | undefined;
+  /** Slack channel ID, for `slack_channel`. Never a shared channel. */
+  channel?: string | undefined;
+}
+export type SignalScoutMessageRouteToList = Array<SignalScoutMessageTarget>;
+export interface SignalScoutMessageRoute {
+  /** Slug the scout names to send on this route. */
+  key: string;
+  /** When the scout should send, shown in its run prompt. */
+  when: string;
+  to: SignalScoutMessageRouteToList;
+}
+/** Routes the scout may message on, through `slack.integration_id`. Omit to keep, `[]` to clear. */
+export type SignalScoutRoutedOutputDestinationsMessagesList = Array<SignalScoutMessageRoute>;
+/** Output destinations plus message routes. Only the config create and update paths take routes, so the scout and source-product create tools keep their schemas small. */
+export interface SignalScoutRoutedOutputDestinations {
+  /** Slack destination for each emitted scout finding or report. Null or omitted disables Slack delivery. */
+  slack?: SignalScoutSlackDestination | null | undefined;
+  /** The CDP destination another product provisioned for this scout's reports. Null or omitted means no webhook. Unlike Slack, Signals does not deliver this itself: the reference lives here so the owning product can manage the destination's lifecycle. */
+  webhook?: SignalScoutWebhookDestination | null | undefined;
+  /** Whether this scout's reports appear in the shared inbox. Defaults to true. Set false to keep the reports this scout authors out of the inbox and its Slack notifications, for example for a digest scout read in Slack. Reports this scout only edits are not affected. An update that omits this key keeps the stored value. */
+  inbox?: boolean | undefined;
+  /** Routes the scout may message on, through `slack.integration_id`. Omit to keep, `[]` to clear. */
+  messages?: SignalScoutRoutedOutputDestinationsMessagesList | undefined;
+}
 /** Optional JSON Schema (draft 2020-12) describing ONE structured record this scout produces via `scout-record-output` -- e.g. a per-report quality judgment (`{"type": "object", "properties": {"verdict": {"enum": ["good", "bad", "unsure"]}, "reason": {"type": "string"}}, "required": ["verdict", "reason"]}`). The root must be `"type": "object"`. Setting a schema turns the structured-output channel on: the run prompt renders the schema and every submitted record is validated against it and recorded in the project as a `$scout_structured_output` event, queryable like any event. The channel also requires emit -- a dry-run scout has nowhere to record to. Cardinality is the scout's call (one record per run, one per judged entity, ...). Null = channel off. Setting a schema requires skill-authoring authorization (the `llm_skill:write` scope and skill editor access) since the scout reads it verbatim in its prompt; clearing it needs only the config write. Records validate against the schema in force when the run was dispatched. */
 export type SignalScoutConfigStructuredOutputSchemaMap = { [key: string]: unknown | undefined };
 /** MCP gateway servers (by id) this scout's runs may use, chosen from the connections members shared to the whole team. Selection is per scout: an empty list gives the scout no MCP servers. Applies from the scout's next run. */
@@ -1017,7 +1049,7 @@ export interface SignalScoutConfig {
   /** Optional five-field cron expression evaluated in the project timezone, e.g. '30 9 * * *'. Takes precedence over `run_interval_minutes` when set. Null means the rolling interval schedule. */
   run_cron_schedule: string | null;
   /** Destinations that receive each finding or report this scout emits. Empty when none is configured. */
-  output_destinations: SignalScoutOutputDestinations;
+  output_destinations: SignalScoutRoutedOutputDestinations;
   /** Optional JSON Schema (draft 2020-12) describing ONE structured record this scout produces via `scout-record-output` -- e.g. a per-report quality judgment (`{"type": "object", "properties": {"verdict": {"enum": ["good", "bad", "unsure"]}, "reason": {"type": "string"}}, "required": ["verdict", "reason"]}`). The root must be `"type": "object"`. Setting a schema turns the structured-output channel on: the run prompt renders the schema and every submitted record is validated against it and recorded in the project as a `$scout_structured_output` event, queryable like any event. The channel also requires emit -- a dry-run scout has nowhere to record to. Cardinality is the scout's call (one record per run, one per judged entity, ...). Null = channel off. Setting a schema requires skill-authoring authorization (the `llm_skill:write` scope and skill editor access) since the scout reads it verbatim in its prompt; clearing it needs only the config write. Records validate against the schema in force when the run was dispatched. */
   structured_output_schema: SignalScoutConfigStructuredOutputSchemaMap | null;
   /** What the scout's sandbox can reach over the network while it runs. `trusted` (the default) restricts runs to the platform's trusted-domain allowlist (PostHog, GitHub, common package registries). `full` lets the scout reach any site, for skills that read external sources such as documentation or papers. * `trusted` - Trusted domains only * `full` - Full */
@@ -1036,6 +1068,10 @@ export interface SignalScoutConfig {
   report_actions: SignalScoutConfigReportActionsList;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day: number;
+  /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
+  max_messages_per_day: number | null;
+  /** The message limit this scout's runs apply in any 24 hours: `max_messages_per_day`, or the project default when it is null, capped at the project's ceiling. */
+  message_cap: number;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -2109,6 +2145,14 @@ export interface ObservationSignalReport {
 export type ListVisionObservationsSignalReportsResponseBodyList = Array<ObservationSignalReport>;
 export type ListVisionObservationsSignalReportsResponse =
   ListVisionObservationsSignalReportsResponseBodyList;
+export interface ListVisionRequestsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Only requests made with this `reference`. Returns the newest 20 of the last 30 days at most. */
+  reference: string;
+}
+export type ListVisionRequestsResponseBodyList = Array<ObservationRequest>;
+export type ListVisionRequestsResponse = ListVisionRequestsResponseBodyList;
 export type ListVisionScannersRequestOrderBy =
   | "-created_at"
   | "-created_by"
@@ -2848,7 +2892,7 @@ export const createVisionObservationsViewed: API.OperationMethod<
   CreateVisionObservationsViewedError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<CreateVisionObservationsViewedRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreateVisionObservationsViewedRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<CreateVisionObservationsViewedResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2866,8 +2910,8 @@ export const createVisionRequest: API.OperationMethod<
   CreateVisionRequestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2945, __c92, 1) as any as S.Schema<CreateVisionRequestRequest>,
-  output: __S(3010, __c94, 2) as any as S.Schema<ObservationRequest>,
+  input: __S(2977, __c93, 1) as any as S.Schema<CreateVisionRequestRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<ObservationRequest>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3113,7 +3157,7 @@ export const createVisionScannersScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(516, __c16, 4) as any as S.Schema<CreateVisionScannersScoutRequest>,
-  output: __S(519, __c16, 7) as any as S.Schema<ScannerScoutCreateResponse>,
+  output: __S(524, __c16, 12) as any as S.Schema<ScannerScoutCreateResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3236,7 +3280,7 @@ export const getVisionRequest: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetVisionRequestRequest>,
-  output: __S(3010, __c94, 2) as any as S.Schema<ObservationRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<ObservationRequest>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3550,6 +3594,24 @@ export const listVisionObservationsSignalReports: API.OperationMethod<
   span: "ListVisionObservationsSignalReports",
 }));
 
+export type ListVisionRequestsError = PosthogOpError;
+/** The requests made with one `reference`, newest first, so a caller can find them again by its own id. */
+export const listVisionRequests: API.OperationMethod<
+  ListVisionRequestsRequest,
+  ListVisionRequestsResponse,
+  ListVisionRequestsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1728, __c54, 0) as any as S.Schema<ListVisionRequestsRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListVisionRequestsResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVisionRequests",
+}));
+
 export type ListVisionScannersError = PosthogOpError;
 /** CRUD for Replay Vision scanners. */
 export const listVisionScanners: API.OperationMethod<
@@ -3558,8 +3620,8 @@ export const listVisionScanners: API.OperationMethod<
   ListVisionScannersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ListVisionScannersRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<PaginatedReplayScannerListOutput>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ListVisionScannersRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<PaginatedReplayScannerListOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3576,8 +3638,8 @@ export const listVisionScannersBackfills: API.OperationMethod<
   ListVisionScannersBackfillsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListVisionScannersBackfillsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<PaginatedReplayScannerBackfillList>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListVisionScannersBackfillsRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<PaginatedReplayScannerBackfillList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3594,7 +3656,7 @@ export const listVisionScannersObservations: API.OperationMethod<
   ListVisionScannersObservationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListVisionScannersObservationsRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListVisionScannersObservationsRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<PaginatedReplayObservationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3612,7 +3674,7 @@ export const listVisionScannersObservationsSignalReports: API.OperationMethod<
   ListVisionScannersObservationsSignalReportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListVisionScannersObservationsSignalReportsRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListVisionScannersObservationsSignalReportsRequest>,
   output: __S(
     1698,
     __c53,
@@ -3634,8 +3696,8 @@ export const listVisionScannersScoutReports: API.OperationMethod<
   ListVisionScannersScoutReportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListVisionScannersScoutReportsRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<ListVisionScannersScoutReportsResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListVisionScannersScoutReportsRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<ListVisionScannersScoutReportsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3652,8 +3714,8 @@ export const listVisionScannersScoutsTemplates: API.OperationMethod<
   ListVisionScannersScoutsTemplatesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListVisionScannersScoutsTemplatesRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<ListVisionScannersScoutsTemplatesResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListVisionScannersScoutsTemplatesRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<ListVisionScannersScoutsTemplatesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3670,8 +3732,8 @@ export const listVisionScannersVariants: API.OperationMethod<
   ListVisionScannersVariantsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListVisionScannersVariantsRequest>,
-  output: __S(1962, __c61, 10) as any as S.Schema<ExperimentVariantsReadout>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListVisionScannersVariantsRequest>,
+  output: __S(1994, __c62, 10) as any as S.Schema<ExperimentVariantsReadout>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3688,7 +3750,7 @@ export const listVisionThemes: API.OperationMethod<
   ListVisionThemesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListVisionThemesRequest>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListVisionThemesRequest>,
   output: __S(1537, __c48, 1) as any as S.Schema<ClusterList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3705,7 +3767,7 @@ export const updateVisionAlert: API.OperationMethod<
   UpdateVisionAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UpdateVisionAlertRequest>,
+  input: __S(2048, __c64, 0) as any as S.Schema<UpdateVisionAlertRequest>,
   output: __S(1312, __c41, 0) as any as S.Schema<VisionAlertConfiguration>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3722,7 +3784,7 @@ export const updateVisionAlertsPartial: API.OperationMethod<
   UpdateVisionAlertsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<UpdateVisionAlertsPartialRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<UpdateVisionAlertsPartialRequest>,
   output: __S(1312, __c41, 0) as any as S.Schema<VisionAlertConfiguration>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3740,7 +3802,7 @@ export const updateVisionScannersPartial: API.OperationMethod<
   UpdateVisionScannersPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<UpdateVisionScannersPartialRequest>,
+  input: __S(2112, __c66, 0) as any as S.Schema<UpdateVisionScannersPartialRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<ReplayScannerOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3758,7 +3820,7 @@ export const visionAlertsDestinationsDeleteCreate: API.OperationMethod<
   VisionAlertsDestinationsDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<VisionAlertsDestinationsDeleteCreateRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<VisionAlertsDestinationsDeleteCreateRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionAlertsDestinationsDeleteCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3775,7 +3837,7 @@ export const visionAlertsDestroy: API.OperationMethod<
   VisionAlertsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<VisionAlertsDestroyRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<VisionAlertsDestroyRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionAlertsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3793,7 +3855,7 @@ export const visionAlertsResetCreate: API.OperationMethod<
   VisionAlertsResetCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<VisionAlertsResetCreateRequest>,
+  input: __S(2272, __c71, 0) as any as S.Schema<VisionAlertsResetCreateRequest>,
   output: __S(1312, __c41, 0) as any as S.Schema<VisionAlertConfiguration>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3811,8 +3873,8 @@ export const visionObservationsCreateTaskCreate: API.OperationMethod<
   VisionObservationsCreateTaskCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<VisionObservationsCreateTaskCreateRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<CreateTaskFromObservationResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<VisionObservationsCreateTaskCreateRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<CreateTaskFromObservationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3829,7 +3891,7 @@ export const visionObservationsFeedDismissalDestroy: API.OperationMethod<
   VisionObservationsFeedDismissalDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<VisionObservationsFeedDismissalDestroyRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<VisionObservationsFeedDismissalDestroyRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionObservationsFeedDismissalDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3847,7 +3909,7 @@ export const visionObservationsLabelDestroy: API.OperationMethod<
   VisionObservationsLabelDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<VisionObservationsLabelDestroyRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<VisionObservationsLabelDestroyRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionObservationsLabelDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3865,7 +3927,7 @@ export const visionObservationsRetryCreate: API.OperationMethod<
   VisionObservationsRetryCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<VisionObservationsRetryCreateRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<VisionObservationsRetryCreateRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionObservationsRetryCreateResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -3883,8 +3945,8 @@ export const visionObservationsSearchRetrieve: API.OperationMethod<
   VisionObservationsSearchRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<VisionObservationsSearchRetrieveRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<ObservationSearchResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<VisionObservationsSearchRetrieveRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<ObservationSearchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3901,8 +3963,8 @@ export const visionObservationsSearchSuggestionsRetrieve: API.OperationMethod<
   VisionObservationsSearchSuggestionsRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<VisionObservationsSearchSuggestionsRetrieveRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<SearchSuggestionsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<VisionObservationsSearchSuggestionsRetrieveRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<SearchSuggestionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3919,7 +3981,7 @@ export const visionObservationsSearchViewedCreate: API.OperationMethod<
   VisionObservationsSearchViewedCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<VisionObservationsSearchViewedCreateRequest>,
+  input: __S(2528, __c79, 0) as any as S.Schema<VisionObservationsSearchViewedCreateRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionObservationsSearchViewedCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3937,7 +3999,7 @@ export const visionScannersBackfillsCancelCreate: API.OperationMethod<
   VisionScannersBackfillsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<VisionScannersBackfillsCancelCreateRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<VisionScannersBackfillsCancelCreateRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<ReplayScannerBackfill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3955,7 +4017,7 @@ export const visionScannersBackfillsResumeCreate: API.OperationMethod<
   VisionScannersBackfillsResumeCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<VisionScannersBackfillsResumeCreateRequest>,
+  input: __S(2656, __c83, 0) as any as S.Schema<VisionScannersBackfillsResumeCreateRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<ReplayScannerBackfill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3973,7 +4035,7 @@ export const visionScannersBulkObserveCreate: API.OperationMethod<
   VisionScannersBulkObserveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<VisionScannersBulkObserveCreateRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<VisionScannersBulkObserveCreateRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionScannersBulkObserveCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3991,8 +4053,8 @@ export const visionScannersCreateDashboardCreate: API.OperationMethod<
   VisionScannersCreateDashboardCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<VisionScannersCreateDashboardCreateRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<ScannerDashboardResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<VisionScannersCreateDashboardCreateRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<ScannerDashboardResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4009,7 +4071,7 @@ export const visionScannersDestroy: API.OperationMethod<
   VisionScannersDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<VisionScannersDestroyRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<VisionScannersDestroyRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionScannersDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4027,7 +4089,7 @@ export const visionScannersDuplicateCreate: API.OperationMethod<
   VisionScannersDuplicateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<VisionScannersDuplicateCreateRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<VisionScannersDuplicateCreateRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<ReplayScannerOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4045,8 +4107,8 @@ export const visionScannersObservationsCreateTaskCreate: API.OperationMethod<
   VisionScannersObservationsCreateTaskCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<VisionScannersObservationsCreateTaskCreateRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<CreateTaskFromObservationResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<VisionScannersObservationsCreateTaskCreateRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<CreateTaskFromObservationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4064,8 +4126,8 @@ export const visionScannersObservationsFeedDismissalDestroy: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2816,
-    __c88,
+    2848,
+    __c89,
     0,
   ) as any as S.Schema<VisionScannersObservationsFeedDismissalDestroyRequest>,
   output: __S(
@@ -4089,7 +4151,7 @@ export const visionScannersObservationsLabelDestroy: API.OperationMethod<
   VisionScannersObservationsLabelDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<VisionScannersObservationsLabelDestroyRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<VisionScannersObservationsLabelDestroyRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionScannersObservationsLabelDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4107,7 +4169,7 @@ export const visionScannersObservationsRetryCreate: API.OperationMethod<
   VisionScannersObservationsRetryCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<VisionScannersObservationsRetryCreateRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<VisionScannersObservationsRetryCreateRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<VisionScannersObservationsRetryCreateResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -4574,6 +4636,7 @@ function __c16(j: number): any {
           write_scopes: S.optional(__S(1344, __c42, 0)),
           report_actions: S.optional(__S(1344, __c42, 0)),
           max_report_actions_per_day: S.optional(S.Number),
+          max_messages_per_day: S.optional(S.NullOr(S.Number)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(1344, __c42, 0))),
           tool_preset: S.optional(S.String),
@@ -4619,6 +4682,35 @@ function __c16(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          user: S.optional(S.String),
+          channel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignalScoutMessageTarget" });
+    case 7:
+      return S.Array(__S(518, __c16, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          when: S.String,
+          to: __S(519, __c16, 7),
+        }),
+      ).annotate({ identifier: "SignalScoutMessageRoute" });
+    case 9:
+      return S.Array(__S(520, __c16, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          slack: S.optional(S.NullOr(__S(512, __c16, 0))),
+          webhook: S.optional(S.NullOr(__S(513, __c16, 1))),
+          inbox: S.optional(S.Boolean),
+          messages: S.optional(__S(521, __c16, 9)),
+        }),
+      ).annotate({ identifier: "SignalScoutRoutedOutputDestinations" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           skill_name: S.String,
           description: S.String,
@@ -4634,7 +4726,7 @@ function __c16(j: number): any {
           emit: S.Boolean,
           run_interval_minutes: S.Number,
           run_cron_schedule: S.NullOr(S.String),
-          output_destinations: __S(514, __c16, 2),
+          output_destinations: __S(522, __c16, 10),
           structured_output_schema: S.NullOr(__S(1248, __c39, 0)),
           network_access: S.String,
           model: S.NullOr(S.String),
@@ -4644,6 +4736,8 @@ function __c16(j: number): any {
           write_scopes: __S(1344, __c42, 0),
           report_actions: __S(1344, __c42, 0),
           max_report_actions_per_day: S.Number,
+          max_messages_per_day: S.NullOr(S.Number),
+          message_cap: S.Number,
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1344, __c42, 0)),
           tool_preset: S.NullOr(S.String),
@@ -4666,11 +4760,11 @@ function __c16(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutConfig" });
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          config: __S(518, __c16, 6),
+          config: __S(523, __c16, 11),
         }),
       ).annotate({ identifier: "ScannerScoutCreateResponse" });
   }
@@ -4937,7 +5031,7 @@ function __c24(j: number): any {
           error_reason: S.String,
           workflow_id: S.String,
           scanner_snapshot: S.NullOr(__S(769, __c24, 1)),
-          scanner_result: S.NullOr(__S(2976, __c93, 0)),
+          scanner_result: S.NullOr(__S(3008, __c94, 0)),
           prompt_question: S.NullOr(S.String),
           prompt_valence: S.NullOr(S.String),
           triggered_by: S.String,
@@ -5804,6 +5898,25 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          reference: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/vision/requests/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListVisionRequestsRequest" });
+    case 1:
+      return S.Array(__S(3042, __c95, 2));
+    case 2:
+      return S.suspend(() => __S(1729, __c54, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListVisionRequestsResponse",
+      });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           created_by: S.optional(S.String.pipe(T.Query())),
           emits_signals: S.optional(S.Boolean.pipe(T.Query())),
           enabled: S.optional(S.String.pipe(T.Query())),
@@ -5827,12 +5940,12 @@ function __c54(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(1729, __c54, 1),
+          results: __S(1761, __c55, 1),
         }),
       ).annotate({ identifier: "PaginatedReplayScannerListOutput" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5857,47 +5970,9 @@ function __c55(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(1761, __c55, 1),
+          results: __S(1793, __c56, 1),
         }),
       ).annotate({ identifier: "PaginatedReplayScannerBackfillList" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          scanner_id: S.String.pipe(T.Label()),
-          backfill_id: S.optional(S.String.pipe(T.Query())),
-          date_from: S.optional(S.String.pipe(T.Query())),
-          date_to: S.optional(S.String.pipe(T.Query())),
-          group: S.optional(S.String.pipe(T.Query())),
-          include_routine: S.optional(S.Boolean.pipe(T.Query())),
-          labeled: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          max_score: S.optional(S.Number.pipe(T.Query())),
-          min_score: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          recording_subject: S.optional(S.String.pipe(T.Query())),
-          session_id: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(S.String.pipe(T.Query())),
-          theme: S.optional(S.String.pipe(T.Query())),
-          triggered_by: S.optional(S.String.pipe(T.Query())),
-          variant: S.optional(S.String.pipe(T.Query())),
-          verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListVisionScannersObservationsRequest" });
   }
 }
 function __c57(j: number): any {
@@ -5935,6 +6010,44 @@ function __c58(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           scanner_id: S.String.pipe(T.Label()),
+          backfill_id: S.optional(S.String.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          group: S.optional(S.String.pipe(T.Query())),
+          include_routine: S.optional(S.Boolean.pipe(T.Query())),
+          labeled: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          max_score: S.optional(S.Number.pipe(T.Query())),
+          min_score: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          recording_subject: S.optional(S.String.pipe(T.Query())),
+          session_id: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
+          theme: S.optional(S.String.pipe(T.Query())),
+          triggered_by: S.optional(S.String.pipe(T.Query())),
+          variant: S.optional(S.String.pipe(T.Query())),
+          verdict: S.optional(S.String.pipe(T.Query())),
+          watch_category: S.optional(S.String.pipe(T.Query())),
+          watch_group: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListVisionScannersObservationsRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          scanner_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           backfill_id: S.optional(S.String.pipe(T.Query())),
           date_from: S.optional(S.String.pipe(T.Query())),
@@ -5965,7 +6078,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ListVisionScannersObservationsSignalReportsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5983,12 +6096,12 @@ function __c59(j: number): any {
     case 1:
       return S.Array(__S(1154, __c36, 2));
     case 2:
-      return S.suspend(() => __S(1889, __c59, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1921, __c60, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVisionScannersScoutReportsResponse",
       });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6015,14 +6128,14 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "ScannerScoutTemplate" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
-      return S.suspend(() => __S(1922, __c60, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1954, __c61, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVisionScannersScoutsTemplatesResponse",
       });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6068,7 +6181,7 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "VariantAnalysisLine" });
     case 4:
-      return S.Array(__S(1955, __c61, 3));
+      return S.Array(__S(1987, __c62, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6078,12 +6191,12 @@ function __c61(j: number): any {
           median_session_duration_s: S.NullOr(S.Number),
           sampling_rate: S.NullOr(S.Number),
           analysis_observations: S.NullOr(S.Number),
-          digest: S.NullOr(__S(1956, __c61, 4)),
+          digest: S.NullOr(__S(1988, __c62, 4)),
           latest_observations: __S(1632, __c51, 0),
         }),
       ).annotate({ identifier: "VariantReadout" });
     case 6:
-      return S.Array(__S(1957, __c61, 5));
+      return S.Array(__S(1989, __c62, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6094,7 +6207,7 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "VariantAnalysisDifference" });
     case 8:
-      return S.Array(__S(1959, __c61, 7));
+      return S.Array(__S(1991, __c62, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6108,17 +6221,17 @@ function __c61(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          experiment: S.NullOr(__S(1953, __c61, 1)),
-          window: __S(1954, __c61, 2),
-          variants: __S(1958, __c61, 6),
-          differences: S.NullOr(__S(1960, __c61, 8)),
+          experiment: S.NullOr(__S(1985, __c62, 1)),
+          window: __S(1986, __c62, 2),
+          variants: __S(1990, __c62, 6),
+          differences: S.NullOr(__S(1992, __c62, 8)),
           unattributed_count: S.Number,
-          analysis: S.NullOr(__S(1961, __c61, 9)),
+          analysis: S.NullOr(__S(1993, __c62, 9)),
         }),
       ).annotate({ identifier: "ExperimentVariantsReadout" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6136,7 +6249,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ListVisionThemesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6168,7 +6281,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateVisionAlertRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6200,7 +6313,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateVisionAlertsPartialRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6236,7 +6349,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateVisionScannersPartialRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6252,23 +6365,6 @@ function __c66(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VisionAlertsDestinationsDeleteCreateRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/vision/alerts/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "VisionAlertsDestroyRequest" });
   }
 }
 function __c68(j: number): any {
@@ -6306,6 +6402,23 @@ function __c70(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/vision/alerts/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "VisionAlertsDestroyRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
             method: "POST",
             uri: "/api/projects/{project_id}/vision/alerts/{id}/reset/",
             code: 200,
@@ -6314,7 +6427,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "VisionAlertsResetCreateRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6331,7 +6444,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "VisionObservationsCreateTaskCreateRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6341,7 +6454,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateTaskFromObservationResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6358,7 +6471,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "VisionObservationsFeedDismissalDestroyRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6375,7 +6488,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "VisionObservationsLabelDestroyRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6392,7 +6505,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "VisionObservationsRetryCreateRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6424,18 +6537,18 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "ObservationSearchResult" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2434, __c76, 2),
+          results: __S(2466, __c77, 2),
           truncated: S.Boolean,
           reranked: S.Boolean,
         }),
       ).annotate({ identifier: "ObservationSearchResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6458,7 +6571,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SearchSuggestionsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6475,7 +6588,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "VisionObservationsSearchViewedCreateRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6491,24 +6604,6 @@ function __c79(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VisionScannersBackfillsCancelCreateRequest" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          scanner_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/{id}/resume/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "VisionScannersBackfillsResumeCreateRequest" });
   }
 }
 function __c81(j: number): any {
@@ -6547,6 +6642,24 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          scanner_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/{id}/resume/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "VisionScannersBackfillsResumeCreateRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           session_ids: __S(1344, __c42, 0),
         }).pipe(
@@ -6559,7 +6672,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "VisionScannersBulkObserveCreateRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6584,7 +6697,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ScannerDashboardResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6601,7 +6714,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "VisionScannersDestroyRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6618,7 +6731,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "VisionScannersDuplicateCreateRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6636,7 +6749,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "VisionScannersObservationsCreateTaskCreateRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6654,7 +6767,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "VisionScannersObservationsFeedDismissalDestroyRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6672,7 +6785,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "VisionScannersObservationsLabelDestroyRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6690,7 +6803,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "VisionScannersObservationsRetryCreateRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6707,7 +6820,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreateVisionObservationsViewedRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,7 +6838,7 @@ function __c92(j: number): any {
           project_id: S.String.pipe(T.Label()),
           session_ids: __S(1344, __c42, 0),
           scanner_id: S.optional(S.String),
-          inline: S.optional(__S(2944, __c92, 0)),
+          inline: S.optional(__S(2976, __c93, 0)),
           idempotency_key: S.optional(S.String),
           reference: S.optional(S.String),
           wait_for_session_end: S.optional(S.Boolean),
@@ -6735,7 +6848,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateVisionRequestRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6748,7 +6861,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ScannerResult" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6757,11 +6870,11 @@ function __c94(j: number): any {
           scan_outcome: S.NullOr(S.String),
           state: S.String,
           observation_id: S.NullOr(S.String),
-          scanner_result: S.NullOr(__S(2976, __c93, 0)),
+          scanner_result: S.NullOr(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "ObservationRequestSession" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6770,7 +6883,7 @@ function __c94(j: number): any {
           scanner_id: S.NullOr(S.String),
           reference: S.String,
           created_at: S.String,
-          sessions: __S(3009, __c94, 1),
+          sessions: __S(3041, __c95, 1),
         }),
       ).annotate({ identifier: "ObservationRequest" });
   }

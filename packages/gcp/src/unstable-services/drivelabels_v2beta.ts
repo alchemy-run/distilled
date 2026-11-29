@@ -94,10 +94,10 @@ export type GoogleAppsDriveLabelsV2betaDeleteLabelPermissionRequestList =
   Array<GoogleAppsDriveLabelsV2betaDeleteLabelPermissionRequest>;
 /** Deletes one or more label permissions. */
 export interface GoogleAppsDriveLabelsV2betaBatchDeleteLabelPermissionsRequest {
-  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. If this is set, the `use_admin_access` field in the `DeleteLabelPermissionRequest` messages must either be empty or match this field. */
-  useAdminAccess?: boolean | undefined;
   /** Required. The request message specifying the resources to update. */
   requests?: GoogleAppsDriveLabelsV2betaDeleteLabelPermissionRequestList | undefined;
+  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. If this is set, the `use_admin_access` field in the `DeleteLabelPermissionRequest` messages must either be empty or match this field. */
+  useAdminAccess?: boolean | undefined;
 }
 export interface BatchDeleteLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2betaBatchDeleteLabelPermissionsRequest {
   /** Required. The parent label resource name shared by all permissions being deleted. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
@@ -117,14 +117,14 @@ export type GoogleAppsDriveLabelsV2betaLabelPermissionRoleEnum =
   | "EDITOR";
 /** The permission that applies to a principal (user, group, audience) on a label. */
 export interface GoogleAppsDriveLabelsV2betaLabelPermission {
-  /** Audience to grant a role to. The magic value of `audiences/default` may be used to apply the role to the default audience in the context of the organization that owns the label. */
-  audience?: string | undefined;
-  /** Person resource name. */
-  person?: string | undefined;
-  /** Group resource name. */
-  group?: string | undefined;
   /** Specifies the email address for a user or group principal. Not populated for audience principals. User and group permissions may only be inserted using an email address. On update requests, if email address is specified, no principal should be specified. */
   email?: string | undefined;
+  /** Group resource name. */
+  group?: string | undefined;
+  /** Person resource name. */
+  person?: string | undefined;
+  /** Audience to grant a role to. The magic value of `audiences/default` may be used to apply the role to the default audience in the context of the organization that owns the label. */
+  audience?: string | undefined;
   /** The role the principal should have. */
   role?: GoogleAppsDriveLabelsV2betaLabelPermissionRoleEnum | (string & {}) | undefined;
   /** Resource name of this permission. */
@@ -132,12 +132,12 @@ export interface GoogleAppsDriveLabelsV2betaLabelPermission {
 }
 /** Updates a label permission. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing. */
 export interface GoogleAppsDriveLabelsV2betaUpdateLabelPermissionRequest {
+  /** Required. The permission to create or update on the label. */
+  labelPermission?: GoogleAppsDriveLabelsV2betaLabelPermission | undefined;
   /** Required. The parent label resource name. */
   parent?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
-  /** Required. The permission to create or update on the label. */
-  labelPermission?: GoogleAppsDriveLabelsV2betaLabelPermission | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaUpdateLabelPermissionRequestList =
   Array<GoogleAppsDriveLabelsV2betaUpdateLabelPermissionRequest>;
@@ -163,29 +163,83 @@ export interface BatchUpdateLabelsRevisionsPermissionsRequest extends GoogleApps
   /** Required. The parent label resource name shared by all permissions being updated. Format: `labels/{label}`. If this is set, the parent field in the `UpdateLabelPermissionRequest` messages must either be empty or match this field. */
   parent: string;
 }
-export type GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppAppEnum =
-  | "APP_UNSPECIFIED"
-  | "DRIVE"
-  | "GMAIL";
-/** An app where the label can be used. */
-export interface GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp {
-  /** Optional. The name of the app. */
-  app?:
-    | GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppAppEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppList =
-  Array<GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp>;
-/** Describes the Google Workspace apps in which the label can be used. */
-export interface GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings {
-  /** Optional. The list of apps where the label can be used. */
-  enabledApps?: GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppList | undefined;
-}
 /** Information about a user. */
 export interface GoogleAppsDriveLabelsV2betaUserInfo {
   /** The identifier for this user that can be used with the [People API](https://developers.google.com/people) to get more information. For example, `people/12345678`. */
   person?: string | undefined;
+}
+/** The capabilities related to this label when editing the label. */
+export interface GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities {
+  /** Whether the user can disable this label. The user must have permission and this label must not already be disabled. */
+  canDisable?: boolean | undefined;
+  /** Whether the user can delete this label. The user must have permission and the label must be disabled. */
+  canDelete?: boolean | undefined;
+  /** Whether the user can change this label. */
+  canUpdate?: boolean | undefined;
+  /** Whether the user can enable this label. The user must have permission and this label must be disabled. */
+  canEnable?: boolean | undefined;
+}
+/** The capabilities a user has on this label's applied metadata. */
+export interface GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities {
+  /** Whether the user can apply this label to items. */
+  canApply?: boolean | undefined;
+  /** Whether the user can remove this label from items. */
+  canRemove?: boolean | undefined;
+  /** Whether the user can read applied metadata related to this label. */
+  canRead?: boolean | undefined;
+}
+export type GoogleAppsDriveLabelsV2betaFieldDateOptionsDateFormatTypeEnum =
+  | "DATE_FORMAT_UNSPECIFIED"
+  | "LONG_DATE"
+  | "SHORT_DATE";
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
+/** Options for the date field type. */
+export interface GoogleAppsDriveLabelsV2betaFieldDateOptions {
+  /** Localized date formatting option. Field values are rendered in this format according to their locale. */
+  dateFormatType?:
+    | GoogleAppsDriveLabelsV2betaFieldDateOptionsDateFormatTypeEnum
+    | (string & {})
+    | undefined;
+  /** Output only. Maximum valid value (year, month, day). */
+  maxValue?: GoogleTypeDate | undefined;
+  /** Output only. ICU date format. */
+  dateFormat?: string | undefined;
+  /** Output only. Minimum valid value (year, month, day). */
+  minValue?: GoogleTypeDate | undefined;
+}
+/** The capabilities related to this field on applied metadata. */
+export interface GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities {
+  /** Whether the user can set this field on Drive items. */
+  canWrite?: boolean | undefined;
+  /** Whether the user can read related applied metadata on items. */
+  canRead?: boolean | undefined;
+  /** Whether the user can search for Drive items referencing this field. */
+  canSearch?: boolean | undefined;
+}
+/** Options for the Text field type. */
+export interface GoogleAppsDriveLabelsV2betaFieldTextOptions {
+  /** Output only. The maximum valid length of values for the text field. */
+  maxLength?: number | undefined;
+  /** Output only. The minimum valid length of values for the text field. */
+  minLength?: number | undefined;
+}
+/** Options for a multi-valued variant of an associated field type. */
+export interface GoogleAppsDriveLabelsV2betaFieldListOptions {
+  /** Maximum number of entries permitted. */
+  maxEntries?: number | undefined;
+}
+/** Options for the user field type. */
+export interface GoogleAppsDriveLabelsV2betaFieldUserOptions {
+  /** When specified, indicates that this field supports a list of values. Once the field is published, this cannot be changed. */
+  listOptions?: GoogleAppsDriveLabelsV2betaFieldListOptions | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaLifecycleStateEnum =
   | "STATE_UNSPECIFIED"
@@ -204,32 +258,70 @@ export interface GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy {
 export interface GoogleAppsDriveLabelsV2betaLifecycle {
   /** Output only. The state of the object associated with this lifecycle. */
   state?: GoogleAppsDriveLabelsV2betaLifecycleStateEnum | (string & {}) | undefined;
-  /** Output only. Whether the object associated with this lifecycle has unpublished changes. */
-  hasUnpublishedChanges?: boolean | undefined;
   /** The policy that governs how to show a disabled label, field, or selection choice. */
   disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
+  /** Output only. Whether the object associated with this lifecycle has unpublished changes. */
+  hasUnpublishedChanges?: boolean | undefined;
+}
+/** Contains information about whether a label component should be considered locked. */
+export interface GoogleAppsDriveLabelsV2betaLockStatus {
+  /** Output only. Indicates whether this label component is the (direct) target of a label lock. A label component can be implicitly locked even if it's not the direct target of a label lock, in which case this field is set to false. */
+  locked?: boolean | undefined;
 }
 /** The capabilities related to this choice when editing the choice. */
 export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities {
   /** Whether the user can update this choice. */
   canUpdate?: boolean | undefined;
+  /** Whether the user can enable this choice. */
+  canEnable?: boolean | undefined;
   /** Whether the user can delete this choice. */
   canDelete?: boolean | undefined;
   /** Whether the user can disable this choice. */
   canDisable?: boolean | undefined;
-  /** Whether the user can enable this choice. */
-  canEnable?: boolean | undefined;
+}
+/** The capabilities related to this choice on applied metadata. */
+export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceAppliedCapabilities {
+  /** Whether the user can select this choice on an item. */
+  canSelect?: boolean | undefined;
+  /** Whether the user can read related applied metadata on items. */
+  canRead?: boolean | undefined;
+  /** Whether the user can use this choice in search queries. */
+  canSearch?: boolean | undefined;
 }
 /** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
 export interface GoogleTypeColor {
-  /** The amount of red in the color as a value in the interval [0, 1]. */
-  red?: number | undefined;
   /** The amount of green in the color as a value in the interval [0, 1]. */
   green?: number | undefined;
   /** The amount of blue in the color as a value in the interval [0, 1]. */
   blue?: number | undefined;
+  /** The amount of red in the color as a value in the interval [0, 1]. */
+  red?: number | undefined;
   /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
   alpha?: number | undefined;
+}
+/** The color derived from BadgeConfig and changed to the closest recommended supported color. */
+export interface GoogleAppsDriveLabelsV2betaBadgeColors {
+  /** Output only. Badge background that pairs with the foreground. */
+  backgroundColor?: GoogleTypeColor | undefined;
+  /** Output only. Badge foreground that pairs with the background. */
+  foregroundColor?: GoogleTypeColor | undefined;
+  /** Output only. Color that can be used for text without a background. */
+  soloColor?: GoogleTypeColor | undefined;
+}
+/** UI display hints for rendering an option. */
+export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints {
+  /** Whether the option should be shown in the UI as disabled. */
+  disabled?: boolean | undefined;
+  /** The dark-mode color to use for the badge. Changed to Google Material colors based on the chosen `properties.badge_config.color`. */
+  darkBadgeColors?: GoogleAppsDriveLabelsV2betaBadgeColors | undefined;
+  /** This option should be shown in the apply menu when applying values to a Drive item. */
+  shownInApply?: boolean | undefined;
+  /** This option should be hidden in the search menu when searching for Drive items. */
+  hiddenInSearch?: boolean | undefined;
+  /** The colors to use for the badge. Changed to Google Material colors based on the chosen `properties.badge_config.color`. */
+  badgeColors?: GoogleAppsDriveLabelsV2betaBadgeColors | undefined;
+  /** The priority of this badge. Used to compare and sort between multiple badges. A lower number means the badge should be shown first. When a badging configuration is not present, this will be 0. Otherwise, this will be set to `BadgeConfig.priority_override` or the default heuristic which prefers creation date of the label, and field and option priority. */
+  badgePriority?: string | undefined;
 }
 /** Badge status of the label. */
 export interface GoogleAppsDriveLabelsV2betaBadgeConfig {
@@ -249,157 +341,62 @@ export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoicePropertie
   /** The badge configuration for this choice. When set, the label that owns this choice is considered a "badged label". */
   badgeConfig?: GoogleAppsDriveLabelsV2betaBadgeConfig | undefined;
 }
-/** The color derived from BadgeConfig and changed to the closest recommended supported color. */
-export interface GoogleAppsDriveLabelsV2betaBadgeColors {
-  /** Output only. Badge background that pairs with the foreground. */
-  backgroundColor?: GoogleTypeColor | undefined;
-  /** Output only. Color that can be used for text without a background. */
-  soloColor?: GoogleTypeColor | undefined;
-  /** Output only. Badge foreground that pairs with the background. */
-  foregroundColor?: GoogleTypeColor | undefined;
-}
-/** UI display hints for rendering an option. */
-export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints {
-  /** The colors to use for the badge. Changed to Google Material colors based on the chosen `properties.badge_config.color`. */
-  badgeColors?: GoogleAppsDriveLabelsV2betaBadgeColors | undefined;
-  /** The dark-mode color to use for the badge. Changed to Google Material colors based on the chosen `properties.badge_config.color`. */
-  darkBadgeColors?: GoogleAppsDriveLabelsV2betaBadgeColors | undefined;
-  /** This option should be shown in the apply menu when applying values to a Drive item. */
-  shownInApply?: boolean | undefined;
-  /** Whether the option should be shown in the UI as disabled. */
-  disabled?: boolean | undefined;
-  /** The priority of this badge. Used to compare and sort between multiple badges. A lower number means the badge should be shown first. When a badging configuration is not present, this will be 0. Otherwise, this will be set to `BadgeConfig.priority_override` or the default heuristic which prefers creation date of the label, and field and option priority. */
-  badgePriority?: string | undefined;
-  /** This option should be hidden in the search menu when searching for Drive items. */
-  hiddenInSearch?: boolean | undefined;
-}
-/** The capabilities related to this choice on applied metadata. */
-export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceAppliedCapabilities {
-  /** Whether the user can use this choice in search queries. */
-  canSearch?: boolean | undefined;
-  /** Whether the user can select this choice on an item. */
-  canSelect?: boolean | undefined;
-  /** Whether the user can read related applied metadata on items. */
-  canRead?: boolean | undefined;
-}
-/** Contains information about whether a label component should be considered locked. */
-export interface GoogleAppsDriveLabelsV2betaLockStatus {
-  /** Output only. Indicates whether this label component is the (direct) target of a label lock. A label component can be implicitly locked even if it's not the direct target of a label lock, in which case this field is set to false. */
-  locked?: boolean | undefined;
-}
 /** Selection field choice. */
 export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoice {
-  /** Output only. Lifecycle of the choice. */
-  lifecycle?: GoogleAppsDriveLabelsV2betaLifecycle | undefined;
-  /** Output only. The time this choice was updated last. */
-  updateTime?: string | undefined;
-  /** Output only. The time this choice was created. */
-  createTime?: string | undefined;
-  /** Output only. The user who disabled this choice. This value has no meaning when the option is not disabled. */
-  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
   /** The unique value of the choice. This ID is autogenerated. Matches the regex: `([a-zA-Z0-9_])+`. */
   id?: string | undefined;
-  /** Output only. The capabilities related to this option when editing the option. */
-  schemaCapabilities?:
-    | GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities
-    | undefined;
-  /** Basic properties of the choice. */
-  properties?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties | undefined;
-  /** Output only. UI display hints for rendering a choice. */
-  displayHints?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints | undefined;
-  /** Output only. The user who published this choice. This value has no meaning when the choice is not published. */
-  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
   /** Output only. The time this choice was published. This value has no meaning when the choice is not published. */
   publishTime?: string | undefined;
   /** Output only. The user who updated this choice last. */
   updater?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The time this choice was disabled. This value has no meaning when the choice is not disabled. */
-  disableTime?: string | undefined;
+  /** Output only. The time this choice was created. */
+  createTime?: string | undefined;
+  /** Output only. Lifecycle of the choice. */
+  lifecycle?: GoogleAppsDriveLabelsV2betaLifecycle | undefined;
+  /** Output only. The `LockStatus` of this choice. */
+  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
+  /** Output only. The capabilities related to this option when editing the option. */
+  schemaCapabilities?:
+    | GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities
+    | undefined;
+  /** Output only. The time this choice was updated last. */
+  updateTime?: string | undefined;
   /** Output only. The capabilities related to this choice on applied metadata. */
   appliedCapabilities?:
     | GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceAppliedCapabilities
     | undefined;
   /** Output only. The user who created this choice. */
   creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The `LockStatus` of this choice. */
-  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
+  /** Output only. UI display hints for rendering a choice. */
+  displayHints?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints | undefined;
+  /** Basic properties of the choice. */
+  properties?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties | undefined;
+  /** Output only. The time this choice was disabled. This value has no meaning when the choice is not disabled. */
+  disableTime?: string | undefined;
+  /** Output only. The user who disabled this choice. This value has no meaning when the option is not disabled. */
+  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. The user who published this choice. This value has no meaning when the choice is not published. */
+  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceList =
   Array<GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoice>;
-/** Options for a multi-valued variant of an associated field type. */
-export interface GoogleAppsDriveLabelsV2betaFieldListOptions {
-  /** Maximum number of entries permitted. */
-  maxEntries?: number | undefined;
-}
 /** Options for the selection field type. */
 export interface GoogleAppsDriveLabelsV2betaFieldSelectionOptions {
-  /** The options available for this selection field. The list order is consistent, and modified with `insert_before_choice`. */
-  choices?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceList | undefined;
   /** When specified, indicates this field supports a list of values. Once the field is published, this cannot be changed. */
   listOptions?: GoogleAppsDriveLabelsV2betaFieldListOptions | undefined;
-}
-/** The capabilities related to this field on applied metadata. */
-export interface GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities {
-  /** Whether the user can read related applied metadata on items. */
-  canRead?: boolean | undefined;
-  /** Whether the user can search for Drive items referencing this field. */
-  canSearch?: boolean | undefined;
-  /** Whether the user can set this field on Drive items. */
-  canWrite?: boolean | undefined;
-}
-/** Options for the Text field type. */
-export interface GoogleAppsDriveLabelsV2betaFieldTextOptions {
-  /** Output only. The maximum valid length of values for the text field. */
-  maxLength?: number | undefined;
-  /** Output only. The minimum valid length of values for the text field. */
-  minLength?: number | undefined;
+  /** The options available for this selection field. The list order is consistent, and modified with `insert_before_choice`. */
+  choices?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceList | undefined;
 }
 /** The capabilities related to this field when editing the field. */
 export interface GoogleAppsDriveLabelsV2betaFieldSchemaCapabilities {
-  /** Whether the user can change this field. */
-  canUpdate?: boolean | undefined;
-  /** Whether the user can delete this field. The user must have permission and the field must be deprecated. */
-  canDelete?: boolean | undefined;
   /** Whether the user can disable this field. The user must have permission and this field must not already be disabled. */
   canDisable?: boolean | undefined;
+  /** Whether the user can delete this field. The user must have permission and the field must be deprecated. */
+  canDelete?: boolean | undefined;
+  /** Whether the user can change this field. */
+  canUpdate?: boolean | undefined;
   /** Whether the user can enable this field. The user must have permission and this field must be disabled. */
   canEnable?: boolean | undefined;
-}
-/** The basic properties of the field. */
-export interface GoogleAppsDriveLabelsV2betaFieldProperties {
-  /** Input only. Insert or move this field before the indicated field. If empty, the field is placed at the end of the list. */
-  insertBeforeField?: string | undefined;
-  /** Whether the field should be marked as required. */
-  required?: boolean | undefined;
-  /** Required. The display text to show in the UI identifying this field. */
-  displayName?: string | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-}
-export type GoogleAppsDriveLabelsV2betaFieldDateOptionsDateFormatTypeEnum =
-  | "DATE_FORMAT_UNSPECIFIED"
-  | "LONG_DATE"
-  | "SHORT_DATE";
-/** Options for the date field type. */
-export interface GoogleAppsDriveLabelsV2betaFieldDateOptions {
-  /** Output only. Maximum valid value (year, month, day). */
-  maxValue?: GoogleTypeDate | undefined;
-  /** Localized date formatting option. Field values are rendered in this format according to their locale. */
-  dateFormatType?:
-    | GoogleAppsDriveLabelsV2betaFieldDateOptionsDateFormatTypeEnum
-    | (string & {})
-    | undefined;
-  /** Output only. ICU date format. */
-  dateFormat?: string | undefined;
-  /** Output only. Minimum valid value (year, month, day). */
-  minValue?: GoogleTypeDate | undefined;
 }
 /** UI display hints for rendering a field. */
 export interface GoogleAppsDriveLabelsV2betaFieldDisplayHints {
@@ -412,75 +409,100 @@ export interface GoogleAppsDriveLabelsV2betaFieldDisplayHints {
   /** This field should be shown in the apply menu when applying values to a Drive item. */
   shownInApply?: boolean | undefined;
 }
-/** Options for the user field type. */
-export interface GoogleAppsDriveLabelsV2betaFieldUserOptions {
-  /** When specified, indicates that this field supports a list of values. Once the field is published, this cannot be changed. */
-  listOptions?: GoogleAppsDriveLabelsV2betaFieldListOptions | undefined;
-}
 /** Options for the Integer field type. */
 export interface GoogleAppsDriveLabelsV2betaFieldIntegerOptions {
-  /** Output only. The maximum valid value for the integer field. */
-  maxValue?: string | undefined;
   /** Output only. The minimum valid value for the integer field. */
   minValue?: string | undefined;
+  /** Output only. The maximum valid value for the integer field. */
+  maxValue?: string | undefined;
+}
+/** The basic properties of the field. */
+export interface GoogleAppsDriveLabelsV2betaFieldProperties {
+  /** Input only. Insert or move this field before the indicated field. If empty, the field is placed at the end of the list. */
+  insertBeforeField?: string | undefined;
+  /** Whether the field should be marked as required. */
+  required?: boolean | undefined;
+  /** Required. The display text to show in the UI identifying this field. */
+  displayName?: string | undefined;
 }
 /** Defines a field that has a display name, data type, and other configuration options. This field defines the kind of metadata that may be set on a Drive item. */
 export interface GoogleAppsDriveLabelsV2betaField {
-  /** Selection field options. */
-  selectionOptions?: GoogleAppsDriveLabelsV2betaFieldSelectionOptions | undefined;
-  /** Output only. The capabilities this user has on this field and its value when the label is applied on Drive items. */
-  appliedCapabilities?: GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities | undefined;
-  /** Text field options. */
-  textOptions?: GoogleAppsDriveLabelsV2betaFieldTextOptions | undefined;
-  /** Output only. The time this field was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The user who modified this field. */
-  updater?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The user who created this field. */
-  creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The user who disabled this field. This value has no meaning when the field is not disabled. */
-  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The user who published this field. This value has no meaning when the field is not published. */
-  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
   /** Output only. The time this field was created. */
   createTime?: string | undefined;
-  /** Output only. The key to use when constructing Drive search queries to find files based on values defined for this field on files. For example, "`{query_key}` > 2001-01-01". */
-  queryKey?: string | undefined;
-  /** Output only. The capabilities this user has when editing this field. */
-  schemaCapabilities?: GoogleAppsDriveLabelsV2betaFieldSchemaCapabilities | undefined;
-  /** The basic properties of the field. */
-  properties?: GoogleAppsDriveLabelsV2betaFieldProperties | undefined;
   /** Date field options. */
   dateOptions?: GoogleAppsDriveLabelsV2betaFieldDateOptions | undefined;
-  /** Output only. UI display hints for rendering a field. */
-  displayHints?: GoogleAppsDriveLabelsV2betaFieldDisplayHints | undefined;
+  /** Output only. The capabilities this user has on this field and its value when the label is applied on Drive items. */
+  appliedCapabilities?: GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities | undefined;
+  /** Output only. The user who modified this field. */
+  updater?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Text field options. */
+  textOptions?: GoogleAppsDriveLabelsV2betaFieldTextOptions | undefined;
+  /** Output only. The key to use when constructing Drive search queries to find files based on values defined for this field on files. For example, "`{query_key}` > 2001-01-01". */
+  queryKey?: string | undefined;
   /** User field options. */
   userOptions?: GoogleAppsDriveLabelsV2betaFieldUserOptions | undefined;
-  /** Output only. The `LockStatus` of this field. */
-  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
+  /** Output only. The time this field was disabled. This value has no meaning when the field is not disabled. */
+  disableTime?: string | undefined;
+  /** Selection field options. */
+  selectionOptions?: GoogleAppsDriveLabelsV2betaFieldSelectionOptions | undefined;
+  /** Output only. The capabilities this user has when editing this field. */
+  schemaCapabilities?: GoogleAppsDriveLabelsV2betaFieldSchemaCapabilities | undefined;
+  /** Output only. UI display hints for rendering a field. */
+  displayHints?: GoogleAppsDriveLabelsV2betaFieldDisplayHints | undefined;
+  /** Integer field options. */
+  integerOptions?: GoogleAppsDriveLabelsV2betaFieldIntegerOptions | undefined;
+  /** Output only. The user who published this field. This value has no meaning when the field is not published. */
+  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** The basic properties of the field. */
+  properties?: GoogleAppsDriveLabelsV2betaFieldProperties | undefined;
+  /** Output only. The user who disabled this field. This value has no meaning when the field is not disabled. */
+  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. The user who created this field. */
+  creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. The time this field was updated. */
+  updateTime?: string | undefined;
   /** Output only. The lifecycle of this field. */
   lifecycle?: GoogleAppsDriveLabelsV2betaLifecycle | undefined;
   /** Output only. The key of a field, unique within a label or library. This value is autogenerated. Matches the regex: `([a-zA-Z0-9])+`. */
   id?: string | undefined;
-  /** Integer field options. */
-  integerOptions?: GoogleAppsDriveLabelsV2betaFieldIntegerOptions | undefined;
-  /** Output only. The time this field was disabled. This value has no meaning when the field is not disabled. */
-  disableTime?: string | undefined;
+  /** Output only. The `LockStatus` of this field. */
+  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaFieldList = Array<GoogleAppsDriveLabelsV2betaField>;
+/** The UI display hints for rendering the label. */
+export interface GoogleAppsDriveLabelsV2betaLabelDisplayHints {
+  /** Whether the label should be shown in the UI as disabled. */
+  disabled?: boolean | undefined;
+  /** This label should be shown in the apply menu when applying values to a Drive item. */
+  shownInApply?: boolean | undefined;
+  /** The order to display labels in a list. */
+  priority?: string | undefined;
+  /** This label should be hidden in the search menu when searching for Drive items. */
+  hiddenInSearch?: boolean | undefined;
+}
 export type GoogleAppsDriveLabelsV2betaLabelLabelTypeEnum =
   | "LABEL_TYPE_UNSPECIFIED"
   | "SHARED"
   | "ADMIN"
   | "GOOGLE_APP";
-/** The capabilities a user has on this label's applied metadata. */
-export interface GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities {
-  /** Whether the user can read applied metadata related to this label. */
-  canRead?: boolean | undefined;
-  /** Whether the user can apply this label to items. */
-  canApply?: boolean | undefined;
-  /** Whether the user can remove this label from items. */
-  canRemove?: boolean | undefined;
+export type GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppAppEnum =
+  | "APP_UNSPECIFIED"
+  | "DRIVE"
+  | "GMAIL";
+/** An app where the label can be used. */
+export interface GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp {
+  /** Optional. The name of the app. */
+  app?:
+    | GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppAppEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppList =
+  Array<GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp>;
+/** Describes the Google Workspace apps in which the label can be used. */
+export interface GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings {
+  /** Optional. The list of apps where the label can be used. */
+  enabledApps?: GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledAppList | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaLabelAppliedLabelPolicyCopyModeEnum =
   | "COPY_MODE_UNSPECIFIED"
@@ -495,89 +517,67 @@ export interface GoogleAppsDriveLabelsV2betaLabelAppliedLabelPolicy {
     | (string & {})
     | undefined;
 }
-/** The capabilities related to this label when editing the label. */
-export interface GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities {
-  /** Whether the user can enable this label. The user must have permission and this label must be disabled. */
-  canEnable?: boolean | undefined;
-  /** Whether the user can disable this label. The user must have permission and this label must not already be disabled. */
-  canDisable?: boolean | undefined;
-  /** Whether the user can change this label. */
-  canUpdate?: boolean | undefined;
-  /** Whether the user can delete this label. The user must have permission and the label must be disabled. */
-  canDelete?: boolean | undefined;
-}
-/** The UI display hints for rendering the label. */
-export interface GoogleAppsDriveLabelsV2betaLabelDisplayHints {
-  /** The order to display labels in a list. */
-  priority?: string | undefined;
-  /** This label should be shown in the apply menu when applying values to a Drive item. */
-  shownInApply?: boolean | undefined;
-  /** Whether the label should be shown in the UI as disabled. */
-  disabled?: boolean | undefined;
-  /** This label should be hidden in the search menu when searching for Drive items. */
-  hiddenInSearch?: boolean | undefined;
-}
 /** Basic properties of the label. */
 export interface GoogleAppsDriveLabelsV2betaLabelProperties {
-  /** Required. Title of the label. */
-  title?: string | undefined;
   /** The description of the label. */
   description?: string | undefined;
+  /** Required. Title of the label. */
+  title?: string | undefined;
 }
 /** A label defines a taxonomy that can be applied to Drive items in order to organize and search across items. Labels can be simple strings, or can contain fields that describe additional metadata that can be further used to organize and search Drive items. */
 export interface GoogleAppsDriveLabelsV2betaLabel {
-  /** Output only. The customer this label belongs to. For example: `customers/123abc789`. */
-  customer?: string | undefined;
-  /** Optional. The `EnabledAppSettings` for this Label. */
-  enabledAppSettings?: GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings | undefined;
-  /** Output only. Revision ID of the label. Revision ID might be part of the label `name` depending on the request issued. A new revision is created whenever revisioned properties of a label are changed. Matches the regex: `([a-zA-Z0-9])+`. */
-  revisionId?: string | undefined;
-  /** Output only. The user who created this label. */
-  creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** List of fields in descending priority order. */
-  fields?: GoogleAppsDriveLabelsV2betaFieldList | undefined;
-  /** Output only. The time this label was created. */
-  createTime?: string | undefined;
-  /** Output only. The time this label was disabled. This value has no meaning when the label isn't disabled. */
-  disableTime?: string | undefined;
-  /** Custom URL to present to users to allow them to learn more about this label and how it should be used. */
-  learnMoreUri?: string | undefined;
-  /** Required. The type of label. */
-  labelType?: GoogleAppsDriveLabelsV2betaLabelLabelTypeEnum | (string & {}) | undefined;
   /** Output only. The time this label was published. This value has no meaning when the label isn't published. */
   publishTime?: string | undefined;
-  /** Output only. The capabilities related to this label on applied metadata. */
-  appliedCapabilities?: GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities | undefined;
-  /** Output only. The user who created this label revision. */
-  revisionCreator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. The user who published this label. This value has no meaning when the label isn't published.>> */
-  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
-  /** Output only. Behavior of this label when it's applied to Drive items. */
-  appliedLabelPolicy?: GoogleAppsDriveLabelsV2betaLabelAppliedLabelPolicy | undefined;
-  /** Output only. The `LockStatus` of this label. */
-  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
-  /** Output only. The capabilities the user has on this label. */
-  schemaCapabilities?: GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities | undefined;
-  /** Output only. Globally unique identifier of this label. ID makes up part of the label `name`, but unlike `name`, ID is consistent between revisions. Matches the regex: `([a-zA-Z0-9])+`. */
-  id?: string | undefined;
-  /** Output only. Resource name of the label. Will be in the form of either: `labels/{id}` or `labels/{id}@{revision_id}` depending on the request. See `id` and `revision_id` below. */
-  name?: string | undefined;
-  /** Output only. The user who disabled this label. This value has no meaning when the label isn't disabled. */
-  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
   /** Output only. The time this label revision was created. */
   revisionCreateTime?: string | undefined;
-  /** Output only. UI display hints for rendering the label. */
-  displayHints?: GoogleAppsDriveLabelsV2betaLabelDisplayHints | undefined;
+  /** Output only. The user who published this label. This value has no meaning when the label isn't published.>> */
+  publisher?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. The capabilities the user has on this label. */
+  schemaCapabilities?: GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities | undefined;
+  /** Output only. The user who created this label. */
+  creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. The capabilities related to this label on applied metadata. */
+  appliedCapabilities?: GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities | undefined;
+  /** List of fields in descending priority order. */
+  fields?: GoogleAppsDriveLabelsV2betaFieldList | undefined;
+  /** Output only. The user who disabled this label. This value has no meaning when the label isn't disabled. */
+  disabler?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Custom URL to present to users to allow them to learn more about this label and how it should be used. */
+  learnMoreUri?: string | undefined;
+  /** Output only. The time this label was created. */
+  createTime?: string | undefined;
   /** Output only. The lifecycle state of the label including whether it's published, deprecated, and has draft changes. */
   lifecycle?: GoogleAppsDriveLabelsV2betaLifecycle | undefined;
+  /** Output only. UI display hints for rendering the label. */
+  displayHints?: GoogleAppsDriveLabelsV2betaLabelDisplayHints | undefined;
+  /** Output only. The customer this label belongs to. For example: `customers/123abc789`. */
+  customer?: string | undefined;
+  /** Required. The type of label. */
+  labelType?: GoogleAppsDriveLabelsV2betaLabelLabelTypeEnum | (string & {}) | undefined;
+  /** Output only. The time this label was disabled. This value has no meaning when the label isn't disabled. */
+  disableTime?: string | undefined;
+  /** Output only. Globally unique identifier of this label. ID makes up part of the label `name`, but unlike `name`, ID is consistent between revisions. Matches the regex: `([a-zA-Z0-9])+`. */
+  id?: string | undefined;
+  /** Output only. The `LockStatus` of this label. */
+  lockStatus?: GoogleAppsDriveLabelsV2betaLockStatus | undefined;
+  /** Output only. The user who created this label revision. */
+  revisionCreator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Optional. The `EnabledAppSettings` for this Label. */
+  enabledAppSettings?: GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings | undefined;
+  /** Output only. Behavior of this label when it's applied to Drive items. */
+  appliedLabelPolicy?: GoogleAppsDriveLabelsV2betaLabelAppliedLabelPolicy | undefined;
+  /** Output only. Resource name of the label. Will be in the form of either: `labels/{id}` or `labels/{id}@{revision_id}` depending on the request. See `id` and `revision_id` below. */
+  name?: string | undefined;
+  /** Output only. Revision ID of the label. Revision ID might be part of the label `name` depending on the request issued. A new revision is created whenever revisioned properties of a label are changed. Matches the regex: `([a-zA-Z0-9])+`. */
+  revisionId?: string | undefined;
   /** Required. The basic properties of the label. */
   properties?: GoogleAppsDriveLabelsV2betaLabelProperties | undefined;
 }
 export interface CreateLabelsRequest extends GoogleAppsDriveLabelsV2betaLabel {
-  /** The BCP-47 language code to use for evaluating localized field labels in response. When not specified, values in the default configured language will be used. */
-  languageCode?: string | undefined;
   /** Set to `true` in order to use the user's admin privileges. The server will verify the user is an admin before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** The BCP-47 language code to use for evaluating localized field labels in response. When not specified, values in the default configured language will be used. */
+  languageCode?: string | undefined;
 }
 export interface CreateLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2betaLabelPermission {
   /** Required. The parent label resource name on the label permission is created. Format: `labels/{label}`. */
@@ -586,24 +586,24 @@ export interface CreateLabelsPermissionsRequest extends GoogleAppsDriveLabelsV2b
   useAdminAccess?: boolean | undefined;
 }
 export interface CreateLabelsRevisionsPermissionsRequest extends GoogleAppsDriveLabelsV2betaLabelPermission {
-  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
-  useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name on the label permission is created. Format: `labels/{label}`. */
   parent: string;
+  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
+  useAdminAccess?: boolean | undefined;
 }
 export interface DeleteLabelsRequest {
-  /** The revision ID of the label that the write request will be applied to. If this isn't the latest revision of the label, the request will not be processed and will return a 400 Bad Request error. */
-  "writeControl.requiredRevisionId"?: string | undefined;
   /** Required. Label resource name. */
   name: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** The revision ID of the label that the write request will be applied to. If this isn't the latest revision of the label, the request will not be processed and will return a 400 Bad Request error. */
+  "writeControl.requiredRevisionId"?: string | undefined;
 }
 export interface DeleteLabelsPermissionsRequest {
-  /** Required. Label permission resource name. */
-  name: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** Required. Label permission resource name. */
+  name: string;
 }
 export interface DeleteLabelsRevisionsPermissionsRequest {
   /** Required. Label permission resource name. */
@@ -611,81 +611,31 @@ export interface DeleteLabelsRevisionsPermissionsRequest {
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
 }
-/** Provides control over how write requests are executed. When not specified, the last write wins. */
-export interface GoogleAppsDriveLabelsV2betaWriteControl {
-  /** The revision ID of the label that the write request will be applied to. If this isn't the latest revision of the label, the request will not be processed and will return a 400 Bad Request error. */
-  requiredRevisionId?: string | undefined;
-}
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestViewEnum =
-  | "LABEL_VIEW_BASIC"
-  | "LABEL_VIEW_FULL";
-/** Request to create a field within a label. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest {
-  /** Required. Field to create. */
-  field?: GoogleAppsDriveLabelsV2betaField | undefined;
-}
-/** Request to enable the field. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableFieldRequest {
-  /** Required. ID of the field to enable. */
+/** Request to disable the field. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest {
+  /** Required. Key of the field to disable. */
   id?: string | undefined;
-}
-/** Request to update a choice property. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest {
-  /** Required. The choice to update. */
-  id?: string | undefined;
-  /** Required. The selection field to update. */
-  fieldId?: string | undefined;
-  /** Required. The choice properties to update. */
-  properties?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
-  updateMask?: string | undefined;
-}
-/** Request to delete the field. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteFieldRequest {
-  /** Required. ID of the field to delete. */
-  id?: string | undefined;
-}
-/** Request to delete a choice. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteSelectionChoiceRequest {
-  /** Required. Choice to delete. */
-  id?: string | undefined;
-  /** Required. The selection field from which a choice will be deleted. */
-  fieldId?: string | undefined;
-}
-/** Request to enable a choice. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableSelectionChoiceRequest {
-  /** Required. The selection field in which a choice will be enabled. */
-  fieldId?: string | undefined;
-  /** Required. Choice to enable. */
-  id?: string | undefined;
-}
-/** Request to disable a choice. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest {
-  /** Required. Choice to disable. */
-  id?: string | undefined;
-  /** Required. The disabled policy to update. */
-  disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
-  /** Required. The selection field in which a choice will be disabled. */
-  fieldId?: string | undefined;
   /** The fields that should be updated. At least one field must be specified. The root `disabled_policy` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
   updateMask?: string | undefined;
+  /** Required. Field disabled policy. */
+  disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
 }
 /** Request to change the type of a field. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldTypeRequest {
-  /** The fields that should be updated. At least one field must be specified. The root of `type_options` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
-  updateMask?: string | undefined;
+  /** Update field to Integer. */
+  integerOptions?: GoogleAppsDriveLabelsV2betaFieldIntegerOptions | undefined;
+  /** Required. The field to update. */
+  id?: string | undefined;
+  /** Update field to Text. */
+  textOptions?: GoogleAppsDriveLabelsV2betaFieldTextOptions | undefined;
   /** Update field to Date. */
   dateOptions?: GoogleAppsDriveLabelsV2betaFieldDateOptions | undefined;
   /** Update field to User. */
   userOptions?: GoogleAppsDriveLabelsV2betaFieldUserOptions | undefined;
-  /** Update field to Text. */
-  textOptions?: GoogleAppsDriveLabelsV2betaFieldTextOptions | undefined;
-  /** Update field to Integer. */
-  integerOptions?: GoogleAppsDriveLabelsV2betaFieldIntegerOptions | undefined;
   /** Update field to Selection. */
   selectionOptions?: GoogleAppsDriveLabelsV2betaFieldSelectionOptions | undefined;
-  /** Required. The field to update. */
-  id?: string | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root of `type_options` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
+  updateMask?: string | undefined;
 }
 /** Request to create a selection choice. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateSelectionChoiceRequest {
@@ -694,55 +644,77 @@ export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateSelecti
   /** Required. The choice to create. */
   choice?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoice | undefined;
 }
-/** Request to disable the field. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `disabled_policy` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
-  updateMask?: string | undefined;
-  /** Required. Field disabled policy. */
-  disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
-  /** Required. Key of the field to disable. */
+/** Request to delete the field. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteFieldRequest {
+  /** Required. ID of the field to delete. */
+  id?: string | undefined;
+}
+/** Request to enable a choice. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableSelectionChoiceRequest {
+  /** Required. The selection field in which a choice will be enabled. */
+  fieldId?: string | undefined;
+  /** Required. Choice to enable. */
+  id?: string | undefined;
+}
+/** Request to create a field within a label. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest {
+  /** Required. Field to create. */
+  field?: GoogleAppsDriveLabelsV2betaField | undefined;
+}
+/** Request to delete a choice. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteSelectionChoiceRequest {
+  /** Required. The selection field from which a choice will be deleted. */
+  fieldId?: string | undefined;
+  /** Required. Choice to delete. */
   id?: string | undefined;
 }
 /** Request to update field properties. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldPropertiesRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
-  updateMask?: string | undefined;
-  /** Required. The field to update. */
-  id?: string | undefined;
   /** Required. Basic field properties. */
   properties?: GoogleAppsDriveLabelsV2betaFieldProperties | undefined;
+  /** Required. The field to update. */
+  id?: string | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
+  updateMask?: string | undefined;
+}
+/** Request to update a choice property. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest {
+  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
+  updateMask?: string | undefined;
+  /** Required. The selection field to update. */
+  fieldId?: string | undefined;
+  /** Required. The choice to update. */
+  id?: string | undefined;
+  /** Required. The choice properties to update. */
+  properties?: GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties | undefined;
+}
+/** Request to disable a choice. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest {
+  /** Required. Choice to disable. */
+  id?: string | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `disabled_policy` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
+  updateMask?: string | undefined;
+  /** Required. The selection field in which a choice will be disabled. */
+  fieldId?: string | undefined;
+  /** Required. The disabled policy to update. */
+  disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
 }
 /** Updates basic properties of a label. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateLabelPropertiesRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `label_properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
-  updateMask?: string | undefined;
   /** Required. Label properties to update. */
   properties?: GoogleAppsDriveLabelsV2betaLabelProperties | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `label_properties` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
+  updateMask?: string | undefined;
+}
+/** Request to enable the field. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableFieldRequest {
+  /** Required. ID of the field to enable. */
+  id?: string | undefined;
 }
 /** A single kind of update to apply to a label. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequest {
-  /** Creates a field. */
-  createField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest | undefined;
-  /** Enables the field. */
-  enableField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableFieldRequest | undefined;
-  /** Update a choice property within a selection field. */
-  updateSelectionChoiceProperties?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest
-    | undefined;
-  /** Deletes a field from the label. */
-  deleteField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteFieldRequest | undefined;
-  /** Delete a choice within a selection field. */
-  deleteSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteSelectionChoiceRequest
-    | undefined;
-  /** Enable a choice within a selection field. */
-  enableSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableSelectionChoiceRequest
-    | undefined;
-  /** Disable a choice within a selection field. */
-  disableSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest
-    | undefined;
+  /** Disables the field. */
+  disableField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest | undefined;
   /** Update field type and/or type options. */
   updateFieldType?:
     | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldTypeRequest
@@ -751,153 +723,181 @@ export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequest {
   createSelectionChoice?:
     | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateSelectionChoiceRequest
     | undefined;
-  /** Disables the field. */
-  disableField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest | undefined;
+  /** Deletes a field from the label. */
+  deleteField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteFieldRequest | undefined;
+  /** Enable a choice within a selection field. */
+  enableSelectionChoice?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableSelectionChoiceRequest
+    | undefined;
+  /** Creates a field. */
+  createField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest | undefined;
+  /** Delete a choice within a selection field. */
+  deleteSelectionChoice?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteSelectionChoiceRequest
+    | undefined;
   /** Updates basic properties of a field. */
   updateField?:
     | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldPropertiesRequest
+    | undefined;
+  /** Update a choice property within a selection field. */
+  updateSelectionChoiceProperties?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest
+    | undefined;
+  /** Disable a choice within a selection field. */
+  disableSelectionChoice?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest
     | undefined;
   /** Updates the label properties. */
   updateLabel?:
     | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateLabelPropertiesRequest
     | undefined;
+  /** Enables the field. */
+  enableField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableFieldRequest | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequestList =
   Array<GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequest>;
+/** Provides control over how write requests are executed. When not specified, the last write wins. */
+export interface GoogleAppsDriveLabelsV2betaWriteControl {
+  /** The revision ID of the label that the write request will be applied to. If this isn't the latest revision of the label, the request will not be processed and will return a 400 Bad Request error. */
+  requiredRevisionId?: string | undefined;
+}
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestViewEnum =
+  | "LABEL_VIEW_BASIC"
+  | "LABEL_VIEW_FULL";
 /** The set of requests for updating aspects of a label. If any request isn't valid, no requests will be applied. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequest {
-  /** The BCP-47 language code to use for evaluating localized field labels when `include_label_in_response` is `true`. */
-  languageCode?: string | undefined;
+  /** A list of updates to apply to the label. Requests will be applied in the order they are specified. */
+  requests?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequestList | undefined;
   /** Provides control over how write requests are executed. */
   writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** When specified, only certain fields belonging to the indicated view will be returned. */
   view?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestViewEnum | (string & {}) | undefined;
-  /** A list of updates to apply to the label. Requests will be applied in the order they are specified. */
-  requests?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequestList | undefined;
+  /** The BCP-47 language code to use for evaluating localized field labels when `include_label_in_response` is `true`. */
+  languageCode?: string | undefined;
 }
 export interface DeltaLabelsRequest extends GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequest {
   /** Required. The resource name of the label to update. */
   name: string;
 }
-/** Response following update to label properties. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse {}
-/** Response following update to field properties. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldPropertiesResponse {
-  /** The priority of the updated field. The priority may change from what was specified to assure contiguous priorities between fields (1-n). */
-  priority?: number | undefined;
-}
-/** Response following choice disable. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDisableSelectionChoiceResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
 /** Response following choice delete. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
-/** Response following update to field type. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldTypeResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
-/** Response following field delete. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteFieldResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
-/** Response following choice enable. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseEnableSelectionChoiceResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
-/** Response following field disable. */
-export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDisableFieldResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse {}
+/** Response following update to label properties. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
+/** Response following selection choice create. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateSelectionChoiceResponse {
+  /** The server-generated ID of the field. */
+  fieldId?: string | undefined;
+  /** The server-generated ID of the created choice within the field. */
+  id?: string | undefined;
+}
 /** Response following field enable. */
 export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseEnableFieldResponse =
-  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse;
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
+/** Response following choice enable. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseEnableSelectionChoiceResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
 /** Response following update to selection choice properties. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateSelectionChoicePropertiesResponse {
   /** The priority of the updated choice. The priority may change from what was specified to assure contiguous priorities between choices (1-n). */
   priority?: number | undefined;
 }
-/** Response following selection choice create. */
-export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateSelectionChoiceResponse {
-  /** The server-generated ID of the created choice within the field. */
-  id?: string | undefined;
-  /** The server-generated ID of the field. */
-  fieldId?: string | undefined;
-}
+/** Response following choice disable. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDisableSelectionChoiceResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
+/** Response following update to field type. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldTypeResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
+/** Response following field delete. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteFieldResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
+/** Response following field disable. */
+export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDisableFieldResponse =
+  GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse;
 /** Response following field create. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateFieldResponse {
-  /** The priority of the created field. The priority may change from what was specified to assure contiguous priorities between fields (1-n). */
-  priority?: number | undefined;
   /** The field of the created field. When left blank in a create request, a key will be autogenerated and can be identified here. */
   id?: string | undefined;
+  /** The priority of the created field. The priority may change from what was specified to assure contiguous priorities between fields (1-n). */
+  priority?: number | undefined;
+}
+/** Response following update to field properties. */
+export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldPropertiesResponse {
+  /** The priority of the updated field. The priority may change from what was specified to assure contiguous priorities between fields (1-n). */
+  priority?: number | undefined;
 }
 /** A single response from an update. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseResponse {
-  /** Updates basic properties of a label. */
-  updateLabel?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Updates basic properties of a field. */
-  updateField?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldPropertiesResponse
-    | undefined;
-  /** Disables a choice within a selection field. */
-  disableSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
   /** Deletes a choice from a selection field. */
   deleteSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
     | undefined;
-  /** Updates field type and/or type options. */
-  updateFieldType?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Deletes a field from the label. */
-  deleteField?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Enables a choice within a selection field. */
-  enableSelectionChoice?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Disables field. */
-  disableField?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Enables field. */
-  enableField?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateLabelPropertiesResponse
-    | undefined;
-  /** Updates a choice within a selection field. */
-  updateSelectionChoiceProperties?:
-    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateSelectionChoicePropertiesResponse
+  /** Updates basic properties of a label. */
+  updateLabel?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
     | undefined;
   /** Creates a selection list option to add to a selection field. */
   createSelectionChoice?:
     | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateSelectionChoiceResponse
     | undefined;
+  /** Enables field. */
+  enableField?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
+  /** Enables a choice within a selection field. */
+  enableSelectionChoice?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
+  /** Updates a choice within a selection field. */
+  updateSelectionChoiceProperties?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateSelectionChoicePropertiesResponse
+    | undefined;
+  /** Disables a choice within a selection field. */
+  disableSelectionChoice?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
+  /** Updates field type and/or type options. */
+  updateFieldType?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
+  /** Deletes a field from the label. */
+  deleteField?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
+  /** Disables field. */
+  disableField?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseDeleteSelectionChoiceResponse
+    | undefined;
   /** Creates a field. */
   createField?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateFieldResponse | undefined;
+  /** Updates basic properties of a field. */
+  updateField?:
+    | GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldPropertiesResponse
+    | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseResponseList =
   Array<GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseResponse>;
 /** Response for label update. */
 export interface GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponse {
-  /** The label after updates were applied. This is only set if `include_label_in_response` is `true` and there were no errors. */
-  updatedLabel?: GoogleAppsDriveLabelsV2betaLabel | undefined;
   /** The reply of the updates. This maps 1:1 with the updates, although responses to some requests may be empty. */
   responses?: GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseResponseList | undefined;
+  /** The label after updates were applied. This is only set if `include_label_in_response` is `true` and there were no errors. */
+  updatedLabel?: GoogleAppsDriveLabelsV2betaLabel | undefined;
 }
 /** Request to deprecate a published label. */
 export interface GoogleAppsDriveLabelsV2betaDisableLabelRequest {
   /** The fields that should be updated. At least one field must be specified. The root `disabled_policy` is implied and should not be specified. A single `*` can be used as a short-hand for updating every field. */
   updateMask?: string | undefined;
+  /** Provides control over how write requests are executed. Defaults to unset, which means the last write wins. */
+  writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** Disabled policy to use. */
   disabledPolicy?: GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy | undefined;
   /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
   languageCode?: string | undefined;
-  /** Provides control over how write requests are executed. Defaults to unset, which means the last write wins. */
-  writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
 }
 export interface DisableLabelsRequest extends GoogleAppsDriveLabelsV2betaDisableLabelRequest {
   /** Required. Label resource name. */
@@ -907,10 +907,10 @@ export interface DisableLabelsRequest extends GoogleAppsDriveLabelsV2betaDisable
 export interface GoogleAppsDriveLabelsV2betaEnableLabelRequest {
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
-  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
-  languageCode?: string | undefined;
   /** Provides control over how write requests are executed. Defaults to unset, which means the last write wins. */
   writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
+  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
+  languageCode?: string | undefined;
 }
 export interface EnableLabelsRequest extends GoogleAppsDriveLabelsV2betaEnableLabelRequest {
   /** Required. Label resource name. */
@@ -924,44 +924,20 @@ export interface GetCapabilitiesUsersRequest {
 }
 /** The capabilities of a user. */
 export interface GoogleAppsDriveLabelsV2betaUserCapabilities {
-  /** Output only. Whether the user is an administrator for the shared labels feature. */
-  canAdministrateLabels?: boolean | undefined;
-  /** Output only. Whether the user is allowed to create admin labels. */
-  canCreateAdminLabels?: boolean | undefined;
-  /** Output only. Whether the user is allowed to create shared labels. */
-  canCreateSharedLabels?: boolean | undefined;
   /** Output only. Whether the user is allowed access to the label manager. */
   canAccessLabelManager?: boolean | undefined;
+  /** Output only. Whether the user is allowed to create admin labels. */
+  canCreateAdminLabels?: boolean | undefined;
+  /** Output only. Whether the user is an administrator for the shared labels feature. */
+  canAdministrateLabels?: boolean | undefined;
   /** Output only. Resource name for the user capabilities. */
   name?: string | undefined;
+  /** Output only. Whether the user is allowed to create shared labels. */
+  canCreateSharedLabels?: boolean | undefined;
 }
 export interface GetLabelLimitsRequest {
   /** Required. Label revision resource name must be: "limits/label". */
   name?: string | undefined;
-}
-/** Limits for list-variant of a field type. */
-export interface GoogleAppsDriveLabelsV2betaListLimits {
-  /** Maximum number of values allowed for the field type. */
-  maxEntries?: number | undefined;
-}
-/** Limits for Field.Type.USER. */
-export interface GoogleAppsDriveLabelsV2betaUserLimits {
-  /** Limits for list-variant of a field type. */
-  listLimits?: GoogleAppsDriveLabelsV2betaListLimits | undefined;
-}
-/** Limits for text field type. */
-export interface GoogleAppsDriveLabelsV2betaTextLimits {
-  /** Maximum length allowed for a text field type. */
-  maxLength?: number | undefined;
-  /** Minimum length allowed for a text field type. */
-  minLength?: number | undefined;
-}
-/** Limits for integer field type. */
-export interface GoogleAppsDriveLabelsV2betaIntegerLimits {
-  /** Maximum value for an integer field type. */
-  maxValue?: string | undefined;
-  /** Minimum value for an integer field type. */
-  minValue?: string | undefined;
 }
 /** Limits for long text field type. */
 export interface GoogleAppsDriveLabelsV2betaLongTextLimits {
@@ -970,107 +946,131 @@ export interface GoogleAppsDriveLabelsV2betaLongTextLimits {
   /** Maximum length allowed for a long text field type. */
   maxLength?: number | undefined;
 }
-/** Limits for date field type. */
-export interface GoogleAppsDriveLabelsV2betaDateLimits {
-  /** Maximum value for the date field type. */
-  maxValue?: GoogleTypeDate | undefined;
-  /** Minimum value for the date field type. */
-  minValue?: GoogleTypeDate | undefined;
+/** Limits for list-variant of a field type. */
+export interface GoogleAppsDriveLabelsV2betaListLimits {
+  /** Maximum number of values allowed for the field type. */
+  maxEntries?: number | undefined;
 }
 /** Limits for selection field type. */
 export interface GoogleAppsDriveLabelsV2betaSelectionLimits {
+  /** Maximum number of deleted choices. */
+  maxDeletedChoices?: number | undefined;
+  /** Limits for list-variant of a field type. */
+  listLimits?: GoogleAppsDriveLabelsV2betaListLimits | undefined;
   /** Maximum length for display name. */
   maxDisplayNameLength?: number | undefined;
   /** Maximum ID length for a selection option. */
   maxIdLength?: number | undefined;
   /** Maximum number of choices. */
   maxChoices?: number | undefined;
+}
+/** Limits for Field.Type.USER. */
+export interface GoogleAppsDriveLabelsV2betaUserLimits {
   /** Limits for list-variant of a field type. */
   listLimits?: GoogleAppsDriveLabelsV2betaListLimits | undefined;
-  /** Maximum number of deleted choices. */
-  maxDeletedChoices?: number | undefined;
+}
+/** Limits for integer field type. */
+export interface GoogleAppsDriveLabelsV2betaIntegerLimits {
+  /** Minimum value for an integer field type. */
+  minValue?: string | undefined;
+  /** Maximum value for an integer field type. */
+  maxValue?: string | undefined;
+}
+/** Limits for date field type. */
+export interface GoogleAppsDriveLabelsV2betaDateLimits {
+  /** Minimum value for the date field type. */
+  minValue?: GoogleTypeDate | undefined;
+  /** Maximum value for the date field type. */
+  maxValue?: GoogleTypeDate | undefined;
+}
+/** Limits for text field type. */
+export interface GoogleAppsDriveLabelsV2betaTextLimits {
+  /** Maximum length allowed for a text field type. */
+  maxLength?: number | undefined;
+  /** Minimum length allowed for a text field type. */
+  minLength?: number | undefined;
 }
 /** Field constants governing the structure of a field; such as, the maximum title length, minimum and maximum field values or length, etc. */
 export interface GoogleAppsDriveLabelsV2betaFieldLimits {
+  /** Long text field limits. */
+  longTextLimits?: GoogleAppsDriveLabelsV2betaLongTextLimits | undefined;
+  /** Selection field limits. */
+  selectionLimits?: GoogleAppsDriveLabelsV2betaSelectionLimits | undefined;
   /** User field limits. */
   userLimits?: GoogleAppsDriveLabelsV2betaUserLimits | undefined;
+  /** Integer field limits. */
+  integerLimits?: GoogleAppsDriveLabelsV2betaIntegerLimits | undefined;
   /** Limits for field title. */
   maxDisplayNameLength?: number | undefined;
+  /** Date field limits. */
+  dateLimits?: GoogleAppsDriveLabelsV2betaDateLimits | undefined;
   /** Maximum length for the id. */
   maxIdLength?: number | undefined;
   /** Limits for field description, also called help text. */
   maxDescriptionLength?: number | undefined;
   /** The relevant limits for the specified Field.Type. Text field limits. */
   textLimits?: GoogleAppsDriveLabelsV2betaTextLimits | undefined;
-  /** Integer field limits. */
-  integerLimits?: GoogleAppsDriveLabelsV2betaIntegerLimits | undefined;
-  /** Long text field limits. */
-  longTextLimits?: GoogleAppsDriveLabelsV2betaLongTextLimits | undefined;
-  /** Date field limits. */
-  dateLimits?: GoogleAppsDriveLabelsV2betaDateLimits | undefined;
-  /** Selection field limits. */
-  selectionLimits?: GoogleAppsDriveLabelsV2betaSelectionLimits | undefined;
 }
 /** Label constraints governing the structure of a label; such as, the maximum number of fields allowed and maximum length of the label title. */
 export interface GoogleAppsDriveLabelsV2betaLabelLimits {
-  /** The maximum number of published fields that can be deleted. */
-  maxDeletedFields?: number | undefined;
-  /** The limits for fields. */
-  fieldLimits?: GoogleAppsDriveLabelsV2betaFieldLimits | undefined;
-  /** The maximum number of characters allowed for the description. */
-  maxDescriptionLength?: number | undefined;
   /** The maximum number of characters allowed for the title. */
   maxTitleLength?: number | undefined;
-  /** The maximum number of fields allowed within the label. */
-  maxFields?: number | undefined;
-  /** Resource name. */
-  name?: string | undefined;
+  /** The limits for fields. */
+  fieldLimits?: GoogleAppsDriveLabelsV2betaFieldLimits | undefined;
+  /** The maximum number of published fields that can be deleted. */
+  maxDeletedFields?: number | undefined;
   /** The maximum number of draft revisions that will be kept before deleting old drafts. */
   maxDraftRevisions?: number | undefined;
+  /** The maximum number of fields allowed within the label. */
+  maxFields?: number | undefined;
+  /** The maximum number of characters allowed for the description. */
+  maxDescriptionLength?: number | undefined;
+  /** Resource name. */
+  name?: string | undefined;
 }
 export type GetLabelsViewEnum = "LABEL_VIEW_BASIC" | "LABEL_VIEW_FULL";
 export interface GetLabelsRequest {
-  /** Required. Label resource name. May be any of: * `labels/{id}` (equivalent to labels/{id}@latest) * `labels/{id}@latest` * `labels/{id}@published` * `labels/{id}@{revision_id}` */
-  name: string;
-  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language are used. */
-  languageCode?: string | undefined;
-  /** When specified, only certain fields belonging to the indicated view are returned. */
-  view?: GetLabelsViewEnum | (string & {}) | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server verifies that the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language are used. */
+  languageCode?: string | undefined;
+  /** Required. Label resource name. May be any of: * `labels/{id}` (equivalent to labels/{id}@latest) * `labels/{id}@latest` * `labels/{id}@published` * `labels/{id}@{revision_id}` */
+  name: string;
+  /** When specified, only certain fields belonging to the indicated view are returned. */
+  view?: GetLabelsViewEnum | (string & {}) | undefined;
 }
-export type ListLabelsViewEnum = "LABEL_VIEW_BASIC" | "LABEL_VIEW_FULL";
 export type ListLabelsMinimumRoleEnum =
   | "LABEL_ROLE_UNSPECIFIED"
   | "READER"
   | "APPLIER"
   | "ORGANIZER"
   | "EDITOR";
+export type ListLabelsViewEnum = "LABEL_VIEW_BASIC" | "LABEL_VIEW_FULL";
 export interface ListLabelsRequest {
+  /** Specifies the level of access the user must have on the returned labels. The minimum role a user must have on a label. Defaults to `READER`. */
+  minimumRole?: ListLabelsMinimumRoleEnum | (string & {}) | undefined;
   /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language are used. */
   languageCode?: string | undefined;
   /** Whether to include only published labels in the results. * When `true`, only the current published label revisions are returned. Disabled labels are included. Returned label resource names reference the published revision (`labels/{id}/{revision_id}`). * When `false`, the current label revisions are returned, which might not be published. Returned label resource names don't reference a specific revision (`labels/{id}`). */
   publishedOnly?: boolean | undefined;
+  /** The customer to scope this list request to. For example: `customers/abcd1234`. If unset, will return all labels within the current customer. */
+  customer?: string | undefined;
+  /** Set to `true` in order to use the user's admin credentials. This will return all labels within the customer. */
+  useAdminAccess?: boolean | undefined;
   /** Maximum number of labels to return per page. Default: 50. Max: 200. */
   pageSize?: number | undefined;
   /** When specified, only certain fields belonging to the indicated view are returned. */
   view?: ListLabelsViewEnum | (string & {}) | undefined;
-  /** Set to `true` in order to use the user's admin credentials. This will return all labels within the customer. */
-  useAdminAccess?: boolean | undefined;
-  /** The customer to scope this list request to. For example: `customers/abcd1234`. If unset, will return all labels within the current customer. */
-  customer?: string | undefined;
   /** The token of the page to return. */
   pageToken?: string | undefined;
-  /** Specifies the level of access the user must have on the returned labels. The minimum role a user must have on a label. Defaults to `READER`. */
-  minimumRole?: ListLabelsMinimumRoleEnum | (string & {}) | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaLabelList = Array<GoogleAppsDriveLabelsV2betaLabel>;
 /** Response for listing labels. */
 export interface GoogleAppsDriveLabelsV2betaListLabelsResponse {
-  /** The token of the next page in the response. */
-  nextPageToken?: string | undefined;
   /** Labels. */
   labels?: GoogleAppsDriveLabelsV2betaLabelList | undefined;
+  /** The token of the next page in the response. */
+  nextPageToken?: string | undefined;
 }
 export interface ListLabelsLocksRequest {
   /** The token of the page to return. */
@@ -1091,22 +1091,22 @@ export type GoogleAppsDriveLabelsV2betaLabelLockStateEnum =
   | "DELETING";
 /** A lock that can be applied to a label, field, or choice. */
 export interface GoogleAppsDriveLabelsV2betaLabelLock {
-  /** Output only. Resource name of this label lock. */
-  name?: string | undefined;
-  /** The ID of the field that should be locked. Empty if the whole label should be locked. */
-  fieldId?: string | undefined;
   /** Output only. The user's capabilities on this label lock. */
   capabilities?: GoogleAppsDriveLabelsV2betaLabelLockCapabilities | undefined;
-  /** Output only. A timestamp indicating when this label lock was scheduled for deletion. Present only if this label lock is in the `DELETING` state. */
-  deleteTime?: string | undefined;
+  /** The ID of the selection field choice that should be locked. If present, `field_id` must also be present. */
+  choiceId?: string | undefined;
+  /** The ID of the field that should be locked. Empty if the whole label should be locked. */
+  fieldId?: string | undefined;
+  /** Output only. Resource name of this label lock. */
+  name?: string | undefined;
   /** Output only. This label lock's state. */
   state?: GoogleAppsDriveLabelsV2betaLabelLockStateEnum | undefined;
   /** Output only. The time this label lock was created. */
   createTime?: string | undefined;
-  /** The ID of the selection field choice that should be locked. If present, `field_id` must also be present. */
-  choiceId?: string | undefined;
   /** Output only. The user whose credentials were used to create the label lock. Not present if no user was responsible for creating the label lock. */
   creator?: GoogleAppsDriveLabelsV2betaUserInfo | undefined;
+  /** Output only. A timestamp indicating when this label lock was scheduled for deletion. Present only if this label lock is in the `DELETING` state. */
+  deleteTime?: string | undefined;
 }
 export type GoogleAppsDriveLabelsV2betaLabelLockList = Array<GoogleAppsDriveLabelsV2betaLabelLock>;
 /** The response to a `ListLabelLocksRequest`. */
@@ -1117,74 +1117,74 @@ export interface GoogleAppsDriveLabelsV2betaListLabelLocksResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListLabelsPermissionsRequest {
-  /** The token of the page to return. */
-  pageToken?: string | undefined;
   /** Maximum number of permissions to return per page. Default: 50. Max: 200. */
   pageSize?: number | undefined;
   /** Required. The parent label resource name on which label permissions are listed. Format: `labels/{label}`. */
   parent: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** The token of the page to return. */
+  pageToken?: string | undefined;
 }
 /** Response for listing the permissions on a label. */
 export interface GoogleAppsDriveLabelsV2betaListLabelPermissionsResponse {
-  /** The token of the next page in the response. */
-  nextPageToken?: string | undefined;
   /** Label permissions. */
   labelPermissions?: GoogleAppsDriveLabelsV2betaLabelPermissionList | undefined;
+  /** The token of the next page in the response. */
+  nextPageToken?: string | undefined;
 }
 export interface ListLabelsRevisionsLocksRequest {
+  /** Maximum number of locks to return per page. Default: 100. Max: 200. */
+  pageSize?: number | undefined;
   /** The token of the page to return. */
   pageToken?: string | undefined;
   /** Required. Label on which locks are applied. Format: `labels/{label}`. */
   parent: string;
-  /** Maximum number of locks to return per page. Default: 100. Max: 200. */
-  pageSize?: number | undefined;
 }
 export interface ListLabelsRevisionsPermissionsRequest {
-  /** The token of the page to return. */
-  pageToken?: string | undefined;
-  /** Required. The parent label resource name on which label permissions are listed. Format: `labels/{label}`. */
-  parent: string;
   /** Maximum number of permissions to return per page. Default: 50. Max: 200. */
   pageSize?: number | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** Required. The parent label resource name on which label permissions are listed. Format: `labels/{label}`. */
+  parent: string;
+  /** The token of the page to return. */
+  pageToken?: string | undefined;
 }
 /** Request to publish a label. */
 export interface GoogleAppsDriveLabelsV2betaPublishLabelRequest {
-  /** Provides control over how write requests are executed. Defaults to unset, which means the last write wins. */
-  writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
   /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
   languageCode?: string | undefined;
+  /** Provides control over how write requests are executed. Defaults to unset, which means the last write wins. */
+  writeControl?: GoogleAppsDriveLabelsV2betaWriteControl | undefined;
 }
 export interface PublishLabelsRequest extends GoogleAppsDriveLabelsV2betaPublishLabelRequest {
   /** Required. Label resource name. */
   name: string;
 }
+export type GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestViewEnum =
+  | "LABEL_VIEW_BASIC"
+  | "LABEL_VIEW_FULL";
 export type GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestCopyModeEnum =
   | "COPY_MODE_UNSPECIFIED"
   | "DO_NOT_COPY"
   | "ALWAYS_COPY"
   | "COPY_APPLIABLE";
-export type GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestViewEnum =
-  | "LABEL_VIEW_BASIC"
-  | "LABEL_VIEW_FULL";
 /** Request to update the `CopyMode` of the given label. Changes to this policy aren't revisioned, don't require publishing, and take effect immediately. \ */
 export interface GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequest {
+  /** When specified, only certain fields belonging to the indicated view will be returned. */
+  view?: GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestViewEnum | (string & {}) | undefined;
+  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
+  languageCode?: string | undefined;
   /** Required. Indicates how the applied label and field values should be copied when a Drive item is copied. */
   copyMode?:
     | GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestCopyModeEnum
     | (string & {})
     | undefined;
-  /** The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
-  languageCode?: string | undefined;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
-  /** When specified, only certain fields belonging to the indicated view will be returned. */
-  view?: GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequestViewEnum | (string & {}) | undefined;
 }
 export interface UpdateLabelCopyModeLabelsRequest extends GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequest {
   /** Required. The resource name of the label to update. */
@@ -1200,28 +1200,28 @@ export interface GoogleAppsDriveLabelsV2betaUpdateLabelEnabledAppSettingsRequest
     | GoogleAppsDriveLabelsV2betaUpdateLabelEnabledAppSettingsRequestViewEnum
     | (string & {})
     | undefined;
+  /** Optional. The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
+  languageCode?: string | undefined;
   /** Required. The new `EnabledAppSettings` value for the label. */
   enabledAppSettings?: GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings | undefined;
   /** Optional. Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
-  /** Optional. The BCP-47 language code to use for evaluating localized field labels. When not specified, values in the default configured language will be used. */
-  languageCode?: string | undefined;
 }
 export interface UpdateLabelEnabledAppSettingsLabelsRequest extends GoogleAppsDriveLabelsV2betaUpdateLabelEnabledAppSettingsRequest {
   /** Required. The resource name of the label to update. The resource name of the label to update. */
   name: string;
 }
 export interface UpdatePermissionsLabelsRequest extends GoogleAppsDriveLabelsV2betaLabelPermission {
-  /** Required. The parent label resource name. */
-  parent: string;
   /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
   useAdminAccess?: boolean | undefined;
+  /** Required. The parent label resource name. */
+  parent: string;
 }
 export interface UpdatePermissionsLabelsRevisionsRequest extends GoogleAppsDriveLabelsV2betaLabelPermission {
-  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
-  useAdminAccess?: boolean | undefined;
   /** Required. The parent label resource name. */
   parent: string;
+  /** Set to `true` in order to use the user's admin credentials. The server will verify the user is an admin for the label before allowing access. */
+  useAdminAccess?: boolean | undefined;
 }
 export type BatchDeleteLabelsPermissionsError =
   | NotFound
@@ -1459,11 +1459,11 @@ export const deltaLabels: API.OperationMethod<
   DeltaLabelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(142, __c4, 14) as any as S.Schema<DeltaLabelsRequest>,
+  input: __S(141, __c4, 13) as any as S.Schema<DeltaLabelsRequest>,
   output: __S(
-    147,
+    146,
     __c4,
-    19,
+    18,
   ) as any as S.Schema<GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1789,8 +1789,8 @@ function __c0(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
-            useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1807,9 +1807,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "writeControl.requiredRevisionId": S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          "writeControl.requiredRevisionId": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1825,8 +1825,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1859,40 +1859,44 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(1141, __c35, 21)),
+          id: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          disabledPolicy: S.optional(__S(1125, __c35, 5)),
         }),
       ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest",
+        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          integerOptions: S.optional(__S(1059, __c33, 3)),
           id: S.optional(S.String),
+          textOptions: S.optional(__S(1057, __c33, 1)),
+          dateOptions: S.optional(__S(1122, __c35, 2)),
+          userOptions: S.optional(__S(1124, __c35, 4)),
+          selectionOptions: S.optional(__S(1137, __c35, 17)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestEnableFieldRequest",
+        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldTypeRequest",
       });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           fieldId: S.optional(S.String),
-          properties: S.optional(__S(1128, __c35, 8)),
-          updateMask: S.optional(S.String),
+          choice: S.optional(__S(1135, __c35, 15)),
         }),
       ).annotate({
         identifier:
-          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest",
+          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateSelectionChoiceRequest",
       });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          fieldId: S.optional(S.String),
         }),
       ).annotate({
-        identifier:
-          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteSelectionChoiceRequest",
+        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDeleteFieldRequest",
       });
     case 4:
       return S.suspend(() =>
@@ -1907,103 +1911,89 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          disabledPolicy: S.optional(__S(1123, __c35, 3)),
-          fieldId: S.optional(S.String),
-          updateMask: S.optional(S.String),
+          field: S.optional(__S(1140, __c35, 20)),
         }),
       ).annotate({
-        identifier:
-          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest",
+        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateFieldRequest",
       });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
-          dateOptions: S.optional(__S(1138, __c35, 18)),
-          userOptions: S.optional(__S(1140, __c35, 20)),
-          textOptions: S.optional(__S(1057, __c33, 1)),
-          integerOptions: S.optional(__S(1059, __c33, 3)),
-          selectionOptions: S.optional(__S(1135, __c35, 15)),
+          properties: S.optional(__S(1139, __c35, 19)),
           id: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldTypeRequest",
-      });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fieldId: S.optional(S.String),
-          choice: S.optional(__S(1133, __c35, 13)),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestCreateSelectionChoiceRequest",
-      });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           updateMask: S.optional(S.String),
-          disabledPolicy: S.optional(__S(1123, __c35, 3)),
-          id: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableFieldRequest",
-      });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          id: S.optional(S.String),
-          properties: S.optional(__S(1137, __c35, 17)),
         }),
       ).annotate({
         identifier:
           "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateFieldPropertiesRequest",
       });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
+          fieldId: S.optional(S.String),
+          id: S.optional(S.String),
+          properties: S.optional(__S(1134, __c35, 14)),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateSelectionChoicePropertiesRequest",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          fieldId: S.optional(S.String),
+          disabledPolicy: S.optional(__S(1125, __c35, 5)),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestDisableSelectionChoiceRequest",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           properties: S.optional(__S(1147, __c35, 27)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestUpdateLabelPropertiesRequest",
       });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          createField: S.optional(__S(128, __c4, 0)),
-          enableField: S.optional(__S(129, __c4, 1)),
-          updateSelectionChoiceProperties: S.optional(__S(130, __c4, 2)),
-          deleteField: S.optional(__S(129, __c4, 1)),
-          deleteSelectionChoice: S.optional(__S(131, __c4, 3)),
+          disableField: S.optional(__S(128, __c4, 0)),
+          updateFieldType: S.optional(__S(129, __c4, 1)),
+          createSelectionChoice: S.optional(__S(130, __c4, 2)),
+          deleteField: S.optional(__S(131, __c4, 3)),
           enableSelectionChoice: S.optional(__S(132, __c4, 4)),
-          disableSelectionChoice: S.optional(__S(133, __c4, 5)),
-          updateFieldType: S.optional(__S(134, __c4, 6)),
-          createSelectionChoice: S.optional(__S(135, __c4, 7)),
-          disableField: S.optional(__S(136, __c4, 8)),
-          updateField: S.optional(__S(137, __c4, 9)),
-          updateLabel: S.optional(__S(138, __c4, 10)),
+          createField: S.optional(__S(133, __c4, 5)),
+          deleteSelectionChoice: S.optional(__S(132, __c4, 4)),
+          updateField: S.optional(__S(134, __c4, 6)),
+          updateSelectionChoiceProperties: S.optional(__S(135, __c4, 7)),
+          disableSelectionChoice: S.optional(__S(136, __c4, 8)),
+          updateLabel: S.optional(__S(137, __c4, 9)),
+          enableField: S.optional(__S(131, __c4, 3)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequestRequest" });
+    case 11:
+      return S.Array(__S(138, __c4, 10));
     case 12:
-      return S.Array(__S(139, __c4, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
+          requests: S.optional(__S(139, __c4, 11)),
           writeControl: S.optional(__S(160, __c5, 0)),
           useAdminAccess: S.optional(S.Boolean),
           view: S.optional(S.String),
-          requests: S.optional(__S(140, __c4, 12)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelRequest" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Extend(
-          __S(141, __c4, 13),
+          __S(140, __c4, 12),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -2015,48 +2005,48 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeltaLabelsRequest" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           priority: S.optional(S.Number),
         }),
       ).annotate({
         identifier:
-          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateFieldPropertiesResponse",
+          "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseUpdateSelectionChoicePropertiesResponse",
       });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.Number),
           id: S.optional(S.String),
+          priority: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseCreateFieldResponse",
       });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          updateLabel: S.optional(__S(800, __c25, 0)),
-          updateField: S.optional(__S(143, __c4, 15)),
-          disableSelectionChoice: S.optional(__S(800, __c25, 0)),
           deleteSelectionChoice: S.optional(__S(800, __c25, 0)),
+          updateLabel: S.optional(__S(800, __c25, 0)),
+          createSelectionChoice: S.optional(__S(132, __c4, 4)),
+          enableField: S.optional(__S(800, __c25, 0)),
+          enableSelectionChoice: S.optional(__S(800, __c25, 0)),
+          updateSelectionChoiceProperties: S.optional(__S(142, __c4, 14)),
+          disableSelectionChoice: S.optional(__S(800, __c25, 0)),
           updateFieldType: S.optional(__S(800, __c25, 0)),
           deleteField: S.optional(__S(800, __c25, 0)),
-          enableSelectionChoice: S.optional(__S(800, __c25, 0)),
           disableField: S.optional(__S(800, __c25, 0)),
-          enableField: S.optional(__S(800, __c25, 0)),
-          updateSelectionChoiceProperties: S.optional(__S(143, __c4, 15)),
-          createSelectionChoice: S.optional(__S(131, __c4, 3)),
-          createField: S.optional(__S(144, __c4, 16)),
+          createField: S.optional(__S(143, __c4, 15)),
+          updateField: S.optional(__S(142, __c4, 14)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponseResponse" });
+    case 17:
+      return S.Array(__S(144, __c4, 16));
     case 18:
-      return S.Array(__S(145, __c4, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
+          responses: S.optional(__S(145, __c4, 17)),
           updatedLabel: S.optional(__S(1148, __c35, 28)),
-          responses: S.optional(__S(146, __c4, 18)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponse" });
   }
@@ -2077,10 +2067,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          useAdminAccess: S.optional(S.Boolean),
-          disabledPolicy: S.optional(__S(1123, __c35, 3)),
-          languageCode: S.optional(S.String),
           writeControl: S.optional(__S(160, __c5, 0)),
+          useAdminAccess: S.optional(S.Boolean),
+          disabledPolicy: S.optional(__S(1125, __c35, 5)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDisableLabelRequest" });
     case 1:
@@ -2106,8 +2096,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           useAdminAccess: S.optional(S.Boolean),
-          languageCode: S.optional(S.String),
           writeControl: S.optional(__S(160, __c5, 0)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaEnableLabelRequest" });
     case 1:
@@ -2145,11 +2135,11 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          canAdministrateLabels: S.optional(S.Boolean),
-          canCreateAdminLabels: S.optional(S.Boolean),
-          canCreateSharedLabels: S.optional(S.Boolean),
           canAccessLabelManager: S.optional(S.Boolean),
+          canCreateAdminLabels: S.optional(S.Boolean),
+          canAdministrateLabels: S.optional(S.Boolean),
           name: S.optional(S.String),
+          canCreateSharedLabels: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUserCapabilities" });
   }
@@ -2171,57 +2161,57 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          listLimits: S.optional(__S(1056, __c33, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUserLimits" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           minLength: S.optional(S.Number),
           maxLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLongTextLimits" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(__S(1058, __c33, 2)),
-          minValue: S.optional(__S(1058, __c33, 2)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDateLimits" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          maxDeletedChoices: S.optional(S.Number),
+          listLimits: S.optional(__S(1058, __c33, 2)),
           maxDisplayNameLength: S.optional(S.Number),
           maxIdLength: S.optional(S.Number),
           maxChoices: S.optional(S.Number),
-          listLimits: S.optional(__S(1056, __c33, 0)),
-          maxDeletedChoices: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaSelectionLimits" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          listLimits: S.optional(__S(1058, __c33, 2)),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUserLimits" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          minValue: S.optional(__S(1056, __c33, 0)),
+          maxValue: S.optional(__S(1056, __c33, 0)),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaDateLimits" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          userLimits: S.optional(__S(289, __c9, 1)),
+          longTextLimits: S.optional(__S(289, __c9, 1)),
+          selectionLimits: S.optional(__S(290, __c9, 2)),
+          userLimits: S.optional(__S(291, __c9, 3)),
+          integerLimits: S.optional(__S(1059, __c33, 3)),
           maxDisplayNameLength: S.optional(S.Number),
+          dateLimits: S.optional(__S(292, __c9, 4)),
           maxIdLength: S.optional(S.Number),
           maxDescriptionLength: S.optional(S.Number),
           textLimits: S.optional(__S(1057, __c33, 1)),
-          integerLimits: S.optional(__S(1059, __c33, 3)),
-          longTextLimits: S.optional(__S(290, __c9, 2)),
-          dateLimits: S.optional(__S(291, __c9, 3)),
-          selectionLimits: S.optional(__S(292, __c9, 4)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldLimits" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxDeletedFields: S.optional(S.Number),
-          fieldLimits: S.optional(__S(293, __c9, 5)),
-          maxDescriptionLength: S.optional(S.Number),
           maxTitleLength: S.optional(S.Number),
-          maxFields: S.optional(S.Number),
-          name: S.optional(S.String),
+          fieldLimits: S.optional(__S(293, __c9, 5)),
+          maxDeletedFields: S.optional(S.Number),
           maxDraftRevisions: S.optional(S.Number),
+          maxFields: S.optional(S.Number),
+          maxDescriptionLength: S.optional(S.Number),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelLimits" });
   }
@@ -2231,10 +2221,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2250,14 +2240,14 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          minimumRole: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           publishedOnly: S.optional(S.Boolean.pipe(T.Query())),
+          customer: S.optional(S.String.pipe(T.Query())),
+          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
-          customer: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          minimumRole: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2271,8 +2261,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           labels: S.optional(__S(353, __c11, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaListLabelsResponse" });
   }
@@ -2306,14 +2296,14 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          fieldId: S.optional(S.String),
           capabilities: S.optional(__S(416, __c13, 0)),
-          deleteTime: S.optional(S.String),
+          choiceId: S.optional(S.String),
+          fieldId: S.optional(S.String),
+          name: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
-          choiceId: S.optional(S.String),
           creator: S.optional(__S(1088, __c34, 0)),
+          deleteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelLock" });
     case 2:
@@ -2332,10 +2322,10 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2351,8 +2341,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           labelPermissions: S.optional(__S(928, __c29, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaListLabelPermissionsResponse" });
   }
@@ -2362,9 +2352,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2380,10 +2370,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2399,9 +2389,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          writeControl: S.optional(__S(160, __c5, 0)),
           useAdminAccess: S.optional(S.Boolean),
           languageCode: S.optional(S.String),
+          writeControl: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaPublishLabelRequest" });
     case 1:
@@ -2426,10 +2416,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          copyMode: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          useAdminAccess: S.optional(S.Boolean),
           view: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          copyMode: S.optional(S.String),
+          useAdminAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUpdateLabelCopyModeRequest" });
     case 1:
@@ -2455,9 +2445,9 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view: S.optional(S.String),
-          enabledAppSettings: S.optional(__S(1122, __c35, 2)),
-          useAdminAccess: S.optional(S.Boolean),
           languageCode: S.optional(S.String),
+          enabledAppSettings: S.optional(__S(1145, __c35, 25)),
+          useAdminAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUpdateLabelEnabledAppSettingsRequest" });
     case 1:
@@ -2484,8 +2474,8 @@ function __c21(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2504,8 +2494,8 @@ function __c22(j: number): any {
         S.Extend(
           __S(960, __c30, 0),
           S.Struct({
-            useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2550,8 +2540,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          useAdminAccess: S.optional(S.Boolean),
           requests: S.optional(__S(769, __c24, 1)),
+          useAdminAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBatchDeleteLabelPermissionsRequest" });
   }
@@ -2605,9 +2595,9 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          labelPermission: S.optional(__S(960, __c30, 0)),
           parent: S.optional(S.String),
           useAdminAccess: S.optional(S.Boolean),
-          labelPermission: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaUpdateLabelPermissionRequest" });
     case 1:
@@ -2638,10 +2628,10 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          audience: S.optional(S.String),
-          person: S.optional(S.String),
-          group: S.optional(S.String),
           email: S.optional(S.String),
+          group: S.optional(S.String),
+          person: S.optional(S.String),
+          audience: S.optional(S.String),
           role: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -2674,8 +2664,8 @@ function __c32(j: number): any {
         S.Extend(
           __S(1148, __c35, 28),
           S.Struct({
-            languageCode: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+            languageCode: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2692,9 +2682,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxEntries: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldListOptions" });
+      ).annotate({ identifier: "GoogleTypeDate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2705,16 +2697,14 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
+          maxEntries: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleTypeDate" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldListOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxValue: S.optional(S.String),
           minValue: S.optional(S.String),
+          maxValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldIntegerOptions" });
   }
@@ -2734,162 +2724,163 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.String),
+          canDisable: S.optional(S.Boolean),
+          canDelete: S.optional(S.Boolean),
+          canUpdate: S.optional(S.Boolean),
+          canEnable: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities" });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.suspend(() =>
+        S.Struct({
+          canApply: S.optional(S.Boolean),
+          canRemove: S.optional(S.Boolean),
+          canRead: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enabledApps: S.optional(__S(1121, __c35, 1)),
+          dateFormatType: S.optional(S.String),
+          maxValue: S.optional(__S(1056, __c33, 0)),
+          dateFormat: S.optional(S.String),
+          minValue: S.optional(__S(1056, __c33, 0)),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldDateOptions" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          canWrite: S.optional(S.Boolean),
+          canRead: S.optional(S.Boolean),
+          canSearch: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          listOptions: S.optional(__S(1058, __c33, 2)),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldUserOptions" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           hideInSearch: S.optional(S.Boolean),
           showInApply: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLifecycleDisabledPolicy" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          hasUnpublishedChanges: S.optional(S.Boolean),
-          disabledPolicy: S.optional(__S(1123, __c35, 3)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLifecycle" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          canUpdate: S.optional(S.Boolean),
-          canDelete: S.optional(S.Boolean),
-          canDisable: S.optional(S.Boolean),
-          canEnable: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities",
-      });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          red: S.optional(S.Number),
-          green: S.optional(S.Number),
-          blue: S.optional(S.Number),
-          alpha: S.optional(S.Number),
+          state: S.optional(S.String),
+          disabledPolicy: S.optional(__S(1125, __c35, 5)),
+          hasUnpublishedChanges: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleTypeColor" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLifecycle" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          color: S.optional(__S(1126, __c35, 6)),
-          priorityOverride: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBadgeConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          insertBeforeChoice: S.optional(S.String),
-          description: S.optional(S.String),
-          badgeConfig: S.optional(__S(1127, __c35, 7)),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties",
-      });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          backgroundColor: S.optional(__S(1126, __c35, 6)),
-          soloColor: S.optional(__S(1126, __c35, 6)),
-          foregroundColor: S.optional(__S(1126, __c35, 6)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBadgeColors" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          badgeColors: S.optional(__S(1129, __c35, 9)),
-          darkBadgeColors: S.optional(__S(1129, __c35, 9)),
-          shownInApply: S.optional(S.Boolean),
-          disabled: S.optional(S.Boolean),
-          badgePriority: S.optional(S.String),
-          hiddenInSearch: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints",
-      });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          canSearch: S.optional(S.Boolean),
-          canSelect: S.optional(S.Boolean),
-          canRead: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceAppliedCapabilities",
-      });
-    case 12:
       return S.suspend(() =>
         S.Struct({
           locked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLockStatus" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          canUpdate: S.optional(S.Boolean),
+          canEnable: S.optional(S.Boolean),
+          canDelete: S.optional(S.Boolean),
+          canDisable: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceSchemaCapabilities",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          canSelect: S.optional(S.Boolean),
+          canRead: S.optional(S.Boolean),
+          canSearch: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceAppliedCapabilities",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          green: S.optional(S.Number),
+          blue: S.optional(S.Number),
+          red: S.optional(S.Number),
+          alpha: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleTypeColor" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          backgroundColor: S.optional(__S(1130, __c35, 10)),
+          foregroundColor: S.optional(__S(1130, __c35, 10)),
+          soloColor: S.optional(__S(1130, __c35, 10)),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBadgeColors" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(S.Boolean),
+          darkBadgeColors: S.optional(__S(1131, __c35, 11)),
+          shownInApply: S.optional(S.Boolean),
+          hiddenInSearch: S.optional(S.Boolean),
+          badgeColors: S.optional(__S(1131, __c35, 11)),
+          badgePriority: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceDisplayHints",
+      });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          lifecycle: S.optional(__S(1124, __c35, 4)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          disabler: S.optional(__S(1088, __c34, 0)),
-          id: S.optional(S.String),
-          schemaCapabilities: S.optional(__S(1125, __c35, 5)),
-          properties: S.optional(__S(1128, __c35, 8)),
-          displayHints: S.optional(__S(1130, __c35, 10)),
-          publisher: S.optional(__S(1088, __c34, 0)),
-          publishTime: S.optional(S.String),
-          updater: S.optional(__S(1088, __c34, 0)),
-          disableTime: S.optional(S.String),
-          appliedCapabilities: S.optional(__S(1131, __c35, 11)),
-          creator: S.optional(__S(1088, __c34, 0)),
-          lockStatus: S.optional(__S(1132, __c35, 12)),
+          color: S.optional(__S(1130, __c35, 10)),
+          priorityOverride: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoice" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaBadgeConfig" });
     case 14:
-      return S.Array(__S(1133, __c35, 13));
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          insertBeforeChoice: S.optional(S.String),
+          description: S.optional(S.String),
+          badgeConfig: S.optional(__S(1133, __c35, 13)),
+        }),
+      ).annotate({
+        identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoiceProperties",
+      });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          choices: S.optional(__S(1134, __c35, 14)),
-          listOptions: S.optional(__S(1056, __c33, 0)),
+          id: S.optional(S.String),
+          publishTime: S.optional(S.String),
+          updater: S.optional(__S(1088, __c34, 0)),
+          createTime: S.optional(S.String),
+          lifecycle: S.optional(__S(1126, __c35, 6)),
+          lockStatus: S.optional(__S(1127, __c35, 7)),
+          schemaCapabilities: S.optional(__S(1128, __c35, 8)),
+          updateTime: S.optional(S.String),
+          appliedCapabilities: S.optional(__S(1129, __c35, 9)),
+          creator: S.optional(__S(1088, __c34, 0)),
+          displayHints: S.optional(__S(1132, __c35, 12)),
+          properties: S.optional(__S(1134, __c35, 14)),
+          disableTime: S.optional(S.String),
+          disabler: S.optional(__S(1088, __c34, 0)),
+          publisher: S.optional(__S(1088, __c34, 0)),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptions" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptionsChoice" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          canRead: S.optional(S.Boolean),
-          canSearch: S.optional(S.Boolean),
-          canWrite: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldAppliedCapabilities" });
+      return S.Array(__S(1135, __c35, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          insertBeforeField: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
+          listOptions: S.optional(__S(1058, __c33, 2)),
+          choices: S.optional(__S(1136, __c35, 16)),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldProperties" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldSelectionOptions" });
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          maxValue: S.optional(__S(1058, __c33, 2)),
-          dateFormatType: S.optional(S.String),
-          dateFormat: S.optional(S.String),
-          minValue: S.optional(__S(1058, __c33, 2)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldDateOptions" });
-    case 19:
       return S.suspend(() =>
         S.Struct({
           hiddenInSearch: S.optional(S.Boolean),
@@ -2898,103 +2889,102 @@ function __c35(j: number): any {
           shownInApply: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldDisplayHints" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          insertBeforeField: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldProperties" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          listOptions: S.optional(__S(1056, __c33, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaFieldUserOptions" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          selectionOptions: S.optional(__S(1135, __c35, 15)),
-          appliedCapabilities: S.optional(__S(1136, __c35, 16)),
-          textOptions: S.optional(__S(1057, __c33, 1)),
-          updateTime: S.optional(S.String),
-          updater: S.optional(__S(1088, __c34, 0)),
-          creator: S.optional(__S(1088, __c34, 0)),
-          disabler: S.optional(__S(1088, __c34, 0)),
-          publisher: S.optional(__S(1088, __c34, 0)),
           createTime: S.optional(S.String),
+          dateOptions: S.optional(__S(1122, __c35, 2)),
+          appliedCapabilities: S.optional(__S(1123, __c35, 3)),
+          updater: S.optional(__S(1088, __c34, 0)),
+          textOptions: S.optional(__S(1057, __c33, 1)),
           queryKey: S.optional(S.String),
-          schemaCapabilities: S.optional(__S(1125, __c35, 5)),
-          properties: S.optional(__S(1137, __c35, 17)),
-          dateOptions: S.optional(__S(1138, __c35, 18)),
-          displayHints: S.optional(__S(1139, __c35, 19)),
-          userOptions: S.optional(__S(1140, __c35, 20)),
-          lockStatus: S.optional(__S(1132, __c35, 12)),
-          lifecycle: S.optional(__S(1124, __c35, 4)),
-          id: S.optional(S.String),
-          integerOptions: S.optional(__S(1059, __c33, 3)),
+          userOptions: S.optional(__S(1124, __c35, 4)),
           disableTime: S.optional(S.String),
+          selectionOptions: S.optional(__S(1137, __c35, 17)),
+          schemaCapabilities: S.optional(__S(1120, __c35, 0)),
+          displayHints: S.optional(__S(1138, __c35, 18)),
+          integerOptions: S.optional(__S(1059, __c33, 3)),
+          publisher: S.optional(__S(1088, __c34, 0)),
+          properties: S.optional(__S(1139, __c35, 19)),
+          disabler: S.optional(__S(1088, __c34, 0)),
+          creator: S.optional(__S(1088, __c34, 0)),
+          updateTime: S.optional(S.String),
+          lifecycle: S.optional(__S(1126, __c35, 6)),
+          id: S.optional(S.String),
+          lockStatus: S.optional(__S(1127, __c35, 7)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaField" });
+    case 21:
+      return S.Array(__S(1140, __c35, 20));
     case 22:
-      return S.Array(__S(1141, __c35, 21));
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(S.Boolean),
+          shownInApply: S.optional(S.Boolean),
+          priority: S.optional(S.String),
+          hiddenInSearch: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelDisplayHints" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          canRead: S.optional(S.Boolean),
-          canApply: S.optional(S.Boolean),
-          canRemove: S.optional(S.Boolean),
+          app: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelAppliedCapabilities" });
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelEnabledAppSettingsEnabledApp" });
     case 24:
+      return S.Array(__S(1143, __c35, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          enabledApps: S.optional(__S(1144, __c35, 24)),
+        }),
+      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelEnabledAppSettings" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           copyMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelAppliedLabelPolicy" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          canEnable: S.optional(S.Boolean),
-          canDisable: S.optional(S.Boolean),
-          canUpdate: S.optional(S.Boolean),
-          canDelete: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelSchemaCapabilities" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          priority: S.optional(S.String),
-          shownInApply: S.optional(S.Boolean),
-          disabled: S.optional(S.Boolean),
-          hiddenInSearch: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelDisplayHints" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabelProperties" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          customer: S.optional(S.String),
-          enabledAppSettings: S.optional(__S(1122, __c35, 2)),
-          revisionId: S.optional(S.String),
-          creator: S.optional(__S(1088, __c34, 0)),
-          fields: S.optional(__S(1142, __c35, 22)),
-          createTime: S.optional(S.String),
-          disableTime: S.optional(S.String),
-          learnMoreUri: S.optional(S.String),
-          labelType: S.optional(S.String),
           publishTime: S.optional(S.String),
-          appliedCapabilities: S.optional(__S(1143, __c35, 23)),
-          revisionCreator: S.optional(__S(1088, __c34, 0)),
-          publisher: S.optional(__S(1088, __c34, 0)),
-          appliedLabelPolicy: S.optional(__S(1144, __c35, 24)),
-          lockStatus: S.optional(__S(1132, __c35, 12)),
-          schemaCapabilities: S.optional(__S(1145, __c35, 25)),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          disabler: S.optional(__S(1088, __c34, 0)),
           revisionCreateTime: S.optional(S.String),
-          displayHints: S.optional(__S(1146, __c35, 26)),
-          lifecycle: S.optional(__S(1124, __c35, 4)),
+          publisher: S.optional(__S(1088, __c34, 0)),
+          schemaCapabilities: S.optional(__S(1120, __c35, 0)),
+          creator: S.optional(__S(1088, __c34, 0)),
+          appliedCapabilities: S.optional(__S(1121, __c35, 1)),
+          fields: S.optional(__S(1141, __c35, 21)),
+          disabler: S.optional(__S(1088, __c34, 0)),
+          learnMoreUri: S.optional(S.String),
+          createTime: S.optional(S.String),
+          lifecycle: S.optional(__S(1126, __c35, 6)),
+          displayHints: S.optional(__S(1142, __c35, 22)),
+          customer: S.optional(S.String),
+          labelType: S.optional(S.String),
+          disableTime: S.optional(S.String),
+          id: S.optional(S.String),
+          lockStatus: S.optional(__S(1127, __c35, 7)),
+          revisionCreator: S.optional(__S(1088, __c34, 0)),
+          enabledAppSettings: S.optional(__S(1145, __c35, 25)),
+          appliedLabelPolicy: S.optional(__S(1146, __c35, 26)),
+          name: S.optional(S.String),
+          revisionId: S.optional(S.String),
           properties: S.optional(__S(1147, __c35, 27)),
         }),
       ).annotate({ identifier: "GoogleAppsDriveLabelsV2betaLabel" });

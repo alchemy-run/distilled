@@ -3873,6 +3873,8 @@ export interface Response8 {
   warnings?: Response8WarningsList | null | undefined;
 }
 export interface WebVitalsPathBreakdownResultItem {
+  /** Number of `$web_vitals` samples for this metric and page in the period. Unset when served from precomputed buckets. */
+  count?: number | null | undefined;
   path?: string | undefined;
   value?: number | undefined;
 }
@@ -4166,6 +4168,7 @@ export type IntegrationKind =
   | "apple-ads"
   | "postgresql"
   | "aws-s3"
+  | "aws-warehouse-sources"
   | "aws-redshift"
   | "s3-compatible"
   | "snowflake"
@@ -4199,7 +4202,18 @@ export type ErrorTrackingIssueStatus =
   | "resolved"
   | "pending_release"
   | "suppressed";
+export type ErrorTrackingIssueTagColor =
+  | "blue"
+  | "teal"
+  | "green"
+  | "yellow"
+  | "orange"
+  | "red"
+  | "pink"
+  | "purple";
 export interface ErrorTrackingIssueTag {
+  /** Named color of the tag, or null for a color picked from the label. */
+  color?: ErrorTrackingIssueTagColor | (string & {}) | null | undefined;
   /** What the tag means, for a tooltip. */
   description: string;
   /** Key of the tag definition. */
@@ -5633,6 +5647,25 @@ export interface ExperimentBreakdownResult {
   variants?: ExperimentBreakdownResultVariants | undefined;
 }
 export type ExperimentQueryResponseBreakdownResultsList = Array<ExperimentBreakdownResult>;
+export type ExperimentWarehouseNativeRowsLeftOutExposedWithoutRowsMap = {
+  [key: string]: number | undefined;
+};
+export type ExperimentWarehouseNativeRowsLeftOutUnknownVariantsMap = {
+  [key: string]: number | undefined;
+};
+export interface ExperimentWarehouseNativeRowsLeftOut {
+  /** Exposure rows with an empty entity_id. */
+  empty_id?: number | null | undefined;
+  /** Exposed entities with no row of the metric query that counted, by variant. */
+  exposed_without_rows?:
+    | ExperimentWarehouseNativeRowsLeftOutExposedWithoutRowsMap
+    | null
+    | undefined;
+  /** Exposure rows whose variant is not one the flag serves, in total, including the values that `unknown_variants` leaves out. */
+  unknown_variant_rows?: number | null | undefined;
+  /** Exposure rows whose variant is not one the flag serves, counted by the value seen. At most the 50 most common values. */
+  unknown_variants?: ExperimentWarehouseNativeRowsLeftOutUnknownVariantsMap | null | undefined;
+}
 export type ExperimentQueryResponseVariantResultsCase0List =
   Array<ExperimentVariantResultFrequentist>;
 export type ExperimentQueryResponseVariantResultsCase1List = Array<ExperimentVariantResultBayesian>;
@@ -5649,6 +5682,8 @@ export interface ExperimentQueryResponse {
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
   kind?: string | undefined;
+  /** Rows of the warehouse-native metric query that the run left out, by reason. Set by a warehouse-native run only. */
+  rows_left_out?: ExperimentWarehouseNativeRowsLeftOut | null | undefined;
   variant_results?: ExperimentQueryResponseVariantResults | null | undefined;
   /** Data warehouse sync warnings -- see AnalyticsQueryResponseBase.warnings for semantics. */
   warnings?: ExperimentQueryResponseWarningsList | null | undefined;
@@ -6358,6 +6393,8 @@ export interface WebVitalsPathBreakdownQuery {
   interval?: IntervalType | (string & {}) | null | undefined;
   kind?: string | undefined;
   metric?: WebVitalsMetric | (string & {}) | undefined;
+  /** Drop pages with fewer samples than this in the period, so a page with a handful of slow loads does not outrank a busy page with a real problem. No floor when omitted. */
+  minSamples?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   orderBy?: WebVitalsPathBreakdownQueryOrderByList | null | undefined;
