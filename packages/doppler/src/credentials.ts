@@ -1,3 +1,5 @@
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Doppler credentials -- hand-written.
@@ -9,6 +11,7 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
@@ -20,47 +23,94 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
     "DopplerCredentials",
   ) {}
 
-/** Layer from a redacted API token and optional base URL. */
+/**
+ * Validate configuration before constructing a credentials layer.
+ *
+ * A token must be non-empty printable ASCII, with no whitespace or HTTP
+ * header delimiters. The endpoint must be an absolute HTTP(S) URL, without
+ * userinfo, query parameters or fragments. Its trailing slashes are removed
+ * so appending an operation URI preserves the configured path prefix.
+ * Failure messages never include the supplied token or URL.
+ *
+ * Custom credentials layers must use this check as well.
+ */
+export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
+  Effect.gen(function* () {
+    const token = yield* Effect.try({
+      try: () => Redacted.value(config.apiKey),
+      catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
+    });
+    if (!/^[!-~]+$/.test(token)) {
+      return yield* new ConfigError({
+        message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
+      });
+    }
+    const invalidUrl = () =>
+      new ConfigError({
+        message:
+          "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
+      });
+    const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
+      Effect.mapError(invalidUrl),
+    );
+    if (
+      (url.protocol !== "http:" && url.protocol !== "https:") ||
+      url.username !== "" ||
+      url.password !== "" ||
+      url.href.includes("?") ||
+      url.href.includes("#")
+    ) {
+      return yield* invalidUrl();
+    }
+    return { ...config, apiBaseUrl: url.href.replace(/\/+$/, "") } as Checked<Config>;
+  });
+
+const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(Credentials, Effect.map(Effect.flatMap(config, check), Effect.succeed));
+
+/** Layer from a redacted API token and optional base URL, checked at setup. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
+}): Layer.Layer<Credentials, ConfigError> =>
+  layer(
     Effect.succeed({
       apiKey: config.apiKey,
       apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
+const envConfig = /*@__PURE__*/ EffectConfig.all({
+  apiKey: /*@__PURE__*/ EffectConfig.Redacted("DOPPLER_TOKEN").pipe(
+    /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.Redacted("DOPPLER_API_KEY")),
+  ),
+  apiBaseUrl: /*@__PURE__*/ EffectConfig.String("DOPPLER_API_BASE_URL").pipe(
+    /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),
+  ),
+});
+
 /**
  * Reads DOPPLER_TOKEN or DOPPLER_API_KEY (required) and
  * DOPPLER_API_BASE_URL (optional).
  *
- * Its configuration is read and checked once, when the layer is built: a
- * problem there fails the layer with `ConfigError`.
+ * Uses the shared ConfigProvider-aware readers, so custom Effect
+ * configuration sources work without a process environment. Configuration
+ * is read once when the layer is built; failures are setup errors.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(
-    /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.DOPPLER_TOKEN ?? process.env.DOPPLER_API_KEY;
-
-      if (!apiKey) {
-        return yield* new ConfigError({
-          message: "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required",
-        });
-      }
-
-      return {
-        apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.DOPPLER_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-      };
-    }),
-    (config) => Effect.succeed(config),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
+  /*@__PURE__*/ envConfig.pipe(
+    /*@__PURE__*/ Effect.mapError(
+      (error) =>
+        new ConfigError({
+          message:
+            error._tag === "ConfigError"
+              ? "DOPPLER_TOKEN (or DOPPLER_API_KEY) environment variable is required"
+              : "Unable to read Doppler credential configuration",
+        }),
+    ),
   ),
 );
