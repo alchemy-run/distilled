@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
-import { describe, expect, test } from "vitest";
+import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   extractItems,
   extractArrayItems,
@@ -11,6 +11,7 @@ import {
   paginateToken,
   type PaginatedTrait,
 } from "../src/pagination.ts";
+import { SdkError } from "../src/sdk-error.ts";
 
 describe("page-number pagination without a continuation token", () => {
   const trait = {
@@ -73,6 +74,13 @@ describe("page-number pagination without a continuation token", () => {
     expect(requests).toEqual([1]);
     expect(await Effect.runPromise(Stream.runCollect(items))).toEqual([1, 2]);
     expect(requests).toEqual([1, 1, 2, 3]);
+  });
+
+  test("preserves operation errors alongside pagination errors", async () => {
+    const failure = { _tag: "FixtureFailure" } as const;
+    const stream = paginatePageNumber(() => Effect.fail(failure), {}, trait);
+    expectTypeOf(stream).toEqualTypeOf<Stream.Stream<never, typeof failure | SdkError>>();
+    expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toBe(failure);
   });
 
   test("advances a nested page member without changing the original input", async () => {
@@ -308,7 +316,7 @@ const fixture = ({ pages, start }: Scenario) => {
   return { stream, requests, input };
 };
 
-const collect = <A>(stream: Stream.Stream<A>) =>
+const collect = <A, E>(stream: Stream.Stream<A, E>) =>
   Stream.runCollect(stream).pipe(Effect.timeout("1 second"));
 
 describe("cursor pagination", () => {
@@ -329,7 +337,7 @@ describe("cursor pagination", () => {
     Effect.runPromise(
       Effect.gen(function* () {
         const { stream, requests } = fixture(scenario);
-        const items = yield* collect(extractItems<Page, number, never, never>(stream, "items"));
+        const items = yield* collect(extractItems<Page, number, SdkError, never>(stream, "items"));
         expect(Array.from(items)).toEqual(scenario.pages.flatMap((page) => page.items ?? []));
         expect(requests.map((request) => request.cursor)).toEqual(scenario.cursors);
       }),

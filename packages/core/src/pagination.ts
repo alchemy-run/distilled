@@ -60,16 +60,12 @@ export const getPath = (obj: unknown, path: string): unknown => walkPath(obj, pa
  */
 export const getItems = (obj: unknown, path: string): readonly unknown[] => {
   let current: unknown[] = [obj];
-  for (const part of path.split(".")) {
-    const next: unknown[] = [];
-    for (const value of current) {
-      if (value == null || typeof value !== "object") continue;
-      const child = (value as Record<string, unknown>)[part];
-      if (Array.isArray(child)) {
-        for (const item of child) next.push(item);
-      } else if (child != null) next.push(child);
-    }
-    current = next;
+  for (const part of Str.split(path, ".")) {
+    current = Arr.flatMap(current, (value) => {
+      if (!Predicate.isObjectOrArray(value) || !Predicate.hasProperty(value, part)) return [];
+      const child = value[part];
+      return Arr.isArray(child) ? child : Arr.fromNullishOr(child);
+    });
   }
   return current;
 };
@@ -111,20 +107,21 @@ export interface PaginatedTrait {
   readonly hasNextPage?: string;
 }
 
+/** A strategy preserves operation failures and may fail with a core pagination error. */
 export type PaginationStrategy = <Input extends Record<string, unknown>, Output, E, R>(
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-) => Stream.Stream<Output, E, R>;
+) => Stream.Stream<Output, E | SdkError, R>;
 
 /**
  * The stream of a paginated operation whose trait lacks a field its
  * strategy reads: it fails with {@link SdkError} (part of every
- * operation's error channel, so the strategy's `E` is cast to hold it).
+ * generated operation's error channel).
  * The generator refuses such traits.
  */
-export const missingPaginationConfig = (message: string): Stream.Stream<never> =>
-  Stream.fail(new SdkError({ message })) as Stream.Stream<never>;
+export const missingPaginationConfig = (message: string): Stream.Stream<never, SdkError> =>
+  Stream.fail(new SdkError({ message }));
 
 /**
  * Whether a continuation token/cursor returned by a paginated operation
@@ -166,7 +163,7 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
   if (!inputToken || (!outputToken && !pagination.items)) {
@@ -174,6 +171,7 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
       "Page-number pagination requires inputToken and either outputToken or items",
     );
   }
+  const inputPath = Str.split(inputToken, ".");
   const suppliedPage = getPath(input, inputToken);
   const startPage = Predicate.isNumber(suppliedPage) ? suppliedPage : 1;
 
@@ -190,10 +188,10 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
         return yield* Effect.fail(
           new SdkError({
             message: "Page-number pagination requires a non-negative safe integer page",
-          }) as E,
+          }),
         );
       }
-      const requestPayload = setPath(input, inputToken, page) as Input;
+      const requestPayload = setPath(input, inputPath, page) as Input;
       const response = yield* operation(requestPayload);
 
       const nextPage = outputToken ? getPath(response, outputToken) : undefined;
@@ -215,7 +213,7 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
         return yield* Effect.fail(
           new SdkError({
             message: "Page-number pagination response is missing its items array",
-          }) as E,
+          }),
         );
       }
 
@@ -244,7 +242,7 @@ export const paginateCursor = <Input extends Record<string, unknown>, Output, E,
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
   if (!inputToken || !outputToken) {
@@ -298,7 +296,7 @@ export const paginateToken = <Input extends Record<string, unknown>, Output, E, 
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
   if (!inputToken || !outputToken) {
@@ -343,17 +341,16 @@ export const paginateToken = <Input extends Record<string, unknown>, Output, E, 
 /** `input` with the value at the dot-separated `path` replaced (copying each level). */
 const setPath = (
   input: Record<string, unknown>,
-  path: string,
+  [key, ...rest]: Arr.NonEmptyReadonlyArray<string>,
   value: unknown,
 ): Record<string, unknown> => {
-  const [key, ...rest] = Str.split(path, ".");
-  if (Arr.isArrayEmpty(rest)) return Rec.set(input, key, value);
+  if (!Arr.isArrayNonEmpty(rest)) return Rec.set(input, key, value);
   const child = Rec.get(input, key).pipe(
     Option.filter(Predicate.isObjectOrArray),
-    Option.map((record) => ({ ...record })),
+    Option.map((record) => (Predicate.isObject(record) ? record : { ...record })),
     Option.getOrElse(() => ({})),
   );
-  return Rec.set(input, key, setPath(child, Arr.join(rest, "."), value));
+  return Rec.set(input, key, setPath(child, rest, value));
 };
 
 /**
@@ -368,7 +365,7 @@ export const paginateKeyset = <Input extends Record<string, unknown>, Output, E,
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const { inputToken, outputToken, items } = pagination;
   if (!inputToken || !outputToken || !items) {
     return missingPaginationConfig("Keyset pagination requires inputToken, outputToken and items");
@@ -388,7 +385,9 @@ export const paginateKeyset = <Input extends Record<string, unknown>, Output, E,
             (typeof limit === "number" && page.length < limit);
           return [
             response,
-            done ? undefined : { request: setPath(state.request, inputToken, key) as Input, key },
+            done
+              ? undefined
+              : { request: setPath(state.request, Str.split(inputToken, "."), key) as Input, key },
           ] as const;
         }),
   );
@@ -414,7 +413,7 @@ export const paginateRelay = <Input extends Record<string, unknown>, Output, E, 
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
   if (!inputToken || !outputToken) {
@@ -521,7 +520,7 @@ export const paginateLink = <Input extends Record<string, unknown>, Output, E, R
   operation: (input: Input) => Effect.Effect<Output, E, R>,
   input: Input,
   pagination: PaginatedTrait,
-): Stream.Stream<Output, E, R> => {
+): Stream.Stream<Output, E | SdkError, R> => {
   const inputToken = pagination.inputToken;
   if (!inputToken) {
     return missingPaginationConfig("Link pagination requires inputToken");
