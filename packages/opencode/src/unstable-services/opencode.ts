@@ -984,6 +984,25 @@ export interface ExperimentalSkillFileRequest {
   location?: AddExperimentalIntegrationWellknownRequestLocation | undefined;
 }
 export interface ExperimentalSkillFileResponse {}
+export interface SpaceChange {
+  space: string;
+  key: string;
+  value: string | null;
+}
+export type ExperimentalSpaceWriteRequestChangesList = Array<SpaceChange>;
+export interface ExperimentalSpaceWriteRequest {
+  changes: ExperimentalSpaceWriteRequestChangesList;
+}
+export interface ExperimentalSpaceWriteResponseSpacesItem {
+  space: string;
+  revision: number;
+  cursor: string;
+}
+export type ExperimentalSpaceWriteResponseSpacesList =
+  Array<ExperimentalSpaceWriteResponseSpacesItem>;
+export interface ExperimentalSpaceWriteResponse {
+  spaces: ExperimentalSpaceWriteResponseSpacesList;
+}
 export type ExperimentalUsageLimitsRequestLocation =
   AddExperimentalIntegrationWellknownRequestLocation;
 export interface ExperimentalUsageLimitsRequest {
@@ -1848,6 +1867,8 @@ export interface RemoveExperimentalSessionInstructionsEntryRequest {
   key: string;
 }
 export interface RemoveExperimentalSessionInstructionsEntryResponse {}
+export interface ResetExperimentalSpaceRequest {}
+export interface ResetExperimentalSpaceResponse {}
 export interface ResumeExperimentalAutomationRequest {
   automationID: string;
 }
@@ -1881,6 +1902,66 @@ export interface SetExperimentalPushSettingsRequest {
 export interface SetExperimentalPushSettingsResponse {
   data: PushSettings;
 }
+export interface SubscribeExperimentalSpaceRequestSpacesItem {
+  space: string;
+  cursor: string;
+}
+export type SubscribeExperimentalSpaceRequestSpacesList =
+  Array<SubscribeExperimentalSpaceRequestSpacesItem>;
+export interface SubscribeExperimentalSpaceRequest {
+  /** The stream ID from the stream's server.connected event. */
+  stream: string;
+  spaces: SubscribeExperimentalSpaceRequestSpacesList;
+}
+export interface SubscribeExperimentalSpaceResponse {}
+export interface SyncExperimentalSpaceRequestSpacesItem {
+  space: string;
+  cursor?: string | undefined;
+}
+export type SyncExperimentalSpaceRequestSpacesList = Array<SyncExperimentalSpaceRequestSpacesItem>;
+export interface SyncExperimentalSpaceRequest {
+  spaces: SyncExperimentalSpaceRequestSpacesList;
+}
+export type SpaceSnapshotType = "snapshot";
+export interface SpaceEntry {
+  key: string;
+  value: string;
+}
+export type SpaceSnapshotEntriesList = Array<SpaceEntry>;
+export interface SpaceSnapshot {
+  type: SpaceSnapshotType;
+  space: string;
+  epoch: string;
+  revision: number;
+  entries: SpaceSnapshotEntriesList;
+  cursor: string;
+  next?: string | undefined;
+}
+export type SpaceDeltaType = "delta";
+export type SpaceDeltaEntriesList = Array<SpaceEntry>;
+export type SpaceDeltaDeletedList = Array<string>;
+export interface SpaceDelta {
+  type: SpaceDeltaType;
+  space: string;
+  epoch: string;
+  revision: number;
+  entries: SpaceDeltaEntriesList;
+  cursor: string;
+  next?: string | undefined;
+  deleted: SpaceDeltaDeletedList;
+}
+export type SpacePage = SpaceSnapshot | SpaceDelta;
+export type SyncExperimentalSpaceResponsePagesList = Array<SpacePage>;
+export interface SyncExperimentalSpaceResponse {
+  pages: SyncExperimentalSpaceResponsePagesList;
+}
+export type UnsubscribeExperimentalSpaceRequestSpacesList = Array<string>;
+export interface UnsubscribeExperimentalSpaceRequest {
+  /** The stream ID from the stream's server.connected event. */
+  stream: string;
+  spaces: UnsubscribeExperimentalSpaceRequestSpacesList;
+}
+export interface UnsubscribeExperimentalSpaceResponse {}
 export type UpdateExperimentalArtifactRequestLocation =
   AddExperimentalIntegrationWellknownRequestLocation;
 export type UpdateExperimentalArtifactRequestFilesMap = { [key: string]: string | undefined };
@@ -2079,8 +2160,8 @@ export const addExperimentalIntegrationWellknown: API.OperationMethod<
   AddExperimentalIntegrationWellknownError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<AddExperimentalIntegrationWellknownRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<AddExperimentalIntegrationWellknownResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<AddExperimentalIntegrationWellknownRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AddExperimentalIntegrationWellknownResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2120,8 +2201,8 @@ export const addExperimentalMcp: API.OperationMethod<
   AddExperimentalMcpError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<AddExperimentalMcpRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<AddExperimentalMcpResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<AddExperimentalMcpRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<AddExperimentalMcpResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2138,8 +2219,8 @@ export const cancelExperimentalJob: API.OperationMethod<
   CancelExperimentalJobError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<CancelExperimentalJobRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<CancelExperimentalJobResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<CancelExperimentalJobRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<CancelExperimentalJobResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2156,8 +2237,8 @@ export const connectExperimentalMcp: API.OperationMethod<
   ConnectExperimentalMcpError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<ConnectExperimentalMcpRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ConnectExperimentalMcpResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<ConnectExperimentalMcpRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ConnectExperimentalMcpResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2250,7 +2331,7 @@ export const deleteExperimentalArtifact: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<DeleteExperimentalArtifactRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<DeleteExperimentalArtifactResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteExperimentalArtifactResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2268,7 +2349,7 @@ export const deleteExperimentalAutomation: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<DeleteExperimentalAutomationRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<DeleteExperimentalAutomationResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DeleteExperimentalAutomationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2286,7 +2367,7 @@ export const disconnectExperimentalMcp: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<DisconnectExperimentalMcpRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<DisconnectExperimentalMcpResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<DisconnectExperimentalMcpResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2326,7 +2407,7 @@ export const experimentalArtifactsView: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ExperimentalArtifactsViewRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalArtifactsViewResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalArtifactsViewResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2362,7 +2443,7 @@ export const experimentalFsUnwatch: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<ExperimentalFsUnwatchRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalFsUnwatchResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalFsUnwatchResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2613,7 +2694,7 @@ export const experimentalPersistentPtyShutdown: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c42, 0) as any as S.Schema<ExperimentalPersistentPtyShutdownRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalPersistentPtyShutdownResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalPersistentPtyShutdownResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2648,7 +2729,7 @@ export const experimentalSessionLog: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(720, __c45, 0) as any as S.Schema<ExperimentalSessionLogRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalSessionLogResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalSessionLogResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2666,7 +2747,7 @@ export const experimentalSessionSkill: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<ExperimentalSessionSkillRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalSessionSkillResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalSessionSkillResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2702,13 +2783,31 @@ export const experimentalSkillFile: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<ExperimentalSkillFileRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ExperimentalSkillFileResponse>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ExperimentalSkillFileResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExperimentalSkillFile",
+}));
+
+export type ExperimentalSpaceWriteError = BadRequest | OpencodeOpError;
+/** Write values Commit 1 to 1024 changes, across any spaces, in one transaction, their values at most 1 MiB of UTF-8 in total. A string value sets the space's key, replacing any previous value; null deletes it, and deleting an unset key changes nothing. In request order, each change that changes a key takes its space's next revision and goes to that space's subscribers as its own experimental.space.updated or experimental.space.deleted event, so a key that appears twice keeps its last value. Values are client-defined, such as JSON text, and sent back unchanged. Returns each space's revision after the write, in the order the spaces first appear. To follow a space, a client opens /api/event and reads its stream ID from server.connected, syncs with experimental.space.sync until no space has a `next` or is left without a page, then subscribes the stream with the saved cursor through experimental.space.subscribe and applies the stream's events in order. On experimental.space.resync it syncs and subscribes that space again; after a reconnect it subscribes again with its latest cursor. Experimental: may change without compatibility guarantees. */
+export const experimentalSpaceWrite: API.OperationMethod<
+  ExperimentalSpaceWriteRequest,
+  ExperimentalSpaceWriteResponse,
+  ExperimentalSpaceWriteError,
+  OpencodeOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(802, __c50, 2) as any as S.Schema<ExperimentalSpaceWriteRequest>,
+  output: __S(805, __c50, 5) as any as S.Schema<ExperimentalSpaceWriteResponse>,
+  errors: [BadRequest],
+  serviceErrors: OpencodeServiceErrors,
+  protocol: OpencodeProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExperimentalSpaceWrite",
 }));
 
 export type ExperimentalUsageLimitsError = BadRequest | NotFound | OpencodeOpError;
@@ -2719,8 +2818,8 @@ export const experimentalUsageLimits: API.OperationMethod<
   ExperimentalUsageLimitsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<ExperimentalUsageLimitsRequest>,
-  output: __S(809, __c50, 9) as any as S.Schema<ExperimentalUsageLimitsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ExperimentalUsageLimitsRequest>,
+  output: __S(841, __c52, 9) as any as S.Schema<ExperimentalUsageLimitsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2737,8 +2836,8 @@ export const experimentalVoiceModels: API.OperationMethod<
   ExperimentalVoiceModelsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ExperimentalVoiceModelsRequest>,
-  output: __S(836, __c52, 4) as any as S.Schema<VoiceModelsResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ExperimentalVoiceModelsRequest>,
+  output: __S(852, __c53, 4) as any as S.Schema<VoiceModelsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2755,8 +2854,8 @@ export const experimentalVoiceSession: API.OperationMethod<
   ExperimentalVoiceSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ExperimentalVoiceSessionRequest>,
-  output: __S(850, __c53, 2) as any as S.Schema<VoiceSessionResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ExperimentalVoiceSessionRequest>,
+  output: __S(866, __c54, 2) as any as S.Schema<VoiceSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2773,8 +2872,8 @@ export const exportExperimentalSession: API.OperationMethod<
   ExportExperimentalSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ExportExperimentalSessionRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<ExportExperimentalSessionResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ExportExperimentalSessionRequest>,
+  output: __S(883, __c55, 3) as any as S.Schema<ExportExperimentalSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2791,8 +2890,8 @@ export const getExperimentalArtifact: API.OperationMethod<
   GetExperimentalArtifactError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetExperimentalArtifactRequest>,
-  output: __S(898, __c56, 2) as any as S.Schema<GetExperimentalArtifactResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<GetExperimentalArtifactRequest>,
+  output: __S(914, __c57, 2) as any as S.Schema<GetExperimentalArtifactResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2809,7 +2908,7 @@ export const getExperimentalAutomation: API.OperationMethod<
   GetExperimentalAutomationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetExperimentalAutomationRequest>,
+  input: __S(928, __c58, 0) as any as S.Schema<GetExperimentalAutomationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<GetExperimentalAutomationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -2827,8 +2926,8 @@ export const getExperimentalBlob: API.OperationMethod<
   GetExperimentalBlobError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetExperimentalBlobRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<GetExperimentalBlobResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetExperimentalBlobRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<GetExperimentalBlobResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2845,8 +2944,8 @@ export const getExperimentalFlag: API.OperationMethod<
   GetExperimentalFlagError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<GetExperimentalFlagRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<GetExperimentalFlagResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<GetExperimentalFlagRequest>,
+  output: __S(962, __c60, 2) as any as S.Schema<GetExperimentalFlagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2863,8 +2962,8 @@ export const getExperimentalMedia: API.OperationMethod<
   GetExperimentalMediaError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetExperimentalMediaRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<GetExperimentalMediaResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetExperimentalMediaRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<GetExperimentalMediaResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2880,7 +2979,7 @@ export const getExperimentalPersistentPty: API.OperationMethod<
   GetExperimentalPersistentPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<GetExperimentalPersistentPtyRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetExperimentalPersistentPtyRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<GetExperimentalPersistentPtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -2898,8 +2997,8 @@ export const getExperimentalPush: API.OperationMethod<
   GetExperimentalPushError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetExperimentalPushRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<GetExperimentalPushResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<GetExperimentalPushRequest>,
+  output: __S(1059, __c66, 3) as any as S.Schema<GetExperimentalPushResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2916,8 +3015,8 @@ export const importExperimentalSession: API.OperationMethod<
   ImportExperimentalSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1121, __c70, 1) as any as S.Schema<ImportExperimentalSessionRequest>,
-  output: __S(1122, __c70, 2) as any as S.Schema<ImportExperimentalSessionResponse>,
+  input: __S(1137, __c71, 1) as any as S.Schema<ImportExperimentalSessionRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<ImportExperimentalSessionResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2934,8 +3033,8 @@ export const listExperimentalArtifacts: API.OperationMethod<
   ListExperimentalArtifactsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ListExperimentalArtifactsRequest>,
-  output: __S(1138, __c71, 2) as any as S.Schema<ListExperimentalArtifactsResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ListExperimentalArtifactsRequest>,
+  output: __S(1154, __c72, 2) as any as S.Schema<ListExperimentalArtifactsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2952,8 +3051,8 @@ export const listExperimentalAutomation: API.OperationMethod<
   ListExperimentalAutomationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<ListExperimentalAutomationRequest>,
-  output: __S(1154, __c72, 2) as any as S.Schema<ListExperimentalAutomationResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ListExperimentalAutomationRequest>,
+  output: __S(1170, __c73, 2) as any as S.Schema<ListExperimentalAutomationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2970,8 +3069,8 @@ export const listExperimentalJob: API.OperationMethod<
   ListExperimentalJobError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ListExperimentalJobRequest>,
-  output: __S(1170, __c73, 2) as any as S.Schema<ListExperimentalJobResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<ListExperimentalJobRequest>,
+  output: __S(1186, __c74, 2) as any as S.Schema<ListExperimentalJobResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -2988,8 +3087,8 @@ export const listExperimentalMachine: API.OperationMethod<
   ListExperimentalMachineError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ListExperimentalMachineRequest>,
-  output: __S(1188, __c74, 4) as any as S.Schema<ListExperimentalMachineResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<ListExperimentalMachineRequest>,
+  output: __S(1204, __c75, 4) as any as S.Schema<ListExperimentalMachineResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3005,8 +3104,8 @@ export const listExperimentalPersistentPty: API.OperationMethod<
   ListExperimentalPersistentPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<ListExperimentalPersistentPtyRequest>,
-  output: __S(1202, __c75, 2) as any as S.Schema<ListExperimentalPersistentPtyResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ListExperimentalPersistentPtyRequest>,
+  output: __S(1218, __c76, 2) as any as S.Schema<ListExperimentalPersistentPtyResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3023,8 +3122,8 @@ export const listExperimentalSessionInstructionsEntry: API.OperationMethod<
   ListExperimentalSessionInstructionsEntryError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ListExperimentalSessionInstructionsEntryRequest>,
-  output: __S(1219, __c76, 3) as any as S.Schema<ListExperimentalSessionInstructionsEntryResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ListExperimentalSessionInstructionsEntryRequest>,
+  output: __S(1235, __c77, 3) as any as S.Schema<ListExperimentalSessionInstructionsEntryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3041,7 +3140,7 @@ export const pauseExperimentalAutomation: API.OperationMethod<
   PauseExperimentalAutomationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<PauseExperimentalAutomationRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<PauseExperimentalAutomationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<PauseExperimentalAutomationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -3059,8 +3158,8 @@ export const putExperimentalSessionInstructionsEntry: API.OperationMethod<
   PutExperimentalSessionInstructionsEntryError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<PutExperimentalSessionInstructionsEntryRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<PutExperimentalSessionInstructionsEntryResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<PutExperimentalSessionInstructionsEntryRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<PutExperimentalSessionInstructionsEntryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3077,8 +3176,8 @@ export const readExperimentalPersistentPty: API.OperationMethod<
   ReadExperimentalPersistentPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ReadExperimentalPersistentPtyRequest>,
-  output: __S(1267, __c79, 3) as any as S.Schema<ReadExperimentalPersistentPtyResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ReadExperimentalPersistentPtyRequest>,
+  output: __S(1299, __c81, 3) as any as S.Schema<ReadExperimentalPersistentPtyResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3095,8 +3194,8 @@ export const registerExperimentalPushDevice: API.OperationMethod<
   RegisterExperimentalPushDeviceError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<RegisterExperimentalPushDeviceRequest>,
-  output: __S(1298, __c81, 2) as any as S.Schema<RegisterExperimentalPushDeviceResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<RegisterExperimentalPushDeviceRequest>,
+  output: __S(1314, __c82, 2) as any as S.Schema<RegisterExperimentalPushDeviceResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3113,8 +3212,8 @@ export const removeExperimentalMachine: API.OperationMethod<
   RemoveExperimentalMachineError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<RemoveExperimentalMachineRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalMachineResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<RemoveExperimentalMachineRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalMachineResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3131,8 +3230,8 @@ export const removeExperimentalMcp: API.OperationMethod<
   RemoveExperimentalMcpError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<RemoveExperimentalMcpRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalMcpResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<RemoveExperimentalMcpRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalMcpResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3148,8 +3247,8 @@ export const removeExperimentalPersistentPty: API.OperationMethod<
   RemoveExperimentalPersistentPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<RemoveExperimentalPersistentPtyRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalPersistentPtyResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<RemoveExperimentalPersistentPtyRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalPersistentPtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3166,8 +3265,8 @@ export const removeExperimentalPushDevice: API.OperationMethod<
   RemoveExperimentalPushDeviceError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<RemoveExperimentalPushDeviceRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalPushDeviceResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<RemoveExperimentalPushDeviceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalPushDeviceResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3184,8 +3283,8 @@ export const removeExperimentalPushDeviceSession: API.OperationMethod<
   RemoveExperimentalPushDeviceSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<RemoveExperimentalPushDeviceSessionRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalPushDeviceSessionResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<RemoveExperimentalPushDeviceSessionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalPushDeviceSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3202,8 +3301,8 @@ export const removeExperimentalPushSession: API.OperationMethod<
   RemoveExperimentalPushSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<RemoveExperimentalPushSessionRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<RemoveExperimentalPushSessionResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<RemoveExperimentalPushSessionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<RemoveExperimentalPushSessionResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3223,10 +3322,10 @@ export const removeExperimentalSessionInstructionsEntry: API.OperationMethod<
   RemoveExperimentalSessionInstructionsEntryError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<RemoveExperimentalSessionInstructionsEntryRequest>,
+  input: __S(1424, __c89, 0) as any as S.Schema<RemoveExperimentalSessionInstructionsEntryRequest>,
   output: __S(
-    1088,
-    __c68,
+    1024,
+    __c64,
     0,
   ) as any as S.Schema<RemoveExperimentalSessionInstructionsEntryResponse>,
   errors: [BadRequest, NotFound],
@@ -3237,6 +3336,24 @@ export const removeExperimentalSessionInstructionsEntry: API.OperationMethod<
   span: "RemoveExperimentalSessionInstructionsEntry",
 }));
 
+export type ResetExperimentalSpaceError = BadRequest | OpencodeOpError;
+/** Reset revisions Replace the epoch, so every client's saved cursor becomes unusable and its next sync starts from a snapshot. A restored backup brings back its old epoch, and cursors issued after the backup would then get wrong deltas: after restoring one, call this before clients reconnect, and do not serve writes or subscribers until it has run. To follow a space, a client opens /api/event and reads its stream ID from server.connected, syncs with experimental.space.sync until no space has a `next` or is left without a page, then subscribes the stream with the saved cursor through experimental.space.subscribe and applies the stream's events in order. On experimental.space.resync it syncs and subscribes that space again; after a reconnect it subscribes again with its latest cursor. Experimental: may change without compatibility guarantees. */
+export const resetExperimentalSpace: API.OperationMethod<
+  ResetExperimentalSpaceRequest,
+  ResetExperimentalSpaceResponse,
+  ResetExperimentalSpaceError,
+  OpencodeOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c90, 0) as any as S.Schema<ResetExperimentalSpaceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ResetExperimentalSpaceResponse>,
+  errors: [BadRequest],
+  serviceErrors: OpencodeServiceErrors,
+  protocol: OpencodeProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResetExperimentalSpace",
+}));
+
 export type ResumeExperimentalAutomationError = BadRequest | Forbidden | NotFound | OpencodeOpError;
 /** Resume automation Resume a paused automation. A missed `at` runs once; repeating timers resume at their next slot. Event watches request replay from their saved cursor. Experimental: may change without compatibility guarantees. Set automations to false in the directory's config to disable access. */
 export const resumeExperimentalAutomation: API.OperationMethod<
@@ -3245,7 +3362,7 @@ export const resumeExperimentalAutomation: API.OperationMethod<
   ResumeExperimentalAutomationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<ResumeExperimentalAutomationRequest>,
+  input: __S(1472, __c92, 0) as any as S.Schema<ResumeExperimentalAutomationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ResumeExperimentalAutomationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -3263,8 +3380,8 @@ export const setExperimentalPushDeviceSession: API.OperationMethod<
   SetExperimentalPushDeviceSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<SetExperimentalPushDeviceSessionRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<SetExperimentalPushDeviceSessionResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<SetExperimentalPushDeviceSessionRequest>,
+  output: __S(1504, __c94, 0) as any as S.Schema<SetExperimentalPushDeviceSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3281,8 +3398,8 @@ export const setExperimentalPushSession: API.OperationMethod<
   SetExperimentalPushSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<SetExperimentalPushSessionRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<SetExperimentalPushSessionResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<SetExperimentalPushSessionRequest>,
+  output: __S(1504, __c94, 0) as any as S.Schema<SetExperimentalPushSessionResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3299,14 +3416,68 @@ export const setExperimentalPushSettings: API.OperationMethod<
   SetExperimentalPushSettingsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<SetExperimentalPushSettingsRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<SetExperimentalPushSettingsResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<SetExperimentalPushSettingsRequest>,
+  output: __S(1537, __c96, 1) as any as S.Schema<SetExperimentalPushSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetExperimentalPushSettings",
+}));
+
+export type SubscribeExperimentalSpaceError = BadRequest | OpencodeOpError;
+/** Subscribe stream Send 1 to 100 distinct spaces' changes to an open event stream, replacing any earlier subscription of those spaces on it: first the changes since each cursor as experimental.space.updated and experimental.space.deleted events in revision order, then every later change the same way, none missed or repeated. The catch-ups read at most 500 changes together, in request order: a space whose changes do not fit what is left, every space after they are used up, and one whose cursor is unusable get experimental.space.resync instead. To follow a space, a client opens /api/event and reads its stream ID from server.connected, syncs with experimental.space.sync until no space has a `next` or is left without a page, then subscribes the stream with the saved cursor through experimental.space.subscribe and applies the stream's events in order. On experimental.space.resync it syncs and subscribes that space again; after a reconnect it subscribes again with its latest cursor. Experimental: may change without compatibility guarantees. */
+export const subscribeExperimentalSpace: API.OperationMethod<
+  SubscribeExperimentalSpaceRequest,
+  SubscribeExperimentalSpaceResponse,
+  SubscribeExperimentalSpaceError,
+  OpencodeOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1554, __c97, 2) as any as S.Schema<SubscribeExperimentalSpaceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<SubscribeExperimentalSpaceResponse>,
+  errors: [BadRequest],
+  serviceErrors: OpencodeServiceErrors,
+  protocol: OpencodeProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubscribeExperimentalSpace",
+}));
+
+export type SyncExperimentalSpaceError = BadRequest | OpencodeOpError;
+/** Sync spaces Read one page for each of 1 to 100 distinct spaces, in request order, with at most 500 keys across all pages: a snapshot page, or a delta of the keys changed and deleted since the cursor. A delta whose deletions were purged comes back as a snapshot. Apply a delta page at once; apply a snapshot page's entries at once, and remove the keys none of the snapshot's pages held after its last one, the page without `next` or the one before a delta. Once the 500 keys are used up, the remaining spaces get no page: sync them again with the same cursor, together with the `next` of the pages that have one. To follow a space, a client opens /api/event and reads its stream ID from server.connected, syncs with experimental.space.sync until no space has a `next` or is left without a page, then subscribes the stream with the saved cursor through experimental.space.subscribe and applies the stream's events in order. On experimental.space.resync it syncs and subscribes that space again; after a reconnect it subscribes again with its latest cursor. Experimental: may change without compatibility guarantees. */
+export const syncExperimentalSpace: API.OperationMethod<
+  SyncExperimentalSpaceRequest,
+  SyncExperimentalSpaceResponse,
+  SyncExperimentalSpaceError,
+  OpencodeOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1570, __c98, 2) as any as S.Schema<SyncExperimentalSpaceRequest>,
+  output: __S(1572, __c98, 4) as any as S.Schema<SyncExperimentalSpaceResponse>,
+  errors: [BadRequest],
+  serviceErrors: OpencodeServiceErrors,
+  protocol: OpencodeProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SyncExperimentalSpace",
+}));
+
+export type UnsubscribeExperimentalSpaceError = BadRequest | OpencodeOpError;
+/** Unsubscribe stream Stop sending these 1 to 100 distinct spaces' changes to an open event stream, including a catch-up still going out. Spaces it does not follow are ignored. To follow a space, a client opens /api/event and reads its stream ID from server.connected, syncs with experimental.space.sync until no space has a `next` or is left without a page, then subscribes the stream with the saved cursor through experimental.space.subscribe and applies the stream's events in order. On experimental.space.resync it syncs and subscribes that space again; after a reconnect it subscribes again with its latest cursor. Experimental: may change without compatibility guarantees. */
+export const unsubscribeExperimentalSpace: API.OperationMethod<
+  UnsubscribeExperimentalSpaceRequest,
+  UnsubscribeExperimentalSpaceResponse,
+  UnsubscribeExperimentalSpaceError,
+  OpencodeOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1584, __c99, 0) as any as S.Schema<UnsubscribeExperimentalSpaceRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UnsubscribeExperimentalSpaceResponse>,
+  errors: [BadRequest],
+  serviceErrors: OpencodeServiceErrors,
+  protocol: OpencodeProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnsubscribeExperimentalSpace",
 }));
 
 export type UpdateExperimentalArtifactError = BadRequest | Forbidden | NotFound | OpencodeOpError;
@@ -3317,7 +3488,7 @@ export const updateExperimentalArtifact: API.OperationMethod<
   UpdateExperimentalArtifactError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<UpdateExperimentalArtifactRequest>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateExperimentalArtifactRequest>,
   output: __S(128, __c8, 0) as any as S.Schema<UpdateExperimentalArtifactResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -3335,8 +3506,8 @@ export const updateExperimentalConfig: API.OperationMethod<
   UpdateExperimentalConfigError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<UpdateExperimentalConfigRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<UpdateExperimentalConfigResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<UpdateExperimentalConfigRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<UpdateExperimentalConfigResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3353,7 +3524,7 @@ export const updateExperimentalPersistentPty: API.OperationMethod<
   UpdateExperimentalPersistentPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateExperimentalPersistentPtyRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdateExperimentalPersistentPtyRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<UpdateExperimentalPersistentPtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
@@ -3371,8 +3542,8 @@ export const updateExperimentalPushDevice: API.OperationMethod<
   UpdateExperimentalPushDeviceError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateExperimentalPushDeviceRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<UpdateExperimentalPushDeviceResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<UpdateExperimentalPushDeviceRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<UpdateExperimentalPushDeviceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3389,8 +3560,8 @@ export const waitExperimentalSession: API.OperationMethod<
   WaitExperimentalSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<WaitExperimentalSessionRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<WaitExperimentalSessionResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<WaitExperimentalSessionRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<WaitExperimentalSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3407,8 +3578,8 @@ export const watchExperimentalFs: API.OperationMethod<
   WatchExperimentalFsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<WatchExperimentalFsRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<WatchExperimentalFsResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<WatchExperimentalFsRequest>,
+  output: __S(1024, __c64, 0) as any as S.Schema<WatchExperimentalFsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3478,7 +3649,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           title: S.String,
           files: __S(96, __c6, 0),
           entry: S.optional(S.String),
@@ -3663,7 +3834,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/api/experimental/artifacts/{artifactID}", code: 200 }),
         ),
@@ -3692,7 +3863,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/mcp/{server}/disconnect", code: 200 }),
         ),
@@ -3704,7 +3875,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/artifacts/providers", code: 200 })),
       ).annotate({ identifier: "ExperimentalArtifactsProvidersRequest" });
     case 1:
@@ -3739,7 +3910,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3776,7 +3947,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           path: S.String,
         }).pipe(T.Http({ method: "DELETE", uri: "/api/experimental/fs/watch", code: 200 })),
       ).annotate({ identifier: "ExperimentalFsUnwatchRequest" });
@@ -3787,7 +3958,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           path: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/fs/write", code: 200 })),
       ).annotate({ identifier: "ExperimentalFsWriteRequest" });
@@ -4002,7 +4173,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           name: S.String.pipe(T.Query()),
           ticket: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/client-mcp", code: 200 })),
@@ -4014,7 +4185,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           name: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/client-mcp/token", code: 200 })),
       ).annotate({ identifier: "ExperimentalMcpClientTokenRequest" });
@@ -4343,7 +4514,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skillID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/experimental/skill/{skillID}/file/*", code: 200 }),
         ),
@@ -4355,7 +4526,57 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          space: S.String,
+          key: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SpaceChange" });
+    case 1:
+      return S.Array(__S(800, __c50, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(801, __c50, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/space/write", code: 200 })),
+      ).annotate({ identifier: "ExperimentalSpaceWriteRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          space: S.String,
+          revision: S.Number,
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "ExperimentalSpaceWriteResponseSpacesItem" });
+    case 4:
+      return S.Array(__S(803, __c50, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          spaces: __S(804, __c50, 4),
+        }),
+      ).annotate({ identifier: "ExperimentalSpaceWriteResponse" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _tag: S.String,
+          providerID: S.String,
+          modelID: S.String,
+          capability: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "UnsupportedModelErrorEncoded" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/usage/limits", code: 200 })),
       ).annotate({ identifier: "ExperimentalUsageLimitsRequest" });
     case 1:
@@ -4377,9 +4598,9 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rolling: __S(802, __c50, 2),
-          weekly: __S(802, __c50, 2),
-          monthly: __S(802, __c50, 2),
+          rolling: __S(834, __c52, 2),
+          weekly: __S(834, __c52, 2),
+          monthly: __S(834, __c52, 2),
         }),
       ).annotate({ identifier: "UsageLimitsGo" });
     case 4:
@@ -4392,7 +4613,7 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "UsageLimitsBudgetModel" });
     case 5:
-      return S.Array(__S(804, __c50, 4));
+      return S.Array(__S(836, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4402,7 +4623,7 @@ function __c50(j: number): any {
           scope: S.String,
           per: S.String,
           coverage: S.String,
-          models: __S(805, __c50, 5),
+          models: __S(837, __c52, 5),
           vendors: __S(208, __c13, 0),
           inputPriceAtLeast: S.optional(S.Number),
           picked: S.Boolean,
@@ -4411,39 +4632,25 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "UsageLimitsBudget" });
     case 7:
-      return S.Array(__S(806, __c50, 6));
+      return S.Array(__S(838, __c52, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          workspace: __S(801, __c50, 1),
-          go: S.optional(__S(803, __c50, 3)),
-          budgets: __S(807, __c50, 7),
+          workspace: __S(833, __c52, 1),
+          go: S.optional(__S(835, __c52, 3)),
+          budgets: __S(839, __c52, 7),
         }),
       ).annotate({ identifier: "UsageLimitsInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           location: __S(608, __c38, 0),
-          data: S.NullOr(__S(808, __c50, 8)),
+          data: S.NullOr(__S(840, __c52, 8)),
         }),
       ).annotate({ identifier: "ExperimentalUsageLimitsResponse" });
   }
 }
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _tag: S.String,
-          providerID: S.String,
-          modelID: S.String,
-          capability: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "UnsupportedModelErrorEncoded" });
-  }
-}
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4463,23 +4670,23 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "VoiceModel" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          models: __S(834, __c52, 2),
+          models: __S(850, __c53, 2),
           default: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "VoiceModelsResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(835, __c52, 3),
+          data: __S(851, __c53, 3),
         }),
       ).annotate({ identifier: "VoiceModelsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4498,12 +4705,12 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(849, __c53, 1),
+          data: __S(865, __c54, 1),
         }),
       ).annotate({ identifier: "VoiceSessionResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4519,19 +4726,19 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          info: __S(887, __c55, 7),
-          messages: __S(865, __c54, 1),
+          info: __S(903, __c56, 7),
+          messages: __S(881, __c55, 1),
         }),
       ).annotate({ identifier: "SessionTransferData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(866, __c54, 2),
+          data: __S(882, __c55, 2),
         }),
       ).annotate({ identifier: "ExportExperimentalSessionResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4560,7 +4767,7 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "PermissionRule" });
     case 3:
-      return S.Array(__S(882, __c55, 2));
+      return S.Array(__S(898, __c56, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4573,14 +4780,14 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "FileDiffInfo" });
     case 5:
-      return S.Array(__S(884, __c55, 4));
+      return S.Array(__S(900, __c56, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           messageID: S.String,
           partID: S.optional(S.String),
           snapshot: S.optional(S.String),
-          files: S.optional(__S(885, __c55, 5)),
+          files: S.optional(__S(901, __c56, 5)),
         }),
       ).annotate({ identifier: "SessionRevert" });
     case 7:
@@ -4588,31 +4795,31 @@ function __c55(j: number): any {
         S.Struct({
           id: S.String,
           parentID: S.optional(S.String),
-          fork: S.optional(__S(880, __c55, 0)),
+          fork: S.optional(__S(896, __c56, 0)),
           projectID: S.String,
           agent: S.optional(S.String),
           model: S.optional(__S(448, __c28, 0)),
           cost: S.Number,
           tokens: __S(769, __c48, 1),
           outcome: S.optional(S.String),
-          time: __S(881, __c55, 1),
+          time: __S(897, __c56, 1),
           title: S.optional(S.String),
           subpath: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          permissions: S.optional(__S(883, __c55, 3)),
-          revert: S.optional(__S(886, __c55, 6)),
+          permissions: S.optional(__S(899, __c56, 3)),
+          revert: S.optional(__S(902, __c56, 6)),
           location: __S(608, __c38, 0),
         }),
       ).annotate({ identifier: "SessionInfo" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/experimental/artifacts/{artifactID}", code: 200 }),
         ),
@@ -4628,12 +4835,12 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(608, __c38, 0),
-          data: __S(897, __c56, 1),
+          data: __S(913, __c57, 1),
         }),
       ).annotate({ identifier: "GetExperimentalArtifactResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4645,7 +4852,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetExperimentalAutomationRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4655,12 +4862,12 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetExperimentalBlobRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/flag", code: 200 })),
       ).annotate({ identifier: "GetExperimentalFlagRequest" });
     case 1:
@@ -4669,12 +4876,12 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(608, __c38, 0),
-          data: __S(945, __c59, 1),
+          data: __S(961, __c60, 1),
         }),
       ).annotate({ identifier: "GetExperimentalFlagResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4684,7 +4891,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetExperimentalMediaRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4696,31 +4903,62 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetExperimentalPersistentPtyRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
+          url: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/experimental/integration/wellknown", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddExperimentalIntegrationWellknownRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AddExperimentalIntegrationWellknownResponse",
+      });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          directory: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AddExperimentalIntegrationWellknownRequestLocation" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/experimental/push", code: 200 })),
       ).annotate({ identifier: "GetExperimentalPushRequest" });
     case 1:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1121, __c70, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(1040, __c65, 0),
-          devices: __S(993, __c62, 1),
-          sessions: __S(1056, __c66, 0),
+          settings: __S(1104, __c69, 0),
+          devices: __S(1057, __c66, 1),
+          sessions: __S(1120, __c70, 0),
         }),
       ).annotate({ identifier: "PushInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(994, __c62, 2),
+          data: __S(1058, __c66, 2),
         }),
       ).annotate({ identifier: "GetExperimentalPushResponse" });
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4730,7 +4968,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "PushDeviceSettings" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4741,7 +4979,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "PushBell" });
   }
 }
-function __c65(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4752,10 +4990,10 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PushSettings" });
   }
 }
-function __c66(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1024, __c64, 0));
+      return S.Record(S.String, __S(1088, __c68, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4763,71 +5001,40 @@ function __c66(j: number): any {
           name: S.String,
           platform: S.String,
           expiresAt: S.Number,
-          settings: __S(1008, __c63, 0),
+          settings: __S(1072, __c67, 0),
           paused: S.Boolean,
-          sessions: __S(1056, __c66, 0),
+          sessions: __S(1120, __c70, 0),
           time: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "PushDevice" });
   }
 }
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
-          url: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/experimental/integration/wellknown", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddExperimentalIntegrationWellknownRequest" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "AddExperimentalIntegrationWellknownResponse",
-      });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          directory: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AddExperimentalIntegrationWellknownRequestLocation" });
-  }
-}
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          info: __S(887, __c55, 7),
-          messages: __S(1120, __c70, 0),
+          info: __S(903, __c56, 7),
+          messages: __S(1136, __c71, 0),
           location: S.optional(S.NullOr(__S(608, __c38, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/session/import", code: 200 })),
       ).annotate({ identifier: "ImportExperimentalSessionRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(887, __c55, 7),
+          data: __S(903, __c56, 7),
         }),
       ).annotate({ identifier: "ImportExperimentalSessionResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           sessionID: S.optional(S.String.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/artifacts", code: 200 })),
@@ -4838,12 +5045,12 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(608, __c38, 0),
-          data: __S(1137, __c71, 1),
+          data: __S(1153, __c72, 1),
         }),
       ).annotate({ identifier: "ListExperimentalArtifactsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4857,12 +5064,12 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1153, __c72, 1),
+          data: __S(1169, __c73, 1),
         }),
       ).annotate({ identifier: "ListExperimentalAutomationResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4878,12 +5085,12 @@ function __c73(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1169, __c73, 1),
+          data: __S(1185, __c74, 1),
         }),
       ).annotate({ identifier: "ListExperimentalJobResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4905,20 +5112,20 @@ function __c74(j: number): any {
           paired: S.Boolean,
           os: S.optional(S.String),
           arch: S.optional(S.String),
-          connection: S.optional(__S(1185, __c74, 1)),
+          connection: S.optional(__S(1201, __c75, 1)),
         }),
       ).annotate({ identifier: "MachineInfo" });
     case 3:
-      return S.Array(__S(1186, __c74, 2));
+      return S.Array(__S(1202, __c75, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1187, __c74, 3),
+          data: __S(1203, __c75, 3),
         }),
       ).annotate({ identifier: "ListExperimentalMachineResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4937,12 +5144,12 @@ function __c75(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1201, __c75, 1),
+          data: __S(1217, __c76, 1),
         }),
       ).annotate({ identifier: "ListExperimentalPersistentPtyResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4964,16 +5171,16 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "InstructionEntryInfo" });
     case 2:
-      return S.Array(__S(1217, __c76, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1218, __c76, 2),
+          data: __S(1234, __c77, 2),
         }),
       ).annotate({ identifier: "ListExperimentalSessionInstructionsEntryResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4989,7 +5196,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "PauseExperimentalAutomationRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5005,48 +5212,6 @@ function __c78(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PutExperimentalSessionInstructionsEntryRequest" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sessionID: S.String.pipe(T.Label()),
-          lines: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/experimental/session/{sessionID}/terminal/read",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ReadExperimentalPersistentPtyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.String,
-          cols: S.Number,
-          rows: S.Number,
-          cursor: __S(704, __c44, 0),
-        }),
-      ).annotate({ identifier: "PersistentPtyReadResultScreen" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ptyID: S.String,
-          title: S.String,
-          cwd: S.String,
-          foregroundProcess: S.NullOr(S.String),
-          screen: __S(1265, __c79, 1),
-        }),
-      ).annotate({ identifier: "PersistentPtyReadResult" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(1266, __c79, 2)),
-        }),
-      ).annotate({ identifier: "ReadExperimentalPersistentPtyResponse" });
   }
 }
 function __c80(j: number): any {
@@ -5092,13 +5257,55 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sessionID: S.String.pipe(T.Label()),
+          lines: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/experimental/session/{sessionID}/terminal/read",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ReadExperimentalPersistentPtyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          cols: S.Number,
+          rows: S.Number,
+          cursor: __S(704, __c44, 0),
+        }),
+      ).annotate({ identifier: "PersistentPtyReadResultScreen" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ptyID: S.String,
+          title: S.String,
+          cwd: S.String,
+          foregroundProcess: S.NullOr(S.String),
+          screen: __S(1297, __c81, 1),
+        }),
+      ).annotate({ identifier: "PersistentPtyReadResult" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(1298, __c81, 2)),
+        }),
+      ).annotate({ identifier: "ReadExperimentalPersistentPtyResponse" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           deviceID: S.String.pipe(T.Label()),
           callbackURL: S.String,
           expiresAt: S.Number,
           publicKey: S.String,
           platform: S.String,
           name: S.String,
-          settings: S.optional(__S(1008, __c63, 0)),
+          settings: S.optional(__S(1072, __c67, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/experimental/push/device/{deviceID}", code: 200 }),
         ),
@@ -5112,12 +5319,12 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1297, __c81, 1),
+          data: __S(1313, __c82, 1),
         }),
       ).annotate({ identifier: "RegisterExperimentalPushDeviceResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5127,18 +5334,18 @@ function __c82(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalMachineRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/experimental/mcp/{server}", code: 200 })),
       ).annotate({ identifier: "RemoveExperimentalMcpRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5150,7 +5357,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalPersistentPtyRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5162,7 +5369,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalPushDeviceRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5179,7 +5386,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalPushDeviceSessionRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5195,7 +5402,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalPushSessionRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5212,7 +5419,29 @@ function __c88(j: number): any {
       ).annotate({ identifier: "RemoveExperimentalSessionInstructionsEntryRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "POST", uri: "/api/experimental/space/reset", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResetExperimentalSpaceRequest" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          server: S.String.pipe(T.Label()),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
+          config: S.Unknown,
+        }).pipe(T.Http({ method: "PUT", uri: "/api/experimental/mcp/{server}", code: 200 })),
+      ).annotate({ identifier: "AddExperimentalMcpRequest" });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5228,7 +5457,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ResumeExperimentalAutomationRequest" });
   }
 }
-function __c90(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5247,29 +5476,17 @@ function __c90(j: number): any {
       ).annotate({ identifier: "SetExperimentalPushDeviceSessionRequest" });
   }
 }
-function __c91(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1024, __c64, 0),
+          data: __S(1088, __c68, 0),
         }),
       ).annotate({ identifier: "SetExperimentalPushDeviceSessionResponse" });
   }
 }
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          server: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
-          config: S.Unknown,
-        }).pipe(T.Http({ method: "PUT", uri: "/api/experimental/mcp/{server}", code: 200 })),
-      ).annotate({ identifier: "AddExperimentalMcpRequest" });
-  }
-}
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5283,7 +5500,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SetExperimentalPushSessionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5295,18 +5512,76 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1040, __c65, 0),
+          data: __S(1104, __c69, 0),
         }),
       ).annotate({ identifier: "SetExperimentalPushSettingsResponse" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          space: S.String,
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "SubscribeExperimentalSpaceRequestSpacesItem" });
+    case 1:
+      return S.Array(__S(1552, __c97, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          stream: S.String,
+          spaces: __S(1553, __c97, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/space/subscribe", code: 200 })),
+      ).annotate({ identifier: "SubscribeExperimentalSpaceRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          space: S.String,
+          cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyncExperimentalSpaceRequestSpacesItem" });
+    case 1:
+      return S.Array(__S(1568, __c98, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          spaces: __S(1569, __c98, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/space/sync", code: 200 })),
+      ).annotate({ identifier: "SyncExperimentalSpaceRequest" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          pages: __S(1571, __c98, 3),
+        }),
+      ).annotate({ identifier: "SyncExperimentalSpaceResponse" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          stream: S.String,
+          spaces: __S(208, __c13, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/space/unsubscribe", code: 200 })),
+      ).annotate({ identifier: "UnsubscribeExperimentalSpaceRequest" });
+  }
+}
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           title: S.optional(S.String),
           files: __S(96, __c6, 0),
           entry: S.optional(S.String),
@@ -5317,7 +5592,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateExperimentalArtifactRequest" });
   }
 }
-function __c96(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5327,7 +5602,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateExperimentalConfigRequest" });
   }
 }
-function __c97(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5342,14 +5617,24 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateExperimentalPersistentPtyRequest" });
   }
 }
-function __c98(j: number): any {
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/job/{id}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelExperimentalJobRequest" });
+  }
+}
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deviceID: S.String.pipe(T.Label()),
           paused: S.optional(S.Boolean),
-          settings: S.optional(__S(1008, __c63, 0)),
+          settings: S.optional(__S(1072, __c67, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/experimental/push/device/{deviceID}", code: 200 }),
         ),
@@ -5357,12 +5642,12 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1057, __c66, 1),
+          data: __S(1121, __c70, 1),
         }),
       ).annotate({ identifier: "UpdateExperimentalPushDeviceResponse" });
   }
 }
-function __c99(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5374,34 +5659,24 @@ function __c99(j: number): any {
       ).annotate({ identifier: "WaitExperimentalSessionRequest" });
   }
 }
-function __c100(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
           path: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/fs/watch", code: 200 })),
       ).annotate({ identifier: "WatchExperimentalFsRequest" });
   }
 }
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/api/experimental/job/{id}/cancel", code: 200 })),
-      ).annotate({ identifier: "CancelExperimentalJobRequest" });
-  }
-}
-function __c102(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(1104, __c69, 0).pipe(T.Query())),
+          location: S.optional(__S(1040, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/mcp/{server}/connect", code: 200 }),
         ),
