@@ -3147,6 +3147,17 @@ export interface EcommerceV1OrderOrderDetailResourceFulfillmentsItem {
 /** The order fulfilments with tracking. */
 export type EcommerceV1OrderOrderDetailResourceFulfillmentsList =
   Array<EcommerceV1OrderOrderDetailResourceFulfillmentsItem>;
+export interface EcommerceV1OrderOrderShippingMethodResource {
+  /** The shipping method ID. */
+  id?: string | undefined;
+  /** The ID of the shipping option the method was created from. */
+  shipping_option_id?: string | undefined;
+  /** The shipping option name as the customer selected it, such as `DPD Home`. It stays the same when the option is later renamed or deleted. Null for orders whose method was created before the name was recorded; the current option name is not substituted. */
+  name?: string | null | undefined;
+}
+/** The shipping methods selected for the order, oldest first. Empty when the order has none. */
+export type EcommerceV1OrderOrderDetailResourceShippingMethodsList =
+  Array<EcommerceV1OrderOrderShippingMethodResource>;
 export interface EcommerceV1OrderOrderDetailResource {
   /** The order ID. */
   id?: string | undefined;
@@ -3191,6 +3202,8 @@ export interface EcommerceV1OrderOrderDetailResource {
   items?: EcommerceV1OrderOrderDetailResourceItemsList | undefined;
   /** The order fulfilments with tracking. */
   fulfillments?: EcommerceV1OrderOrderDetailResourceFulfillmentsList | undefined;
+  /** The shipping methods selected for the order, oldest first. Empty when the order has none. */
+  shipping_methods?: EcommerceV1OrderOrderDetailResourceShippingMethodsList | undefined;
 }
 export interface EcommerceV1OrderOrderDetailResponseResource {
   data?: EcommerceV1OrderOrderDetailResource | undefined;
@@ -12322,7 +12335,7 @@ export const getEcommerceAnOrderV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<GetEcommerceAnOrderV1Request>,
-  output: __S(3018, __c94, 10) as any as S.Schema<EcommerceV1OrderOrderDetailResponseResource>,
+  output: __S(3020, __c94, 12) as any as S.Schema<EcommerceV1OrderOrderDetailResponseResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -18939,6 +18952,16 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          shipping_option_id: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EcommerceV1OrderOrderShippingMethodResource" });
+    case 10:
+      return S.Array(__S(3017, __c94, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
           display_id: S.optional(S.Number),
           status: S.optional(S.String),
           payment_status: S.optional(S.String),
@@ -18960,12 +18983,13 @@ function __c94(j: number): any {
           billing_address: S.optional(S.NullOr(__S(3010, __c94, 2))),
           items: S.optional(__S(3012, __c94, 4)),
           fulfillments: S.optional(__S(3016, __c94, 8)),
+          shipping_methods: S.optional(__S(3018, __c94, 10)),
         }),
       ).annotate({ identifier: "EcommerceV1OrderOrderDetailResource" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3017, __c94, 9)),
+          data: S.optional(__S(3019, __c94, 11)),
         }),
       ).annotate({ identifier: "EcommerceV1OrderOrderDetailResponseResource" });
   }
