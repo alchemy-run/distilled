@@ -127,6 +127,15 @@ export interface ProtoMessage {
   readonly documentation?: string;
 }
 
+/** An RPC's `google.api.http` rule: its REST route (gRPC transcoding). */
+export interface ProtoHttpRule {
+  readonly method: "GET" | "PUT" | "POST" | "DELETE" | "PATCH";
+  /** Path template, with `{field}` or `{field.path}` variables. */
+  readonly path: string;
+  /** `*` (every field not in the path), one field name, or absent (no body). */
+  readonly body?: string;
+}
+
 export interface ProtoRpc {
   readonly name: string;
   readonly requestType: string;
@@ -134,6 +143,7 @@ export interface ProtoRpc {
   readonly requestStream: boolean;
   readonly responseStream: boolean;
   readonly deprecated: boolean;
+  readonly http?: ProtoHttpRule;
   readonly documentation?: string;
 }
 
@@ -165,6 +175,11 @@ export interface ProtoConvertOptions {
   readonly protoService: string;
   /** Keep only these RPC names. Default: every unary RPC. */
   readonly rpcNames?: ReadonlySet<string>;
+  /**
+   * The operation's shape name. Default: the RPC name. A service whose RPCs
+   * are bare verbs (`Get`, `List`) names them after their resource here.
+   */
+  readonly operationName?: (rpc: ProtoRpc, service: ProtoService) => string;
   readonly skipStreaming?: boolean;
   /**
    * Keep server-streaming RPCs (a unary request, a stream of responses) as
@@ -173,6 +188,15 @@ export interface ProtoConvertOptions {
    * that reads every frame (`@distilled.cloud/core/protocol-grpc`).
    */
   readonly collectServerStreams?: boolean;
+  /**
+   * Route each RPC by its `google.api.http` rule (gRPC-JSON transcoding):
+   * the rule's method and path, path variables as labels, the `body` field
+   * (or every other field for `*`) in the JSON body, and the rest as query
+   * parameters. An RPC with no rule, or whose rule Smithy can't express (a
+   * nested path variable like `{cluster.folder_id}`, a nested body field),
+   * is skipped and counted in `skippedNoHttpRule`.
+   */
+  readonly httpRules?: boolean;
   readonly skipDeprecated?: boolean;
   /**
    * Error shapes declared on every operation, matched by HTTP status and,
@@ -196,12 +220,32 @@ export interface ProtoConvertResult {
   readonly converted: number;
   readonly skippedStreaming: number;
   readonly skippedDeprecated: number;
+  /** RPCs `httpRules` skipped: no `google.api.http` rule, or one Smithy can't express. */
+  readonly skippedNoHttpRule: number;
   readonly shapeCount: number;
 }
 
 // ============================================================================
 // Lexer / parser
 // ============================================================================
+
+/**
+ * The primary binding of a `(google.api.http) = { ... }` option body.
+ * `additional_bindings` are left out: one route per RPC.
+ */
+const parseHttpRule = (body: string): ProtoHttpRule | undefined => {
+  let text = body.slice(body.indexOf("{") + 1);
+  // Drop nested `additional_bindings { ... }` blocks (no nesting inside them).
+  text = text.replace(/additional_bindings\s*:?\s*\{[^{}]*\}/g, "");
+  const route = text.match(/\b(get|put|post|delete|patch)\s*:\s*"([^"]*)"/);
+  if (!route) return undefined;
+  const bodyField = text.match(/\bbody\s*:\s*"([^"]*)"/)?.[1];
+  return {
+    method: route[1]!.toUpperCase() as ProtoHttpRule["method"],
+    path: route[2]!,
+    ...(bodyField ? { body: bodyField } : {}),
+  };
+};
 
 class ProtoParseError extends Error {
   constructor(filename: string, line: number, col: number, message: string) {
@@ -420,6 +464,39 @@ class Parser {
     }
   }
 
+  /** An option name: `deprecated`, `(custom)`, `(custom.ext).field`. */
+  optionName(): string {
+    let key = "";
+    if (this.tryChar("(")) {
+      key = `(${this.tryChar(".") ? "." : ""}${this.dotted()})`;
+      this.expect(")");
+      while (this.tryChar(".")) key += `.${this.ident()}`;
+    } else {
+      key = this.dotted();
+    }
+    return key;
+  }
+
+  /** A numeric literal, kept as written when it is not a plain integer (`1.5`, `-inf`). */
+  numberLit(): number | string {
+    this.skipTrivia();
+    let s = "";
+    while (/[0-9A-Za-z.+-]/.test(this.peekChar())) s += this.bump();
+    if (s === "") this.fail("expected number");
+    const n = Number(s);
+    return Number.isNaN(n) ? s : n;
+  }
+
+  /** Skip an aggregate option value (`{ ... }`), returning its source text. */
+  skipAggregate(): string {
+    this.skipTrivia();
+    const start = this.i;
+    this.expect("{");
+    this.skipUntil("}");
+    this.expect("}");
+    return this.src.slice(start, this.i);
+  }
+
   parseOptions(): { jsonName?: string; deprecated: boolean } {
     let jsonName: string | undefined;
     let deprecated = false;
@@ -427,14 +504,15 @@ class Parser {
     while (true) {
       this.skipTrivia();
       if (this.peekChar() === "]") break;
-      const key = this.tryChar("(") ? `(${this.dotted()})` : this.dotted();
+      const key = this.optionName();
       this.expect("=");
       this.skipTrivia();
       let value: unknown;
       if (this.peekChar() === '"' || this.peekChar() === "'") value = this.stringLit();
       else if (this.tryIdent("true")) value = true;
       else if (this.tryIdent("false")) value = false;
-      else if (/[0-9-]/.test(this.peekChar())) value = this.number();
+      else if (this.peekChar() === "{") value = this.skipAggregate();
+      else if (/[0-9.+-]/.test(this.peekChar())) value = this.numberLit();
       else value = this.ident();
       if (key === "json_name" && typeof value === "string") jsonName = value;
       if (key === "deprecated" && value === true) deprecated = true;
@@ -580,23 +658,30 @@ class Parser {
     const responseType = this.dotted();
     this.expect(")");
     let deprecated = false;
+    let http: ProtoHttpRule | undefined;
     let trailing: string | undefined;
     if (this.tryChar("{")) {
       trailing = this.trailingComment();
       while (true) {
         this.skipTrivia();
         if (this.peekChar() === "}") break;
+        if (this.peekChar() === ";") {
+          this.bump();
+          continue;
+        }
         if (this.tryIdent("option")) {
           const start = this.i;
           this.skipUntil(";");
           const body = this.src.slice(start, this.i);
-          if (/deprecated\s*=\s*true/.test(body)) deprecated = true;
+          if (/^\s*deprecated\s*=\s*true/.test(body)) deprecated = true;
+          if (/^\s*\(\s*google\.api\.http\s*\)\s*=/.test(body)) http = parseHttpRule(body);
           this.endStatement();
           continue;
         }
         this.skipUntil("}");
       }
       this.expect("}");
+      this.tryChar(";");
     } else {
       trailing = this.endStatement();
     }
@@ -607,6 +692,7 @@ class Parser {
       requestStream,
       responseStream,
       deprecated,
+      ...(http ? { http } : {}),
       documentation: documentation ?? trailing,
     };
   }
@@ -626,6 +712,10 @@ class Parser {
       }
       if (this.tryIdent("rpc")) {
         rpcs.push(this.parseRpc());
+        continue;
+      }
+      if (this.peekChar() === ";") {
+        this.bump();
         continue;
       }
       this.fail(`unexpected token in service ${name}`);
@@ -675,6 +765,14 @@ class Parser {
       }
       if (this.tryIdent("enum")) {
         enums.push(this.parseEnum(pkg, ""));
+        continue;
+      }
+      if (this.tryIdent("extend")) {
+        // Custom option declarations (`extend google.protobuf.FieldOptions`)
+        // add no API shapes.
+        this.dotted();
+        this.skipAggregate();
+        this.tryChar(";");
         continue;
       }
       if (this.tryIdent("service")) {
@@ -747,8 +845,11 @@ const resolveName = (
   if (name.startsWith(".")) {
     candidates.push(stripped);
   } else {
-    if (scope) {
-      const parts = scope.split(".");
+    // Innermost scope outward, through the parent packages (protoc's rule):
+    // `operation.Operation` in `yandex.cloud.compute.v1` is `yandex.cloud.operation.Operation`.
+    const base = scope ?? pkg;
+    if (base) {
+      const parts = base.split(".");
       for (let i = parts.length; i >= 0; i--) {
         const prefix = parts.slice(0, i).join(".");
         candidates.push(prefix ? `${prefix}.${stripped}` : stripped);
@@ -1130,6 +1231,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
   let converted = 0;
   let skippedStreaming = 0;
   let skippedDeprecated = 0;
+  let skippedNoHttpRule = 0;
   const serviceOps: Array<{ target: string }> = [];
 
   // Reserve RPC local names so message/enum shapes that share an RPC's
@@ -1159,9 +1261,10 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
       },
     }),
   }));
+  const opNameOf = (rpc: ProtoRpc): string => options.operationName?.(rpc, service) ?? rpc.name;
   for (const rpc of service.rpcs) {
     if (options.rpcNames && !options.rpcNames.has(rpc.name)) continue;
-    bag.names.add(rpc.name);
+    bag.names.add(opNameOf(rpc));
   }
 
   for (const rpc of service.rpcs) {
@@ -1178,10 +1281,16 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
       skippedDeprecated++;
       continue;
     }
+    const rule = options.httpRules ? rpc.http : undefined;
+    if (options.httpRules && (rule === undefined || !isExpressibleRule(rule))) {
+      skippedNoHttpRule++;
+      continue;
+    }
 
-    const input = copyIo(ctx, rpc.name, "Request", rpc.requestType);
+    const opName = opNameOf(rpc);
+    const input = copyIo(ctx, opName, "Request", rpc.requestType);
     const output = collect
-      ? addShape(bag, `${rpc.name}Stream`, {
+      ? addShape(bag, `${opName}Stream`, {
           type: "structure",
           members: {
             items: {
@@ -1195,17 +1304,18 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
           },
           traits: { "smithy.api#output": {} },
         })
-      : copyIo(ctx, rpc.name, "Response", rpc.responseType);
-    const httpUri = `/${service.fullName}/${rpc.name}`;
+      : copyIo(ctx, opName, "Response", rpc.responseType);
     const traits: Record<string, any> = {
-      "smithy.api#http": { method: "POST", uri: httpUri, code: 200 },
+      "smithy.api#http": rule
+        ? { method: rule.method, uri: bindHttpRule(bag, input, rule, opName), code: 200 }
+        : { method: "POST", uri: `/${service.fullName}/${rpc.name}`, code: 200 },
     };
     const doc = oneLineDoc(rpc.documentation);
     if (doc) traits["smithy.api#documentation"] = doc;
     if (rpc.deprecated) traits["smithy.api#deprecated"] = {};
     if (collect) traits[SERVER_STREAMING_TRAIT] = {};
 
-    const opId = addExact(bag, rpc.name, {
+    const opId = addExact(bag, opName, {
       type: "operation",
       input: { target: input },
       output: { target: output },
@@ -1243,8 +1353,58 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     converted,
     skippedStreaming,
     skippedDeprecated,
+    skippedNoHttpRule,
     shapeCount: Object.keys(bag.shapes).length,
   };
+};
+
+const PATH_VARIABLE = /\{([^}]*)\}/g;
+
+/** Smithy binds only top-level members: no `{a.b}`, no `{name=pattern}`, no `body: "a.b"`. */
+const isExpressibleRule = (rule: ProtoHttpRule): boolean =>
+  [...rule.path.matchAll(PATH_VARIABLE)].every((m) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(m[1]!)) &&
+  (rule.body === undefined || rule.body === "*" || /^[A-Za-z_][A-Za-z0-9_]*$/.test(rule.body));
+
+/**
+ * Bind the request members of `input` to `rule`, the way gRPC transcoding
+ * reads a request: path variables are labels, the `body` field (or every
+ * remaining field for `*`) is the body, and every remaining field is a query
+ * parameter under its proto3 JSON name. Returns the Smithy URI, with each path
+ * variable renamed to its member.
+ */
+const bindHttpRule = (bag: Bag, input: string, rule: ProtoHttpRule, rpcName: string): string => {
+  const members: Record<string, any> =
+    input === PRELUDE.Unit ? {} : (bag.shapes[input]?.members ?? {});
+  const memberFor = (field: string): string => {
+    const name = ident(jsonNameOf(field));
+    if (members[name] === undefined) {
+      throw new Error(`rpc ${rpcName}: http rule names ${field}, which the request lacks`);
+    }
+    return name;
+  };
+  const withTrait = (name: string, trait: string, value: unknown) => {
+    const member = members[name];
+    member.traits = { ...member.traits, [trait]: value };
+  };
+  const bound = new Set<string>();
+  const uri = rule.path.replace(PATH_VARIABLE, (_, field: string) => {
+    const name = memberFor(field);
+    bound.add(name);
+    withTrait(name, "smithy.api#httpLabel", {});
+    withTrait(name, "smithy.api#required", {});
+    return `{${name}}`;
+  });
+  if (rule.body === "*") return uri;
+  if (rule.body !== undefined) {
+    const name = memberFor(rule.body);
+    bound.add(name);
+    withTrait(name, "smithy.api#httpPayload", {});
+  }
+  for (const [name, member] of Object.entries(members)) {
+    if (bound.has(name)) continue;
+    withTrait(name, "smithy.api#httpQuery", member.traits?.["smithy.api#jsonName"] ?? name);
+  }
+  return uri;
 };
 
 // ============================================================================

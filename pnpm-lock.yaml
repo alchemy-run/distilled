@@ -2691,6 +2691,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/yandex-cloud:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.1.7
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/zendesk:
     dependencies:
       '@distilled.cloud/core':
