@@ -61,6 +61,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "stackit",
       "scaleway",
       "tencentcloud",
+      "yandex-cloud",
     ],
   ],
   [
@@ -309,6 +310,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   "apache-superset": "bi dashboards",
   modrinth: "minecraft mods",
   tailscale: "vpn wireguard tailnet zero trust",
+  "yandex-cloud": "yandex cloud compute vpc kubernetes postgresql serverless",
   netbird: "vpn wireguard zero trust mesh",
   unifi:
     "ubiquiti unifi network protect innerspace mobility site manager carrier fabric wifi cameras switches access points firewall vlan hotspot",

@@ -176,6 +176,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whop" },
   { package: "workos" },
   { package: "xata" },
+  { package: "yandex-cloud" },
   { package: "zendesk" },
   { package: "zerossl" },
 ];
