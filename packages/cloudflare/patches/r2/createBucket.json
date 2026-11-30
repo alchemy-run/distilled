@@ -2,6 +2,33 @@
   "description": "Align r2#BucketsCreate with distilled cloudflare/r2 createBucket",
   "patches": [
     {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#BucketRecreationBlocked",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "R2 blocks creating a bucket under a name deleted less than a minute ago (409 \"same-name recreation is blocked until <time>\").",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "same-name recreation is blocked"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "op": "move",
       "from": "/shapes/com.cloudflare.r2#BucketsCreate",
       "path": "/shapes/com.cloudflare.r2#CreateBucket"
@@ -38,6 +65,9 @@
         },
         {
           "target": "com.cloudflare.r2#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.r2#BucketRecreationBlocked"
         }
       ]
     },
