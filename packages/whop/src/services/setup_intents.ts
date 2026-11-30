@@ -642,15 +642,15 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
   client_secret: string | Redacted.Redacted<string>;
 }
-/** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+/** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
 export type PaymentNextActionCollectCardPresentType = "collect_card_present";
 export interface PaymentNextActionCollectCardPresent {
-  /** What the Terminal SDK needs to collect this payment. */
+  /** What the reader needs to collect this payment. */
   data: PaymentNextActionCollectCardPresentData;
-  /** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+  /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
   type: PaymentNextActionCollectCardPresentType;
 }
 /** What the buyer must do to finish. `type` picks the shape and each type carries only its own `data`, so switching on `type` gives you exactly that step's payload. */
