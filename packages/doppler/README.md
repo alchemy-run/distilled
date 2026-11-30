@@ -39,8 +39,9 @@ Use `Doppler.fromApiKey` with an Effect `Redacted` token for explicitly
 provided credentials. Both credential layers validate their configuration
 at setup and can fail with `ConfigError`. Custom `Credentials` layers must
 call `Doppler.check` before supplying the configuration. An endpoint must be
-an explicit absolute HTTP(S) URL without credentials, a query or a fragment.
-Trailing slashes are normalized without removing a path prefix.
+an HTTP(S) host or origin, without credentials, a path, a query or a fragment.
+Hosts without a scheme use HTTPS. The origin is normalized using the shared
+Distilled configuration helper.
 
 For a custom configuration source, compose the source with `Doppler.check`
 when building the layer, rather than validating again on each request:

@@ -21,37 +21,31 @@ import {
  *             then the shared HTTP-status classes, then
  *             {@link UnknownDopplerError}.
  */
-import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
-import * as Record from "effect/Record";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_API_BASE_URL } from "./credentials.ts";
 import { UnknownDopplerError, DopplerParseError, type DopplerServiceError } from "./errors.ts";
 
-/**
- * Doppler's error envelope is shared by authenticated and anonymous
- * endpoints. The API returns either a single message or a messages array.
- */
+// Doppler's error body is `{ messages?: string[], message?: string,
+// success?: boolean }`. The factory's default envelope covers `message`;
+// `messages[0]` is the form most endpoints actually send.
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
-  if (!Predicate.isObject(body)) return undefined;
-  const stringMember = (key: string) =>
-    Record.get(body, key).pipe(Option.filter(Predicate.isString));
-  const code = stringMember("code").pipe(Option.orElse(() => stringMember("error")));
-  const message = stringMember("message").pipe(
-    Option.orElse(() =>
-      Record.get(body, "messages").pipe(
-        Option.flatMap((messages) =>
-          Arr.isArray(messages) ? Arr.findFirst(messages, Predicate.isString) : Option.none(),
-        ),
-      ),
-    ),
-  );
-  return Option.isNone(code) && Option.isNone(message)
-    ? undefined
-    : { code: Option.getOrUndefined(code), message: Option.getOrUndefined(message) };
+  if (body === null || typeof body !== "object") return undefined;
+  const rec = body as Record<string, unknown>;
+  const code =
+    typeof rec.code === "string" ? rec.code : typeof rec.error === "string" ? rec.error : undefined;
+  const fromMessages = Array.isArray(rec.messages)
+    ? rec.messages.find((m) => typeof m === "string")
+    : undefined;
+  const message =
+    typeof rec.message === "string"
+      ? rec.message
+      : typeof fromMessages === "string"
+        ? fromMessages
+        : undefined;
+  if (code === undefined && message === undefined) return undefined;
+  return { code, message };
 };
 
 /**

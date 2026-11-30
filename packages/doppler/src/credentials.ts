@@ -1,6 +1,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Doppler credentials -- hand-written.
  *
@@ -12,8 +13,6 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Filter from "effect/Filter";
-import { pipe } from "effect/Function";
-import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Redacted from "effect/Redacted";
@@ -32,57 +31,17 @@ export class Credentials
     "DopplerCredentials",
   ) {}
 
-/** The credential string is checked without retaining or reporting its value. */
-const validateApiToken = /*@__PURE__*/ Filter.compose(
+const invalidOrigin = () =>
+  new ConfigError({ message: "Doppler apiBaseUrl must be an HTTP(S) host or origin" });
+
+const nonEmptyToken = /*@__PURE__*/ Filter.compose(
   Filter.string,
-  /*@__PURE__*/ Filter.fromPredicate((token: string) => /^[!-~]+$/.test(token)),
+  /*@__PURE__*/ Filter.fromPredicate((token: string) => Str.isNonEmpty(Str.trim(token))),
 );
-
-// WHATWG URL parsing also accepts shorthand such as "https:host" and
-// silently removes tabs/newlines and empty userinfo. Require an explicit
-// HTTP(S) authority without userinfo before normalizing the URL.
-const parseEndpoint = /*@__PURE__*/ pipe(
-  Filter.string,
-  /*@__PURE__*/ Filter.compose(
-    /*@__PURE__*/ Filter.fromPredicate(
-      (url: string) =>
-        /^https?:\/\/[^/?#\\\s@]+(?:[/?#]|$)/i.test(url) && !/[\\\s\p{Cc}]/u.test(url),
-    ),
-  ),
-  /*@__PURE__*/ Filter.compose(Url.fromString),
-  /*@__PURE__*/ Filter.compose(
-    /*@__PURE__*/ Filter.fromPredicate(
-      (url: URL) =>
-        (url.protocol === "http:" || url.protocol === "https:") &&
-        Str.isEmpty(url.username) &&
-        Str.isEmpty(url.password) &&
-        !Str.includes("?")(url.href) &&
-        !Str.includes("#")(url.href),
-    ),
-  ),
-);
-
-const invalidToken = () =>
-  new ConfigError({
-    message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
-  });
-
-const invalidUrl = () =>
-  new ConfigError({
-    message:
-      "Doppler apiBaseUrl must be an absolute HTTP(S) URL without credentials, query or fragment",
-  });
 
 /**
- * Validate configuration before constructing a credentials layer.
- *
- * A token must be non-empty printable ASCII, with no whitespace or HTTP
- * header delimiters. The endpoint must be an absolute HTTP(S) URL, without
- * userinfo, query parameters, fragments or ambiguous URL syntax. Trailing
- * slashes are removed so appending an operation URI preserves its path prefix.
- * Failure messages never include the supplied token or URL.
- *
- * Custom credentials layers must use this check as well.
+ * Check the token and normalize the API origin at layer setup. Custom
+ * credentials layers must use this check as well.
  */
 export const check = /*@__PURE__*/ Effect.fnUntraced(function* (
   config: Config,
@@ -91,16 +50,20 @@ export const check = /*@__PURE__*/ Effect.fnUntraced(function* (
     try: () => Redacted.value(config.apiKey),
     catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
   });
-  // Map filter failures before lifting them into Effect, so neither a raw
-  // credential nor a URL parser diagnostic becomes an observable error.
-  yield* Effect.fromResult(Result.mapError(validateApiToken(token), invalidToken));
-  const apiBaseUrl = yield* Effect.fromResult(
-    Result.mapBoth(parseEndpoint(config.apiBaseUrl), {
-      onFailure: invalidUrl,
-      onSuccess: (url) => Str.replace(/\/+$/, "")(url.href),
-    }),
+  yield* Effect.fromResult(
+    Result.mapError(
+      nonEmptyToken(token),
+      () => new ConfigError({ message: "Doppler API token must not be empty" }),
+    ),
   );
-  return { ...config, apiBaseUrl } as Checked<Config>;
+  const apiBaseUrl = yield* Effect.fromResult(
+    Result.mapError(Filter.string(config.apiBaseUrl), invalidOrigin),
+  );
+  const origin = originFromConfig("Doppler apiBaseUrl", apiBaseUrl);
+  if (typeof origin !== "string") {
+    return yield* invalidOrigin();
+  }
+  return { ...config, apiBaseUrl: origin } as Checked<Config>;
 });
 
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
