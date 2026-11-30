@@ -93,22 +93,53 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
+/** Contains endpoint information through which to interact with a blockchain node. */
+export interface EndpointInfo {
+  /** Output only. The assigned URL for the node JSON-RPC API endpoint. */
+  jsonRpcApiEndpoint?: string | undefined;
+  /** Output only. The assigned URL for the node WebSockets API endpoint. */
+  websocketsApiEndpoint?: string | undefined;
+}
+/** The connection information through which to interact with a blockchain node. */
+export interface ConnectionInfo {
+  /** Output only. A service attachment that exposes a node, and has the following format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment_name} */
+  serviceAttachment?: string | undefined;
+  /** Output only. The endpoint information through which to interact with a blockchain node. */
+  endpointInfo?: EndpointInfo | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+export type BlockchainNodeBlockchainTypeEnum = "BLOCKCHAIN_TYPE_UNSPECIFIED" | "ETHEREUM";
+export type EthereumDetailsNetworkEnum =
+  | "NETWORK_UNSPECIFIED"
+  | "MAINNET"
+  | "TESTNET_GOERLI_PRATER"
+  | "TESTNET_SEPOLIA"
+  | "TESTNET_HOLESKY";
+export type EthereumDetailsNodeTypeEnum = "NODE_TYPE_UNSPECIFIED" | "LIGHT" | "FULL" | "ARCHIVE";
 export type EthereumDetailsConsensusClientEnum =
   | "CONSENSUS_CLIENT_UNSPECIFIED"
   | "LIGHTHOUSE"
   | "ERIGON_EMBEDDED_CONSENSUS_LAYER";
+/** Contains endpoint information specific to Ethereum nodes. */
+export interface EthereumEndpoints {
+  /** Output only. The assigned URL for the node's execution client's Prometheus metrics endpoint. */
+  executionClientPrometheusMetricsApiEndpoint?: string | undefined;
+  /** Output only. The assigned URL for the node's Beacon API endpoint. */
+  beaconApiEndpoint?: string | undefined;
+  /** Output only. The assigned URL for the node's Beacon Prometheus metrics endpoint. See [Prometheus Metrics](https://lighthouse-book.sigmaprime.io/advanced_metrics.html) for more details. */
+  beaconPrometheusMetricsApiEndpoint?: string | undefined;
+}
 export type StringList = Array<string>;
 /** Configuration for validator-related parameters on the beacon client, and for any GCP-managed validator client. */
 export interface ValidatorConfig {
-  /** URLs for MEV-relay services to use for block building. When set, a GCP-managed MEV-boost service is configured on the beacon client. */
-  mevRelayUrls?: StringList | undefined;
   /** An Ethereum address which the beacon client will send fee rewards to if no recipient is configured in the validator client. See https://lighthouse-book.sigmaprime.io/suggested-fee-recipient.html or https://docs.prylabs.network/docs/execution-node/fee-recipient for examples of how this is used. Note that while this is often described as "suggested", as we run the execution node we can trust the execution node, and therefore this is considered enforced. */
   beaconFeeRecipient?: string | undefined;
+  /** URLs for MEV-relay services to use for block building. When set, a GCP-managed MEV-boost service is configured on the beacon client. */
+  mevRelayUrls?: StringList | undefined;
   /** Immutable. When true, deploys a GCP-managed validator client alongside the beacon client. */
   managedValidatorClient?: boolean | undefined;
 }
 export type EthereumDetailsExecutionClientEnum = "EXECUTION_CLIENT_UNSPECIFIED" | "GETH" | "ERIGON";
-export type EthereumDetailsNodeTypeEnum = "NODE_TYPE_UNSPECIFIED" | "LIGHT" | "FULL" | "ARCHIVE";
 export type GethDetailsGarbageCollectionModeEnum =
   | "GARBAGE_COLLECTION_MODE_UNSPECIFIED"
   | "FULL"
@@ -118,43 +149,27 @@ export interface GethDetails {
   /** Immutable. Blockchain garbage collection mode. */
   garbageCollectionMode?: GethDetailsGarbageCollectionModeEnum | (string & {}) | undefined;
 }
-export type EthereumDetailsNetworkEnum =
-  | "NETWORK_UNSPECIFIED"
-  | "MAINNET"
-  | "TESTNET_GOERLI_PRATER"
-  | "TESTNET_SEPOLIA"
-  | "TESTNET_HOLESKY";
-/** Contains endpoint information specific to Ethereum nodes. */
-export interface EthereumEndpoints {
-  /** Output only. The assigned URL for the node's Beacon API endpoint. */
-  beaconApiEndpoint?: string | undefined;
-  /** Output only. The assigned URL for the node's execution client's Prometheus metrics endpoint. */
-  executionClientPrometheusMetricsApiEndpoint?: string | undefined;
-  /** Output only. The assigned URL for the node's Beacon Prometheus metrics endpoint. See [Prometheus Metrics](https://lighthouse-book.sigmaprime.io/advanced_metrics.html) for more details. */
-  beaconPrometheusMetricsApiEndpoint?: string | undefined;
-}
 /** Ethereum-specific blockchain node details. */
 export interface EthereumDetails {
-  /** Immutable. The consensus client. */
-  consensusClient?: EthereumDetailsConsensusClientEnum | (string & {}) | undefined;
-  /** Configuration for validator-related parameters on the beacon client, and for any GCP-managed validator client. */
-  validatorConfig?: ValidatorConfig | undefined;
-  /** Immutable. Enables JSON-RPC access to functions in the `admin` namespace. Defaults to `false`. */
-  apiEnableAdmin?: boolean | undefined;
-  /** Immutable. Enables JSON-RPC access to functions in the `debug` namespace. Defaults to `false`. */
-  apiEnableDebug?: boolean | undefined;
-  /** Immutable. The execution client */
-  executionClient?: EthereumDetailsExecutionClientEnum | (string & {}) | undefined;
-  /** Immutable. The type of Ethereum node. */
-  nodeType?: EthereumDetailsNodeTypeEnum | (string & {}) | undefined;
-  /** Details for the Geth execution client. */
-  gethDetails?: GethDetails | undefined;
   /** Immutable. The Ethereum environment being accessed. */
   network?: EthereumDetailsNetworkEnum | (string & {}) | undefined;
+  /** Immutable. Enables JSON-RPC access to functions in the `admin` namespace. Defaults to `false`. */
+  apiEnableAdmin?: boolean | undefined;
+  /** Immutable. The type of Ethereum node. */
+  nodeType?: EthereumDetailsNodeTypeEnum | (string & {}) | undefined;
+  /** Immutable. The consensus client. */
+  consensusClient?: EthereumDetailsConsensusClientEnum | (string & {}) | undefined;
   /** Output only. Ethereum-specific endpoint information. */
   additionalEndpoints?: EthereumEndpoints | undefined;
+  /** Immutable. Enables JSON-RPC access to functions in the `debug` namespace. Defaults to `false`. */
+  apiEnableDebug?: boolean | undefined;
+  /** Configuration for validator-related parameters on the beacon client, and for any GCP-managed validator client. */
+  validatorConfig?: ValidatorConfig | undefined;
+  /** Immutable. The execution client */
+  executionClient?: EthereumDetailsExecutionClientEnum | (string & {}) | undefined;
+  /** Details for the Geth execution client. */
+  gethDetails?: GethDetails | undefined;
 }
-export type BlockchainNodeBlockchainTypeEnum = "BLOCKCHAIN_TYPE_UNSPECIFIED" | "ETHEREUM";
 export type BlockchainNodeStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -165,41 +180,26 @@ export type BlockchainNodeStateEnum =
   | "REPAIRING"
   | "RECONCILING"
   | "SYNCING";
-export type StringMap = { [key: string]: string | undefined };
-/** Contains endpoint information through which to interact with a blockchain node. */
-export interface EndpointInfo {
-  /** Output only. The assigned URL for the node JSON-RPC API endpoint. */
-  jsonRpcApiEndpoint?: string | undefined;
-  /** Output only. The assigned URL for the node WebSockets API endpoint. */
-  websocketsApiEndpoint?: string | undefined;
-}
-/** The connection information through which to interact with a blockchain node. */
-export interface ConnectionInfo {
-  /** Output only. The endpoint information through which to interact with a blockchain node. */
-  endpointInfo?: EndpointInfo | undefined;
-  /** Output only. A service attachment that exposes a node, and has the following format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment_name} */
-  serviceAttachment?: string | undefined;
-}
 /** A representation of a blockchain node. */
 export interface BlockchainNode {
+  /** Output only. The connection information used to interact with a blockchain node. */
+  connectionInfo?: ConnectionInfo | undefined;
+  /** Output only. The timestamp at which the blockchain node was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. When true, the node is only accessible via Private Service Connect; no public endpoints are exposed. Otherwise, the node is only accessible via public endpoints. Warning: These nodes are deprecated, please use public endpoints instead. */
+  privateServiceConnectEnabled?: boolean | undefined;
+  /** User-provided key-value pairs. */
+  labels?: StringMap | undefined;
+  /** Immutable. The blockchain type of the node. */
+  blockchainType?: BlockchainNodeBlockchainTypeEnum | (string & {}) | undefined;
+  /** Ethereum-specific blockchain node details. */
+  ethereumDetails?: EthereumDetails | undefined;
   /** Output only. The fully qualified name of the blockchain node. e.g. `projects/my-project/locations/us-central1/blockchainNodes/my-node`. */
   name?: string | undefined;
   /** Output only. The timestamp at which the blockchain node was first created. */
   createTime?: string | undefined;
-  /** Optional. When true, the node is only accessible via Private Service Connect; no public endpoints are exposed. Otherwise, the node is only accessible via public endpoints. Warning: These nodes are deprecated, please use public endpoints instead. */
-  privateServiceConnectEnabled?: boolean | undefined;
-  /** Ethereum-specific blockchain node details. */
-  ethereumDetails?: EthereumDetails | undefined;
-  /** Immutable. The blockchain type of the node. */
-  blockchainType?: BlockchainNodeBlockchainTypeEnum | (string & {}) | undefined;
   /** Output only. A status representing the state of the node. */
   state?: BlockchainNodeStateEnum | (string & {}) | undefined;
-  /** User-provided key-value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp at which the blockchain node was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The connection information used to interact with a blockchain node. */
-  connectionInfo?: ConnectionInfo | undefined;
 }
 export interface CreateProjectsLocationsBlockchainNodesRequest extends BlockchainNode {
   /** Required. Value for parent. */
@@ -215,23 +215,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 export interface DeleteProjectsLocationsBlockchainNodesRequest {
   /** Required. The fully qualified name of the blockchain node to delete. e.g. `projects/my-project/locations/us-central1/blockchainNodes/my-node`. */
@@ -249,16 +249,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsBlockchainNodesRequest {
   /** Required. The fully qualified name of the blockchain node to fetch. e.g. `projects/my-project/locations/us-central1/blockchainNodes/my-node`. */
@@ -271,12 +271,12 @@ export interface GetProjectsLocationsOperationsRequest {
 export interface ListProjectsLocationsRequest {
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. A list of extra location types that should be used as conditions for controlling the visibility of the locations. */
-  extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** Optional. A list of extra location types that should be used as conditions for controlling the visibility of the locations. */
+  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
 }
@@ -289,52 +289,52 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsBlockchainNodesRequest {
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. Parent value for `ListNodesRequest`. */
-  parent: string;
-  /** Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Filtering results. */
   filter?: string | undefined;
+  /** Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Required. Parent value for `ListNodesRequest`. */
+  parent: string;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type BlockchainNodeList = Array<BlockchainNode>;
 /** Message for response to listing blockchain nodes. */
 export interface ListBlockchainNodesResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of nodes */
   blockchainNodes?: BlockchainNodeList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsBlockchainNodesRequest extends Omit<BlockchainNode, "name"> {
-  /** Output only. The fully qualified name of the blockchain node. e.g. `projects/my-project/locations/us-central1/blockchainNodes/my-node`. */
-  name: string;
-  /** Required. Field mask is used to specify the fields to be overwritten in the Blockchain node resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the Blockchain node resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
+  /** Output only. The fully qualified name of the blockchain node. e.g. `projects/my-project/locations/us-central1/blockchainNodes/my-node`. */
+  name: string;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -588,9 +588,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(88, __c11, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(88, __c11, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -616,11 +616,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -634,8 +634,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           blockchainNodes: S.optional(__S(17, __c2, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(88, __c11, 0)),
         }),
       ).annotate({ identifier: "ListBlockchainNodesResponse" });
@@ -646,10 +646,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -663,8 +663,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(25, __c3, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -676,9 +676,9 @@ function __c4(j: number): any {
         S.Extend(
           __S(102, __c12, 6),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -742,18 +742,18 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(64, __c8, 0)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(65, __c8, 1)),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(72, __c9, 0)),
           response: S.optional(__S(72, __c9, 0)),
           done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          error: S.optional(__S(65, __c8, 1)),
+          metadata: S.optional(__S(72, __c9, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -781,65 +781,65 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mevRelayUrls: S.optional(__S(88, __c11, 0)),
-          beaconFeeRecipient: S.optional(S.String),
-          managedValidatorClient: S.optional(S.Boolean),
+          jsonRpcApiEndpoint: S.optional(S.String),
+          websocketsApiEndpoint: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ValidatorConfig" });
+      ).annotate({ identifier: "EndpointInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          garbageCollectionMode: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          endpointInfo: S.optional(__S(96, __c12, 0)),
         }),
-      ).annotate({ identifier: "GethDetails" });
+      ).annotate({ identifier: "ConnectionInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          beaconApiEndpoint: S.optional(S.String),
           executionClientPrometheusMetricsApiEndpoint: S.optional(S.String),
+          beaconApiEndpoint: S.optional(S.String),
           beaconPrometheusMetricsApiEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "EthereumEndpoints" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consensusClient: S.optional(S.String),
-          validatorConfig: S.optional(__S(96, __c12, 0)),
-          apiEnableAdmin: S.optional(S.Boolean),
-          apiEnableDebug: S.optional(S.Boolean),
-          executionClient: S.optional(S.String),
-          nodeType: S.optional(S.String),
-          gethDetails: S.optional(__S(97, __c12, 1)),
-          network: S.optional(S.String),
-          additionalEndpoints: S.optional(__S(98, __c12, 2)),
+          beaconFeeRecipient: S.optional(S.String),
+          mevRelayUrls: S.optional(__S(88, __c11, 0)),
+          managedValidatorClient: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "EthereumDetails" });
+      ).annotate({ identifier: "ValidatorConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          jsonRpcApiEndpoint: S.optional(S.String),
-          websocketsApiEndpoint: S.optional(S.String),
+          garbageCollectionMode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EndpointInfo" });
+      ).annotate({ identifier: "GethDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          endpointInfo: S.optional(__S(100, __c12, 4)),
-          serviceAttachment: S.optional(S.String),
+          network: S.optional(S.String),
+          apiEnableAdmin: S.optional(S.Boolean),
+          nodeType: S.optional(S.String),
+          consensusClient: S.optional(S.String),
+          additionalEndpoints: S.optional(__S(98, __c12, 2)),
+          apiEnableDebug: S.optional(S.Boolean),
+          validatorConfig: S.optional(__S(99, __c12, 3)),
+          executionClient: S.optional(S.String),
+          gethDetails: S.optional(__S(100, __c12, 4)),
         }),
-      ).annotate({ identifier: "ConnectionInfo" });
+      ).annotate({ identifier: "EthereumDetails" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          connectionInfo: S.optional(__S(97, __c12, 1)),
+          updateTime: S.optional(S.String),
+          privateServiceConnectEnabled: S.optional(S.Boolean),
+          labels: S.optional(__S(80, __c10, 0)),
+          blockchainType: S.optional(S.String),
+          ethereumDetails: S.optional(__S(101, __c12, 5)),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
-          privateServiceConnectEnabled: S.optional(S.Boolean),
-          ethereumDetails: S.optional(__S(99, __c12, 3)),
-          blockchainType: S.optional(S.String),
           state: S.optional(S.String),
-          labels: S.optional(__S(80, __c10, 0)),
-          updateTime: S.optional(S.String),
-          connectionInfo: S.optional(__S(101, __c12, 5)),
         }),
       ).annotate({ identifier: "BlockchainNode" });
   }
@@ -898,11 +898,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          metadata: S.optional(__S(72, __c9, 0)),
+          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
           labels: S.optional(__S(80, __c10, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(72, __c9, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }

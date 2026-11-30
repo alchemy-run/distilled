@@ -86,22 +86,22 @@ export class NotFound
 export type StringList = Array<string>;
 /** Request to create a subnetwork in a previously peered service network. */
 export interface AddSubnetworkRequest {
-  /** Required. The name of a [region](/compute/docs/regions-zones) for the subnet, such `europe-west1`. */
-  region?: string | undefined;
+  /** A list of members that are granted the `compute.networkUser` role on the subnet. */
+  subnetworkUsers?: StringList | undefined;
+  /** Required. The name of the service consumer's VPC network. The network must have an existing private connection that was provisioned through the connections.create method. The name must be in the following format: `projects/{project}/global/networks/{network}`, where {project} is a project number, such as `12345`. {network} is the name of a VPC network in the project. */
+  consumerNetwork?: string | undefined;
   /** Required. The prefix length of the subnet's IP address range. Use CIDR range notation, such as `30` to provision a subnet with an `x.x.x.x/30` CIDR range. The IP address range is drawn from a pool of available ranges in the service consumer's allocated range. */
   ipPrefixLength?: number | undefined;
+  /** Required. A resource that represents the service consumer, such as `projects/123456`. The project number can be different from the value in the consumer network parameter. For example, the network might be part of a Shared VPC network. In those cases, Service Networking validates that this resource belongs to that Shared VPC. */
+  consumer?: string | undefined;
+  /** Required. The name of a [region](/compute/docs/regions-zones) for the subnet, such `europe-west1`. */
+  region?: string | undefined;
   /** An optional description of the subnet. */
   description?: string | undefined;
   /** Optional. The starting address of a range. The address must be a valid IPv4 address in the x.x.x.x format. This value combined with the IP prefix range is the CIDR range for the subnet. The range must be within the allocated range that is assigned to the private connection. If the CIDR range isn't available, the call fails. */
   requestedAddress?: string | undefined;
-  /** A list of members that are granted the `compute.networkUser` role on the subnet. */
-  subnetworkUsers?: StringList | undefined;
-  /** Required. A resource that represents the service consumer, such as `projects/123456`. The project number can be different from the value in the consumer network parameter. For example, the network might be part of a Shared VPC network. In those cases, Service Networking validates that this resource belongs to that Shared VPC. */
-  consumer?: string | undefined;
   /** Required. A name for the new subnet. For information about the naming requirements, see [subnetwork](/compute/docs/reference/rest/v1/subnetworks) in the Compute API documentation. */
   subnetwork?: string | undefined;
-  /** Required. The name of the service consumer's VPC network. The network must have an existing private connection that was provisioned through the connections.create method. The name must be in the following format: `projects/{project}/global/networks/{network}`, where {project} is a project number, such as `12345`. {network} is the name of a VPC network in the project. */
-  consumerNetwork?: string | undefined;
 }
 export interface AddSubnetworkServicesRequest extends AddSubnetworkRequest {
   /** Required. A tenant project in the service producer organization, in the following format: services/{service}/{collection-id}/{resource-id}. {collection-id} is the cloud resource collection type that represents the tenant project. Only `projects` are supported. {resource-id} is the tenant project numeric id, such as `123456`. {service} the name of the peering service, such as `service-peering.example.com`. This service must already be enabled in the service consumer's project. */
@@ -113,23 +113,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 /** Represents a private connection resource. A private connection is implemented as a VPC Network Peering connection between a service producer's VPC network and a service consumer's VPC network. */
 export interface GoogleCloudServicenetworkingV1betaConnection {
@@ -137,10 +137,10 @@ export interface GoogleCloudServicenetworkingV1betaConnection {
   service?: string | undefined;
   /** The name of service consumer's VPC network that's connected with service producer network, in the following format: `projects/{project}/global/networks/{network}`. `{project}` is a project number, such as in `12345` that includes the VPC service consumer's VPC network. `{network}` is the name of the service consumer's VPC network. */
   network?: string | undefined;
-  /** Output only. The name of the VPC Network Peering connection that was created by the service producer. */
-  peering?: string | undefined;
   /** The name of one or more allocated IP address ranges for this service producer of type `PEERING`. Note that invoking this method with a different range when connection is already established will not modify already provisioned service producer subnetworks. */
   reservedPeeringRanges?: StringList | undefined;
+  /** Output only. The name of the VPC Network Peering connection that was created by the service producer. */
+  peering?: string | undefined;
 }
 export interface CreateServicesConnectionsRequest extends GoogleCloudServicenetworkingV1betaConnection {
   /** The service that is managing peering connectivity for a service producer's organization. For Google services that support this functionality, this value is `services/servicenetworking.googleapis.com`. */
@@ -151,10 +151,10 @@ export interface GetOperationsRequest {
   name: string;
 }
 export interface ListServicesConnectionsRequest {
-  /** The name of service consumer's VPC network that's connected with service producer network through a private connection. The network name must be in the following format: `projects/{project}/global/networks/{network}`. {project} is a project number, such as in `12345` that includes the VPC service consumer's VPC network. {network} is the name of the service consumer's VPC network. */
-  network?: string | undefined;
   /** The service that is managing peering connectivity for a service producer's organization. For Google services that support this functionality, this value is `services/servicenetworking.googleapis.com`. If you specify `-` as the parameter value, all configured public peering services are listed. */
   parent: string;
+  /** The name of service consumer's VPC network that's connected with service producer network through a private connection. The network name must be in the following format: `projects/{project}/global/networks/{network}`. {project} is a project number, such as in `12345` that includes the VPC service consumer's VPC network. {network} is the name of the service consumer's VPC network. */
+  network?: string | undefined;
 }
 export type GoogleCloudServicenetworkingV1betaConnectionList =
   Array<GoogleCloudServicenetworkingV1betaConnection>;
@@ -165,10 +165,10 @@ export interface ListConnectionsResponse {
 }
 /** Request to search for an unused range within allocated ranges. */
 export interface SearchRangeRequest {
-  /** Network name in the consumer project. This network must have been already peered with a shared VPC network using CreateConnection method. Must be in a form 'projects/{project}/global/networks/{network}'. {project} is a project number, as in '12345' {network} is network name. */
-  network?: string | undefined;
   /** Required. The prefix length of the IP range. Use usual CIDR range notation. For example, '30' to find unused x.x.x.x/30 CIDR range. Actual range will be determined using allocated range for the consumer peered network and returned in the result. */
   ipPrefixLength?: number | undefined;
+  /** Network name in the consumer project. This network must have been already peered with a shared VPC network using CreateConnection method. Must be in a form 'projects/{project}/global/networks/{network}'. {project} is a project number, as in '12345' {network} is network name. */
+  network?: string | undefined;
 }
 export interface SearchRangeServicesRequest extends SearchRangeRequest {
   /** Required. This is in a form services/{service}. {service} the name of the private access management service, for example 'service-peering.example.com'. */
@@ -306,14 +306,14 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          region: S.optional(S.String),
+          subnetworkUsers: S.optional(__S(8, __c2, 0)),
+          consumerNetwork: S.optional(S.String),
           ipPrefixLength: S.optional(S.Number),
+          consumer: S.optional(S.String),
+          region: S.optional(S.String),
           description: S.optional(S.String),
           requestedAddress: S.optional(S.String),
-          subnetworkUsers: S.optional(__S(8, __c2, 0)),
-          consumer: S.optional(S.String),
           subnetwork: S.optional(S.String),
-          consumerNetwork: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddSubnetworkRequest" });
     case 1:
@@ -343,18 +343,18 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(5, __c1, 1)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(4, __c1, 0)),
           response: S.optional(__S(4, __c1, 0)),
           error: S.optional(__S(6, __c1, 2)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -391,8 +391,8 @@ function __c4(j: number): any {
         S.Struct({
           service: S.optional(S.String),
           network: S.optional(S.String),
-          peering: S.optional(S.String),
           reservedPeeringRanges: S.optional(__S(8, __c2, 0)),
+          peering: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudServicenetworkingV1betaConnection" });
   }
@@ -418,8 +418,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          network: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -443,8 +443,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(S.String),
           ipPrefixLength: S.optional(S.Number),
+          network: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchRangeRequest" });
     case 1:
