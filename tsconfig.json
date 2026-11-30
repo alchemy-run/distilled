@@ -480,6 +480,12 @@
       "path": "./packages/mercury/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/meta-business/tsconfig.json"
+    },
+    {
+      "path": "./packages/meta-business/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/metabase/tsconfig.json"
     },
     {
