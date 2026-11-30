@@ -502,8 +502,11 @@ const toHttpRequest = (
       ...unsigned
     } = options;
     return Effect.map(
-      signer.sign(
-        signingRegionSet === undefined ? unsigned : { ...unsigned, regionSet: signingRegionSet },
+      Effect.mapError(
+        signer.sign(
+          signingRegionSet === undefined ? unsigned : { ...unsigned, regionSet: signingRegionSet },
+        ),
+        (cause) => new SigV4.CryptoError({ operation: "hmac", cause }),
       ),
       toRequest,
     );
