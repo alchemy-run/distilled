@@ -1555,6 +1555,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/meta-business:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.1.7
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/metabase:
     dependencies:
       '@distilled.cloud/core':
@@ -2658,6 +2674,22 @@ importers:
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
+
+  packages/x:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.1.7
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
 
   packages/xata:
     dependencies:

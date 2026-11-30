@@ -643,6 +643,16 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-telegram.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/x/specs/spec-mirror-x"]
+	path = packages/x/specs/spec-mirror-x
+	url = https://github.com/distilled-mirror/spec-mirror-x.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/meta-business/specs/spec-mirror-meta-business"]
+	path = packages/meta-business/specs/spec-mirror-meta-business
+	url = https://github.com/distilled-mirror/spec-mirror-meta-business.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/bluesky/specs/spec-mirror-bluesky"]
 	path = packages/bluesky/specs/spec-mirror-bluesky
 	url = https://github.com/distilled-mirror/spec-mirror-bluesky.git

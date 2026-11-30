@@ -104,6 +104,24 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type RewriteObjectStorageClassEnum =
+  | "STORAGE_CLASS_UNSPECIFIED"
+  | "STANDARD"
+  | "NEARLINE"
+  | "COLDLINE"
+  | "ARCHIVE";
+/** Describes options for object rewrite. */
+export interface RewriteObject {
+  /** Optional. Rewrites the object to the specified storage class. Setting this field will perform a full byte copy of the object if the storage class is different from the object's current storage class. If Autoclass is enabled on the bucket, storage class changes are ignored by Cloud Storage. */
+  storageClass?: RewriteObjectStorageClassEnum | (string & {}) | undefined;
+  /** Optional. Resource name of the Cloud KMS key that is used to encrypt the object. The Cloud KMS key must be located in same location as the object. For details, see https://cloud.google.com/storage/docs/encryption/using-customer-managed-keys#add-object-key Format: `projects/{project_id}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` For example: `projects/123456/locations/us-central1/keyRings/my-keyring/cryptoKeys/my-key`. The object will be rewritten and set with the specified KMS key. */
+  kmsKey?: string | undefined;
+}
+/** Describes options to delete an object. */
+export interface DeleteObject {
+  /** Required. Controls deletion behavior when versioning is enabled for the object's bucket. If true, both live and noncurrent objects will be permanently deleted. Otherwise live objects in versioned buckets will become noncurrent and objects that were already noncurrent will be skipped. This setting doesn't have any impact on the Soft Delete feature. All objects deleted by this service can be be restored for the duration of the Soft Delete retention duration if enabled. If enabled and the manifest doesn't specify an object's generation, a `GetObjectMetadata` call is made to determine the live object generation. */
+  permanentObjectDeletionEnabled?: boolean | undefined;
+}
 export type PutObjectHoldEventBasedHoldEnum = "HOLD_STATUS_UNSPECIFIED" | "SET" | "UNSET";
 export type PutObjectHoldTemporaryHoldEnum = "HOLD_STATUS_UNSPECIFIED" | "SET" | "UNSET";
 /** Describes options to update object hold. */
@@ -113,14 +131,103 @@ export interface PutObjectHold {
   /** Required. Updates object temporary holds state. When object temporary hold is set, object can't be deleted or replaced. */
   temporaryHold?: PutObjectHoldTemporaryHoldEnum | (string & {}) | undefined;
 }
-export type JobStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "CANCELED"
-  | "FAILED"
-  | "QUEUED";
 export type StringList = Array<string>;
+/** Describes prefixes of objects to be transformed. */
+export interface PrefixList {
+  /** Optional. Specify one or more object prefixes. For example: * To match one object, use a single prefix, `prefix1`. * To match multiple objects, use comma-separated prefixes, `prefix1, prefix2`. * To match all objects, use an empty prefix, `''` */
+  includedObjectPrefixes?: StringList | undefined;
+}
+/** Describes list of objects to be transformed. */
+export interface Manifest {
+  /** Required. Specify the manifest file location. The format of manifest location can be an absolute path to the object in the format of `gs://bucket_name/path/object_name`. For example, `gs://bucket_name/path/object_name.csv`. Alternatively, you can specify an absolute path with a single wildcard character in the file name, for example `gs://bucket_name/path/file_name*.csv`. If the manifest location is specified with a wildcard, objects in all manifest files matching the pattern will be acted upon. The manifest is a CSV file, uploaded to Cloud Storage, that contains one object or a list of objects that you want to process. Each row in the manifest must include the `bucket` and `name` of the object. You can optionally specify the `generation` of the object. If you don't specify the `generation`, the current version of the object is used. You can optionally include a header row with the following format: `bucket,name,generation`. For example, bucket,name,generation bucket_1,object_1,generation_1 bucket_1,object_2,generation_2 bucket_1,object_3,generation_3 Note: The manifest file must specify only objects within the bucket provided to the job. Rows referencing objects in other buckets are ignored. */
+  manifestLocation?: string | undefined;
+}
+/** Describes configuration of a single bucket and its objects to be transformed. */
+export interface Bucket {
+  /** Specifies objects matching a prefix set. */
+  prefixList?: PrefixList | undefined;
+  /** Specifies objects in a manifest file. */
+  manifest?: Manifest | undefined;
+  /** Required. Bucket name for the objects to be transformed. */
+  bucket?: string | undefined;
+}
+export type BucketList_ = Array<Bucket>;
+/** Describes list of buckets and their objects to be transformed. */
+export interface BucketList {
+  /** Required. List of buckets and their objects to be transformed. You can specify only one bucket per job. If multiple buckets are specified, an error occurs. */
+  buckets?: BucketList_ | undefined;
+}
+export type ErrorSummaryErrorCodeEnum =
+  | "OK"
+  | "CANCELLED"
+  | "UNKNOWN"
+  | "INVALID_ARGUMENT"
+  | "DEADLINE_EXCEEDED"
+  | "NOT_FOUND"
+  | "ALREADY_EXISTS"
+  | "PERMISSION_DENIED"
+  | "UNAUTHENTICATED"
+  | "RESOURCE_EXHAUSTED"
+  | "FAILED_PRECONDITION"
+  | "ABORTED"
+  | "OUT_OF_RANGE"
+  | "UNIMPLEMENTED"
+  | "INTERNAL"
+  | "UNAVAILABLE"
+  | "DATA_LOSS";
+/** An entry describing an error that has occurred. */
+export interface ErrorLogEntry {
+  /** Required. Output only. Object URL. e.g. gs://my_bucket/object.txt */
+  objectUri?: string | undefined;
+  /** Optional. Output only. At most 5 error log entries are recorded for a given error code for a job. */
+  errorDetails?: StringList | undefined;
+}
+export type ErrorLogEntryList = Array<ErrorLogEntry>;
+/** A summary of errors by error code, plus a count and sample error log entries. */
+export interface ErrorSummary {
+  /** Required. The canonical error code. */
+  errorCode?: ErrorSummaryErrorCodeEnum | (string & {}) | undefined;
+  /** Required. Sample error logs. */
+  errorLogEntries?: ErrorLogEntryList | undefined;
+  /** Required. Number of errors encountered per `error_code`. */
+  errorCount?: string | undefined;
+}
+export type ErrorSummaryList = Array<ErrorSummary>;
+/** Describes the Cloud Storage locations to include in a ProjectSource job. */
+export interface TargetLocations {
+  /** Required. REQUIRED. A list of Cloud Storage locations (e.g., `us-central1`) to include in the job. If `snapshot_time` is omitted, the job automatically defaults to the most recent snapshot timestamp that is successfully populated in BOTH the `object_attributes_view` and `bucket_attributes_view` across ALL specified locations. For details on Storage Insights dataset snapshots and views, see: https://docs.cloud.google.com/storage/docs/insights/dataset-tables-and-schemas#schema */
+  locations?: StringList | undefined;
+  /** Optional. OPTIONAL. The exact Storage Insights snapshot timestamp to use for the job compatible with the RFC 3339 format (e.g., `2024-01-02T03:04:05Z`). If specified, this exact snapshot must exist in BOTH the `object_attributes_view` and `bucket_attributes_view` for every location listed in `locations`. If the snapshot is missing from either view in any of the locations, the job fails. */
+  snapshotTime?: string | undefined;
+}
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+}
+/** Describes the project source where the objects satisfying the filters will be transformed. */
+export interface ProjectSource {
+  /** Optional. Specifies the Cloud Storage locations to include in the job. If provided, only buckets and objects within these locations will be discovered from the Storage Insights dataset as configured in the `insights_dataset_config`. If omitted, the job will discover buckets and objects from all locations configured in the `insights_dataset_config`. */
+  targetLocations?: TargetLocations | undefined;
+  /** Optional. Filters expressed in Common Expression Language (CEL) to apply to buckets to identify buckets with objects to be transformed. */
+  bucketFilters?: Expr | undefined;
+  /** Optional. Filters expressed in Common Expression Language (CEL) to apply to objects to identify objects to be transformed. */
+  objectFilters?: Expr | undefined;
+  /** Required. Project name of the objects to be transformed. e.g. projects/my-project or projects/123456. */
+  project?: string | undefined;
+  /** Required. The resource identifier of the Storage Insights dataset configuration. Storage batch operations uses the latest snapshot from this dataset as the source to list and filter target objects. Format: `projects/{project_id}/locations/{location}/datasetConfigs/{dataset_config}`. */
+  insightsDatasetConfig?: string | undefined;
+  /** Output only. The snapshot time used by the job to read the Storage Insights dataset for bucket and object discovery. This field is populated by the service and reflects the exact timestamp of the dataset snapshot used. */
+  snapshotTime?: string | undefined;
+  /** Optional. The unique identifier of a dry run job to use as the baseline for the current job. Specifying this ID ensures the job is executed against the same set of objects validated during the dry run. The value corresponds to the {job_id} segment of the resource name: `projects/{project_id}/locations/{location}/jobs/{job_id}`. */
+  dryRunJobId?: string | undefined;
+}
 /** Represents an access control entry on an object. */
 export interface ObjectAccessControl {
   /** Required. The entity holding the permission, in one of the following forms: * `allUsers` * `allAuthenticatedUsers` */
@@ -141,77 +248,28 @@ export interface SetObjectAcls {
   /** Required. Add, update, or remove grants from the object's existing ACLs. */
   accessControlsUpdates?: AccessControlsUpdates | undefined;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
+/** Describes the payload of a user-defined object custom context. */
+export interface ObjectCustomContextPayload {
+  /** The value of the object custom context. If set, `value` can't be an empty string because it is a required field in custom context. If unset, `value` is ignored and no changes are made to the `value` field of the custom context payload. */
+  value?: string | undefined;
 }
-/** Describes the Cloud Storage locations to include in a ProjectSource job. */
-export interface TargetLocations {
-  /** Optional. OPTIONAL. The exact Storage Insights snapshot timestamp to use for the job compatible with the RFC 3339 format (e.g., `2024-01-02T03:04:05Z`). If specified, this exact snapshot must exist in BOTH the `object_attributes_view` and `bucket_attributes_view` for every location listed in `locations`. If the snapshot is missing from either view in any of the locations, the job fails. */
-  snapshotTime?: string | undefined;
-  /** Required. REQUIRED. A list of Cloud Storage locations (e.g., `us-central1`) to include in the job. If `snapshot_time` is omitted, the job automatically defaults to the most recent snapshot timestamp that is successfully populated in BOTH the `object_attributes_view` and `bucket_attributes_view` across ALL specified locations. For details on Storage Insights dataset snapshots and views, see: https://docs.cloud.google.com/storage/docs/insights/dataset-tables-and-schemas#schema */
-  locations?: StringList | undefined;
+export type ObjectCustomContextPayloadMap = {
+  [key: string]: ObjectCustomContextPayload | undefined;
+};
+/** Describes a collection of updates to apply to custom contexts identified by key. */
+export interface CustomContextUpdates {
+  /** Optional. Insert or update the existing custom contexts. */
+  updates?: ObjectCustomContextPayloadMap | undefined;
+  /** Optional. Custom contexts to clear by key. A key can't be present in both `updates` and `keys_to_clear`. */
+  keysToClear?: StringList | undefined;
 }
-/** Describes the project source where the objects satisfying the filters will be transformed. */
-export interface ProjectSource {
-  /** Optional. Filters expressed in Common Expression Language (CEL) to apply to buckets to identify buckets with objects to be transformed. */
-  bucketFilters?: Expr | undefined;
-  /** Optional. Filters expressed in Common Expression Language (CEL) to apply to objects to identify objects to be transformed. */
-  objectFilters?: Expr | undefined;
-  /** Output only. The snapshot time used by the job to read the Storage Insights dataset for bucket and object discovery. This field is populated by the service and reflects the exact timestamp of the dataset snapshot used. */
-  snapshotTime?: string | undefined;
-  /** Optional. The unique identifier of a dry run job to use as the baseline for the current job. Specifying this ID ensures the job is executed against the same set of objects validated during the dry run. The value corresponds to the {job_id} segment of the resource name: `projects/{project_id}/locations/{location}/jobs/{job_id}`. */
-  dryRunJobId?: string | undefined;
-  /** Required. Project name of the objects to be transformed. e.g. projects/my-project or projects/123456. */
-  project?: string | undefined;
-  /** Required. The resource identifier of the Storage Insights dataset configuration. Storage batch operations uses the latest snapshot from this dataset as the source to list and filter target objects. Format: `projects/{project_id}/locations/{location}/datasetConfigs/{dataset_config}`. */
-  insightsDatasetConfig?: string | undefined;
-  /** Optional. Specifies the Cloud Storage locations to include in the job. If provided, only buckets and objects within these locations will be discovered from the Storage Insights dataset as configured in the `insights_dataset_config`. If omitted, the job will discover buckets and objects from all locations configured in the `insights_dataset_config`. */
-  targetLocations?: TargetLocations | undefined;
+/** Describes options to update object custom contexts. */
+export interface UpdateObjectCustomContext {
+  /** A collection of updates to apply to specific custom contexts. Use this to add, update or delete individual contexts by key. */
+  customContextUpdates?: CustomContextUpdates | undefined;
+  /** If set, must be set to true and all existing object custom contexts are deleted. */
+  clearAll?: boolean | undefined;
 }
-/** An entry describing an error that has occurred. */
-export interface ErrorLogEntry {
-  /** Optional. Output only. At most 5 error log entries are recorded for a given error code for a job. */
-  errorDetails?: StringList | undefined;
-  /** Required. Output only. Object URL. e.g. gs://my_bucket/object.txt */
-  objectUri?: string | undefined;
-}
-export type ErrorLogEntryList = Array<ErrorLogEntry>;
-export type ErrorSummaryErrorCodeEnum =
-  | "OK"
-  | "CANCELLED"
-  | "UNKNOWN"
-  | "INVALID_ARGUMENT"
-  | "DEADLINE_EXCEEDED"
-  | "NOT_FOUND"
-  | "ALREADY_EXISTS"
-  | "PERMISSION_DENIED"
-  | "UNAUTHENTICATED"
-  | "RESOURCE_EXHAUSTED"
-  | "FAILED_PRECONDITION"
-  | "ABORTED"
-  | "OUT_OF_RANGE"
-  | "UNIMPLEMENTED"
-  | "INTERNAL"
-  | "UNAVAILABLE"
-  | "DATA_LOSS";
-/** A summary of errors by error code, plus a count and sample error log entries. */
-export interface ErrorSummary {
-  /** Required. Number of errors encountered per `error_code`. */
-  errorCount?: string | undefined;
-  /** Required. Sample error logs. */
-  errorLogEntries?: ErrorLogEntryList | undefined;
-  /** Required. The canonical error code. */
-  errorCode?: ErrorSummaryErrorCodeEnum | (string & {}) | undefined;
-}
-export type ErrorSummaryList = Array<ErrorSummary>;
 export type StringMap = { [key: string]: string | undefined };
 export type ObjectRetentionRetentionModeEnum = "RETENTION_MODE_UNSPECIFIED" | "LOCKED" | "UNLOCKED";
 /** Describes options for object retention update. */
@@ -223,27 +281,30 @@ export interface ObjectRetention {
 }
 /** Describes options for object metadata update. */
 export interface PutMetadata {
-  /** Optional. Updates the object's custom metadata. This operation adds or sets individual custom metadata key-value pairs. Keys specified with empty values have their values cleared. Existing custom metadata keys not included in the request remain unchanged. For details, see [Custom metadata](https://cloud.google.com/storage/docs/metadata#custom-metadata). */
-  customMetadata?: StringMap | undefined;
-  /** Optional. Updates objects `Content-Type` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Type](https://cloud.google.com/storage/docs/metadata#content-type). */
-  contentType?: string | undefined;
   /** Optional. Updates the objects `Cache-Control` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. Additionally, the value for `Custom-Time` can't decrease. For details, see [Cache-Control](https://cloud.google.com/storage/docs/metadata#caching_data). */
   cacheControl?: string | undefined;
+  /** Optional. Updates objects `Content-Type` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Type](https://cloud.google.com/storage/docs/metadata#content-type). */
+  contentType?: string | undefined;
+  /** Optional. Updates the object's custom metadata. This operation adds or sets individual custom metadata key-value pairs. Keys specified with empty values have their values cleared. Existing custom metadata keys not included in the request remain unchanged. For details, see [Custom metadata](https://cloud.google.com/storage/docs/metadata#custom-metadata). */
+  customMetadata?: StringMap | undefined;
+  /** Optional. Updates objects `Content-Disposition` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Disposition](https://cloud.google.com/storage/docs/metadata#content-disposition). */
+  contentDisposition?: string | undefined;
+  /** Optional. Updates the objects `Content-Encoding` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Encoding](https://cloud.google.com/storage/docs/metadata#content-encoding). */
+  contentEncoding?: string | undefined;
   /** Optional. Updates an object's retention configuration. To clear an object's retention, both `retentionMode` and `retainUntilTime` must be left unset (omitted). Setting `retentionMode` to `RETENTION_MODE_UNSPECIFIED` is treated as a no-op. Unlike an unset field, it doesn't modify or clear the retention settings. An object with `LOCKED` retention mode can't have its retention cleared or its `retainUntilTime` reduced. For more information, see [Object retention](https://cloud.google.com/storage/docs/batch-operations/create-manage-batch-operation-jobs#retain-until-time). */
   objectRetention?: ObjectRetention | undefined;
   /** Optional. Updates the objects `Custom-Time` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. The time must be specified in RFC 3339 format, for example `YYYY-MM-DD'T'HH:MM:SS'Z'` or `YYYY-MM-DD'T'HH:MM:SS.SS'Z'`. For details, see [Custom-Time](https://cloud.google.com/storage/docs/metadata#custom-time). */
   customTime?: string | undefined;
   /** Optional. Updates the objects `Content-Language` fixed metadata. Metadata values must use ISO 639-1 language codes. The maximum length for metadata values is 100 characters. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Language](https://cloud.google.com/storage/docs/metadata#content-language). */
   contentLanguage?: string | undefined;
-  /** Optional. Updates objects `Content-Disposition` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Disposition](https://cloud.google.com/storage/docs/metadata#content-disposition). */
-  contentDisposition?: string | undefined;
-  /** Optional. Updates the objects `Content-Encoding` fixed metadata. Unset values in the request are ignored. To clear the metadata, set an empty value. For details, see [Content-Encoding](https://cloud.google.com/storage/docs/metadata#content-encoding). */
-  contentEncoding?: string | undefined;
 }
-export type LoggingConfigLogActionsItemEnum = "LOGGABLE_ACTION_UNSPECIFIED" | "TRANSFORM";
-export type LoggingConfigLogActionsItemEnumList = Array<
-  LoggingConfigLogActionsItemEnum | (string & {})
->;
+export type JobStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "CANCELED"
+  | "FAILED"
+  | "QUEUED";
 export type LoggingConfigLogActionStatesItemEnum =
   | "LOGGABLE_ACTION_STATE_UNSPECIFIED"
   | "SUCCEEDED"
@@ -251,177 +312,116 @@ export type LoggingConfigLogActionStatesItemEnum =
 export type LoggingConfigLogActionStatesItemEnumList = Array<
   LoggingConfigLogActionStatesItemEnum | (string & {})
 >;
+export type LoggingConfigLogActionsItemEnum = "LOGGABLE_ACTION_UNSPECIFIED" | "TRANSFORM";
+export type LoggingConfigLogActionsItemEnumList = Array<
+  LoggingConfigLogActionsItemEnum | (string & {})
+>;
 /** Specifies the Cloud Logging behavior. */
 export interface LoggingConfig {
-  /** Required. Specifies the actions to be logged. */
-  logActions?: LoggingConfigLogActionsItemEnumList | undefined;
   /** Required. States in which Action are logged.If empty, no logs are generated. */
   logActionStates?: LoggingConfigLogActionStatesItemEnumList | undefined;
-}
-/** Describes the payload of a user-defined object custom context. */
-export interface ObjectCustomContextPayload {
-  /** The value of the object custom context. If set, `value` can't be an empty string because it is a required field in custom context. If unset, `value` is ignored and no changes are made to the `value` field of the custom context payload. */
-  value?: string | undefined;
-}
-export type ObjectCustomContextPayloadMap = {
-  [key: string]: ObjectCustomContextPayload | undefined;
-};
-/** Describes a collection of updates to apply to custom contexts identified by key. */
-export interface CustomContextUpdates {
-  /** Optional. Custom contexts to clear by key. A key can't be present in both `updates` and `keys_to_clear`. */
-  keysToClear?: StringList | undefined;
-  /** Optional. Insert or update the existing custom contexts. */
-  updates?: ObjectCustomContextPayloadMap | undefined;
-}
-/** Describes options to update object custom contexts. */
-export interface UpdateObjectCustomContext {
-  /** If set, must be set to true and all existing object custom contexts are deleted. */
-  clearAll?: boolean | undefined;
-  /** A collection of updates to apply to specific custom contexts. Use this to add, update or delete individual contexts by key. */
-  customContextUpdates?: CustomContextUpdates | undefined;
-}
-/** Describes prefixes of objects to be transformed. */
-export interface PrefixList {
-  /** Optional. Specify one or more object prefixes. For example: * To match one object, use a single prefix, `prefix1`. * To match multiple objects, use comma-separated prefixes, `prefix1, prefix2`. * To match all objects, use an empty prefix, `''` */
-  includedObjectPrefixes?: StringList | undefined;
-}
-/** Describes list of objects to be transformed. */
-export interface Manifest {
-  /** Required. Specify the manifest file location. The format of manifest location can be an absolute path to the object in the format of `gs://bucket_name/path/object_name`. For example, `gs://bucket_name/path/object_name.csv`. Alternatively, you can specify an absolute path with a single wildcard character in the file name, for example `gs://bucket_name/path/file_name*.csv`. If the manifest location is specified with a wildcard, objects in all manifest files matching the pattern will be acted upon. The manifest is a CSV file, uploaded to Cloud Storage, that contains one object or a list of objects that you want to process. Each row in the manifest must include the `bucket` and `name` of the object. You can optionally specify the `generation` of the object. If you don't specify the `generation`, the current version of the object is used. You can optionally include a header row with the following format: `bucket,name,generation`. For example, bucket,name,generation bucket_1,object_1,generation_1 bucket_1,object_2,generation_2 bucket_1,object_3,generation_3 Note: The manifest file must specify only objects within the bucket provided to the job. Rows referencing objects in other buckets are ignored. */
-  manifestLocation?: string | undefined;
-}
-/** Describes configuration of a single bucket and its objects to be transformed. */
-export interface Bucket {
-  /** Specifies objects matching a prefix set. */
-  prefixList?: PrefixList | undefined;
-  /** Required. Bucket name for the objects to be transformed. */
-  bucket?: string | undefined;
-  /** Specifies objects in a manifest file. */
-  manifest?: Manifest | undefined;
-}
-export type BucketList_ = Array<Bucket>;
-/** Describes list of buckets and their objects to be transformed. */
-export interface BucketList {
-  /** Required. List of buckets and their objects to be transformed. You can specify only one bucket per job. If multiple buckets are specified, an error occurs. */
-  buckets?: BucketList_ | undefined;
-}
-export type RewriteObjectStorageClassEnum =
-  | "STORAGE_CLASS_UNSPECIFIED"
-  | "STANDARD"
-  | "NEARLINE"
-  | "COLDLINE"
-  | "ARCHIVE";
-/** Describes options for object rewrite. */
-export interface RewriteObject {
-  /** Optional. Rewrites the object to the specified storage class. Setting this field will perform a full byte copy of the object if the storage class is different from the object's current storage class. If Autoclass is enabled on the bucket, storage class changes are ignored by Cloud Storage. */
-  storageClass?: RewriteObjectStorageClassEnum | (string & {}) | undefined;
-  /** Optional. Resource name of the Cloud KMS key that is used to encrypt the object. The Cloud KMS key must be located in same location as the object. For details, see https://cloud.google.com/storage/docs/encryption/using-customer-managed-keys#add-object-key Format: `projects/{project_id}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` For example: `projects/123456/locations/us-central1/keyRings/my-keyring/cryptoKeys/my-key`. The object will be rewritten and set with the specified KMS key. */
-  kmsKey?: string | undefined;
-}
-/** Describes options to delete an object. */
-export interface DeleteObject {
-  /** Required. Controls deletion behavior when versioning is enabled for the object's bucket. If true, both live and noncurrent objects will be permanently deleted. Otherwise live objects in versioned buckets will become noncurrent and objects that were already noncurrent will be skipped. This setting doesn't have any impact on the Soft Delete feature. All objects deleted by this service can be be restored for the duration of the Soft Delete retention duration if enabled. If enabled and the manifest doesn't specify an object's generation, a `GetObjectMetadata` call is made to determine the live object generation. */
-  permanentObjectDeletionEnabled?: boolean | undefined;
+  /** Required. Specifies the actions to be logged. */
+  logActions?: LoggingConfigLogActionsItemEnumList | undefined;
 }
 /** Describes details about the progress of the job. */
 export interface Counters {
+  /** Output only. Number of object custom contexts deleted. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
+  objectCustomContextsDeleted?: string | undefined;
   /** Output only. The number of objects that failed due to user errors or service errors. */
   failedObjectCount?: string | undefined;
   /** Output only. Number of bytes found from source. This field is only populated for jobs with a prefix list object configuration. */
   totalBytesFound?: string | undefined;
-  /** Output only. Number of object custom contexts created. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsCreated?: string | undefined;
-  /** Output only. Number of object custom contexts updated. This counter tracks custom contexts where the key already existed, but the payload was modified. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsUpdated?: string | undefined;
-  /** Output only. Number of objects listed. */
-  totalObjectCount?: string | undefined;
   /** Output only. The total number of bytes affected by the transformation. For example, this counts bytes deleted for `DeleteObject` operations and bytes rewritten for `RewriteObject` operations. */
   totalBytesTransformed?: string | undefined;
+  /** Output only. Number of object custom contexts created. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
+  objectCustomContextsCreated?: string | undefined;
+  /** Output only. Number of objects listed. */
+  totalObjectCount?: string | undefined;
   /** Output only. Number of objects completed. */
   succeededObjectCount?: string | undefined;
-  /** Output only. Number of object custom contexts deleted. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsDeleted?: string | undefined;
+  /** Output only. Number of object custom contexts updated. This counter tracks custom contexts where the key already existed, but the payload was modified. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
+  objectCustomContextsUpdated?: string | undefined;
 }
 /** The storage batch operations job description. */
 export interface Job {
-  /** Output only. The time that the job was created. */
-  createTime?: string | undefined;
-  /** Changes object hold status. */
-  putObjectHold?: PutObjectHold | undefined;
-  /** Output only. State of the job. */
-  state?: JobStateEnum | (string & {}) | undefined;
-  /** Updates object ACLs. */
-  setObjectAcls?: SetObjectAcls | undefined;
-  /** Output only. The time that the job was scheduled. */
-  scheduleTime?: string | undefined;
-  /** Specifies a project source and filters to identify objects to be transformed. */
-  projectSource?: ProjectSource | undefined;
-  /** Output only. The time that the job was completed. */
-  completeTime?: string | undefined;
-  /** Output only. Summarizes errors encountered with sample error log entries. */
-  errorSummaries?: ErrorSummaryList | undefined;
-  /** Updates object metadata. Allows updating fixed-key and custom metadata. For example, `Cache-Control`, `Content-Disposition`, `Content-Encoding`, `Content-Language`, `Content-Type`, `Custom-Time`, and `Retention configuration`. */
-  putMetadata?: PutMetadata | undefined;
   /** Output only. If true, this job operates on multiple buckets. Multi-bucket jobs are subject to different quota limits than single-bucket jobs. */
   isMultiBucketJob?: boolean | undefined;
-  /** Optional. Logging configuration. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Update object custom context. */
-  updateObjectCustomContext?: UpdateObjectCustomContext | undefined;
-  /** Specifies a list of buckets and their objects to be transformed. */
-  bucketList?: BucketList | undefined;
   /** Optional. If true, the job runs in dry run mode, returning the total object count and, if the object configuration is a prefix list, the bytes found from source. No transformations are performed. */
   dryRun?: boolean | undefined;
   /** Rewrite the object and updates metadata like KMS key. */
   rewriteObject?: RewriteObject | undefined;
   /** Delete objects. */
   deleteObject?: DeleteObject | undefined;
+  /** Changes object hold status. */
+  putObjectHold?: PutObjectHold | undefined;
+  /** Specifies a list of buckets and their objects to be transformed. */
+  bucketList?: BucketList | undefined;
+  /** Output only. Summarizes errors encountered with sample error log entries. */
+  errorSummaries?: ErrorSummaryList | undefined;
   /** Optional. A user-provided description for the job. Maximum length: 1024 bytes when unicode-encoded. */
   description?: string | undefined;
-  /** Output only. Information about the progress of the job. */
-  counters?: Counters | undefined;
+  /** Specifies a project source and filters to identify objects to be transformed. */
+  projectSource?: ProjectSource | undefined;
+  /** Updates object ACLs. */
+  setObjectAcls?: SetObjectAcls | undefined;
+  /** Update object custom context. */
+  updateObjectCustomContext?: UpdateObjectCustomContext | undefined;
+  /** Updates object metadata. Allows updating fixed-key and custom metadata. For example, `Cache-Control`, `Content-Disposition`, `Content-Encoding`, `Content-Language`, `Content-Type`, `Custom-Time`, and `Retention configuration`. */
+  putMetadata?: PutMetadata | undefined;
+  /** Output only. State of the job. */
+  state?: JobStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the job. Format: `projects/{project_id}/locations/global/jobs/{job_id}`. For example: `projects/123456/locations/global/jobs/job01`. `job_id` is unique in a given project. */
   name?: string | undefined;
+  /** Optional. Logging configuration. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Output only. The time that the job was scheduled. */
+  scheduleTime?: string | undefined;
+  /** Output only. The time that the job was completed. */
+  completeTime?: string | undefined;
+  /** Output only. The time that the job was created. */
+  createTime?: string | undefined;
+  /** Output only. Information about the progress of the job. */
+  counters?: Counters | undefined;
 }
 export interface CreateProjectsLocationsJobsRequest extends Job {
-  /** Required. The value for parent. */
-  parent: string;
   /** Required. A unique identifier for the job. `job_id` must be up to 128 characters and must include only characters available in DNS names, as defined by RFC-1123. */
   jobId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID in case you need to retry your request. Requests with same `request_id` are ignored for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID isn't supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The value for parent. */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsLocationsJobsRequest {
-  /** Optional. If set to true, any child bucket operations of the job are deleted. We recommend setting this to `true`. You can't mutate bucket operations directly, so only the `jobs.delete` permission is required to delete a job (and its child bucket operations). */
-  force?: boolean | undefined;
   /** Required. The `name` of the job to delete. Format: `projects/{project_id}/locations/global/jobs/{job_id}`. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID in case you need to retry your request. Requests with same `request_id` are ignored for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID isn't supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set to true, any child bucket operations of the job are deleted. We recommend setting this to `true`. You can't mutate bucket operations directly, so only the `jobs.delete` permission is required to delete a job (and its child bucket operations). */
+  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
@@ -435,10 +435,10 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
@@ -461,56 +461,56 @@ export type BucketOperationStateEnum =
   | "FAILED";
 /** BucketOperation represents a bucket-level breakdown of a Job. */
 export interface BucketOperation {
-  /** The bucket name of the objects to be transformed in the BucketOperation. */
-  bucketName?: string | undefined;
-  /** Rewrite the object and updates metadata like KMS key. */
-  rewriteObject?: RewriteObject | undefined;
-  /** Identifier. The resource name of the BucketOperation. This is defined by the service. Format: `projects/{project_id}/locations/global/jobs/{job_id}/bucketOperations/{bucket_operation}`. */
-  name?: string | undefined;
+  /** Changes object hold status. */
+  putObjectHold?: PutObjectHold | undefined;
   /** Output only. State of the BucketOperation. */
   state?: BucketOperationStateEnum | undefined;
+  /** Rewrite the object and updates metadata like KMS key. */
+  rewriteObject?: RewriteObject | undefined;
+  /** Specifies objects matching a prefix set. */
+  prefixList?: PrefixList | undefined;
+  /** Output only. The time that the BucketOperation was completed. */
+  completeTime?: string | undefined;
+  /** Update object custom context. */
+  updateObjectCustomContext?: UpdateObjectCustomContext | undefined;
+  /** Specifies objects in a manifest file. */
+  manifest?: Manifest | undefined;
+  /** Output only. The time that the BucketOperation was started. */
+  startTime?: string | undefined;
   /** Delete objects. */
   deleteObject?: DeleteObject | undefined;
-  /** Output only. Summarizes errors encountered with sample error log entries. */
-  errorSummaries?: ErrorSummaryList | undefined;
-  /** Output only. The time that the BucketOperation was created. */
-  createTime?: string | undefined;
+  /** The bucket name of the objects to be transformed in the BucketOperation. */
+  bucketName?: string | undefined;
+  /** Output only. Information about the progress of the bucket operation. */
+  counters?: Counters | undefined;
+  /** Identifier. The resource name of the BucketOperation. This is defined by the service. Format: `projects/{project_id}/locations/global/jobs/{job_id}/bucketOperations/{bucket_operation}`. */
+  name?: string | undefined;
   /** Updates object metadata. Allows updating fixed-key and custom metadata and fixed-key metadata i.e. Cache-Control, Content-Disposition, Content-Encoding, Content-Language, Content-Type, Custom-Time. */
   putMetadata?: PutMetadata | undefined;
   /** Specifies objects matching the object filters in a project source. */
   projectSource?: ProjectSource | undefined;
-  /** Specifies objects matching a prefix set. */
-  prefixList?: PrefixList | undefined;
-  /** Specifies objects in a manifest file. */
-  manifest?: Manifest | undefined;
-  /** Update object custom context. */
-  updateObjectCustomContext?: UpdateObjectCustomContext | undefined;
-  /** Output only. The time that the BucketOperation was started. */
-  startTime?: string | undefined;
-  /** Output only. Information about the progress of the bucket operation. */
-  counters?: Counters | undefined;
   /** Updates object ACLs. */
   setObjectAcls?: SetObjectAcls | undefined;
-  /** Changes object hold status. */
-  putObjectHold?: PutObjectHold | undefined;
-  /** Output only. The time that the BucketOperation was completed. */
-  completeTime?: string | undefined;
+  /** Output only. The time that the BucketOperation was created. */
+  createTime?: string | undefined;
+  /** Output only. Summarizes errors encountered with sample error log entries. */
+  errorSummaries?: ErrorSummaryList | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -523,58 +523,58 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsJobsRequest {
   /** Optional. Filters results as defined by https://google.aip.dev/160. */
   filter?: string | undefined;
-  /** Optional. Field to sort by. Supported fields are `name` and `create_time`. */
-  orderBy?: string | undefined;
-  /** Optional. The list page size. The default page size is 100. */
-  pageSize?: number | undefined;
-  /** Required. Format: projects/{project_id}/locations/global. */
-  parent: string;
   /** Optional. The list page token. */
   pageToken?: string | undefined;
+  /** Optional. Field to sort by. Supported fields are `name` and `create_time`. */
+  orderBy?: string | undefined;
+  /** Required. Format: projects/{project_id}/locations/global. */
+  parent: string;
+  /** Optional. The list page size. The default page size is 100. */
+  pageSize?: number | undefined;
 }
 export type JobList = Array<Job>;
 /** Message for response to listing Jobs */
 export interface ListJobsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** A list of storage batch jobs. */
-  jobs?: JobList | undefined;
   /** A token identifying a page of results. */
   nextPageToken?: string | undefined;
+  /** A list of storage batch jobs. */
+  jobs?: JobList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsJobsBucketOperationsRequest {
-  /** Required. Format: `projects/{project_id}/locations/global/jobs/{job_id}`. */
-  parent: string;
-  /** Optional. Field to sort by. Supported fields are `name` and `create_time`. */
-  orderBy?: string | undefined;
-  /** Optional. The list page size. Default page size is 100. */
-  pageSize?: number | undefined;
-  /** Optional. The list page token. */
-  pageToken?: string | undefined;
   /** Optional. Filters results as defined by https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** Optional. The list page size. Default page size is 100. */
+  pageSize?: number | undefined;
+  /** Optional. Field to sort by. Supported fields are `name` and `create_time`. */
+  orderBy?: string | undefined;
+  /** Required. Format: `projects/{project_id}/locations/global/jobs/{job_id}`. */
+  parent: string;
+  /** Optional. The list page token. */
+  pageToken?: string | undefined;
 }
 export type BucketOperationList = Array<BucketOperation>;
 /** Message for response to listing BucketOperations */
 export interface ListBucketOperationsResponse {
+  /** A list of storage batch bucket operations. */
+  bucketOperations?: BucketOperationList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results. */
   nextPageToken?: string | undefined;
-  /** A list of storage batch bucket operations. */
-  bucketOperations?: BucketOperationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -898,23 +898,23 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bucketName: S.optional(S.String),
-          rewriteObject: S.optional(__S(436, __c13, 20)),
-          name: S.optional(S.String),
+          putObjectHold: S.optional(__S(418, __c13, 2)),
           state: S.optional(S.String),
-          deleteObject: S.optional(__S(437, __c13, 21)),
-          errorSummaries: S.optional(__S(427, __c13, 11)),
-          createTime: S.optional(S.String),
-          putMetadata: S.optional(__S(429, __c13, 13)),
-          projectSource: S.optional(__S(423, __c13, 7)),
-          prefixList: S.optional(__S(434, __c13, 18)),
-          manifest: S.optional(__S(435, __c13, 19)),
-          updateObjectCustomContext: S.optional(__S(433, __c13, 17)),
-          startTime: S.optional(S.String),
-          counters: S.optional(__S(438, __c13, 22)),
-          setObjectAcls: S.optional(__S(420, __c13, 4)),
-          putObjectHold: S.optional(__S(416, __c13, 0)),
+          rewriteObject: S.optional(__S(416, __c13, 0)),
+          prefixList: S.optional(__S(419, __c13, 3)),
           completeTime: S.optional(S.String),
+          updateObjectCustomContext: S.optional(__S(435, __c13, 19)),
+          manifest: S.optional(__S(420, __c13, 4)),
+          startTime: S.optional(S.String),
+          deleteObject: S.optional(__S(417, __c13, 1)),
+          bucketName: S.optional(S.String),
+          counters: S.optional(__S(438, __c13, 22)),
+          name: S.optional(S.String),
+          putMetadata: S.optional(__S(437, __c13, 21)),
+          projectSource: S.optional(__S(427, __c13, 11)),
+          setObjectAcls: S.optional(__S(431, __c13, 15)),
+          createTime: S.optional(S.String),
+          errorSummaries: S.optional(__S(424, __c13, 8)),
         }),
       ).annotate({ identifier: "BucketOperation" });
   }
@@ -940,11 +940,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(384, __c12, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -970,10 +970,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -987,9 +987,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(384, __c12, 0)),
-          jobs: S.optional(__S(161, __c5, 1)),
           nextPageToken: S.optional(S.String),
+          jobs: S.optional(__S(161, __c5, 1)),
+          unreachable: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -999,11 +999,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1017,9 +1017,9 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          bucketOperations: S.optional(__S(193, __c6, 1)),
           unreachable: S.optional(__S(384, __c12, 0)),
           nextPageToken: S.optional(S.String),
-          bucketOperations: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "ListBucketOperationsResponse" });
   }
@@ -1029,11 +1029,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1109,9 +1109,9 @@ function __c11(j: number): any {
         S.Extend(
           __S(453, __c14, 5),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             jobId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1134,157 +1134,157 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          storageClass: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RewriteObject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          permanentObjectDeletionEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DeleteObject" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           eventBasedHold: S.optional(S.String),
           temporaryHold: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutObjectHold" });
-    case 1:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          includedObjectPrefixes: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "PrefixList" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          manifestLocation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Manifest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          objectUri: S.optional(S.String),
+          errorDetails: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "ErrorLogEntry" });
+    case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          errorCode: S.optional(S.String),
+          errorLogEntries: S.optional(__S(422, __c13, 6)),
+          errorCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorSummary" });
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          locations: S.optional(__S(384, __c12, 0)),
+          snapshotTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TargetLocations" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          targetLocations: S.optional(__S(425, __c13, 9)),
+          bucketFilters: S.optional(__S(426, __c13, 10)),
+          objectFilters: S.optional(__S(426, __c13, 10)),
+          project: S.optional(S.String),
+          insightsDatasetConfig: S.optional(S.String),
+          snapshotTime: S.optional(S.String),
+          dryRunJobId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSource" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           entity: S.optional(S.String),
           role: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObjectAccessControl" });
-    case 2:
-      return S.Array(__S(417, __c13, 1));
-    case 3:
+    case 13:
+      return S.Array(__S(428, __c13, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           removeEntities: S.optional(__S(384, __c12, 0)),
-          grants: S.optional(__S(418, __c13, 2)),
+          grants: S.optional(__S(429, __c13, 13)),
         }),
       ).annotate({ identifier: "AccessControlsUpdates" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          accessControlsUpdates: S.optional(__S(419, __c13, 3)),
+          accessControlsUpdates: S.optional(__S(430, __c13, 14)),
         }),
       ).annotate({ identifier: "SetObjectAcls" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
-          location: S.optional(S.String),
-          title: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Expr" });
-    case 6:
+      ).annotate({ identifier: "ObjectCustomContextPayload" });
+    case 17:
+      return S.Record(S.String, __S(432, __c13, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          snapshotTime: S.optional(S.String),
-          locations: S.optional(__S(384, __c12, 0)),
+          updates: S.optional(__S(433, __c13, 17)),
+          keysToClear: S.optional(__S(384, __c12, 0)),
         }),
-      ).annotate({ identifier: "TargetLocations" });
-    case 7:
+      ).annotate({ identifier: "CustomContextUpdates" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          bucketFilters: S.optional(__S(421, __c13, 5)),
-          objectFilters: S.optional(__S(421, __c13, 5)),
-          snapshotTime: S.optional(S.String),
-          dryRunJobId: S.optional(S.String),
-          project: S.optional(S.String),
-          insightsDatasetConfig: S.optional(S.String),
-          targetLocations: S.optional(__S(422, __c13, 6)),
+          customContextUpdates: S.optional(__S(434, __c13, 18)),
+          clearAll: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ProjectSource" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          errorDetails: S.optional(__S(384, __c12, 0)),
-          objectUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorLogEntry" });
-    case 9:
-      return S.Array(__S(424, __c13, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          errorCount: S.optional(S.String),
-          errorLogEntries: S.optional(__S(425, __c13, 9)),
-          errorCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorSummary" });
-    case 11:
-      return S.Array(__S(426, __c13, 10));
-    case 12:
+      ).annotate({ identifier: "UpdateObjectCustomContext" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           retainUntilTime: S.optional(S.String),
           retentionMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObjectRetention" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          customMetadata: S.optional(__S(512, __c16, 0)),
-          contentType: S.optional(S.String),
-          cacheControl: S.optional(S.String),
-          objectRetention: S.optional(__S(428, __c13, 12)),
-          customTime: S.optional(S.String),
-          contentLanguage: S.optional(S.String),
-          contentDisposition: S.optional(S.String),
-          contentEncoding: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PutMetadata" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ObjectCustomContextPayload" });
-    case 15:
-      return S.Record(S.String, __S(430, __c13, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          keysToClear: S.optional(__S(384, __c12, 0)),
-          updates: S.optional(__S(431, __c13, 15)),
-        }),
-      ).annotate({ identifier: "CustomContextUpdates" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          clearAll: S.optional(S.Boolean),
-          customContextUpdates: S.optional(__S(432, __c13, 16)),
-        }),
-      ).annotate({ identifier: "UpdateObjectCustomContext" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          includedObjectPrefixes: S.optional(__S(384, __c12, 0)),
-        }),
-      ).annotate({ identifier: "PrefixList" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          manifestLocation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Manifest" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          storageClass: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RewriteObject" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          permanentObjectDeletionEnabled: S.optional(S.Boolean),
+          cacheControl: S.optional(S.String),
+          contentType: S.optional(S.String),
+          customMetadata: S.optional(__S(512, __c16, 0)),
+          contentDisposition: S.optional(S.String),
+          contentEncoding: S.optional(S.String),
+          objectRetention: S.optional(__S(436, __c13, 20)),
+          customTime: S.optional(S.String),
+          contentLanguage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeleteObject" });
+      ).annotate({ identifier: "PutMetadata" });
     case 22:
       return S.suspend(() =>
         S.Struct({
+          objectCustomContextsDeleted: S.optional(S.String),
           failedObjectCount: S.optional(S.String),
           totalBytesFound: S.optional(S.String),
-          objectCustomContextsCreated: S.optional(S.String),
-          objectCustomContextsUpdated: S.optional(S.String),
-          totalObjectCount: S.optional(S.String),
           totalBytesTransformed: S.optional(S.String),
+          objectCustomContextsCreated: S.optional(S.String),
+          totalObjectCount: S.optional(S.String),
           succeededObjectCount: S.optional(S.String),
-          objectCustomContextsDeleted: S.optional(S.String),
+          objectCustomContextsUpdated: S.optional(S.String),
         }),
       ).annotate({ identifier: "Counters" });
   }
@@ -1292,52 +1292,52 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          logActions: S.optional(__S(448, __c14, 0)),
-          logActionStates: S.optional(__S(448, __c14, 0)),
+          prefixList: S.optional(__S(419, __c13, 3)),
+          manifest: S.optional(__S(420, __c13, 4)),
+          bucket: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LoggingConfig" });
+      ).annotate({ identifier: "Bucket" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          prefixList: S.optional(__S(434, __c13, 18)),
-          bucket: S.optional(S.String),
-          manifest: S.optional(__S(435, __c13, 19)),
+          buckets: S.optional(__S(449, __c14, 1)),
         }),
-      ).annotate({ identifier: "Bucket" });
+      ).annotate({ identifier: "BucketList" });
     case 3:
-      return S.Array(__S(450, __c14, 2));
+      return S.Array(S.String);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.optional(__S(451, __c14, 3)),
+          logActionStates: S.optional(__S(451, __c14, 3)),
+          logActions: S.optional(__S(451, __c14, 3)),
         }),
-      ).annotate({ identifier: "BucketList" });
+      ).annotate({ identifier: "LoggingConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          putObjectHold: S.optional(__S(416, __c13, 0)),
-          state: S.optional(S.String),
-          setObjectAcls: S.optional(__S(420, __c13, 4)),
-          scheduleTime: S.optional(S.String),
-          projectSource: S.optional(__S(423, __c13, 7)),
-          completeTime: S.optional(S.String),
-          errorSummaries: S.optional(__S(427, __c13, 11)),
-          putMetadata: S.optional(__S(429, __c13, 13)),
           isMultiBucketJob: S.optional(S.Boolean),
-          loggingConfig: S.optional(__S(449, __c14, 1)),
-          updateObjectCustomContext: S.optional(__S(433, __c13, 17)),
-          bucketList: S.optional(__S(452, __c14, 4)),
           dryRun: S.optional(S.Boolean),
-          rewriteObject: S.optional(__S(436, __c13, 20)),
-          deleteObject: S.optional(__S(437, __c13, 21)),
+          rewriteObject: S.optional(__S(416, __c13, 0)),
+          deleteObject: S.optional(__S(417, __c13, 1)),
+          putObjectHold: S.optional(__S(418, __c13, 2)),
+          bucketList: S.optional(__S(450, __c14, 2)),
+          errorSummaries: S.optional(__S(424, __c13, 8)),
           description: S.optional(S.String),
-          counters: S.optional(__S(438, __c13, 22)),
+          projectSource: S.optional(__S(427, __c13, 11)),
+          setObjectAcls: S.optional(__S(431, __c13, 15)),
+          updateObjectCustomContext: S.optional(__S(435, __c13, 19)),
+          putMetadata: S.optional(__S(437, __c13, 21)),
+          state: S.optional(S.String),
           name: S.optional(S.String),
+          loggingConfig: S.optional(__S(452, __c14, 4)),
+          scheduleTime: S.optional(S.String),
+          completeTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          counters: S.optional(__S(438, __c13, 22)),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -1349,19 +1349,19 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(480, __c15, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(480, __c15, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(544, __c17, 0)),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(481, __c15, 1)),
           name: S.optional(S.String),
           metadata: S.optional(__S(544, __c17, 0)),
-          error: S.optional(__S(481, __c15, 1)),
-          done: S.optional(S.Boolean),
+          response: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1383,9 +1383,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1434,8 +1434,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(544, __c17, 0)),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
           labels: S.optional(__S(512, __c16, 0)),
           locationId: S.optional(S.String),
         }),
