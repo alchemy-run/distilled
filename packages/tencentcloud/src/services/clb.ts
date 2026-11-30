@@ -242,6 +242,7 @@ export interface ChatCompletionsRequest {
 export interface ChatCompletionsResponse {
   ChatResponseMessage?: string | undefined;
   ErrorInChat?: string | undefined;
+  ChatResponseAudio?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface InternetAccessible {
@@ -6748,6 +6749,7 @@ function __c29(j: number): any {
         S.Struct({
           ChatResponseMessage: S.optional(S.String),
           ErrorInChat: S.optional(S.String),
+          ChatResponseAudio: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChatCompletionsResponse" });

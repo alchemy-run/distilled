@@ -325,6 +325,8 @@ export interface GatewayClusterInfo {
   PublicIp?: string | undefined;
   InstanceCount?: number | undefined;
   GatewayList?: GatewayInfoList | undefined;
+  ManualIsolated?: number | undefined;
+  Available?: number | undefined;
 }
 export type GatewayClusterInfoList = Array<GatewayClusterInfo>;
 export interface GetCustomerGatewayClusterListResponse {
@@ -373,6 +375,8 @@ export interface DeviceBaseInfo {
   Sn?: string | undefined;
   Vendor?: string | undefined;
   AllowedRegions?: StringList | undefined;
+  AllowedClusterIds?: StringList | undefined;
+  AccessClustersSource?: string | undefined;
 }
 export interface DeviceNetInfo {
   Type?: number | undefined;
@@ -582,6 +586,8 @@ export interface GroupInfo {
   UpdateTime?: string | undefined;
   Description?: string | undefined;
   DeviceNum?: number | undefined;
+  AccessClustersConfigured?: number | undefined;
+  AllowedClusterIds?: StringList | undefined;
 }
 export interface GetGroupDetailResponse {
   GroupInfo?: GroupInfo | undefined;
@@ -2418,6 +2424,8 @@ function __c15(j: number): any {
           PublicIp: S.optional(S.String),
           InstanceCount: S.optional(S.Number),
           GatewayList: S.optional(__S(129, __c16, 1)),
+          ManualIsolated: S.optional(S.Number),
+          Available: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GatewayClusterInfo" });
     case 2:
@@ -2555,6 +2563,8 @@ function __c19(j: number): any {
           Sn: S.optional(S.String),
           Vendor: S.optional(S.String),
           AllowedRegions: S.optional(__S(56, __c7, 0)),
+          AllowedClusterIds: S.optional(__S(56, __c7, 0)),
+          AccessClustersSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceBaseInfo" });
   }
@@ -2869,6 +2879,8 @@ function __c34(j: number): any {
           UpdateTime: S.optional(S.String),
           Description: S.optional(S.String),
           DeviceNum: S.optional(S.Number),
+          AccessClustersConfigured: S.optional(S.Number),
+          AllowedClusterIds: S.optional(__S(56, __c7, 0)),
         }),
       ).annotate({ identifier: "GroupInfo" });
   }
