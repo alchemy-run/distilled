@@ -1072,6 +1072,10 @@ export interface SignalScoutConfig {
   max_messages_per_day: number | null;
   /** The message limit this scout's runs apply in any 24 hours: `max_messages_per_day`, or the project default when it is null, capped at the project's ceiling. */
   message_cap: number;
+  /** The project default message limit, which applies while `max_messages_per_day` is null. */
+  message_cap_default: number;
+  /** The highest `max_messages_per_day` this project allows. */
+  message_cap_ceiling: number;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -4738,6 +4742,8 @@ function __c16(j: number): any {
           max_report_actions_per_day: S.Number,
           max_messages_per_day: S.NullOr(S.Number),
           message_cap: S.Number,
+          message_cap_default: S.Number,
+          message_cap_ceiling: S.Number,
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1344, __c42, 0)),
           tool_preset: S.NullOr(S.String),
