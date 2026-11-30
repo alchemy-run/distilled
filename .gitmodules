@@ -648,3 +648,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-x.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/meta-business/specs/spec-mirror-meta-business"]
+	path = packages/meta-business/specs/spec-mirror-meta-business
+	url = https://github.com/distilled-mirror/spec-mirror-meta-business.git
+	ignore = dirty
+	shallow = true
