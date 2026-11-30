@@ -916,7 +916,7 @@ export const createChange: API.OperationMethod<
 }));
 
 export type CreateChangeCIPrError = EntireOpError;
-/** Create or link a CI pull request for a Change, by repo id Ensures a Trail has a CI pull request via the opaque repo id path; behaviour, claim protection, 201 response, and Location match the host-addressed route. */
+/** Create or link a CI pull request for a Change, by repo id Ensures a Trail has a CI pull request via the opaque repo id path; behaviour, claim protection, 201 response, Location and the 422 forge_unsupported refusal match the host-addressed route. */
 export const createChangeCIPr: API.OperationMethod<
   CreateChangeCIPrRequest,
   TrailCIPrResponse,
@@ -952,7 +952,7 @@ export const createTrailBySlug: API.OperationMethod<
 }));
 
 export type CreateTrailCIPrBySlugError = EntireOpError;
-/** Create or link a CI pull request for a Trail Ensures an open GitHub-backed Trail with code changes has a draft pull request, adopting an existing proposal for the branch or creating one as the caller. Concurrent provisioning is claim-protected; every successful response is 201 with the resolved pull request's canonical URL in Location. */
+/** Create or link a CI pull request for a Trail Ensures an open GitHub-backed Trail with code changes has a draft pull request, adopting an existing proposal for the branch or creating one as the caller. Concurrent provisioning is claim-protected; every successful response is 201 with the resolved pull request's canonical URL in Location. A repository whose forge has no CI pull requests answers 422 with code forge_unsupported. */
 export const createTrailCIPrBySlug: API.OperationMethod<
   CreateTrailCIPrBySlugRequest,
   TrailCIPrResponse,
@@ -1170,7 +1170,7 @@ export const updateChange: API.OperationMethod<
 }));
 
 export type UpdateChangeBranchError = EntireOpError;
-/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. */
+/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
 export const updateChangeBranch: API.OperationMethod<
   UpdateChangeBranchRequest,
   TrailUpdateBranchResponse,
