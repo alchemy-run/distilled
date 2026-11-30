@@ -2222,6 +2222,25 @@ export interface VoiceCloneResponse {
   PreviewUrl?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface VoiceDesignRequest {
+  SdkAppId: number;
+  VoiceName: string;
+  Prompt: string;
+  PreviewText: string;
+  Model?: string | undefined;
+  ExtraParams?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface PreviewVoiceItem {
+  VoiceId?: string | undefined;
+  PreviewAudio?: string | undefined;
+}
+export type PreviewVoiceItemList = Array<PreviewVoiceItem>;
+export interface VoiceDesignResponse {
+  PreviewVoices?: PreviewVoiceItemList | undefined;
+  RequestId?: string | undefined;
+}
 export type AsyncTextToSpeechError = TencentCloudOpError;
 export const asyncTextToSpeech: API.OperationMethod<
   AsyncTextToSpeechRequest,
@@ -3886,6 +3905,23 @@ export const voiceClone: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "VoiceClone",
+}));
+
+export type VoiceDesignError = TencentCloudOpError;
+export const voiceDesign: API.OperationMethod<
+  VoiceDesignRequest,
+  VoiceDesignResponse,
+  VoiceDesignError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4096, __c128, 0) as any as S.Schema<VoiceDesignRequest>,
+  output: __S(4099, __c128, 3) as any as S.Schema<VoiceDesignResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "VoiceDesign",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -7313,6 +7349,38 @@ function __c127(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VoiceCloneResponse" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SdkAppId: S.Number,
+          VoiceName: S.String,
+          Prompt: S.String,
+          PreviewText: S.String,
+          Model: S.optional(S.String),
+          ExtraParams: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "VoiceDesign" })),
+      ).annotate({ identifier: "VoiceDesignRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VoiceId: S.optional(S.String),
+          PreviewAudio: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PreviewVoiceItem" });
+    case 2:
+      return S.Array(__S(4097, __c128, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PreviewVoices: S.optional(__S(4098, __c128, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VoiceDesignResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

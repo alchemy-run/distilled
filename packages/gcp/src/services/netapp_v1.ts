@@ -94,7 +94,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
-export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
 export type ActiveDirectoryStateEnum =
   | "STATE_UNSPECIFIED"
@@ -105,52 +104,53 @@ export type ActiveDirectoryStateEnum =
   | "DELETING"
   | "ERROR"
   | "DIAGNOSING";
+export type StringMap = { [key: string]: string | undefined };
 /** ActiveDirectory is the public representation of the active directory config. */
 export interface ActiveDirectory {
-  /** Output only. The state details of the Active Directory. */
-  stateDetails?: string | undefined;
-  /** Required. Comma separated list of DNS server IP addresses for the Active Directory domain. */
-  dns?: string | undefined;
-  /** Identifier. The resource name of the active directory. Format: `projects/{project_number}/locations/{location_id}/activeDirectories/{active_directory_id}`. */
-  name?: string | undefined;
-  /** If enabled, AES encryption will be enabled for SMB communication. */
-  aesEncryption?: boolean | undefined;
-  /** Description of the active directory. */
-  description?: string | undefined;
-  /** Required. Password of the Active Directory domain administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** The Organizational Unit (OU) within the Windows Active Directory the user belongs to. */
-  organizationalUnit?: string | undefined;
-  /** Labels for the active directory. */
-  labels?: StringMap | undefined;
-  /** Output only. Create time of the active directory. */
-  createTime?: string | undefined;
-  /** If enabled, traffic between the SMB server to Domain Controller (DC) will be encrypted. */
-  encryptDcConnections?: boolean | undefined;
-  /** Required. NetBIOSPrefix is used as a prefix for SMB server name. */
-  netBiosPrefix?: string | undefined;
-  /** Optional. Domain users to be given the SeSecurityPrivilege. */
-  securityOperators?: StringList | undefined;
   /** If enabled, will allow access to local users and LDAP users. If access is needed for only LDAP users, it has to be disabled. */
   nfsUsersWithLdap?: boolean | undefined;
+  /** Optional. Domain users to be given the SeSecurityPrivilege. */
+  securityOperators?: StringList | undefined;
   /** The Active Directory site the service will limit Domain Controller discovery too. */
   site?: string | undefined;
-  /** KDC server IP address for the active directory machine. */
-  kdcIp?: string | undefined;
-  /** Required. Name of the Active Directory domain */
-  domain?: string | undefined;
-  /** Specifies whether or not the LDAP traffic needs to be signed. */
-  ldapSigning?: boolean | undefined;
-  /** Optional. Users to be added to the Built-in Backup Operator active directory group. */
-  backupOperators?: StringList | undefined;
-  /** Required. Username of the Active Directory domain administrator. */
-  username?: string | undefined;
+  /** If enabled, traffic between the SMB server to Domain Controller (DC) will be encrypted. */
+  encryptDcConnections?: boolean | undefined;
   /** Output only. The state of the AD. */
   state?: ActiveDirectoryStateEnum | (string & {}) | undefined;
-  /** Optional. Users to be added to the Built-in Admininstrators group. */
-  administrators?: StringList | undefined;
+  /** KDC server IP address for the active directory machine. */
+  kdcIp?: string | undefined;
   /** Name of the active directory machine. This optional parameter is used only while creating kerberos volume */
   kdcHostname?: string | undefined;
+  /** Optional. Users to be added to the Built-in Backup Operator active directory group. */
+  backupOperators?: StringList | undefined;
+  /** Output only. The state details of the Active Directory. */
+  stateDetails?: string | undefined;
+  /** Output only. Create time of the active directory. */
+  createTime?: string | undefined;
+  /** Required. Name of the Active Directory domain */
+  domain?: string | undefined;
+  /** Required. Username of the Active Directory domain administrator. */
+  username?: string | undefined;
+  /** Optional. Users to be added to the Built-in Admininstrators group. */
+  administrators?: StringList | undefined;
+  /** Identifier. The resource name of the active directory. Format: `projects/{project_number}/locations/{location_id}/activeDirectories/{active_directory_id}`. */
+  name?: string | undefined;
+  /** Required. Comma separated list of DNS server IP addresses for the Active Directory domain. */
+  dns?: string | undefined;
+  /** Required. NetBIOSPrefix is used as a prefix for SMB server name. */
+  netBiosPrefix?: string | undefined;
+  /** If enabled, AES encryption will be enabled for SMB communication. */
+  aesEncryption?: boolean | undefined;
+  /** Specifies whether or not the LDAP traffic needs to be signed. */
+  ldapSigning?: boolean | undefined;
+  /** Required. Password of the Active Directory domain administrator. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Labels for the active directory. */
+  labels?: StringMap | undefined;
+  /** Description of the active directory. */
+  description?: string | undefined;
+  /** The Organizational Unit (OU) within the Windows Active Directory the user belongs to. */
+  organizationalUnit?: string | undefined;
 }
 export interface CreateProjectsLocationsActiveDirectoriesRequest extends ActiveDirectory {
   /** Required. Value for parent. */
@@ -171,16 +171,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export type BackupPolicyStateEnum =
   | "STATE_UNSPECIFIED"
@@ -191,26 +191,26 @@ export type BackupPolicyStateEnum =
   | "UPDATING";
 /** Backup Policy. */
 export interface BackupPolicy {
-  /** If enabled, make backups automatically according to the schedules. This will be applied to all volumes that have this policy attached and enforced on volume level. If not specified, default is true. */
-  enabled?: boolean | undefined;
-  /** Number of weekly backups to keep. Note that the sum of daily, weekly and monthly backups should be greater than 1. */
-  weeklyBackupLimit?: number | undefined;
-  /** Output only. The backup policy state. */
-  state?: BackupPolicyStateEnum | (string & {}) | undefined;
-  /** Output only. The total number of volumes assigned by this backup policy. */
-  assignedVolumeCount?: number | undefined;
   /** Identifier. The resource name of the backup policy. Format: `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`. */
   name?: string | undefined;
-  /** Number of monthly backups to keep. Note that the sum of daily, weekly and monthly backups should be greater than 1. */
-  monthlyBackupLimit?: number | undefined;
+  /** Output only. The backup policy state. */
+  state?: BackupPolicyStateEnum | (string & {}) | undefined;
   /** Number of daily backups to keep. Note that the minimum daily backup limit is 2. */
   dailyBackupLimit?: number | undefined;
-  /** Output only. The time when the backup policy was created. */
-  createTime?: string | undefined;
   /** Description of the backup policy. */
   description?: string | undefined;
+  /** Output only. The time when the backup policy was created. */
+  createTime?: string | undefined;
   /** Resource labels to represent user provided metadata. */
   labels?: StringMap | undefined;
+  /** Output only. The total number of volumes assigned by this backup policy. */
+  assignedVolumeCount?: number | undefined;
+  /** Number of weekly backups to keep. Note that the sum of daily, weekly and monthly backups should be greater than 1. */
+  weeklyBackupLimit?: number | undefined;
+  /** If enabled, make backups automatically according to the schedules. This will be applied to all volumes that have this policy attached and enforced on volume level. If not specified, default is true. */
+  enabled?: boolean | undefined;
+  /** Number of monthly backups to keep. Note that the sum of daily, weekly and monthly backups should be greater than 1. */
+  monthlyBackupLimit?: number | undefined;
 }
 export interface CreateProjectsLocationsBackupPoliciesRequest extends BackupPolicy {
   /** Required. The location to create the backup policies of, in the format `projects/{project_id}/locations/{location}` */
@@ -218,25 +218,16 @@ export interface CreateProjectsLocationsBackupPoliciesRequest extends BackupPoli
   /** Required. The ID to use for the backup policy. The ID must be unique within the specified location. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   backupPolicyId?: string | undefined;
 }
-/** Retention policy for backups in the backup vault */
-export interface BackupRetentionPolicy {
-  /** Required. Minimum retention duration in days for backups in the backup vault. */
-  backupMinimumEnforcedRetentionDays?: number | undefined;
-  /** Optional. Indicates if the daily backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
-  dailyBackupImmutable?: boolean | undefined;
-  /** Optional. Indicates if the monthly backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
-  monthlyBackupImmutable?: boolean | undefined;
-  /** Optional. Indicates if the weekly backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
-  weeklyBackupImmutable?: boolean | undefined;
-  /** Optional. Indicates if the manual backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
-  manualBackupImmutable?: boolean | undefined;
-}
 export type BackupVaultEncryptionStateEnum =
   | "ENCRYPTION_STATE_UNSPECIFIED"
   | "ENCRYPTION_STATE_PENDING"
   | "ENCRYPTION_STATE_COMPLETED"
   | "ENCRYPTION_STATE_IN_PROGRESS"
   | "ENCRYPTION_STATE_FAILED";
+export type BackupVaultBackupVaultTypeEnum =
+  | "BACKUP_VAULT_TYPE_UNSPECIFIED"
+  | "IN_REGION"
+  | "CROSS_REGION";
 export type BackupVaultStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -244,40 +235,49 @@ export type BackupVaultStateEnum =
   | "DELETING"
   | "ERROR"
   | "UPDATING";
-export type BackupVaultBackupVaultTypeEnum =
-  | "BACKUP_VAULT_TYPE_UNSPECIFIED"
-  | "IN_REGION"
-  | "CROSS_REGION";
+/** Retention policy for backups in the backup vault */
+export interface BackupRetentionPolicy {
+  /** Optional. Indicates if the monthly backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
+  monthlyBackupImmutable?: boolean | undefined;
+  /** Optional. Indicates if the weekly backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
+  weeklyBackupImmutable?: boolean | undefined;
+  /** Required. Minimum retention duration in days for backups in the backup vault. */
+  backupMinimumEnforcedRetentionDays?: number | undefined;
+  /** Optional. Indicates if the manual backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
+  manualBackupImmutable?: boolean | undefined;
+  /** Optional. Indicates if the daily backups are immutable. At least one of daily_backup_immutable, weekly_backup_immutable, monthly_backup_immutable and manual_backup_immutable must be true. */
+  dailyBackupImmutable?: boolean | undefined;
+}
 /** A NetApp BackupVault. */
 export interface BackupVault {
+  /** Optional. Region in which the backup vault is created. Format: `projects/{project_id}/locations/{location}` */
+  sourceRegion?: string | undefined;
+  /** Optional. Region where the backups are stored. Format: `projects/{project_id}/locations/{location}` */
+  backupRegion?: string | undefined;
   /** Identifier. The resource name of the backup vault. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`. */
   name?: string | undefined;
   /** Description of the backup vault. */
   description?: string | undefined;
-  /** Optional. Backup retention policy defining the retention of backups. */
-  backupRetentionPolicy?: BackupRetentionPolicy | undefined;
-  /** Output only. Field indicating encryption state of CMEK backups. */
-  encryptionState?: BackupVaultEncryptionStateEnum | (string & {}) | undefined;
-  /** Output only. The crypto key version used to encrypt the backup vault. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}/cryptoKeyVersions/{crypto_key_version}` */
-  backupsCryptoKeyVersion?: string | undefined;
-  /** Optional. Region where the backups are stored. Format: `projects/{project_id}/locations/{location}` */
-  backupRegion?: string | undefined;
+  /** Output only. Name of the Backup vault created in backup region. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}` */
+  destinationBackupVault?: string | undefined;
   /** Output only. Name of the Backup vault created in source region. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}` */
   sourceBackupVault?: string | undefined;
   /** Optional. Specifies the Key Management System (KMS) configuration to be used for backup encryption. Format: `projects/{project}/locations/{location}/kmsConfigs/{kms_config}` */
   kmsConfig?: string | undefined;
-  /** Output only. Create time of the backup vault. */
-  createTime?: string | undefined;
-  /** Output only. Name of the Backup vault created in backup region. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}` */
-  destinationBackupVault?: string | undefined;
-  /** Output only. The backup vault state. */
-  state?: BackupVaultStateEnum | (string & {}) | undefined;
-  /** Optional. Region in which the backup vault is created. Format: `projects/{project_id}/locations/{location}` */
-  sourceRegion?: string | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
+  /** Output only. Field indicating encryption state of CMEK backups. */
+  encryptionState?: BackupVaultEncryptionStateEnum | (string & {}) | undefined;
   /** Optional. Type of backup vault to be created. Default is IN_REGION. */
   backupVaultType?: BackupVaultBackupVaultTypeEnum | (string & {}) | undefined;
+  /** Output only. The backup vault state. */
+  state?: BackupVaultStateEnum | (string & {}) | undefined;
+  /** Output only. Create time of the backup vault. */
+  createTime?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Optional. Backup retention policy defining the retention of backups. */
+  backupRetentionPolicy?: BackupRetentionPolicy | undefined;
+  /** Output only. The crypto key version used to encrypt the backup vault. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}/cryptoKeyVersions/{crypto_key_version}` */
+  backupsCryptoKeyVersion?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsRequest extends BackupVault {
   /** Required. The ID to use for the backupVault. The ID must be unique within the specified location. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
@@ -285,6 +285,7 @@ export interface CreateProjectsLocationsBackupVaultsRequest extends BackupVault 
   /** Required. The location to create the backup vaults, in the format `projects/{project_id}/locations/{location}` */
   parent: string;
 }
+export type BackupBackupTypeEnum = "TYPE_UNSPECIFIED" | "MANUAL" | "SCHEDULED";
 export type BackupStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -295,54 +296,53 @@ export type BackupStateEnum =
   | "UPDATING";
 /** Represents ONTAP source details. */
 export interface OntapSource {
+  /** Optional. The UUID of the ONTAP source snapshot. */
+  snapshotUuid?: string | undefined;
   /** Required. Name of the storage pool. This must be specified for creating backups for ONTAP mode volumes. Format: `projects/{projects_id}/locations/{location}/storagePools/{storage_pool_id}` */
   storagePool?: string | undefined;
   /** Required. The UUID of the ONTAP source volume. */
   volumeUuid?: string | undefined;
-  /** Optional. The UUID of the ONTAP source snapshot. */
-  snapshotUuid?: string | undefined;
 }
-export type BackupBackupTypeEnum = "TYPE_UNSPECIFIED" | "MANUAL" | "SCHEDULED";
 /** A NetApp Backup. */
 export interface Backup {
+  /** Output only. Size of the file system when the backup was created. When creating a new volume from the backup, the volume capacity will have to be at least as big. */
+  volumeUsageBytes?: string | undefined;
+  /** Output only. Type of backup, manually created or created by a backup policy. */
+  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
+  /** Output only. Region in which backup is stored. Format: `projects/{project_id}/locations/{location}` */
+  backupRegion?: string | undefined;
+  /** Output only. Reserved for future use */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The time until which the backup is not deletable. */
+  enforcedRetentionEndTime?: string | undefined;
   /** Output only. The backup state. */
   state?: BackupStateEnum | (string & {}) | undefined;
-  /** Output only. Reserved for future use */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The time when the backup was created. */
-  createTime?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Output only. Region of the volume from which the backup was created. Format: `projects/{project_id}/locations/{location}` */
+  volumeRegion?: string | undefined;
   /** If specified, backup will be created from the given snapshot. If not specified, there will be a new snapshot taken to initiate the backup creation. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}` */
   sourceSnapshot?: string | undefined;
+  /** Output only. The time when the backup was created. */
+  createTime?: string | undefined;
+  /** Identifier. The resource name of the backup. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`. */
+  name?: string | undefined;
   /** A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected. */
   description?: string | undefined;
   /** Optional. Represents source details for ONTAP backups. Either source_volume or ontap_source should be provided. */
   ontapSource?: OntapSource | undefined;
   /** Output only. Reserved for future use */
-  satisfiesPzi?: boolean | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Output only. Size of the file system when the backup was created. When creating a new volume from the backup, the volume capacity will have to be at least as big. */
-  volumeUsageBytes?: string | undefined;
-  /** Output only. The time until which the backup is not deletable. */
-  enforcedRetentionEndTime?: string | undefined;
-  /** The resource name of the volume that this backup belongs to. You must provide either `source_volume` or `ontap_source`. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
-  sourceVolume?: string | undefined;
-  /** Identifier. The resource name of the backup. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`. */
-  name?: string | undefined;
-  /** Output only. Region in which backup is stored. Format: `projects/{project_id}/locations/{location}` */
-  backupRegion?: string | undefined;
-  /** Output only. Type of backup, manually created or created by a backup policy. */
-  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
+  satisfiesPzs?: boolean | undefined;
   /** Output only. Total size of all backups in a chain in bytes = baseline backup size + sum(incremental backup size) */
   chainStorageBytes?: string | undefined;
-  /** Output only. Region of the volume from which the backup was created. Format: `projects/{project_id}/locations/{location}` */
-  volumeRegion?: string | undefined;
+  /** The resource name of the volume that this backup belongs to. You must provide either `source_volume` or `ontap_source`. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
+  sourceVolume?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsBackupsRequest extends Backup {
-  /** Required. The NetApp backupVault to create the backups of, in the format `projects/*\/locations/*\/backupVaults/{backup_vault_id}` */
-  parent: string;
   /** Required. The ID to use for the backup. The ID must be unique within the specified backupVault. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   backupId?: string | undefined;
+  /** Required. The NetApp backupVault to create the backups of, in the format `projects/*\/locations/*\/backupVaults/{backup_vault_id}` */
+  parent: string;
 }
 export type HostGroupOsTypeEnum = "OS_TYPE_UNSPECIFIED" | "LINUX" | "WINDOWS" | "ESXI";
 export type HostGroupTypeEnum = "TYPE_UNSPECIFIED" | "ISCSI_INITIATOR";
@@ -355,22 +355,22 @@ export type HostGroupStateEnum =
   | "DISABLED";
 /** Host group is a collection of hosts that can be used for accessing a Block Volume. */
 export interface HostGroup {
-  /** Identifier. The resource name of the host group. Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. */
-  name?: string | undefined;
   /** Required. The OS type of the host group. It indicates the type of operating system used by all of the hosts in the HostGroup. All hosts in a HostGroup must be of the same OS type. This can be set only when creating a HostGroup. */
   osType?: HostGroupOsTypeEnum | (string & {}) | undefined;
-  /** Optional. Labels of the host group. */
-  labels?: StringMap | undefined;
   /** Required. Type of the host group. */
   type?: HostGroupTypeEnum | (string & {}) | undefined;
-  /** Output only. State of the host group. */
-  state?: HostGroupStateEnum | (string & {}) | undefined;
-  /** Required. The list of hosts associated with the host group. */
-  hosts?: StringList | undefined;
   /** Optional. Description of the host group. */
   description?: string | undefined;
+  /** Output only. State of the host group. */
+  state?: HostGroupStateEnum | (string & {}) | undefined;
+  /** Identifier. The resource name of the host group. Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. */
+  name?: string | undefined;
   /** Output only. Create time of the host group. */
   createTime?: string | undefined;
+  /** Optional. Labels of the host group. */
+  labels?: StringMap | undefined;
+  /** Required. The list of hosts associated with the host group. */
+  hosts?: StringList | undefined;
 }
 export interface CreateProjectsLocationsHostGroupsRequest extends HostGroup {
   /** Required. Parent value for CreateHostGroupRequest */
@@ -393,24 +393,24 @@ export type KmsConfigStateEnum =
   | "MIGRATING";
 /** KmsConfig is the customer-managed encryption key(CMEK) configuration. */
 export interface KmsConfig {
+  /** Output only. State of the KmsConfig. */
+  state?: KmsConfigStateEnum | (string & {}) | undefined;
+  /** Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Identifier. Name of the `KmsConfig`. Format: `projects/{project}/locations/{location}/kmsConfigs/{kms_config}` */
+  name?: string | undefined;
+  /** Output only. State details of the KmsConfig. */
+  stateDetails?: string | undefined;
+  /** Output only. Create time of the KmsConfig. */
+  createTime?: string | undefined;
+  /** Required. Customer-managed crypto key resource full name. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}` */
+  cryptoKeyName?: string | undefined;
+  /** Output only. Instructions to provide the access to the customer provided encryption key. */
+  instructions?: string | undefined;
   /** Output only. The Service account which will have access to the customer provided encryption key. */
   serviceAccount?: string | undefined;
   /** Description of the KmsConfig. */
   description?: string | undefined;
-  /** Output only. State details of the KmsConfig. */
-  stateDetails?: string | undefined;
-  /** Output only. State of the KmsConfig. */
-  state?: KmsConfigStateEnum | (string & {}) | undefined;
-  /** Required. Customer-managed crypto key resource full name. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}` */
-  cryptoKeyName?: string | undefined;
-  /** Output only. Create time of the KmsConfig. */
-  createTime?: string | undefined;
-  /** Identifier. Name of the `KmsConfig`. Format: `projects/{project}/locations/{location}/kmsConfigs/{kms_config}` */
-  name?: string | undefined;
-  /** Output only. Instructions to provide the access to the customer provided encryption key. */
-  instructions?: string | undefined;
-  /** Labels as key value pairs */
-  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsKmsConfigsRequest extends KmsConfig {
   /** Required. Value for parent. */
@@ -419,6 +419,10 @@ export interface CreateProjectsLocationsKmsConfigsRequest extends KmsConfig {
   kmsConfigId?: string | undefined;
 }
 export type StoragePoolModeEnum = "MODE_UNSPECIFIED" | "DEFAULT" | "ONTAP";
+export type StoragePoolScaleTypeEnum =
+  | "SCALE_TYPE_UNSPECIFIED"
+  | "SCALE_TYPE_DEFAULT"
+  | "SCALE_TYPE_SCALEOUT";
 export type StoragePoolStateEnum =
   | "STATE_UNSPECIFIED"
   | "READY"
@@ -429,168 +433,94 @@ export type StoragePoolStateEnum =
   | "DISABLED"
   | "ERROR";
 export type StoragePoolQosTypeEnum = "QOS_TYPE_UNSPECIFIED" | "AUTO" | "MANUAL";
+export type StoragePoolEncryptionTypeEnum =
+  | "ENCRYPTION_TYPE_UNSPECIFIED"
+  | "SERVICE_MANAGED"
+  | "CLOUD_KMS";
+export type StoragePoolTypeEnum = "STORAGE_POOL_TYPE_UNSPECIFIED" | "FILE" | "UNIFIED";
 export type StoragePoolServiceLevelEnum =
   | "SERVICE_LEVEL_UNSPECIFIED"
   | "PREMIUM"
   | "EXTREME"
   | "STANDARD"
   | "FLEX";
-export type StoragePoolTypeEnum = "STORAGE_POOL_TYPE_UNSPECIFIED" | "FILE" | "UNIFIED";
-export type StoragePoolScaleTypeEnum =
-  | "SCALE_TYPE_UNSPECIFIED"
-  | "SCALE_TYPE_DEFAULT"
-  | "SCALE_TYPE_SCALEOUT";
-export type StoragePoolEncryptionTypeEnum =
-  | "ENCRYPTION_TYPE_UNSPECIFIED"
-  | "SERVICE_MANAGED"
-  | "CLOUD_KMS";
 /** StoragePool is a container for volumes with a service level and capacity. Volumes can be created in a pool of sufficient available capacity. StoragePool capacity is what you are billed for. */
 export interface StoragePool {
+  /** Optional. Flag indicating that the hot-tier threshold will be auto-increased by 10% of the hot-tier when it hits 100%. Default is true. The increment will kick in only if the new size after increment is still less than or equal to storage pool size. */
+  enableHotTierAutoResize?: boolean | undefined;
+  /** Required. Capacity in GIB of the pool */
+  capacityGib?: string | undefined;
+  /** Required. VPC Network name. Format: projects/{project}/global/networks/{network} */
+  network?: string | undefined;
   /** Output only. Available throughput of the storage pool (in MiB/s). */
   availableThroughputMibps?: number | undefined;
+  /** Optional. Custom Performance Total IOPS of the pool if not provided, it will be calculated based on the total_throughput_mibps */
+  totalIops?: string | undefined;
   /** Optional. Mode of the storage pool. This field is used to control whether the user can perform ONTAP operations on the storage pool using the GCNV ONTAP Mode APIs. If not specified during creation, it defaults to `DEFAULT`. */
   mode?: StoragePoolModeEnum | (string & {}) | undefined;
   /** Optional. True if using Independent Scaling of capacity and performance (Hyperdisk) By default set to false */
   customPerformanceEnabled?: boolean | undefined;
-  /** Optional. True if the storage pool supports Auto Tiering enabled volumes. Default is false. Auto-tiering can be enabled after storage pool creation but it can't be disabled once enabled. */
-  allowAutoTiering?: boolean | undefined;
-  /** Output only. Total hot tier data rounded down to the nearest GiB used by the storage pool. */
-  hotTierSizeUsedGib?: string | undefined;
-  /** Output only. State of the storage pool */
-  state?: StoragePoolStateEnum | (string & {}) | undefined;
-  /** Optional. This field is not implemented. The values provided in this field are ignored. */
-  psaRange?: string | undefined;
-  /** Output only. Reserved for future use */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Custom Performance Total Throughput of the pool (in MiBps) */
-  totalThroughputMibps?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Optional. QoS (Quality of Service) Type of the storage pool */
-  qosType?: StoragePoolQosTypeEnum | (string & {}) | undefined;
-  /** Output only. Allocated size of all volumes in GIB in the storage pool */
-  volumeCapacityGib?: string | undefined;
-  /** Deprecated. Used to allow SO pool to access AD or DNS server from other regions. */
-  globalAccessAllowed?: boolean | undefined;
-  /** Output only. Reserved for future use */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. Specifies the Active Directory to be used for creating a SMB volume. */
-  activeDirectory?: string | undefined;
-  /** Output only. Create time of the storage pool */
-  createTime?: string | undefined;
-  /** Optional. Specifies the replica zone for regional storagePool. */
-  replicaZone?: string | undefined;
-  /** Required. Service level of the storage pool */
-  serviceLevel?: StoragePoolServiceLevelEnum | (string & {}) | undefined;
-  /** Identifier. Name of the storage pool */
-  name?: string | undefined;
-  /** Optional. Flag indicating that the hot-tier threshold will be auto-increased by 10% of the hot-tier when it hits 100%. Default is true. The increment will kick in only if the new size after increment is still less than or equal to storage pool size. */
-  enableHotTierAutoResize?: boolean | undefined;
-  /** Output only. Total cold tier data rounded down to the nearest GiB used by the storage pool. */
-  coldTierSizeUsedGib?: string | undefined;
-  /** Required. VPC Network name. Format: projects/{project}/global/networks/{network} */
-  network?: string | undefined;
-  /** Optional. Type of the storage pool. This field is used to control whether the pool supports `FILE` based volumes only or `UNIFIED` (both `FILE` and `BLOCK`) volumes. If not specified during creation, it defaults to `FILE`. */
-  type?: StoragePoolTypeEnum | (string & {}) | undefined;
   /** Optional. Specifies the active zone for regional storagePool. */
   zone?: string | undefined;
-  /** Required. Capacity in GIB of the pool */
-  capacityGib?: string | undefined;
-  /** Optional. Custom Performance Total IOPS of the pool if not provided, it will be calculated based on the total_throughput_mibps */
-  totalIops?: string | undefined;
-  /** Output only. State details of the storage pool */
-  stateDetails?: string | undefined;
   /** Optional. The scale type of the storage pool. Defaults to `SCALE_TYPE_DEFAULT` if not specified. */
   scaleType?: StoragePoolScaleTypeEnum | (string & {}) | undefined;
-  /** Optional. Description of the storage pool */
-  description?: string | undefined;
-  /** Optional. Flag indicating if the pool is NFS LDAP enabled or not. */
-  ldapEnabled?: boolean | undefined;
+  /** Output only. Allocated size of all volumes in GIB in the storage pool */
+  volumeCapacityGib?: string | undefined;
+  /** Output only. Total hot tier data rounded down to the nearest GiB used by the storage pool. */
+  hotTierSizeUsedGib?: string | undefined;
+  /** Identifier. Name of the storage pool */
+  name?: string | undefined;
+  /** Output only. State of the storage pool */
+  state?: StoragePoolStateEnum | (string & {}) | undefined;
+  /** Output only. Volume count of the storage pool */
+  volumeCount?: number | undefined;
   /** Optional. Specifies the KMS config to be used for volume encryption. */
   kmsConfig?: string | undefined;
+  /** Optional. QoS (Quality of Service) Type of the storage pool */
+  qosType?: StoragePoolQosTypeEnum | (string & {}) | undefined;
+  /** Output only. Total cold tier data rounded down to the nearest GiB used by the storage pool. */
+  coldTierSizeUsedGib?: string | undefined;
+  /** Output only. Create time of the storage pool */
+  createTime?: string | undefined;
   /** Output only. Specifies the current pool encryption key source. */
   encryptionType?: StoragePoolEncryptionTypeEnum | (string & {}) | undefined;
   /** Optional. Total hot tier capacity for the Storage Pool. It is applicable only to Flex service level. It should be less than the minimum storage pool size and cannot be more than the current storage pool size. It cannot be decreased once set. */
   hotTierSizeGib?: string | undefined;
-  /** Output only. Volume count of the storage pool */
-  volumeCount?: number | undefined;
+  /** Optional. Description of the storage pool */
+  description?: string | undefined;
+  /** Output only. State details of the storage pool */
+  stateDetails?: string | undefined;
+  /** Output only. Reserved for future use */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Flag indicating if the pool is NFS LDAP enabled or not. */
+  ldapEnabled?: boolean | undefined;
+  /** Optional. True if the storage pool supports Auto Tiering enabled volumes. Default is false. Auto-tiering can be enabled after storage pool creation but it can't be disabled once enabled. */
+  allowAutoTiering?: boolean | undefined;
+  /** Optional. Type of the storage pool. This field is used to control whether the pool supports `FILE` based volumes only or `UNIFIED` (both `FILE` and `BLOCK`) volumes. If not specified during creation, it defaults to `FILE`. */
+  type?: StoragePoolTypeEnum | (string & {}) | undefined;
+  /** Deprecated. Used to allow SO pool to access AD or DNS server from other regions. */
+  globalAccessAllowed?: boolean | undefined;
+  /** Optional. This field is not implemented. The values provided in this field are ignored. */
+  psaRange?: string | undefined;
+  /** Required. Service level of the storage pool */
+  serviceLevel?: StoragePoolServiceLevelEnum | (string & {}) | undefined;
+  /** Optional. Custom Performance Total Throughput of the pool (in MiBps) */
+  totalThroughputMibps?: string | undefined;
+  /** Optional. Specifies the Active Directory to be used for creating a SMB volume. */
+  activeDirectory?: string | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. Reserved for future use */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. Specifies the replica zone for regional storagePool. */
+  replicaZone?: string | undefined;
 }
 export interface CreateProjectsLocationsStoragePoolsRequest extends StoragePool {
-  /** Required. Value for parent. */
-  parent: string;
   /** Required. Id of the requesting storage pool. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   storagePoolId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
 }
-export type BlockDeviceOsTypeEnum = "OS_TYPE_UNSPECIFIED" | "LINUX" | "WINDOWS" | "ESXI";
-/** Block device represents the device(s) which are stored in the block volume. */
-export interface BlockDevice {
-  /** Optional. The size of the block device in GiB. Any value provided for the `size_gib` field during volume creation is ignored. The block device's size is system-managed and will be set to match the parent Volume's `capacity_gib`. */
-  sizeGib?: string | undefined;
-  /** Optional. A list of host groups that identify hosts that can mount the block volume. Format: `projects/{project_id}/locations/{location}/hostGroups/{host_group_id}` This field can be updated after the block device is created. */
-  hostGroups?: StringList | undefined;
-  /** Required. Immutable. The OS type of the volume. This field can't be changed after the block device is created. */
-  osType?: BlockDeviceOsTypeEnum | (string & {}) | undefined;
-  /** Optional. User-defined name for the block device, unique within the volume. In case no user input is provided, name will be auto-generated in the backend. The name must meet the following requirements: * Be between 1 and 255 characters long. * Contain only uppercase or lowercase letters (A-Z, a-z), numbers (0-9), and the following special characters: "-", "_", "}", "{", ".". * Spaces are not allowed. */
-  name?: string | undefined;
-  /** Output only. Device identifier of the block volume. This represents `lun_serial_number` for iSCSI volumes. */
-  identifier?: string | undefined;
-}
-export type BlockDeviceList = Array<BlockDevice>;
-export type SimpleExportPolicyRuleSquashModeEnum =
-  | "SQUASH_MODE_UNSPECIFIED"
-  | "NO_ROOT_SQUASH"
-  | "ROOT_SQUASH"
-  | "ALL_SQUASH";
-export type SimpleExportPolicyRuleAccessTypeEnum =
-  | "ACCESS_TYPE_UNSPECIFIED"
-  | "READ_ONLY"
-  | "READ_WRITE"
-  | "READ_NONE";
-/** An export policy rule describing various export options. */
-export interface SimpleExportPolicyRule {
-  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'privacy' kerberos security mode. */
-  kerberos5pReadOnly?: boolean | undefined;
-  /** NFS V3 protocol. */
-  nfsv3?: boolean | undefined;
-  /** Whether Unix root access will be granted. */
-  hasRootAccess?: string | undefined;
-  /** NFS V4 protocol. */
-  nfsv4?: boolean | undefined;
-  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'integrity' kerberos security mode. The 'kerberos5iReadOnly' value be ignored if this is enabled. */
-  kerberos5iReadWrite?: boolean | undefined;
-  /** Optional. An integer representing the anonymous user ID. Range is 0 to `4294967295`. Required when `squash_mode` is `ROOT_SQUASH` or `ALL_SQUASH`. */
-  anonUid?: string | undefined;
-  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'privacy' kerberos security mode. The 'kerberos5pReadOnly' value be ignored if this is enabled. */
-  kerberos5pReadWrite?: boolean | undefined;
-  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'authentication' kerberos security mode. The 'kerberos5ReadOnly' value be ignored if this is enabled. */
-  kerberos5ReadWrite?: boolean | undefined;
-  /** Optional. Defines how user identity squashing is applied for this export rule. This field is the preferred way to configure squashing behavior and takes precedence over `has_root_access` if both are provided. */
-  squashMode?: SimpleExportPolicyRuleSquashModeEnum | (string & {}) | undefined;
-  /** Access type (ReadWrite, ReadOnly, None) */
-  accessType?: SimpleExportPolicyRuleAccessTypeEnum | (string & {}) | undefined;
-  /** Comma separated list of allowed clients IP addresses */
-  allowedClients?: string | undefined;
-  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'integrity' kerberos security mode. */
-  kerberos5iReadOnly?: boolean | undefined;
-  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'authentication' kerberos security mode. */
-  kerberos5ReadOnly?: boolean | undefined;
-}
-export type SimpleExportPolicyRuleList = Array<SimpleExportPolicyRule>;
-/** Defines the export policy for the volume. */
-export interface ExportPolicy {
-  /** Required. List of export policy rules */
-  rules?: SimpleExportPolicyRuleList | undefined;
-}
-export type VolumeRestrictedActionsItemEnum = "RESTRICTED_ACTION_UNSPECIFIED" | "DELETE";
-export type VolumeRestrictedActionsItemEnumList = Array<
-  VolumeRestrictedActionsItemEnum | (string & {})
->;
-export type VolumeServiceLevelEnum =
-  | "SERVICE_LEVEL_UNSPECIFIED"
-  | "PREMIUM"
-  | "EXTREME"
-  | "STANDARD"
-  | "FLEX";
 export type MountOptionProtocolEnum =
   | "PROTOCOLS_UNSPECIFIED"
   | "NFSV3"
@@ -600,101 +530,18 @@ export type MountOptionProtocolEnum =
   | "NVME";
 /** View only mount options for a volume. */
 export interface MountOption {
-  /** Protocol to mount with. */
-  protocol?: MountOptionProtocolEnum | (string & {}) | undefined;
-  /** Export string */
-  export?: string | undefined;
   /** Full export string */
   exportFull?: string | undefined;
-  /** Output only. IP Address. */
-  ipAddress?: string | undefined;
   /** Instructions for mounting */
   instructions?: string | undefined;
+  /** Export string */
+  export?: string | undefined;
+  /** Output only. IP Address. */
+  ipAddress?: string | undefined;
+  /** Protocol to mount with. */
+  protocol?: MountOptionProtocolEnum | (string & {}) | undefined;
 }
 export type MountOptionList = Array<MountOption>;
-/** Configuration for a Large Capacity Volume. A Large Capacity Volume supports sizes ranging from 4.8 TiB to 20 PiB; it is composed of multiple internal constituents, and must be created in a large capacity pool. */
-export interface LargeCapacityConfig {
-  /** Optional. The number of internal constituents (e.g., FlexVols) for this large volume. The minimum number of constituents is 2. */
-  constituentCount?: number | undefined;
-}
-export type TieringPolicyTierActionEnum = "TIER_ACTION_UNSPECIFIED" | "ENABLED" | "PAUSED";
-/** Defines tiering policy for the volume. */
-export interface TieringPolicy {
-  /** Optional. Flag indicating if the volume has tiering policy enable/pause. Default is PAUSED. */
-  tierAction?: TieringPolicyTierActionEnum | (string & {}) | undefined;
-  /** Optional. Flag indicating that the hot tier bypass mode is enabled. Default is false. This is only applicable to Flex service level. */
-  hotTierBypassModeEnabled?: boolean | undefined;
-  /** Optional. Time in days to mark the volume's data block as cold and make it eligible for tiering, can be range from 2-183. Default is 31. */
-  coolingThresholdDays?: number | undefined;
-}
-/** The RestoreParameters if volume is created from a snapshot or backup. */
-export interface RestoreParameters {
-  /** Full name of the snapshot resource. Format: projects/{project}/locations/{location}/volumes/{volume}/snapshots/{snapshot} */
-  sourceSnapshot?: string | undefined;
-  /** Full name of the backup resource. Format for standard backup: projects/{project}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}. Format for BackupDR backup: projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}/backups/{backup} */
-  sourceBackup?: string | undefined;
-}
-export type VolumeEncryptionTypeEnum =
-  | "ENCRYPTION_TYPE_UNSPECIFIED"
-  | "SERVICE_MANAGED"
-  | "CLOUD_KMS";
-/** Pre-populate cache volume with data from the origin volume. */
-export interface CachePrePopulate {
-  /** Optional. List of directory-paths to be pre-populated for the FlexCache volume. */
-  pathList?: StringList | undefined;
-  /** Optional. Flag indicating whether the directories listed with the `path_list` need to be recursively pre-populated. */
-  recursion?: boolean | undefined;
-  /** Optional. List of directory-paths to be excluded for pre-population for the FlexCache volume. */
-  excludePathList?: StringList | undefined;
-}
-export type CacheConfigCachePrePopulateStateEnum =
-  | "CACHE_PRE_POPULATE_STATE_UNSPECIFIED"
-  | "NOT_NEEDED"
-  | "IN_PROGRESS"
-  | "COMPLETE"
-  | "ERROR";
-/** Configuration of the cache volume. */
-export interface CacheConfig {
-  /** Optional. Pre-populate cache volume with data from the origin volume. */
-  cachePrePopulate?: CachePrePopulate | undefined;
-  /** Optional. Flag indicating whether writeback is enabled for the FlexCache volume. */
-  writebackEnabled?: boolean | undefined;
-  /** Optional. Flag indicating whether a CIFS change notification is enabled for the FlexCache volume. */
-  cifsChangeNotifyEnabled?: boolean | undefined;
-  /** Output only. State of the prepopulation job indicating how the prepopulation is progressing. */
-  cachePrePopulateState?: CacheConfigCachePrePopulateStateEnum | (string & {}) | undefined;
-}
-export type CacheParametersCacheStateEnum =
-  | "CACHE_STATE_UNSPECIFIED"
-  | "PENDING_CLUSTER_PEERING"
-  | "PENDING_SVM_PEERING"
-  | "PEERED"
-  | "ERROR";
-/** Cache Parameters for the volume. */
-export interface CacheParameters {
-  /** Required. Name of the origin volume for the cache volume. */
-  peerVolumeName?: string | undefined;
-  /** Output only. Detailed description of the current cache state. */
-  stateDetails?: string | undefined;
-  /** Required. Name of the origin volume's ONTAP cluster. */
-  peerClusterName?: string | undefined;
-  /** Optional. Configuration of the cache volume. */
-  cacheConfig?: CacheConfig | undefined;
-  /** Required. List of IC LIF addresses of the origin volume's ONTAP cluster. */
-  peerIpAddresses?: StringList | undefined;
-  /** Output only. State of the cache volume indicating the peering status. */
-  cacheState?: CacheParametersCacheStateEnum | (string & {}) | undefined;
-  /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
-  command?: string | undefined;
-  /** Required. Name of the origin volume's SVM. */
-  peerSvmName?: string | undefined;
-  /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Expiration time for the peering command to be executed on user's ONTAP. */
-  peeringCommandExpiryTime?: string | undefined;
-  /** Optional. Indicates whether the cache volume has global file lock enabled. */
-  enableGlobalFileLock?: boolean | undefined;
-}
 export type HybridReplicationParametersReplicationScheduleEnum =
   | "HYBRID_REPLICATION_SCHEDULE_UNSPECIFIED"
   | "EVERY_10_MINUTES"
@@ -708,18 +555,16 @@ export type HybridReplicationParametersHybridReplicationTypeEnum =
   | "REVERSE_ONPREM_REPLICATION";
 /** The Hybrid Replication parameters for the volume. */
 export interface HybridReplicationParameters {
-  /** Required. Name of the user's local source volume to be peered with the destination volume. */
-  peerVolumeName?: string | undefined;
+  /** Required. Desired name for the replication of this volume. */
+  replication?: string | undefined;
+  /** Required. List of node ip addresses to be peered with. */
+  peerIpAddresses?: StringList | undefined;
   /** Optional. Name of source cluster location associated with the Hybrid replication. This is a free-form field for the display purpose only. */
   clusterLocation?: string | undefined;
-  /** Optional. Labels to be added to the replication as the key value pairs. */
-  labels?: StringMap | undefined;
   /** Required. Name of the user's local source vserver svm to be peered with the destination vserver svm. */
   peerSvmName?: string | undefined;
   /** Optional. Description of the replication. */
   description?: string | undefined;
-  /** Required. Desired name for the replication of this volume. */
-  replication?: string | undefined;
   /** Optional. Replication Schedule for the replication created. */
   replicationSchedule?:
     | HybridReplicationParametersReplicationScheduleEnum
@@ -730,37 +575,89 @@ export interface HybridReplicationParameters {
     | HybridReplicationParametersHybridReplicationTypeEnum
     | (string & {})
     | undefined;
-  /** Required. Name of the user's local source cluster to be peered with the destination cluster. */
-  peerClusterName?: string | undefined;
-  /** Required. List of node ip addresses to be peered with. */
-  peerIpAddresses?: StringList | undefined;
+  /** Optional. Labels to be added to the replication as the key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. Constituent volume count for large volume. */
   largeVolumeConstituentCount?: number | undefined;
+  /** Required. Name of the user's local source cluster to be peered with the destination cluster. */
+  peerClusterName?: string | undefined;
+  /** Required. Name of the user's local source volume to be peered with the destination volume. */
+  peerVolumeName?: string | undefined;
 }
-export type VolumeSmbSettingsItemEnum =
-  | "SMB_SETTINGS_UNSPECIFIED"
-  | "ENCRYPT_DATA"
-  | "BROWSABLE"
-  | "CHANGE_NOTIFY"
-  | "NON_BROWSABLE"
-  | "OPLOCKS"
-  | "SHOW_SNAPSHOT"
-  | "SHOW_PREVIOUS_VERSIONS"
-  | "ACCESS_BASED_ENUMERATION"
-  | "CONTINUOUSLY_AVAILABLE";
-export type VolumeSmbSettingsItemEnumList = Array<VolumeSmbSettingsItemEnum | (string & {})>;
-/** BackupConfig contains backup related config on a volume. */
-export interface BackupConfig {
-  /** Output only. Total size of all backups in a chain in bytes = baseline backup size + sum(incremental backup size). */
-  backupChainBytes?: string | undefined;
-  /** Optional. Name of backup vault. Format: projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id} */
-  backupVault?: string | undefined;
-  /** Optional. When specified, schedule backups will be created based on the policy configuration. */
-  backupPolicies?: StringList | undefined;
-  /** Optional. When set to true, scheduled backup is enabled on the volume. This field should be nil when there's no backup policy attached. */
-  scheduledBackupEnabled?: boolean | undefined;
+/** Make a snapshot once a month e.g. at 2nd 04:00, 7th 05:20, 24th 23:50 */
+export interface MonthlySchedule {
+  /** Set the day or days of the month to make a snapshot (1-31). Accepts a comma separated number of days. Defaults to '1'. */
+  daysOfMonth?: string | undefined;
+  /** The maximum number of Snapshots to keep for the hourly schedule */
+  snapshotsToKeep?: number | undefined;
+  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
+  hour?: number | undefined;
+  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
+  minute?: number | undefined;
 }
-export type VolumeSecurityStyleEnum = "SECURITY_STYLE_UNSPECIFIED" | "NTFS" | "UNIX";
+/** Make a snapshot every hour e.g. at 04:00, 05:00, 06:00. */
+export interface HourlySchedule {
+  /** The maximum number of Snapshots to keep for the hourly schedule */
+  snapshotsToKeep?: number | undefined;
+  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
+  minute?: number | undefined;
+}
+/** Make a snapshot every week e.g. at Monday 04:00, Wednesday 05:20, Sunday 23:50 */
+export interface WeeklySchedule {
+  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
+  hour?: number | undefined;
+  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
+  minute?: number | undefined;
+  /** Set the day or days of the week to make a snapshot. Accepts a comma separated days of the week. Defaults to 'Sunday'. */
+  day?: string | undefined;
+  /** The maximum number of Snapshots to keep for the hourly schedule */
+  snapshotsToKeep?: number | undefined;
+}
+/** Make a snapshot every day e.g. at 04:00, 05:20, 23:50 */
+export interface DailySchedule {
+  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
+  minute?: number | undefined;
+  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
+  hour?: number | undefined;
+  /** The maximum number of Snapshots to keep for the hourly schedule */
+  snapshotsToKeep?: number | undefined;
+}
+/** Snapshot Policy for a volume. */
+export interface SnapshotPolicy {
+  /** Monthly schedule policy. */
+  monthlySchedule?: MonthlySchedule | undefined;
+  /** If enabled, make snapshots automatically according to the schedules. Default is false. */
+  enabled?: boolean | undefined;
+  /** Hourly schedule policy. */
+  hourlySchedule?: HourlySchedule | undefined;
+  /** Weekly schedule policy. */
+  weeklySchedule?: WeeklySchedule | undefined;
+  /** Daily schedule policy. */
+  dailySchedule?: DailySchedule | undefined;
+}
+export type CloneDetailsSplitStateEnum =
+  | "SPLIT_STATE_UNSPECIFIED"
+  | "SPLIT_STATE_NOT_SPLITTING"
+  | "SPLIT_STATE_IN_PROGRESS"
+  | "SPLIT_STATE_FAILED";
+/** Details about a clone volume. */
+export interface CloneDetails {
+  /** Output only. Specifies the full resource name of the source snapshot from which this volume was cloned. Format: projects/{project}/locations/{location}/volumes/{volume}/snapshots/{snapshot} */
+  sourceSnapshot?: string | undefined;
+  /** Output only. Full name of the source volume resource. Format: projects/{project}/locations/{location}/volumes/{volume} */
+  sourceVolume?: string | undefined;
+  /** Output only. The current state of the clone split operation. */
+  splitState?: CloneDetailsSplitStateEnum | (string & {}) | undefined;
+  /** Output only. Shared space in GiB. Determined at volume creation time based on size of source snapshot. */
+  sharedSpaceGib?: string | undefined;
+}
+/** The RestoreParameters if volume is created from a snapshot or backup. */
+export interface RestoreParameters {
+  /** Full name of the backup resource. Format for standard backup: projects/{project}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}. Format for BackupDR backup: projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}/backups/{backup} */
+  sourceBackup?: string | undefined;
+  /** Full name of the snapshot resource. Format: projects/{project}/locations/{location}/volumes/{volume}/snapshots/{snapshot} */
+  sourceSnapshot?: string | undefined;
+}
 export type VolumeProtocolsItemEnum =
   | "PROTOCOLS_UNSPECIFIED"
   | "NFSV3"
@@ -769,21 +666,35 @@ export type VolumeProtocolsItemEnum =
   | "ISCSI"
   | "NVME";
 export type VolumeProtocolsItemEnumList = Array<VolumeProtocolsItemEnum | (string & {})>;
-export type CloneDetailsSplitStateEnum =
-  | "SPLIT_STATE_UNSPECIFIED"
-  | "SPLIT_STATE_NOT_SPLITTING"
-  | "SPLIT_STATE_IN_PROGRESS"
-  | "SPLIT_STATE_FAILED";
-/** Details about a clone volume. */
-export interface CloneDetails {
-  /** Output only. The current state of the clone split operation. */
-  splitState?: CloneDetailsSplitStateEnum | (string & {}) | undefined;
-  /** Output only. Specifies the full resource name of the source snapshot from which this volume was cloned. Format: projects/{project}/locations/{location}/volumes/{volume}/snapshots/{snapshot} */
-  sourceSnapshot?: string | undefined;
-  /** Output only. Full name of the source volume resource. Format: projects/{project}/locations/{location}/volumes/{volume} */
-  sourceVolume?: string | undefined;
-  /** Output only. Shared space in GiB. Determined at volume creation time based on size of source snapshot. */
-  sharedSpaceGib?: string | undefined;
+/** Configuration for a Large Capacity Volume. A Large Capacity Volume supports sizes ranging from 4.8 TiB to 20 PiB; it is composed of multiple internal constituents, and must be created in a large capacity pool. */
+export interface LargeCapacityConfig {
+  /** Optional. The number of internal constituents (e.g., FlexVols) for this large volume. The minimum number of constituents is 2. */
+  constituentCount?: number | undefined;
+}
+export type TieringPolicyTierActionEnum = "TIER_ACTION_UNSPECIFIED" | "ENABLED" | "PAUSED";
+/** Defines tiering policy for the volume. */
+export interface TieringPolicy {
+  /** Optional. Flag indicating that the hot tier bypass mode is enabled. Default is false. This is only applicable to Flex service level. */
+  hotTierBypassModeEnabled?: boolean | undefined;
+  /** Optional. Flag indicating if the volume has tiering policy enable/pause. Default is PAUSED. */
+  tierAction?: TieringPolicyTierActionEnum | (string & {}) | undefined;
+  /** Optional. Time in days to mark the volume's data block as cold and make it eligible for tiering, can be range from 2-183. Default is 31. */
+  coolingThresholdDays?: number | undefined;
+}
+export type VolumeRestrictedActionsItemEnum = "RESTRICTED_ACTION_UNSPECIFIED" | "DELETE";
+export type VolumeRestrictedActionsItemEnumList = Array<
+  VolumeRestrictedActionsItemEnum | (string & {})
+>;
+/** BackupConfig contains backup related config on a volume. */
+export interface BackupConfig {
+  /** Optional. When specified, schedule backups will be created based on the policy configuration. */
+  backupPolicies?: StringList | undefined;
+  /** Optional. Name of backup vault. Format: projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id} */
+  backupVault?: string | undefined;
+  /** Optional. When set to true, scheduled backup is enabled on the volume. This field should be nil when there's no backup policy attached. */
+  scheduledBackupEnabled?: boolean | undefined;
+  /** Output only. Total size of all backups in a chain in bytes = baseline backup size + sum(incremental backup size). */
+  backupChainBytes?: string | undefined;
 }
 export type VolumeStateEnum =
   | "STATE_UNSPECIFIED"
@@ -796,154 +707,249 @@ export type VolumeStateEnum =
   | "ERROR"
   | "PREPARING"
   | "READ_ONLY";
-/** Make a snapshot every day e.g. at 04:00, 05:20, 23:50 */
-export interface DailySchedule {
-  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
-  hour?: number | undefined;
-  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
-  minute?: number | undefined;
-  /** The maximum number of Snapshots to keep for the hourly schedule */
-  snapshotsToKeep?: number | undefined;
+export type VolumeSecurityStyleEnum = "SECURITY_STYLE_UNSPECIFIED" | "NTFS" | "UNIX";
+export type VolumeSmbSettingsItemEnum =
+  | "SMB_SETTINGS_UNSPECIFIED"
+  | "ENCRYPT_DATA"
+  | "BROWSABLE"
+  | "CHANGE_NOTIFY"
+  | "NON_BROWSABLE"
+  | "OPLOCKS"
+  | "SHOW_SNAPSHOT"
+  | "SHOW_PREVIOUS_VERSIONS"
+  | "ACCESS_BASED_ENUMERATION"
+  | "CONTINUOUSLY_AVAILABLE";
+export type VolumeSmbSettingsItemEnumList = Array<VolumeSmbSettingsItemEnum | (string & {})>;
+export type SimpleExportPolicyRuleAccessTypeEnum =
+  | "ACCESS_TYPE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | "READ_NONE";
+export type SimpleExportPolicyRuleSquashModeEnum =
+  | "SQUASH_MODE_UNSPECIFIED"
+  | "NO_ROOT_SQUASH"
+  | "ROOT_SQUASH"
+  | "ALL_SQUASH";
+/** An export policy rule describing various export options. */
+export interface SimpleExportPolicyRule {
+  /** Whether Unix root access will be granted. */
+  hasRootAccess?: string | undefined;
+  /** Optional. An integer representing the anonymous user ID. Range is 0 to `4294967295`. Required when `squash_mode` is `ROOT_SQUASH` or `ALL_SQUASH`. */
+  anonUid?: string | undefined;
+  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'authentication' kerberos security mode. */
+  kerberos5ReadOnly?: boolean | undefined;
+  /** NFS V3 protocol. */
+  nfsv3?: boolean | undefined;
+  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'integrity' kerberos security mode. */
+  kerberos5iReadOnly?: boolean | undefined;
+  /** Access type (ReadWrite, ReadOnly, None) */
+  accessType?: SimpleExportPolicyRuleAccessTypeEnum | (string & {}) | undefined;
+  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'privacy' kerberos security mode. The 'kerberos5pReadOnly' value be ignored if this is enabled. */
+  kerberos5pReadWrite?: boolean | undefined;
+  /** If enabled (true) the rule defines a read only access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'privacy' kerberos security mode. */
+  kerberos5pReadOnly?: boolean | undefined;
+  /** NFS V4 protocol. */
+  nfsv4?: boolean | undefined;
+  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'integrity' kerberos security mode. The 'kerberos5iReadOnly' value be ignored if this is enabled. */
+  kerberos5iReadWrite?: boolean | undefined;
+  /** Comma separated list of allowed clients IP addresses */
+  allowedClients?: string | undefined;
+  /** If enabled (true) the rule defines read and write access for clients matching the 'allowedClients' specification. It enables nfs clients to mount using 'authentication' kerberos security mode. The 'kerberos5ReadOnly' value be ignored if this is enabled. */
+  kerberos5ReadWrite?: boolean | undefined;
+  /** Optional. Defines how user identity squashing is applied for this export rule. This field is the preferred way to configure squashing behavior and takes precedence over `has_root_access` if both are provided. */
+  squashMode?: SimpleExportPolicyRuleSquashModeEnum | (string & {}) | undefined;
 }
-/** Make a snapshot every hour e.g. at 04:00, 05:00, 06:00. */
-export interface HourlySchedule {
-  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
-  minute?: number | undefined;
-  /** The maximum number of Snapshots to keep for the hourly schedule */
-  snapshotsToKeep?: number | undefined;
+export type SimpleExportPolicyRuleList = Array<SimpleExportPolicyRule>;
+/** Defines the export policy for the volume. */
+export interface ExportPolicy {
+  /** Required. List of export policy rules */
+  rules?: SimpleExportPolicyRuleList | undefined;
 }
-/** Make a snapshot every week e.g. at Monday 04:00, Wednesday 05:20, Sunday 23:50 */
-export interface WeeklySchedule {
-  /** The maximum number of Snapshots to keep for the hourly schedule */
-  snapshotsToKeep?: number | undefined;
-  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
-  hour?: number | undefined;
-  /** Set the day or days of the week to make a snapshot. Accepts a comma separated days of the week. Defaults to 'Sunday'. */
-  day?: string | undefined;
-  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
-  minute?: number | undefined;
+export type VolumeEncryptionTypeEnum =
+  | "ENCRYPTION_TYPE_UNSPECIFIED"
+  | "SERVICE_MANAGED"
+  | "CLOUD_KMS";
+export type BlockDeviceOsTypeEnum = "OS_TYPE_UNSPECIFIED" | "LINUX" | "WINDOWS" | "ESXI";
+/** Block device represents the device(s) which are stored in the block volume. */
+export interface BlockDevice {
+  /** Output only. Device identifier of the block volume. This represents `lun_serial_number` for iSCSI volumes. */
+  identifier?: string | undefined;
+  /** Optional. The size of the block device in GiB. Any value provided for the `size_gib` field during volume creation is ignored. The block device's size is system-managed and will be set to match the parent Volume's `capacity_gib`. */
+  sizeGib?: string | undefined;
+  /** Optional. A list of host groups that identify hosts that can mount the block volume. Format: `projects/{project_id}/locations/{location}/hostGroups/{host_group_id}` This field can be updated after the block device is created. */
+  hostGroups?: StringList | undefined;
+  /** Optional. User-defined name for the block device, unique within the volume. In case no user input is provided, name will be auto-generated in the backend. The name must meet the following requirements: * Be between 1 and 255 characters long. * Contain only uppercase or lowercase letters (A-Z, a-z), numbers (0-9), and the following special characters: "-", "_", "}", "{", ".". * Spaces are not allowed. */
+  name?: string | undefined;
+  /** Required. Immutable. The OS type of the volume. This field can't be changed after the block device is created. */
+  osType?: BlockDeviceOsTypeEnum | (string & {}) | undefined;
 }
-/** Make a snapshot once a month e.g. at 2nd 04:00, 7th 05:20, 24th 23:50 */
-export interface MonthlySchedule {
-  /** The maximum number of Snapshots to keep for the hourly schedule */
-  snapshotsToKeep?: number | undefined;
-  /** Set the hour to start the snapshot (0-23), defaults to midnight (0). */
-  hour?: number | undefined;
-  /** Set the day or days of the month to make a snapshot (1-31). Accepts a comma separated number of days. Defaults to '1'. */
-  daysOfMonth?: string | undefined;
-  /** Set the minute of the hour to start the snapshot (0-59), defaults to the top of the hour (0). */
-  minute?: number | undefined;
+export type BlockDeviceList = Array<BlockDevice>;
+export type CacheParametersCacheStateEnum =
+  | "CACHE_STATE_UNSPECIFIED"
+  | "PENDING_CLUSTER_PEERING"
+  | "PENDING_SVM_PEERING"
+  | "PEERED"
+  | "ERROR";
+/** Pre-populate cache volume with data from the origin volume. */
+export interface CachePrePopulate {
+  /** Optional. List of directory-paths to be excluded for pre-population for the FlexCache volume. */
+  excludePathList?: StringList | undefined;
+  /** Optional. List of directory-paths to be pre-populated for the FlexCache volume. */
+  pathList?: StringList | undefined;
+  /** Optional. Flag indicating whether the directories listed with the `path_list` need to be recursively pre-populated. */
+  recursion?: boolean | undefined;
 }
-/** Snapshot Policy for a volume. */
-export interface SnapshotPolicy {
-  /** Daily schedule policy. */
-  dailySchedule?: DailySchedule | undefined;
-  /** If enabled, make snapshots automatically according to the schedules. Default is false. */
-  enabled?: boolean | undefined;
-  /** Hourly schedule policy. */
-  hourlySchedule?: HourlySchedule | undefined;
-  /** Weekly schedule policy. */
-  weeklySchedule?: WeeklySchedule | undefined;
-  /** Monthly schedule policy. */
-  monthlySchedule?: MonthlySchedule | undefined;
+export type CacheConfigCachePrePopulateStateEnum =
+  | "CACHE_PRE_POPULATE_STATE_UNSPECIFIED"
+  | "NOT_NEEDED"
+  | "IN_PROGRESS"
+  | "COMPLETE"
+  | "ERROR";
+/** Configuration of the cache volume. */
+export interface CacheConfig {
+  /** Optional. Flag indicating whether a CIFS change notification is enabled for the FlexCache volume. */
+  cifsChangeNotifyEnabled?: boolean | undefined;
+  /** Optional. Pre-populate cache volume with data from the origin volume. */
+  cachePrePopulate?: CachePrePopulate | undefined;
+  /** Optional. Flag indicating whether writeback is enabled for the FlexCache volume. */
+  writebackEnabled?: boolean | undefined;
+  /** Output only. State of the prepopulation job indicating how the prepopulation is progressing. */
+  cachePrePopulateState?: CacheConfigCachePrePopulateStateEnum | (string & {}) | undefined;
 }
+/** Cache Parameters for the volume. */
+export interface CacheParameters {
+  /** Output only. State of the cache volume indicating the peering status. */
+  cacheState?: CacheParametersCacheStateEnum | (string & {}) | undefined;
+  /** Required. List of IC LIF addresses of the origin volume's ONTAP cluster. */
+  peerIpAddresses?: StringList | undefined;
+  /** Output only. Detailed description of the current cache state. */
+  stateDetails?: string | undefined;
+  /** Required. Name of the origin volume for the cache volume. */
+  peerVolumeName?: string | undefined;
+  /** Optional. Expiration time for the peering command to be executed on user's ONTAP. */
+  peeringCommandExpiryTime?: string | undefined;
+  /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
+  command?: string | undefined;
+  /** Optional. Indicates whether the cache volume has global file lock enabled. */
+  enableGlobalFileLock?: boolean | undefined;
+  /** Required. Name of the origin volume's ONTAP cluster. */
+  peerClusterName?: string | undefined;
+  /** Required. Name of the origin volume's SVM. */
+  peerSvmName?: string | undefined;
+  /** Output only. Temporary passphrase generated to accept cluster peering command. */
+  passphrase?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Configuration of the cache volume. */
+  cacheConfig?: CacheConfig | undefined;
+}
+export type VolumeServiceLevelEnum =
+  | "SERVICE_LEVEL_UNSPECIFIED"
+  | "PREMIUM"
+  | "EXTREME"
+  | "STANDARD"
+  | "FLEX";
 /** Volume provides a filesystem that you can mount. */
 export interface Volume {
-  /** Output only. Create time of the volume */
-  createTime?: string | undefined;
-  /** Optional. Block devices for the volume. Currently, only one block device is permitted per Volume. */
-  blockDevices?: BlockDeviceList | undefined;
-  /** Optional. Throughput of the volume (in MiB/s) */
-  throughputMibps?: number | undefined;
-  /** Output only. VPC Network name. Format: projects/{project}/global/networks/{network} */
-  network?: string | undefined;
-  /** Optional. Export policy of the volume */
-  exportPolicy?: ExportPolicy | undefined;
-  /** Optional. List of actions that are restricted on this volume. */
-  restrictedActions?: VolumeRestrictedActionsItemEnumList | undefined;
-  /** Required. StoragePool name of the volume */
-  storagePool?: string | undefined;
-  /** Output only. Specifies the replica zone for regional volume. */
-  replicaZone?: string | undefined;
-  /** Output only. Service level of the volume */
-  serviceLevel?: VolumeServiceLevelEnum | (string & {}) | undefined;
-  /** Output only. Mount options of this volume */
-  mountOptions?: MountOptionList | undefined;
-  /** Optional. Flag indicating if the volume will be a large capacity volume or a regular volume. This field is used for legacy FILE pools. For Unified pools, use the `large_capacity_config` field instead. This field and `large_capacity_config` are mutually exclusive. */
-  largeCapacity?: boolean | undefined;
-  /** Optional. Large capacity config for the volume. Enables and configures large capacity for volumes in Unified pools with File protocols. Not applicable for Block protocols in Unified pools. This field and the legacy `large_capacity` boolean field are mutually exclusive. */
-  largeCapacityConfig?: LargeCapacityConfig | undefined;
   /** Optional. Default unix style permission (e.g. 777) the mount point will be created with. Applicable for NFS protocol types only. */
   unixPermissions?: string | undefined;
-  /** Tiering policy for the volume. */
-  tieringPolicy?: TieringPolicy | undefined;
-  /** Optional. Specifies the source of the volume to be created from. */
-  restoreParameters?: RestoreParameters | undefined;
-  /** Output only. Specified the current volume encryption key source. */
-  encryptionType?: VolumeEncryptionTypeEnum | (string & {}) | undefined;
-  /** Output only. Total hot tier data rounded down to the nearest GiB used by the Volume. This field is only used for flex Service Level */
-  hotTierSizeUsedGib?: string | undefined;
-  /** Optional. Snap_reserve specifies percentage of volume storage reserved for snapshot storage. Default is 0 percent. */
-  snapReserve?: number | undefined;
-  /** Required. Share name of the volume */
-  shareName?: string | undefined;
-  /** Output only. State details of the volume */
-  stateDetails?: string | undefined;
-  /** Optional. Cache parameters for the volume. */
-  cacheParameters?: CacheParameters | undefined;
+  /** Output only. Mount options of this volume */
+  mountOptions?: MountOptionList | undefined;
+  /** Output only. VPC Network name. Format: projects/{project}/global/networks/{network} */
+  network?: string | undefined;
   /** Optional. The Hybrid Replication parameters for the volume. */
   hybridReplicationParameters?: HybridReplicationParameters | undefined;
-  /** Optional. SMB share settings for the volume. */
-  smbSettings?: VolumeSmbSettingsItemEnumList | undefined;
-  /** Output only. Flag indicating if the volume is NFS LDAP enabled or not. */
-  ldapEnabled?: boolean | undefined;
-  /** Output only. Specifies the active zone for regional volume. */
-  zone?: string | undefined;
-  /** Output only. Size of the volume cold tier data rounded down to the nearest GiB. */
-  coldTierSizeGib?: string | undefined;
-  /** Optional. Description of the volume */
-  description?: string | undefined;
-  /** Output only. This field is not implemented. The values provided in this field are ignored. */
-  psaRange?: string | undefined;
-  /** BackupConfig of the volume. */
-  backupConfig?: BackupConfig | undefined;
-  /** Required. Capacity in GIB of the volume */
-  capacityGib?: string | undefined;
-  /** Output only. Indicates whether the volume is part of a replication relationship. */
-  hasReplication?: boolean | undefined;
-  /** Optional. Flag indicating if the volume will have an IP address per node for volumes supporting multiple IP endpoints. Only the volume with large_capacity will be allowed to have multiple endpoints. */
-  multipleEndpoints?: boolean | undefined;
-  /** Identifier. Name of the volume */
-  name?: string | undefined;
-  /** Output only. Specifies the ActiveDirectory name of a SMB volume. */
-  activeDirectory?: string | undefined;
-  /** Optional. Security Style of the Volume */
-  securityStyle?: VolumeSecurityStyleEnum | (string & {}) | undefined;
-  /** Required. Protocols required for the volume */
-  protocols?: VolumeProtocolsItemEnumList | undefined;
-  /** Output only. Specifies the KMS config to be used for volume encryption. */
-  kmsConfig?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Output only. If this volume is a clone, this field contains details about the clone. */
-  cloneDetails?: CloneDetails | undefined;
-  /** Output only. Used capacity in GIB of the volume. This is computed periodically and it does not represent the realtime usage. */
-  usedGib?: string | undefined;
-  /** Output only. State of the volume */
-  state?: VolumeStateEnum | (string & {}) | undefined;
-  /** Optional. Flag indicating if the volume is a kerberos volume or not, export policy rules control kerberos security modes (krb5, krb5i, krb5p). */
-  kerberosEnabled?: boolean | undefined;
   /** Optional. SnapshotPolicy for a volume. */
   snapshotPolicy?: SnapshotPolicy | undefined;
+  /** Output only. If this volume is a clone, this field contains details about the clone. */
+  cloneDetails?: CloneDetails | undefined;
+  /** Optional. Throughput of the volume (in MiB/s) */
+  throughputMibps?: number | undefined;
+  /** Required. Share name of the volume */
+  shareName?: string | undefined;
+  /** Required. Capacity in GIB of the volume */
+  capacityGib?: string | undefined;
+  /** Optional. Specifies the source of the volume to be created from. */
+  restoreParameters?: RestoreParameters | undefined;
+  /** Required. Protocols required for the volume */
+  protocols?: VolumeProtocolsItemEnumList | undefined;
+  /** Output only. Create time of the volume */
+  createTime?: string | undefined;
+  /** Identifier. Name of the volume */
+  name?: string | undefined;
+  /** Optional. Large capacity config for the volume. Enables and configures large capacity for volumes in Unified pools with File protocols. Not applicable for Block protocols in Unified pools. This field and the legacy `large_capacity` boolean field are mutually exclusive. */
+  largeCapacityConfig?: LargeCapacityConfig | undefined;
   /** Optional. Snapshot_directory if enabled (true) the volume will contain a read-only .snapshot directory which provides access to each of the volume's snapshots. */
   snapshotDirectory?: boolean | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Required. StoragePool name of the volume */
+  storagePool?: string | undefined;
+  /** Output only. Specifies the ActiveDirectory name of a SMB volume. */
+  activeDirectory?: string | undefined;
+  /** Output only. Specifies the active zone for regional volume. */
+  zone?: string | undefined;
+  /** Tiering policy for the volume. */
+  tieringPolicy?: TieringPolicy | undefined;
+  /** Output only. This field is not implemented. The values provided in this field are ignored. */
+  psaRange?: string | undefined;
+  /** Output only. State details of the volume */
+  stateDetails?: string | undefined;
+  /** Optional. List of actions that are restricted on this volume. */
+  restrictedActions?: VolumeRestrictedActionsItemEnumList | undefined;
+  /** Output only. Flag indicating if the volume is NFS LDAP enabled or not. */
+  ldapEnabled?: boolean | undefined;
+  /** BackupConfig of the volume. */
+  backupConfig?: BackupConfig | undefined;
+  /** Optional. Description of the volume */
+  description?: string | undefined;
+  /** Output only. State of the volume */
+  state?: VolumeStateEnum | (string & {}) | undefined;
+  /** Output only. Total hot tier data rounded down to the nearest GiB used by the Volume. This field is only used for flex Service Level */
+  hotTierSizeUsedGib?: string | undefined;
+  /** Optional. Flag indicating if the volume will have an IP address per node for volumes supporting multiple IP endpoints. Only the volume with large_capacity will be allowed to have multiple endpoints. */
+  multipleEndpoints?: boolean | undefined;
+  /** Optional. Security Style of the Volume */
+  securityStyle?: VolumeSecurityStyleEnum | (string & {}) | undefined;
+  /** Optional. SMB share settings for the volume. */
+  smbSettings?: VolumeSmbSettingsItemEnumList | undefined;
+  /** Optional. Flag indicating if the volume is a kerberos volume or not, export policy rules control kerberos security modes (krb5, krb5i, krb5p). */
+  kerberosEnabled?: boolean | undefined;
+  /** Output only. Indicates whether the volume is part of a replication relationship. */
+  hasReplication?: boolean | undefined;
+  /** Optional. Export policy of the volume */
+  exportPolicy?: ExportPolicy | undefined;
+  /** Output only. Specified the current volume encryption key source. */
+  encryptionType?: VolumeEncryptionTypeEnum | (string & {}) | undefined;
+  /** Output only. Specifies the replica zone for regional volume. */
+  replicaZone?: string | undefined;
+  /** Optional. Block devices for the volume. Currently, only one block device is permitted per Volume. */
+  blockDevices?: BlockDeviceList | undefined;
+  /** Optional. Cache parameters for the volume. */
+  cacheParameters?: CacheParameters | undefined;
+  /** Output only. Size of the volume cold tier data rounded down to the nearest GiB. */
+  coldTierSizeGib?: string | undefined;
+  /** Output only. Service level of the volume */
+  serviceLevel?: VolumeServiceLevelEnum | (string & {}) | undefined;
+  /** Output only. Specifies the KMS config to be used for volume encryption. */
+  kmsConfig?: string | undefined;
+  /** Output only. Used capacity in GIB of the volume. This is computed periodically and it does not represent the realtime usage. */
+  usedGib?: string | undefined;
+  /** Optional. Flag indicating if the volume will be a large capacity volume or a regular volume. This field is used for legacy FILE pools. For Unified pools, use the `large_capacity_config` field instead. This field and `large_capacity_config` are mutually exclusive. */
+  largeCapacity?: boolean | undefined;
+  /** Optional. Snap_reserve specifies percentage of volume storage reserved for snapshot storage. Default is 0 percent. */
+  snapReserve?: number | undefined;
 }
 export interface CreateProjectsLocationsVolumesRequest extends Volume {
-  /** Required. Id of the requesting volume. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
-  volumeId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Required. Id of the requesting volume. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
+  volumeId?: string | undefined;
 }
+export type QuotaRuleTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "INDIVIDUAL_USER_QUOTA"
+  | "INDIVIDUAL_GROUP_QUOTA"
+  | "DEFAULT_USER_QUOTA"
+  | "DEFAULT_GROUP_QUOTA";
 export type QuotaRuleStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -951,87 +957,55 @@ export type QuotaRuleStateEnum =
   | "DELETING"
   | "READY"
   | "ERROR";
-export type QuotaRuleTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "INDIVIDUAL_USER_QUOTA"
-  | "INDIVIDUAL_GROUP_QUOTA"
-  | "DEFAULT_USER_QUOTA"
-  | "DEFAULT_GROUP_QUOTA";
 /** QuotaRule specifies the maximum disk space a user or group can use within a volume. They can be used for creating default and individual quota rules. */
 export interface QuotaRule {
-  /** Optional. Description of the quota rule */
-  description?: string | undefined;
-  /** Output only. Create time of the quota rule */
-  createTime?: string | undefined;
-  /** Output only. State of the quota rule */
-  state?: QuotaRuleStateEnum | (string & {}) | undefined;
-  /** Optional. The quota rule applies to the specified user or group, identified by a Unix UID/GID, Windows SID, or null for default. */
-  target?: string | undefined;
   /** Optional. Labels of the quota rule */
   labels?: StringMap | undefined;
+  /** Optional. The quota rule applies to the specified user or group, identified by a Unix UID/GID, Windows SID, or null for default. */
+  target?: string | undefined;
   /** Required. The type of quota rule. */
   type?: QuotaRuleTypeEnum | (string & {}) | undefined;
-  /** Required. The maximum allowed disk space in MiB. */
-  diskLimitMib?: number | undefined;
+  /** Output only. Create time of the quota rule */
+  createTime?: string | undefined;
   /** Output only. State details of the quota rule */
   stateDetails?: string | undefined;
   /** Identifier. The resource name of the quota rule. Format: `projects/{project_number}/locations/{location_id}/volumes/volumes/{volume_id}/quotaRules/{quota_rule_id}`. */
   name?: string | undefined;
+  /** Optional. Description of the quota rule */
+  description?: string | undefined;
+  /** Output only. State of the quota rule */
+  state?: QuotaRuleStateEnum | (string & {}) | undefined;
+  /** Required. The maximum allowed disk space in MiB. */
+  diskLimitMib?: number | undefined;
 }
 export interface CreateProjectsLocationsVolumesQuotaRulesRequest extends QuotaRule {
-  /** Required. Parent value for CreateQuotaRuleRequest */
-  parent: string;
   /** Required. ID of the quota rule to create. Must be unique within the parent resource. Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum. */
   quotaRuleId?: string | undefined;
+  /** Required. Parent value for CreateQuotaRuleRequest */
+  parent: string;
 }
-/** HybridPeeringDetails contains details about the hybrid peering. */
-export interface HybridPeeringDetails {
-  /** Output only. Expiration time for the peering command to be executed on user's ONTAP. */
-  commandExpiryTime?: string | undefined;
-  /** Output only. Name of the user's local source vserver svm to be peered with the destination vserver svm. */
-  peerSvmName?: string | undefined;
-  /** Output only. Temporary passphrase generated to accept cluster peering command. */
-  passphrase?: string | Redacted.Redacted<string> | undefined;
-  /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
-  command?: string | undefined;
-  /** Output only. IP address of the subnet. */
-  subnetIp?: string | undefined;
-  /** Output only. Name of the user's local source cluster to be peered with the destination cluster. */
-  peerClusterName?: string | undefined;
-  /** Output only. Name of the user's local source volume to be peered with the destination volume. */
-  peerVolumeName?: string | undefined;
-}
+export type ReplicationMirrorStateEnum =
+  | "MIRROR_STATE_UNSPECIFIED"
+  | "PREPARING"
+  | "MIRRORED"
+  | "STOPPED"
+  | "TRANSFERRING"
+  | "BASELINE_TRANSFERRING"
+  | "ABORTED"
+  | "EXTERNALLY_MANAGED"
+  | "PENDING_PEERING";
 /** DestinationVolumeParameters specify input parameters used for creating destination volume. */
 export interface DestinationVolumeParameters {
-  /** Description for the destination volume. */
-  description?: string | undefined;
   /** Optional. Tiering policy for the volume. */
   tieringPolicy?: TieringPolicy | undefined;
+  /** Description for the destination volume. */
+  description?: string | undefined;
   /** Required. Existing destination StoragePool name. */
   storagePool?: string | undefined;
   /** Destination volume's share name. If not specified, source volume's share name will be used. */
   shareName?: string | undefined;
   /** Desired destination volume resource id. If not specified, source volume's resource id will be used. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
   volumeId?: string | undefined;
-}
-/** TransferStats reports all statistics related to replication transfer. */
-export interface TransferStats {
-  /** Cumulative time taken across all transfers for the replication relationship. */
-  totalTransferDuration?: string | undefined;
-  /** Time when progress was updated last. */
-  updateTime?: string | undefined;
-  /** Cumulative bytes transferred so far for the replication relationship. */
-  transferBytes?: string | undefined;
-  /** Time taken during last transfer. */
-  lastTransferDuration?: string | undefined;
-  /** Last transfer size in bytes. */
-  lastTransferBytes?: string | undefined;
-  /** A message describing the cause of the last transfer failure. */
-  lastTransferError?: string | undefined;
-  /** Lag duration indicates the duration by which Destination region volume content lags behind the primary region volume content. */
-  lagDuration?: string | undefined;
-  /** Time when last transfer completed. */
-  lastTransferEndTime?: string | undefined;
 }
 export type ReplicationHybridReplicationTypeEnum =
   | "HYBRID_REPLICATION_TYPE_UNSPECIFIED"
@@ -1044,7 +1018,23 @@ export interface UserCommands {
   /** Output only. List of commands to be executed by the customer. */
   commands?: StringList | undefined;
 }
-export type ReplicationRoleEnum = "REPLICATION_ROLE_UNSPECIFIED" | "SOURCE" | "DESTINATION";
+/** HybridPeeringDetails contains details about the hybrid peering. */
+export interface HybridPeeringDetails {
+  /** Output only. Expiration time for the peering command to be executed on user's ONTAP. */
+  commandExpiryTime?: string | undefined;
+  /** Output only. Temporary passphrase generated to accept cluster peering command. */
+  passphrase?: string | Redacted.Redacted<string> | undefined;
+  /** Output only. Name of the user's local source vserver svm to be peered with the destination vserver svm. */
+  peerSvmName?: string | undefined;
+  /** Output only. IP address of the subnet. */
+  subnetIp?: string | undefined;
+  /** Output only. Copy-paste-able commands to be used on user's ONTAP to accept peering requests. */
+  command?: string | undefined;
+  /** Output only. Name of the user's local source volume to be peered with the destination volume. */
+  peerVolumeName?: string | undefined;
+  /** Output only. Name of the user's local source cluster to be peered with the destination cluster. */
+  peerClusterName?: string | undefined;
+}
 export type ReplicationStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -1056,65 +1046,75 @@ export type ReplicationStateEnum =
   | "PENDING_SVM_PEERING"
   | "PENDING_REMOTE_RESYNC"
   | "EXTERNALLY_MANAGED_REPLICATION";
+export type ReplicationRoleEnum = "REPLICATION_ROLE_UNSPECIFIED" | "SOURCE" | "DESTINATION";
 export type ReplicationReplicationScheduleEnum =
   | "REPLICATION_SCHEDULE_UNSPECIFIED"
   | "EVERY_10_MINUTES"
   | "HOURLY"
   | "DAILY";
-export type ReplicationMirrorStateEnum =
-  | "MIRROR_STATE_UNSPECIFIED"
-  | "PREPARING"
-  | "MIRRORED"
-  | "STOPPED"
-  | "TRANSFERRING"
-  | "BASELINE_TRANSFERRING"
-  | "ABORTED"
-  | "EXTERNALLY_MANAGED"
-  | "PENDING_PEERING";
+/** TransferStats reports all statistics related to replication transfer. */
+export interface TransferStats {
+  /** A message describing the cause of the last transfer failure. */
+  lastTransferError?: string | undefined;
+  /** Time when progress was updated last. */
+  updateTime?: string | undefined;
+  /** Time when last transfer completed. */
+  lastTransferEndTime?: string | undefined;
+  /** Time taken during last transfer. */
+  lastTransferDuration?: string | undefined;
+  /** Cumulative bytes transferred so far for the replication relationship. */
+  transferBytes?: string | undefined;
+  /** Last transfer size in bytes. */
+  lastTransferBytes?: string | undefined;
+  /** Cumulative time taken across all transfers for the replication relationship. */
+  totalTransferDuration?: string | undefined;
+  /** Lag duration indicates the duration by which Destination region volume content lags behind the primary region volume content. */
+  lagDuration?: string | undefined;
+}
 /** Replication is a nested resource under Volume, that describes a cross-region replication relationship between 2 volumes in different regions. */
 export interface Replication {
-  /** Output only. Hybrid peering details. */
-  hybridPeeringDetails?: HybridPeeringDetails | undefined;
-  /** Required. Input only. Destination volume parameters */
-  destinationVolumeParameters?: DestinationVolumeParameters | undefined;
-  /** Output only. Full name of source volume resource. Example : "projects/{project}/locations/{location}/volumes/{volume_id}" */
-  sourceVolume?: string | undefined;
-  /** Output only. Replication transfer statistics. */
-  transferStats?: TransferStats | undefined;
-  /** Output only. Replication create time. */
-  createTime?: string | undefined;
-  /** Output only. Type of the hybrid replication. */
-  hybridReplicationType?: ReplicationHybridReplicationTypeEnum | (string & {}) | undefined;
-  /** Optional. Location of the user cluster. */
-  clusterLocation?: string | undefined;
-  /** Output only. Copy pastable snapmirror commands to be executed on onprem cluster by the customer. */
-  hybridReplicationUserCommands?: UserCommands | undefined;
   /** A description about this replication relationship. */
   description?: string | undefined;
-  /** Output only. State details of the replication. */
-  stateDetails?: string | undefined;
-  /** Output only. Indicates whether this points to source or destination. */
-  role?: ReplicationRoleEnum | (string & {}) | undefined;
-  /** Output only. Full name of destination volume resource. Example : "projects/{project}/locations/{location}/volumes/{volume_id}" */
-  destinationVolume?: string | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Identifier. The resource name of the Replication. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}`. */
-  name?: string | undefined;
-  /** Output only. Condition of the relationship. Can be one of the following: - true: The replication relationship is healthy. It has not missed the most recent scheduled transfer. - false: The replication relationship is not healthy. It has missed the most recent scheduled transfer. */
-  healthy?: boolean | undefined;
-  /** Output only. State of the replication. */
-  state?: ReplicationStateEnum | (string & {}) | undefined;
-  /** Required. Indicates the schedule for replication. */
-  replicationSchedule?: ReplicationReplicationScheduleEnum | (string & {}) | undefined;
   /** Output only. Indicates the state of mirroring. */
   mirrorState?: ReplicationMirrorStateEnum | (string & {}) | undefined;
+  /** Output only. State details of the replication. */
+  stateDetails?: string | undefined;
+  /** Required. Input only. Destination volume parameters */
+  destinationVolumeParameters?: DestinationVolumeParameters | undefined;
+  /** Output only. Condition of the relationship. Can be one of the following: - true: The replication relationship is healthy. It has not missed the most recent scheduled transfer. - false: The replication relationship is not healthy. It has missed the most recent scheduled transfer. */
+  healthy?: boolean | undefined;
+  /** Output only. Type of the hybrid replication. */
+  hybridReplicationType?: ReplicationHybridReplicationTypeEnum | (string & {}) | undefined;
+  /** Output only. Copy pastable snapmirror commands to be executed on onprem cluster by the customer. */
+  hybridReplicationUserCommands?: UserCommands | undefined;
+  /** Output only. Full name of source volume resource. Example : "projects/{project}/locations/{location}/volumes/{volume_id}" */
+  sourceVolume?: string | undefined;
+  /** Identifier. The resource name of the Replication. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}`. */
+  name?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Output only. Hybrid peering details. */
+  hybridPeeringDetails?: HybridPeeringDetails | undefined;
+  /** Output only. State of the replication. */
+  state?: ReplicationStateEnum | (string & {}) | undefined;
+  /** Output only. Indicates whether this points to source or destination. */
+  role?: ReplicationRoleEnum | (string & {}) | undefined;
+  /** Output only. Replication create time. */
+  createTime?: string | undefined;
+  /** Output only. Full name of destination volume resource. Example : "projects/{project}/locations/{location}/volumes/{volume_id}" */
+  destinationVolume?: string | undefined;
+  /** Required. Indicates the schedule for replication. */
+  replicationSchedule?: ReplicationReplicationScheduleEnum | (string & {}) | undefined;
+  /** Optional. Location of the user cluster. */
+  clusterLocation?: string | undefined;
+  /** Output only. Replication transfer statistics. */
+  transferStats?: TransferStats | undefined;
 }
 export interface CreateProjectsLocationsVolumesReplicationsRequest extends Replication {
-  /** Required. ID of the replication to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
-  replicationId?: string | undefined;
   /** Required. The NetApp volume to create the replications of, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
   parent: string;
+  /** Required. ID of the replication to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
+  replicationId?: string | undefined;
 }
 export type SnapshotStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1126,26 +1126,26 @@ export type SnapshotStateEnum =
   | "ERROR";
 /** Snapshot is a point-in-time version of a Volume's content. */
 export interface Snapshot {
-  /** Output only. Current storage usage for the snapshot in bytes. */
-  usedBytes?: number | undefined;
-  /** Output only. The snapshot state. */
-  state?: SnapshotStateEnum | (string & {}) | undefined;
-  /** Identifier. The resource name of the snapshot. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}`. */
-  name?: string | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
   /** Output only. The time when the snapshot was created. */
   createTime?: string | undefined;
-  /** A description of the snapshot with 2048 characters or less. Requests with longer descriptions will be rejected. */
-  description?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Output only. The snapshot state. */
+  state?: SnapshotStateEnum | (string & {}) | undefined;
+  /** Output only. Current storage usage for the snapshot in bytes. */
+  usedBytes?: number | undefined;
   /** Output only. State details of the storage pool */
   stateDetails?: string | undefined;
+  /** A description of the snapshot with 2048 characters or less. Requests with longer descriptions will be rejected. */
+  description?: string | undefined;
+  /** Identifier. The resource name of the snapshot. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumesSnapshotsRequest extends Snapshot {
-  /** Required. The NetApp volume to create the snapshots of, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
-  parent: string;
   /** Required. ID of the snapshot to create. Must be unique within the parent resource. Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum. */
   snapshotId?: string | undefined;
+  /** Required. The NetApp volume to create the snapshots of, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
+  parent: string;
 }
 export interface DeleteProjectsLocationsActiveDirectoriesRequest {
   /** Required. Name of the active directory. */
@@ -1180,10 +1180,10 @@ export interface DeleteProjectsLocationsStoragePoolsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsVolumesRequest {
-  /** If this field is set as true, CCFE will not block the volume resource deletion even if it has any snapshots resource. (Otherwise, the request will only work if the volume has no snapshots.) */
-  force?: boolean | undefined;
   /** Required. Name of the volume */
   name: string;
+  /** If this field is set as true, CCFE will not block the volume resource deletion even if it has any snapshots resource. (Otherwise, the request will only work if the volume has no snapshots.) */
+  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsVolumesQuotaRulesRequest {
   /** Required. Name of the quota rule. */
@@ -1207,12 +1207,12 @@ export interface EncryptProjectsLocationsKmsConfigsRequest {
 }
 /** EstablishVolumePeeringRequest establishes cluster and svm peerings between the source and destination clusters. */
 export interface EstablishVolumePeeringRequest {
+  /** Optional. List of IPv4 IP addresses to be used for peering. */
+  peerIpAddresses?: StringList | undefined;
   /** Required. Name of the user's local source volume to be peered with the destination volume. */
   peerVolumeName?: string | undefined;
   /** Required. Name of the user's local source cluster to be peered with the destination cluster. */
   peerClusterName?: string | undefined;
-  /** Optional. List of IPv4 IP addresses to be used for peering. */
-  peerIpAddresses?: StringList | undefined;
   /** Required. Name of the user's local source vserver svm to be peered with the destination vserver svm. */
   peerSvmName?: string | undefined;
 }
@@ -1222,14 +1222,14 @@ export interface EstablishPeeringProjectsLocationsVolumesRequest extends Establi
 }
 /** EstablishPeeringRequest establishes cluster and svm peerings between the source and the destination replications. */
 export interface EstablishPeeringRequest {
-  /** Required. Name of the user's local source cluster to be peered with the destination cluster. */
-  peerClusterName?: string | undefined;
   /** Optional. List of IPv4 ip addresses to be used for peering. */
   peerIpAddresses?: StringList | undefined;
-  /** Required. Name of the user's local source volume to be peered with the destination volume. */
-  peerVolumeName?: string | undefined;
   /** Required. Name of the user's local source vserver svm to be peered with the destination vserver svm. */
   peerSvmName?: string | undefined;
+  /** Required. Name of the user's local source cluster to be peered with the destination cluster. */
+  peerClusterName?: string | undefined;
+  /** Required. Name of the user's local source volume to be peered with the destination volume. */
+  peerVolumeName?: string | undefined;
 }
 export interface EstablishPeeringProjectsLocationsVolumesReplicationsRequest extends EstablishPeeringRequest {
   /** Required. The resource name of the replication, in the format of projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}. */
@@ -1284,16 +1284,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsActiveDirectoriesRequest {
   /** Required. Name of the active directory. */
@@ -1354,74 +1354,74 @@ export type SplitStatusSplitStateEnum =
   | "SPLIT_STATE_FAILED";
 /** Message for SplitStatus. */
 export interface SplitStatus {
+  /** Output only. The estimated progress percentage of the split operation (0-100). This is meaningful primarily when split_state is IN_PROGRESS. */
+  progressPercent?: number | undefined;
   /** Output only. The current state of the clone split operation. */
   splitState?: SplitStatusSplitStateEnum | undefined;
   /** Output only. Human-readable details about the current state. Mostly used for displaying error messages during split failure Examples: "Split in progress", "Error: insufficient capacity". */
   stateDetails?: string | undefined;
-  /** Output only. The estimated progress percentage of the split operation (0-100). This is meaningful primarily when split_state is IN_PROGRESS. */
-  progressPercent?: number | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsActiveDirectoriesRequest {
+  /** Hint for how to order the results */
+  orderBy?: string | undefined;
   /** Required. Parent value for ListActiveDirectoriesRequest */
   parent: string;
   /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Filtering results */
-  filter?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Hint for how to order the results */
-  orderBy?: string | undefined;
+  /** Filtering results */
+  filter?: string | undefined;
 }
 export type ActiveDirectoryList = Array<ActiveDirectory>;
 /** ListActiveDirectoriesResponse contains all the active directories requested. */
 export interface ListActiveDirectoriesResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of active directories. */
   activeDirectories?: ActiveDirectoryList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackupPoliciesRequest {
-  /** Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. Parent value for ListBackupPoliciesRequest */
-  parent: string;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Filtering results */
   filter?: string | undefined;
+  /** Required. Parent value for ListBackupPoliciesRequest */
+  parent: string;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Hint for how to order the results */
+  orderBy?: string | undefined;
 }
 export type BackupPolicyList = Array<BackupPolicy>;
 /** ListBackupPoliciesResponse contains all the backup policies requested. */
 export interface ListBackupPoliciesResponse {
-  /** The list of backup policies. */
-  backupPolicies?: BackupPolicyList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of backup policies. */
+  backupPolicies?: BackupPolicyList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -1432,18 +1432,18 @@ export interface ListProjectsLocationsBackupVaultsRequest {
   filter?: string | undefined;
   /** The next_page_token value to use if there are additional results to retrieve for this list request. */
   pageToken?: string | undefined;
-  /** Required. The location for which to retrieve backupVault information, in the format `projects/{project_id}/locations/{location}`. */
-  parent: string;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
+  /** Required. The location for which to retrieve backupVault information, in the format `projects/{project_id}/locations/{location}`. */
+  parent: string;
 }
 export type BackupVaultList = Array<BackupVault>;
 /** ListBackupVaultsResponse is the result of ListBackupVaultsRequest. */
 export interface ListBackupVaultsResponse {
-  /** A list of backupVaults in the project for the specified location. */
-  backupVaults?: BackupVaultList | undefined;
   /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** A list of backupVaults in the project for the specified location. */
+  backupVaults?: BackupVaultList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -1452,12 +1452,12 @@ export interface ListProjectsLocationsBackupVaultsBackupsRequest {
   filter?: string | undefined;
   /** Required. The backupVault for which to retrieve backup information, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`. To retrieve backup information for all locations, use "-" for the `{location}` value. To retrieve backup information for all backupVaults, use "-" for the `{backup_vault_id}` value. To retrieve backup information for a volume, use "-" for the `{backup_vault_id}` value and specify volume full name with the filter. */
   parent: string;
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
   /** The maximum number of items to return. The service may return fewer than this value. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
 }
 export type BackupList = Array<Backup>;
 /** ListBackupsResponse is the result of ListBackupsRequest. */
@@ -1470,92 +1470,92 @@ export interface ListBackupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsHostGroupsRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
-  /** Required. Parent value for ListHostGroupsRequest */
-  parent: string;
   /** Optional. Filter to apply to the request. */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. Parent value for ListHostGroupsRequest */
+  parent: string;
 }
 export type HostGroupList = Array<HostGroup>;
 /** ListHostGroupsResponse is the response to a ListHostGroupsRequest. */
 export interface ListHostGroupsResponse {
   /** The list of host groups. */
   hostGroups?: HostGroupList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsKmsConfigsRequest {
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
-  /** List filter. */
-  filter?: string | undefined;
-  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
-  orderBy?: string | undefined;
-  /** Required. Parent value */
-  parent: string;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
+  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
+  orderBy?: string | undefined;
+  /** List filter. */
+  filter?: string | undefined;
+  /** Required. Parent value */
+  parent: string;
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
 }
 export type KmsConfigList = Array<KmsConfig>;
 /** ListKmsConfigsResponse is the response to a ListKmsConfigsRequest. */
 export interface ListKmsConfigsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of KmsConfigs */
   kmsConfigs?: KmsConfigList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsStoragePoolsRequest {
+  /** Optional. The maximum number of items to return. */
+  pageSize?: number | undefined;
+  /** Optional. The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
+  /** Optional. List filter. */
+  filter?: string | undefined;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** Required. Parent value */
   parent: string;
-  /** Optional. List filter. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. */
-  pageSize?: number | undefined;
 }
 export type StoragePoolList = Array<StoragePool>;
 /** ListStoragePoolsResponse is the response to a ListStoragePoolsRequest. */
 export interface ListStoragePoolsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of StoragePools */
   storagePools?: StoragePoolList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsStoragePoolsBackupConfigsRequest {
   /** Optional. The next_page_token value to use if there are additional results to retrieve for this list request. */
@@ -1564,75 +1564,73 @@ export interface ListProjectsLocationsStoragePoolsBackupConfigsRequest {
   parent: string;
   /** Optional. Sort results. Supported values are "volume_id" or "" */
   orderBy?: string | undefined;
-  /** Optional. The standard list filter. */
-  filter?: string | undefined;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. The maximum value is 1000; values above 1000 will be coerced to 1000. If unspecified or set to 0, a default of 50 will be used. */
   pageSize?: number | undefined;
+  /** Optional. The standard list filter. */
+  filter?: string | undefined;
 }
 /** Backup configuration for a volume in a pool. */
 export interface VolumeBackupConfig {
-  /** Backup configuration for the volume. */
-  backupConfig?: BackupConfig | undefined;
   /** Provides the Ontap UUID of the volume within the pool. */
   volumeUuid?: string | undefined;
+  /** Backup configuration for the volume. */
+  backupConfig?: BackupConfig | undefined;
 }
 export type VolumeBackupConfigList = Array<VolumeBackupConfig>;
 /** Message for response to listing BackupConfigs in an ONTAP StoragePool. */
 export interface ListBackupConfigsResponse {
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
   nextPageToken?: string | undefined;
   /** A list of backup configurations for volumes in the pool. */
   volumeBackupConfigs?: VolumeBackupConfigList | undefined;
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVolumesRequest {
-  /** Required. Parent value for ListVolumesRequest */
-  parent: string;
-  /** Hint for how to order the results */
-  orderBy?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Filtering results */
   filter?: string | undefined;
+  /** Hint for how to order the results */
+  orderBy?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. Parent value for ListVolumesRequest */
+  parent: string;
 }
 export type VolumeList = Array<Volume>;
 /** Message for response to listing Volumes */
 export interface ListVolumesResponse {
-  /** The list of Volume */
-  volumes?: VolumeList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of Volume */
+  volumes?: VolumeList | undefined;
 }
 export interface ListProjectsLocationsVolumesQuotaRulesRequest {
-  /** Required. Parent value for ListQuotaRulesRequest */
-  parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. Parent value for ListQuotaRulesRequest */
+  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
 }
 export type QuotaRuleList = Array<QuotaRule>;
 /** ListQuotaRulesResponse is the response to a ListQuotaRulesRequest. */
 export interface ListQuotaRulesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** List of quota rules */
-  quotaRules?: QuotaRuleList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** List of quota rules */
+  quotaRules?: QuotaRuleList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVolumesReplicationsRequest {
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** Required. The volume for which to retrieve replication information, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}`. */
   parent: string;
   /** The next_page_token value to use if there are additional results to retrieve for this list request. */
@@ -1641,53 +1639,55 @@ export interface ListProjectsLocationsVolumesReplicationsRequest {
   orderBy?: string | undefined;
   /** List filter. */
   filter?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type ReplicationList = Array<Replication>;
 /** ListReplicationsResponse is the result of ListReplicationsRequest. */
 export interface ListReplicationsResponse {
+  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A list of replications in the project for the specified volume. */
   replications?: ReplicationList | undefined;
-  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsVolumesSnapshotsRequest {
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** Required. The volume for which to retrieve snapshot information, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}`. */
   parent: string;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
   /** List filter. */
   filter?: string | undefined;
 }
 export type SnapshotList = Array<Snapshot>;
 /** ListSnapshotsResponse is the result of ListSnapshotsRequest. */
 export interface ListSnapshotsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A list of snapshots in the project for the specified volume. */
   snapshots?: SnapshotList | undefined;
   /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsActiveDirectoriesRequest extends Omit<
   ActiveDirectory,
   "name"
 > {
-  /** Required. Field mask is used to specify the fields to be overwritten in the Active Directory resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the active directory. Format: `projects/{project_number}/locations/{location_id}/activeDirectories/{active_directory_id}`. */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the Active Directory resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupPoliciesRequest extends Omit<BackupPolicy, "name"> {
-  /** Identifier. The resource name of the backup policy. Format: `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`. */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Backup Policy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the backup policy. Format: `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`. */
+  name: string;
 }
 export interface PatchProjectsLocationsBackupVaultsRequest extends Omit<BackupVault, "name"> {
   /** Identifier. The resource name of the backup vault. Format: `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`. */
@@ -1708,16 +1708,16 @@ export interface PatchProjectsLocationsHostGroupsRequest extends Omit<HostGroup,
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsKmsConfigsRequest extends Omit<KmsConfig, "name"> {
-  /** Required. Field mask is used to specify the fields to be overwritten in the KmsConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. Name of the `KmsConfig`. Format: `projects/{project}/locations/{location}/kmsConfigs/{kms_config}` */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the KmsConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsStoragePoolsRequest extends Omit<StoragePool, "name"> {
-  /** Identifier. Name of the storage pool */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the StoragePool resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the storage pool */
+  name: string;
 }
 export interface PatchProjectsLocationsVolumesRequest extends Omit<Volume, "name"> {
   /** Identifier. Name of the volume */
@@ -1726,45 +1726,38 @@ export interface PatchProjectsLocationsVolumesRequest extends Omit<Volume, "name
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumesQuotaRulesRequest extends Omit<QuotaRule, "name"> {
-  /** Optional. Field mask is used to specify the fields to be overwritten in the Quota Rule resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the quota rule. Format: `projects/{project_number}/locations/{location_id}/volumes/volumes/{volume_id}/quotaRules/{quota_rule_id}`. */
   name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the Quota Rule resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumesReplicationsRequest extends Omit<
   Replication,
   "name"
 > {
-  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the Replication. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}`. */
   name: string;
-}
-export interface PatchProjectsLocationsVolumesSnapshotsRequest extends Omit<Snapshot, "name"> {
   /** Required. Mask of fields to update. At least one path must be supplied in this field. */
   updateMask?: string | undefined;
+}
+export interface PatchProjectsLocationsVolumesSnapshotsRequest extends Omit<Snapshot, "name"> {
   /** Identifier. The resource name of the snapshot. Format: `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}`. */
   name: string;
+  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
+  updateMask?: string | undefined;
 }
 /** RestoreBackupFilesRequest restores files from a backup to a volume. */
 export interface RestoreBackupFilesRequest {
-  /** Required. The backup resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}` */
-  backup?: string | undefined;
   /** Optional. Absolute directory path in the destination volume. This is required if the `file_list` is provided. */
   restoreDestinationPath?: string | undefined;
+  /** Required. The backup resource name, in the format `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}` */
+  backup?: string | undefined;
   /** Required. List of files to be restored, specified by their absolute path in the source volume. */
   fileList?: StringList | undefined;
 }
 export interface RestoreProjectsLocationsVolumesRequest extends RestoreBackupFilesRequest {
   /** Required. The volume resource name, in the format `projects/{project_id}/locations/{location}/volumes/{volume_id}` */
   name: string;
-}
-/** Represents the ONTAP volume target of the restore operation. */
-export interface OntapVolumeTarget {
-  /** Required. The UUID of the ONTAP volume to restore to. */
-  volumeUuid?: string | undefined;
-  /** Optional. Absolute directory path in the destination volume. */
-  restoreDestinationPath?: string | undefined;
 }
 /** Represents the backup source of the restore operation. */
 export interface BackupSource {
@@ -1773,12 +1766,19 @@ export interface BackupSource {
   /** Optional. List of files to be restored in the form of their absolute path as in source volume. If provided, only these files will be restored. If not provided, the entire backup will be restored (Full Backup Restore) */
   fileList?: StringList | undefined;
 }
+/** Represents the ONTAP volume target of the restore operation. */
+export interface OntapVolumeTarget {
+  /** Required. The UUID of the ONTAP volume to restore to. */
+  volumeUuid?: string | undefined;
+  /** Optional. Absolute directory path in the destination volume. */
+  restoreDestinationPath?: string | undefined;
+}
 /** Request message for `RestoreVolume` API. */
 export interface RestoreVolumeRequest {
-  /** The ONTAP volume target of the restore operation. */
-  ontapVolumeTarget?: OntapVolumeTarget | undefined;
   /** The backup source of the restore operation. */
   backupSource?: BackupSource | undefined;
+  /** The ONTAP volume target of the restore operation. */
+  ontapVolumeTarget?: OntapVolumeTarget | undefined;
 }
 export interface RestoreVolumeProjectsLocationsStoragePoolsRequest extends RestoreVolumeRequest {
   /** Required. The resource name of the ONTAP mode storage pool, in the format of `projects/{project}/locations/{location}/storagePools/{storage_pool}` */
@@ -1844,12 +1844,12 @@ export interface SyncProjectsLocationsVolumesReplicationsRequest {
 }
 /** Request message for UpdateBackupConfig */
 export interface UpdateBackupConfigRequest {
+  /** Required. Backup configuration to apply. */
+  backupConfig?: BackupConfig | undefined;
   /** Required. The UUID of the ONTAP-mode volume. */
   volumeUuid?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the BackupConfig for the Volume. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. */
   updateMask?: string | undefined;
-  /** Required. Backup configuration to apply. */
-  backupConfig?: BackupConfig | undefined;
 }
 export interface UpdateBackupConfigProjectsLocationsStoragePoolsRequest extends UpdateBackupConfigRequest {
   /** Required. The resource name of the StoragePool, in the format: projects/{projectNumber}/locations/{locationId}/storagePools/{poolId} */
@@ -1880,12 +1880,12 @@ export interface VerifyProjectsLocationsKmsConfigsRequest {
 }
 /** VerifyKmsConfigResponse contains the information if the config is correctly and error message. */
 export interface VerifyKmsConfigResponse {
-  /** Output only. Error message if config is not healthy. */
-  healthError?: string | undefined;
-  /** Output only. Instructions for the customers to provide the access to the encryption key. */
-  instructions?: string | undefined;
   /** Output only. If the customer key configured correctly to the encrypt volume. */
   healthy?: boolean | undefined;
+  /** Output only. Instructions for the customers to provide the access to the encryption key. */
+  instructions?: string | undefined;
+  /** Output only. Error message if config is not healthy. */
+  healthError?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -3754,15 +3754,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          name: S.optional(S.String),
+          stateDetails: S.optional(S.String),
+          createTime: S.optional(S.String),
+          cryptoKeyName: S.optional(S.String),
+          instructions: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           description: S.optional(S.String),
-          stateDetails: S.optional(S.String),
-          state: S.optional(S.String),
-          cryptoKeyName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          instructions: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "KmsConfig" });
   }
@@ -3774,8 +3774,8 @@ function __c2(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             storagePoolId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3792,40 +3792,40 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enableHotTierAutoResize: S.optional(S.Boolean),
+          capacityGib: S.optional(S.String),
+          network: S.optional(S.String),
           availableThroughputMibps: S.optional(S.Number),
+          totalIops: S.optional(S.String),
           mode: S.optional(S.String),
           customPerformanceEnabled: S.optional(S.Boolean),
-          allowAutoTiering: S.optional(S.Boolean),
-          hotTierSizeUsedGib: S.optional(S.String),
-          state: S.optional(S.String),
-          psaRange: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          totalThroughputMibps: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
-          qosType: S.optional(S.String),
-          volumeCapacityGib: S.optional(S.String),
-          globalAccessAllowed: S.optional(S.Boolean),
-          satisfiesPzi: S.optional(S.Boolean),
-          activeDirectory: S.optional(S.String),
-          createTime: S.optional(S.String),
-          replicaZone: S.optional(S.String),
-          serviceLevel: S.optional(S.String),
-          name: S.optional(S.String),
-          enableHotTierAutoResize: S.optional(S.Boolean),
-          coldTierSizeUsedGib: S.optional(S.String),
-          network: S.optional(S.String),
-          type: S.optional(S.String),
           zone: S.optional(S.String),
-          capacityGib: S.optional(S.String),
-          totalIops: S.optional(S.String),
-          stateDetails: S.optional(S.String),
           scaleType: S.optional(S.String),
-          description: S.optional(S.String),
-          ldapEnabled: S.optional(S.Boolean),
+          volumeCapacityGib: S.optional(S.String),
+          hotTierSizeUsedGib: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          volumeCount: S.optional(S.Number),
           kmsConfig: S.optional(S.String),
+          qosType: S.optional(S.String),
+          coldTierSizeUsedGib: S.optional(S.String),
+          createTime: S.optional(S.String),
           encryptionType: S.optional(S.String),
           hotTierSizeGib: S.optional(S.String),
-          volumeCount: S.optional(S.Number),
+          description: S.optional(S.String),
+          stateDetails: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          ldapEnabled: S.optional(S.Boolean),
+          allowAutoTiering: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          globalAccessAllowed: S.optional(S.Boolean),
+          psaRange: S.optional(S.String),
+          serviceLevel: S.optional(S.String),
+          totalThroughputMibps: S.optional(S.String),
+          activeDirectory: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          replicaZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "StoragePool" });
   }
@@ -3837,8 +3837,8 @@ function __c4(j: number): any {
         S.Extend(
           __S(244, __c7, 20),
           S.Struct({
-            volumeId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            volumeId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3855,8 +3855,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tierAction: S.optional(S.String),
           hotTierBypassModeEnabled: S.optional(S.Boolean),
+          tierAction: S.optional(S.String),
           coolingThresholdDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TieringPolicy" });
@@ -3867,10 +3867,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupChainBytes: S.optional(S.String),
-          backupVault: S.optional(S.String),
           backupPolicies: S.optional(__S(1824, __c57, 0)),
+          backupVault: S.optional(S.String),
           scheduledBackupEnabled: S.optional(S.Boolean),
+          backupChainBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupConfig" });
   }
@@ -3880,216 +3880,216 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sizeGib: S.optional(S.String),
-          hostGroups: S.optional(__S(1824, __c57, 0)),
-          osType: S.optional(S.String),
-          name: S.optional(S.String),
-          identifier: S.optional(S.String),
+          exportFull: S.optional(S.String),
+          instructions: S.optional(S.String),
+          export: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          protocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BlockDevice" });
+      ).annotate({ identifier: "MountOption" });
     case 1:
       return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kerberos5pReadOnly: S.optional(S.Boolean),
-          nfsv3: S.optional(S.Boolean),
-          hasRootAccess: S.optional(S.String),
-          nfsv4: S.optional(S.Boolean),
-          kerberos5iReadWrite: S.optional(S.Boolean),
-          anonUid: S.optional(S.String),
-          kerberos5pReadWrite: S.optional(S.Boolean),
-          kerberos5ReadWrite: S.optional(S.Boolean),
-          squashMode: S.optional(S.String),
-          accessType: S.optional(S.String),
-          allowedClients: S.optional(S.String),
-          kerberos5iReadOnly: S.optional(S.Boolean),
-          kerberos5ReadOnly: S.optional(S.Boolean),
+          replication: S.optional(S.String),
+          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
+          clusterLocation: S.optional(S.String),
+          peerSvmName: S.optional(S.String),
+          description: S.optional(S.String),
+          replicationSchedule: S.optional(S.String),
+          hybridReplicationType: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          largeVolumeConstituentCount: S.optional(S.Number),
+          peerClusterName: S.optional(S.String),
+          peerVolumeName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SimpleExportPolicyRule" });
+      ).annotate({ identifier: "HybridReplicationParameters" });
     case 3:
-      return S.Array(__S(226, __c7, 2));
+      return S.suspend(() =>
+        S.Struct({
+          daysOfMonth: S.optional(S.String),
+          snapshotsToKeep: S.optional(S.Number),
+          hour: S.optional(S.Number),
+          minute: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MonthlySchedule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(227, __c7, 3)),
+          snapshotsToKeep: S.optional(S.Number),
+          minute: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ExportPolicy" });
+      ).annotate({ identifier: "HourlySchedule" });
     case 5:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          hour: S.optional(S.Number),
+          minute: S.optional(S.Number),
+          day: S.optional(S.String),
+          snapshotsToKeep: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WeeklySchedule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          protocol: S.optional(S.String),
-          export: S.optional(S.String),
-          exportFull: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          instructions: S.optional(S.String),
+          minute: S.optional(S.Number),
+          hour: S.optional(S.Number),
+          snapshotsToKeep: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MountOption" });
+      ).annotate({ identifier: "DailySchedule" });
     case 7:
-      return S.Array(__S(230, __c7, 6));
+      return S.suspend(() =>
+        S.Struct({
+          monthlySchedule: S.optional(__S(227, __c7, 3)),
+          enabled: S.optional(S.Boolean),
+          hourlySchedule: S.optional(__S(228, __c7, 4)),
+          weeklySchedule: S.optional(__S(229, __c7, 5)),
+          dailySchedule: S.optional(__S(230, __c7, 6)),
+        }),
+      ).annotate({ identifier: "SnapshotPolicy" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          sourceSnapshot: S.optional(S.String),
+          sourceVolume: S.optional(S.String),
+          splitState: S.optional(S.String),
+          sharedSpaceGib: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneDetails" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          sourceBackup: S.optional(S.String),
+          sourceSnapshot: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestoreParameters" });
+    case 10:
+      return S.Array(S.String);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           constituentCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LargeCapacityConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          sourceSnapshot: S.optional(S.String),
-          sourceBackup: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RestoreParameters" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          pathList: S.optional(__S(1824, __c57, 0)),
-          recursion: S.optional(S.Boolean),
-          excludePathList: S.optional(__S(1824, __c57, 0)),
-        }),
-      ).annotate({ identifier: "CachePrePopulate" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          cachePrePopulate: S.optional(__S(234, __c7, 10)),
-          writebackEnabled: S.optional(S.Boolean),
-          cifsChangeNotifyEnabled: S.optional(S.Boolean),
-          cachePrePopulateState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CacheConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          peerVolumeName: S.optional(S.String),
-          stateDetails: S.optional(S.String),
-          peerClusterName: S.optional(S.String),
-          cacheConfig: S.optional(__S(235, __c7, 11)),
-          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
-          cacheState: S.optional(S.String),
-          command: S.optional(S.String),
-          peerSvmName: S.optional(S.String),
-          passphrase: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          peeringCommandExpiryTime: S.optional(S.String),
-          enableGlobalFileLock: S.optional(S.Boolean),
+          hasRootAccess: S.optional(S.String),
+          anonUid: S.optional(S.String),
+          kerberos5ReadOnly: S.optional(S.Boolean),
+          nfsv3: S.optional(S.Boolean),
+          kerberos5iReadOnly: S.optional(S.Boolean),
+          accessType: S.optional(S.String),
+          kerberos5pReadWrite: S.optional(S.Boolean),
+          kerberos5pReadOnly: S.optional(S.Boolean),
+          nfsv4: S.optional(S.Boolean),
+          kerberos5iReadWrite: S.optional(S.Boolean),
+          allowedClients: S.optional(S.String),
+          kerberos5ReadWrite: S.optional(S.Boolean),
+          squashMode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CacheParameters" });
+      ).annotate({ identifier: "SimpleExportPolicyRule" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          peerVolumeName: S.optional(S.String),
-          clusterLocation: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
-          peerSvmName: S.optional(S.String),
-          description: S.optional(S.String),
-          replication: S.optional(S.String),
-          replicationSchedule: S.optional(S.String),
-          hybridReplicationType: S.optional(S.String),
-          peerClusterName: S.optional(S.String),
-          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
-          largeVolumeConstituentCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HybridReplicationParameters" });
+      return S.Array(__S(236, __c7, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          splitState: S.optional(S.String),
-          sourceSnapshot: S.optional(S.String),
-          sourceVolume: S.optional(S.String),
-          sharedSpaceGib: S.optional(S.String),
+          rules: S.optional(__S(237, __c7, 13)),
         }),
-      ).annotate({ identifier: "CloneDetails" });
+      ).annotate({ identifier: "ExportPolicy" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          hour: S.optional(S.Number),
-          minute: S.optional(S.Number),
-          snapshotsToKeep: S.optional(S.Number),
+          identifier: S.optional(S.String),
+          sizeGib: S.optional(S.String),
+          hostGroups: S.optional(__S(1824, __c57, 0)),
+          name: S.optional(S.String),
+          osType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DailySchedule" });
+      ).annotate({ identifier: "BlockDevice" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          minute: S.optional(S.Number),
-          snapshotsToKeep: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HourlySchedule" });
+      return S.Array(__S(239, __c7, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          snapshotsToKeep: S.optional(S.Number),
-          hour: S.optional(S.Number),
-          day: S.optional(S.String),
-          minute: S.optional(S.Number),
+          excludePathList: S.optional(__S(1824, __c57, 0)),
+          pathList: S.optional(__S(1824, __c57, 0)),
+          recursion: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "WeeklySchedule" });
+      ).annotate({ identifier: "CachePrePopulate" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          snapshotsToKeep: S.optional(S.Number),
-          hour: S.optional(S.Number),
-          daysOfMonth: S.optional(S.String),
-          minute: S.optional(S.Number),
+          cifsChangeNotifyEnabled: S.optional(S.Boolean),
+          cachePrePopulate: S.optional(__S(241, __c7, 17)),
+          writebackEnabled: S.optional(S.Boolean),
+          cachePrePopulateState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MonthlySchedule" });
+      ).annotate({ identifier: "CacheConfig" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          dailySchedule: S.optional(__S(239, __c7, 15)),
-          enabled: S.optional(S.Boolean),
-          hourlySchedule: S.optional(__S(240, __c7, 16)),
-          weeklySchedule: S.optional(__S(241, __c7, 17)),
-          monthlySchedule: S.optional(__S(242, __c7, 18)),
+          cacheState: S.optional(S.String),
+          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
+          stateDetails: S.optional(S.String),
+          peerVolumeName: S.optional(S.String),
+          peeringCommandExpiryTime: S.optional(S.String),
+          command: S.optional(S.String),
+          enableGlobalFileLock: S.optional(S.Boolean),
+          peerClusterName: S.optional(S.String),
+          peerSvmName: S.optional(S.String),
+          passphrase: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          cacheConfig: S.optional(__S(242, __c7, 18)),
         }),
-      ).annotate({ identifier: "SnapshotPolicy" });
+      ).annotate({ identifier: "CacheParameters" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          blockDevices: S.optional(__S(225, __c7, 1)),
-          throughputMibps: S.optional(S.Number),
-          network: S.optional(S.String),
-          exportPolicy: S.optional(__S(228, __c7, 4)),
-          restrictedActions: S.optional(__S(229, __c7, 5)),
-          storagePool: S.optional(S.String),
-          replicaZone: S.optional(S.String),
-          serviceLevel: S.optional(S.String),
-          mountOptions: S.optional(__S(231, __c7, 7)),
-          largeCapacity: S.optional(S.Boolean),
-          largeCapacityConfig: S.optional(__S(232, __c7, 8)),
           unixPermissions: S.optional(S.String),
-          tieringPolicy: S.optional(__S(160, __c5, 0)),
-          restoreParameters: S.optional(__S(233, __c7, 9)),
-          encryptionType: S.optional(S.String),
-          hotTierSizeUsedGib: S.optional(S.String),
-          snapReserve: S.optional(S.Number),
+          mountOptions: S.optional(__S(225, __c7, 1)),
+          network: S.optional(S.String),
+          hybridReplicationParameters: S.optional(__S(226, __c7, 2)),
+          snapshotPolicy: S.optional(__S(231, __c7, 7)),
+          cloneDetails: S.optional(__S(232, __c7, 8)),
+          throughputMibps: S.optional(S.Number),
           shareName: S.optional(S.String),
-          stateDetails: S.optional(S.String),
-          cacheParameters: S.optional(__S(236, __c7, 12)),
-          hybridReplicationParameters: S.optional(__S(237, __c7, 13)),
-          smbSettings: S.optional(__S(229, __c7, 5)),
-          ldapEnabled: S.optional(S.Boolean),
-          zone: S.optional(S.String),
-          coldTierSizeGib: S.optional(S.String),
-          description: S.optional(S.String),
-          psaRange: S.optional(S.String),
-          backupConfig: S.optional(__S(192, __c6, 0)),
           capacityGib: S.optional(S.String),
-          hasReplication: S.optional(S.Boolean),
-          multipleEndpoints: S.optional(S.Boolean),
+          restoreParameters: S.optional(__S(233, __c7, 9)),
+          protocols: S.optional(__S(234, __c7, 10)),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
-          activeDirectory: S.optional(S.String),
-          securityStyle: S.optional(S.String),
-          protocols: S.optional(__S(229, __c7, 5)),
-          kmsConfig: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
-          cloneDetails: S.optional(__S(238, __c7, 14)),
-          usedGib: S.optional(S.String),
-          state: S.optional(S.String),
-          kerberosEnabled: S.optional(S.Boolean),
-          snapshotPolicy: S.optional(__S(243, __c7, 19)),
+          largeCapacityConfig: S.optional(__S(235, __c7, 11)),
           snapshotDirectory: S.optional(S.Boolean),
+          labels: S.optional(__S(1792, __c56, 0)),
+          storagePool: S.optional(S.String),
+          activeDirectory: S.optional(S.String),
+          zone: S.optional(S.String),
+          tieringPolicy: S.optional(__S(160, __c5, 0)),
+          psaRange: S.optional(S.String),
+          stateDetails: S.optional(S.String),
+          restrictedActions: S.optional(__S(234, __c7, 10)),
+          ldapEnabled: S.optional(S.Boolean),
+          backupConfig: S.optional(__S(192, __c6, 0)),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          hotTierSizeUsedGib: S.optional(S.String),
+          multipleEndpoints: S.optional(S.Boolean),
+          securityStyle: S.optional(S.String),
+          smbSettings: S.optional(__S(234, __c7, 10)),
+          kerberosEnabled: S.optional(S.Boolean),
+          hasReplication: S.optional(S.Boolean),
+          exportPolicy: S.optional(__S(238, __c7, 14)),
+          encryptionType: S.optional(S.String),
+          replicaZone: S.optional(S.String),
+          blockDevices: S.optional(__S(240, __c7, 16)),
+          cacheParameters: S.optional(__S(243, __c7, 19)),
+          coldTierSizeGib: S.optional(S.String),
+          serviceLevel: S.optional(S.String),
+          kmsConfig: S.optional(S.String),
+          usedGib: S.optional(S.String),
+          largeCapacity: S.optional(S.Boolean),
+          snapReserve: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Volume" });
   }
@@ -4101,8 +4101,8 @@ function __c8(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             quotaRuleId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4119,15 +4119,15 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          target: S.optional(S.String),
           labels: S.optional(__S(1792, __c56, 0)),
+          target: S.optional(S.String),
           type: S.optional(S.String),
-          diskLimitMib: S.optional(S.Number),
+          createTime: S.optional(S.String),
           stateDetails: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          diskLimitMib: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QuotaRule" });
   }
@@ -4139,8 +4139,8 @@ function __c10(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
-            replicationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            replicationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4157,65 +4157,65 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          commandExpiryTime: S.optional(S.String),
-          peerSvmName: S.optional(S.String),
-          passphrase: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          command: S.optional(S.String),
-          subnetIp: S.optional(S.String),
-          peerClusterName: S.optional(S.String),
-          peerVolumeName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HybridPeeringDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
           tieringPolicy: S.optional(__S(160, __c5, 0)),
+          description: S.optional(S.String),
           storagePool: S.optional(S.String),
           shareName: S.optional(S.String),
           volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DestinationVolumeParameters" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          totalTransferDuration: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          transferBytes: S.optional(S.String),
-          lastTransferDuration: S.optional(S.String),
-          lastTransferBytes: S.optional(S.String),
-          lastTransferError: S.optional(S.String),
-          lagDuration: S.optional(S.String),
-          lastTransferEndTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TransferStats" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           commands: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "UserCommands" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          commandExpiryTime: S.optional(S.String),
+          passphrase: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          peerSvmName: S.optional(S.String),
+          subnetIp: S.optional(S.String),
+          command: S.optional(S.String),
+          peerVolumeName: S.optional(S.String),
+          peerClusterName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HybridPeeringDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lastTransferError: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          lastTransferEndTime: S.optional(S.String),
+          lastTransferDuration: S.optional(S.String),
+          transferBytes: S.optional(S.String),
+          lastTransferBytes: S.optional(S.String),
+          totalTransferDuration: S.optional(S.String),
+          lagDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TransferStats" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          hybridPeeringDetails: S.optional(__S(352, __c11, 0)),
-          destinationVolumeParameters: S.optional(__S(353, __c11, 1)),
-          sourceVolume: S.optional(S.String),
-          transferStats: S.optional(__S(354, __c11, 2)),
-          createTime: S.optional(S.String),
-          hybridReplicationType: S.optional(S.String),
-          clusterLocation: S.optional(S.String),
-          hybridReplicationUserCommands: S.optional(__S(355, __c11, 3)),
           description: S.optional(S.String),
-          stateDetails: S.optional(S.String),
-          role: S.optional(S.String),
-          destinationVolume: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
-          name: S.optional(S.String),
-          healthy: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          replicationSchedule: S.optional(S.String),
           mirrorState: S.optional(S.String),
+          stateDetails: S.optional(S.String),
+          destinationVolumeParameters: S.optional(__S(352, __c11, 0)),
+          healthy: S.optional(S.Boolean),
+          hybridReplicationType: S.optional(S.String),
+          hybridReplicationUserCommands: S.optional(__S(353, __c11, 1)),
+          sourceVolume: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          hybridPeeringDetails: S.optional(__S(354, __c11, 2)),
+          state: S.optional(S.String),
+          role: S.optional(S.String),
+          createTime: S.optional(S.String),
+          destinationVolume: S.optional(S.String),
+          replicationSchedule: S.optional(S.String),
+          clusterLocation: S.optional(S.String),
+          transferStats: S.optional(__S(355, __c11, 3)),
         }),
       ).annotate({ identifier: "Replication" });
   }
@@ -4227,8 +4227,8 @@ function __c12(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             snapshotId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4245,13 +4245,13 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          usedBytes: S.optional(S.Number),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
           createTime: S.optional(S.String),
-          description: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          state: S.optional(S.String),
+          usedBytes: S.optional(S.Number),
           stateDetails: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Snapshot" });
   }
@@ -4389,8 +4389,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4471,9 +4471,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
           peerVolumeName: S.optional(S.String),
           peerClusterName: S.optional(S.String),
-          peerIpAddresses: S.optional(__S(1824, __c57, 0)),
           peerSvmName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EstablishVolumePeeringRequest" });
@@ -4499,10 +4499,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          peerClusterName: S.optional(S.String),
           peerIpAddresses: S.optional(__S(1824, __c57, 0)),
-          peerVolumeName: S.optional(S.String),
           peerSvmName: S.optional(S.String),
+          peerClusterName: S.optional(S.String),
+          peerVolumeName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EstablishPeeringRequest" });
     case 1:
@@ -4619,11 +4619,11 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1792, __c56, 0)),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
           locationId: S.optional(S.String),
           metadata: S.optional(__S(1728, __c54, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -4812,9 +4812,9 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          progressPercent: S.optional(S.Number),
           splitState: S.optional(S.String),
           stateDetails: S.optional(S.String),
-          progressPercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SplitStatus" });
   }
@@ -4824,10 +4824,10 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(1824, __c57, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4842,8 +4842,8 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(1633, __c51, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -4873,28 +4873,28 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateDetails: S.optional(S.String),
-          dns: S.optional(S.String),
-          name: S.optional(S.String),
-          aesEncryption: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          organizationalUnit: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
-          createTime: S.optional(S.String),
-          encryptDcConnections: S.optional(S.Boolean),
-          netBiosPrefix: S.optional(S.String),
-          securityOperators: S.optional(__S(1824, __c57, 0)),
           nfsUsersWithLdap: S.optional(S.Boolean),
+          securityOperators: S.optional(__S(1824, __c57, 0)),
           site: S.optional(S.String),
-          kdcIp: S.optional(S.String),
-          domain: S.optional(S.String),
-          ldapSigning: S.optional(S.Boolean),
-          backupOperators: S.optional(__S(1824, __c57, 0)),
-          username: S.optional(S.String),
+          encryptDcConnections: S.optional(S.Boolean),
           state: S.optional(S.String),
-          administrators: S.optional(__S(1824, __c57, 0)),
+          kdcIp: S.optional(S.String),
           kdcHostname: S.optional(S.String),
+          backupOperators: S.optional(__S(1824, __c57, 0)),
+          stateDetails: S.optional(S.String),
+          createTime: S.optional(S.String),
+          domain: S.optional(S.String),
+          username: S.optional(S.String),
+          administrators: S.optional(__S(1824, __c57, 0)),
+          name: S.optional(S.String),
+          dns: S.optional(S.String),
+          netBiosPrefix: S.optional(S.String),
+          aesEncryption: S.optional(S.Boolean),
+          ldapSigning: S.optional(S.Boolean),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          labels: S.optional(__S(1792, __c56, 0)),
+          description: S.optional(S.String),
+          organizationalUnit: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActiveDirectory" });
   }
@@ -4920,11 +4920,11 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          error: S.optional(__S(1761, __c55, 1)),
           name: S.optional(S.String),
           response: S.optional(__S(1728, __c54, 0)),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(1728, __c54, 0)),
-          error: S.optional(__S(1761, __c55, 1)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4946,11 +4946,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4964,9 +4964,9 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1824, __c57, 0)),
           activeDirectories: S.optional(__S(1857, __c58, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActiveDirectoriesResponse" });
   }
@@ -4976,11 +4976,11 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4994,8 +4994,8 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupPolicies: S.optional(__S(1889, __c59, 1)),
           nextPageToken: S.optional(S.String),
+          backupPolicies: S.optional(__S(1889, __c59, 1)),
           unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListBackupPoliciesResponse" });
@@ -5009,8 +5009,8 @@ function __c60(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5024,8 +5024,8 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupVaults: S.optional(__S(1921, __c60, 1)),
           nextPageToken: S.optional(S.String),
+          backupVaults: S.optional(__S(1921, __c60, 1)),
           unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListBackupVaultsResponse" });
@@ -5038,9 +5038,9 @@ function __c61(j: number): any {
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5066,11 +5066,11 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5085,8 +5085,8 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostGroups: S.optional(__S(1985, __c62, 1)),
-          unreachable: S.optional(__S(1824, __c57, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListHostGroupsResponse" });
   }
@@ -5096,11 +5096,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5114,9 +5114,9 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           kmsConfigs: S.optional(__S(2017, __c63, 1)),
           unreachable: S.optional(__S(1824, __c57, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListKmsConfigsResponse" });
   }
@@ -5126,11 +5126,11 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5144,9 +5144,9 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(2049, __c64, 1)),
           unreachable: S.optional(__S(1824, __c57, 0)),
+          operations: S.optional(__S(2049, __c64, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -5156,11 +5156,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5174,9 +5174,9 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1824, __c57, 0)),
           storagePools: S.optional(__S(2081, __c65, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListStoragePoolsResponse" });
   }
@@ -5189,8 +5189,8 @@ function __c66(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5202,8 +5202,8 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupConfig: S.optional(__S(192, __c6, 0)),
           volumeUuid: S.optional(S.String),
+          backupConfig: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "VolumeBackupConfig" });
     case 2:
@@ -5211,9 +5211,9 @@ function __c66(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1824, __c57, 0)),
           nextPageToken: S.optional(S.String),
           volumeBackupConfigs: S.optional(__S(2114, __c66, 2)),
-          unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListBackupConfigsResponse" });
   }
@@ -5223,11 +5223,11 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5241,9 +5241,9 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumes: S.optional(__S(2145, __c67, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1824, __c57, 0)),
+          volumes: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "ListVolumesResponse" });
   }
@@ -5273,16 +5273,16 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          weeklyBackupLimit: S.optional(S.Number),
-          state: S.optional(S.String),
-          assignedVolumeCount: S.optional(S.Number),
           name: S.optional(S.String),
-          monthlyBackupLimit: S.optional(S.Number),
+          state: S.optional(S.String),
           dailyBackupLimit: S.optional(S.Number),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
+          createTime: S.optional(S.String),
           labels: S.optional(__S(1792, __c56, 0)),
+          assignedVolumeCount: S.optional(S.Number),
+          weeklyBackupLimit: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+          monthlyBackupLimit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BackupPolicy" });
   }
@@ -5292,10 +5292,10 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5310,9 +5310,9 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1824, __c57, 0)),
-          quotaRules: S.optional(__S(2241, __c70, 1)),
           nextPageToken: S.optional(S.String),
+          quotaRules: S.optional(__S(2241, __c70, 1)),
+          unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListQuotaRulesResponse" });
   }
@@ -5322,11 +5322,11 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5340,9 +5340,9 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1824, __c57, 0)),
           replications: S.optional(__S(2273, __c71, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReplicationsResponse" });
   }
@@ -5352,10 +5352,10 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5370,9 +5370,9 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1824, __c57, 0)),
           snapshots: S.optional(__S(2305, __c72, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
@@ -5384,8 +5384,8 @@ function __c73(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5400,8 +5400,8 @@ function __c74(j: number): any {
         S.Extend(
           __S(2208, __c69, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5464,8 +5464,8 @@ function __c78(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5480,8 +5480,8 @@ function __c79(j: number): any {
         S.Extend(
           __S(96, __c3, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5514,30 +5514,30 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupMinimumEnforcedRetentionDays: S.optional(S.Number),
-          dailyBackupImmutable: S.optional(S.Boolean),
           monthlyBackupImmutable: S.optional(S.Boolean),
           weeklyBackupImmutable: S.optional(S.Boolean),
+          backupMinimumEnforcedRetentionDays: S.optional(S.Number),
           manualBackupImmutable: S.optional(S.Boolean),
+          dailyBackupImmutable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BackupRetentionPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          sourceRegion: S.optional(S.String),
+          backupRegion: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          backupRetentionPolicy: S.optional(__S(2592, __c81, 0)),
-          encryptionState: S.optional(S.String),
-          backupsCryptoKeyVersion: S.optional(S.String),
-          backupRegion: S.optional(S.String),
+          destinationBackupVault: S.optional(S.String),
           sourceBackupVault: S.optional(S.String),
           kmsConfig: S.optional(S.String),
-          createTime: S.optional(S.String),
-          destinationBackupVault: S.optional(S.String),
-          state: S.optional(S.String),
-          sourceRegion: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
+          encryptionState: S.optional(S.String),
           backupVaultType: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          backupRetentionPolicy: S.optional(__S(2592, __c81, 0)),
+          backupsCryptoKeyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupVault" });
   }
@@ -5565,8 +5565,8 @@ function __c83(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5581,8 +5581,8 @@ function __c84(j: number): any {
         S.Extend(
           __S(356, __c11, 4),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5597,8 +5597,8 @@ function __c85(j: number): any {
         S.Extend(
           __S(416, __c13, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://netapp.googleapis.com/" }),
@@ -5611,8 +5611,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backup: S.optional(S.String),
           restoreDestinationPath: S.optional(S.String),
+          backup: S.optional(S.String),
           fileList: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "RestoreBackupFilesRequest" });
@@ -5638,22 +5638,22 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          volumeUuid: S.optional(S.String),
-          restoreDestinationPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OntapVolumeTarget" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           backup: S.optional(S.String),
           fileList: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "BackupSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          volumeUuid: S.optional(S.String),
+          restoreDestinationPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OntapVolumeTarget" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ontapVolumeTarget: S.optional(__S(2784, __c87, 0)),
-          backupSource: S.optional(__S(2785, __c87, 1)),
+          backupSource: S.optional(__S(2784, __c87, 0)),
+          ontapVolumeTarget: S.optional(__S(2785, __c87, 1)),
         }),
       ).annotate({ identifier: "RestoreVolumeRequest" });
     case 3:
@@ -5756,8 +5756,8 @@ function __c92(j: number): any {
         S.Extend(
           __S(2977, __c93, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             backupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5774,30 +5774,30 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          snapshotUuid: S.optional(S.String),
           storagePool: S.optional(S.String),
           volumeUuid: S.optional(S.String),
-          snapshotUuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "OntapSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          volumeUsageBytes: S.optional(S.String),
+          backupType: S.optional(S.String),
+          backupRegion: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          enforcedRetentionEndTime: S.optional(S.String),
           state: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          volumeRegion: S.optional(S.String),
           sourceSnapshot: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
           description: S.optional(S.String),
           ontapSource: S.optional(__S(2976, __c93, 0)),
-          satisfiesPzi: S.optional(S.Boolean),
-          labels: S.optional(__S(1792, __c56, 0)),
-          volumeUsageBytes: S.optional(S.String),
-          enforcedRetentionEndTime: S.optional(S.String),
-          sourceVolume: S.optional(S.String),
-          name: S.optional(S.String),
-          backupRegion: S.optional(S.String),
-          backupType: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
           chainStorageBytes: S.optional(S.String),
-          volumeRegion: S.optional(S.String),
+          sourceVolume: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -5866,9 +5866,9 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          backupConfig: S.optional(__S(192, __c6, 0)),
           volumeUuid: S.optional(S.String),
           updateMask: S.optional(S.String),
-          backupConfig: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "UpdateBackupConfigRequest" });
     case 1:
@@ -5931,9 +5931,9 @@ function __c99(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          healthError: S.optional(S.String),
-          instructions: S.optional(S.String),
           healthy: S.optional(S.Boolean),
+          instructions: S.optional(S.String),
+          healthError: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyKmsConfigResponse" });
   }
@@ -5963,14 +5963,14 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           osType: S.optional(S.String),
-          labels: S.optional(__S(1792, __c56, 0)),
           type: S.optional(S.String),
-          state: S.optional(S.String),
-          hosts: S.optional(__S(1824, __c57, 0)),
           description: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          labels: S.optional(__S(1792, __c56, 0)),
+          hosts: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "HostGroup" });
   }

@@ -107,10 +107,10 @@ export type NotificationSettingNotificationTypesItemEnumList = Array<
 export interface NotificationSetting {
   /** The types of notifications that will be sent to the Pub/Sub topic. To stop receiving notifications entirely, use NotificationSettings.UpdateNotificationSetting with an empty notification_types or set the pubsub_topic to an empty string. */
   notificationTypes?: NotificationSettingNotificationTypesItemEnumList | undefined;
-  /** Optional. The Google Pub/Sub topic that will receive notifications when locations managed by this account are updated. If unset, no notifications will be posted. The account mybusiness-api-pubsub@system.gserviceaccount.com must have at least Publish permissions on the Pub/Sub topic. */
-  pubsubTopic?: string | undefined;
   /** Required. The resource name this setting is for. This is of the form `accounts/{account_id}/notificationSetting`. */
   name?: string | undefined;
+  /** Optional. The Google Pub/Sub topic that will receive notifications when locations managed by this account are updated. If unset, no notifications will be posted. The account mybusiness-api-pubsub@system.gserviceaccount.com must have at least Publish permissions on the Pub/Sub topic. */
+  pubsubTopic?: string | undefined;
 }
 export interface UpdateNotificationSettingAccountsRequest extends Omit<
   NotificationSetting,
@@ -187,8 +187,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           notificationTypes: S.optional(__S(2, __c1, 0)),
-          pubsubTopic: S.optional(S.String),
           name: S.optional(S.String),
+          pubsubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "NotificationSetting" });
   }

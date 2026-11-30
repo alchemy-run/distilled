@@ -108,37 +108,28 @@ export interface CancelTransferOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type AgentPoolStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "CREATED" | "DELETING";
 /** Specifies a bandwidth limit for an agent pool. */
 export interface BandwidthLimit {
   /** Bandwidth rate in megabytes per second, distributed across all the agents in the pool. */
   limitMbps?: string | undefined;
 }
-export type AgentPoolStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "CREATED" | "DELETING";
 /** Represents an agent pool. */
 export interface AgentPool {
-  /** Required. Specifies a unique string that identifies the agent pool. Format: `projects/{project_id}/agentPools/{agent_pool_id}` */
-  name?: string | undefined;
-  /** Specifies the bandwidth limit details. If this field is unspecified, the default value is set as 'No Limit'. */
-  bandwidthLimit?: BandwidthLimit | undefined;
   /** Specifies the client-specified AgentPool description. */
   displayName?: string | undefined;
   /** Output only. Specifies the state of the AgentPool. */
   state?: AgentPoolStateEnum | (string & {}) | undefined;
+  /** Required. Specifies a unique string that identifies the agent pool. Format: `projects/{project_id}/agentPools/{agent_pool_id}` */
+  name?: string | undefined;
+  /** Specifies the bandwidth limit details. If this field is unspecified, the default value is set as 'No Limit'. */
+  bandwidthLimit?: BandwidthLimit | undefined;
 }
 export interface CreateProjectsAgentPoolsRequest extends AgentPool {
-  /** Required. The ID of the agent pool to create. The `agent_pool_id` must meet the following requirements: * Length of 128 characters or less. * Not start with the string `goog`. * Start with a lowercase ASCII character, followed by: * Zero or more: lowercase Latin alphabet characters, numerals, hyphens (`-`), periods (`.`), underscores (`_`), or tildes (`~`). * One or more numerals or lowercase ASCII characters. As expressed by the regular expression: `^(?!goog)[a-z]([a-z0-9-._~]*[a-z0-9])?$`. */
-  agentPoolId?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the agent pool. */
   projectId: string;
-}
-/** Specifies the Event-driven transfer options. Event-driven transfers listen to an event stream to transfer updated files. */
-export interface EventStream {
-  /** Specifies the data and time at which Storage Transfer Service stops listening for events from this stream. After this time, any transfers in progress will complete, but no new transfers are initiated. */
-  eventStreamExpirationTime?: string | undefined;
-  /** Specifies the date and time that Storage Transfer Service starts listening for events from this stream. If no start time is specified or start time is in the past, Storage Transfer Service starts listening immediately. */
-  eventStreamStartTime?: string | undefined;
-  /** Required. Specifies a unique name of the resource such as AWS SQS ARN in the form 'arn:aws:sqs:region:account_id:queue_name', or Pub/Sub subscription resource name in the form 'projects/{project}/subscriptions/{sub}'. */
-  name?: string | undefined;
+  /** Required. The ID of the agent pool to create. The `agent_pool_id` must meet the following requirements: * Length of 128 characters or less. * Not start with the string `goog`. * Start with a lowercase ASCII character, followed by: * Zero or more: lowercase Latin alphabet characters, numerals, hyphens (`-`), periods (`.`), underscores (`_`), or tildes (`~`). * One or more numerals or lowercase ASCII characters. As expressed by the regular expression: `^(?!goog)[a-z]([a-z0-9-._~]*[a-z0-9])?$`. */
+  agentPoolId?: string | undefined;
 }
 export type LoggingConfigLogActionsItemEnum =
   | "LOGGABLE_ACTION_UNSPECIFIED"
@@ -158,14 +149,14 @@ export type LoggingConfigLogActionStatesItemEnumList = Array<
 >;
 /** Specifies the logging behavior for transfer operations. Logs can be sent to Cloud Logging for all transfer types. See [Read transfer logs](https://cloud.google.com/storage-transfer/docs/read-transfer-logs) for details. */
 export interface LoggingConfig {
+  /** For PosixFilesystem transfers, enables [file system transfer logs](https://cloud.google.com/storage-transfer/docs/on-prem-transfer-log-format) instead of, or in addition to, Cloud Logging. This option ignores [LoggableAction] and [LoggableActionState]. If these are set, Cloud Logging will also be enabled for this transfer. */
+  enableOnpremGcsTransferLogs?: boolean | undefined;
   /** Specifies the actions to be logged. If empty, no logs are generated. */
   logActions?: LoggingConfigLogActionsItemEnumList | undefined;
   /** States in which `log_actions` are logged. If empty, no logs are generated. */
   logActionStates?: LoggingConfigLogActionStatesItemEnumList | undefined;
-  /** For PosixFilesystem transfers, enables [file system transfer logs](https://cloud.google.com/storage-transfer/docs/on-prem-transfer-log-format) instead of, or in addition to, Cloud Logging. This option ignores [LoggableAction] and [LoggableActionState]. If these are set, Cloud Logging will also be enabled for this transfer. */
-  enableOnpremGcsTransferLogs?: boolean | undefined;
 }
-export type NotificationConfigPayloadFormatEnum = "PAYLOAD_FORMAT_UNSPECIFIED" | "NONE" | "JSON";
+export type TransferJobStatusEnum = "STATUS_UNSPECIFIED" | "ENABLED" | "DISABLED" | "DELETED";
 export type NotificationConfigEventTypesItemEnum =
   | "EVENT_TYPE_UNSPECIFIED"
   | "TRANSFER_OPERATION_SUCCESS"
@@ -174,124 +165,48 @@ export type NotificationConfigEventTypesItemEnum =
 export type NotificationConfigEventTypesItemEnumList = Array<
   NotificationConfigEventTypesItemEnum | (string & {})
 >;
+export type NotificationConfigPayloadFormatEnum = "PAYLOAD_FORMAT_UNSPECIFIED" | "NONE" | "JSON";
 /** Specification to configure notifications published to Pub/Sub. Notifications are published to the customer-provided topic using the following `PubsubMessage.attributes`: * `"eventType"`: one of the EventType values * `"payloadFormat"`: one of the PayloadFormat values * `"projectId"`: the project_id of the `TransferOperation` * `"transferJobName"`: the transfer_job_name of the `TransferOperation` * `"transferOperationName"`: the name of the `TransferOperation` The `PubsubMessage.data` contains a TransferOperation resource formatted according to the specified `PayloadFormat`. */
 export interface NotificationConfig {
+  /** Event types for which a notification is desired. If empty, send notifications for all event types. */
+  eventTypes?: NotificationConfigEventTypesItemEnumList | undefined;
   /** Required. The `Topic.name` of the Pub/Sub topic to which to publish notifications. Must be of the format: `projects/{project}/topics/{topic}`. Not matching this format results in an INVALID_ARGUMENT error. */
   pubsubTopic?: string | undefined;
   /** Required. The desired format of the notification message payloads. */
   payloadFormat?: NotificationConfigPayloadFormatEnum | (string & {}) | undefined;
-  /** Event types for which a notification is desired. If empty, send notifications for all event types. */
-  eventTypes?: NotificationConfigEventTypesItemEnumList | undefined;
 }
-export type TransferOptionsOverwriteWhenEnum =
-  | "OVERWRITE_WHEN_UNSPECIFIED"
-  | "DIFFERENT"
-  | "NEVER"
-  | "ALWAYS";
-export type MetadataOptionsGidEnum = "GID_UNSPECIFIED" | "GID_SKIP" | "GID_NUMBER";
-export type MetadataOptionsStorageClassEnum =
-  | "STORAGE_CLASS_UNSPECIFIED"
-  | "STORAGE_CLASS_DESTINATION_BUCKET_DEFAULT"
-  | "STORAGE_CLASS_PRESERVE"
-  | "STORAGE_CLASS_STANDARD"
-  | "STORAGE_CLASS_NEARLINE"
-  | "STORAGE_CLASS_COLDLINE"
-  | "STORAGE_CLASS_ARCHIVE";
-export type MetadataOptionsModeEnum = "MODE_UNSPECIFIED" | "MODE_SKIP" | "MODE_PRESERVE";
-export type MetadataOptionsAclEnum =
-  | "ACL_UNSPECIFIED"
-  | "ACL_DESTINATION_BUCKET_DEFAULT"
-  | "ACL_PRESERVE";
-export type MetadataOptionsTemporaryHoldEnum =
-  | "TEMPORARY_HOLD_UNSPECIFIED"
-  | "TEMPORARY_HOLD_SKIP"
-  | "TEMPORARY_HOLD_PRESERVE";
-export type MetadataOptionsUidEnum = "UID_UNSPECIFIED" | "UID_SKIP" | "UID_NUMBER";
-export type MetadataOptionsKmsKeyEnum =
-  | "KMS_KEY_UNSPECIFIED"
-  | "KMS_KEY_DESTINATION_BUCKET_DEFAULT"
-  | "KMS_KEY_PRESERVE";
-export type MetadataOptionsTimeCreatedEnum =
-  | "TIME_CREATED_UNSPECIFIED"
-  | "TIME_CREATED_SKIP"
-  | "TIME_CREATED_PRESERVE_AS_CUSTOM_TIME";
-export type MetadataOptionsSymlinkEnum =
-  | "SYMLINK_UNSPECIFIED"
-  | "SYMLINK_SKIP"
-  | "SYMLINK_PRESERVE";
-/** Specifies the metadata options for running a transfer. */
-export interface MetadataOptions {
-  /** Specifies how each file's POSIX group ID (GID) attribute should be handled by the transfer. By default, GID is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
-  gid?: MetadataOptionsGidEnum | (string & {}) | undefined;
-  /** Specifies the storage class to set on objects being transferred to Google Cloud Storage buckets. If unspecified, the default behavior is the same as STORAGE_CLASS_DESTINATION_BUCKET_DEFAULT. */
-  storageClass?: MetadataOptionsStorageClassEnum | (string & {}) | undefined;
-  /** Specifies how each file's mode attribute should be handled by the transfer. By default, mode is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
-  mode?: MetadataOptionsModeEnum | (string & {}) | undefined;
-  /** Specifies how each object's ACLs should be preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as ACL_DESTINATION_BUCKET_DEFAULT. */
-  acl?: MetadataOptionsAclEnum | (string & {}) | undefined;
-  /** Specifies how each object's temporary hold status should be preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as TEMPORARY_HOLD_PRESERVE. */
-  temporaryHold?: MetadataOptionsTemporaryHoldEnum | (string & {}) | undefined;
-  /** Specifies how each file's POSIX user ID (UID) attribute should be handled by the transfer. By default, UID is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
-  uid?: MetadataOptionsUidEnum | (string & {}) | undefined;
-  /** Specifies how each object's Cloud KMS customer-managed encryption key (CMEK) is preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as KMS_KEY_DESTINATION_BUCKET_DEFAULT. */
-  kmsKey?: MetadataOptionsKmsKeyEnum | (string & {}) | undefined;
-  /** Specifies how each object's `timeCreated` metadata is preserved for transfers. If unspecified, the default behavior is the same as TIME_CREATED_SKIP. This behavior is supported for transfers to Cloud Storage buckets from Cloud Storage, Amazon S3, S3-compatible storage, and Azure sources. */
-  timeCreated?: MetadataOptionsTimeCreatedEnum | (string & {}) | undefined;
-  /** Specifies how symlinks should be handled by the transfer. By default, symlinks are not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
-  symlink?: MetadataOptionsSymlinkEnum | (string & {}) | undefined;
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
 }
-/** TransferOptions define the actions to be performed on objects in a transfer. */
-export interface TransferOptions {
-  /** Whether objects that exist only in the sink should be deleted from the sink. **Note:** This option and delete_objects_from_source_after_transfer are mutually exclusive. */
-  deleteObjectsUniqueInSink?: boolean | undefined;
-  /** Whether objects should be deleted from the source after they are transferred to the sink. **Note:** This option and delete_objects_unique_in_sink are mutually exclusive. */
-  deleteObjectsFromSourceAfterTransfer?: boolean | undefined;
-  /** When to overwrite objects that already exist in the sink. If not set, overwrite behavior is determined by overwrite_objects_already_existing_in_sink. */
-  overwriteWhen?: TransferOptionsOverwriteWhenEnum | (string & {}) | undefined;
-  /** Represents the selected metadata options for a transfer job. */
-  metadataOptions?: MetadataOptions | undefined;
-  /** When to overwrite objects that already exist in the sink. The default is that only objects that are different from the source are overwritten. If true, all objects in the sink whose name matches an object in the source are overwritten with the source object. */
-  overwriteObjectsAlreadyExistingInSink?: boolean | undefined;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Storagetransfer_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
-export type S3CompatibleMetadataAuthMethodEnum =
-  | "AUTH_METHOD_UNSPECIFIED"
-  | "AUTH_METHOD_AWS_SIGNATURE_V4"
-  | "AUTH_METHOD_AWS_SIGNATURE_V2";
-export type S3CompatibleMetadataListApiEnum =
-  | "LIST_API_UNSPECIFIED"
-  | "LIST_OBJECTS_V2"
-  | "LIST_OBJECTS";
-export type S3CompatibleMetadataRequestModelEnum =
-  | "REQUEST_MODEL_UNSPECIFIED"
-  | "REQUEST_MODEL_VIRTUAL_HOSTED_STYLE"
-  | "REQUEST_MODEL_PATH_STYLE";
-export type S3CompatibleMetadataProtocolEnum =
-  | "NETWORK_PROTOCOL_UNSPECIFIED"
-  | "NETWORK_PROTOCOL_HTTPS"
-  | "NETWORK_PROTOCOL_HTTP";
-/** S3CompatibleMetadata contains the metadata fields that apply to the basic types of S3-compatible data providers. */
-export interface S3CompatibleMetadata {
-  /** Specifies the authentication and authorization method used by the storage service. When not specified, Transfer Service will attempt to determine right auth method to use. */
-  authMethod?: S3CompatibleMetadataAuthMethodEnum | (string & {}) | undefined;
-  /** The Listing API to use for discovering objects. When not specified, Transfer Service will attempt to determine the right API to use. */
-  listApi?: S3CompatibleMetadataListApiEnum | (string & {}) | undefined;
-  /** Specifies the API request model used to call the storage service. When not specified, the default value of RequestModel REQUEST_MODEL_VIRTUAL_HOSTED_STYLE is used. */
-  requestModel?: S3CompatibleMetadataRequestModelEnum | (string & {}) | undefined;
-  /** Specifies the network protocol of the agent. When not specified, the default value of NetworkProtocol NETWORK_PROTOCOL_HTTPS is used. */
-  protocol?: S3CompatibleMetadataProtocolEnum | (string & {}) | undefined;
-}
-/** An AwsS3CompatibleData resource. */
-export interface AwsS3CompatibleData {
-  /** A S3 compatible metadata. */
-  s3Metadata?: S3CompatibleMetadata | undefined;
-  /** Required. Specifies the name of the bucket. */
-  bucketName?: string | undefined;
-  /** Required. Specifies the endpoint of the storage service. */
-  endpoint?: string | undefined;
-  /** Specifies the region to sign requests with. This can be left blank if requests should be signed with an empty region. */
-  region?: string | undefined;
-  /** Specifies the root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. */
-  path?: string | undefined;
+/** Transfers can be scheduled to recur or to run just once. */
+export interface Schedule {
+  /** The time in UTC that a transfer job is scheduled to run. Transfers may start later than this time. If `start_time_of_day` is not specified: * One-time transfers run immediately. * Recurring transfers run immediately, and each day at midnight UTC, through schedule_end_date. If `start_time_of_day` is specified: * One-time transfers run at the specified time. * Recurring transfers run at the specified time each day, through `schedule_end_date`. */
+  startTimeOfDay?: TimeOfDay | undefined;
+  /** Interval between the start of each scheduled TransferOperation. If unspecified, the default value is 24 hours. This value may not be less than 1 hour. */
+  repeatInterval?: string | undefined;
+  /** The time in UTC that no further transfer operations are scheduled. Combined with schedule_end_date, `end_time_of_day` specifies the end date and time for starting new transfer operations. This field must be greater than or equal to the timestamp corresponding to the combination of schedule_start_date and start_time_of_day, and is subject to the following: * If `end_time_of_day` is not set and `schedule_end_date` is set, then a default value of `23:59:59` is used for `end_time_of_day`. * If `end_time_of_day` is set and `schedule_end_date` is not set, then INVALID_ARGUMENT is returned. */
+  endTimeOfDay?: TimeOfDay | undefined;
+  /** Required. The start date of a transfer. Date boundaries are determined relative to UTC time. If `schedule_start_date` and start_time_of_day are in the past relative to the job's creation time, the transfer starts the day after you schedule the transfer request. **Note:** When starting jobs at or near midnight UTC it is possible that a job starts later than expected. For example, if you send an outbound request on June 1 one millisecond prior to midnight UTC and the Storage Transfer Service server receives the request on June 2, then it creates a TransferJob with `schedule_start_date` set to June 2 and a `start_time_of_day` set to midnight UTC. The first scheduled TransferOperation takes place on June 3 at midnight UTC. */
+  scheduleStartDate?: Storagetransfer_Date | undefined;
+  /** The last day a transfer runs. Date boundaries are determined relative to UTC time. A job runs once per 24 hours within the following guidelines: * If `schedule_end_date` and schedule_start_date are the same and in the future relative to UTC, the transfer is executed only one time. * If `schedule_end_date` is later than `schedule_start_date` and `schedule_end_date` is in the future relative to UTC, the job runs each day at start_time_of_day through `schedule_end_date`. */
+  scheduleEndDate?: Storagetransfer_Date | undefined;
 }
 /** Azure credentials For information on our data retention policy for user credentials, see [User credentials](/storage-transfer/docs/data-retention#user-credentials). */
 export interface AzureCredentials {
@@ -307,54 +222,104 @@ export interface FederatedIdentityConfig {
 }
 /** An AzureBlobStorageData resource can be a data source, but not a data sink. An AzureBlobStorageData resource represents one Azure container. The storage account determines the [Azure endpoint](https://docs.microsoft.com/en-us/azure/storage/common/storage-create-storage-account#storage-account-endpoints). In an AzureBlobStorageData resource, a blobs's name is the [Azure Blob Storage blob's key name](https://docs.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata#blob-names). */
 export interface AzureBlobStorageData {
-  /** Required. The name of the Azure Storage account. */
-  storageAccount?: string | undefined;
+  /** Root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. */
+  path?: string | undefined;
   /** Required. Input only. Credentials used to authenticate API requests to Azure. For information on our data retention policy for user credentials, see [User credentials](/storage-transfer/docs/data-retention#user-credentials). */
   azureCredentials?: AzureCredentials | undefined;
   /** Optional. Federated identity config of a user registered Azure application. If `federated_identity_config` is specified, do not specify azure_credentials or credentials_secret. */
   federatedIdentityConfig?: FederatedIdentityConfig | undefined;
+  /** Required. The name of the Azure Storage account. */
+  storageAccount?: string | undefined;
+  /** Service Directory Service to be used as the endpoint for transfers from a custom VPC. Format: `projects/{project_id}/locations/{location}/namespaces/{namespace}/services/{service}` */
+  privateNetworkService?: string | undefined;
   /** Required. The container to transfer from the Azure Storage account. */
   container?: string | undefined;
   /** Optional. The Resource name of a secret in Secret Manager. The Azure SAS token must be stored in Secret Manager in JSON format: { "sas_token" : "SAS_TOKEN" } GoogleServiceAccount must be granted `roles/secretmanager.secretAccessor` for the resource. See [Configure access to a source: Microsoft Azure Blob Storage] (https://cloud.google.com/storage-transfer/docs/source-microsoft-azure#secret_manager) for more information. If `credentials_secret` is specified, do not specify azure_credentials. Format: `projects/{project_number}/secrets/{secret_name}` */
   credentialsSecret?: string | undefined;
-  /** Root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. */
-  path?: string | undefined;
-  /** Service Directory Service to be used as the endpoint for transfers from a custom VPC. Format: `projects/{project_id}/locations/{location}/namespaces/{namespace}/services/{service}` */
-  privateNetworkService?: string | undefined;
 }
-/** In a GcsData resource, an object's name is the Cloud Storage object's name and its "last modification time" refers to the object's `updated` property of Cloud Storage objects, which changes when the content or the metadata of the object is updated. */
-export interface GcsData {
-  /** Root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. The root path value must meet [Object Name Requirements](/storage/docs/naming#objectnames). */
+/** An HdfsData resource specifies a path within an HDFS entity (e.g. a cluster). All cluster-specific settings, such as namenodes and ports, are configured on the transfer agents servicing requests, so HdfsData only contains the root path to the data in our transfer. */
+export interface HdfsData {
+  /** Root path to transfer files. */
   path?: string | undefined;
-  /** Preview. Enables the transfer of managed folders between Cloud Storage buckets. Set this option on the gcs_data_source. If set to true: - Managed folders in the source bucket are transferred to the destination bucket. - Managed folders in the destination bucket are overwritten. Other OVERWRITE options are not supported. See [Transfer Cloud Storage managed folders](/storage-transfer/docs/managed-folders). */
-  managedFolderTransferEnabled?: boolean | undefined;
-  /** Required. Cloud Storage bucket name. Must meet [Bucket Name Requirements](/storage/docs/naming#requirements). */
+}
+/** Specifies where the manifest is located. */
+export interface TransferManifest {
+  /** Specifies the path to the manifest in Cloud Storage. The Google-managed service account for the transfer must have `storage.objects.get` permission for this object. An example path is `gs://bucket_name/path/manifest.csv`. */
+  location?: string | undefined;
+}
+export type S3CompatibleMetadataRequestModelEnum =
+  | "REQUEST_MODEL_UNSPECIFIED"
+  | "REQUEST_MODEL_VIRTUAL_HOSTED_STYLE"
+  | "REQUEST_MODEL_PATH_STYLE";
+export type S3CompatibleMetadataAuthMethodEnum =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "AUTH_METHOD_AWS_SIGNATURE_V4"
+  | "AUTH_METHOD_AWS_SIGNATURE_V2";
+export type S3CompatibleMetadataListApiEnum =
+  | "LIST_API_UNSPECIFIED"
+  | "LIST_OBJECTS_V2"
+  | "LIST_OBJECTS";
+export type S3CompatibleMetadataProtocolEnum =
+  | "NETWORK_PROTOCOL_UNSPECIFIED"
+  | "NETWORK_PROTOCOL_HTTPS"
+  | "NETWORK_PROTOCOL_HTTP";
+/** S3CompatibleMetadata contains the metadata fields that apply to the basic types of S3-compatible data providers. */
+export interface S3CompatibleMetadata {
+  /** Specifies the API request model used to call the storage service. When not specified, the default value of RequestModel REQUEST_MODEL_VIRTUAL_HOSTED_STYLE is used. */
+  requestModel?: S3CompatibleMetadataRequestModelEnum | (string & {}) | undefined;
+  /** Specifies the authentication and authorization method used by the storage service. When not specified, Transfer Service will attempt to determine right auth method to use. */
+  authMethod?: S3CompatibleMetadataAuthMethodEnum | (string & {}) | undefined;
+  /** The Listing API to use for discovering objects. When not specified, Transfer Service will attempt to determine the right API to use. */
+  listApi?: S3CompatibleMetadataListApiEnum | (string & {}) | undefined;
+  /** Specifies the network protocol of the agent. When not specified, the default value of NetworkProtocol NETWORK_PROTOCOL_HTTPS is used. */
+  protocol?: S3CompatibleMetadataProtocolEnum | (string & {}) | undefined;
+}
+/** An AwsS3CompatibleData resource. */
+export interface AwsS3CompatibleData {
+  /** Required. Specifies the endpoint of the storage service. */
+  endpoint?: string | undefined;
+  /** A S3 compatible metadata. */
+  s3Metadata?: S3CompatibleMetadata | undefined;
+  /** Required. Specifies the name of the bucket. */
   bucketName?: string | undefined;
-}
-export type StringList = Array<string>;
-/** Conditions that determine which objects are transferred. Applies only to Cloud Data Sources such as S3, Azure, and Cloud Storage. The "last modification time" refers to the time of the last change to the object's content or metadata -- specifically, this is the `updated` property of Cloud Storage objects, the `LastModified` field of S3 objects, and the `Last-Modified` header of Azure blobs. For S3 objects, the `LastModified` value is the time the object begins uploading. If the object meets your "last modification time" criteria, but has not finished uploading, the object is not transferred. See [Transfer from Amazon S3 to Cloud Storage](https://cloud.google.com/storage-transfer/docs/create-transfers/agentless/s3#transfer_options) for more information. Transfers with a PosixFilesystem source or destination don't support `ObjectConditions`. */
-export interface ObjectConditions {
-  /** Ensures that objects are not transferred until a specific minimum time has elapsed after the "last modification time". When a TransferOperation begins, objects with a "last modification time" are transferred only if the elapsed time between the start_time of the `TransferOperation` and the "last modification time" of the object is equal to or greater than the value of min_time_elapsed_since_last_modification`. Objects that do not have a "last modification time" are also transferred. */
-  minTimeElapsedSinceLastModification?: string | undefined;
-  /** Ensures that objects are not transferred if a specific maximum time has elapsed since the "last modification time". When a TransferOperation begins, objects with a "last modification time" are transferred only if the elapsed time between the start_time of the `TransferOperation`and the "last modification time" of the object is less than the value of max_time_elapsed_since_last_modification`. Objects that do not have a "last modification time" are also transferred. */
-  maxTimeElapsedSinceLastModification?: string | undefined;
-  /** If you specify `exclude_prefixes`, Storage Transfer Service uses the items in the `exclude_prefixes` array to determine which objects to exclude from a transfer. Objects must not start with one of the matching `exclude_prefixes` for inclusion in a transfer. The following are requirements of `exclude_prefixes`: * Each exclude-prefix can contain any sequence of Unicode characters, to a max length of 1024 bytes when UTF8-encoded, and must not contain Carriage Return or Line Feed characters. Wildcard matching and regular expression matching are not supported. * Each exclude-prefix must omit the leading slash. For example, to exclude the object `s3://my-aws-bucket/logs/y=2015/requests.gz`, specify the exclude-prefix as `logs/y=2015/requests.gz`. * None of the exclude-prefix values can be empty, if specified. * Each exclude-prefix must exclude a distinct portion of the object namespace. No exclude-prefix may be a prefix of another exclude-prefix. * If include_prefixes is specified, then each exclude-prefix must start with the value of a path explicitly included by `include_prefixes`. The max size of `exclude_prefixes` is 1000. For more information, see [Filtering objects from transfers](/storage-transfer/docs/filtering-objects-from-transfers). */
-  excludePrefixes?: StringList | undefined;
-  /** Optional. If specified, objects in the source matching any of the storage classes in this field will be transferred. Objects in storage classes not included in this field will be skipped. If empty, the default behavior regarding the storage classes is applied. This includes all storage classes except "GLACIER" as per default behavior. Currently, this field only supports S3 data source. For the list of valid Amazon S3 storage classnames, please refer to the AWS documentation: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html */
-  includeStorageClasses?: StringList | undefined;
-  /** If specified, only objects with a "last modification time" on or after this timestamp and objects that don't have a "last modification time" are transferred. The `last_modified_since` and `last_modified_before` fields can be used together for chunked data processing. For example, consider a script that processes each day's worth of data at a time. For that you'd set each of the fields as follows: * `last_modified_since` to the start of the day * `last_modified_before` to the end of the day */
-  lastModifiedSince?: string | undefined;
-  /** If specified, only objects with a "last modification time" before this timestamp and objects that don't have a "last modification time" are transferred. */
-  lastModifiedBefore?: string | undefined;
-  /** If you specify `include_prefixes`, Storage Transfer Service uses the items in the `include_prefixes` array to determine which objects to include in a transfer. Objects must start with one of the matching `include_prefixes` for inclusion in the transfer. If exclude_prefixes is specified, objects must not start with any of the `exclude_prefixes` specified for inclusion in the transfer. The following are requirements of `include_prefixes`: * Each include-prefix can contain any sequence of Unicode characters, to a max length of 1024 bytes when UTF8-encoded, and must not contain Carriage Return or Line Feed characters. Wildcard matching and regular expression matching are not supported. * Each include-prefix must omit the leading slash. For example, to include the object `s3://my-aws-bucket/logs/y=2015/requests.gz`, specify the include-prefix as `logs/y=2015/requests.gz`. * None of the include-prefix values can be empty, if specified. * Each include-prefix must include a distinct portion of the object namespace. No include-prefix may be a prefix of another include-prefix. The max size of `include_prefixes` is 1000. For more information, see [Filtering objects from transfers](/storage-transfer/docs/filtering-objects-from-transfers). */
-  includePrefixes?: StringList | undefined;
-  /** Optional. If specified, only objects matching this glob are transferred. */
-  matchGlob?: string | undefined;
+  /** Specifies the root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. */
+  path?: string | undefined;
+  /** Specifies the region to sign requests with. This can be left blank if requests should be signed with an empty region. */
+  region?: string | undefined;
 }
 /** A POSIX filesystem resource. */
 export interface PosixFilesystem {
   /** Root directory path to the filesystem. */
   rootDirectory?: string | undefined;
+}
+export type StringList = Array<string>;
+/** Conditions that determine which objects are transferred. Applies only to Cloud Data Sources such as S3, Azure, and Cloud Storage. The "last modification time" refers to the time of the last change to the object's content or metadata -- specifically, this is the `updated` property of Cloud Storage objects, the `LastModified` field of S3 objects, and the `Last-Modified` header of Azure blobs. For S3 objects, the `LastModified` value is the time the object begins uploading. If the object meets your "last modification time" criteria, but has not finished uploading, the object is not transferred. See [Transfer from Amazon S3 to Cloud Storage](https://cloud.google.com/storage-transfer/docs/create-transfers/agentless/s3#transfer_options) for more information. Transfers with a PosixFilesystem source or destination don't support `ObjectConditions`. */
+export interface ObjectConditions {
+  /** If specified, only objects with a "last modification time" before this timestamp and objects that don't have a "last modification time" are transferred. */
+  lastModifiedBefore?: string | undefined;
+  /** If you specify `exclude_prefixes`, Storage Transfer Service uses the items in the `exclude_prefixes` array to determine which objects to exclude from a transfer. Objects must not start with one of the matching `exclude_prefixes` for inclusion in a transfer. The following are requirements of `exclude_prefixes`: * Each exclude-prefix can contain any sequence of Unicode characters, to a max length of 1024 bytes when UTF8-encoded, and must not contain Carriage Return or Line Feed characters. Wildcard matching and regular expression matching are not supported. * Each exclude-prefix must omit the leading slash. For example, to exclude the object `s3://my-aws-bucket/logs/y=2015/requests.gz`, specify the exclude-prefix as `logs/y=2015/requests.gz`. * None of the exclude-prefix values can be empty, if specified. * Each exclude-prefix must exclude a distinct portion of the object namespace. No exclude-prefix may be a prefix of another exclude-prefix. * If include_prefixes is specified, then each exclude-prefix must start with the value of a path explicitly included by `include_prefixes`. The max size of `exclude_prefixes` is 1000. For more information, see [Filtering objects from transfers](/storage-transfer/docs/filtering-objects-from-transfers). */
+  excludePrefixes?: StringList | undefined;
+  /** If specified, only objects with a "last modification time" on or after this timestamp and objects that don't have a "last modification time" are transferred. The `last_modified_since` and `last_modified_before` fields can be used together for chunked data processing. For example, consider a script that processes each day's worth of data at a time. For that you'd set each of the fields as follows: * `last_modified_since` to the start of the day * `last_modified_before` to the end of the day */
+  lastModifiedSince?: string | undefined;
+  /** Optional. If specified, only objects matching this glob are transferred. */
+  matchGlob?: string | undefined;
+  /** If you specify `include_prefixes`, Storage Transfer Service uses the items in the `include_prefixes` array to determine which objects to include in a transfer. Objects must start with one of the matching `include_prefixes` for inclusion in the transfer. If exclude_prefixes is specified, objects must not start with any of the `exclude_prefixes` specified for inclusion in the transfer. The following are requirements of `include_prefixes`: * Each include-prefix can contain any sequence of Unicode characters, to a max length of 1024 bytes when UTF8-encoded, and must not contain Carriage Return or Line Feed characters. Wildcard matching and regular expression matching are not supported. * Each include-prefix must omit the leading slash. For example, to include the object `s3://my-aws-bucket/logs/y=2015/requests.gz`, specify the include-prefix as `logs/y=2015/requests.gz`. * None of the include-prefix values can be empty, if specified. * Each include-prefix must include a distinct portion of the object namespace. No include-prefix may be a prefix of another include-prefix. The max size of `include_prefixes` is 1000. For more information, see [Filtering objects from transfers](/storage-transfer/docs/filtering-objects-from-transfers). */
+  includePrefixes?: StringList | undefined;
+  /** Ensures that objects are not transferred if a specific maximum time has elapsed since the "last modification time". When a TransferOperation begins, objects with a "last modification time" are transferred only if the elapsed time between the start_time of the `TransferOperation`and the "last modification time" of the object is less than the value of max_time_elapsed_since_last_modification`. Objects that do not have a "last modification time" are also transferred. */
+  maxTimeElapsedSinceLastModification?: string | undefined;
+  /** Optional. If specified, objects in the source matching any of the storage classes in this field will be transferred. Objects in storage classes not included in this field will be skipped. If empty, the default behavior regarding the storage classes is applied. This includes all storage classes except "GLACIER" as per default behavior. Currently, this field only supports S3 data source. For the list of valid Amazon S3 storage classnames, please refer to the AWS documentation: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sc-howtoset.html */
+  includeStorageClasses?: StringList | undefined;
+  /** Ensures that objects are not transferred until a specific minimum time has elapsed after the "last modification time". When a TransferOperation begins, objects with a "last modification time" are transferred only if the elapsed time between the start_time of the `TransferOperation` and the "last modification time" of the object is equal to or greater than the value of min_time_elapsed_since_last_modification`. Objects that do not have a "last modification time" are also transferred. */
+  minTimeElapsedSinceLastModification?: string | undefined;
+}
+/** In a GcsData resource, an object's name is the Cloud Storage object's name and its "last modification time" refers to the object's `updated` property of Cloud Storage objects, which changes when the content or the metadata of the object is updated. */
+export interface GcsData {
+  /** Root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. The root path value must meet [Object Name Requirements](/storage/docs/naming#objectnames). */
+  path?: string | undefined;
+  /** Required. Cloud Storage bucket name. Must meet [Bucket Name Requirements](/storage/docs/naming#requirements). */
+  bucketName?: string | undefined;
+  /** Preview. Enables the transfer of managed folders between Cloud Storage buckets. Set this option on the gcs_data_source. If set to true: - Managed folders in the source bucket are transferred to the destination bucket. - Managed folders in the destination bucket are overwritten. Other OVERWRITE options are not supported. See [Transfer Cloud Storage managed folders](/storage-transfer/docs/managed-folders). */
+  managedFolderTransferEnabled?: boolean | undefined;
 }
 /** AWS access key (see [AWS Security Credentials](https://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)). For information on our data retention policy for user credentials, see [User credentials](/storage-transfer/docs/data-retention#user-credentials). */
 export interface AwsAccessKey {
@@ -365,148 +330,183 @@ export interface AwsAccessKey {
 }
 /** An AwsS3Data resource can be a data source, but not a data sink. In an AwsS3Data resource, an object's name is the S3 object's key name. */
 export interface AwsS3Data {
-  /** Optional. The CloudFront distribution domain name pointing to this bucket, to use when fetching. See [Transfer from S3 via CloudFront](https://cloud.google.com/storage-transfer/docs/s3-cloudfront) for more information. Format: `https://{id}.cloudfront.net` or any valid custom domain. Must begin with `https://`. */
-  cloudfrontDomain?: string | undefined;
-  /** Optional. The Resource name of a secret in Secret Manager. AWS credentials must be stored in Secret Manager in JSON format: { "access_key_id": "ACCESS_KEY_ID", "secret_access_key": "SECRET_ACCESS_KEY" } GoogleServiceAccount must be granted `roles/secretmanager.secretAccessor` for the resource. See [Configure access to a source: Amazon S3] (https://cloud.google.com/storage-transfer/docs/source-amazon-s3#secret_manager) for more information. If `credentials_secret` is specified, do not specify role_arn or aws_access_key. Format: `projects/{project_number}/secrets/{secret_name}` */
-  credentialsSecret?: string | undefined;
   /** Root path to transfer objects. Must be an empty string or full path name that ends with a '/'. This field is treated as an object prefix. As such, it should generally not begin with a '/'. */
   path?: string | undefined;
   /** Egress bytes over a Google-managed private network. This network is shared between other users of Storage Transfer Service. */
   managedPrivateNetwork?: boolean | undefined;
-  /** The Amazon Resource Name (ARN) of the role to support temporary credentials via `AssumeRoleWithWebIdentity`. For more information about ARNs, see [IAM ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns). When a role ARN is provided, Transfer Service fetches temporary credentials for the session using a `AssumeRoleWithWebIdentity` call for the provided role using the GoogleServiceAccount for this project. */
-  roleArn?: string | undefined;
-  /** Input only. AWS access key used to sign the API requests to the AWS S3 bucket. Permissions on the bucket must be granted to the access ID of the AWS access key. For information on our data retention policy for user credentials, see [User credentials](/storage-transfer/docs/data-retention#user-credentials). */
-  awsAccessKey?: AwsAccessKey | undefined;
-  /** Service Directory Service to be used as the endpoint for transfers from a custom VPC. Format: `projects/{project_id}/locations/{location}/namespaces/{namespace}/services/{service}` */
-  privateNetworkService?: string | undefined;
+  /** Optional. The Resource name of a secret in Secret Manager. AWS credentials must be stored in Secret Manager in JSON format: { "access_key_id": "ACCESS_KEY_ID", "secret_access_key": "SECRET_ACCESS_KEY" } GoogleServiceAccount must be granted `roles/secretmanager.secretAccessor` for the resource. See [Configure access to a source: Amazon S3] (https://cloud.google.com/storage-transfer/docs/source-amazon-s3#secret_manager) for more information. If `credentials_secret` is specified, do not specify role_arn or aws_access_key. Format: `projects/{project_number}/secrets/{secret_name}` */
+  credentialsSecret?: string | undefined;
   /** Required. S3 Bucket name (see [Creating a bucket](https://docs.aws.amazon.com/AmazonS3/latest/dev/create-bucket-get-location-example.html)). */
   bucketName?: string | undefined;
-}
-/** Specifies where the manifest is located. */
-export interface TransferManifest {
-  /** Specifies the path to the manifest in Cloud Storage. The Google-managed service account for the transfer must have `storage.objects.get` permission for this object. An example path is `gs://bucket_name/path/manifest.csv`. */
-  location?: string | undefined;
-}
-/** An HdfsData resource specifies a path within an HDFS entity (e.g. a cluster). All cluster-specific settings, such as namenodes and ports, are configured on the transfer agents servicing requests, so HdfsData only contains the root path to the data in our transfer. */
-export interface HdfsData {
-  /** Root path to transfer files. */
-  path?: string | undefined;
+  /** The Amazon Resource Name (ARN) of the role to support temporary credentials via `AssumeRoleWithWebIdentity`. For more information about ARNs, see [IAM ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns). When a role ARN is provided, Transfer Service fetches temporary credentials for the session using a `AssumeRoleWithWebIdentity` call for the provided role using the GoogleServiceAccount for this project. */
+  roleArn?: string | undefined;
+  /** Service Directory Service to be used as the endpoint for transfers from a custom VPC. Format: `projects/{project_id}/locations/{location}/namespaces/{namespace}/services/{service}` */
+  privateNetworkService?: string | undefined;
+  /** Optional. The CloudFront distribution domain name pointing to this bucket, to use when fetching. See [Transfer from S3 via CloudFront](https://cloud.google.com/storage-transfer/docs/s3-cloudfront) for more information. Format: `https://{id}.cloudfront.net` or any valid custom domain. Must begin with `https://`. */
+  cloudfrontDomain?: string | undefined;
+  /** Input only. AWS access key used to sign the API requests to the AWS S3 bucket. Permissions on the bucket must be granted to the access ID of the AWS access key. For information on our data retention policy for user credentials, see [User credentials](/storage-transfer/docs/data-retention#user-credentials). */
+  awsAccessKey?: AwsAccessKey | undefined;
 }
 /** An HttpData resource specifies a list of objects on the web to be transferred over HTTP. The information of the objects to be transferred is contained in a file referenced by a URL. The first line in the file must be `"TsvHttpData-1.0"`, which specifies the format of the file. Subsequent lines specify the information of the list of objects, one object per list entry. Each entry has the following tab-delimited fields: * **HTTP URL** -- The location of the object. * **Length** -- The size of the object in bytes. * **MD5** -- The base64-encoded MD5 hash of the object. For an example of a valid TSV file, see [Transferring data from URLs](https://cloud.google.com/storage-transfer/docs/create-url-list). When transferring data based on a URL list, keep the following in mind: * When an object located at `http(s)://hostname:port/` is transferred to a data sink, the name of the object at the data sink is `/`. * If the specified size of an object does not match the actual size of the object fetched, the object is not transferred. * If the specified MD5 does not match the MD5 computed from the transferred bytes, the object transfer fails. * Ensure that each URL you specify is publicly accessible. For example, in Cloud Storage you can [share an object publicly] (/storage/docs/cloud-console#_sharingdata) and get a link to it. * Storage Transfer Service obeys `robots.txt` rules and requires the source HTTP server to support `Range` requests and to return a `Content-Length` header in each response. * ObjectConditions have no effect when filtering objects to transfer. */
 export interface HttpData {
   /** Required. The URL that points to the file that stores the object list entries. This file must allow public access. The URL is either an HTTP/HTTPS address (e.g. `https://example.com/urllist.tsv`) or a Cloud Storage path (e.g. `gs://my-bucket/urllist.tsv`). */
   listUrl?: string | undefined;
 }
+export type MetadataOptionsSymlinkEnum =
+  | "SYMLINK_UNSPECIFIED"
+  | "SYMLINK_SKIP"
+  | "SYMLINK_PRESERVE";
+export type MetadataOptionsTimeCreatedEnum =
+  | "TIME_CREATED_UNSPECIFIED"
+  | "TIME_CREATED_SKIP"
+  | "TIME_CREATED_PRESERVE_AS_CUSTOM_TIME";
+export type MetadataOptionsTemporaryHoldEnum =
+  | "TEMPORARY_HOLD_UNSPECIFIED"
+  | "TEMPORARY_HOLD_SKIP"
+  | "TEMPORARY_HOLD_PRESERVE";
+export type MetadataOptionsModeEnum = "MODE_UNSPECIFIED" | "MODE_SKIP" | "MODE_PRESERVE";
+export type MetadataOptionsAclEnum =
+  | "ACL_UNSPECIFIED"
+  | "ACL_DESTINATION_BUCKET_DEFAULT"
+  | "ACL_PRESERVE";
+export type MetadataOptionsStorageClassEnum =
+  | "STORAGE_CLASS_UNSPECIFIED"
+  | "STORAGE_CLASS_DESTINATION_BUCKET_DEFAULT"
+  | "STORAGE_CLASS_PRESERVE"
+  | "STORAGE_CLASS_STANDARD"
+  | "STORAGE_CLASS_NEARLINE"
+  | "STORAGE_CLASS_COLDLINE"
+  | "STORAGE_CLASS_ARCHIVE";
+export type MetadataOptionsGidEnum = "GID_UNSPECIFIED" | "GID_SKIP" | "GID_NUMBER";
+export type MetadataOptionsUidEnum = "UID_UNSPECIFIED" | "UID_SKIP" | "UID_NUMBER";
+export type MetadataOptionsKmsKeyEnum =
+  | "KMS_KEY_UNSPECIFIED"
+  | "KMS_KEY_DESTINATION_BUCKET_DEFAULT"
+  | "KMS_KEY_PRESERVE";
+/** Specifies the metadata options for running a transfer. */
+export interface MetadataOptions {
+  /** Specifies how symlinks should be handled by the transfer. By default, symlinks are not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
+  symlink?: MetadataOptionsSymlinkEnum | (string & {}) | undefined;
+  /** Specifies how each object's `timeCreated` metadata is preserved for transfers. If unspecified, the default behavior is the same as TIME_CREATED_SKIP. This behavior is supported for transfers to Cloud Storage buckets from Cloud Storage, Amazon S3, S3-compatible storage, and Azure sources. */
+  timeCreated?: MetadataOptionsTimeCreatedEnum | (string & {}) | undefined;
+  /** Specifies how each object's temporary hold status should be preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as TEMPORARY_HOLD_PRESERVE. */
+  temporaryHold?: MetadataOptionsTemporaryHoldEnum | (string & {}) | undefined;
+  /** Specifies how each file's mode attribute should be handled by the transfer. By default, mode is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
+  mode?: MetadataOptionsModeEnum | (string & {}) | undefined;
+  /** Specifies how each object's ACLs should be preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as ACL_DESTINATION_BUCKET_DEFAULT. */
+  acl?: MetadataOptionsAclEnum | (string & {}) | undefined;
+  /** Specifies the storage class to set on objects being transferred to Google Cloud Storage buckets. If unspecified, the default behavior is the same as STORAGE_CLASS_DESTINATION_BUCKET_DEFAULT. */
+  storageClass?: MetadataOptionsStorageClassEnum | (string & {}) | undefined;
+  /** Specifies how each file's POSIX group ID (GID) attribute should be handled by the transfer. By default, GID is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
+  gid?: MetadataOptionsGidEnum | (string & {}) | undefined;
+  /** Specifies how each file's POSIX user ID (UID) attribute should be handled by the transfer. By default, UID is not preserved. Only applicable to transfers involving POSIX file systems, and ignored for other transfers. */
+  uid?: MetadataOptionsUidEnum | (string & {}) | undefined;
+  /** Specifies how each object's Cloud KMS customer-managed encryption key (CMEK) is preserved for transfers between Google Cloud Storage buckets. If unspecified, the default behavior is the same as KMS_KEY_DESTINATION_BUCKET_DEFAULT. */
+  kmsKey?: MetadataOptionsKmsKeyEnum | (string & {}) | undefined;
+}
+export type TransferOptionsOverwriteWhenEnum =
+  | "OVERWRITE_WHEN_UNSPECIFIED"
+  | "DIFFERENT"
+  | "NEVER"
+  | "ALWAYS";
+/** TransferOptions define the actions to be performed on objects in a transfer. */
+export interface TransferOptions {
+  /** Represents the selected metadata options for a transfer job. */
+  metadataOptions?: MetadataOptions | undefined;
+  /** When to overwrite objects that already exist in the sink. The default is that only objects that are different from the source are overwritten. If true, all objects in the sink whose name matches an object in the source are overwritten with the source object. */
+  overwriteObjectsAlreadyExistingInSink?: boolean | undefined;
+  /** Whether objects should be deleted from the source after they are transferred to the sink. **Note:** This option and delete_objects_unique_in_sink are mutually exclusive. */
+  deleteObjectsFromSourceAfterTransfer?: boolean | undefined;
+  /** Whether objects that exist only in the sink should be deleted from the sink. **Note:** This option and delete_objects_from_source_after_transfer are mutually exclusive. */
+  deleteObjectsUniqueInSink?: boolean | undefined;
+  /** When to overwrite objects that already exist in the sink. If not set, overwrite behavior is determined by overwrite_objects_already_existing_in_sink. */
+  overwriteWhen?: TransferOptionsOverwriteWhenEnum | (string & {}) | undefined;
+}
 /** Configuration for running a transfer. */
 export interface TransferSpec {
-  /** Specifies the agent pool name associated with the posix data source. When unspecified, the default name is used. */
-  sourceAgentPoolName?: string | undefined;
-  /** If the option delete_objects_unique_in_sink is `true` and time-based object conditions such as 'last modification time' are specified, the request fails with an INVALID_ARGUMENT error. */
-  transferOptions?: TransferOptions | undefined;
-  /** Optional. An AWS S3 compatible data source. */
-  awsS3CompatibleDataSource?: AwsS3CompatibleData | undefined;
   /** Optional. An Azure Blob Storage data source. */
   azureBlobStorageDataSource?: AzureBlobStorageData | undefined;
-  /** Optional. A Cloud Storage data sink. */
-  gcsDataSink?: GcsData | undefined;
-  /** Only objects that satisfy these object conditions are included in the set of data source and data sink objects. Object conditions based on objects' "last modification time" do not exclude objects in a data sink. */
-  objectConditions?: ObjectConditions | undefined;
+  /** Specifies the agent pool name associated with the posix data sink. When unspecified, the default name is used. */
+  sinkAgentPoolName?: string | undefined;
+  /** Optional. An HDFS cluster data source. */
+  hdfsDataSource?: HdfsData | undefined;
+  /** A manifest file provides a list of objects to be transferred from the data source. This field points to the location of the manifest file. Otherwise, the entire source bucket is used. ObjectConditions still apply. */
+  transferManifest?: TransferManifest | undefined;
+  /** Optional. An AWS S3 compatible data source. */
+  awsS3CompatibleDataSource?: AwsS3CompatibleData | undefined;
   /** Optional. A POSIX Filesystem data source. */
   posixDataSource?: PosixFilesystem | undefined;
+  /** Only objects that satisfy these object conditions are included in the set of data source and data sink objects. Object conditions based on objects' "last modification time" do not exclude objects in a data sink. */
+  objectConditions?: ObjectConditions | undefined;
+  /** Specifies the agent pool name associated with the posix data source. When unspecified, the default name is used. */
+  sourceAgentPoolName?: string | undefined;
   /** Optional. A Cloud Storage data source. */
   gcsDataSource?: GcsData | undefined;
   /** Optional. An AWS S3 data source. */
   awsS3DataSource?: AwsS3Data | undefined;
-  /** A manifest file provides a list of objects to be transferred from the data source. This field points to the location of the manifest file. Otherwise, the entire source bucket is used. ObjectConditions still apply. */
-  transferManifest?: TransferManifest | undefined;
-  /** Optional. A POSIX Filesystem data sink. */
-  posixDataSink?: PosixFilesystem | undefined;
   /** For transfers between file systems, specifies a Cloud Storage bucket to be used as an intermediate location through which to transfer data. See [Transfer data between file systems](https://cloud.google.com/storage-transfer/docs/file-to-file) for more information. */
   gcsIntermediateDataLocation?: GcsData | undefined;
-  /** Optional. An HDFS cluster data source. */
-  hdfsDataSource?: HdfsData | undefined;
-  /** Specifies the agent pool name associated with the posix data sink. When unspecified, the default name is used. */
-  sinkAgentPoolName?: string | undefined;
+  /** Optional. A Cloud Storage data sink. */
+  gcsDataSink?: GcsData | undefined;
   /** Optional. An HTTP URL data source. */
   httpDataSource?: HttpData | undefined;
+  /** Optional. A POSIX Filesystem data sink. */
+  posixDataSink?: PosixFilesystem | undefined;
+  /** If the option delete_objects_unique_in_sink is `true` and time-based object conditions such as 'last modification time' are specified, the request fails with an INVALID_ARGUMENT error. */
+  transferOptions?: TransferOptions | undefined;
 }
-export type TransferJobStatusEnum = "STATUS_UNSPECIFIED" | "ENABLED" | "DISABLED" | "DELETED";
+/** Specifies the Event-driven transfer options. Event-driven transfers listen to an event stream to transfer updated files. */
+export interface EventStream {
+  /** Required. Specifies a unique name of the resource such as AWS SQS ARN in the form 'arn:aws:sqs:region:account_id:queue_name', or Pub/Sub subscription resource name in the form 'projects/{project}/subscriptions/{sub}'. */
+  name?: string | undefined;
+  /** Specifies the date and time that Storage Transfer Service starts listening for events from this stream. If no start time is specified or start time is in the past, Storage Transfer Service starts listening immediately. */
+  eventStreamStartTime?: string | undefined;
+  /** Specifies the data and time at which Storage Transfer Service stops listening for events from this stream. After this time, any transfers in progress will complete, but no new transfers are initiated. */
+  eventStreamExpirationTime?: string | undefined;
+}
 /** Specifies the configuration for a cross-bucket replication job. Cross-bucket replication copies new or updated objects from a source Cloud Storage bucket to a destination Cloud Storage bucket. Existing objects in the source bucket are not copied by a new cross-bucket replication job. */
 export interface ReplicationSpec {
   /** The Cloud Storage bucket from which to replicate objects. */
   gcsDataSource?: GcsData | undefined;
-  /** The Cloud Storage bucket to which to replicate objects. */
-  gcsDataSink?: GcsData | undefined;
   /** Object conditions that determine which objects are transferred. For replication jobs, only `include_prefixes` and `exclude_prefixes` are supported. */
   objectConditions?: ObjectConditions | undefined;
   /** Specifies the metadata options to be applied during replication. Delete options are not supported. If a delete option is specified, the request fails with an INVALID_ARGUMENT error. */
   transferOptions?: TransferOptions | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Storagetransfer_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-}
-/** Transfers can be scheduled to recur or to run just once. */
-export interface Schedule {
-  /** The last day a transfer runs. Date boundaries are determined relative to UTC time. A job runs once per 24 hours within the following guidelines: * If `schedule_end_date` and schedule_start_date are the same and in the future relative to UTC, the transfer is executed only one time. * If `schedule_end_date` is later than `schedule_start_date` and `schedule_end_date` is in the future relative to UTC, the job runs each day at start_time_of_day through `schedule_end_date`. */
-  scheduleEndDate?: Storagetransfer_Date | undefined;
-  /** Required. The start date of a transfer. Date boundaries are determined relative to UTC time. If `schedule_start_date` and start_time_of_day are in the past relative to the job's creation time, the transfer starts the day after you schedule the transfer request. **Note:** When starting jobs at or near midnight UTC it is possible that a job starts later than expected. For example, if you send an outbound request on June 1 one millisecond prior to midnight UTC and the Storage Transfer Service server receives the request on June 2, then it creates a TransferJob with `schedule_start_date` set to June 2 and a `start_time_of_day` set to midnight UTC. The first scheduled TransferOperation takes place on June 3 at midnight UTC. */
-  scheduleStartDate?: Storagetransfer_Date | undefined;
-  /** The time in UTC that a transfer job is scheduled to run. Transfers may start later than this time. If `start_time_of_day` is not specified: * One-time transfers run immediately. * Recurring transfers run immediately, and each day at midnight UTC, through schedule_end_date. If `start_time_of_day` is specified: * One-time transfers run at the specified time. * Recurring transfers run at the specified time each day, through `schedule_end_date`. */
-  startTimeOfDay?: TimeOfDay | undefined;
-  /** Interval between the start of each scheduled TransferOperation. If unspecified, the default value is 24 hours. This value may not be less than 1 hour. */
-  repeatInterval?: string | undefined;
-  /** The time in UTC that no further transfer operations are scheduled. Combined with schedule_end_date, `end_time_of_day` specifies the end date and time for starting new transfer operations. This field must be greater than or equal to the timestamp corresponding to the combination of schedule_start_date and start_time_of_day, and is subject to the following: * If `end_time_of_day` is not set and `schedule_end_date` is set, then a default value of `23:59:59` is used for `end_time_of_day`. * If `end_time_of_day` is set and `schedule_end_date` is not set, then INVALID_ARGUMENT is returned. */
-  endTimeOfDay?: TimeOfDay | undefined;
+  /** The Cloud Storage bucket to which to replicate objects. */
+  gcsDataSink?: GcsData | undefined;
 }
 /** This resource represents the configuration of a transfer job that runs periodically. */
 export interface TransferJob {
-  /** Specifies the event stream for the transfer job for event-driven transfers. When EventStream is specified, the Schedule fields are ignored. */
-  eventStream?: EventStream | undefined;
-  /** Output only. The time that the transfer job was created. */
-  creationTime?: string | undefined;
-  /** Logging configuration. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Notification configuration. */
-  notificationConfig?: NotificationConfig | undefined;
   /** The name of the most recently started TransferOperation of this JobConfig. Present if a TransferOperation has been created for this JobConfig. */
   latestOperationName?: string | undefined;
-  /** Transfer specification. */
-  transferSpec?: TransferSpec | undefined;
-  /** A unique name (within the transfer project) assigned when the job is created. If this field is empty in a CreateTransferJobRequest, Storage Transfer Service assigns a unique name. Otherwise, the specified name is used as the unique name for this job. If the specified name is in use by a job, the creation request fails with an ALREADY_EXISTS error. This name must start with `"transferJobs/"` prefix and end with a letter or a number, and should be no more than 128 characters. For transfers involving PosixFilesystem, this name must start with `transferJobs/OPI` specifically. For all other transfer types, this name must not start with `transferJobs/OPI`. Non-PosixFilesystem example: `"transferJobs/^(?!OPI)[A-Za-z0-9-._~]*[A-Za-z0-9]$"` PosixFilesystem example: `"transferJobs/OPI^[A-Za-z0-9-._~]*[A-Za-z0-9]$"` Applications must not rely on the enforcement of naming requirements involving OPI. Invalid job names fail with an INVALID_ARGUMENT error. */
-  name?: string | undefined;
+  /** Logging configuration. */
+  loggingConfig?: LoggingConfig | undefined;
   /** Output only. The time that the transfer job was last modified. */
   lastModificationTime?: string | undefined;
   /** Status of the job. This value MUST be specified for `CreateTransferJobRequests`. **Note:** The effect of the new job status takes place during a subsequent job run. For example, if you change the job status from ENABLED to DISABLED, and an operation spawned by the transfer is running, the status change would not affect the current operation. */
   status?: TransferJobStatusEnum | (string & {}) | undefined;
-  /** Replication specification. */
-  replicationSpec?: ReplicationSpec | undefined;
+  /** Output only. The time that the transfer job was created. */
+  creationTime?: string | undefined;
   /** Output only. The time that the transfer job was deleted. */
   deletionTime?: string | undefined;
-  /** Optional. The user-managed service account to which to delegate service agent permissions. You can grant Cloud Storage bucket permissions to this service account instead of to the Transfer Service service agent. Either the service account email (`SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com`) or the unique ID (`123456789012345678901`) are accepted. See https://docs.cloud.google.com/storage-transfer/docs/delegate-service-agent-permissions for required permissions. */
-  serviceAccount?: string | undefined;
+  /** Notification configuration. */
+  notificationConfig?: NotificationConfig | undefined;
   /** Specifies schedule for the transfer job. This is an optional field. When the field is not set, the job never executes a transfer, unless you invoke RunTransferJob or update the job to have a non-empty schedule. */
   schedule?: Schedule | undefined;
-  /** A description provided by the user for the job. Its max length is 1024 bytes when Unicode-encoded. */
-  description?: string | undefined;
+  /** Transfer specification. */
+  transferSpec?: TransferSpec | undefined;
+  /** A unique name (within the transfer project) assigned when the job is created. If this field is empty in a CreateTransferJobRequest, Storage Transfer Service assigns a unique name. Otherwise, the specified name is used as the unique name for this job. If the specified name is in use by a job, the creation request fails with an ALREADY_EXISTS error. This name must start with `"transferJobs/"` prefix and end with a letter or a number, and should be no more than 128 characters. For transfers involving PosixFilesystem, this name must start with `transferJobs/OPI` specifically. For all other transfer types, this name must not start with `transferJobs/OPI`. Non-PosixFilesystem example: `"transferJobs/^(?!OPI)[A-Za-z0-9-._~]*[A-Za-z0-9]$"` PosixFilesystem example: `"transferJobs/OPI^[A-Za-z0-9-._~]*[A-Za-z0-9]$"` Applications must not rely on the enforcement of naming requirements involving OPI. Invalid job names fail with an INVALID_ARGUMENT error. */
+  name?: string | undefined;
   /** The ID of the Google Cloud project that owns the job. */
   projectId?: string | undefined;
+  /** Specifies the event stream for the transfer job for event-driven transfers. When EventStream is specified, the Schedule fields are ignored. */
+  eventStream?: EventStream | undefined;
+  /** Replication specification. */
+  replicationSpec?: ReplicationSpec | undefined;
+  /** Optional. The user-managed service account to which to delegate service agent permissions. You can grant Cloud Storage bucket permissions to this service account instead of to the Transfer Service service agent. Either the service account email (`SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com`) or the unique ID (`123456789012345678901`) are accepted. See https://docs.cloud.google.com/storage-transfer/docs/delegate-service-agent-permissions for required permissions. */
+  serviceAccount?: string | undefined;
+  /** A description provided by the user for the job. Its max length is 1024 bytes when Unicode-encoded. */
+  description?: string | undefined;
 }
 export interface CreateTransferJobsRequest extends TransferJob {}
 export interface DeleteProjectsAgentPoolsRequest {
@@ -514,10 +514,10 @@ export interface DeleteProjectsAgentPoolsRequest {
   name: string;
 }
 export interface DeleteTransferJobsRequest {
-  /** Required. The job to delete. */
-  jobName: string;
   /** Required. The ID of the Google Cloud project that owns the job. */
   projectId: string;
+  /** Required. The job to delete. */
+  jobName: string;
 }
 export interface GetGoogleServiceAccountsRequest {
   /** Required. The ID of the Google Cloud project that the Google service account is associated with. */
@@ -535,10 +535,10 @@ export interface GetProjectsAgentPoolsRequest {
   name: string;
 }
 export interface GetTransferJobsRequest {
-  /** Required. The ID of the Google Cloud project that owns the job. */
-  projectId: string;
   /** Required. The job to get. */
   jobName: string;
+  /** Required. The ID of the Google Cloud project that owns the job. */
+  projectId: string;
 }
 export interface GetTransferOperationsRequest {
   /** The name of the operation resource. */
@@ -548,12 +548,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -571,58 +571,58 @@ export interface Operation {
 export interface ListProjectsAgentPoolsRequest {
   /** An optional list of query parameters specified as JSON text in the form of: `{"agentPoolNames":["agentpool1","agentpool2",...]}` Since `agentPoolNames` support multiple values, its values must be specified with array notation. When the filter is either empty or not provided, the list returns all agent pools for the project. */
   filter?: string | undefined;
+  /** The list page token. */
+  pageToken?: string | undefined;
   /** Required. The ID of the Google Cloud project that owns the job. */
   projectId: string;
   /** The list page size. The max allowed value is `256`. */
   pageSize?: number | undefined;
-  /** The list page token. */
-  pageToken?: string | undefined;
 }
 export type AgentPoolList = Array<AgentPool>;
 /** Response from ListAgentPools. */
 export interface ListAgentPoolsResponse {
-  /** A list of agent pools. */
-  agentPools?: AgentPoolList | undefined;
   /** The list next page token. */
   nextPageToken?: string | undefined;
+  /** A list of agent pools. */
+  agentPools?: AgentPoolList | undefined;
 }
 export interface ListTransferJobsRequest {
-  /** Required. A list of query parameters specified as JSON text in the form of: ``` { "projectId":"my_project_id", "jobNames":["jobid1","jobid2",...], "jobStatuses":["status1","status2",...], "dataBackend":"QUERY_REPLICATION_CONFIGS", "sourceBucket":"source-bucket-name", "sinkBucket":"sink-bucket-name", } ``` The JSON formatting in the example is for display only; provide the query parameters without spaces or line breaks. * `projectId` is required. * Since `jobNames` and `jobStatuses` support multiple values, their values must be specified with array notation. `jobNames` and `jobStatuses` are optional. Valid values are case-insensitive: * ENABLED * DISABLED * DELETED * Specify `"dataBackend":"QUERY_REPLICATION_CONFIGS"` to return a list of cross-bucket replication jobs. * Limit the results to jobs from a particular bucket with `sourceBucket` and/or to a particular bucket with `sinkBucket`. */
-  filter: string;
   /** The list page token. */
   pageToken?: string | undefined;
   /** The list page size. The max allowed value is 256. */
   pageSize?: number | undefined;
+  /** Required. A list of query parameters specified as JSON text in the form of: ``` { "projectId":"my_project_id", "jobNames":["jobid1","jobid2",...], "jobStatuses":["status1","status2",...], "dataBackend":"QUERY_REPLICATION_CONFIGS", "sourceBucket":"source-bucket-name", "sinkBucket":"sink-bucket-name", } ``` The JSON formatting in the example is for display only; provide the query parameters without spaces or line breaks. * `projectId` is required. * Since `jobNames` and `jobStatuses` support multiple values, their values must be specified with array notation. `jobNames` and `jobStatuses` are optional. Valid values are case-insensitive: * ENABLED * DISABLED * DELETED * Specify `"dataBackend":"QUERY_REPLICATION_CONFIGS"` to return a list of cross-bucket replication jobs. * Limit the results to jobs from a particular bucket with `sourceBucket` and/or to a particular bucket with `sinkBucket`. */
+  filter: string;
 }
 export type TransferJobList = Array<TransferJob>;
 /** Response from ListTransferJobs. */
 export interface ListTransferJobsResponse {
-  /** A list of transfer jobs. */
-  transferJobs?: TransferJobList | undefined;
   /** The list next page token. */
   nextPageToken?: string | undefined;
+  /** A list of transfer jobs. */
+  transferJobs?: TransferJobList | undefined;
 }
 export interface ListTransferOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** Required. The name of the type being listed; must be `transferOperations`. */
-  name: string;
-  /** Required. A list of query parameters specified as JSON text in the form of: `{"projectId":"my_project_id", "jobNames":["jobid1","jobid2",...], "jobNamePattern": "job_name_pattern", "operationNames":["opid1","opid2",...], "operationNamePattern": "operation_name_pattern", "minCreationTime": "min_creation_time", "maxCreationTime": "max_creation_time", "transferStatuses":["status1","status2",...]}` Since `jobNames`, `operationNames`, and `transferStatuses` support multiple values, they must be specified with array notation. `projectId` is the only argument that is required. If specified, `jobNamePattern` and `operationNamePattern` must match the full job or operation name respectively. '*' is a wildcard matching 0 or more characters. `minCreationTime` and `maxCreationTime` should be timestamps encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. The valid values for `transferStatuses` are case-insensitive: IN_PROGRESS, PAUSED, SUCCESS, FAILED, and ABORTED. */
-  filter: string;
   /** The list page token. */
   pageToken?: string | undefined;
   /** The list page size. The max allowed value is 256. */
   pageSize?: number | undefined;
+  /** Required. The name of the type being listed; must be `transferOperations`. */
+  name: string;
+  /** Required. A list of query parameters specified as JSON text in the form of: `{"projectId":"my_project_id", "jobNames":["jobid1","jobid2",...], "jobNamePattern": "job_name_pattern", "operationNames":["opid1","opid2",...], "operationNamePattern": "operation_name_pattern", "minCreationTime": "min_creation_time", "maxCreationTime": "max_creation_time", "transferStatuses":["status1","status2",...]}` Since `jobNames`, `operationNames`, and `transferStatuses` support multiple values, they must be specified with array notation. `projectId` is the only argument that is required. If specified, `jobNamePattern` and `operationNamePattern` must match the full job or operation name respectively. '*' is a wildcard matching 0 or more characters. `minCreationTime` and `maxCreationTime` should be timestamps encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. The valid values for `transferStatuses` are case-insensitive: IN_PROGRESS, PAUSED, SUCCESS, FAILED, and ABORTED. */
+  filter: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsAgentPoolsRequest extends Omit<AgentPool, "name"> {
   /** Required. Specifies a unique string that identifies the agent pool. Format: `projects/{project_id}/agentPools/{agent_pool_id}` */
@@ -632,12 +632,12 @@ export interface PatchProjectsAgentPoolsRequest extends Omit<AgentPool, "name"> 
 }
 /** Request passed to UpdateTransferJob. */
 export interface UpdateTransferJobRequest {
-  /** Required. The job to update. `transferJob` is expected to specify one or more of five fields: description, transfer_spec, notification_config, logging_config, and status. An `UpdateTransferJobRequest` that specifies other fields are rejected with the error INVALID_ARGUMENT. Updating a job status to DELETED requires `storagetransfer.jobs.delete` permission. */
-  transferJob?: TransferJob | undefined;
-  /** Required. The ID of the Google Cloud project that owns the job. */
-  projectId?: string | undefined;
   /** The field mask of the fields in `transferJob` that are to be updated in this request. Fields in `transferJob` that can be updated are: description, transfer_spec, notification_config, logging_config, and status. To update the `transfer_spec` of the job, a complete transfer specification must be provided. An incomplete specification missing any required fields is rejected with the error INVALID_ARGUMENT. */
   updateTransferJobFieldMask?: string | undefined;
+  /** Required. The ID of the Google Cloud project that owns the job. */
+  projectId?: string | undefined;
+  /** Required. The job to update. `transferJob` is expected to specify one or more of five fields: description, transfer_spec, notification_config, logging_config, and status. An `UpdateTransferJobRequest` that specifies other fields are rejected with the error INVALID_ARGUMENT. Updating a job status to DELETED requires `storagetransfer.jobs.delete` permission. */
+  transferJob?: TransferJob | undefined;
 }
 export interface PatchTransferJobsRequest extends UpdateTransferJobRequest {
   /** Required. The name of job to update. */
@@ -1099,8 +1099,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Query()),
           jobName: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1136,9 +1136,9 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(129, __c4, 1)),
+          message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
@@ -1159,9 +1159,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1175,8 +1175,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          agentPools: S.optional(__S(161, __c5, 1)),
           nextPageToken: S.optional(S.String),
+          agentPools: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "ListAgentPoolsResponse" });
   }
@@ -1186,9 +1186,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.String.pipe(T.Query()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1202,8 +1202,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transferJobs: S.optional(__S(193, __c6, 1)),
           nextPageToken: S.optional(S.String),
+          transferJobs: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "ListTransferJobsResponse" });
   }
@@ -1213,11 +1213,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.String.pipe(T.Query()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.String.pipe(T.Query()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1231,9 +1231,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(576, __c18, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(225, __c7, 1)),
-          unreachable: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1263,9 +1263,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transferJob: S.optional(__S(632, __c19, 24)),
-          projectId: S.optional(S.String),
           updateTransferJobFieldMask: S.optional(S.String),
+          projectId: S.optional(S.String),
+          transferJob: S.optional(__S(632, __c19, 24)),
         }),
       ).annotate({ identifier: "UpdateTransferJobRequest" });
     case 1:
@@ -1374,8 +1374,8 @@ function __c15(j: number): any {
         S.Extend(
           __S(513, __c16, 1),
           S.Struct({
-            agentPoolId: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
+            agentPoolId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1398,10 +1398,10 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          bandwidthLimit: S.optional(__S(512, __c16, 0)),
           displayName: S.optional(S.String),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          bandwidthLimit: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "AgentPool" });
   }
@@ -1429,120 +1429,106 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          eventStreamExpirationTime: S.optional(S.String),
-          eventStreamStartTime: S.optional(S.String),
-          name: S.optional(S.String),
+          enableOnpremGcsTransferLogs: S.optional(S.Boolean),
+          logActions: S.optional(__S(608, __c19, 0)),
+          logActionStates: S.optional(__S(608, __c19, 0)),
         }),
-      ).annotate({ identifier: "EventStream" });
-    case 1:
-      return S.Array(S.String);
+      ).annotate({ identifier: "LoggingConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logActions: S.optional(__S(609, __c19, 1)),
-          logActionStates: S.optional(__S(609, __c19, 1)),
-          enableOnpremGcsTransferLogs: S.optional(S.Boolean),
+          eventTypes: S.optional(__S(608, __c19, 0)),
+          pubsubTopic: S.optional(S.String),
+          payloadFormat: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LoggingConfig" });
+      ).annotate({ identifier: "NotificationConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pubsubTopic: S.optional(S.String),
-          payloadFormat: S.optional(S.String),
-          eventTypes: S.optional(__S(609, __c19, 1)),
+          minutes: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NotificationConfig" });
+      ).annotate({ identifier: "TimeOfDay" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gid: S.optional(S.String),
-          storageClass: S.optional(S.String),
-          mode: S.optional(S.String),
-          acl: S.optional(S.String),
-          temporaryHold: S.optional(S.String),
-          uid: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          timeCreated: S.optional(S.String),
-          symlink: S.optional(S.String),
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MetadataOptions" });
+      ).annotate({ identifier: "Storagetransfer_Date" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deleteObjectsUniqueInSink: S.optional(S.Boolean),
-          deleteObjectsFromSourceAfterTransfer: S.optional(S.Boolean),
-          overwriteWhen: S.optional(S.String),
-          metadataOptions: S.optional(__S(612, __c19, 4)),
-          overwriteObjectsAlreadyExistingInSink: S.optional(S.Boolean),
+          startTimeOfDay: S.optional(__S(611, __c19, 3)),
+          repeatInterval: S.optional(S.String),
+          endTimeOfDay: S.optional(__S(611, __c19, 3)),
+          scheduleStartDate: S.optional(__S(612, __c19, 4)),
+          scheduleEndDate: S.optional(__S(612, __c19, 4)),
         }),
-      ).annotate({ identifier: "TransferOptions" });
+      ).annotate({ identifier: "Schedule" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          authMethod: S.optional(S.String),
-          listApi: S.optional(S.String),
-          requestModel: S.optional(S.String),
-          protocol: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "S3CompatibleMetadata" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          s3Metadata: S.optional(__S(614, __c19, 6)),
-          bucketName: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          region: S.optional(S.String),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AwsS3CompatibleData" });
-    case 8:
       return S.suspend(() =>
         S.Struct({
           sasToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AzureCredentials" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
           tenantId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FederatedIdentityConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          azureCredentials: S.optional(__S(614, __c19, 6)),
+          federatedIdentityConfig: S.optional(__S(615, __c19, 7)),
+          storageAccount: S.optional(S.String),
+          privateNetworkService: S.optional(S.String),
+          container: S.optional(S.String),
+          credentialsSecret: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AzureBlobStorageData" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HdfsData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          storageAccount: S.optional(S.String),
-          azureCredentials: S.optional(__S(616, __c19, 8)),
-          federatedIdentityConfig: S.optional(__S(617, __c19, 9)),
-          container: S.optional(S.String),
-          credentialsSecret: S.optional(S.String),
-          path: S.optional(S.String),
-          privateNetworkService: S.optional(S.String),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AzureBlobStorageData" });
+      ).annotate({ identifier: "TransferManifest" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          managedFolderTransferEnabled: S.optional(S.Boolean),
-          bucketName: S.optional(S.String),
+          requestModel: S.optional(S.String),
+          authMethod: S.optional(S.String),
+          listApi: S.optional(S.String),
+          protocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GcsData" });
+      ).annotate({ identifier: "S3CompatibleMetadata" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          minTimeElapsedSinceLastModification: S.optional(S.String),
-          maxTimeElapsedSinceLastModification: S.optional(S.String),
-          excludePrefixes: S.optional(__S(576, __c18, 0)),
-          includeStorageClasses: S.optional(__S(576, __c18, 0)),
-          lastModifiedSince: S.optional(S.String),
-          lastModifiedBefore: S.optional(S.String),
-          includePrefixes: S.optional(__S(576, __c18, 0)),
-          matchGlob: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          s3Metadata: S.optional(__S(619, __c19, 11)),
+          bucketName: S.optional(S.String),
+          path: S.optional(S.String),
+          region: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ObjectConditions" });
+      ).annotate({ identifier: "AwsS3CompatibleData" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -1552,35 +1538,44 @@ function __c19(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          lastModifiedBefore: S.optional(S.String),
+          excludePrefixes: S.optional(__S(576, __c18, 0)),
+          lastModifiedSince: S.optional(S.String),
+          matchGlob: S.optional(S.String),
+          includePrefixes: S.optional(__S(576, __c18, 0)),
+          maxTimeElapsedSinceLastModification: S.optional(S.String),
+          includeStorageClasses: S.optional(__S(576, __c18, 0)),
+          minTimeElapsedSinceLastModification: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ObjectConditions" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          managedFolderTransferEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GcsData" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AwsAccessKey" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          cloudfrontDomain: S.optional(S.String),
-          credentialsSecret: S.optional(S.String),
-          path: S.optional(S.String),
-          managedPrivateNetwork: S.optional(S.Boolean),
-          roleArn: S.optional(S.String),
-          awsAccessKey: S.optional(__S(622, __c19, 14)),
-          privateNetworkService: S.optional(S.String),
-          bucketName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AwsS3Data" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TransferManifest" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
+          managedPrivateNetwork: S.optional(S.Boolean),
+          credentialsSecret: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          roleArn: S.optional(S.String),
+          privateNetworkService: S.optional(S.String),
+          cloudfrontDomain: S.optional(S.String),
+          awsAccessKey: S.optional(__S(624, __c19, 16)),
         }),
-      ).annotate({ identifier: "HdfsData" });
+      ).annotate({ identifier: "AwsS3Data" });
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -1590,77 +1585,82 @@ function __c19(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          sourceAgentPoolName: S.optional(S.String),
-          transferOptions: S.optional(__S(613, __c19, 5)),
-          awsS3CompatibleDataSource: S.optional(__S(615, __c19, 7)),
-          azureBlobStorageDataSource: S.optional(__S(618, __c19, 10)),
-          gcsDataSink: S.optional(__S(619, __c19, 11)),
-          objectConditions: S.optional(__S(620, __c19, 12)),
-          posixDataSource: S.optional(__S(621, __c19, 13)),
-          gcsDataSource: S.optional(__S(619, __c19, 11)),
-          awsS3DataSource: S.optional(__S(623, __c19, 15)),
-          transferManifest: S.optional(__S(624, __c19, 16)),
-          posixDataSink: S.optional(__S(621, __c19, 13)),
-          gcsIntermediateDataLocation: S.optional(__S(619, __c19, 11)),
-          hdfsDataSource: S.optional(__S(625, __c19, 17)),
-          sinkAgentPoolName: S.optional(S.String),
-          httpDataSource: S.optional(__S(626, __c19, 18)),
+          symlink: S.optional(S.String),
+          timeCreated: S.optional(S.String),
+          temporaryHold: S.optional(S.String),
+          mode: S.optional(S.String),
+          acl: S.optional(S.String),
+          storageClass: S.optional(S.String),
+          gid: S.optional(S.String),
+          uid: S.optional(S.String),
+          kmsKey: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TransferSpec" });
+      ).annotate({ identifier: "MetadataOptions" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          gcsDataSource: S.optional(__S(619, __c19, 11)),
-          gcsDataSink: S.optional(__S(619, __c19, 11)),
-          objectConditions: S.optional(__S(620, __c19, 12)),
-          transferOptions: S.optional(__S(613, __c19, 5)),
+          metadataOptions: S.optional(__S(627, __c19, 19)),
+          overwriteObjectsAlreadyExistingInSink: S.optional(S.Boolean),
+          deleteObjectsFromSourceAfterTransfer: S.optional(S.Boolean),
+          deleteObjectsUniqueInSink: S.optional(S.Boolean),
+          overwriteWhen: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReplicationSpec" });
+      ).annotate({ identifier: "TransferOptions" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
-          year: S.optional(S.Number),
+          azureBlobStorageDataSource: S.optional(__S(616, __c19, 8)),
+          sinkAgentPoolName: S.optional(S.String),
+          hdfsDataSource: S.optional(__S(617, __c19, 9)),
+          transferManifest: S.optional(__S(618, __c19, 10)),
+          awsS3CompatibleDataSource: S.optional(__S(620, __c19, 12)),
+          posixDataSource: S.optional(__S(621, __c19, 13)),
+          objectConditions: S.optional(__S(622, __c19, 14)),
+          sourceAgentPoolName: S.optional(S.String),
+          gcsDataSource: S.optional(__S(623, __c19, 15)),
+          awsS3DataSource: S.optional(__S(625, __c19, 17)),
+          gcsIntermediateDataLocation: S.optional(__S(623, __c19, 15)),
+          gcsDataSink: S.optional(__S(623, __c19, 15)),
+          httpDataSource: S.optional(__S(626, __c19, 18)),
+          posixDataSink: S.optional(__S(621, __c19, 13)),
+          transferOptions: S.optional(__S(628, __c19, 20)),
         }),
-      ).annotate({ identifier: "Storagetransfer_Date" });
+      ).annotate({ identifier: "TransferSpec" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          nanos: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          hours: S.optional(S.Number),
+          name: S.optional(S.String),
+          eventStreamStartTime: S.optional(S.String),
+          eventStreamExpirationTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeOfDay" });
+      ).annotate({ identifier: "EventStream" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          scheduleEndDate: S.optional(__S(629, __c19, 21)),
-          scheduleStartDate: S.optional(__S(629, __c19, 21)),
-          startTimeOfDay: S.optional(__S(630, __c19, 22)),
-          repeatInterval: S.optional(S.String),
-          endTimeOfDay: S.optional(__S(630, __c19, 22)),
+          gcsDataSource: S.optional(__S(623, __c19, 15)),
+          objectConditions: S.optional(__S(622, __c19, 14)),
+          transferOptions: S.optional(__S(628, __c19, 20)),
+          gcsDataSink: S.optional(__S(623, __c19, 15)),
         }),
-      ).annotate({ identifier: "Schedule" });
+      ).annotate({ identifier: "ReplicationSpec" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          eventStream: S.optional(__S(608, __c19, 0)),
-          creationTime: S.optional(S.String),
-          loggingConfig: S.optional(__S(610, __c19, 2)),
-          notificationConfig: S.optional(__S(611, __c19, 3)),
           latestOperationName: S.optional(S.String),
-          transferSpec: S.optional(__S(627, __c19, 19)),
-          name: S.optional(S.String),
+          loggingConfig: S.optional(__S(609, __c19, 1)),
           lastModificationTime: S.optional(S.String),
           status: S.optional(S.String),
-          replicationSpec: S.optional(__S(628, __c19, 20)),
+          creationTime: S.optional(S.String),
           deletionTime: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          schedule: S.optional(__S(631, __c19, 23)),
-          description: S.optional(S.String),
+          notificationConfig: S.optional(__S(610, __c19, 2)),
+          schedule: S.optional(__S(613, __c19, 5)),
+          transferSpec: S.optional(__S(629, __c19, 21)),
+          name: S.optional(S.String),
           projectId: S.optional(S.String),
+          eventStream: S.optional(__S(630, __c19, 22)),
+          replicationSpec: S.optional(__S(631, __c19, 23)),
+          serviceAccount: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferJob" });
   }
@@ -1686,8 +1686,8 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobName: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Query()),
+          jobName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

@@ -375,15 +375,15 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
   client_secret: string | Redacted.Redacted<string>;
 }
-/** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+/** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
 export type PaymentNextActionCollectCardPresentType = "collect_card_present";
 export interface PaymentNextActionCollectCardPresent {
-  /** What the Terminal SDK needs to collect this payment. */
+  /** What the reader needs to collect this payment. */
   data: PaymentNextActionCollectCardPresentData;
-  /** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+  /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
   type: PaymentNextActionCollectCardPresentType;
 }
 /** What the buyer must do to finish. `type` picks the shape and each type carries only its own `data`, so switching on `type` gives you exactly that step's payload. */
@@ -1848,11 +1848,11 @@ export type PaymentRegisterDiscount =
 export type CreatePaymentRequestLineItemsList = Array<unknown>;
 /** Custom metadata to attach to the payment. */
 export type CreatePaymentRequestMetadataMap = { [key: string]: string | undefined };
-/** Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session. */
+/** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
 export type CreatePaymentRequestPaymentMethodCardPresentPlatform = "ios" | "android";
 /** Required when `type` is `card_present`. */
 export interface CreatePaymentRequestPaymentMethodCardPresent {
-  /** Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session. */
+  /** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
   platform: CreatePaymentRequestPaymentMethodCardPresentPlatform | (string & {});
 }
 /** Options for a `paypal` payment method. */
@@ -1862,7 +1862,7 @@ export interface CreatePaymentRequestPaymentMethodPaypal {
 }
 /** The kind of payment method; the member named after it carries its details. */
 export type CreatePaymentRequestPaymentMethodType = "card_present" | "paypal";
-/** A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects against the payment with the client secret in `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`; `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`. */
+/** A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects the payment with the `client_secret` from the `collect_card_present` `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`. `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`. */
 export interface CreatePaymentRequestPaymentMethod {
   /** Required when `type` is `card_present`. */
   card_present?: CreatePaymentRequestPaymentMethodCardPresent | undefined;
@@ -1871,7 +1871,7 @@ export interface CreatePaymentRequestPaymentMethod {
   /** The kind of payment method; the member named after it carries its details. */
   type: CreatePaymentRequestPaymentMethodType | (string & {});
 }
-/** Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as `allow_redisplay`. Omit it for a one-time payment that saves nothing. Other payment methods ignore it. */
+/** Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it. */
 export type CreatePaymentRequestSetupFutureUsage = "off_session";
 /** Where physical goods ship, returned on the payment as `shipping_address`. Only the keys you supply are kept; omit it for digital goods. */
 export interface CreatePaymentRequestShippingAddress {
@@ -1927,7 +1927,7 @@ export interface CreatePaymentRequest {
   metadata?: CreatePaymentRequestMetadataMap | null | undefined;
   /** Whether the buyer is absent from your checkout and can't authenticate. Pass true when you charge the card without the buyer, such as a renewal on your own schedule. Pass false when the buyer is present, such as a one-click upsell right after checkout: the charge is processed as a customer-initiated card-on-file payment, and if the issuer asks the buyer to authenticate, the payment's status is `requires_action` with a `next_action` to send them to, after which they return to `return_url`. From API version 2026-10-07-1 it defaults to false when `return_url` is provided and to true otherwise; before that version it defaults to true. A saved Apple Pay, Google Pay or PayPal payment method is always charged with `off_session` true. Ignored unless `member_id` and `payment_method_id` are provided. */
   off_session?: boolean | null | undefined;
-  /** A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects against the payment with the client secret in `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`; `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`. */
+  /** A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects the payment with the `client_secret` from the `collect_card_present` `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`. `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`. */
   payment_method?: CreatePaymentRequestPaymentMethod | null | undefined;
   /** The stored payment method to charge, prefixed `payt_`. It must belong to the member. Required unless `confirmation_token` is provided. With a card saved from a tap, Whop treats an inline `variant` as the sale's tip. It files the tip as a one-time Tip under a hidden Tip product, from the variant's `currency` and `initial_price` alone. Charging it needs only `payment:charge`. */
   payment_method_id?: string | null | undefined;
@@ -1935,7 +1935,7 @@ export interface CreatePaymentRequest {
   quote_id?: string | null | undefined;
   /** Where the buyer continues after completing an off-site step such as 3D Secure. An absolute https URL without credentials, at most 2,048 characters. Required when a saved payment method is charged with `off_session` false; otherwise ignored unless `confirmation_token` or a `paypal` `payment_method` is provided. */
   return_url?: string | null | undefined;
-  /** Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as `allow_redisplay`. Omit it for a one-time payment that saves nothing. Other payment methods ignore it. */
+  /** Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it. */
   setup_future_usage?: CreatePaymentRequestSetupFutureUsage | (string & {}) | null | undefined;
   /** Where physical goods ship, returned on the payment as `shipping_address`. Only the keys you supply are kept; omit it for digital goods. */
   shipping_address?: CreatePaymentRequestShippingAddress | null | undefined;
@@ -2927,7 +2927,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CapturePaymentError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Capture payment Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported. */
+/** Capture payment Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported. */
 export const capturePayment: API.OperationMethod<
   CapturePaymentRequest,
   PaymentStatus,
@@ -3209,7 +3209,7 @@ export const updateReturnUrlPayment: API.OperationMethod<
 }));
 
 export type VoidPaymentError = NotFound | Conflict | WhopOpError;
-/** Void Payment Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still `authorized`, and a `payment.canceled` webhook follows once the hold is released. */
+/** Void Payment Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still `authorized`, and a `payment.canceled` webhook follows once the hold is released. An in-person payment that the reader has not collected needs only `payment:charge`. */
 export const voidPayment: API.OperationMethod<
   VoidPaymentRequest,
   Payment,

@@ -98,25 +98,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** Request to cancel an assistant session's in-flight turn. */
 export interface CancelAssistantTurnRequest {
@@ -144,12 +144,12 @@ export interface CancelProjectsLocationsOperationsRequest {
 export interface Empty {}
 /** Request message for AssistantService.ChatAiAssistant. */
 export interface ChatAiAssistantRequest {
-  /** Required. The message to send to the assistant agent. */
-  message?: string | undefined;
-  /** Required. The assistant session to be used to run the assistant. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}` */
-  assistantSession?: string | undefined;
   /** Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. */
   contextToken?: string | undefined;
+  /** Required. The assistant session to be used to run the assistant. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}` */
+  assistantSession?: string | undefined;
+  /** Required. The message to send to the assistant agent. */
+  message?: string | undefined;
   /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
   attachedGcsUris?: StringList | undefined;
 }
@@ -171,189 +171,100 @@ export interface UiEvent {
 }
 /** Response message for AssistantService.ChatAiAssistant. */
 export interface ChatAiAssistantResponse {
-  /** Session checkpoint/compaction recap event containing user intent and rolling summary. */
-  sessionCheckpoint?: SessionCheckpoint | undefined;
   /** Simple status update */
   statusMessage?: string | undefined;
-  /** Text Token (for streaming Gemini responses word-by-word) */
-  textChunk?: string | undefined;
   /** Unique identifier for the event. */
   eventId?: string | undefined;
   /** Timestamp when the event occurred. */
   eventTime?: string | undefined;
+  /** Session checkpoint/compaction recap event containing user intent and rolling summary. */
+  sessionCheckpoint?: SessionCheckpoint | undefined;
   /** Optional. UI event payload. */
   uiEvent?: UiEvent | undefined;
+  /** Text Token (for streaming Gemini responses word-by-word) */
+  textChunk?: string | undefined;
 }
-/** Configuration for how the audio interactions should be recorded. */
-export interface AudioRecordingConfig {
-  /** Optional. The [Cloud Storage](https://cloud.google.com/storage) bucket to store the session audio recordings. The URI must start with "gs://". Please choose a bucket location that meets your data residency requirements. Note: If the Cloud Storage bucket is in a different project from the app, you should grant `storage.objects.create` permission to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
-  gcsBucket?: string | undefined;
-  /** Optional. The Cloud Storage path prefix for audio recordings. This prefix can include the following placeholders, which will be dynamically substituted at serving time: - $project: project ID - $location: app location - $app: app ID - $date: session date in YYYY-MM-DD format - $session: session ID If the path prefix is not specified, the default prefix `$project/$location/$app/$date/$session/` will be used. */
-  gcsPathPrefix?: string | undefined;
+export type AmbientSoundConfigPrebuiltAmbientNoiseEnum =
+  | "PREBUILT_AMBIENT_NOISE_UNSPECIFIED"
+  | "RETAIL_STORE"
+  | "CONVENTION_HALL"
+  | "OUTDOOR";
+/** Configuration for the ambient sound to be played with the synthesized agent response, to enhance the naturalness of the conversation. */
+export interface AmbientSoundConfig {
+  /** Optional. Volume gain (in dB) of the normal native volume supported by ambient noise, in the range [-96.0, 16.0]. If unset, or set to a value of 0.0 (dB), will play at normal native signal amplitude. A value of -6.0 (dB) will play at approximately half the amplitude of the normal native signal amplitude. A value of +6.0 (dB) will play at approximately twice the amplitude of the normal native signal amplitude. We strongly recommend not to exceed +10 (dB) as there's usually no effective increase in loudness for any value greater than that. */
+  volumeGainDb?: number | undefined;
+  /** Optional. Ambient noise as a mono-channel, 16kHz WAV file stored in [Cloud Storage](https://cloud.google.com/storage). Note: Please make sure the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com` has `storage.objects.get` permission to the Cloud Storage object. */
+  gcsUri?: string | undefined;
+  /** Optional. Deprecated: `prebuilt_ambient_noise` is deprecated in favor of `prebuilt_ambient_sound`. */
+  prebuiltAmbientNoise?: AmbientSoundConfigPrebuiltAmbientNoiseEnum | (string & {}) | undefined;
+  /** Optional. Name of the prebuilt ambient sound. Valid values are: - "coffee_shop" - "keyboard" - "keypad" - "hum" - "office_1" - "office_2" - "office_3" - "room_1" - "room_2" - "room_3" - "room_4" - "room_5" - "air_conditioner" */
+  prebuiltAmbientSound?: string | undefined;
 }
-/** Settings to describe the conversation logging behaviors for the app. */
-export interface ConversationLoggingSettings {
-  /** Optional. Controls the retention window for the conversation. If not set, the conversation will be retained for 365 days. */
-  retentionWindow?: string | undefined;
-  /** Optional. Whether to disable conversation logging for the sessions. */
-  disableConversationLogging?: boolean | undefined;
+/** Configuration for how the user barge-in activities should be handled. */
+export interface BargeInConfig {
+  /** Optional. If enabled, the agent will adapt its next response based on the assumption that the user hasn't heard the full preceding agent message. This should not be used in scenarios where agent responses are displayed visually. */
+  bargeInAwareness?: boolean | undefined;
+  /** Optional. Deprecated: `disable_barge_in` is deprecated in favor of `disable_barge_in_control` in ChannelProfile. Disables user barge-in while the agent is speaking. If true, user input during agent response playback will be ignored. */
+  disableBargeIn?: boolean | undefined;
 }
-/** Settings to describe the BigQuery export behaviors for the app. */
-export interface BigQueryExportSettings {
-  /** Optional. Indicates whether the BigQuery export is enabled. */
-  enabled?: boolean | undefined;
-  /** Optional. The BigQuery **dataset ID** to export the data to. */
-  dataset?: string | undefined;
-  /** Optional. The **project ID** of the BigQuery dataset to export the data to. Note: If the BigQuery dataset is in a different project from the app, you should grant `roles/bigquery.admin` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
-  project?: string | undefined;
+/** Configuration for how the agent response should be synthesized. */
+export interface SynthesizeSpeechConfig {
+  /** Optional. The speaking rate/speed in the range [0.25, 2.0]. 1.0 is the normal native speed supported by the specific voice. 2.0 is twice as fast, and 0.5 is half as fast. Values outside of the range [0.25, 2.0] will return an error. */
+  speakingRate?: number | undefined;
+  /** Optional. The model used to synthesize audio. Currently supported values: - "gemini-3.1-flash-tts-preview" If empty, Chirp3-HD is used. */
+  model?: string | undefined;
+  /** Optional. The instruction used to synthesize speech when using a generative model. */
+  instruction?: string | undefined;
+  /** Optional. The name of the voice. If not set, the service will choose a voice based on the other parameters such as language_code. For the list of available voices, please refer to [Supported voices and languages](https://cloud.google.com/text-to-speech/docs/voices) from Cloud Text-to-Speech. */
+  voice?: string | undefined;
 }
-/** Settings to describe the Cloud Logging behaviors for the app. */
-export interface CloudLoggingSettings {
-  /** Optional. Whether to enable Cloud Logging for the sessions. */
-  enableCloudLogging?: boolean | undefined;
+export type SynthesizeSpeechConfigMap = { [key: string]: SynthesizeSpeechConfig | undefined };
+export type CustomVoiceSampleVoiceInstructionModeEnum =
+  | "VOICE_INSTRUCTION_MODE_UNSPECIFIED"
+  | "NO_INSTRUCTION"
+  | "GENERATE_INSTRUCTION"
+  | "CUSTOM_INSTRUCTION";
+export type CustomVoiceSampleWarningTypeEnum = "WARNING_TYPE_UNSPECIFIED" | "LOW_AUDIO_LEVEL";
+/** A warning message encountered during voice sample processing. */
+export interface CustomVoiceSampleWarning {
+  /** Output only. A human-readable description of the warning. */
+  message?: string | undefined;
+  /** Output only. The type of the warning. */
+  type?: CustomVoiceSampleWarningTypeEnum | (string & {}) | undefined;
 }
-/** Settings to describe the conversation data collection behaviors for LLM analysis metrics pipeline. */
-export interface MetricAnalysisSettings {
-  /** Optional. Whether to collect conversation data for llm analysis metrics. If true, conversation data will not be collected for llm analysis metrics; otherwise, conversation data will be collected. */
-  llmMetricsOptedOut?: boolean | undefined;
-}
-/** Configuration to instruct how sensitive data should be handled. */
-export interface RedactionConfig {
-  /** Optional. If `true`, redaction will be applied in various logging scenarios, including conversation history, Cloud Logging and audio recording. */
-  enableRedaction?: boolean | undefined;
-  /** Optional. [DLP](https://cloud.google.com/dlp/docs) deidentify template name to instruct on how to de-identify content. Format: `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}` */
-  deidentifyTemplate?: string | undefined;
-  /** Optional. [DLP](https://cloud.google.com/dlp/docs) inspect template name to configure detection of sensitive data types. Format: `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}` */
-  inspectTemplate?: string | undefined;
-}
-/** Settings to describe the logging behaviors for the app. */
-export interface LoggingSettings {
-  /** Optional. Whether the app has to say what may be recorded before anything is kept. When true, a session starts with recording off and stays off until the client sends SessionInput.recording_control, which then decides every turn from that point on. This covers audio recording as well as conversation history, BigQuery export and Cloud Logging. When `false`, the default, the settings above decide on their own and the client does not have to send anything. */
-  requiredRecordingConsent?: boolean | undefined;
-  /** Optional. Configuration for how audio interactions should be recorded for the evaluation. By default, audio recording is not enabled for evaluation sessions. */
-  evaluationAudioRecordingConfig?: AudioRecordingConfig | undefined;
-  /** Optional. Settings to describe the conversation logging behaviors for the app. */
-  conversationLoggingSettings?: ConversationLoggingSettings | undefined;
-  /** Optional. Configures the BigQuery export behaviors for the app. The unredacted conversation data will be exported to BigQuery tables if it is enabled. */
-  unredactedBigqueryExportSettings?: BigQueryExportSettings | undefined;
-  /** Optional. Configures an additional recording of unredacted audio. This can be used to maintain a raw audio copy when audio redaction is enabled, typically for auditing or monitoring purposes. */
-  unredactedAudioRecordingConfig?: AudioRecordingConfig | undefined;
-  /** Optional. Configures the BigQuery export behaviors for the app. The conversation data is subject to redaction as configured in RedactionConfig. */
-  bigqueryExportSettings?: BigQueryExportSettings | undefined;
-  /** Optional. Settings to describe the Cloud Logging behaviors for the app. */
-  cloudLoggingSettings?: CloudLoggingSettings | undefined;
-  /** Optional. Settings to describe the conversation data collection behaviors for the LLM analysis pipeline for the app. */
-  metricAnalysisSettings?: MetricAnalysisSettings | undefined;
-  /** Optional. Configuration for how audio interactions should be recorded. The audio is subject to redaction as configured in RedactionConfig. */
-  audioRecordingConfig?: AudioRecordingConfig | undefined;
-  /** Optional. Configuration for how sensitive data should be redacted. */
-  redactionConfig?: RedactionConfig | undefined;
-}
-/** TimeZone settings of the app. */
-export interface TimeZoneSettings {
-  /** Optional. The time zone of the app from the [time zone database](https://www.iana.org/time-zones), e.g., America/Los_Angeles, Europe/Paris. */
-  timeZone?: string | undefined;
-}
-export type DataStoreSettingsEngineTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "ENGINE_TYPE_SEARCH"
-  | "ENGINE_TYPE_CHAT";
-/** An engine to which the data stores are connected. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction. */
-export interface DataStoreSettingsEngine {
-  /** Output only. The type of the engine. */
-  type?: DataStoreSettingsEngineTypeEnum | (string & {}) | undefined;
-  /** Output only. The resource name of the engine. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
+export type CustomVoiceSampleWarningList = Array<CustomVoiceSampleWarning>;
+/** Configuration for a custom voice sample used for voice cloning. */
+export interface CustomVoiceSample {
+  /** Optional. Instruction mode for the voice sample. If unspecified, defaults to NO_INSTRUCTION. */
+  voiceInstructionMode?: CustomVoiceSampleVoiceInstructionModeEnum | (string & {}) | undefined;
+  /** Optional. Text for synthesizing preview audio for custom voice. */
+  previewText?: string | undefined;
+  /** Output only. Warning messages encountered during voice clone processing (e.g. low audio level). */
+  warnings?: CustomVoiceSampleWarningList | undefined;
+  /** Optional. Consent audio for voice cloning. */
+  consentAudioGcsUri?: string | undefined;
+  /** Optional. The user-defined name for the custom voice sample. */
   name?: string | undefined;
+  /** Optional. The Cloud Storage URI to the audio sample for voice cloning. The audio sample should be a mono-channel, 24kHz WAV file. */
+  voiceSampleGcsUri?: string | undefined;
+  /** Output only. Synthesized preview audio for custom voice, formatted as canonical WAV (LINEAR16, 24kHz, 16-bit, mono). */
+  previewAudioContent?: string | undefined;
+  /** Optional. Natural language instructions for voice style, tone, pacing, or pronunciation. */
+  voiceInstruction?: string | undefined;
 }
-export type DataStoreSettingsEngineList = Array<DataStoreSettingsEngine>;
-/** Data store related settings for the app. */
-export interface DataStoreSettings {
-  /** Output only. The engines for the app. */
-  engines?: DataStoreSettingsEngineList | undefined;
-}
-export type AppToolExecutionModeEnum =
-  | "TOOL_EXECUTION_MODE_UNSPECIFIED"
-  | "PARALLEL"
-  | "SEQUENTIAL";
-export type EvaluationMetricsThresholdsHallucinationMetricBehaviorEnum =
-  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-export type EvaluationMetricsThresholdsScenarioHallucinationMetricBehaviorEnum =
-  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-export type EvaluationMetricsThresholdsToolMatchingSettingsExtraToolCallBehaviorEnum =
-  | "EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED"
-  | "FAIL"
-  | "ALLOW";
-/** Settings for matching tool calls. */
-export interface EvaluationMetricsThresholdsToolMatchingSettings {
-  /** Optional. Behavior for extra tool calls. Defaults to FAIL. */
-  extraToolCallBehavior?:
-    | EvaluationMetricsThresholdsToolMatchingSettingsExtraToolCallBehaviorEnum
-    | (string & {})
-    | undefined;
-}
-/** Expectation level metrics thresholds. */
-export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds {
-  /** Optional. The success threshold for individual tool invocation parameter correctness. Must be a float between 0 and 1. Default is 1.0. */
-  toolInvocationParameterCorrectnessThreshold?: number | undefined;
-}
-export type EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholdsSemanticSimilarityChannelEnum =
-  | "SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED"
-  | "TEXT"
-  | "AUDIO";
-/** Turn level metrics thresholds. */
-export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds {
-  /** Optional. The success threshold for semantic similarity. Must be an integer between 0 and 4. Default is >= 3. */
-  semanticSimilaritySuccessThreshold?: number | undefined;
-  /** Optional. The success threshold for overall tool invocation correctness. Must be a float between 0 and 1. Default is 1.0. */
-  overallToolInvocationCorrectnessThreshold?: number | undefined;
-  /** Optional. The semantic similarity channel to use for evaluation. */
-  semanticSimilarityChannel?:
-    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholdsSemanticSimilarityChannelEnum
-    | (string & {})
-    | undefined;
-}
-/** Settings for golden evaluations. */
-export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds {
-  /** Optional. The tool matching settings. An extra tool call is a tool call that is present in the execution but does not match any tool call in the golden expectation. */
-  toolMatchingSettings?: EvaluationMetricsThresholdsToolMatchingSettings | undefined;
-  /** Optional. The expectation level metrics thresholds. */
-  expectationLevelMetricsThresholds?:
-    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds
-    | undefined;
-  /** Optional. The turn level metrics thresholds. */
-  turnLevelMetricsThresholds?:
-    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds
-    | undefined;
-}
-export type EvaluationMetricsThresholdsGoldenHallucinationMetricBehaviorEnum =
-  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** Threshold settings for metrics in an Evaluation. */
-export interface EvaluationMetricsThresholds {
-  /** Optional. Deprecated: Use `golden_hallucination_metric_behavior` instead. The hallucination metric behavior is currently used for golden evaluations. */
-  hallucinationMetricBehavior?:
-    | EvaluationMetricsThresholdsHallucinationMetricBehaviorEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The hallucination metric behavior for scenario evaluations. */
-  scenarioHallucinationMetricBehavior?:
-    | EvaluationMetricsThresholdsScenarioHallucinationMetricBehaviorEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The golden evaluation metrics thresholds. */
-  goldenEvaluationMetricsThresholds?:
-    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds
-    | undefined;
-  /** Optional. The hallucination metric behavior for golden evaluations. */
-  goldenHallucinationMetricBehavior?:
-    | EvaluationMetricsThresholdsGoldenHallucinationMetricBehaviorEnum
-    | (string & {})
-    | undefined;
+export type CustomVoiceSampleList = Array<CustomVoiceSample>;
+/** Configuration for how the input and output audio should be processed and delivered. */
+export interface AudioProcessingConfig {
+  /** Optional. Configuration for the ambient sound to be played with the synthesized agent response, to enhance the naturalness of the conversation. */
+  ambientSoundConfig?: AmbientSoundConfig | undefined;
+  /** Optional. The duration of user inactivity (no speech or interaction) before the agent prompts the user for reengagement. If not set, the agent will not prompt the user for reengagement. */
+  inactivityTimeout?: string | undefined;
+  /** Optional. Configures the agent behavior for the user barge-in activities. */
+  bargeInConfig?: BargeInConfig | undefined;
+  /** Optional. Configuration of how the agent response should be synthesized, mapping from the language code to SynthesizeSpeechConfig. If the configuration for the specified language code is not found, the configuration for the root language code will be used. For example, if the map contains "en-us" and "en", and the specified language code is "en-gb", then "en" configuration will be used. Note: Language code is case-insensitive. */
+  synthesizeSpeechConfigs?: SynthesizeSpeechConfigMap | undefined;
+  /** Optional. Configures custom voice samples for voice cloning. */
+  customVoiceSamples?: CustomVoiceSampleList | undefined;
 }
 export type Ces_SchemaMap = { [key: string]: Ces_Schema | undefined };
 export type Ces_SchemaList = Array<Ces_Schema>;
@@ -367,312 +278,63 @@ export type Ces_SchemaTypeEnum =
   | "ARRAY";
 /** Represents a select subset of an OpenAPI 3.0 schema object. */
 export interface Ces_Schema {
-  /** Optional. Properties of Type.OBJECT. */
-  properties?: Ces_SchemaMap | undefined;
-  /** Optional. A map of definitions for use by `ref`. Only allowed at the root of the schema. */
-  defs?: Ces_SchemaMap | undefined;
-  /** Optional. Possible values of the element of primitive type with enum format. Examples: 1. We can define direction as : {type:STRING, format:enum, enum:["EAST", NORTH", "SOUTH", "WEST"]} 2. We can define apartment number as : {type:INTEGER, format:enum, enum:["101", "201", "301"]} */
-  enum?: StringList | undefined;
-  /** Optional. Maximum number of the elements for Type.ARRAY. */
-  maxItems?: string | undefined;
-  /** Optional. Indicate the items in the array must be unique. Only applies to TYPE.ARRAY. */
-  uniqueItems?: boolean | undefined;
-  /** Optional. Allows indirect references between schema nodes. The value should be a valid reference to a child of the root `defs`. For example, the following schema defines a reference to a schema node named "Pet": ``` type: object properties: pet: ref: #/defs/Pet defs: Pet: type: object properties: name: type: string ``` The value of the "pet" property is a reference to the schema node named "Pet". See details in https://json-schema.org/understanding-json-schema/structuring. */
-  ref?: string | undefined;
-  /** Optional. Required properties of Type.OBJECT. */
-  required?: StringList | undefined;
-  /** Optional. Maximum value for Type.INTEGER and Type.NUMBER. */
-  maximum?: number | undefined;
-  /** Optional. The value should be validated against any (one or more) of the subschemas in the list. */
-  anyOf?: Ces_SchemaList | undefined;
-  /** Optional. Schemas of initial elements of Type.ARRAY. */
-  prefixItems?: Ces_SchemaList | undefined;
-  /** Optional. Can either be a boolean or an object, controls the presence of additional properties. */
-  additionalProperties?: Ces_Schema | undefined;
   /** Optional. Schema of the elements of Type.ARRAY. */
   items?: Ces_Schema | undefined;
-  /** Optional. Minimum number of the elements for Type.ARRAY. */
-  minItems?: string | undefined;
-  /** Optional. The title of the schema. */
-  title?: string | undefined;
-  /** Optional. Default value of the data. */
-  default?: unknown | undefined;
-  /** Required. The type of the data. */
-  type?: Ces_SchemaTypeEnum | (string & {}) | undefined;
-  /** Optional. Minimum value for Type.INTEGER and Type.NUMBER. */
-  minimum?: number | undefined;
-  /** Optional. The description of the data. */
-  description?: string | undefined;
+  /** Optional. Properties of Type.OBJECT. */
+  properties?: Ces_SchemaMap | undefined;
+  /** Optional. Possible values of the element of primitive type with enum format. Examples: 1. We can define direction as : {type:STRING, format:enum, enum:["EAST", NORTH", "SOUTH", "WEST"]} 2. We can define apartment number as : {type:INTEGER, format:enum, enum:["101", "201", "301"]} */
+  enum?: StringList | undefined;
+  /** Optional. Allows indirect references between schema nodes. The value should be a valid reference to a child of the root `defs`. For example, the following schema defines a reference to a schema node named "Pet": ``` type: object properties: pet: ref: #/defs/Pet defs: Pet: type: object properties: name: type: string ``` The value of the "pet" property is a reference to the schema node named "Pet". See details in https://json-schema.org/understanding-json-schema/structuring. */
+  ref?: string | undefined;
+  /** Optional. The value should be validated against any (one or more) of the subschemas in the list. */
+  anyOf?: Ces_SchemaList | undefined;
   /** Optional. Indicates if the value may be null. */
   nullable?: boolean | undefined;
+  /** Optional. Minimum number of the elements for Type.ARRAY. */
+  minItems?: string | undefined;
+  /** Optional. Can either be a boolean or an object, controls the presence of additional properties. */
+  additionalProperties?: Ces_Schema | undefined;
+  /** Optional. Indicate the items in the array must be unique. Only applies to TYPE.ARRAY. */
+  uniqueItems?: boolean | undefined;
+  /** Optional. Maximum value for Type.INTEGER and Type.NUMBER. */
+  maximum?: number | undefined;
+  /** Optional. Required properties of Type.OBJECT. */
+  required?: StringList | undefined;
+  /** Optional. Maximum number of the elements for Type.ARRAY. */
+  maxItems?: string | undefined;
+  /** Optional. The description of the data. */
+  description?: string | undefined;
+  /** Optional. Default value of the data. */
+  default?: unknown | undefined;
+  /** Optional. The title of the schema. */
+  title?: string | undefined;
+  /** Optional. Minimum value for Type.INTEGER and Type.NUMBER. */
+  minimum?: number | undefined;
+  /** Optional. A map of definitions for use by `ref`. Only allowed at the root of the schema. */
+  defs?: Ces_SchemaMap | undefined;
+  /** Optional. Schemas of initial elements of Type.ARRAY. */
+  prefixItems?: Ces_SchemaList | undefined;
+  /** Required. The type of the data. */
+  type?: Ces_SchemaTypeEnum | (string & {}) | undefined;
 }
 /** Defines the structure and metadata for a variable. */
 export interface AppVariableDeclaration {
-  /** Required. The description of the variable. */
-  description?: string | undefined;
   /** Required. The schema of the variable. */
   schema?: Ces_Schema | undefined;
+  /** Required. The description of the variable. */
+  description?: string | undefined;
   /** Required. The name of the variable. The name must start with a letter or underscore and contain only letters, numbers, or underscores. */
   name?: string | undefined;
 }
 export type AppVariableDeclarationList = Array<AppVariableDeclaration>;
-export type EvaluationPersonaSpeechConfigEnvironmentEnum =
-  | "BACKGROUND_ENVIRONMENT_UNSPECIFIED"
-  | "CALL_CENTER"
-  | "TRAFFIC"
-  | "KIDS_NOISE"
-  | "CAFE";
-/** Configuration for Text-to-Speech generation. */
-export interface EvaluationPersonaSpeechConfig {
-  /** Optional. The simulated audio environment. */
-  environment?: EvaluationPersonaSpeechConfigEnvironmentEnum | (string & {}) | undefined;
-  /** Optional. The specific voice identifier/accent to use. Example: "en-US-Wavenet-D" or "en-GB-Standard-A" */
-  voiceId?: string | undefined;
-  /** Optional. The speaking rate. 1.0 is normal. Lower is slower (e.g., 0.8), higher is faster (e.g., 1.5). Useful for testing how the agent handles fast talkers. */
-  speakingRate?: number | undefined;
-}
-/** A persona represents an end user in an evaluation. */
-export interface EvaluationPersona {
-  /** Optional. The description of the persona. */
-  description?: string | undefined;
-  /** Required. The display name of the persona. Unique within an app. */
-  displayName?: string | undefined;
-  /** Required. An instruction for the agent on how to behave in the evaluation. */
-  personality?: string | undefined;
-  /** Required. The unique identifier of the persona. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationPersonas/{evaluationPersona}` */
-  name?: string | undefined;
-  /** Optional. Configuration for how the persona sounds (TTS settings). */
-  speechConfig?: EvaluationPersonaSpeechConfig | undefined;
-}
-export type EvaluationPersonaList = Array<EvaluationPersona>;
 /** Settings for custom client certificates. */
 export interface ClientCertificateSettings {
-  /** Required. The TLS certificate encoded in PEM format. This string must include the begin header and end footer lines. */
-  tlsCertificate?: string | undefined;
-  /** Required. The name of the SecretManager secret version resource storing the private key encoded in PEM format. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The name of the SecretManager secret version resource storing the passphrase to decrypt the private key. Should be left unset if the private key is not encrypted. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
   passphrase?: string | undefined;
-}
-export type EvaluationRunCachingSettingsRunCachingModeEnum =
-  | "EVALUATION_RUN_CACHING_MODE_UNSPECIFIED"
-  | "FORCE_RUN"
-  | "SKIP_IF_UNCHANGED";
-/** Settings for evaluation run caching. */
-export interface EvaluationRunCachingSettings {
-  /** Optional. The caching mode to use for the evaluation run. If not set, default to FORCE_RUN. */
-  runCachingMode?: EvaluationRunCachingSettingsRunCachingModeEnum | (string & {}) | undefined;
-}
-export type EvaluationSettingsScenarioConversationInitiatorEnum =
-  | "SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED"
-  | "USER"
-  | "AGENT";
-export type EvaluationSettingsScenarioExecutionModeEnum =
-  | "SCENARIO_EXECUTION_MODE_UNSPECIFIED"
-  | "QUALITY_OPTIMIZED"
-  | "SPEED_OPTIMIZED";
-export type EvaluationSettingsGoldenEvaluationToolCallBehaviourEnum =
-  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
-  | "REAL"
-  | "FAKE";
-export type EvaluationSettingsGoldenRunMethodEnum =
-  | "GOLDEN_RUN_METHOD_UNSPECIFIED"
-  | "STABLE"
-  | "NAIVE";
-/** Configuration for similarity metrics for the evaluation. To disable the metric, set the message but do not set the `enable_semantic_similarity_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
-export interface EvaluationMetricsConfigSemanticSimilarityMetricsConfig {
-  /** Optional. Whether to calculate semantic similarity metrics for the evaluation. */
-  enableSemanticSimilarityMetrics?: boolean | undefined;
-}
-/** Configuration for correctness metrics for the evaluation. To disable the metric, set the message but do not set the `enable_tool_correctness_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
-export interface EvaluationMetricsConfigToolCorrectnessMetricsConfig {
-  /** Optional. Whether to calculate tool correctness metrics for the evaluation. */
-  enableToolCorrectnessMetrics?: boolean | undefined;
-}
-/** Configuration for the golden metrics for the evaluation. */
-export interface EvaluationMetricsConfigGoldenMetricsConfig {
-  /** Optional. Global configuration for semantic similarity metrics. */
-  semanticSimilarityMetricsConfig?:
-    | EvaluationMetricsConfigSemanticSimilarityMetricsConfig
-    | undefined;
-  /** Optional. Configuration for step level tool correctness metrics. */
-  stepToolCorrectnessMetricsConfig?:
-    | EvaluationMetricsConfigToolCorrectnessMetricsConfig
-    | undefined;
-  /** Optional. Configuration for turn level tool correctness metrics. */
-  toolCorrectnessMetricsConfig?: EvaluationMetricsConfigToolCorrectnessMetricsConfig | undefined;
-}
-/** Configuration for the user goal met metrics for the evaluation. To disable the metric, set the message but do not set the `enable_user_goal_met_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
-export interface EvaluationMetricsConfigUserGoalMetMetricsConfig {
-  /** Optional. Whether to calculate the user goal met metrics for the evaluation. */
-  enableUserGoalMetMetrics?: boolean | undefined;
-}
-/** Configuration for the expectation level metrics for the evaluation. To disable the metric, set the message but do not set the `enable_expectations_met_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
-export interface EvaluationMetricsConfigExpectationsMetMetricsConfig {
-  /** Optional. Whether to calculate the expectation level metrics for the evaluation. */
-  enableExpectationsMetMetrics?: boolean | undefined;
-}
-/** Configuration for the scenario metrics for the evaluation. */
-export interface EvaluationMetricsConfigScenarioMetricsConfig {
-  /** Optional. Configuration for user goal met metrics. */
-  userGoalMetMetricsConfig?: EvaluationMetricsConfigUserGoalMetMetricsConfig | undefined;
-  /** Optional. Configuration for expectation level metrics. */
-  expectationsMetMetricsConfig?: EvaluationMetricsConfigExpectationsMetMetricsConfig | undefined;
-}
-/** Configures the metrics for an evaluation. */
-export interface EvaluationMetricsConfig {
-  /** Optional. Configuration for the golden metrics for the evaluation. */
-  goldenMetricsConfig?: EvaluationMetricsConfigGoldenMetricsConfig | undefined;
-  /** Optional. Configuration for the scenario metrics for the evaluation. */
-  scenarioMetricsConfig?: EvaluationMetricsConfigScenarioMetricsConfig | undefined;
-}
-export type EvaluationSettingsScenarioEvaluationToolCallBehaviourEnum =
-  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
-  | "REAL"
-  | "FAKE";
-/** Settings for evaluation. */
-export interface EvaluationSettings {
-  /** Optional. The caching settings to use for the evaluation run. */
-  evaluationRunCachingSettings?: EvaluationRunCachingSettings | undefined;
-  /** Optional. Who starts the conversation in a scenario evaluation. */
-  scenarioConversationInitiator?:
-    | EvaluationSettingsScenarioConversationInitiatorEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The execution mode for scenario evaluations. If not provided, will default to QUALITY_OPTIMIZED. */
-  scenarioExecutionMode?: EvaluationSettingsScenarioExecutionModeEnum | (string & {}) | undefined;
-  /** Optional. Configures the default tool call behaviour for golden evaluations. */
-  goldenEvaluationToolCallBehaviour?:
-    | EvaluationSettingsGoldenEvaluationToolCallBehaviourEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The default method used to run golden evaluations. This will be used if no golden_run_method is specified in the RunEvaluationRequest. */
-  goldenRunMethod?: EvaluationSettingsGoldenRunMethodEnum | (string & {}) | undefined;
-  /** Optional. Configures the default metrics for evaluations. */
-  metricsConfig?: EvaluationMetricsConfig | undefined;
-  /** Optional. Configures the default tool call behaviour for scenario evaluations. */
-  scenarioEvaluationToolCallBehaviour?:
-    | EvaluationSettingsScenarioEvaluationToolCallBehaviourEnum
-    | (string & {})
-    | undefined;
-}
-/** Settings for dashboards associated with the app, that show up in the Monitoring view. */
-export interface DashboardSettings {
-  /** Optional. The resource name of the default Contact Center Insights dashboard associated with the app. This is the dashboard that will be displayed when users navigate to the Monitoring view for the app. Format: `projects/{project}/locations/{location}/dashboards/{dashboard}` */
-  defaultDashboard?: string | undefined;
-}
-export type ModelSettingsThinkingLevelEnum =
-  | "THINKING_LEVEL_UNSPECIFIED"
-  | "DEFAULT"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH";
-/** Model settings contains various configurations for the LLM model. */
-export interface ModelSettings {
-  /** Optional. The LLM model that the agent should use. If not set, the agent will inherit the model from its parent agent. */
-  model?: string | undefined;
-  /** Optional. If set, this temperature will be used for the LLM model. Temperature controls the randomness of the model's responses. Lower temperatures produce responses that are more predictable. Higher temperatures produce responses that are more creative. */
-  temperature?: number | undefined;
-  /** Optional. The thinking level of the model. */
-  thinkingLevel?: ModelSettingsThinkingLevelEnum | (string & {}) | undefined;
-}
-/** Language settings of the app. */
-export interface LanguageSettings {
-  /** Optional. Deprecated: This feature is no longer supported. Use `enable_multilingual_support` instead to improve handling of multilingual input. The action to perform when an agent receives input in an unsupported language. This can be a predefined action or a custom tool call. Valid values are: - A tool's full resource name, which triggers a specific tool execution. - A predefined system action, such as "escalate" or "exit", which triggers an EndSession signal with corresponding metadata to terminate the conversation. */
-  fallbackAction?: string | undefined;
-  /** Optional. The default language code of the app. */
-  defaultLanguageCode?: string | undefined;
-  /** Optional. List of languages codes supported by the app, in addition to the `default_language_code`. */
-  supportedLanguageCodes?: StringList | undefined;
-  /** Optional. Enables multilingual support. If `true`, agents in the app will use pre-built instructions to improve handling of multilingual input. */
-  enableMultilingualSupport?: boolean | undefined;
-}
-/** Configuration for how the user barge-in activities should be handled. */
-export interface BargeInConfig {
-  /** Optional. Deprecated: `disable_barge_in` is deprecated in favor of `disable_barge_in_control` in ChannelProfile. Disables user barge-in while the agent is speaking. If true, user input during agent response playback will be ignored. */
-  disableBargeIn?: boolean | undefined;
-  /** Optional. If enabled, the agent will adapt its next response based on the assumption that the user hasn't heard the full preceding agent message. This should not be used in scenarios where agent responses are displayed visually. */
-  bargeInAwareness?: boolean | undefined;
-}
-export type CustomVoiceSampleWarningTypeEnum = "WARNING_TYPE_UNSPECIFIED" | "LOW_AUDIO_LEVEL";
-/** A warning message encountered during voice sample processing. */
-export interface CustomVoiceSampleWarning {
-  /** Output only. The type of the warning. */
-  type?: CustomVoiceSampleWarningTypeEnum | (string & {}) | undefined;
-  /** Output only. A human-readable description of the warning. */
-  message?: string | undefined;
-}
-export type CustomVoiceSampleWarningList = Array<CustomVoiceSampleWarning>;
-export type CustomVoiceSampleVoiceInstructionModeEnum =
-  | "VOICE_INSTRUCTION_MODE_UNSPECIFIED"
-  | "NO_INSTRUCTION"
-  | "GENERATE_INSTRUCTION"
-  | "CUSTOM_INSTRUCTION";
-/** Configuration for a custom voice sample used for voice cloning. */
-export interface CustomVoiceSample {
-  /** Optional. The user-defined name for the custom voice sample. */
-  name?: string | undefined;
-  /** Output only. Warning messages encountered during voice clone processing (e.g. low audio level). */
-  warnings?: CustomVoiceSampleWarningList | undefined;
-  /** Optional. Instruction mode for the voice sample. If unspecified, defaults to NO_INSTRUCTION. */
-  voiceInstructionMode?: CustomVoiceSampleVoiceInstructionModeEnum | (string & {}) | undefined;
-  /** Optional. Text for synthesizing preview audio for custom voice. */
-  previewText?: string | undefined;
-  /** Optional. Consent audio for voice cloning. */
-  consentAudioGcsUri?: string | undefined;
-  /** Output only. Synthesized preview audio for custom voice, formatted as canonical WAV (LINEAR16, 24kHz, 16-bit, mono). */
-  previewAudioContent?: string | undefined;
-  /** Optional. The Cloud Storage URI to the audio sample for voice cloning. The audio sample should be a mono-channel, 24kHz WAV file. */
-  voiceSampleGcsUri?: string | undefined;
-  /** Optional. Natural language instructions for voice style, tone, pacing, or pronunciation. */
-  voiceInstruction?: string | undefined;
-}
-export type CustomVoiceSampleList = Array<CustomVoiceSample>;
-/** Configuration for how the agent response should be synthesized. */
-export interface SynthesizeSpeechConfig {
-  /** Optional. The instruction used to synthesize speech when using a generative model. */
-  instruction?: string | undefined;
-  /** Optional. The speaking rate/speed in the range [0.25, 2.0]. 1.0 is the normal native speed supported by the specific voice. 2.0 is twice as fast, and 0.5 is half as fast. Values outside of the range [0.25, 2.0] will return an error. */
-  speakingRate?: number | undefined;
-  /** Optional. The model used to synthesize audio. Currently supported values: - "gemini-3.1-flash-tts-preview" If empty, Chirp3-HD is used. */
-  model?: string | undefined;
-  /** Optional. The name of the voice. If not set, the service will choose a voice based on the other parameters such as language_code. For the list of available voices, please refer to [Supported voices and languages](https://cloud.google.com/text-to-speech/docs/voices) from Cloud Text-to-Speech. */
-  voice?: string | undefined;
-}
-export type SynthesizeSpeechConfigMap = { [key: string]: SynthesizeSpeechConfig | undefined };
-export type AmbientSoundConfigPrebuiltAmbientNoiseEnum =
-  | "PREBUILT_AMBIENT_NOISE_UNSPECIFIED"
-  | "RETAIL_STORE"
-  | "CONVENTION_HALL"
-  | "OUTDOOR";
-/** Configuration for the ambient sound to be played with the synthesized agent response, to enhance the naturalness of the conversation. */
-export interface AmbientSoundConfig {
-  /** Optional. Deprecated: `prebuilt_ambient_noise` is deprecated in favor of `prebuilt_ambient_sound`. */
-  prebuiltAmbientNoise?: AmbientSoundConfigPrebuiltAmbientNoiseEnum | (string & {}) | undefined;
-  /** Optional. Volume gain (in dB) of the normal native volume supported by ambient noise, in the range [-96.0, 16.0]. If unset, or set to a value of 0.0 (dB), will play at normal native signal amplitude. A value of -6.0 (dB) will play at approximately half the amplitude of the normal native signal amplitude. A value of +6.0 (dB) will play at approximately twice the amplitude of the normal native signal amplitude. We strongly recommend not to exceed +10 (dB) as there's usually no effective increase in loudness for any value greater than that. */
-  volumeGainDb?: number | undefined;
-  /** Optional. Ambient noise as a mono-channel, 16kHz WAV file stored in [Cloud Storage](https://cloud.google.com/storage). Note: Please make sure the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com` has `storage.objects.get` permission to the Cloud Storage object. */
-  gcsUri?: string | undefined;
-  /** Optional. Name of the prebuilt ambient sound. Valid values are: - "coffee_shop" - "keyboard" - "keypad" - "hum" - "office_1" - "office_2" - "office_3" - "room_1" - "room_2" - "room_3" - "room_4" - "room_5" - "air_conditioner" */
-  prebuiltAmbientSound?: string | undefined;
-}
-/** Configuration for how the input and output audio should be processed and delivered. */
-export interface AudioProcessingConfig {
-  /** Optional. Configures the agent behavior for the user barge-in activities. */
-  bargeInConfig?: BargeInConfig | undefined;
-  /** Optional. Configures custom voice samples for voice cloning. */
-  customVoiceSamples?: CustomVoiceSampleList | undefined;
-  /** Optional. The duration of user inactivity (no speech or interaction) before the agent prompts the user for reengagement. If not set, the agent will not prompt the user for reengagement. */
-  inactivityTimeout?: string | undefined;
-  /** Optional. Configuration of how the agent response should be synthesized, mapping from the language code to SynthesizeSpeechConfig. If the configuration for the specified language code is not found, the configuration for the root language code will be used. For example, if the map contains "en-us" and "en", and the specified language code is "en-gb", then "en" configuration will be used. Note: Language code is case-insensitive. */
-  synthesizeSpeechConfigs?: SynthesizeSpeechConfigMap | undefined;
-  /** Optional. Configuration for the ambient sound to be played with the synthesized agent response, to enhance the naturalness of the conversation. */
-  ambientSoundConfig?: AmbientSoundConfig | undefined;
-}
-/** VPC-SC settings for the app. */
-export interface VpcScSettings {
-  /** Optional. The allowed HTTP(s) origins that OpenAPI tools in the App are able to directly call when VPC Service Controls are enabled. These strings must match the origin exactly, including the port if specified. For example, "https://example.com" or "https://example.com:443". This list does not yet apply to Python tools that may make direct HTTP calls. */
-  allowedOrigins?: StringList | undefined;
+  /** Required. The name of the SecretManager secret version resource storing the private key encoded in PEM format. Format: `projects/{project}/secrets/{secret}/versions/{version}` */
+  privateKey?: string | Redacted.Redacted<string> | undefined;
+  /** Required. The TLS certificate encoded in PEM format. This string must include the begin header and end footer lines. */
+  tlsCertificate?: string | undefined;
 }
 /** Configuration for ending the session in case of system errors (e.g. LLM errors). */
 export interface ErrorHandlingSettingsEndSessionConfig {
@@ -704,6 +366,37 @@ export interface ErrorHandlingSettings {
   /** Optional. Configuration for handling fallback responses. */
   fallbackResponseConfig?: ErrorHandlingSettingsFallbackResponseConfig | undefined;
 }
+/** VPC-SC settings for the app. */
+export interface VpcScSettings {
+  /** Optional. The allowed HTTP(s) origins that OpenAPI tools in the App are able to directly call when VPC Service Controls are enabled. These strings must match the origin exactly, including the port if specified. For example, "https://example.com" or "https://example.com:443". This list does not yet apply to Python tools that may make direct HTTP calls. */
+  allowedOrigins?: StringList | undefined;
+}
+/** Configuration specific to WhatsApp deployments. */
+export interface ChannelProfileWhatsAppConfig {
+  /** Required. The WhatsApp Business Account ID. */
+  wabaId?: string | undefined;
+  /** Optional. The phone number in E.164 format. */
+  phoneNumber?: string | undefined;
+  /** Output only. The description of the Meta business page or profile. */
+  description?: string | undefined;
+  /** Output only. The fetched Meta business page name. */
+  displayName?: string | undefined;
+  /** Required. The Meta phone number ID. */
+  phoneNumberId?: string | undefined;
+  /** Output only. The fetched Meta business profile thumbnail URL. */
+  thumbnailUrl?: string | undefined;
+}
+/** Configuration specific to Instagram deployments. */
+export interface ChannelProfileInstagramConfig {
+  /** Output only. The description of the Meta business page or profile. */
+  description?: string | undefined;
+  /** Output only. The fetched Meta business profile thumbnail URL. */
+  thumbnailUrl?: string | undefined;
+  /** Required. The Instagram Account ID. */
+  instagramAccountId?: string | undefined;
+  /** Output only. The fetched Meta business page name. */
+  displayName?: string | undefined;
+}
 export type ChannelProfileChannelTypeEnum =
   | "UNKNOWN"
   | "WEB_UI"
@@ -716,32 +409,6 @@ export type ChannelProfileChannelTypeEnum =
   | "CONTACT_CENTER_INTEGRATION"
   | "WHATSAPP"
   | "INSTAGRAM";
-/** Configuration specific to Instagram deployments. */
-export interface ChannelProfileInstagramConfig {
-  /** Output only. The description of the Meta business page or profile. */
-  description?: string | undefined;
-  /** Output only. The fetched Meta business page name. */
-  displayName?: string | undefined;
-  /** Required. The Instagram Account ID. */
-  instagramAccountId?: string | undefined;
-  /** Output only. The fetched Meta business profile thumbnail URL. */
-  thumbnailUrl?: string | undefined;
-}
-/** Configuration specific to WhatsApp deployments. */
-export interface ChannelProfileWhatsAppConfig {
-  /** Required. The Meta phone number ID. */
-  phoneNumberId?: string | undefined;
-  /** Required. The WhatsApp Business Account ID. */
-  wabaId?: string | undefined;
-  /** Output only. The fetched Meta business profile thumbnail URL. */
-  thumbnailUrl?: string | undefined;
-  /** Output only. The fetched Meta business page name. */
-  displayName?: string | undefined;
-  /** Optional. The phone number in E.164 format. */
-  phoneNumber?: string | undefined;
-  /** Output only. The description of the Meta business page or profile. */
-  description?: string | undefined;
-}
 export type ChannelProfilePersonaPropertyPersonaEnum = "UNKNOWN" | "CONCISE" | "CHATTY";
 /** Represents the persona property of a channel. */
 export interface ChannelProfilePersonaProperty {
@@ -757,130 +424,480 @@ export type ChannelProfileWebWidgetConfigModalityEnum =
   | "CHAT_VOICE_AND_VIDEO";
 /** Security settings for the web widget. */
 export interface ChannelProfileWebWidgetConfigSecuritySettings {
-  /** Optional. Indicates whether public access to the web widget is enabled. If `true`, the web widget will be publicly accessible. If `false`, the web widget must be integrated with your own authentication and authorization system to return valid credentials for accessing the CES agent. */
-  enablePublicAccess?: boolean | undefined;
   /** Optional. Indicates whether reCAPTCHA verification for the web widget is enabled. */
   enableRecaptcha?: boolean | undefined;
-  /** Optional. The origins that are allowed to host the web widget. An origin is defined by RFC 6454. If empty, all origins are allowed. A maximum of 100 origins is allowed. Example: "https://example.com" */
-  allowedOrigins?: StringList | undefined;
   /** Optional. Indicates whether origin check for the web widget is enabled. If `true`, the web widget will check the origin of the website that loads the web widget and only allow it to be loaded in the same origin or any of the allowed origins. */
   enableOriginCheck?: boolean | undefined;
+  /** Optional. The origins that are allowed to host the web widget. An origin is defined by RFC 6454. If empty, all origins are allowed. A maximum of 100 origins is allowed. Example: "https://example.com" */
+  allowedOrigins?: StringList | undefined;
+  /** Optional. Indicates whether public access to the web widget is enabled. If `true`, the web widget will be publicly accessible. If `false`, the web widget must be integrated with your own authentication and authorization system to return valid credentials for accessing the CES agent. */
+  enablePublicAccess?: boolean | undefined;
 }
 /** Message for configuration for the web widget. */
 export interface ChannelProfileWebWidgetConfig {
-  /** Optional. The title of the web widget. */
-  webWidgetTitle?: string | undefined;
   /** Optional. The theme of the web widget. */
   theme?: ChannelProfileWebWidgetConfigThemeEnum | (string & {}) | undefined;
   /** Optional. The modality of the web widget. */
   modality?: ChannelProfileWebWidgetConfigModalityEnum | (string & {}) | undefined;
+  /** Optional. The title of the web widget. */
+  webWidgetTitle?: string | undefined;
   /** Optional. The security settings of the web widget. */
   securitySettings?: ChannelProfileWebWidgetConfigSecuritySettings | undefined;
 }
 /** A ChannelProfile configures the agent's behavior for a specific communication channel, such as web UI or telephony. */
 export interface ChannelProfile {
-  /** Optional. Whether to disable user barge-in control in the conversation. - **true**: User interruptions are disabled while the agent is speaking. - **false**: The agent retains automatic control over when the user can interrupt. */
-  disableBargeInControl?: boolean | undefined;
-  /** Optional. Whether to disable DTMF (dual-tone multi-frequency). */
-  disableDtmf?: boolean | undefined;
-  /** Optional. The type of the channel profile. */
-  channelType?: ChannelProfileChannelTypeEnum | (string & {}) | undefined;
-  /** Optional. Configuration specific to Instagram deployments. */
-  instagramConfig?: ChannelProfileInstagramConfig | undefined;
   /** Optional. Configuration specific to WhatsApp deployments. */
   whatsappConfig?: ChannelProfileWhatsAppConfig | undefined;
-  /** Optional. The persona property of the channel profile. */
-  personaProperty?: ChannelProfilePersonaProperty | undefined;
-  /** Optional. The unique identifier of the channel profile. */
-  profileId?: string | undefined;
   /** Optional. The noise suppression level of the channel profile. Available values are "low", "moderate", "high", "very_high". */
   noiseSuppressionLevel?: string | undefined;
+  /** Optional. Whether to disable user barge-in control in the conversation. - **true**: User interruptions are disabled while the agent is speaking. - **false**: The agent retains automatic control over when the user can interrupt. */
+  disableBargeInControl?: boolean | undefined;
+  /** Optional. Configuration specific to Instagram deployments. */
+  instagramConfig?: ChannelProfileInstagramConfig | undefined;
+  /** Optional. The type of the channel profile. */
+  channelType?: ChannelProfileChannelTypeEnum | (string & {}) | undefined;
+  /** Optional. Whether to disable DTMF (dual-tone multi-frequency). */
+  disableDtmf?: boolean | undefined;
+  /** Optional. The persona property of the channel profile. */
+  personaProperty?: ChannelProfilePersonaProperty | undefined;
   /** Optional. The configuration for the web widget. */
   webWidgetConfig?: ChannelProfileWebWidgetConfig | undefined;
+  /** Optional. The unique identifier of the channel profile. */
+  profileId?: string | undefined;
+}
+export type EvaluationPersonaSpeechConfigEnvironmentEnum =
+  | "BACKGROUND_ENVIRONMENT_UNSPECIFIED"
+  | "CALL_CENTER"
+  | "TRAFFIC"
+  | "KIDS_NOISE"
+  | "CAFE";
+/** Configuration for Text-to-Speech generation. */
+export interface EvaluationPersonaSpeechConfig {
+  /** Optional. The simulated audio environment. */
+  environment?: EvaluationPersonaSpeechConfigEnvironmentEnum | (string & {}) | undefined;
+  /** Optional. The speaking rate. 1.0 is normal. Lower is slower (e.g., 0.8), higher is faster (e.g., 1.5). Useful for testing how the agent handles fast talkers. */
+  speakingRate?: number | undefined;
+  /** Optional. The specific voice identifier/accent to use. Example: "en-US-Wavenet-D" or "en-GB-Standard-A" */
+  voiceId?: string | undefined;
+}
+/** A persona represents an end user in an evaluation. */
+export interface EvaluationPersona {
+  /** Optional. Configuration for how the persona sounds (TTS settings). */
+  speechConfig?: EvaluationPersonaSpeechConfig | undefined;
+  /** Required. The display name of the persona. Unique within an app. */
+  displayName?: string | undefined;
+  /** Required. An instruction for the agent on how to behave in the evaluation. */
+  personality?: string | undefined;
+  /** Optional. The description of the persona. */
+  description?: string | undefined;
+  /** Required. The unique identifier of the persona. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationPersonas/{evaluationPersona}` */
+  name?: string | undefined;
+}
+export type EvaluationPersonaList = Array<EvaluationPersona>;
+/** TimeZone settings of the app. */
+export interface TimeZoneSettings {
+  /** Optional. The time zone of the app from the [time zone database](https://www.iana.org/time-zones), e.g., America/Los_Angeles, Europe/Paris. */
+  timeZone?: string | undefined;
+}
+export type ModelSettingsThinkingLevelEnum =
+  | "THINKING_LEVEL_UNSPECIFIED"
+  | "DEFAULT"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH";
+/** Model settings contains various configurations for the LLM model. */
+export interface ModelSettings {
+  /** Optional. If set, this temperature will be used for the LLM model. Temperature controls the randomness of the model's responses. Lower temperatures produce responses that are more predictable. Higher temperatures produce responses that are more creative. */
+  temperature?: number | undefined;
+  /** Optional. The LLM model that the agent should use. If not set, the agent will inherit the model from its parent agent. */
+  model?: string | undefined;
+  /** Optional. The thinking level of the model. */
+  thinkingLevel?: ModelSettingsThinkingLevelEnum | (string & {}) | undefined;
+}
+export type EvaluationMetricsThresholdsHallucinationMetricBehaviorEnum =
+  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+export type EvaluationMetricsThresholdsToolMatchingSettingsExtraToolCallBehaviorEnum =
+  | "EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED"
+  | "FAIL"
+  | "ALLOW";
+/** Settings for matching tool calls. */
+export interface EvaluationMetricsThresholdsToolMatchingSettings {
+  /** Optional. Behavior for extra tool calls. Defaults to FAIL. */
+  extraToolCallBehavior?:
+    | EvaluationMetricsThresholdsToolMatchingSettingsExtraToolCallBehaviorEnum
+    | (string & {})
+    | undefined;
+}
+export type EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholdsSemanticSimilarityChannelEnum =
+  | "SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED"
+  | "TEXT"
+  | "AUDIO";
+/** Turn level metrics thresholds. */
+export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds {
+  /** Optional. The success threshold for overall tool invocation correctness. Must be a float between 0 and 1. Default is 1.0. */
+  overallToolInvocationCorrectnessThreshold?: number | undefined;
+  /** Optional. The semantic similarity channel to use for evaluation. */
+  semanticSimilarityChannel?:
+    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholdsSemanticSimilarityChannelEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The success threshold for semantic similarity. Must be an integer between 0 and 4. Default is >= 3. */
+  semanticSimilaritySuccessThreshold?: number | undefined;
+}
+/** Expectation level metrics thresholds. */
+export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds {
+  /** Optional. The success threshold for individual tool invocation parameter correctness. Must be a float between 0 and 1. Default is 1.0. */
+  toolInvocationParameterCorrectnessThreshold?: number | undefined;
+}
+/** Settings for golden evaluations. */
+export interface EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds {
+  /** Optional. The tool matching settings. An extra tool call is a tool call that is present in the execution but does not match any tool call in the golden expectation. */
+  toolMatchingSettings?: EvaluationMetricsThresholdsToolMatchingSettings | undefined;
+  /** Optional. The turn level metrics thresholds. */
+  turnLevelMetricsThresholds?:
+    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds
+    | undefined;
+  /** Optional. The expectation level metrics thresholds. */
+  expectationLevelMetricsThresholds?:
+    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds
+    | undefined;
+}
+export type EvaluationMetricsThresholdsGoldenHallucinationMetricBehaviorEnum =
+  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+export type EvaluationMetricsThresholdsScenarioHallucinationMetricBehaviorEnum =
+  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+/** Threshold settings for metrics in an Evaluation. */
+export interface EvaluationMetricsThresholds {
+  /** Optional. Deprecated: Use `golden_hallucination_metric_behavior` instead. The hallucination metric behavior is currently used for golden evaluations. */
+  hallucinationMetricBehavior?:
+    | EvaluationMetricsThresholdsHallucinationMetricBehaviorEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The golden evaluation metrics thresholds. */
+  goldenEvaluationMetricsThresholds?:
+    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds
+    | undefined;
+  /** Optional. The hallucination metric behavior for golden evaluations. */
+  goldenHallucinationMetricBehavior?:
+    | EvaluationMetricsThresholdsGoldenHallucinationMetricBehaviorEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The hallucination metric behavior for scenario evaluations. */
+  scenarioHallucinationMetricBehavior?:
+    | EvaluationMetricsThresholdsScenarioHallucinationMetricBehaviorEnum
+    | (string & {})
+    | undefined;
+}
+/** Settings for dashboards associated with the app, that show up in the Monitoring view. */
+export interface DashboardSettings {
+  /** Optional. The resource name of the default Contact Center Insights dashboard associated with the app. This is the dashboard that will be displayed when users navigate to the Monitoring view for the app. Format: `projects/{project}/locations/{location}/dashboards/{dashboard}` */
+  defaultDashboard?: string | undefined;
+}
+/** Language settings of the app. */
+export interface LanguageSettings {
+  /** Optional. The default language code of the app. */
+  defaultLanguageCode?: string | undefined;
+  /** Optional. Enables multilingual support. If `true`, agents in the app will use pre-built instructions to improve handling of multilingual input. */
+  enableMultilingualSupport?: boolean | undefined;
+  /** Optional. Deprecated: This feature is no longer supported. Use `enable_multilingual_support` instead to improve handling of multilingual input. The action to perform when an agent receives input in an unsupported language. This can be a predefined action or a custom tool call. Valid values are: - A tool's full resource name, which triggers a specific tool execution. - A predefined system action, such as "escalate" or "exit", which triggers an EndSession signal with corresponding metadata to terminate the conversation. */
+  fallbackAction?: string | undefined;
+  /** Optional. List of languages codes supported by the app, in addition to the `default_language_code`. */
+  supportedLanguageCodes?: StringList | undefined;
+}
+export type AppToolExecutionModeEnum =
+  | "TOOL_EXECUTION_MODE_UNSPECIFIED"
+  | "PARALLEL"
+  | "SEQUENTIAL";
+export type EvaluationSettingsScenarioConversationInitiatorEnum =
+  | "SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED"
+  | "USER"
+  | "AGENT";
+/** Configuration for correctness metrics for the evaluation. To disable the metric, set the message but do not set the `enable_tool_correctness_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
+export interface EvaluationMetricsConfigToolCorrectnessMetricsConfig {
+  /** Optional. Whether to calculate tool correctness metrics for the evaluation. */
+  enableToolCorrectnessMetrics?: boolean | undefined;
+}
+/** Configuration for similarity metrics for the evaluation. To disable the metric, set the message but do not set the `enable_semantic_similarity_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
+export interface EvaluationMetricsConfigSemanticSimilarityMetricsConfig {
+  /** Optional. Whether to calculate semantic similarity metrics for the evaluation. */
+  enableSemanticSimilarityMetrics?: boolean | undefined;
+}
+/** Configuration for the golden metrics for the evaluation. */
+export interface EvaluationMetricsConfigGoldenMetricsConfig {
+  /** Optional. Configuration for step level tool correctness metrics. */
+  stepToolCorrectnessMetricsConfig?:
+    | EvaluationMetricsConfigToolCorrectnessMetricsConfig
+    | undefined;
+  /** Optional. Global configuration for semantic similarity metrics. */
+  semanticSimilarityMetricsConfig?:
+    | EvaluationMetricsConfigSemanticSimilarityMetricsConfig
+    | undefined;
+  /** Optional. Configuration for turn level tool correctness metrics. */
+  toolCorrectnessMetricsConfig?: EvaluationMetricsConfigToolCorrectnessMetricsConfig | undefined;
+}
+/** Configuration for the expectation level metrics for the evaluation. To disable the metric, set the message but do not set the `enable_expectations_met_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
+export interface EvaluationMetricsConfigExpectationsMetMetricsConfig {
+  /** Optional. Whether to calculate the expectation level metrics for the evaluation. */
+  enableExpectationsMetMetrics?: boolean | undefined;
+}
+/** Configuration for the user goal met metrics for the evaluation. To disable the metric, set the message but do not set the `enable_user_goal_met_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
+export interface EvaluationMetricsConfigUserGoalMetMetricsConfig {
+  /** Optional. Whether to calculate the user goal met metrics for the evaluation. */
+  enableUserGoalMetMetrics?: boolean | undefined;
+}
+/** Configuration for the scenario metrics for the evaluation. */
+export interface EvaluationMetricsConfigScenarioMetricsConfig {
+  /** Optional. Configuration for expectation level metrics. */
+  expectationsMetMetricsConfig?: EvaluationMetricsConfigExpectationsMetMetricsConfig | undefined;
+  /** Optional. Configuration for user goal met metrics. */
+  userGoalMetMetricsConfig?: EvaluationMetricsConfigUserGoalMetMetricsConfig | undefined;
+}
+/** Configures the metrics for an evaluation. */
+export interface EvaluationMetricsConfig {
+  /** Optional. Configuration for the golden metrics for the evaluation. */
+  goldenMetricsConfig?: EvaluationMetricsConfigGoldenMetricsConfig | undefined;
+  /** Optional. Configuration for the scenario metrics for the evaluation. */
+  scenarioMetricsConfig?: EvaluationMetricsConfigScenarioMetricsConfig | undefined;
+}
+export type EvaluationSettingsScenarioExecutionModeEnum =
+  | "SCENARIO_EXECUTION_MODE_UNSPECIFIED"
+  | "QUALITY_OPTIMIZED"
+  | "SPEED_OPTIMIZED";
+export type EvaluationSettingsGoldenEvaluationToolCallBehaviourEnum =
+  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
+  | "REAL"
+  | "FAKE";
+export type EvaluationRunCachingSettingsRunCachingModeEnum =
+  | "EVALUATION_RUN_CACHING_MODE_UNSPECIFIED"
+  | "FORCE_RUN"
+  | "SKIP_IF_UNCHANGED";
+/** Settings for evaluation run caching. */
+export interface EvaluationRunCachingSettings {
+  /** Optional. The caching mode to use for the evaluation run. If not set, default to FORCE_RUN. */
+  runCachingMode?: EvaluationRunCachingSettingsRunCachingModeEnum | (string & {}) | undefined;
+}
+export type EvaluationSettingsGoldenRunMethodEnum =
+  | "GOLDEN_RUN_METHOD_UNSPECIFIED"
+  | "STABLE"
+  | "NAIVE";
+export type EvaluationSettingsScenarioEvaluationToolCallBehaviourEnum =
+  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
+  | "REAL"
+  | "FAKE";
+/** Settings for evaluation. */
+export interface EvaluationSettings {
+  /** Optional. Who starts the conversation in a scenario evaluation. */
+  scenarioConversationInitiator?:
+    | EvaluationSettingsScenarioConversationInitiatorEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Configures the default metrics for evaluations. */
+  metricsConfig?: EvaluationMetricsConfig | undefined;
+  /** Optional. The execution mode for scenario evaluations. If not provided, will default to QUALITY_OPTIMIZED. */
+  scenarioExecutionMode?: EvaluationSettingsScenarioExecutionModeEnum | (string & {}) | undefined;
+  /** Optional. Configures the default tool call behaviour for golden evaluations. */
+  goldenEvaluationToolCallBehaviour?:
+    | EvaluationSettingsGoldenEvaluationToolCallBehaviourEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The caching settings to use for the evaluation run. */
+  evaluationRunCachingSettings?: EvaluationRunCachingSettings | undefined;
+  /** Optional. The default method used to run golden evaluations. This will be used if no golden_run_method is specified in the RunEvaluationRequest. */
+  goldenRunMethod?: EvaluationSettingsGoldenRunMethodEnum | (string & {}) | undefined;
+  /** Optional. Configures the default tool call behaviour for scenario evaluations. */
+  scenarioEvaluationToolCallBehaviour?:
+    | EvaluationSettingsScenarioEvaluationToolCallBehaviourEnum
+    | (string & {})
+    | undefined;
+}
+export type DataStoreSettingsEngineTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "ENGINE_TYPE_SEARCH"
+  | "ENGINE_TYPE_CHAT";
+/** An engine to which the data stores are connected. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction. */
+export interface DataStoreSettingsEngine {
+  /** Output only. The resource name of the engine. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
+  name?: string | undefined;
+  /** Output only. The type of the engine. */
+  type?: DataStoreSettingsEngineTypeEnum | (string & {}) | undefined;
+}
+export type DataStoreSettingsEngineList = Array<DataStoreSettingsEngine>;
+/** Data store related settings for the app. */
+export interface DataStoreSettings {
+  /** Output only. The engines for the app. */
+  engines?: DataStoreSettingsEngineList | undefined;
+}
+/** Configuration for how the audio interactions should be recorded. */
+export interface AudioRecordingConfig {
+  /** Optional. The [Cloud Storage](https://cloud.google.com/storage) bucket to store the session audio recordings. The URI must start with "gs://". Please choose a bucket location that meets your data residency requirements. Note: If the Cloud Storage bucket is in a different project from the app, you should grant `storage.objects.create` permission to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
+  gcsBucket?: string | undefined;
+  /** Optional. The Cloud Storage path prefix for audio recordings. This prefix can include the following placeholders, which will be dynamically substituted at serving time: - $project: project ID - $location: app location - $app: app ID - $date: session date in YYYY-MM-DD format - $session: session ID If the path prefix is not specified, the default prefix `$project/$location/$app/$date/$session/` will be used. */
+  gcsPathPrefix?: string | undefined;
+}
+/** Settings to describe the conversation data collection behaviors for LLM analysis metrics pipeline. */
+export interface MetricAnalysisSettings {
+  /** Optional. Whether to collect conversation data for llm analysis metrics. If true, conversation data will not be collected for llm analysis metrics; otherwise, conversation data will be collected. */
+  llmMetricsOptedOut?: boolean | undefined;
+}
+/** Configuration to instruct how sensitive data should be handled. */
+export interface RedactionConfig {
+  /** Optional. [DLP](https://cloud.google.com/dlp/docs) inspect template name to configure detection of sensitive data types. Format: `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}` */
+  inspectTemplate?: string | undefined;
+  /** Optional. [DLP](https://cloud.google.com/dlp/docs) deidentify template name to instruct on how to de-identify content. Format: `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}` */
+  deidentifyTemplate?: string | undefined;
+  /** Optional. If `true`, redaction will be applied in various logging scenarios, including conversation history, Cloud Logging and audio recording. */
+  enableRedaction?: boolean | undefined;
+}
+/** Settings to describe the conversation logging behaviors for the app. */
+export interface ConversationLoggingSettings {
+  /** Optional. Controls the retention window for the conversation. If not set, the conversation will be retained for 365 days. */
+  retentionWindow?: string | undefined;
+  /** Optional. Whether to disable conversation logging for the sessions. */
+  disableConversationLogging?: boolean | undefined;
+}
+/** Settings to describe the BigQuery export behaviors for the app. */
+export interface BigQueryExportSettings {
+  /** Optional. The BigQuery **dataset ID** to export the data to. */
+  dataset?: string | undefined;
+  /** Optional. Indicates whether the BigQuery export is enabled. */
+  enabled?: boolean | undefined;
+  /** Optional. The **project ID** of the BigQuery dataset to export the data to. Note: If the BigQuery dataset is in a different project from the app, you should grant `roles/bigquery.admin` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
+  project?: string | undefined;
+}
+/** Settings to describe the Cloud Logging behaviors for the app. */
+export interface CloudLoggingSettings {
+  /** Optional. Whether to enable Cloud Logging for the sessions. */
+  enableCloudLogging?: boolean | undefined;
+}
+/** Settings to describe the logging behaviors for the app. */
+export interface LoggingSettings {
+  /** Optional. Configuration for how audio interactions should be recorded for the evaluation. By default, audio recording is not enabled for evaluation sessions. */
+  evaluationAudioRecordingConfig?: AudioRecordingConfig | undefined;
+  /** Optional. Settings to describe the conversation data collection behaviors for the LLM analysis pipeline for the app. */
+  metricAnalysisSettings?: MetricAnalysisSettings | undefined;
+  /** Optional. Configuration for how sensitive data should be redacted. */
+  redactionConfig?: RedactionConfig | undefined;
+  /** Optional. Settings to describe the conversation logging behaviors for the app. */
+  conversationLoggingSettings?: ConversationLoggingSettings | undefined;
+  /** Optional. Whether the app has to say what may be recorded before anything is kept. When true, a session starts with recording off and stays off until the client sends SessionInput.recording_control, which then decides every turn from that point on. This covers audio recording as well as conversation history, BigQuery export and Cloud Logging. When `false`, the default, the settings above decide on their own and the client does not have to send anything. */
+  requiredRecordingConsent?: boolean | undefined;
+  /** Optional. Configures the BigQuery export behaviors for the app. The unredacted conversation data will be exported to BigQuery tables if it is enabled. */
+  unredactedBigqueryExportSettings?: BigQueryExportSettings | undefined;
+  /** Optional. Configures the BigQuery export behaviors for the app. The conversation data is subject to redaction as configured in RedactionConfig. */
+  bigqueryExportSettings?: BigQueryExportSettings | undefined;
+  /** Optional. Configures an additional recording of unredacted audio. This can be used to maintain a raw audio copy when audio redaction is enabled, typically for auditing or monitoring purposes. */
+  unredactedAudioRecordingConfig?: AudioRecordingConfig | undefined;
+  /** Optional. Configuration for how audio interactions should be recorded. The audio is subject to redaction as configured in RedactionConfig. */
+  audioRecordingConfig?: AudioRecordingConfig | undefined;
+  /** Optional. Settings to describe the Cloud Logging behaviors for the app. */
+  cloudLoggingSettings?: CloudLoggingSettings | undefined;
 }
 /** An app serves as a top-level container for a group of agents, including the root agent and its sub-agents, along with their associated configurations. These agents work together to achieve specific goals within the app's context. */
 export interface App {
-  /** Optional. Instructions for all the agents in the app. You can use this instruction to set up a stable identity or personality across all the agents. */
-  globalInstruction?: string | undefined;
-  /** Optional. Logging settings of the app. */
-  loggingSettings?: LoggingSettings | undefined;
-  /** Identifier. The unique identifier of the app. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  name?: string | undefined;
-  /** Optional. TimeZone settings of the app. */
-  timeZoneSettings?: TimeZoneSettings | undefined;
-  /** Optional. The root agent is the entry point of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  rootAgent?: string | undefined;
-  /** Optional. Whether the app is pinned in the app list. */
-  pinned?: boolean | undefined;
-  /** Optional. Human-readable description of the app. */
-  description?: string | undefined;
-  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
-  /** Optional. The data store settings for the app. */
-  dataStoreSettings?: DataStoreSettings | undefined;
-  /** Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. */
-  toolExecutionMode?: AppToolExecutionModeEnum | (string & {}) | undefined;
-  /** Optional. The evaluation thresholds for the app. */
-  evaluationMetricsThresholds?: EvaluationMetricsThresholds | undefined;
-  /** Output only. The declarations of predefined variables for the app. */
-  predefinedVariableDeclarations?: AppVariableDeclarationList | undefined;
-  /** Output only. Number of deployments in the app. */
-  deploymentCount?: number | undefined;
-  /** Optional. The declarations of the variables. */
-  variableDeclarations?: AppVariableDeclarationList | undefined;
-  /** Optional. List of guardrails for the app. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
-  guardrails?: StringList | undefined;
-  /** Optional. The evaluation personas for the app. This field is used to define the personas that can be used for evaluation. Maximum of 30 personas can be defined. */
-  evaluationPersonas?: EvaluationPersonaList | undefined;
-  /** Optional. The default client certificate settings for the app. */
-  clientCertificateSettings?: ClientCertificateSettings | undefined;
-  /** Optional. Indicates whether the app is locked for changes. If the app is locked, modifications to the app resources will be rejected. */
-  locked?: boolean | undefined;
-  /** Optional. The evaluation settings for the app. */
-  evaluationSettings?: EvaluationSettings | undefined;
-  /** Optional. App-specific dashboard settings for linking and configuring Contact Center Insights dashboards. */
-  dashboardSettings?: DashboardSettings | undefined;
-  /** Optional. The default LLM model settings for the app. Individual resources (e.g. agents, guardrails) can override these configurations as needed. */
-  modelSettings?: ModelSettings | undefined;
-  /** Required. Display name of the app. */
-  displayName?: string | undefined;
-  /** Output only. Misconfigurations or warnings in the app. */
-  validationErrors?: StringList | undefined;
-  /** Optional. Language settings of the app. */
-  languageSettings?: LanguageSettings | undefined;
   /** Optional. Audio processing configuration of the app. */
   audioProcessingConfig?: AudioProcessingConfig | undefined;
-  /** Optional. VPC-SC settings for the app. */
-  vpcScSettings?: VpcScSettings | undefined;
-  /** Optional. Error handling settings of the app. */
-  errorHandlingSettings?: ErrorHandlingSettings | undefined;
+  /** Output only. The declarations of predefined variables for the app. */
+  predefinedVariableDeclarations?: AppVariableDeclarationList | undefined;
   /** Output only. Timestamp when the app was created. */
   createTime?: string | undefined;
+  /** Optional. The declarations of the variables. */
+  variableDeclarations?: AppVariableDeclarationList | undefined;
+  /** Optional. The default client certificate settings for the app. */
+  clientCertificateSettings?: ClientCertificateSettings | undefined;
+  /** Optional. Error handling settings of the app. */
+  errorHandlingSettings?: ErrorHandlingSettings | undefined;
+  /** Optional. Whether the app is pinned in the app list. */
+  pinned?: boolean | undefined;
+  /** Optional. VPC-SC settings for the app. */
+  vpcScSettings?: VpcScSettings | undefined;
   /** Optional. The default channel profile used by the app. */
   defaultChannelProfile?: ChannelProfile | undefined;
-  /** Output only. Timestamp when the app was last updated. */
-  updateTime?: string | undefined;
+  /** Optional. The evaluation personas for the app. This field is used to define the personas that can be used for evaluation. Maximum of 30 personas can be defined. */
+  evaluationPersonas?: EvaluationPersonaList | undefined;
+  /** Optional. TimeZone settings of the app. */
+  timeZoneSettings?: TimeZoneSettings | undefined;
+  /** Optional. The default LLM model settings for the app. Individual resources (e.g. agents, guardrails) can override these configurations as needed. */
+  modelSettings?: ModelSettings | undefined;
+  /** Optional. The evaluation thresholds for the app. */
+  evaluationMetricsThresholds?: EvaluationMetricsThresholds | undefined;
+  /** Optional. Indicates whether the app is locked for changes. If the app is locked, modifications to the app resources will be rejected. */
+  locked?: boolean | undefined;
   /** Optional. Metadata about the app. This field can be used to store additional information relevant to the app's details or intended usages. */
   metadata?: StringMap | undefined;
+  /** Optional. App-specific dashboard settings for linking and configuring Contact Center Insights dashboards. */
+  dashboardSettings?: DashboardSettings | undefined;
+  /** Output only. Number of deployments in the app. */
+  deploymentCount?: number | undefined;
+  /** Optional. List of guardrails for the app. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
+  guardrails?: StringList | undefined;
+  /** Optional. The root agent is the entry point of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  rootAgent?: string | undefined;
+  /** Optional. Language settings of the app. */
+  languageSettings?: LanguageSettings | undefined;
+  /** Identifier. The unique identifier of the app. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  name?: string | undefined;
+  /** Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. */
+  toolExecutionMode?: AppToolExecutionModeEnum | (string & {}) | undefined;
+  /** Optional. The evaluation settings for the app. */
+  evaluationSettings?: EvaluationSettings | undefined;
+  /** Optional. Instructions for all the agents in the app. You can use this instruction to set up a stable identity or personality across all the agents. */
+  globalInstruction?: string | undefined;
+  /** Optional. The data store settings for the app. */
+  dataStoreSettings?: DataStoreSettings | undefined;
+  /** Optional. Logging settings of the app. */
+  loggingSettings?: LoggingSettings | undefined;
+  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
+  /** Optional. Human-readable description of the app. */
+  description?: string | undefined;
+  /** Output only. Misconfigurations or warnings in the app. */
+  validationErrors?: StringList | undefined;
+  /** Output only. Timestamp when the app was last updated. */
+  updateTime?: string | undefined;
+  /** Required. Display name of the app. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsRequest extends App {
-  /** Required. The resource name of the location to create an app in. */
-  parent: string;
   /** Optional. The ID to use for the app, which will become the final component of the app's resource name. If not provided, a unique ID will be automatically assigned for the app. */
   appId?: string | undefined;
+  /** Required. The resource name of the location to create an app in. */
+  parent: string;
 }
 /** A callback defines the custom logic to be executed at various stages of agent interaction. */
 export interface Callback {
-  /** Optional. Human-readable description of the callback. */
-  description?: string | undefined;
-  /** Optional. If enabled, the callback will also be executed on intermediate model outputs. This setting only affects after model callback. **ENABLE WITH CAUTION**. Typically after model callback only needs to be executed after receiving all model responses. Enabling proactive execution may have negative implication on the execution cost and latency, and should only be enabled in rare situations. */
-  proactiveExecutionEnabled?: boolean | undefined;
   /** Required. The python code to execute for the callback. */
   pythonCode?: string | undefined;
   /** Optional. Whether the callback is disabled. Disabled callbacks are ignored by the agent. */
   disabled?: boolean | undefined;
+  /** Optional. If enabled, the callback will also be executed on intermediate model outputs. This setting only affects after model callback. **ENABLE WITH CAUTION**. Typically after model callback only needs to be executed after receiving all model responses. Enabling proactive execution may have negative implication on the execution cost and latency, and should only be enabled in rare situations. */
+  proactiveExecutionEnabled?: boolean | undefined;
+  /** Optional. Human-readable description of the callback. */
+  description?: string | undefined;
 }
 export type CallbackList = Array<Callback>;
+/** The agent which will transfer execution to a remote [Dialogflow CX](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent) agent. The Dialogflow agent will process subsequent user queries until the session ends or flow ends, and the control is transferred back to the parent CES agent. */
+export interface AgentRemoteDialogflowAgent {
+  /** Optional. Indicates whether to respect the message-level interruption settings configured in the Dialogflow agent. * If false: all response messages from the Dialogflow agent follow the app-level barge-in settings. * If true: response messages with [`allow_playback_interruption`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text) set to false will not be interruptable regardless of the app-level barge-in settings, all other messages follow the app-level barge-in settings. */
+  respectResponseInterruptionSettings?: boolean | undefined;
+  /** Optional. The mapping of the app variables names to the Dialogflow session parameters names to be sent to the Dialogflow agent as input. */
+  inputVariableMapping?: StringMap | undefined;
+  /** Optional. The mapping of the Dialogflow session parameters names to the app variables names to be sent back to the CES agent after the Dialogflow agent execution ends. */
+  outputVariableMapping?: StringMap | undefined;
+  /** Optional. The flow ID of the flow in the Dialogflow agent. */
+  flowId?: string | undefined;
+  /** Required. The [Dialogflow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent) agent resource name. Format: `projects/{project}/locations/{location}/agents/{agent}` */
+  agent?: string | undefined;
+  /** Optional. The name of the variable that contains the language code to be used for the Dialogflow session. If unspecified, the default language code of the Dialogflow agent will be used. */
+  languageCodeVariable?: string | undefined;
+  /** Optional. The environment ID of the Dialogflow agent to be used for the agent execution. If not specified, the draft environment will be used. */
+  environmentId?: string | undefined;
+}
 /** Default agent type. The agent uses instructions and callbacks specified in the agent to perform the task using a large language model. */
 export type AgentLlmAgent = CancelOperationRequest;
 /** Expression condition based on session state. */
@@ -911,43 +928,44 @@ export interface TransferRuleDeterministicTransfer {
 }
 /** Rule for transferring to a specific agent. */
 export interface TransferRule {
-  /** Required. The resource name of the child agent the rule applies to. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  childAgent?: string | undefined;
   /** Optional. Rule that prevents the planner from transferring to the target agent. */
   disablePlannerTransfer?: TransferRuleDisablePlannerTransfer | undefined;
+  /** Required. The resource name of the child agent the rule applies to. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  childAgent?: string | undefined;
   /** Required. The direction of the transfer. */
   direction?: TransferRuleDirectionEnum | (string & {}) | undefined;
   /** Optional. A rule that immediately transfers to the target agent when the condition is met. */
   deterministicTransfer?: TransferRuleDeterministicTransfer | undefined;
 }
 export type TransferRuleList = Array<TransferRule>;
-/** A toolset with a selection of its tools. */
-export interface AgentAgentToolset {
-  /** Optional. The tools IDs to filter the toolset. */
-  toolIds?: StringList | undefined;
-  /** Required. The resource name of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
-  toolset?: string | undefined;
+/** Configurations for authentication with a bearer token. */
+export interface BearerTokenConfig {
+  /** Required. The bearer token. Must be in the format `$context.variables.`. */
+  token?: string | Redacted.Redacted<string> | undefined;
 }
-export type AgentAgentToolsetList = Array<AgentAgentToolset>;
-/** The agent which will transfer execution to a remote [Dialogflow CX](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent) agent. The Dialogflow agent will process subsequent user queries until the session ends or flow ends, and the control is transferred back to the parent CES agent. */
-export interface AgentRemoteDialogflowAgent {
-  /** Optional. The mapping of the app variables names to the Dialogflow session parameters names to be sent to the Dialogflow agent as input. */
-  inputVariableMapping?: StringMap | undefined;
-  /** Optional. The name of the variable that contains the language code to be used for the Dialogflow session. If unspecified, the default language code of the Dialogflow agent will be used. */
-  languageCodeVariable?: string | undefined;
-  /** Optional. The flow ID of the flow in the Dialogflow agent. */
-  flowId?: string | undefined;
-  /** Optional. The environment ID of the Dialogflow agent to be used for the agent execution. If not specified, the draft environment will be used. */
-  environmentId?: string | undefined;
-  /** Optional. Indicates whether to respect the message-level interruption settings configured in the Dialogflow agent. * If false: all response messages from the Dialogflow agent follow the app-level barge-in settings. * If true: response messages with [`allow_playback_interruption`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text) set to false will not be interruptable regardless of the app-level barge-in settings, all other messages follow the app-level barge-in settings. */
-  respectResponseInterruptionSettings?: boolean | undefined;
-  /** Optional. The mapping of the Dialogflow session parameters names to the app variables names to be sent back to the CES agent after the Dialogflow agent execution ends. */
-  outputVariableMapping?: StringMap | undefined;
-  /** Required. The [Dialogflow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent) agent resource name. Format: `projects/{project}/locations/{location}/agents/{agent}` */
-  agent?: string | undefined;
+export type OAuthConfigOauthGrantTypeEnum = "OAUTH_GRANT_TYPE_UNSPECIFIED" | "CLIENT_CREDENTIAL";
+/** Configurations for authentication with OAuth. */
+export interface OAuthConfig {
+  /** Required. The client ID from the OAuth provider. */
+  clientId?: string | undefined;
+  /** Required. The name of the SecretManager secret version resource storing the client secret. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
+  clientSecretVersion?: string | undefined;
+  /** Required. OAuth grant types. */
+  oauthGrantType?: OAuthConfigOauthGrantTypeEnum | (string & {}) | undefined;
+  /** Required. The token endpoint in the OAuth provider to exchange for an access token. */
+  tokenEndpoint?: string | undefined;
+  /** Optional. The OAuth scopes to grant. */
+  scopes?: StringList | undefined;
 }
 /** Configurations for authentication with [ID token](https://cloud.google.com/docs/authentication/token-types#id) generated from service agent. */
 export type ServiceAgentIdTokenAuthConfig = CancelOperationRequest;
+/** Configurations for authentication using a custom service account. */
+export interface ServiceAccountAuthConfig {
+  /** Required. The email address of the service account used for authentication. CES uses this service account to exchange an access token and the access token is then sent in the `Authorization` header of the request. The service account must have the `roles/iam.serviceAccountTokenCreator` role granted to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
+  serviceAccount?: string | undefined;
+  /** Optional. The OAuth scopes to grant. If not specified, the default scope `https://www.googleapis.com/auth/cloud-platform` is used. */
+  scopes?: StringList | undefined;
+}
 export type ApiKeyConfigRequestLocationEnum =
   | "REQUEST_LOCATION_UNSPECIFIED"
   | "HEADER"
@@ -961,92 +979,70 @@ export interface ApiKeyConfig {
   /** Required. The parameter name or the header name of the API key. E.g., If the API request is "https://example.com/act?X-Api-Key=", "X-Api-Key" would be the parameter name. */
   keyName?: string | undefined;
 }
-export type OAuthConfigOauthGrantTypeEnum = "OAUTH_GRANT_TYPE_UNSPECIFIED" | "CLIENT_CREDENTIAL";
-/** Configurations for authentication with OAuth. */
-export interface OAuthConfig {
-  /** Required. The name of the SecretManager secret version resource storing the client secret. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
-  clientSecretVersion?: string | undefined;
-  /** Required. The client ID from the OAuth provider. */
-  clientId?: string | undefined;
-  /** Required. The token endpoint in the OAuth provider to exchange for an access token. */
-  tokenEndpoint?: string | undefined;
-  /** Required. OAuth grant types. */
-  oauthGrantType?: OAuthConfigOauthGrantTypeEnum | (string & {}) | undefined;
-  /** Optional. The OAuth scopes to grant. */
-  scopes?: StringList | undefined;
-}
-/** Configurations for authentication using a custom service account. */
-export interface ServiceAccountAuthConfig {
-  /** Required. The email address of the service account used for authentication. CES uses this service account to exchange an access token and the access token is then sent in the `Authorization` header of the request. The service account must have the `roles/iam.serviceAccountTokenCreator` role granted to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
-  serviceAccount?: string | undefined;
-  /** Optional. The OAuth scopes to grant. If not specified, the default scope `https://www.googleapis.com/auth/cloud-platform` is used. */
-  scopes?: StringList | undefined;
-}
-/** Configurations for authentication with a bearer token. */
-export interface BearerTokenConfig {
-  /** Required. The bearer token. Must be in the format `$context.variables.`. */
-  token?: string | Redacted.Redacted<string> | undefined;
-}
 /** Authentication information required for API calls. */
 export interface ApiAuthentication {
-  /** Optional. Config for ID token auth generated from CES service agent. */
-  serviceAgentIdTokenAuthConfig?: CancelOperationRequest | undefined;
-  /** Optional. Config for API key auth. */
-  apiKeyConfig?: ApiKeyConfig | undefined;
-  /** Optional. Config for OAuth. */
-  oauthConfig?: OAuthConfig | undefined;
-  /** Optional. Config for service account authentication. */
-  serviceAccountAuthConfig?: ServiceAccountAuthConfig | undefined;
   /** Optional. Config for bearer token auth. */
   bearerTokenConfig?: BearerTokenConfig | undefined;
+  /** Optional. Config for OAuth. */
+  oauthConfig?: OAuthConfig | undefined;
+  /** Optional. Config for ID token auth generated from CES service agent. */
+  serviceAgentIdTokenAuthConfig?: CancelOperationRequest | undefined;
+  /** Optional. Config for service account authentication. */
+  serviceAccountAuthConfig?: ServiceAccountAuthConfig | undefined;
+  /** Optional. Config for API key auth. */
+  apiKeyConfig?: ApiKeyConfig | undefined;
 }
-/** Represents a distinct capability or function that an agent can perform. */
-export interface AgentSkill {
-  /** The set of supported output media types for this skill, overriding the agent's defaults. */
-  outputModes?: StringList | undefined;
-  /** Required. A unique identifier for the agent's skill. */
-  id?: string | undefined;
-  /** Required. A set of keywords describing the skill's capabilities. */
-  tags?: StringList | undefined;
-  /** Example prompts or scenarios that this skill can handle. */
-  examples?: StringList | undefined;
-  /** The set of supported input media types for this skill, overriding the agent's defaults. */
-  inputModes?: StringList | undefined;
-  /** Required. A detailed description of the skill. */
-  description?: string | undefined;
-  /** Required. A human-readable name for the skill. */
-  name?: string | undefined;
-}
-export type AgentSkillList = Array<AgentSkill>;
 /** Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms. */
 export interface AgentInterface {
-  /** Tenant ID to be used in the request when calling the agent. */
-  tenant?: string | undefined;
   /** Required. The version of the A2A protocol this interface exposes. Use the latest supported minor version per major version. Examples: "0.3", "1.0" */
   protocolVersion?: string | undefined;
-  /** Required. The URL where this interface is available. Must be a valid absolute HTTPS URL in production. Example: "https://api.example.com/a2a/v1", "https://grpc.example.com/a2a" */
-  url?: string | undefined;
   /** Required. The protocol binding supported at this URL. This is an open form string, to be easily extended for other protocol bindings. The core ones officially supported are `JSONRPC`, `GRPC` and `HTTP+JSON`. */
   protocolBinding?: string | undefined;
+  /** Required. The URL where this interface is available. Must be a valid absolute HTTPS URL in production. Example: "https://api.example.com/a2a/v1", "https://grpc.example.com/a2a" */
+  url?: string | undefined;
+  /** Tenant ID to be used in the request when calling the agent. */
+  tenant?: string | undefined;
 }
 export type AgentInterfaceList = Array<AgentInterface>;
+/** Represents a distinct capability or function that an agent can perform. */
+export interface AgentSkill {
+  /** Required. A set of keywords describing the skill's capabilities. */
+  tags?: StringList | undefined;
+  /** Required. A unique identifier for the agent's skill. */
+  id?: string | undefined;
+  /** The set of supported output media types for this skill, overriding the agent's defaults. */
+  outputModes?: StringList | undefined;
+  /** Required. A human-readable name for the skill. */
+  name?: string | undefined;
+  /** The set of supported input media types for this skill, overriding the agent's defaults. */
+  inputModes?: StringList | undefined;
+  /** Example prompts or scenarios that this skill can handle. */
+  examples?: StringList | undefined;
+  /** Required. A detailed description of the skill. */
+  description?: string | undefined;
+}
+export type AgentSkillList = Array<AgentSkill>;
 /** AgentCard conveys key information about a remote agent. It is a trimmed version of the AgentCard defined in the A2A protocol https://a2a-protocol.org/dev/specification/#441-agentcard */
 export interface AgentCard {
-  /** Required. A human-readable name for the agent. */
-  name?: string | undefined;
-  /** Required. The version of the agent. */
-  version?: string | undefined;
-  /** Required. Skills represent a unit of ability an agent can perform. This may somewhat abstract but represents a more focused set of actions that the agent is highly likely to succeed at. */
-  skills?: AgentSkillList | undefined;
   /** Required. A description of the agent's domain of action/solution space. */
   description?: string | undefined;
   /** Required. Ordered list of supported interfaces. The first entry is preferred. */
   supportedInterfaces?: AgentInterfaceList | undefined;
+  /** Required. Skills represent a unit of ability an agent can perform. This may somewhat abstract but represents a more focused set of actions that the agent is highly likely to succeed at. */
+  skills?: AgentSkillList | undefined;
+  /** Required. The version of the agent. */
+  version?: string | undefined;
+  /** Required. A human-readable name for the agent. */
+  name?: string | undefined;
 }
 /** Shared configuration for connecting to a remote [A2A](https://github.com/a2aproject/A2A) agent. */
 export interface RemoteA2aConfig {
   /** Optional. Whether streaming is enabled for the remote agent. */
   streamingEnabled?: boolean | undefined;
+  /** Optional. Mapping of input variable names of remote agent to GECX variable names. */
+  inputVariableMapping?: StringMap | undefined;
+  /** Optional. If not empty, interactions with the remote A2A agent will use this context ID. This context_id field can refer to a session variable like `$context.variables.order_agent_session_id`. */
+  contextId?: string | undefined;
   /** Optional. Mapping of output variable names of remote agent to GECX variable names. */
   outputVariableMapping?: StringMap | undefined;
   /** Optional. Authentication configuration for calling the remote agent. Optional if the registry reference already handles authentication. */
@@ -1055,79 +1051,83 @@ export interface RemoteA2aConfig {
   agentRegistry?: string | undefined;
   /** Optional. The full agent card defined inline. */
   agentCard?: AgentCard | undefined;
-  /** Optional. If not empty, interactions with the remote A2A agent will use this context ID. This context_id field can refer to a session variable like `$context.variables.order_agent_session_id`. */
-  contextId?: string | undefined;
-  /** Optional. Mapping of input variable names of remote agent to GECX variable names. */
-  inputVariableMapping?: StringMap | undefined;
 }
 /** The agent which will transfer execution to a remote [A2A](https://github.com/a2aproject/A2A) agent. */
 export interface AgentRemoteA2aAgent {
   /** Required. The A2A connection configuration. */
   a2aConfig?: RemoteA2aConfig | undefined;
 }
+/** A toolset with a selection of its tools. */
+export interface AgentAgentToolset {
+  /** Required. The resource name of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
+  toolset?: string | undefined;
+  /** Optional. The tools IDs to filter the toolset. */
+  toolIds?: StringList | undefined;
+}
+export type AgentAgentToolsetList = Array<AgentAgentToolset>;
 /** An agent acts as the fundamental building block that provides instructions to the Large Language Model (LLM) for executing specific tasks. */
 export interface Agent {
+  /** Optional. The callbacks to execute before the model is called. If there are multiple calls to the model, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
+  beforeModelCallbacks?: CallbackList | undefined;
+  /** Optional. List of guardrails for the agent. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
+  guardrails?: StringList | undefined;
+  /** Optional. The callbacks to execute after the tool is invoked. If there are multiple tool invocations, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
+  afterToolCallbacks?: CallbackList | undefined;
+  /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
+  /** Required. Display name of the agent. */
+  displayName?: string | undefined;
   /** Optional. Configurations for the LLM model. */
   modelSettings?: ModelSettings | undefined;
   /** Output only. Timestamp when the agent was created. */
   createTime?: string | undefined;
-  /** Optional. List of guardrails for the agent. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
-  guardrails?: StringList | undefined;
-  /** Optional. The callbacks to execute before the model is called. If there are multiple calls to the model, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
-  beforeModelCallbacks?: CallbackList | undefined;
-  /** Optional. The default agent type. */
-  llmAgent?: CancelOperationRequest | undefined;
-  /** Optional. The callbacks to execute before the tool is invoked. If there are multiple tool invocations, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
-  beforeToolCallbacks?: CallbackList | undefined;
-  /** Optional. Agent transfer rules. If multiple rules match, the first one in the list will be used. */
-  transferRules?: TransferRuleList | undefined;
-  /** Optional. List of child agents in the agent tree. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  childAgents?: StringList | undefined;
-  /** Output only. Misconfigurations or errors in the agent that may affect agent quality. */
-  validationErrors?: StringList | undefined;
-  /** Optional. List of toolsets for the agent. */
-  toolsets?: AgentAgentToolsetList | undefined;
-  /** Output only. Timestamp when the agent was last updated. */
-  updateTime?: string | undefined;
   /** Optional. Human-readable description of the agent. */
   description?: string | undefined;
-  /** Optional. The remote [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent to be used for the agent execution. If this field is set, all other agent level properties will be ignored. Note: If the Dialogflow agent is in a different project from the app, you should grant `roles/dialogflow.client` to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
-  remoteDialogflowAgent?: AgentRemoteDialogflowAgent | undefined;
-  /** Optional. The remote [A2A](https://github.com/a2aproject/A2A) agent to be used for the agent execution. */
-  remoteA2aAgent?: AgentRemoteA2aAgent | undefined;
-  /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
-  /** Optional. List of available tools for the agent. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  tools?: StringList | undefined;
-  /** Optional. The callbacks to execute after the tool is invoked. If there are multiple tool invocations, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
-  afterToolCallbacks?: CallbackList | undefined;
-  /** Optional. Instructions for the LLM model to guide the agent's behavior. */
-  instruction?: string | undefined;
-  /** Output only. If the agent is generated by the LLM assistant, this field contains a descriptive summary of the generation. */
-  generatedSummary?: string | undefined;
-  /** Optional. The callbacks to execute after the model is called. If there are multiple calls to the model, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
-  afterModelCallbacks?: CallbackList | undefined;
-  /** Identifier. The unique identifier of the agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  name?: string | undefined;
   /** Optional. The callbacks to execute before the agent is called. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
   beforeAgentCallbacks?: CallbackList | undefined;
   /** Optional. The callbacks to execute after the agent is called. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
   afterAgentCallbacks?: CallbackList | undefined;
-  /** Required. Display name of the agent. */
-  displayName?: string | undefined;
+  /** Optional. The callbacks to execute before the tool is invoked. If there are multiple tool invocations, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
+  beforeToolCallbacks?: CallbackList | undefined;
+  /** Optional. Instructions for the LLM model to guide the agent's behavior. */
+  instruction?: string | undefined;
+  /** Optional. The remote [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent to be used for the agent execution. If this field is set, all other agent level properties will be ignored. Note: If the Dialogflow agent is in a different project from the app, you should grant `roles/dialogflow.client` to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. */
+  remoteDialogflowAgent?: AgentRemoteDialogflowAgent | undefined;
+  /** Optional. The default agent type. */
+  llmAgent?: CancelOperationRequest | undefined;
+  /** Identifier. The unique identifier of the agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  name?: string | undefined;
+  /** Optional. The callbacks to execute after the model is called. If there are multiple calls to the model, the callback will be executed multiple times. The provided callbacks are executed sequentially in the exact order they are given in the list. If a callback returns an overridden response, execution stops and any remaining callbacks are skipped. */
+  afterModelCallbacks?: CallbackList | undefined;
+  /** Optional. Agent transfer rules. If multiple rules match, the first one in the list will be used. */
+  transferRules?: TransferRuleList | undefined;
+  /** Optional. The remote [A2A](https://github.com/a2aproject/A2A) agent to be used for the agent execution. */
+  remoteA2aAgent?: AgentRemoteA2aAgent | undefined;
+  /** Optional. List of child agents in the agent tree. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  childAgents?: StringList | undefined;
+  /** Optional. List of available tools for the agent. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  tools?: StringList | undefined;
+  /** Optional. List of toolsets for the agent. */
+  toolsets?: AgentAgentToolsetList | undefined;
+  /** Output only. Misconfigurations or errors in the agent that may affect agent quality. */
+  validationErrors?: StringList | undefined;
+  /** Output only. If the agent is generated by the LLM assistant, this field contains a descriptive summary of the generation. */
+  generatedSummary?: string | undefined;
+  /** Output only. Timestamp when the agent was last updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsAgentsRequest extends Agent {
-  /** Required. The resource name of the app to create an agent in. */
-  parent: string;
   /** Optional. The ID to use for the agent, which will become the final component of the agent's resource name. If not provided, a unique ID will be automatically assigned for the agent. */
   agentId?: string | undefined;
+  /** Required. The resource name of the app to create an agent in. */
+  parent: string;
 }
 /** Payload with a type. Used by the assistant history (`AssistantChunk`) and by the streaming `typed_payload` event; lives here because both assistant_service.proto and session_service.proto need it. */
 export interface TypedPayload {
-  /** Required. The display name of the payload. */
-  displayName?: string | undefined;
   /** Required. The value of the payload. */
   value?: DocumentMap | undefined;
+  /** Required. The display name of the payload. */
+  displayName?: string | undefined;
   /** Optional. The metadata of the payload. */
   metadata?: DocumentMap | undefined;
   /** Required. The type of the payload. */
@@ -1135,28 +1135,28 @@ export interface TypedPayload {
 }
 /** A chunk of data in an assistant message. */
 export interface AssistantChunk {
-  /** Optional. Text data. */
-  text?: string | undefined;
-  /** Optional. Timestamp when the chunk was created or emitted. */
-  createTime?: string | undefined;
-  /** Optional. Typed payload which contains structured responses. */
-  typedPayload?: TypedPayload | undefined;
   /** Optional. Payload which contains structured responses like the quality report, agent version name, suggested responses etc. */
   payload?: DocumentMap | undefined;
+  /** Optional. Typed payload which contains structured responses. */
+  typedPayload?: TypedPayload | undefined;
+  /** Optional. Timestamp when the chunk was created or emitted. */
+  createTime?: string | undefined;
   /** Optional. Thought generated by the model. */
   thought?: string | undefined;
+  /** Optional. Text data. */
+  text?: string | undefined;
 }
 export type AssistantChunkList = Array<AssistantChunk>;
 /** A message in an assistant session. */
 export interface AssistantMessage {
   /** Required. Timestamp when the message was sent or received. */
   eventTime?: string | undefined;
-  /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. This allows attachments to be persisted and rendered in the session history UI. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
-  attachedGcsUris?: StringList | undefined;
-  /** Optional. Content of the message as chunks. */
-  chunks?: AssistantChunkList | undefined;
   /** Required. Role within the conversation "user" or "model". */
   role?: string | undefined;
+  /** Optional. Content of the message as chunks. */
+  chunks?: AssistantChunkList | undefined;
+  /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. This allows attachments to be persisted and rendered in the session history UI. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
+  attachedGcsUris?: StringList | undefined;
 }
 export type AssistantMessageList = Array<AssistantMessage>;
 /** Request message for AssistantService.CreateAssistantSession. */
@@ -1187,12 +1187,12 @@ export interface ActiveTurnInfo {
   status?: ActiveTurnInfoStatusEnum | undefined;
   /** Output only. When the turn started. */
   startTime?: string | undefined;
-  /** Output only. When the turn last persisted progress. */
-  lastProgressTime?: string | undefined;
   /** Output only. When the turn will be wound down if no client attaches. */
   orphanDeadlineTime?: string | undefined;
   /** Identifies the turn; echoed by resume snapshots on the streaming API. */
   turnId?: string | undefined;
+  /** Output only. When the turn last persisted progress. */
+  lastProgressTime?: string | undefined;
 }
 /** Suggested user responses from the assistant agent. */
 export interface UserResponseSuggestions {
@@ -1201,136 +1201,136 @@ export interface UserResponseSuggestions {
 }
 /** A document artifact generated by the assistant within a session, stored as a file in the customer's Cloud Storage bucket. */
 export interface AssistantSessionArtifact {
-  /** Output only. The unique identifier of the artifact within the session. */
-  id?: string | undefined;
-  /** Output only. Index of the message in [AssistantSession.messages] whose turn produced the artifact, for placing the artifact chip when history is restored. */
-  turnIndex?: number | undefined;
-  /** Output only. The Cloud Storage object holding the artifact content. Example: "gs://{project}-agent-assist-artifacts/agent-assist-generated/1_tdd.md" */
-  gcsUri?: string | undefined;
   /** Output only. The file name shown to the user, e.g. "hotel_booking_tdd.md". */
   displayName?: string | undefined;
   /** Output only. When the artifact was persisted. */
   createTime?: string | undefined;
+  /** Output only. The Cloud Storage object holding the artifact content. Example: "gs://{project}-agent-assist-artifacts/agent-assist-generated/1_tdd.md" */
+  gcsUri?: string | undefined;
+  /** Output only. The unique identifier of the artifact within the session. */
+  id?: string | undefined;
   /** Output only. The IANA media type of the artifact content, e.g. "text/markdown". */
   mimeType?: string | undefined;
+  /** Output only. Index of the message in [AssistantSession.messages] whose turn produced the artifact, for placing the artifact chip when history is restored. */
+  turnIndex?: number | undefined;
 }
 export type AssistantSessionArtifactList = Array<AssistantSessionArtifact>;
 /** An assistant session represents a conversation between a user and the assistant agent. */
 export interface AssistantSession {
-  /** Output only. The status of the assistant session. */
-  state?: AssistantSessionStateEnum | undefined;
-  /** Optional. The display name of the assistant session. */
-  displayName?: string | undefined;
-  /** Output only. The time the assistant session was created. */
-  createTime?: string | undefined;
-  /** Output only. Attachment info for this session's currently running turn. Unset when no turn is running. */
-  activeTurn?: ActiveTurnInfo | undefined;
-  /** Output only. Suggested user responses from the assistant agent. */
-  userResponseSuggestions?: UserResponseSuggestions | undefined;
-  /** Output only. The time the assistant session was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Session checkpoint containing user intent and rolling history summary. */
-  sessionCheckpoint?: SessionCheckpoint | undefined;
+  /** Optional. History of messages in the session. */
+  messages?: AssistantMessageList | undefined;
   /** Output only. Apps this session has targeted or changed (project-scoped sessions only), for history tags. Format: `projects/{project}/locations/{location}/apps/{app}` */
   touchedApps?: StringList | undefined;
+  /** Output only. The status of the assistant session. */
+  state?: AssistantSessionStateEnum | undefined;
+  /** Output only. Attachment info for this session's currently running turn. Unset when no turn is running. */
+  activeTurn?: ActiveTurnInfo | undefined;
+  /** Output only. Session checkpoint containing user intent and rolling history summary. */
+  sessionCheckpoint?: SessionCheckpoint | undefined;
   /** Required. Identifier. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}` */
   name?: string | undefined;
+  /** Output only. Suggested user responses from the assistant agent. */
+  userResponseSuggestions?: UserResponseSuggestions | undefined;
   /** Output only. The user who initiated the session. */
   requestor?: string | undefined;
   /** Output only. Document artifacts (e.g. generated TDDs in markdown) produced by the assistant in this session. Pointers only; the file content lives in the customer's Cloud Storage bucket. */
   artifacts?: AssistantSessionArtifactList | undefined;
-  /** Optional. History of messages in the session. */
-  messages?: AssistantMessageList | undefined;
+  /** Output only. The time the assistant session was created. */
+  createTime?: string | undefined;
+  /** Optional. The display name of the assistant session. */
+  displayName?: string | undefined;
+  /** Output only. The time the assistant session was last updated. */
+  updateTime?: string | undefined;
 }
-/** Ephemeral Meta credentials for Instagram native integration. */
-export interface InstagramCredentials {
-  /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
+/** Ephemeral Meta credentials for WhatsApp native integration. */
+export interface WhatsAppCredentials {
+  /** Required. The WhatsApp Business Account ID. */
+  wabaId?: string | undefined;
+  /** Required. The 6-digit PIN created by the user for two-step verification. */
+  pin?: string | undefined;
   /** Optional. The Conversation Profile ID to use for the deployment. */
   conversationProfileId?: string | undefined;
+  /** Required. The Meta auth code provided by the embedded signup flow. */
+  authCode?: string | undefined;
+  /** Required. The Business Account ID to use for the phone number. */
+  businessAccountId?: string | undefined;
+  /** Required. The phone number to register with WhatsApp. */
+  phoneNumber?: string | undefined;
 }
 /** Configuration and status for Agent Registry deployment. */
 export interface AgentRegistryDeployment {
   /** Optional. Output only. The resource name of the deployed Agent Registry service. Format: `projects/{project}/locations/{location}/services/{service}` */
   agentRegistryServiceName?: string | undefined;
 }
-/** Traffic allocation for the version release. */
-export interface ExperimentConfigVersionReleaseTrafficAllocation {
-  /** Optional. App version of the traffic allocation. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
-  appVersion?: string | undefined;
-  /** Optional. Id of the traffic allocation. Free format string, up to 128 characters. */
-  id?: string | undefined;
-  /** Optional. Traffic percentage of the traffic allocation, relative to the remaining non-study traffic. Must be between `0` and `100`. */
-  trafficPercentage?: number | undefined;
-}
-export type ExperimentConfigVersionReleaseTrafficAllocationList =
-  Array<ExperimentConfigVersionReleaseTrafficAllocation>;
-export type ExperimentConfigVersionReleaseStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "DONE"
-  | "EXPIRED";
-/** Version release for the experiment. */
-export interface ExperimentConfigVersionRelease {
-  /** Optional. Traffic allocations for the version release. When non-empty, the `traffic_percentage` values across all allocations must sum to `100`, representing the split of remaining non-study traffic. */
-  trafficAllocations?: ExperimentConfigVersionReleaseTrafficAllocationList | undefined;
-  /** Optional. State of the version release. */
-  state?: ExperimentConfigVersionReleaseStateEnum | (string & {}) | undefined;
-}
-/** Experiment for the deployment. */
-export interface ExperimentConfig {
-  /** Optional. Version release for the experiment. */
-  versionRelease?: ExperimentConfigVersionRelease | undefined;
+/** Ephemeral Meta credentials for Instagram native integration. */
+export interface InstagramCredentials {
+  /** Optional. The Conversation Profile ID to use for the deployment. */
+  conversationProfileId?: string | undefined;
+  /** Required. The Meta auth code provided by the embedded signup flow. */
+  authCode?: string | undefined;
 }
 export type DeploymentModalityEnum =
   | "MODALITY_UNSPECIFIED"
   | "MODALITY_TEXT"
   | "MODALITY_VOICE"
   | "MODALITY_VIDEO";
-/** Ephemeral Meta credentials for WhatsApp native integration. */
-export interface WhatsAppCredentials {
-  /** Required. The Business Account ID to use for the phone number. */
-  businessAccountId?: string | undefined;
-  /** Required. The phone number to register with WhatsApp. */
-  phoneNumber?: string | undefined;
-  /** Required. The 6-digit PIN created by the user for two-step verification. */
-  pin?: string | undefined;
-  /** Required. The WhatsApp Business Account ID. */
-  wabaId?: string | undefined;
-  /** Required. The Meta auth code provided by the embedded signup flow. */
-  authCode?: string | undefined;
-  /** Optional. The Conversation Profile ID to use for the deployment. */
-  conversationProfileId?: string | undefined;
+export type ExperimentConfigVersionReleaseStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "DONE"
+  | "EXPIRED";
+/** Traffic allocation for the version release. */
+export interface ExperimentConfigVersionReleaseTrafficAllocation {
+  /** Optional. Traffic percentage of the traffic allocation, relative to the remaining non-study traffic. Must be between `0` and `100`. */
+  trafficPercentage?: number | undefined;
+  /** Optional. App version of the traffic allocation. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
+  appVersion?: string | undefined;
+  /** Optional. Id of the traffic allocation. Free format string, up to 128 characters. */
+  id?: string | undefined;
+}
+export type ExperimentConfigVersionReleaseTrafficAllocationList =
+  Array<ExperimentConfigVersionReleaseTrafficAllocation>;
+/** Version release for the experiment. */
+export interface ExperimentConfigVersionRelease {
+  /** Optional. State of the version release. */
+  state?: ExperimentConfigVersionReleaseStateEnum | (string & {}) | undefined;
+  /** Optional. Traffic allocations for the version release. When non-empty, the `traffic_percentage` values across all allocations must sum to `100`, representing the split of remaining non-study traffic. */
+  trafficAllocations?: ExperimentConfigVersionReleaseTrafficAllocationList | undefined;
+}
+/** Experiment for the deployment. */
+export interface ExperimentConfig {
+  /** Optional. Version release for the experiment. */
+  versionRelease?: ExperimentConfigVersionRelease | undefined;
 }
 /** A deployment represents an immutable, queryable version of the app. It is used to deploy an app version with a specific channel profile. */
 export interface Deployment {
-  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
+  /** Output only. Timestamp when this deployment was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile. */
+  whatsappCredentials?: WhatsAppCredentials | undefined;
   /** Required. Display name of the deployment. */
   displayName?: string | undefined;
-  /** Identifier. The resource name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
-  name?: string | undefined;
-  /** Optional. Input only. Ephemeral Instagram credentials required when configuring a Instagram channel profile. */
-  instagramCredentials?: InstagramCredentials | undefined;
-  /** Output only. Timestamp when this deployment was created. */
-  createTime?: string | undefined;
-  /** Optional. Configuration for deploying this deployment to Agent Registry. If present, this deployment will be published to Agent Registry. */
-  agentRegistryDeployment?: AgentRegistryDeployment | undefined;
+  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
   /** Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable this field. */
   modelSettings?: ModelSettings | undefined;
+  /** Optional. Configuration for deploying this deployment to Agent Registry. If present, this deployment will be published to Agent Registry. */
+  agentRegistryDeployment?: AgentRegistryDeployment | undefined;
+  /** Optional. Input only. Ephemeral Instagram credentials required when configuring a Instagram channel profile. */
+  instagramCredentials?: InstagramCredentials | undefined;
+  /** Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field. */
+  modality?: DeploymentModalityEnum | (string & {}) | undefined;
+  /** Output only. Timestamp when this deployment was created. */
+  createTime?: string | undefined;
+  /** Identifier. The resource name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
+  name?: string | undefined;
   /** Optional. Experiment configuration for the deployment. */
   experimentConfig?: ExperimentConfig | undefined;
   /** Required. The channel profile used in the deployment. */
   channelProfile?: ChannelProfile | undefined;
   /** Optional. The resource name of the app version to deploy. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` Use `projects/{project}/locations/{location}/apps/{app}/versions/-` to use the draft app. */
   appVersion?: string | undefined;
-  /** Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field. */
-  modality?: DeploymentModalityEnum | (string & {}) | undefined;
-  /** Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile. */
-  whatsappCredentials?: WhatsAppCredentials | undefined;
-  /** Output only. Timestamp when this deployment was last updated. */
-  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsDeploymentsRequest extends Deployment {
   /** Required. The parent app. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -1344,22 +1344,16 @@ export interface AggregatedMetricsTurnLatencyMetrics {
   averageLatency?: string | undefined;
 }
 export type AggregatedMetricsTurnLatencyMetricsList = Array<AggregatedMetricsTurnLatencyMetrics>;
-/** Metrics for tool call latency. */
-export interface AggregatedMetricsToolCallLatencyMetrics {
+/** Metrics for a single tool. */
+export interface AggregatedMetricsToolMetrics {
+  /** Output only. The number of times the tool failed. */
+  failCount?: number | undefined;
+  /** Output only. The number of times the tool passed. */
+  passCount?: number | undefined;
   /** Output only. The name of the tool. */
   tool?: string | undefined;
-  /** Output only. The average latency of the tool calls. */
-  averageLatency?: string | undefined;
 }
-export type AggregatedMetricsToolCallLatencyMetricsList =
-  Array<AggregatedMetricsToolCallLatencyMetrics>;
-/** Metrics for hallucination results. */
-export interface AggregatedMetricsHallucinationMetrics {
-  /** Output only. The average hallucination score (0 to 1). */
-  score?: number | undefined;
-}
-export type AggregatedMetricsHallucinationMetricsList =
-  Array<AggregatedMetricsHallucinationMetrics>;
+export type AggregatedMetricsToolMetricsList = Array<AggregatedMetricsToolMetrics>;
 /** Metrics for semantic similarity results. */
 export interface AggregatedMetricsSemanticSimilarityMetrics {
   /** Output only. The average semantic similarity score (0-4). */
@@ -1367,52 +1361,58 @@ export interface AggregatedMetricsSemanticSimilarityMetrics {
 }
 export type AggregatedMetricsSemanticSimilarityMetricsList =
   Array<AggregatedMetricsSemanticSimilarityMetrics>;
-/** Metrics for a single tool. */
-export interface AggregatedMetricsToolMetrics {
+/** Metrics for hallucination results. */
+export interface AggregatedMetricsHallucinationMetrics {
+  /** Output only. The average hallucination score (0 to 1). */
+  score?: number | undefined;
+}
+export type AggregatedMetricsHallucinationMetricsList =
+  Array<AggregatedMetricsHallucinationMetrics>;
+/** Metrics for tool call latency. */
+export interface AggregatedMetricsToolCallLatencyMetrics {
+  /** Output only. The average latency of the tool calls. */
+  averageLatency?: string | undefined;
   /** Output only. The name of the tool. */
   tool?: string | undefined;
-  /** Output only. The number of times the tool passed. */
-  passCount?: number | undefined;
-  /** Output only. The number of times the tool failed. */
-  failCount?: number | undefined;
 }
-export type AggregatedMetricsToolMetricsList = Array<AggregatedMetricsToolMetrics>;
+export type AggregatedMetricsToolCallLatencyMetricsList =
+  Array<AggregatedMetricsToolCallLatencyMetrics>;
 /** Metrics aggregated per turn. */
 export interface AggregatedMetricsMetricsByTurn {
   /** Output only. Metrics for turn latency within this turn. */
   turnLatencyMetrics?: AggregatedMetricsTurnLatencyMetricsList | undefined;
-  /** Output only. Metrics for tool call latency within this turn. */
-  toolCallLatencyMetrics?: AggregatedMetricsToolCallLatencyMetricsList | undefined;
-  /** Output only. Metrics for hallucination within this turn. */
-  hallucinationMetrics?: AggregatedMetricsHallucinationMetricsList | undefined;
-  /** Output only. The turn index (0-based). */
-  turnIndex?: number | undefined;
-  /** Output only. Metrics for semantic similarity within this turn. */
-  semanticSimilarityMetrics?: AggregatedMetricsSemanticSimilarityMetricsList | undefined;
   /** Output only. Metrics for each tool within this turn. */
   toolMetrics?: AggregatedMetricsToolMetricsList | undefined;
+  /** Output only. Metrics for semantic similarity within this turn. */
+  semanticSimilarityMetrics?: AggregatedMetricsSemanticSimilarityMetricsList | undefined;
+  /** Output only. The turn index (0-based). */
+  turnIndex?: number | undefined;
+  /** Output only. Metrics for hallucination within this turn. */
+  hallucinationMetrics?: AggregatedMetricsHallucinationMetricsList | undefined;
+  /** Output only. Metrics for tool call latency within this turn. */
+  toolCallLatencyMetrics?: AggregatedMetricsToolCallLatencyMetricsList | undefined;
 }
 export type AggregatedMetricsMetricsByTurnList = Array<AggregatedMetricsMetricsByTurn>;
 /** Metrics aggregated per app version. */
 export interface AggregatedMetricsMetricsByAppVersion {
-  /** Output only. The number of times the evaluation failed. */
-  failCount?: number | undefined;
   /** Output only. Metrics aggregated per turn within this app version. */
   metricsByTurn?: AggregatedMetricsMetricsByTurnList | undefined;
+  /** Output only. The number of times the evaluation failed. */
+  failCount?: number | undefined;
+  /** Output only. Metrics for turn latency within this app version. */
+  turnLatencyMetrics?: AggregatedMetricsTurnLatencyMetricsList | undefined;
+  /** Output only. The app version ID. */
+  appVersionId?: string | undefined;
   /** Output only. Metrics for tool call latency within this app version. */
   toolCallLatencyMetrics?: AggregatedMetricsToolCallLatencyMetricsList | undefined;
+  /** Output only. Metrics for each tool within this app version. */
+  toolMetrics?: AggregatedMetricsToolMetricsList | undefined;
   /** Output only. Metrics for hallucination within this app version. */
   hallucinationMetrics?: AggregatedMetricsHallucinationMetricsList | undefined;
   /** Output only. Metrics for semantic similarity within this app version. */
   semanticSimilarityMetrics?: AggregatedMetricsSemanticSimilarityMetricsList | undefined;
   /** Output only. The number of times the evaluation passed. */
   passCount?: number | undefined;
-  /** Output only. The app version ID. */
-  appVersionId?: string | undefined;
-  /** Output only. Metrics for turn latency within this app version. */
-  turnLatencyMetrics?: AggregatedMetricsTurnLatencyMetricsList | undefined;
-  /** Output only. Metrics for each tool within this app version. */
-  toolMetrics?: AggregatedMetricsToolMetricsList | undefined;
 }
 export type AggregatedMetricsMetricsByAppVersionList = Array<AggregatedMetricsMetricsByAppVersion>;
 /** Aggregated metrics for an evaluation or evaluation dataset. */
@@ -1422,24 +1422,24 @@ export interface AggregatedMetrics {
 }
 /** An evaluation dataset represents a set of evaluations that are grouped together basaed on shared tags. */
 export interface EvaluationDataset {
-  /** Output only. Timestamp when the evaluation dataset was created. */
-  createTime?: string | undefined;
-  /** Required. User-defined display name of the evaluation dataset. Unique within an App. */
-  displayName?: string | undefined;
-  /** Output only. The user who created the evaluation dataset. */
-  createdBy?: string | undefined;
-  /** Identifier. The unique identifier of this evaluation dataset. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
-  name?: string | undefined;
+  /** Output only. The user who last updated the evaluation dataset. */
+  lastUpdatedBy?: string | undefined;
   /** Output only. The aggregated metrics for this evaluation dataset across all runs. */
   aggregatedMetrics?: AggregatedMetrics | undefined;
   /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
   etag?: string | undefined;
-  /** Output only. The user who last updated the evaluation dataset. */
-  lastUpdatedBy?: string | undefined;
   /** Optional. Evaluations that are included in this dataset. */
   evaluations?: StringList | undefined;
+  /** Required. User-defined display name of the evaluation dataset. Unique within an App. */
+  displayName?: string | undefined;
   /** Output only. Timestamp when the evaluation dataset was last updated. */
   updateTime?: string | undefined;
+  /** Identifier. The unique identifier of this evaluation dataset. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
+  name?: string | undefined;
+  /** Output only. The user who created the evaluation dataset. */
+  createdBy?: string | undefined;
+  /** Output only. Timestamp when the evaluation dataset was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsEvaluationDatasetsRequest extends EvaluationDataset {
   /** Required. The app to create the evaluation for. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -1454,20 +1454,20 @@ export interface EvaluationExpectationLlmCriteria {
 }
 /** An evaluation expectation represents a specific criteria to evaluate against. */
 export interface EvaluationExpectation {
+  /** Optional. Evaluation criteria based on an LLM prompt. */
+  llmCriteria?: EvaluationExpectationLlmCriteria | undefined;
   /** Identifier. The unique identifier of this evaluation expectation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluation_expectation}` */
   name?: string | undefined;
   /** Optional. User-defined tags for expectations. Can be used to filter expectations. */
   tags?: StringList | undefined;
-  /** Output only. Timestamp when the evaluation expectation was created. */
-  createTime?: string | undefined;
   /** Output only. Timestamp when the evaluation expectation was last updated. */
   updateTime?: string | undefined;
   /** Required. User-defined display name. Must be unique within the app. */
   displayName?: string | undefined;
+  /** Output only. Timestamp when the evaluation expectation was created. */
+  createTime?: string | undefined;
   /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
   etag?: string | undefined;
-  /** Optional. Evaluation criteria based on an LLM prompt. */
-  llmCriteria?: EvaluationExpectationLlmCriteria | undefined;
 }
 export interface CreateProjectsLocationsAppsEvaluationExpectationsRequest extends EvaluationExpectation {
   /** Optional. The ID to use for the evaluation expectation, which will become the final component of the evaluation expectation's resource name. If not provided, a unique ID will be automatically assigned for the evaluation expectation. */
@@ -1475,19 +1475,117 @@ export interface CreateProjectsLocationsAppsEvaluationExpectationsRequest extend
   /** Required. The app to create the evaluation expectation for. Format: `projects/{project}/locations/{location}/apps/{app}` */
   parent: string;
 }
-/** Represents a blob input or output in the conversation. */
-export interface Blob {
-  /** Required. The IANA standard MIME type of the source data. */
-  mimeType?: string | undefined;
-  /** Required. Raw bytes of the blob. */
-  data?: string | undefined;
+export type EvaluationResultEvaluationStatusEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "PASS"
+  | "FAIL"
+  | "SKIPPED";
+export type SpanList = Array<Span>;
+/** A span is a unit of work or a single operation during the request processing. */
+export interface Span {
+  /** Output only. The end time of the span. */
+  endTime?: string | undefined;
+  /** Output only. The start time of the span. */
+  startTime?: string | undefined;
+  /** Output only. Key-value attributes associated with the span. */
+  attributes?: DocumentMap | undefined;
+  /** Output only. The duration of the span. */
+  duration?: string | undefined;
+  /** Output only. The name of the span. */
+  name?: string | undefined;
+  /** Output only. The child spans that are nested under this span. */
+  childSpans?: SpanList | undefined;
 }
-/** Event input. */
-export interface Event {
-  /** Optional. Additional variables associated with the event. */
-  variables?: DocumentMap | undefined;
-  /** Required. The name of the event. */
-  event?: string | undefined;
+export type EvaluationResultOutcomeMetadataEnum =
+  | "OUTCOME_METADATA_UNSPECIFIED"
+  | "GRACEFUL_HANDOFF";
+export type EvaluationErrorInfoErrorTypeEnum =
+  | "ERROR_TYPE_UNSPECIFIED"
+  | "RUNTIME_FAILURE"
+  | "CONVERSATION_RETRIEVAL_FAILURE"
+  | "METRIC_CALCULATION_FAILURE"
+  | "EVALUATION_UPDATE_FAILURE"
+  | "QUOTA_EXHAUSTED"
+  | "USER_SIMULATION_FAILURE";
+/** Information about an error encountered during an evaluation execution. */
+export interface EvaluationErrorInfo {
+  /** Output only. The type of error. */
+  errorType?: EvaluationErrorInfoErrorTypeEnum | (string & {}) | undefined;
+  /** Output only. The user facing error message. */
+  userFacingErrorMessage?: string | undefined;
+  /** Output only. The session ID for the conversation that caused the error. */
+  sessionId?: string | undefined;
+  /** Output only. The error message. */
+  errorMessage?: string | undefined;
+}
+export type EvaluationResultExecutionStateEnum =
+  | "EXECUTION_STATE_UNSPECIFIED"
+  | "QUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "ERROR"
+  | "CANCELLED";
+export type InputAudioConfigAudioEncodingEnum =
+  | "AUDIO_ENCODING_UNSPECIFIED"
+  | "LINEAR16"
+  | "MULAW"
+  | "ALAW";
+/** InputAudioConfig configures how the CES agent should interpret the incoming audio data. */
+export interface InputAudioConfig {
+  /** Required. The sample rate (in Hertz) of the input audio data. */
+  sampleRateHertz?: number | undefined;
+  /** Required. The encoding of the input audio data. */
+  audioEncoding?: InputAudioConfigAudioEncodingEnum | (string & {}) | undefined;
+  /** Optional. Whether to enable noise suppression on the input audio. Available values are "low", "moderate", "high", "very_high". */
+  noiseSuppressionLevel?: string | undefined;
+}
+export type OutputAudioConfigAudioEncodingEnum =
+  | "AUDIO_ENCODING_UNSPECIFIED"
+  | "LINEAR16"
+  | "MULAW"
+  | "ALAW";
+/** OutputAudioConfig configures how the CES agent should synthesize outgoing audio responses. */
+export interface OutputAudioConfig {
+  /** Required. The sample rate (in Hertz) of the output audio data. */
+  sampleRateHertz?: number | undefined;
+  /** Required. The encoding of the output audio data. */
+  audioEncoding?: OutputAudioConfigAudioEncodingEnum | (string & {}) | undefined;
+}
+export type EvaluationConfigToolCallBehaviourEnum =
+  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
+  | "REAL"
+  | "FAKE";
+export type EvaluationConfigEvaluationChannelEnum =
+  | "EVALUATION_CHANNEL_UNSPECIFIED"
+  | "TEXT"
+  | "AUDIO";
+/** EvaluationConfig configures settings for running the evaluation. */
+export interface EvaluationConfig {
+  /** Optional. Configuration for processing the input audio. */
+  inputAudioConfig?: InputAudioConfig | undefined;
+  /** Optional. Configuration for generating the output audio. */
+  outputAudioConfig?: OutputAudioConfig | undefined;
+  /** Optional. Specifies whether the evaluation should use real tool calls or fake tools. */
+  toolCallBehaviour?: EvaluationConfigToolCallBehaviourEnum | (string & {}) | undefined;
+  /** Optional. The channel to evaluate. */
+  evaluationChannel?: EvaluationConfigEvaluationChannelEnum | (string & {}) | undefined;
+}
+/** Facts about the user as a key value pair. */
+export interface EvaluationScenarioUserFact {
+  /** Required. The name of the user fact. */
+  name?: string | undefined;
+  /** Required. The value of the user fact. */
+  value?: string | undefined;
+}
+export type EvaluationScenarioUserFactList = Array<EvaluationScenarioUserFact>;
+/** The result of a user goal satisfaction check for a conversation. */
+export interface EvaluationResultUserGoalSatisfactionResult {
+  /** Output only. The explanation for the user task satisfaction score. */
+  explanation?: string | undefined;
+  /** Output only. The label associated with each score. Score 2: Graceful Handoff Score 1: User Task Satisfied Score 0: User Task Not Satisfied Score -1: User Task Unspecified */
+  label?: string | undefined;
+  /** Output only. The user task satisfaction score. Can be -1, 0, 1, 2. */
+  score?: number | undefined;
 }
 /** A tool that is created from a toolset. */
 export interface ToolsetTool {
@@ -1496,66 +1594,71 @@ export interface ToolsetTool {
   /** Optional. The tool ID to filter the tools to retrieve the schema for. */
   toolId?: string | undefined;
 }
-/** The execution result of a specific tool from the client or the agent. */
-export interface ToolResponse {
-  /** Output only. The app the executed tool targeted; mirrors ToolCall.target_app. */
-  targetApp?: string | undefined;
-  /** Optional. The toolset tool that got executed. */
+/** Request for the client or the agent to execute the specified tool. */
+export interface ToolCall {
+  /** Optional. The toolset tool to execute. */
   toolsetTool?: ToolsetTool | undefined;
-  /** Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  tool?: string | undefined;
-  /** Optional. The matching ID of the tool call the response is for. */
-  id?: string | undefined;
+  /** Output only. Display name of the tool. */
+  displayName?: string | undefined;
   /** Output only. Human-readable name of the agent that issued this call, e.g. "Contract Architect". Empty when the root agent issued it. */
   agentName?: string | undefined;
   /** Output only. The id of the tool call that caused this one, when it was issued by a sub-agent working on behalf of a parent call. Empty for top-level calls. Lets a client group a sub-agent's work under the call that started it instead of rendering every step as a sibling. */
   parentToolCallId?: string | undefined;
+  /** Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  tool?: string | undefined;
+  /** Optional. The input parameters and values for the tool in JSON object format. */
+  args?: DocumentMap | undefined;
+  /** Output only. The app this call targets, derived by the assistant from the call's resource arguments: an app resource name, `PROJECT` for location-scoped tools, or empty for session-local tools. Set only in project-scoped assistant sessions. */
+  targetApp?: string | undefined;
+  /** Optional. The unique identifier of the tool call. If populated, the client should return the execution result with the matching ID in ToolResponse. */
+  id?: string | undefined;
+}
+/** The execution result of a specific tool from the client or the agent. */
+export interface ToolResponse {
+  /** Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  tool?: string | undefined;
+  /** Output only. The id of the tool call that caused this one, when it was issued by a sub-agent working on behalf of a parent call. Empty for top-level calls. Lets a client group a sub-agent's work under the call that started it instead of rendering every step as a sibling. */
+  parentToolCallId?: string | undefined;
+  /** Output only. The app the executed tool targeted; mirrors ToolCall.target_app. */
+  targetApp?: string | undefined;
   /** Required. The tool execution result in JSON object format. Use "output" key to specify tool response and "error" key to specify error details (if any). If "output" and "error" keys are not specified, then whole "response" is treated as tool execution result. */
   response?: DocumentMap | undefined;
+  /** Output only. Human-readable name of the agent that issued this call, e.g. "Contract Architect". Empty when the root agent issued it. */
+  agentName?: string | undefined;
+  /** Optional. The matching ID of the tool call the response is for. */
+  id?: string | undefined;
   /** Output only. Display name of the tool. */
   displayName?: string | undefined;
+  /** Optional. The toolset tool that got executed. */
+  toolsetTool?: ToolsetTool | undefined;
 }
-export type ToolResponseList = Array<ToolResponse>;
-/** Execution results for the requested tool calls from the client. */
-export interface ToolResponses {
-  /** Optional. The list of tool execution results. */
-  toolResponses?: ToolResponseList | undefined;
+/** The observed tool call and response. */
+export interface EvaluationResultScenarioExpectationOutcomeObservedToolCall {
+  /** Output only. The observed tool call. */
+  toolCall?: ToolCall | undefined;
+  /** Output only. The observed tool response. */
+  toolResponse?: ToolResponse | undefined;
 }
-export type SessionInputRecordingControlEnum =
-  | "RECORDING_CONTROL_UNSPECIFIED"
-  | "RECORDING_ENABLED"
-  | "RECORDING_DISABLED";
+export type EvaluationResultScenarioExpectationOutcomeOutcomeEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "PASS"
+  | "FAIL"
+  | "SKIPPED";
 /** Represents an image input or output in the conversation. */
 export interface Image {
   /** Optional. The alternative text for the image. */
   altText?: string | undefined;
-  /** Required. Raw bytes of the image. */
-  data?: string | undefined;
   /** Required. The IANA standard MIME type of the source data. Supported image types includes: * image/png * image/jpeg * image/webp */
   mimeType?: string | undefined;
+  /** Required. Raw bytes of the image. */
+  data?: string | undefined;
 }
-/** Input for the session. */
-export interface SessionInput {
-  /** Optional. Blob data from the end user. */
-  blob?: Blob | undefined;
-  /** Optional. Event input. */
-  event?: Event | undefined;
-  /** Optional. Text data from the end user. */
-  text?: string | undefined;
-  /** Optional. Contextual variables for the session, keyed by name. Only variables declared in the app will be used by the CES agent. Unrecognized variables will still be sent to the Dialogflow agent as additional session parameters. */
-  variables?: DocumentMap | undefined;
-  /** Optional. DTMF digits from the end user. */
-  dtmf?: string | undefined;
-  /** Optional. Audio data from the end user. */
-  audio?: string | undefined;
-  /** Optional. A flag to indicate if the current message is a fragment of a larger input in the bidi streaming session. When set to `true`, the agent defers processing until it receives a subsequent message where `will_continue` is `false`, or until the system detects an endpoint in the audio input. NOTE: This field does not apply to audio and DTMF inputs, as they are always processed automatically based on the endpointing signal. */
-  willContinue?: boolean | undefined;
-  /** Optional. Execution results for the tool calls from the client. */
-  toolResponses?: ToolResponses | undefined;
-  /** Optional. Whether the conversation may be recorded and logged from here on. Use this when the app, rather than the agent, decides what may be kept: for example when the end user has to consent to being recorded before anything about the call can be stored. The value stays in effect until the client sends a different one, so it only needs to be sent when the answer changes. Whatever is in effect when a turn completes decides that turn, both whether its audio reaches the recording bucket and whether its transcript reaches conversation history, BigQuery and Cloud Logging. It covers the agent's side of the turn as well as the end user's. Turns that complete before the client first sends this are recorded according to the app's logging settings, as though the field did not exist. If more than one input in the same request sets it, the last one wins. */
-  recordingControl?: SessionInputRecordingControlEnum | (string & {}) | undefined;
-  /** Optional. Image data from the end user. */
-  image?: Image | undefined;
+/** Represents a blob input or output in the conversation. */
+export interface Blob {
+  /** Required. The IANA standard MIME type of the source data. */
+  mimeType?: string | undefined;
+  /** Required. Raw bytes of the blob. */
+  data?: string | undefined;
 }
 /** Represents an event indicating the transfer of a conversation to a different agent. */
 export interface AgentTransfer {
@@ -1564,57 +1667,261 @@ export interface AgentTransfer {
   /** Output only. Display name of the agent. */
   displayName?: string | undefined;
 }
-/** Request for the client or the agent to execute the specified tool. */
-export interface ToolCall {
-  /** Optional. The toolset tool to execute. */
-  toolsetTool?: ToolsetTool | undefined;
-  /** Optional. The unique identifier of the tool call. If populated, the client should return the execution result with the matching ID in ToolResponse. */
-  id?: string | undefined;
-  /** Optional. The input parameters and values for the tool in JSON object format. */
-  args?: DocumentMap | undefined;
-  /** Output only. The app this call targets, derived by the assistant from the call's resource arguments: an app resource name, `PROJECT` for location-scoped tools, or empty for session-local tools. Set only in project-scoped assistant sessions. */
-  targetApp?: string | undefined;
-  /** Output only. Human-readable name of the agent that issued this call, e.g. "Contract Architect". Empty when the root agent issued it. */
-  agentName?: string | undefined;
-  /** Output only. Display name of the tool. */
-  displayName?: string | undefined;
-  /** Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  tool?: string | undefined;
-  /** Output only. The id of the tool call that caused this one, when it was issued by a sub-agent working on behalf of a parent call. Empty for top-level calls. Lets a client group a sub-agent's work under the call that started it instead of rendering every step as a sibling. */
-  parentToolCallId?: string | undefined;
-}
 /** A chunk of content within a message. */
 export interface Chunk {
-  /** Optional. Image data. */
-  image?: Image | undefined;
-  /** A struct represents default variables at the start of the conversation, keyed by variable names. */
-  defaultVariables?: DocumentMap | undefined;
-  /** Optional. Tool execution request. */
-  toolCall?: ToolCall | undefined;
-  /** Optional. Blob data. */
-  blob?: Blob | undefined;
+  /** A struct represents variables that were updated in the conversation, keyed by variable names. */
+  updatedVariables?: DocumentMap | undefined;
   /** Optional. Transcript associated with the audio. */
   transcript?: string | undefined;
   /** Optional. Text data. */
   text?: string | undefined;
-  /** Optional. Tool execution response. */
-  toolResponse?: ToolResponse | undefined;
-  /** Optional. Agent transfer event. */
-  agentTransfer?: AgentTransfer | undefined;
-  /** A struct represents variables that were updated in the conversation, keyed by variable names. */
-  updatedVariables?: DocumentMap | undefined;
+  /** Optional. Tool execution request. */
+  toolCall?: ToolCall | undefined;
+  /** Optional. Image data. */
+  image?: Image | undefined;
   /** Optional. Custom payload data. */
   payload?: DocumentMap | undefined;
+  /** Optional. Tool execution response. */
+  toolResponse?: ToolResponse | undefined;
+  /** Optional. Blob data. */
+  blob?: Blob | undefined;
+  /** Optional. Agent transfer event. */
+  agentTransfer?: AgentTransfer | undefined;
+  /** A struct represents default variables at the start of the conversation, keyed by variable names. */
+  defaultVariables?: DocumentMap | undefined;
 }
 export type ChunkList = Array<Chunk>;
 /** A message within a conversation. */
 export interface Message {
-  /** Optional. Content of the message as a series of chunks. */
-  chunks?: ChunkList | undefined;
   /** Optional. The role within the conversation, e.g., user, agent. */
   role?: string | undefined;
+  /** Optional. Content of the message as a series of chunks. */
+  chunks?: ChunkList | undefined;
   /** Optional. Timestamp when the message was sent or received. Should not be used if the message is part of an example. */
   eventTime?: string | undefined;
+}
+/** The tool call and response pair to be evaluated. */
+export interface EvaluationScenarioExpectationToolExpectation {
+  /** Required. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
+  mockToolResponse?: ToolResponse | undefined;
+  /** Required. The expected tool call, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
+  expectedToolCall?: ToolCall | undefined;
+}
+/** The expectation to evaluate the conversation produced by the simulation. */
+export interface EvaluationScenarioExpectation {
+  /** Optional. The tool call and response pair to be evaluated. */
+  toolExpectation?: EvaluationScenarioExpectationToolExpectation | undefined;
+  /** Optional. The agent response to be evaluated. */
+  agentResponse?: Message | undefined;
+}
+/** The outcome of a scenario expectation. */
+export interface EvaluationResultScenarioExpectationOutcome {
+  /** Output only. The observed tool call. */
+  observedToolCall?: EvaluationResultScenarioExpectationOutcomeObservedToolCall | undefined;
+  /** Output only. The outcome of the ScenarioExpectation. */
+  outcome?: EvaluationResultScenarioExpectationOutcomeOutcomeEnum | (string & {}) | undefined;
+  /** Output only. The observed agent response. */
+  observedAgentResponse?: Message | undefined;
+  /** Output only. The expectation that was evaluated. */
+  expectation?: EvaluationScenarioExpectation | undefined;
+}
+export type EvaluationResultScenarioExpectationOutcomeList =
+  Array<EvaluationResultScenarioExpectationOutcome>;
+/** The outcome of the evaluation against the rubric. */
+export interface EvaluationResultScenarioRubricOutcome {
+  /** Output only. The score of the conversation against the rubric. */
+  score?: number | undefined;
+  /** Output only. The rater's response to the rubric. */
+  scoreExplanation?: string | undefined;
+  /** Output only. The rubric that was used to evaluate the conversation. */
+  rubric?: string | undefined;
+}
+export type EvaluationResultScenarioRubricOutcomeList =
+  Array<EvaluationResultScenarioRubricOutcome>;
+/** The latency of a tool call execution. */
+export interface EvaluationResultToolCallLatency {
+  /** Output only. The start time of the tool call execution. */
+  startTime?: string | undefined;
+  /** Output only. The display name of the tool. */
+  displayName?: string | undefined;
+  /** Output only. The end time of the tool call execution. */
+  endTime?: string | undefined;
+  /** Output only. The latency of the tool call execution. */
+  executionLatency?: string | undefined;
+  /** Output only. The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`. */
+  tool?: string | undefined;
+}
+export type EvaluationResultToolCallLatencyList = Array<EvaluationResultToolCallLatency>;
+/** The result of the task completion check for the conversation. */
+export interface EvaluationResultTaskCompletionResult {
+  /** Output only. The explanation for the task completion score. */
+  explanation?: string | undefined;
+  /** Output only. The label associated with each score. Score 1: Task Completed Score 0: Task Not Completed Score -1: User Goal Undefined */
+  label?: string | undefined;
+  /** Output only. The task completion score. Can be -1, 0, 1 */
+  score?: number | undefined;
+}
+export type EvaluationResultEvaluationExpectationResultOutcomeEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "PASS"
+  | "FAIL"
+  | "SKIPPED";
+/** The result of a single evaluation expectation. */
+export interface EvaluationResultEvaluationExpectationResult {
+  /** Output only. The explanation for the result. */
+  explanation?: string | undefined;
+  /** Output only. The prompt that was used for the evaluation. */
+  prompt?: string | undefined;
+  /** Output only. The evaluation expectation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluation_expectation}` */
+  evaluationExpectation?: string | undefined;
+  /** Output only. The outcome of the evaluation expectation. */
+  outcome?: EvaluationResultEvaluationExpectationResultOutcomeEnum | (string & {}) | undefined;
+}
+export type EvaluationResultEvaluationExpectationResultList =
+  Array<EvaluationResultEvaluationExpectationResult>;
+/** The result of the hallucination check for a single turn. */
+export interface EvaluationResultHallucinationResult {
+  /** Output only. The label associated with each score. Score 1: Justified Score 0: Not Justified Score -1: No Claim To Assess */
+  label?: string | undefined;
+  /** Output only. The hallucination score. Can be -1, 0, 1. */
+  score?: number | undefined;
+  /** Output only. The explanation for the hallucination score. */
+  explanation?: string | undefined;
+}
+export type EvaluationResultHallucinationResultList = Array<EvaluationResultHallucinationResult>;
+export type EvaluationResultScenarioResultMilestoneResultStatusEnum =
+  | "MILESTONE_STATUS_UNSPECIFIED"
+  | "NOT_STARTED"
+  | "IN_PROGRESS"
+  | "COMPLETED";
+/** Event input. */
+export interface Event {
+  /** Required. The name of the event. */
+  event?: string | undefined;
+  /** Optional. Additional variables associated with the event. */
+  variables?: DocumentMap | undefined;
+}
+/** Represents a single milestone in the scenario. Used to guide the behaviour of the user simulator to follow a protocol. The user simulator executes the milestone sequentially and only proceeds to the next one if the success_criteria of that milestone is achieved. */
+export interface EvaluationScenarioMilestone {
+  /** Required. The goal of the milestone. */
+  goal?: string | undefined;
+  /** Optional. The success criteria of the milestone. */
+  successCriteria?: string | undefined;
+  /** Optional. An event input to send instead of dynamic generation. */
+  event?: Event | undefined;
+  /** Optional. The maximum number of turns for this milestone. */
+  maxTurnCount?: number | undefined;
+  /** Optional. The guidelines the agent should follow during the conversation. */
+  protocol?: string | undefined;
+  /** Optional. A static utterance that the simulator will send exactly, instead of dynamically generating user input. */
+  staticUtterance?: string | undefined;
+}
+/** Represents the result of a milestone execution. */
+export interface EvaluationResultScenarioResultMilestoneResult {
+  /** Output only. The justification for the current status. */
+  justification?: string | undefined;
+  /** Output only. The current status of the milestone. */
+  status?: EvaluationResultScenarioResultMilestoneResultStatusEnum | (string & {}) | undefined;
+  /** Output only. The milestone being tracked. */
+  milestone?: EvaluationScenarioMilestone | undefined;
+}
+export type EvaluationResultScenarioResultMilestoneResultList =
+  Array<EvaluationResultScenarioResultMilestoneResult>;
+export type EvaluationResultSpanLatencyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TOOL"
+  | "USER_CALLBACK"
+  | "GUARDRAIL"
+  | "LLM";
+/** The latency of a span execution. */
+export interface EvaluationResultSpanLatency {
+  /** Output only. The toolset tool identifier. */
+  toolset?: ToolsetTool | undefined;
+  /** Output only. The name of the user callback span. */
+  callback?: string | undefined;
+  /** Output only. The end time of span. */
+  endTime?: string | undefined;
+  /** Output only. The latency of span. */
+  executionLatency?: string | undefined;
+  /** Output only. The display name of the span. Applicable to tool and guardrail spans. */
+  displayName?: string | undefined;
+  /** Output only. The type of span. */
+  type?: EvaluationResultSpanLatencyTypeEnum | (string & {}) | undefined;
+  /** Output only. The start time of span. */
+  startTime?: string | undefined;
+  /** Output only. The name of the LLM span. */
+  model?: string | undefined;
+  /** Output only. The resource name of the guardrail or tool spans. */
+  resource?: string | undefined;
+}
+export type EvaluationResultSpanLatencyList = Array<EvaluationResultSpanLatency>;
+/** The outcome of a scenario evaluation. */
+export interface EvaluationResultScenarioResult {
+  /** Output only. The user facts that were used by the scenario for this result. */
+  userFacts?: EvaluationScenarioUserFactList | undefined;
+  /** Output only. The result of the user goal satisfaction check. */
+  userGoalSatisfactionResult?: EvaluationResultUserGoalSatisfactionResult | undefined;
+  /** Output only. Whether all expectations were satisfied for this turn. */
+  allExpectationsSatisfied?: boolean | undefined;
+  /** Output only. The outcome of each expectation. */
+  expectationOutcomes?: EvaluationResultScenarioExpectationOutcomeList | undefined;
+  /** Output only. The outcome of the rubric. */
+  rubricOutcomes?: EvaluationResultScenarioRubricOutcomeList | undefined;
+  /** Output only. The latency of each tool call execution in the conversation. */
+  toolCallLatencies?: EvaluationResultToolCallLatencyList | undefined;
+  /** Output only. The task that was used when running the scenario for this result. */
+  task?: string | undefined;
+  /** Output only. The conversation that was generated in the scenario. */
+  conversation?: string | undefined;
+  /** Output only. The result of the task completion check. */
+  taskCompletionResult?: EvaluationResultTaskCompletionResult | undefined;
+  /** Output only. The results of the evaluation expectations. */
+  evaluationExpectationResults?: EvaluationResultEvaluationExpectationResultList | undefined;
+  /** Output only. The result of the hallucination check. There will be one hallucination result for each turn in the conversation. */
+  hallucinationResult?: EvaluationResultHallucinationResultList | undefined;
+  /** Output only. The results of each milestone in the scenario. */
+  milestoneResults?: EvaluationResultScenarioResultMilestoneResultList | undefined;
+  /** Output only. Whether the task was completed for this turn. This is a composite of all expectations satisfied, no hallucinations, and user goal satisfaction. */
+  taskCompleted?: boolean | undefined;
+  /** Output only. The latency of spans in the conversation. */
+  spanLatencies?: EvaluationResultSpanLatencyList | undefined;
+}
+export type EvaluationResultGoldenRunMethodEnum =
+  | "GOLDEN_RUN_METHOD_UNSPECIFIED"
+  | "STABLE"
+  | "NAIVE";
+export type EvaluationResultSemanticSimilarityResultOutcomeEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "PASS"
+  | "FAIL"
+  | "SKIPPED";
+/** The result of the semantic similarity check. */
+export interface EvaluationResultSemanticSimilarityResult {
+  /** Output only. The label associated with each score. Score 4: Fully Consistent Score 3: Mostly Consistent Score 2: Partially Consistent (Minor Omissions) Score 1: Largely Inconsistent (Major Omissions) Score 0: Completely Inconsistent / Contradictory */
+  label?: string | undefined;
+  /** Output only. The explanation for the semantic similarity score. */
+  explanation?: string | undefined;
+  /** Output only. The semantic similarity score. Can be 0, 1, 2, 3, or 4. */
+  score?: number | undefined;
+  /** Output only. The outcome of the semantic similarity check. This is determined by comparing the score to the semantic_similarity_success_threshold. If the score is equal to or above the threshold, the outcome will be PASS. Otherwise, the outcome will be FAIL. */
+  outcome?: EvaluationResultSemanticSimilarityResultOutcomeEnum | (string & {}) | undefined;
+}
+export type EvaluationResultGoldenExpectationOutcomeToolInvocationResultOutcomeEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "PASS"
+  | "FAIL"
+  | "SKIPPED";
+/** The result of the tool invocation check. */
+export interface EvaluationResultGoldenExpectationOutcomeToolInvocationResult {
+  /** Output only. The tool invocation parameter correctness score. This indicates the percent of parameters from the expected tool call that were also present in the actual tool call. */
+  parameterCorrectnessScore?: number | undefined;
+  /** Output only. The outcome of the tool invocation check. This is determined by comparing the parameter_correctness_score to the threshold. If the score is equal to or above the threshold, the outcome will be PASS. Otherwise, the outcome will be FAIL. */
+  outcome?:
+    | EvaluationResultGoldenExpectationOutcomeToolInvocationResultOutcomeEnum
+    | (string & {})
+    | undefined;
+  /** Output only. A free text explanation for the tool invocation result. */
+  explanation?: string | undefined;
 }
 /** Configuration for the hallucination metrics for the evaluation. To disable the metric, set the message but do not set the `enable_hallucination_metrics` field to true (or explicitly set it to false). To unset the configuration and fallback to the default behavior, omit the message entirely. */
 export interface EvaluationMetricsConfigHallucinationMetricsConfig {
@@ -1632,370 +1939,63 @@ export interface EvaluationGoldenExpectation {
   expectationLevelMetricsThresholdsOverride?:
     | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds
     | undefined;
-  /** Optional. Check that no tools were called during this turn. */
-  noToolCalls?: boolean | undefined;
-  /** Optional. Check that the agent transferred the conversation to a different agent. */
-  agentTransfer?: AgentTransfer | undefined;
+  /** Optional. Check that the agent updated the session variables to the expected values. Used to also capture agent variable updates for golden evals. */
+  updatedVariables?: DocumentMap | undefined;
+  /** Optional. If set to true, this specific expectation will not be evaluated. */
+  skipEvaluation?: boolean | undefined;
+  /** Optional. Check that a specific tool was called with the parameters. */
+  toolCall?: ToolCall | undefined;
   /** Optional. Check that the agent responded with the correct response. The role "agent" is implied. */
   agentResponse?: Message | undefined;
-  /** Optional. A note for this requirement, useful in reporting when specific checks fail. E.g., "Check_Payment_Tool_Called". */
-  note?: string | undefined;
   /** Optional. Overrides for agent_response hallucination metrics. */
   agentResponseHallucinationMetricsConfigOverride?:
     | EvaluationMetricsConfigHallucinationMetricsConfig
     | undefined;
-  /** Optional. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
-  mockToolResponse?: ToolResponse | undefined;
-  /** Optional. If set to true, this specific expectation will not be evaluated. */
-  skipEvaluation?: boolean | undefined;
+  /** Optional. Check that the agent transferred the conversation to a different agent. */
+  agentTransfer?: AgentTransfer | undefined;
+  /** Optional. Check that no tools were called during this turn. */
+  noToolCalls?: boolean | undefined;
+  /** Optional. A note for this requirement, useful in reporting when specific checks fail. E.g., "Check_Payment_Tool_Called". */
+  note?: string | undefined;
   /** Optional. Overrides for agent_response semantic similarity metrics. */
   agentResponseSemanticSimilarityMetricsConfigOverride?:
     | EvaluationMetricsConfigSemanticSimilarityMetricsConfig
     | undefined;
   /** Optional. The comparison type to use for the expectation check. */
   comparisonType?: EvaluationGoldenExpectationComparisonTypeEnum | (string & {}) | undefined;
+  /** Optional. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
+  mockToolResponse?: ToolResponse | undefined;
   /** Optional. Check that a specific tool had the expected response. */
   toolResponse?: ToolResponse | undefined;
-  /** Optional. Check that a specific tool was called with the parameters. */
-  toolCall?: ToolCall | undefined;
-  /** Optional. Check that the agent updated the session variables to the expected values. Used to also capture agent variable updates for golden evals. */
-  updatedVariables?: DocumentMap | undefined;
 }
-/** A step defines a singular action to happen during the evaluation. */
-export interface EvaluationStep {
-  /** Optional. User input for the conversation. */
-  userInput?: SessionInput | undefined;
-  /** Optional. Executes an expectation on the current turn. */
-  expectation?: EvaluationGoldenExpectation | undefined;
-  /** Optional. Transfer the conversation to a different agent. */
-  agentTransfer?: AgentTransfer | undefined;
-}
-export type EvaluationStepList = Array<EvaluationStep>;
-export type SpanList = Array<Span>;
-/** A span is a unit of work or a single operation during the request processing. */
-export interface Span {
-  /** Output only. The start time of the span. */
-  startTime?: string | undefined;
-  /** Output only. The end time of the span. */
-  endTime?: string | undefined;
-  /** Output only. The name of the span. */
-  name?: string | undefined;
-  /** Output only. The duration of the span. */
-  duration?: string | undefined;
-  /** Output only. The child spans that are nested under this span. */
-  childSpans?: SpanList | undefined;
-  /** Output only. Key-value attributes associated with the span. */
-  attributes?: DocumentMap | undefined;
-}
-export type EvaluationGoldenTurnHallucinationMetricBehaviorOverrideEnum =
-  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** A golden turn defines a single turn in a golden conversation. */
-export interface EvaluationGoldenTurn {
-  /** Optional. Overrides for turn-level metric thresholds. */
-  turnLevelMetricsThresholdsOverride?:
-    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds
-    | undefined;
-  /** Required. The steps required to replay a golden conversation. */
-  steps?: EvaluationStepList | undefined;
-  /** Optional. The root span of the golden turn for processing and maintaining audio information. The uri for the audio must contain audio saved in 16Khz sample rate. */
-  rootSpan?: Span | undefined;
-  /** Optional. Override for turn-level hallucination metric behavior. */
-  hallucinationMetricBehaviorOverride?:
-    | EvaluationGoldenTurnHallucinationMetricBehaviorOverrideEnum
-    | (string & {})
-    | undefined;
-}
-export type EvaluationGoldenTurnList = Array<EvaluationGoldenTurn>;
-/** The steps required to replay a golden conversation. */
-export interface EvaluationGolden {
-  /** Required. The golden turns required to replay a golden conversation. The maximum number of allowed turns is 100. */
-  turns?: EvaluationGoldenTurnList | undefined;
-  /** Optional. The evaluation expectations to evaluate the replayed conversation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` */
-  evaluationExpectations?: StringList | undefined;
-}
-export type EvaluationResultGoldenRunMethodEnum =
-  | "GOLDEN_RUN_METHOD_UNSPECIFIED"
-  | "STABLE"
-  | "NAIVE";
-/** The result of the hallucination check for a single turn. */
-export interface EvaluationResultHallucinationResult {
-  /** Output only. The label associated with each score. Score 1: Justified Score 0: Not Justified Score -1: No Claim To Assess */
-  label?: string | undefined;
-  /** Output only. The explanation for the hallucination score. */
-  explanation?: string | undefined;
-  /** Output only. The hallucination score. Can be -1, 0, 1. */
-  score?: number | undefined;
-}
-export type EvaluationResultHallucinationResultList = Array<EvaluationResultHallucinationResult>;
-export type EvaluationResultEvaluationExpectationResultOutcomeEnum =
+export type EvaluationResultGoldenExpectationOutcomeOutcomeEnum =
   | "OUTCOME_UNSPECIFIED"
   | "PASS"
   | "FAIL"
   | "SKIPPED";
-/** The result of a single evaluation expectation. */
-export interface EvaluationResultEvaluationExpectationResult {
-  /** Output only. The outcome of the evaluation expectation. */
-  outcome?: EvaluationResultEvaluationExpectationResultOutcomeEnum | (string & {}) | undefined;
-  /** Output only. The evaluation expectation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluation_expectation}` */
-  evaluationExpectation?: string | undefined;
-  /** Output only. The prompt that was used for the evaluation. */
-  prompt?: string | undefined;
-  /** Output only. The explanation for the result. */
-  explanation?: string | undefined;
-}
-export type EvaluationResultEvaluationExpectationResultList =
-  Array<EvaluationResultEvaluationExpectationResult>;
-/** Facts about the user as a key value pair. */
-export interface EvaluationScenarioUserFact {
-  /** Required. The name of the user fact. */
-  name?: string | undefined;
-  /** Required. The value of the user fact. */
-  value?: string | undefined;
-}
-export type EvaluationScenarioUserFactList = Array<EvaluationScenarioUserFact>;
-/** The latency of a tool call execution. */
-export interface EvaluationResultToolCallLatency {
-  /** Output only. The display name of the tool. */
-  displayName?: string | undefined;
-  /** Output only. The start time of the tool call execution. */
-  startTime?: string | undefined;
-  /** Output only. The latency of the tool call execution. */
-  executionLatency?: string | undefined;
-  /** Output only. The end time of the tool call execution. */
-  endTime?: string | undefined;
-  /** Output only. The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`. */
-  tool?: string | undefined;
-}
-export type EvaluationResultToolCallLatencyList = Array<EvaluationResultToolCallLatency>;
-export type EvaluationResultSpanLatencyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TOOL"
-  | "USER_CALLBACK"
-  | "GUARDRAIL"
-  | "LLM";
-/** The latency of a span execution. */
-export interface EvaluationResultSpanLatency {
-  /** Output only. The name of the LLM span. */
-  model?: string | undefined;
-  /** Output only. The resource name of the guardrail or tool spans. */
-  resource?: string | undefined;
-  /** Output only. The end time of span. */
-  endTime?: string | undefined;
-  /** Output only. The name of the user callback span. */
-  callback?: string | undefined;
-  /** Output only. The start time of span. */
-  startTime?: string | undefined;
-  /** Output only. The display name of the span. Applicable to tool and guardrail spans. */
-  displayName?: string | undefined;
-  /** Output only. The type of span. */
-  type?: EvaluationResultSpanLatencyTypeEnum | (string & {}) | undefined;
-  /** Output only. The toolset tool identifier. */
-  toolset?: ToolsetTool | undefined;
-  /** Output only. The latency of span. */
-  executionLatency?: string | undefined;
-}
-export type EvaluationResultSpanLatencyList = Array<EvaluationResultSpanLatency>;
-/** The result of a user goal satisfaction check for a conversation. */
-export interface EvaluationResultUserGoalSatisfactionResult {
-  /** Output only. The label associated with each score. Score 2: Graceful Handoff Score 1: User Task Satisfied Score 0: User Task Not Satisfied Score -1: User Task Unspecified */
-  label?: string | undefined;
-  /** Output only. The user task satisfaction score. Can be -1, 0, 1, 2. */
-  score?: number | undefined;
-  /** Output only. The explanation for the user task satisfaction score. */
-  explanation?: string | undefined;
-}
-/** The outcome of the evaluation against the rubric. */
-export interface EvaluationResultScenarioRubricOutcome {
-  /** Output only. The rubric that was used to evaluate the conversation. */
-  rubric?: string | undefined;
-  /** Output only. The rater's response to the rubric. */
-  scoreExplanation?: string | undefined;
-  /** Output only. The score of the conversation against the rubric. */
-  score?: number | undefined;
-}
-export type EvaluationResultScenarioRubricOutcomeList =
-  Array<EvaluationResultScenarioRubricOutcome>;
-/** The tool call and response pair to be evaluated. */
-export interface EvaluationScenarioExpectationToolExpectation {
-  /** Required. The expected tool call, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
-  expectedToolCall?: ToolCall | undefined;
-  /** Required. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. */
-  mockToolResponse?: ToolResponse | undefined;
-}
-/** The expectation to evaluate the conversation produced by the simulation. */
-export interface EvaluationScenarioExpectation {
-  /** Optional. The agent response to be evaluated. */
-  agentResponse?: Message | undefined;
-  /** Optional. The tool call and response pair to be evaluated. */
-  toolExpectation?: EvaluationScenarioExpectationToolExpectation | undefined;
-}
-export type EvaluationResultScenarioExpectationOutcomeOutcomeEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "PASS"
-  | "FAIL"
-  | "SKIPPED";
-/** The observed tool call and response. */
-export interface EvaluationResultScenarioExpectationOutcomeObservedToolCall {
-  /** Output only. The observed tool call. */
-  toolCall?: ToolCall | undefined;
-  /** Output only. The observed tool response. */
-  toolResponse?: ToolResponse | undefined;
-}
-/** The outcome of a scenario expectation. */
-export interface EvaluationResultScenarioExpectationOutcome {
-  /** Output only. The expectation that was evaluated. */
-  expectation?: EvaluationScenarioExpectation | undefined;
-  /** Output only. The observed agent response. */
+/** Specifies the expectation and the result of that expectation. */
+export interface EvaluationResultGoldenExpectationOutcome {
+  /** Output only. The result of the tool response expectation. */
+  observedToolResponse?: ToolResponse | undefined;
+  /** Output only. The result of the semantic similarity check. */
+  semanticSimilarityResult?: EvaluationResultSemanticSimilarityResult | undefined;
+  /** Output only. The result of the agent response expectation. */
   observedAgentResponse?: Message | undefined;
-  /** Output only. The outcome of the ScenarioExpectation. */
-  outcome?: EvaluationResultScenarioExpectationOutcomeOutcomeEnum | (string & {}) | undefined;
-  /** Output only. The observed tool call. */
-  observedToolCall?: EvaluationResultScenarioExpectationOutcomeObservedToolCall | undefined;
+  /** Output only. An observed custom payload. There are no expectations for custom payloads. This is only used for metrics calculation. The outcome is always SKIPPED. */
+  observedPayload?: DocumentMap | undefined;
+  /** Output only. The result of the tool call expectation. */
+  observedToolCall?: ToolCall | undefined;
+  /** Output only. The result of the agent transfer expectation. */
+  observedAgentTransfer?: AgentTransfer | undefined;
+  /** Output only. The result of the tool invocation check. */
+  toolInvocationResult?: EvaluationResultGoldenExpectationOutcomeToolInvocationResult | undefined;
+  /** Output only. The expectation that was evaluated. */
+  expectation?: EvaluationGoldenExpectation | undefined;
+  /** Output only. The outcome of the expectation. */
+  outcome?: EvaluationResultGoldenExpectationOutcomeOutcomeEnum | (string & {}) | undefined;
 }
-export type EvaluationResultScenarioExpectationOutcomeList =
-  Array<EvaluationResultScenarioExpectationOutcome>;
-/** The result of the task completion check for the conversation. */
-export interface EvaluationResultTaskCompletionResult {
-  /** Output only. The explanation for the task completion score. */
-  explanation?: string | undefined;
-  /** Output only. The label associated with each score. Score 1: Task Completed Score 0: Task Not Completed Score -1: User Goal Undefined */
-  label?: string | undefined;
-  /** Output only. The task completion score. Can be -1, 0, 1 */
-  score?: number | undefined;
-}
-/** Represents a single milestone in the scenario. Used to guide the behaviour of the user simulator to follow a protocol. The user simulator executes the milestone sequentially and only proceeds to the next one if the success_criteria of that milestone is achieved. */
-export interface EvaluationScenarioMilestone {
-  /** Optional. A static utterance that the simulator will send exactly, instead of dynamically generating user input. */
-  staticUtterance?: string | undefined;
-  /** Optional. The guidelines the agent should follow during the conversation. */
-  protocol?: string | undefined;
-  /** Optional. The success criteria of the milestone. */
-  successCriteria?: string | undefined;
-  /** Required. The goal of the milestone. */
-  goal?: string | undefined;
-  /** Optional. The maximum number of turns for this milestone. */
-  maxTurnCount?: number | undefined;
-  /** Optional. An event input to send instead of dynamic generation. */
-  event?: Event | undefined;
-}
-export type EvaluationResultScenarioResultMilestoneResultStatusEnum =
-  | "MILESTONE_STATUS_UNSPECIFIED"
-  | "NOT_STARTED"
-  | "IN_PROGRESS"
-  | "COMPLETED";
-/** Represents the result of a milestone execution. */
-export interface EvaluationResultScenarioResultMilestoneResult {
-  /** Output only. The milestone being tracked. */
-  milestone?: EvaluationScenarioMilestone | undefined;
-  /** Output only. The current status of the milestone. */
-  status?: EvaluationResultScenarioResultMilestoneResultStatusEnum | (string & {}) | undefined;
-  /** Output only. The justification for the current status. */
-  justification?: string | undefined;
-}
-export type EvaluationResultScenarioResultMilestoneResultList =
-  Array<EvaluationResultScenarioResultMilestoneResult>;
-/** The outcome of a scenario evaluation. */
-export interface EvaluationResultScenarioResult {
-  /** Output only. The result of the hallucination check. There will be one hallucination result for each turn in the conversation. */
-  hallucinationResult?: EvaluationResultHallucinationResultList | undefined;
-  /** Output only. Whether the task was completed for this turn. This is a composite of all expectations satisfied, no hallucinations, and user goal satisfaction. */
-  taskCompleted?: boolean | undefined;
-  /** Output only. The results of the evaluation expectations. */
-  evaluationExpectationResults?: EvaluationResultEvaluationExpectationResultList | undefined;
-  /** Output only. The user facts that were used by the scenario for this result. */
-  userFacts?: EvaluationScenarioUserFactList | undefined;
-  /** Output only. The task that was used when running the scenario for this result. */
-  task?: string | undefined;
-  /** Output only. The latency of each tool call execution in the conversation. */
-  toolCallLatencies?: EvaluationResultToolCallLatencyList | undefined;
-  /** Output only. The latency of spans in the conversation. */
-  spanLatencies?: EvaluationResultSpanLatencyList | undefined;
-  /** Output only. The result of the user goal satisfaction check. */
-  userGoalSatisfactionResult?: EvaluationResultUserGoalSatisfactionResult | undefined;
-  /** Output only. The outcome of the rubric. */
-  rubricOutcomes?: EvaluationResultScenarioRubricOutcomeList | undefined;
-  /** Output only. The conversation that was generated in the scenario. */
-  conversation?: string | undefined;
-  /** Output only. The outcome of each expectation. */
-  expectationOutcomes?: EvaluationResultScenarioExpectationOutcomeList | undefined;
-  /** Output only. The result of the task completion check. */
-  taskCompletionResult?: EvaluationResultTaskCompletionResult | undefined;
-  /** Output only. The results of each milestone in the scenario. */
-  milestoneResults?: EvaluationResultScenarioResultMilestoneResultList | undefined;
-  /** Output only. Whether all expectations were satisfied for this turn. */
-  allExpectationsSatisfied?: boolean | undefined;
-}
-export type EvaluationResultEvaluationStatusEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "PASS"
-  | "FAIL"
-  | "SKIPPED";
-export type OutputAudioConfigAudioEncodingEnum =
-  | "AUDIO_ENCODING_UNSPECIFIED"
-  | "LINEAR16"
-  | "MULAW"
-  | "ALAW";
-/** OutputAudioConfig configures how the CES agent should synthesize outgoing audio responses. */
-export interface OutputAudioConfig {
-  /** Required. The encoding of the output audio data. */
-  audioEncoding?: OutputAudioConfigAudioEncodingEnum | (string & {}) | undefined;
-  /** Required. The sample rate (in Hertz) of the output audio data. */
-  sampleRateHertz?: number | undefined;
-}
-export type EvaluationConfigToolCallBehaviourEnum =
-  | "EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED"
-  | "REAL"
-  | "FAKE";
-export type InputAudioConfigAudioEncodingEnum =
-  | "AUDIO_ENCODING_UNSPECIFIED"
-  | "LINEAR16"
-  | "MULAW"
-  | "ALAW";
-/** InputAudioConfig configures how the CES agent should interpret the incoming audio data. */
-export interface InputAudioConfig {
-  /** Required. The encoding of the input audio data. */
-  audioEncoding?: InputAudioConfigAudioEncodingEnum | (string & {}) | undefined;
-  /** Optional. Whether to enable noise suppression on the input audio. Available values are "low", "moderate", "high", "very_high". */
-  noiseSuppressionLevel?: string | undefined;
-  /** Required. The sample rate (in Hertz) of the input audio data. */
-  sampleRateHertz?: number | undefined;
-}
-export type EvaluationConfigEvaluationChannelEnum =
-  | "EVALUATION_CHANNEL_UNSPECIFIED"
-  | "TEXT"
-  | "AUDIO";
-/** EvaluationConfig configures settings for running the evaluation. */
-export interface EvaluationConfig {
-  /** Optional. Configuration for generating the output audio. */
-  outputAudioConfig?: OutputAudioConfig | undefined;
-  /** Optional. Specifies whether the evaluation should use real tool calls or fake tools. */
-  toolCallBehaviour?: EvaluationConfigToolCallBehaviourEnum | (string & {}) | undefined;
-  /** Optional. Configuration for processing the input audio. */
-  inputAudioConfig?: InputAudioConfig | undefined;
-  /** Optional. The channel to evaluate. */
-  evaluationChannel?: EvaluationConfigEvaluationChannelEnum | (string & {}) | undefined;
-}
-export type EvaluationErrorInfoErrorTypeEnum =
-  | "ERROR_TYPE_UNSPECIFIED"
-  | "RUNTIME_FAILURE"
-  | "CONVERSATION_RETRIEVAL_FAILURE"
-  | "METRIC_CALCULATION_FAILURE"
-  | "EVALUATION_UPDATE_FAILURE"
-  | "QUOTA_EXHAUSTED"
-  | "USER_SIMULATION_FAILURE";
-/** Information about an error encountered during an evaluation execution. */
-export interface EvaluationErrorInfo {
-  /** Output only. The error message. */
-  errorMessage?: string | undefined;
-  /** Output only. The user facing error message. */
-  userFacingErrorMessage?: string | undefined;
-  /** Output only. The type of error. */
-  errorType?: EvaluationErrorInfoErrorTypeEnum | (string & {}) | undefined;
-  /** Output only. The session ID for the conversation that caused the error. */
-  sessionId?: string | undefined;
-}
+export type EvaluationResultGoldenExpectationOutcomeList =
+  Array<EvaluationResultGoldenExpectationOutcome>;
 export type EvaluationResultOverallToolInvocationResultOutcomeEnum =
   | "OUTCOME_UNSPECIFIED"
   | "PASS"
@@ -2003,268 +2003,268 @@ export type EvaluationResultOverallToolInvocationResultOutcomeEnum =
   | "SKIPPED";
 /** The result of the overall tool invocation check. */
 export interface EvaluationResultOverallToolInvocationResult {
-  /** The overall tool invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked. */
-  toolInvocationScore?: number | undefined;
   /** Output only. The outcome of the tool invocation check. This is determined by comparing the tool_invocation_score to the overall_tool_invocation_correctness_threshold. If the score is equal to or above the threshold, the outcome will be PASS. Otherwise, the outcome will be FAIL. */
   outcome?: EvaluationResultOverallToolInvocationResultOutcomeEnum | (string & {}) | undefined;
+  /** The overall tool invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked. */
+  toolInvocationScore?: number | undefined;
 }
-export type EvaluationResultSemanticSimilarityResultOutcomeEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "PASS"
-  | "FAIL"
-  | "SKIPPED";
-/** The result of the semantic similarity check. */
-export interface EvaluationResultSemanticSimilarityResult {
-  /** Output only. The semantic similarity score. Can be 0, 1, 2, 3, or 4. */
-  score?: number | undefined;
-  /** Output only. The explanation for the semantic similarity score. */
-  explanation?: string | undefined;
-  /** Output only. The label associated with each score. Score 4: Fully Consistent Score 3: Mostly Consistent Score 2: Partially Consistent (Minor Omissions) Score 1: Largely Inconsistent (Major Omissions) Score 0: Completely Inconsistent / Contradictory */
-  label?: string | undefined;
-  /** Output only. The outcome of the semantic similarity check. This is determined by comparing the score to the semantic_similarity_success_threshold. If the score is equal to or above the threshold, the outcome will be PASS. Otherwise, the outcome will be FAIL. */
-  outcome?: EvaluationResultSemanticSimilarityResultOutcomeEnum | (string & {}) | undefined;
-}
-export type EvaluationResultGoldenExpectationOutcomeOutcomeEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "PASS"
-  | "FAIL"
-  | "SKIPPED";
-export type EvaluationResultGoldenExpectationOutcomeToolInvocationResultOutcomeEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "PASS"
-  | "FAIL"
-  | "SKIPPED";
-/** The result of the tool invocation check. */
-export interface EvaluationResultGoldenExpectationOutcomeToolInvocationResult {
-  /** Output only. The tool invocation parameter correctness score. This indicates the percent of parameters from the expected tool call that were also present in the actual tool call. */
-  parameterCorrectnessScore?: number | undefined;
-  /** Output only. A free text explanation for the tool invocation result. */
-  explanation?: string | undefined;
-  /** Output only. The outcome of the tool invocation check. This is determined by comparing the parameter_correctness_score to the threshold. If the score is equal to or above the threshold, the outcome will be PASS. Otherwise, the outcome will be FAIL. */
-  outcome?:
-    | EvaluationResultGoldenExpectationOutcomeToolInvocationResultOutcomeEnum
-    | (string & {})
-    | undefined;
-}
-/** Specifies the expectation and the result of that expectation. */
-export interface EvaluationResultGoldenExpectationOutcome {
-  /** Output only. The result of the agent transfer expectation. */
-  observedAgentTransfer?: AgentTransfer | undefined;
-  /** Output only. The outcome of the expectation. */
-  outcome?: EvaluationResultGoldenExpectationOutcomeOutcomeEnum | (string & {}) | undefined;
-  /** Output only. An observed custom payload. There are no expectations for custom payloads. This is only used for metrics calculation. The outcome is always SKIPPED. */
-  observedPayload?: DocumentMap | undefined;
-  /** Output only. The result of the tool call expectation. */
-  observedToolCall?: ToolCall | undefined;
-  /** Output only. The expectation that was evaluated. */
-  expectation?: EvaluationGoldenExpectation | undefined;
-  /** Output only. The result of the tool invocation check. */
-  toolInvocationResult?: EvaluationResultGoldenExpectationOutcomeToolInvocationResult | undefined;
-  /** Output only. The result of the tool response expectation. */
-  observedToolResponse?: ToolResponse | undefined;
-  /** Output only. The result of the semantic similarity check. */
-  semanticSimilarityResult?: EvaluationResultSemanticSimilarityResult | undefined;
-  /** Output only. The result of the agent response expectation. */
-  observedAgentResponse?: Message | undefined;
-}
-export type EvaluationResultGoldenExpectationOutcomeList =
-  Array<EvaluationResultGoldenExpectationOutcome>;
 /** The result of running a single turn of the golden conversation. */
 export interface EvaluationResultGoldenResultTurnReplayResult {
   /** Output only. Information about the error that occurred during this turn. */
   errorInfo?: EvaluationErrorInfo | undefined;
+  /** Output only. Deprecated. Use OverallToolInvocationResult instead. */
+  toolInvocationScore?: number | undefined;
+  /** Output only. Duration of the turn. */
+  turnLatency?: string | undefined;
+  /** Output only. The latency of spans in the turn. */
+  spanLatencies?: EvaluationResultSpanLatencyList | undefined;
+  /** Output only. The result of the semantic similarity check. */
+  semanticSimilarityResult?: EvaluationResultSemanticSimilarityResult | undefined;
+  /** Output only. The conversation that was generated for this turn. */
+  conversation?: string | undefined;
+  /** Output only. The result of the hallucination check. */
+  hallucinationResult?: EvaluationResultHallucinationResult | undefined;
+  /** Output only. The overall tool ordered invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked in the expected order. */
+  toolOrderedInvocationScore?: number | undefined;
+  /** Output only. The outcome of each expectation. */
+  expectationOutcome?: EvaluationResultGoldenExpectationOutcomeList | undefined;
   /** Output only. The latency of each tool call in the turn. */
   toolCallLatencies?: EvaluationResultToolCallLatencyList | undefined;
   /** Output only. The result of the overall tool invocation check. */
   overallToolInvocationResult?: EvaluationResultOverallToolInvocationResult | undefined;
-  /** Output only. The result of the hallucination check. */
-  hallucinationResult?: EvaluationResultHallucinationResult | undefined;
-  /** Output only. The latency of spans in the turn. */
-  spanLatencies?: EvaluationResultSpanLatencyList | undefined;
-  /** Output only. The conversation that was generated for this turn. */
-  conversation?: string | undefined;
-  /** Output only. Duration of the turn. */
-  turnLatency?: string | undefined;
-  /** Output only. The result of the semantic similarity check. */
-  semanticSimilarityResult?: EvaluationResultSemanticSimilarityResult | undefined;
-  /** Output only. Deprecated. Use OverallToolInvocationResult instead. */
-  toolInvocationScore?: number | undefined;
-  /** Output only. The outcome of each expectation. */
-  expectationOutcome?: EvaluationResultGoldenExpectationOutcomeList | undefined;
-  /** Output only. The overall tool ordered invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked in the expected order. */
-  toolOrderedInvocationScore?: number | undefined;
 }
 export type EvaluationResultGoldenResultTurnReplayResultList =
   Array<EvaluationResultGoldenResultTurnReplayResult>;
 /** The result of a golden evaluation. */
 export interface EvaluationResultGoldenResult {
-  /** Output only. The results of the evaluation expectations. */
-  evaluationExpectationResults?: EvaluationResultEvaluationExpectationResultList | undefined;
   /** Output only. The result of running each turn of the golden conversation. */
   turnReplayResults?: EvaluationResultGoldenResultTurnReplayResultList | undefined;
+  /** Output only. The results of the evaluation expectations. */
+  evaluationExpectationResults?: EvaluationResultEvaluationExpectationResultList | undefined;
 }
-export type EvaluationResultOutcomeMetadataEnum =
-  | "OUTCOME_METADATA_UNSPECIFIED"
-  | "GRACEFUL_HANDOFF";
-export type EvaluationResultExecutionStateEnum =
-  | "EXECUTION_STATE_UNSPECIFIED"
-  | "QUEUED"
-  | "RUNNING"
-  | "COMPLETED"
-  | "ERROR"
-  | "CANCELLED";
 /** An evaluation result represents the output of running an Evaluation. */
 export interface EvaluationResult {
-  /** Output only. The evaluation run that produced this result. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
-  evaluationRun?: string | undefined;
-  /** Output only. The display name of the `app_version` that the evaluation ran against. */
-  appVersionDisplayName?: string | undefined;
-  /** Output only. The method used to run the golden evaluation. */
-  goldenRunMethod?: EvaluationResultGoldenRunMethodEnum | (string & {}) | undefined;
-  /** Output only. The outcome of a scenario evaluation. */
-  scenarioResult?: EvaluationResultScenarioResult | undefined;
-  /** Output only. The changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
-  changelog?: string | undefined;
-  /** Output only. The outcome of the evaluation. Only populated if execution_state is COMPLETE. */
-  evaluationStatus?: EvaluationResultEvaluationStatusEnum | (string & {}) | undefined;
-  /** Output only. The evaluation thresholds for the result. */
-  evaluationMetricsThresholds?: EvaluationMetricsThresholds | undefined;
-  /** Output only. The user who initiated the evaluation run that resulted in this result. */
-  initiatedBy?: string | undefined;
-  /** Required. Display name of the Evaluation Result. Unique within an Evaluation. By default, it has the following format: " result - ". */
-  displayName?: string | undefined;
-  /** Output only. The create time of the changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
-  changelogCreateTime?: string | undefined;
-  /** Output only. The configuration used in the evaluation run that resulted in this result. */
-  config?: EvaluationConfig | undefined;
-  /** Output only. The outcome of a golden evaluation. */
-  goldenResult?: EvaluationResultGoldenResult | undefined;
-  /** Output only. Timestamp when the evaluation result was created. */
-  createTime?: string | undefined;
-  /** Output only. The persona used to generate the conversation for the evaluation result. */
-  persona?: EvaluationPersona | undefined;
   /** Output only. The app version used to generate the conversation that resulted in this result. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
   appVersion?: string | undefined;
-  /** Output only. The root span of the evaluation execution, which includes information about each step of the evaluation. */
-  rootSpan?: Span | undefined;
-  /** Output only. Error information for the evaluation result. */
-  errorInfo?: EvaluationErrorInfo | undefined;
-  /** Output only. The outcome metadata of the evaluation. Only populated if execution_state is COMPLETE. */
-  outcomeMetadata?: EvaluationResultOutcomeMetadataEnum | (string & {}) | undefined;
-  /** Identifier. The unique identifier of the evaluation result. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}/results/{result}` */
-  name?: string | undefined;
-  /** Output only. The state of the evaluation result execution. */
-  executionState?: EvaluationResultExecutionStateEnum | (string & {}) | undefined;
+  /** Output only. The outcome of the evaluation. Only populated if execution_state is COMPLETE. */
+  evaluationStatus?: EvaluationResultEvaluationStatusEnum | (string & {}) | undefined;
+  /** Output only. The changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
+  changelog?: string | undefined;
+  /** Output only. The persona used to generate the conversation for the evaluation result. */
+  persona?: EvaluationPersona | undefined;
   /** Output only. Deprecated: Use `error_info` instead. Errors encountered during execution. */
   error?: Status | undefined;
+  /** Output only. The evaluation run that produced this result. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
+  evaluationRun?: string | undefined;
+  /** Output only. The root span of the evaluation execution, which includes information about each step of the evaluation. */
+  rootSpan?: Span | undefined;
+  /** Output only. The outcome metadata of the evaluation. Only populated if execution_state is COMPLETE. */
+  outcomeMetadata?: EvaluationResultOutcomeMetadataEnum | (string & {}) | undefined;
+  /** Output only. Error information for the evaluation result. */
+  errorInfo?: EvaluationErrorInfo | undefined;
+  /** Output only. The state of the evaluation result execution. */
+  executionState?: EvaluationResultExecutionStateEnum | (string & {}) | undefined;
+  /** Output only. The display name of the `app_version` that the evaluation ran against. */
+  appVersionDisplayName?: string | undefined;
+  /** Output only. The evaluation thresholds for the result. */
+  evaluationMetricsThresholds?: EvaluationMetricsThresholds | undefined;
+  /** Output only. Timestamp when the evaluation result was created. */
+  createTime?: string | undefined;
+  /** Identifier. The unique identifier of the evaluation result. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}/results/{result}` */
+  name?: string | undefined;
+  /** Output only. The user who initiated the evaluation run that resulted in this result. */
+  initiatedBy?: string | undefined;
+  /** Output only. The configuration used in the evaluation run that resulted in this result. */
+  config?: EvaluationConfig | undefined;
+  /** Output only. The outcome of a scenario evaluation. */
+  scenarioResult?: EvaluationResultScenarioResult | undefined;
+  /** Output only. The method used to run the golden evaluation. */
+  goldenRunMethod?: EvaluationResultGoldenRunMethodEnum | (string & {}) | undefined;
+  /** Output only. The outcome of a golden evaluation. */
+  goldenResult?: EvaluationResultGoldenResult | undefined;
+  /** Output only. The create time of the changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
+  changelogCreateTime?: string | undefined;
+  /** Required. Display name of the Evaluation Result. Unique within an Evaluation. By default, it has the following format: " result - ". */
+  displayName?: string | undefined;
 }
-export type EvaluationScenarioMilestoneList = Array<EvaluationScenarioMilestone>;
-export type EvaluationScenarioUserGoalBehaviorEnum =
-  | "USER_GOAL_BEHAVIOR_UNSPECIFIED"
-  | "USER_GOAL_SATISFIED"
-  | "USER_GOAL_REJECTED"
-  | "USER_GOAL_IGNORED";
+export type EvaluationResultList = Array<EvaluationResult>;
+export type EvaluationGoldenTurnHallucinationMetricBehaviorOverrideEnum =
+  | "HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+export type ToolResponseList = Array<ToolResponse>;
+/** Execution results for the requested tool calls from the client. */
+export interface ToolResponses {
+  /** Optional. The list of tool execution results. */
+  toolResponses?: ToolResponseList | undefined;
+}
+export type SessionInputRecordingControlEnum =
+  | "RECORDING_CONTROL_UNSPECIFIED"
+  | "RECORDING_ENABLED"
+  | "RECORDING_DISABLED";
+/** Input for the session. */
+export interface SessionInput {
+  /** Optional. Blob data from the end user. */
+  blob?: Blob | undefined;
+  /** Optional. Execution results for the tool calls from the client. */
+  toolResponses?: ToolResponses | undefined;
+  /** Optional. Image data from the end user. */
+  image?: Image | undefined;
+  /** Optional. Event input. */
+  event?: Event | undefined;
+  /** Optional. Contextual variables for the session, keyed by name. Only variables declared in the app will be used by the CES agent. Unrecognized variables will still be sent to the Dialogflow agent as additional session parameters. */
+  variables?: DocumentMap | undefined;
+  /** Optional. Text data from the end user. */
+  text?: string | undefined;
+  /** Optional. Audio data from the end user. */
+  audio?: string | undefined;
+  /** Optional. Whether the conversation may be recorded and logged from here on. Use this when the app, rather than the agent, decides what may be kept: for example when the end user has to consent to being recorded before anything about the call can be stored. The value stays in effect until the client sends a different one, so it only needs to be sent when the answer changes. Whatever is in effect when a turn completes decides that turn, both whether its audio reaches the recording bucket and whether its transcript reaches conversation history, BigQuery and Cloud Logging. It covers the agent's side of the turn as well as the end user's. Turns that complete before the client first sends this are recorded according to the app's logging settings, as though the field did not exist. If more than one input in the same request sets it, the last one wins. */
+  recordingControl?: SessionInputRecordingControlEnum | (string & {}) | undefined;
+  /** Optional. A flag to indicate if the current message is a fragment of a larger input in the bidi streaming session. When set to `true`, the agent defers processing until it receives a subsequent message where `will_continue` is `false`, or until the system detects an endpoint in the audio input. NOTE: This field does not apply to audio and DTMF inputs, as they are always processed automatically based on the endpointing signal. */
+  willContinue?: boolean | undefined;
+  /** Optional. DTMF digits from the end user. */
+  dtmf?: string | undefined;
+}
+/** A step defines a singular action to happen during the evaluation. */
+export interface EvaluationStep {
+  /** Optional. User input for the conversation. */
+  userInput?: SessionInput | undefined;
+  /** Optional. Transfer the conversation to a different agent. */
+  agentTransfer?: AgentTransfer | undefined;
+  /** Optional. Executes an expectation on the current turn. */
+  expectation?: EvaluationGoldenExpectation | undefined;
+}
+export type EvaluationStepList = Array<EvaluationStep>;
+/** A golden turn defines a single turn in a golden conversation. */
+export interface EvaluationGoldenTurn {
+  /** Optional. Overrides for turn-level metric thresholds. */
+  turnLevelMetricsThresholdsOverride?:
+    | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds
+    | undefined;
+  /** Optional. The root span of the golden turn for processing and maintaining audio information. The uri for the audio must contain audio saved in 16Khz sample rate. */
+  rootSpan?: Span | undefined;
+  /** Optional. Override for turn-level hallucination metric behavior. */
+  hallucinationMetricBehaviorOverride?:
+    | EvaluationGoldenTurnHallucinationMetricBehaviorOverrideEnum
+    | (string & {})
+    | undefined;
+  /** Required. The steps required to replay a golden conversation. */
+  steps?: EvaluationStepList | undefined;
+}
+export type EvaluationGoldenTurnList = Array<EvaluationGoldenTurn>;
+/** The steps required to replay a golden conversation. */
+export interface EvaluationGolden {
+  /** Optional. The evaluation expectations to evaluate the replayed conversation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` */
+  evaluationExpectations?: StringList | undefined;
+  /** Required. The golden turns required to replay a golden conversation. The maximum number of allowed turns is 100. */
+  turns?: EvaluationGoldenTurnList | undefined;
+}
 export type EvaluationScenarioTaskCompletionBehaviorEnum =
   | "TASK_COMPLETION_BEHAVIOR_UNSPECIFIED"
   | "TASK_SATISFIED"
   | "TASK_REJECTED";
 export type EvaluationScenarioExpectationList = Array<EvaluationScenarioExpectation>;
+export type EvaluationScenarioUserGoalBehaviorEnum =
+  | "USER_GOAL_BEHAVIOR_UNSPECIFIED"
+  | "USER_GOAL_SATISFIED"
+  | "USER_GOAL_REJECTED"
+  | "USER_GOAL_IGNORED";
+export type EvaluationScenarioMilestoneList = Array<EvaluationScenarioMilestone>;
 export type EvaluationScenarioScenarioExecutionModeEnum =
   | "SCENARIO_EXECUTION_MODE_UNSPECIFIED"
   | "QUALITY_OPTIMIZED"
   | "SPEED_OPTIMIZED";
 /** The config for a scenario */
 export interface EvaluationScenario {
-  /** Optional. The milestones for this scenario. */
-  milestones?: EvaluationScenarioMilestoneList | undefined;
-  /** Optional. The expected behavior of the user goal. */
-  userGoalBehavior?: EvaluationScenarioUserGoalBehaviorEnum | (string & {}) | undefined;
-  /** Optional. The evaluation expectations to evaluate the conversation produced by the simulation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` */
-  evaluationExpectations?: StringList | undefined;
-  /** Required. The task to be targeted by the scenario. */
-  task?: string | undefined;
-  /** Required. The rubrics to score the scenario against. */
-  rubrics?: StringList | undefined;
   /** Optional. Deprecated. Use user_goal_behavior instead. */
   taskCompletionBehavior?: EvaluationScenarioTaskCompletionBehaviorEnum | (string & {}) | undefined;
+  /** Optional. The evaluation expectations to evaluate the conversation produced by the simulation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` */
+  evaluationExpectations?: StringList | undefined;
+  /** Required. The rubrics to score the scenario against. */
+  rubrics?: StringList | undefined;
   /** Optional. Variables / Session Parameters as context for the session, keyed by variable names. Members of this struct will override any default values set by the system. Note, these are different from user facts, which are facts known to the user. Variables are parameters known to the agent: i.e. MDN (phone number) passed by the telephony system. */
   variableOverrides?: DocumentMap | undefined;
-  /** Optional. The user facts to be used by the scenario. */
-  userFacts?: EvaluationScenarioUserFactList | undefined;
-  /** Optional. The maximum number of turns to simulate. The maximum allowed value is 100. The default value is 100. */
-  maxTurns?: number | undefined;
   /** Required. The ScenarioExpectations to evaluate the conversation produced by the user simulation. */
   scenarioExpectations?: EvaluationScenarioExpectationList | undefined;
+  /** Optional. The expected behavior of the user goal. */
+  userGoalBehavior?: EvaluationScenarioUserGoalBehaviorEnum | (string & {}) | undefined;
+  /** Required. The task to be targeted by the scenario. */
+  task?: string | undefined;
+  /** Optional. The milestones for this scenario. */
+  milestones?: EvaluationScenarioMilestoneList | undefined;
+  /** Optional. The maximum number of turns to simulate. The maximum allowed value is 100. The default value is 100. */
+  maxTurns?: number | undefined;
   /** Optional. The execution mode for scenario evaluations. */
   scenarioExecutionMode?: EvaluationScenarioScenarioExecutionModeEnum | (string & {}) | undefined;
+  /** Optional. The user facts to be used by the scenario. */
+  userFacts?: EvaluationScenarioUserFactList | undefined;
 }
-export type EvaluationResultList = Array<EvaluationResult>;
 /** An evaluation represents all of the information needed to simulate and evaluate an agent. */
 export interface Evaluation {
-  /** Output only. List of evaluation datasets the evaluation belongs to. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
-  evaluationDatasets?: StringList | undefined;
-  /** Required. User-defined display name of the evaluation. Unique within an App. */
-  displayName?: string | undefined;
-  /** Output only. The aggregated metrics for this evaluation across all runs. */
-  aggregatedMetrics?: AggregatedMetrics | undefined;
-  /** Output only. Whether the evaluation is invalid. This can happen if an evaluation is referencing a tool, toolset, or agent that has since been deleted. */
-  invalid?: boolean | undefined;
-  /** Output only. The user who created the evaluation. */
-  createdBy?: string | undefined;
-  /** Optional. User-defined description of the evaluation. */
-  description?: string | undefined;
-  /** Optional. The golden steps to be evaluated. */
-  golden?: EvaluationGolden | undefined;
-  /** Optional. Overrides metrics thresholds for this specific evaluation. */
-  evaluationMetricsThresholdOverride?: EvaluationMetricsThresholds | undefined;
   /** Output only. The latest evaluation result for this evaluation. */
   lastCompletedResult?: EvaluationResult | undefined;
-  /** Optional. Overrides metrics config for this specific evaluation. */
-  evaluationMetricsConfigOverride?: EvaluationMetricsConfig | undefined;
-  /** Identifier. The unique identifier of this evaluation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
-  name?: string | undefined;
   /** Output only. Timestamp when the evaluation was created. */
   createTime?: string | undefined;
-  /** Optional. The config for a scenario. */
-  scenario?: EvaluationScenario | undefined;
-  /** Output only. The last 10 evaluation results for this evaluation. This is only populated if include_last_ten_results is set to true in the ListEvaluationsRequest or GetEvaluationRequest. */
-  lastTenResults?: EvaluationResultList | undefined;
-  /** Optional. User defined tags to categorize the evaluation. */
-  tags?: StringList | undefined;
-  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
-  /** Output only. Timestamp when the evaluation was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The EvaluationRuns that this Evaluation is associated with. */
-  evaluationRuns?: StringList | undefined;
+  /** Output only. Whether the evaluation is invalid. This can happen if an evaluation is referencing a tool, toolset, or agent that has since been deleted. */
+  invalid?: boolean | undefined;
   /** Output only. The user who last updated the evaluation. */
   lastUpdatedBy?: string | undefined;
+  /** Output only. The user who created the evaluation. */
+  createdBy?: string | undefined;
+  /** Optional. User defined tags to categorize the evaluation. */
+  tags?: StringList | undefined;
+  /** Output only. List of evaluation datasets the evaluation belongs to. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
+  evaluationDatasets?: StringList | undefined;
+  /** Output only. The aggregated metrics for this evaluation across all runs. */
+  aggregatedMetrics?: AggregatedMetrics | undefined;
+  /** Output only. The last 10 evaluation results for this evaluation. This is only populated if include_last_ten_results is set to true in the ListEvaluationsRequest or GetEvaluationRequest. */
+  lastTenResults?: EvaluationResultList | undefined;
+  /** Optional. Overrides metrics thresholds for this specific evaluation. */
+  evaluationMetricsThresholdOverride?: EvaluationMetricsThresholds | undefined;
+  /** Identifier. The unique identifier of this evaluation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
+  name?: string | undefined;
+  /** Optional. Overrides metrics config for this specific evaluation. */
+  evaluationMetricsConfigOverride?: EvaluationMetricsConfig | undefined;
+  /** Output only. The EvaluationRuns that this Evaluation is associated with. */
+  evaluationRuns?: StringList | undefined;
+  /** Optional. User-defined description of the evaluation. */
+  description?: string | undefined;
+  /** Output only. Timestamp when the evaluation was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
+  /** Optional. The golden steps to be evaluated. */
+  golden?: EvaluationGolden | undefined;
+  /** Required. User-defined display name of the evaluation. Unique within an App. */
+  displayName?: string | undefined;
+  /** Optional. The config for a scenario. */
+  scenario?: EvaluationScenario | undefined;
 }
 export interface CreateProjectsLocationsAppsEvaluationsRequest extends Evaluation {
-  /** Required. The app to create the evaluation for. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  parent: string;
   /** Optional. The ID to use for the evaluation, which will become the final component of the evaluation's resource name. If not provided, a unique ID will be automatically assigned for the evaluation. */
   evaluationId?: string | undefined;
+  /** Required. The app to create the evaluation for. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  parent: string;
 }
 export type MessageList = Array<Message>;
 /** An example represents a sample conversation between the user and the agent(s). */
 export interface Example {
-  /** Identifier. The unique identifier of the example. Format: `projects/{project}/locations/{location}/apps/{app}/examples/{example}` */
-  name?: string | undefined;
   /** Optional. Human-readable description of the example. */
   description?: string | undefined;
-  /** Output only. Timestamp when the example was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The agent that initially handles the conversation. If not specified, the example represents a conversation that is handled by the root agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  entryAgent?: string | undefined;
   /** Output only. Timestamp when the example was created. */
   createTime?: string | undefined;
-  /** Output only. The example may become invalid if referencing resources are deleted. Invalid examples will not be used as few-shot examples. */
-  invalid?: boolean | undefined;
+  /** Optional. The agent that initially handles the conversation. If not specified, the example represents a conversation that is handled by the root agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  entryAgent?: string | undefined;
+  /** Output only. Timestamp when the example was last updated. */
+  updateTime?: string | undefined;
+  /** Identifier. The unique identifier of the example. Format: `projects/{project}/locations/{location}/apps/{app}/examples/{example}` */
+  name?: string | undefined;
   /** Required. Display name of the example. */
   displayName?: string | undefined;
   /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
   etag?: string | undefined;
+  /** Output only. The example may become invalid if referencing resources are deleted. Invalid examples will not be used as few-shot examples. */
+  invalid?: boolean | undefined;
   /** Optional. The collection of messages that make up the conversation. */
   messages?: MessageList | undefined;
 }
@@ -2276,35 +2276,14 @@ export interface CreateProjectsLocationsAppsExamplesRequest extends Example {
 }
 /** Guardrail that blocks the conversation based on the code callbacks provided. */
 export interface GuardrailCodeCallback {
+  /** Optional. The callback to execute after the agent is called. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
+  afterAgentCallback?: Callback | undefined;
+  /** Optional. The callback to execute before the agent is called. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
+  beforeAgentCallback?: Callback | undefined;
   /** Optional. The callback to execute after the model is called. If there are multiple calls to the model, the callback will be executed multiple times. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
   afterModelCallback?: Callback | undefined;
   /** Optional. The callback to execute before the model is called. If there are multiple calls to the model, the callback will be executed multiple times. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
   beforeModelCallback?: Callback | undefined;
-  /** Optional. The callback to execute before the agent is called. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
-  beforeAgentCallback?: Callback | undefined;
-  /** Optional. The callback to execute after the agent is called. Each callback function is expected to return a structure (e.g., a dict or object) containing at least: - 'decision': Either 'OK' or 'TRIGGER'. - 'reason': A string explaining the decision. A 'TRIGGER' decision may halt further processing. */
-  afterAgentCallback?: Callback | undefined;
-}
-export type GuardrailContentFilterMatchTypeEnum =
-  | "MATCH_TYPE_UNSPECIFIED"
-  | "SIMPLE_STRING_MATCH"
-  | "WORD_BOUNDARY_STRING_MATCH"
-  | "REGEXP_MATCH"
-  | "SENSITIVE_WORDS";
-/** Guardrail that bans certain content from being used in the conversation. */
-export interface GuardrailContentFilter {
-  /** Optional. Entries of the sensitive words list that this guardrail allows. Only valid when match_type is SENSITIVE_WORDS. Each value must equal a list entry (case-insensitive, surrounding whitespace ignored); other values have no effect. Applies to this guardrail only. At most 1000 entries of up to 256 characters each. */
-  sensitiveWordsExemptions?: StringList | undefined;
-  /** Optional. If true, diacritics are ignored during matching. */
-  disregardDiacritics?: boolean | undefined;
-  /** Optional. List of banned phrases. Applies only to agent responses. */
-  bannedContentsInAgentResponse?: StringList | undefined;
-  /** Required. Match type for the content filter. */
-  matchType?: GuardrailContentFilterMatchTypeEnum | (string & {}) | undefined;
-  /** Optional. List of banned phrases. Applies to both user inputs and agent responses. */
-  bannedContents?: StringList | undefined;
-  /** Optional. List of banned phrases. Applies only to user inputs. */
-  bannedContentsInUserInput?: StringList | undefined;
 }
 export type GuardrailModelSafetySafetySettingCategoryEnum =
   | "HARM_CATEGORY_UNSPECIFIED"
@@ -2334,44 +2313,31 @@ export interface GuardrailModelSafety {
   /** Required. List of safety settings. */
   safetySettings?: GuardrailModelSafetySafetySettingList | undefined;
 }
-export type GuardrailLlmPolicyPolicyScopeEnum =
-  | "POLICY_SCOPE_UNSPECIFIED"
-  | "USER_QUERY"
-  | "AGENT_RESPONSE"
-  | "USER_QUERY_AND_AGENT_RESPONSE";
-/** Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification. */
-export interface GuardrailLlmPolicy {
-  /** Optional. When checking this policy, consider the last 'n' messages in the conversation. When not set a default value of 10 will be used. */
-  maxConversationMessages?: number | undefined;
-  /** Optional. Model settings. */
-  modelSettings?: ModelSettings | undefined;
-  /** Required. Defines when to apply the policy check during the conversation. If set to `POLICY_SCOPE_UNSPECIFIED`, the policy will be applied to the user input. When applying the policy to the agent response, additional latency will be introduced before the agent can respond. */
-  policyScope?: GuardrailLlmPolicyPolicyScopeEnum | (string & {}) | undefined;
-  /** Optional. If an error occurs during the policy check, fail open and do not trigger the guardrail. */
-  failOpen?: boolean | undefined;
-  /** Required. Policy prompt. Supports session variable placeholders (`{var}`) as well as `{agent_system_instruction}` to inject the agent's resolved system instructions. */
+export type GuardrailContentFilterMatchTypeEnum =
+  | "MATCH_TYPE_UNSPECIFIED"
+  | "SIMPLE_STRING_MATCH"
+  | "WORD_BOUNDARY_STRING_MATCH"
+  | "REGEXP_MATCH"
+  | "SENSITIVE_WORDS";
+/** Guardrail that bans certain content from being used in the conversation. */
+export interface GuardrailContentFilter {
+  /** Required. Match type for the content filter. */
+  matchType?: GuardrailContentFilterMatchTypeEnum | (string & {}) | undefined;
+  /** Optional. Entries of the sensitive words list that this guardrail allows. Only valid when match_type is SENSITIVE_WORDS. Each value must equal a list entry (case-insensitive, surrounding whitespace ignored); other values have no effect. Applies to this guardrail only. At most 1000 entries of up to 256 characters each. */
+  sensitiveWordsExemptions?: StringList | undefined;
+  /** Optional. List of banned phrases. Applies only to user inputs. */
+  bannedContentsInUserInput?: StringList | undefined;
+  /** Optional. List of banned phrases. Applies to both user inputs and agent responses. */
+  bannedContents?: StringList | undefined;
+  /** Optional. If true, diacritics are ignored during matching. */
+  disregardDiacritics?: boolean | undefined;
+  /** Optional. List of banned phrases. Applies only to agent responses. */
+  bannedContentsInAgentResponse?: StringList | undefined;
+}
+/** The agent will immediately respond with a generative answer. */
+export interface TriggerActionGenerativeAnswer {
+  /** Required. The prompt to use for the generative answer. */
   prompt?: string | undefined;
-  /** Optional. By default, the LLM policy check is bypassed for short utterances. Enabling this setting applies the policy check to all utterances, including those that would normally be skipped. */
-  allowShortUtterance?: boolean | undefined;
-}
-/** Configuration for default system security settings. */
-export interface GuardrailLlmPromptSecurityDefaultSecuritySettings {
-  /** Output only. The default prompt template used by the system. This field is for display purposes to show the user what prompt the system uses by default. It is OUTPUT_ONLY. */
-  defaultPromptTemplate?: string | undefined;
-}
-/** Guardrail that blocks the conversation if the input is considered unsafe based on the LLM classification. */
-export interface GuardrailLlmPromptSecurity {
-  /** Optional. Use a user-defined LlmPolicy to configure the security guardrail. */
-  customPolicy?: GuardrailLlmPolicy | undefined;
-  /** Optional. Use the system's predefined default security settings. To select this mode, include an empty 'default_settings' message in the request. The 'default_prompt_template' field within will be populated by the server in the response. */
-  defaultSettings?: GuardrailLlmPromptSecurityDefaultSecuritySettings | undefined;
-  /** Optional. Determines the behavior when the guardrail encounters an LLM error. - If true: the guardrail is bypassed. - If false (default): the guardrail triggers/blocks. Note: If a custom policy is provided, this field is ignored in favor of the policy's 'fail_open' configuration. */
-  failOpen?: boolean | undefined;
-}
-/** The agent will transfer the conversation to a different agent. */
-export interface TriggerActionTransferAgent {
-  /** Required. The name of the agent to transfer the conversation to. The agent must be in the same app as the current agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  agent?: string | undefined;
 }
 /** Represents a response from the agent. */
 export interface TriggerActionResponse {
@@ -2386,24 +2352,40 @@ export interface TriggerActionRespondImmediately {
   /** Required. The canned responses for the agent to choose from. The response is chosen randomly. */
   responses?: TriggerActionResponseList | undefined;
 }
-/** The agent will immediately respond with a generative answer. */
-export interface TriggerActionGenerativeAnswer {
-  /** Required. The prompt to use for the generative answer. */
-  prompt?: string | undefined;
+/** The agent will transfer the conversation to a different agent. */
+export interface TriggerActionTransferAgent {
+  /** Required. The name of the agent to transfer the conversation to. The agent must be in the same app as the current agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  agent?: string | undefined;
 }
 /** Action that is taken when a certain precondition is met. */
 export interface TriggerAction {
-  /** Optional. Transfer the conversation to a different agent. */
-  transferAgent?: TriggerActionTransferAgent | undefined;
-  /** Optional. Immediately respond with a preconfigured response. */
-  respondImmediately?: TriggerActionRespondImmediately | undefined;
   /** Optional. Respond with a generative answer. */
   generativeAnswer?: TriggerActionGenerativeAnswer | undefined;
+  /** Optional. Immediately respond with a preconfigured response. */
+  respondImmediately?: TriggerActionRespondImmediately | undefined;
+  /** Optional. Transfer the conversation to a different agent. */
+  transferAgent?: TriggerActionTransferAgent | undefined;
 }
-export type GuardrailSupervisorDetectionModeEnum =
-  | "DETECTION_MODE_UNSPECIFIED"
-  | "NON_BLOCKING"
-  | "BLOCKING";
+export type GuardrailLlmPolicyPolicyScopeEnum =
+  | "POLICY_SCOPE_UNSPECIFIED"
+  | "USER_QUERY"
+  | "AGENT_RESPONSE"
+  | "USER_QUERY_AND_AGENT_RESPONSE";
+/** Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification. */
+export interface GuardrailLlmPolicy {
+  /** Required. Policy prompt. Supports session variable placeholders (`{var}`) as well as `{agent_system_instruction}` to inject the agent's resolved system instructions. */
+  prompt?: string | undefined;
+  /** Optional. When checking this policy, consider the last 'n' messages in the conversation. When not set a default value of 10 will be used. */
+  maxConversationMessages?: number | undefined;
+  /** Optional. If an error occurs during the policy check, fail open and do not trigger the guardrail. */
+  failOpen?: boolean | undefined;
+  /** Optional. Model settings. */
+  modelSettings?: ModelSettings | undefined;
+  /** Required. Defines when to apply the policy check during the conversation. If set to `POLICY_SCOPE_UNSPECIFIED`, the policy will be applied to the user input. When applying the policy to the agent response, additional latency will be introduced before the agent can respond. */
+  policyScope?: GuardrailLlmPolicyPolicyScopeEnum | (string & {}) | undefined;
+  /** Optional. By default, the LLM policy check is bypassed for short utterances. Enabling this setting applies the policy check to all utterances, including those that would normally be skipped. */
+  allowShortUtterance?: boolean | undefined;
+}
 export type GuardrailSupervisorTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "INVALID_TEXT"
@@ -2416,12 +2398,30 @@ export type GuardrailSupervisorTypeEnum =
   | "PROFANITY"
   | "THOUGHT_LEAKAGE"
   | "AUTOMATED_BOT";
+export type GuardrailSupervisorDetectionModeEnum =
+  | "DETECTION_MODE_UNSPECIFIED"
+  | "NON_BLOCKING"
+  | "BLOCKING";
 /** Guardrail that runs supervisor intervention. */
 export interface GuardrailSupervisor {
-  /** Optional. The detection mode of the supervisor. */
-  detectionMode?: GuardrailSupervisorDetectionModeEnum | (string & {}) | undefined;
   /** Optional. The type of the supervisor. */
   type?: GuardrailSupervisorTypeEnum | (string & {}) | undefined;
+  /** Optional. The detection mode of the supervisor. */
+  detectionMode?: GuardrailSupervisorDetectionModeEnum | (string & {}) | undefined;
+}
+/** Configuration for default system security settings. */
+export interface GuardrailLlmPromptSecurityDefaultSecuritySettings {
+  /** Output only. The default prompt template used by the system. This field is for display purposes to show the user what prompt the system uses by default. It is OUTPUT_ONLY. */
+  defaultPromptTemplate?: string | undefined;
+}
+/** Guardrail that blocks the conversation if the input is considered unsafe based on the LLM classification. */
+export interface GuardrailLlmPromptSecurity {
+  /** Optional. Use the system's predefined default security settings. To select this mode, include an empty 'default_settings' message in the request. The 'default_prompt_template' field within will be populated by the server in the response. */
+  defaultSettings?: GuardrailLlmPromptSecurityDefaultSecuritySettings | undefined;
+  /** Optional. Use a user-defined LlmPolicy to configure the security guardrail. */
+  customPolicy?: GuardrailLlmPolicy | undefined;
+  /** Optional. Determines the behavior when the guardrail encounters an LLM error. - If true: the guardrail is bypassed. - If false (default): the guardrail triggers/blocks. Note: If a custom policy is provided, this field is ignored in favor of the policy's 'fail_open' configuration. */
+  failOpen?: boolean | undefined;
 }
 /** Guardrail contains a list of checks and balances to keep the agents safe and secure. */
 export interface Guardrail {
@@ -2429,30 +2429,30 @@ export interface Guardrail {
   codeCallback?: GuardrailCodeCallback | undefined;
   /** Optional. Whether the guardrail is enabled. */
   enabled?: boolean | undefined;
-  /** Optional. Guardrail that bans certain content from being used in the conversation. */
-  contentFilter?: GuardrailContentFilter | undefined;
   /** Optional. Guardrail that blocks the conversation if the LLM response is considered unsafe based on the model safety settings. */
   modelSafety?: GuardrailModelSafety | undefined;
+  /** Output only. Timestamp when the guardrail was created. */
+  createTime?: string | undefined;
+  /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
+  /** Optional. Guardrail that bans certain content from being used in the conversation. */
+  contentFilter?: GuardrailContentFilter | undefined;
+  /** Optional. Action to take when the guardrail is triggered. */
+  action?: TriggerAction | undefined;
   /** Required. Display name of the guardrail. */
   displayName?: string | undefined;
   /** Optional. Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification. */
   llmPolicy?: GuardrailLlmPolicy | undefined;
-  /** Optional. Guardrail that blocks the conversation if the prompt is considered unsafe based on the LLM classification. */
-  llmPromptSecurity?: GuardrailLlmPromptSecurity | undefined;
   /** Identifier. The unique identifier of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
   name?: string | undefined;
-  /** Output only. Timestamp when the guardrail was created. */
-  createTime?: string | undefined;
-  /** Optional. Action to take when the guardrail is triggered. */
-  action?: TriggerAction | undefined;
   /** Optional. Guardrail that runs supervisor intervention. */
   supervisor?: GuardrailSupervisor | undefined;
-  /** Output only. Timestamp when the guardrail was last updated. */
-  updateTime?: string | undefined;
-  /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
   /** Optional. Description of the guardrail. */
   description?: string | undefined;
+  /** Optional. Guardrail that blocks the conversation if the prompt is considered unsafe based on the LLM classification. */
+  llmPromptSecurity?: GuardrailLlmPromptSecurity | undefined;
+  /** Output only. Timestamp when the guardrail was last updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsGuardrailsRequest extends Guardrail {
   /** Required. The resource name of the app to create a guardrail in. */
@@ -2460,30 +2460,22 @@ export interface CreateProjectsLocationsAppsGuardrailsRequest extends Guardrail 
   /** Optional. The ID to use for the guardrail, which will become the final component of the guardrail's resource name. If not provided, a unique ID will be automatically assigned for the guardrail. */
   guardrailId?: string | undefined;
 }
-export type IntegerList = Array<number>;
 export type ScheduledEvaluationRunSchedulingConfigFrequencyEnum =
   | "FREQUENCY_UNSPECIFIED"
   | "NONE"
   | "DAILY"
   | "WEEKLY"
   | "BIWEEKLY";
+export type IntegerList = Array<number>;
 /** Eval scheduling configuration details */
 export interface ScheduledEvaluationRunSchedulingConfig {
-  /** Optional. The days of the week to run the eval. Applicable only for Weekly and Biweekly frequencies. 1 is Monday, 2 is Tuesday, ..., 7 is Sunday. */
-  daysOfWeek?: IntegerList | undefined;
   /** Required. The frequency with which to run the eval */
   frequency?: ScheduledEvaluationRunSchedulingConfigFrequencyEnum | (string & {}) | undefined;
   /** Required. Timestamp when the eval should start. */
   startTime?: string | undefined;
+  /** Optional. The days of the week to run the eval. Applicable only for Weekly and Biweekly frequencies. 1 is Monday, 2 is Tuesday, ..., 7 is Sunday. */
+  daysOfWeek?: IntegerList | undefined;
 }
-/** Configuration for running an evaluation for a specific persona. */
-export interface PersonaRunConfig {
-  /** Optional. The number of tasks to run for the persona. */
-  taskCount?: number | undefined;
-  /** Optional. The persona to use for the evaluation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationPersonas/{evaluationPersona}` */
-  persona?: string | undefined;
-}
-export type PersonaRunConfigList = Array<PersonaRunConfig>;
 export type OptimizationConfigStatusEnum =
   | "OPTIMIZATION_STATUS_UNSPECIFIED"
   | "RUNNING"
@@ -2491,31 +2483,35 @@ export type OptimizationConfigStatusEnum =
   | "ERROR";
 /** Configuration for running the optimization step after the evaluation run. */
 export interface OptimizationConfig {
+  /** Output only. The assistant session to use for the optimization based on this evaluation run. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistantSession}` */
+  assistantSession?: string | undefined;
+  /** Output only. Whether to suggest a fix for the losses. */
+  shouldSuggestFix?: boolean | undefined;
   /** Optional. Whether to generate a loss report. */
   generateLossReport?: boolean | undefined;
   /** Output only. The generated loss report. */
   lossReport?: DocumentMap | undefined;
-  /** Output only. The status of the optimization run. */
-  status?: OptimizationConfigStatusEnum | (string & {}) | undefined;
-  /** Output only. Whether to suggest a fix for the losses. */
-  shouldSuggestFix?: boolean | undefined;
-  /** Output only. The error message if the optimization run failed. */
-  errorMessage?: string | undefined;
   /** Output only. The summary of the loss report. */
   reportSummary?: string | undefined;
-  /** Output only. The assistant session to use for the optimization based on this evaluation run. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistantSession}` */
-  assistantSession?: string | undefined;
+  /** Output only. The error message if the optimization run failed. */
+  errorMessage?: string | undefined;
+  /** Output only. The status of the optimization run. */
+  status?: OptimizationConfigStatusEnum | (string & {}) | undefined;
 }
 export type RunEvaluationRequestGoldenRunMethodEnum =
   | "GOLDEN_RUN_METHOD_UNSPECIFIED"
   | "STABLE"
   | "NAIVE";
+/** Configuration for running an evaluation for a specific persona. */
+export interface PersonaRunConfig {
+  /** Optional. The persona to use for the evaluation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationPersonas/{evaluationPersona}` */
+  persona?: string | undefined;
+  /** Optional. The number of tasks to run for the persona. */
+  taskCount?: number | undefined;
+}
+export type PersonaRunConfigList = Array<PersonaRunConfig>;
 /** Request message for EvaluationService.RunEvaluation. */
 export interface RunEvaluationRequest {
-  /** Optional. The number of times to run the evaluation. If not set, the default value is 1 per golden, and 5 per scenario. */
-  runCount?: number | undefined;
-  /** Optional. The configuration to use for the run per persona. */
-  personaRunConfigs?: PersonaRunConfigList | undefined;
   /** Optional. Configuration for running the optimization step after the evaluation run. If not set, the optimization step will not be run. */
   optimizationConfig?: OptimizationConfig | undefined;
   /** Optional. The configuration to use for the run. */
@@ -2524,239 +2520,262 @@ export interface RunEvaluationRequest {
   goldenRunMethod?: RunEvaluationRequestGoldenRunMethodEnum | (string & {}) | undefined;
   /** Optional. List of evaluations to run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
   evaluations?: StringList | undefined;
-  /** Optional. The display name of the evaluation run. */
-  displayName?: string | undefined;
-  /** Optional. Whether to generate a latency report for the evaluation run. */
-  generateLatencyReport?: boolean | undefined;
-  /** Optional. The resource name of the `ScheduledEvaluationRun` that is triggering this evaluation run. If this field is set, the `scheduled_evaluation_run` field on the created `EvaluationRun` resource will be populated from this value. Format: `projects/{project}/locations/{location}/apps/{app}/scheduledEvaluationRuns/{scheduled_evaluation_run}` */
-  scheduledEvaluationRun?: string | undefined;
   /** Optional. The app version to evaluate. At most one of `app_version` or `deployment` can be set. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
   appVersion?: string | undefined;
   /** Optional. An evaluation dataset to run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
   evaluationDataset?: string | undefined;
-  /** Required. The app to evaluate. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  app?: string | undefined;
+  /** Optional. The configuration to use for the run per persona. */
+  personaRunConfigs?: PersonaRunConfigList | undefined;
+  /** Optional. The display name of the evaluation run. */
+  displayName?: string | undefined;
+  /** Optional. The number of times to run the evaluation. If not set, the default value is 1 per golden, and 5 per scenario. */
+  runCount?: number | undefined;
+  /** Optional. Whether to generate a latency report for the evaluation run. */
+  generateLatencyReport?: boolean | undefined;
   /** Optional. The caching settings to use for the evaluation run. */
   evaluationRunCachingSettings?: EvaluationRunCachingSettings | undefined;
+  /** Required. The app to evaluate. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  app?: string | undefined;
+  /** Optional. The resource name of the `ScheduledEvaluationRun` that is triggering this evaluation run. If this field is set, the `scheduled_evaluation_run` field on the created `EvaluationRun` resource will be populated from this value. Format: `projects/{project}/locations/{location}/apps/{app}/scheduledEvaluationRuns/{scheduled_evaluation_run}` */
+  scheduledEvaluationRun?: string | undefined;
 }
 /** Represents a scheduled evaluation run configuration. */
 export interface ScheduledEvaluationRun {
   /** Required. Configuration for the timing and frequency with which to execute the evaluations. */
   schedulingConfig?: ScheduledEvaluationRunSchedulingConfig | undefined;
-  /** Output only. The last successful EvaluationRun of this scheduled execution. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
-  lastCompletedRun?: string | undefined;
-  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
+  /** Required. The RunEvaluationRequest to schedule */
+  request?: RunEvaluationRequest | undefined;
+  /** Output only. The user who last updated the evaluation. */
+  lastUpdatedBy?: string | undefined;
   /** Output only. The user who created the scheduled evaluation run. */
   createdBy?: string | undefined;
-  /** Identifier. The unique identifier of the scheduled evaluation run config. Format: projects/{projectId}/locations/{locationId}/apps/{appId}/scheduledEvaluationRuns/{scheduledEvaluationRunId} */
-  name?: string | undefined;
-  /** Output only. The total number of times this run has been executed */
-  totalExecutions?: number | undefined;
+  /** Optional. User-defined description of the scheduled evaluation run. */
+  description?: string | undefined;
   /** Output only. Timestamp when the evaluation was last updated. */
   updateTime?: string | undefined;
   /** Required. User-defined display name of the scheduled evaluation run config. */
   displayName?: string | undefined;
+  /** Output only. The total number of times this run has been executed */
+  totalExecutions?: number | undefined;
+  /** Identifier. The unique identifier of the scheduled evaluation run config. Format: projects/{projectId}/locations/{locationId}/apps/{appId}/scheduledEvaluationRuns/{scheduledEvaluationRunId} */
+  name?: string | undefined;
   /** Optional. Whether this config is active */
   active?: boolean | undefined;
+  /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
+  /** Output only. The last successful EvaluationRun of this scheduled execution. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
+  lastCompletedRun?: string | undefined;
   /** Output only. The next time this is scheduled to execute */
   nextScheduledExecutionTime?: string | undefined;
-  /** Output only. The user who last updated the evaluation. */
-  lastUpdatedBy?: string | undefined;
-  /** Optional. User-defined description of the scheduled evaluation run. */
-  description?: string | undefined;
   /** Output only. Timestamp when the scheduled evaluation run was created. */
   createTime?: string | undefined;
-  /** Required. The RunEvaluationRequest to schedule */
-  request?: RunEvaluationRequest | undefined;
 }
 export interface CreateProjectsLocationsAppsScheduledEvaluationRunsRequest extends ScheduledEvaluationRun {
-  /** Required. The app to create the scheduled evaluation run for. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  parent: string;
   /** Optional. The ID to use for the scheduled evaluation run, which will become the final component of the scheduled evaluation run's resource name. If not provided, a unique ID will be automatically assigned. */
   scheduledEvaluationRunId?: string | undefined;
+  /** Required. The app to create the scheduled evaluation run for. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  parent: string;
 }
-/** Summarization configuration. */
-export interface DataStoreToolSummarizationConfig {
-  /** Optional. The prompt definition. If not set, default prompt will be used. */
-  prompt?: string | undefined;
-  /** Optional. Whether summarization is disabled. */
-  disabled?: boolean | undefined;
-  /** Optional. Configurations for the LLM model. */
-  modelSettings?: ModelSettings | undefined;
+/** Prompt settings used by the model when processing or summarizing the google search results. */
+export interface GoogleSearchToolPromptConfig {
+  /** Optional. Defines the prompt used for the system instructions when interacting with the agent in chat conversations. If not set, default prompt will be used. */
+  textPrompt?: string | undefined;
+  /** Optional. Defines the prompt used for the system instructions when interacting with the agent in voice conversations. If not set, default prompt will be used. */
+  voicePrompt?: string | undefined;
 }
-/** Rewriter configuration. */
-export interface DataStoreToolRewriterConfig {
-  /** Required. Configurations for the LLM model. */
-  modelSettings?: ModelSettings | undefined;
-  /** Optional. Whether the rewriter is disabled. */
-  disabled?: boolean | undefined;
-  /** Optional. The prompt definition. If not set, default prompt will be used. */
-  prompt?: string | undefined;
-}
-export type DataStoreToolModalityConfigModalityTypeEnum =
-  | "MODALITY_TYPE_UNSPECIFIED"
-  | "TEXT"
-  | "AUDIO";
-/** Grounding configuration. */
-export interface DataStoreToolGroundingConfig {
-  /** Optional. Whether grounding is disabled. */
-  disabled?: boolean | undefined;
-  /** Optional. The groundedness threshold of the answer based on the retrieved sources. The value has a configurable range of [1, 5]. The level is used to threshold the groundedness of the answer, meaning that all responses with a groundedness score below the threshold will fall back to returning relevant snippets only. For example, a level of 3 means that the groundedness score must be 3 or higher for the response to be returned. */
-  groundingLevel?: number | undefined;
-}
-/** Snippets configuration. */
-export interface DataStoreToolSnippetsConfig {
-  /** Optional. Number of snippets to return per query. If unset, returns all snippets from the service by default. */
-  maxSnippets?: number | undefined;
-  /** Optional. Whether snippets are enabled. */
-  enableSnippets?: boolean | undefined;
-}
-/** If specified, will apply the given configuration for the specified modality. */
-export interface DataStoreToolModalityConfig {
-  /** Optional. The summarization config. */
-  summarizationConfig?: DataStoreToolSummarizationConfig | undefined;
-  /** Optional. The rewriter config. */
-  rewriterConfig?: DataStoreToolRewriterConfig | undefined;
-  /** Required. The modality type. */
-  modalityType?: DataStoreToolModalityConfigModalityTypeEnum | (string & {}) | undefined;
-  /** Optional. The grounding configuration. */
-  groundingConfig?: DataStoreToolGroundingConfig | undefined;
-  /** Optional. The snippets configuration. */
-  snippetsConfig?: DataStoreToolSnippetsConfig | undefined;
-}
-export type DataStoreToolModalityConfigList = Array<DataStoreToolModalityConfig>;
-export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum =
-  | "INTERPOLATION_TYPE_UNSPECIFIED"
-  | "LINEAR";
-export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum =
-  | "ATTRIBUTE_TYPE_UNSPECIFIED"
-  | "NUMERICAL"
-  | "FRESHNESS";
-/** The control points used to define the curve. The curve defined through these control points can only be monotonically increasing or decreasing(constant values are acceptable). */
-export interface DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint {
-  /** Optional. The value between -1 to 1 by which to boost the score if the attribute_value evaluates to the value specified above. */
-  boostAmount?: number | undefined;
-  /** Optional. Can be one of: 1. The numerical field value. 2. The duration spec for freshness: The value must be formatted as an XSD `dayTimeDuration` value (a restricted subset of an ISO 8601 duration value). The pattern for this is: `nDnM]`. */
-  attributeValue?: string | undefined;
-}
-export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPointList =
-  Array<DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint>;
-/** Specification for custom ranking based on customer specified attribute value. It provides more controls for customized ranking than the simple (condition, boost) combination above. */
-export interface DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec {
-  /** Optional. The name of the field whose value will be used to determine the boost amount. */
-  fieldName?: string | undefined;
-  /** Optional. The interpolation type to be applied to connect the control points listed below. */
-  interpolationType?:
-    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The attribute type to be used to determine the boost amount. The attribute value can be derived from the field value of the specified field_name. In the case of numerical it is straightforward i.e. attribute_value = numerical_field_value. In the case of freshness however, attribute_value = (time.now() - datetime_field_value). */
-  attributeType?:
-    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The control points used to define the curve. The monotonic function (defined through the interpolation_type above) passes through the control points listed here. */
-  controlPoints?:
-    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPointList
-    | undefined;
-}
-/** Boost specification for a condition. */
-export interface DataStoreToolBoostSpecConditionBoostSpec {
-  /** Optional. Complex specification for custom ranking based on customer defined attribute value. */
-  boostControlSpec?: DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec | undefined;
-  /** Required. An expression which specifies a boost condition. The syntax is the same as filter expression syntax. Currently, the only supported condition is a list of BCP-47 lang codes. Example: To boost suggestions in languages en or fr: (lang_code: ANY("en", "fr")) */
-  condition?: string | undefined;
-  /** Optional. Strength of the boost, which should be in [-1, 1]. Negative boost means demotion. Default is 0.0. Setting to 1.0 gives the suggestions a big promotion. However, it does not necessarily mean that the top result will be a boosted suggestion. Setting to -1.0 gives the suggestions a big demotion. However, other suggestions that are relevant might still be shown. Setting to 0.0 means no boost applied. The boosting condition is ignored. */
-  boost?: number | undefined;
-}
-export type DataStoreToolBoostSpecConditionBoostSpecList =
-  Array<DataStoreToolBoostSpecConditionBoostSpec>;
-/** Boost specification to boost certain documents. */
-export interface DataStoreToolBoostSpec {
-  /** Required. A list of boosting specifications. */
-  conditionBoostSpecs?: DataStoreToolBoostSpecConditionBoostSpecList | undefined;
-}
-export type DataStoreToolBoostSpecList = Array<DataStoreToolBoostSpec>;
-/** Boost specifications to boost certain documents. For more information, please refer to https://cloud.google.com/generative-ai-app-builder/docs/boosting. */
-export interface DataStoreToolBoostSpecs {
-  /** Required. A list of boosting specifications. */
-  spec?: DataStoreToolBoostSpecList | undefined;
-  /** Required. The Data Store where the boosting configuration is applied. Full resource name of DataStore, such as projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}. */
-  dataStores?: StringList | undefined;
-}
-export type DataStoreToolBoostSpecsList = Array<DataStoreToolBoostSpecs>;
-/** The connector config for the data store connection. */
-export interface DataStoreConnectorConfig {
-  /** Resource name of the collection the data store belongs to. */
-  collection?: string | undefined;
-  /** The name of the data source. Example: `salesforce`, `jira`, `confluence`, `bigquery`. */
-  dataSource?: string | undefined;
-  /** Display name of the collection the data store belongs to. */
-  collectionDisplayName?: string | undefined;
-}
-export type DataStoreDocumentProcessingModeEnum =
-  | "DOCUMENT_PROCESSING_MODE_UNSPECIFIED"
-  | "DOCUMENTS"
-  | "CHUNKS";
-export type DataStoreTypeEnum =
-  | "DATA_STORE_TYPE_UNSPECIFIED"
-  | "PUBLIC_WEB"
-  | "UNSTRUCTURED"
-  | "FAQ"
-  | "CONNECTOR";
-/** A DataStore resource in Vertex AI Search. */
-export interface DataStore {
-  /** Output only. The connector config for the data store connection. */
-  connectorConfig?: DataStoreConnectorConfig | undefined;
-  /** Required. Full resource name of the DataStore. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}` */
+/** Represents a tool to perform Google web searches for grounding. See https://cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool#google-search. */
+export interface GoogleSearchTool {
+  /** Optional. Content will be fetched directly from these URLs for context and grounding. Example: "https://example.com/path.html". A maximum of 20 URLs are allowed. */
+  contextUrls?: StringList | undefined;
+  /** Optional. Description of the tool's purpose. */
+  description?: string | undefined;
+  /** Optional. List of domains to be excluded from the search results. Example: "example.com". A maximum of 2000 domains can be excluded. */
+  excludeDomains?: StringList | undefined;
+  /** Required. The name of the tool. */
   name?: string | undefined;
-  /** Output only. Timestamp when the data store was created. */
-  createTime?: string | undefined;
-  /** Output only. The document processing mode for the data store connection. Only set for PUBLIC_WEB and UNSTRUCTURED data stores. */
-  documentProcessingMode?: DataStoreDocumentProcessingModeEnum | (string & {}) | undefined;
-  /** Output only. The type of the data store. This field is readonly and populated by the server. */
-  type?: DataStoreTypeEnum | (string & {}) | undefined;
-  /** Output only. The display name of the data store. */
+  /** Optional. Specifies domains to restrict search results to. Example: "example.com", "another.site". A maximum of 20 domains can be specified. */
+  preferredDomains?: StringList | undefined;
+  /** Optional. Prompt instructions passed to planner on how the search results should be processed for text and voice. */
+  promptConfig?: GoogleSearchToolPromptConfig | undefined;
+}
+/** Pre-defined system tool. */
+export interface SystemTool {
+  /** Output only. The description of the system tool. */
+  description?: string | undefined;
+  /** Required. The name of the system tool. */
+  name?: string | undefined;
+}
+export type ToolExecutionTypeEnum = "EXECUTION_TYPE_UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
+/** Represents a tool that allows the agent to call another agent. */
+export interface AgentTool {
+  /** Optional. Description of the tool's purpose. */
+  description?: string | undefined;
+  /** Required. The name of the agent tool. */
+  name?: string | undefined;
+  /** Optional. The resource name of the agent that is the entry point of the tool. Format: `projects/{project}/locations/{location}/agents/{agent}` */
+  agent?: string | undefined;
+}
+/** The CA certificate. */
+export interface TlsConfigCaCert {
+  /** Required. The allowed custom CA certificates (in DER format) for HTTPS verification. This overrides the default SSL trust store. If this is empty or unspecified, CES will use Google's default trust store to verify certificates. N.B. Make sure the HTTPS server certificates are signed with "subject alt name". For instance a certificate can be self-signed using the following command: ``` openssl x509 -req -days 200 -in example.com.csr \ -signkey example.com.key \ -out example.com.crt \ -extfile <(printf "\nsubjectAltName='DNS:www.example.com'") ``` */
+  cert?: string | undefined;
+  /** Required. The name of the allowed custom CA certificates. This can be used to disambiguate the custom CA certificates. */
   displayName?: string | undefined;
 }
-/** Configuration for searching within a specific DataStore. */
-export interface DataStoreToolDataStoreSource {
-  /** Optional. Filter specification for the DataStore. See: https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata */
-  filter?: string | undefined;
-  /** Optional. The data store. */
-  dataStore?: DataStore | undefined;
+export type TlsConfigCaCertList = Array<TlsConfigCaCert>;
+/** The TLS configuration. */
+export interface TlsConfig {
+  /** Required. Specifies a list of allowed custom CA certificates for HTTPS verification. */
+  caCerts?: TlsConfigCaCertList | undefined;
 }
-export type DataStoreToolDataStoreSourceList = Array<DataStoreToolDataStoreSource>;
-/** Configuration for searching within an Engine, potentially targeting specific DataStores. */
-export interface DataStoreToolEngineSource {
-  /** Optional. A filter applied to the search across the Engine. Not relevant and not used if 'data_store_sources' is provided. See: https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata */
-  filter?: string | undefined;
-  /** Optional. Use to target specific DataStores within the Engine. If empty, the search applies to all DataStores associated with the Engine. */
-  dataStoreSources?: DataStoreToolDataStoreSourceList | undefined;
-  /** Required. Full resource name of the Engine. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
-  engine?: string | undefined;
+/** Configuration for tools using Service Directory. */
+export interface ServiceDirectoryConfig {
+  /** Required. The name of [Service Directory](https://cloud.google.com/service-directory) service. Format: `projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}`. Location of the service directory must be the same as the location of the app. */
+  service?: string | undefined;
 }
-export type DataStoreToolFilterParameterBehaviorEnum =
-  | "FILTER_PARAMETER_BEHAVIOR_UNSPECIFIED"
-  | "ALWAYS_INCLUDE"
-  | "NEVER_INCLUDE";
-/** Tool to retrieve from Vertex AI Search datastore or engine for grounding. Accepts either a datastore or an engine, but not both. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction. */
-export interface DataStoreTool {
-  /** Optional. The modality configs for the data store. */
-  modalityConfigs?: DataStoreToolModalityConfigList | undefined;
-  /** Optional. Boost specification to boost certain documents. */
-  boostSpecs?: DataStoreToolBoostSpecsList | undefined;
-  /** Optional. Search within an Engine (potentially across multiple DataStores). */
-  engineSource?: DataStoreToolEngineSource | undefined;
-  /** Optional. Search within a single specific DataStore. */
-  dataStoreSource?: DataStoreToolDataStoreSource | undefined;
-  /** Optional. The tool description. */
+/** A remote API tool defined by an OpenAPI schema. */
+export interface OpenApiTool {
+  /** Required. The OpenAPI schema in JSON or YAML format. */
+  openApiSchema?: string | undefined;
+  /** Optional. The server URL of the Open API schema. This field is only set in tools in the environment dependencies during the export process if the schema contains a server url. During the import process, if this url is present in the environment dependencies and the schema has the $env_var placeholder, it will replace the placeholder in the schema. */
+  url?: string | undefined;
+  /** Optional. The TLS configuration. Includes the custom server certificates that the client will trust. */
+  tlsConfig?: TlsConfig | undefined;
+  /** Optional. The description of the tool. If not provided, the description of the tool will be derived from the OpenAPI schema, from `operation.description` or `operation.summary`. */
   description?: string | undefined;
-  /** Optional. The filter parameter behavior. */
-  filterParameterBehavior?: DataStoreToolFilterParameterBehaviorEnum | (string & {}) | undefined;
-  /** Required. The data store tool name. */
+  /** Optional. Service Directory configuration. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. The name of the tool. If not provided, the name of the tool will be derived from the OpenAPI schema, from `operation.operationId`. */
   name?: string | undefined;
+  /** Optional. If true, the agent will ignore unknown fields in the API response. */
+  ignoreUnknownFields?: boolean | undefined;
+  /** Optional. Authentication information required by the API. */
+  apiAuthentication?: ApiAuthentication | undefined;
+}
+/** A code block to be executed instead of a real tool call. */
+export interface CodeBlock {
+  /** Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead. */
+  pythonCode?: string | undefined;
+}
+/** Configuration for tool behavior in fake mode. */
+export interface ToolFakeConfig {
+  /** Optional. Code block which will be executed instead of a real tool call. */
+  codeBlock?: CodeBlock | undefined;
+  /** Optional. Whether the tool is using fake mode. */
+  enableFakeMode?: boolean | undefined;
+}
+/** A Python function tool. */
+export interface PythonFunction {
+  /** Optional. Service Directory configuration for the tool. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. The Python code to execute for the tool. */
+  pythonCode?: string | undefined;
+  /** Output only. The description of the Python function, parsed from the python code's docstring. */
+  description?: string | undefined;
+  /** Optional. The name of the Python function to execute. Must match a Python function name defined in the python code. Case sensitive. If the name is not provided, the first function defined in the python code will be used. */
+  name?: string | undefined;
+}
+export type WidgetToolDataMappingModeEnum = "MODE_UNSPECIFIED" | "FIELD_MAPPING" | "PYTHON_SCRIPT";
+/** Configuration for mapping data from a source tool to the widget's input parameters. */
+export interface WidgetToolDataMapping {
+  /** Optional. Configuration for a Python function used to transform the source tool's output into the widget's input format. */
+  pythonFunction?: PythonFunction | undefined;
+  /** Deprecated: Use `python_function` instead. */
+  pythonScript?: string | undefined;
+  /** Optional. A map of widget input parameter fields to the corresponding output fields of the source tool. */
+  fieldMappings?: StringMap | undefined;
+  /** Optional. The mode of the data mapping. */
+  mode?: WidgetToolDataMappingModeEnum | (string & {}) | undefined;
+  /** Optional. The resource name of the tool that provides the data for the widget (e.g., a search tool or a custom function). Format: `projects/{project}/locations/{location}/agents/{agent}/tools/{tool}` */
+  sourceToolName?: string | undefined;
+}
+export type WidgetToolTextResponseConfigTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "NONE"
+  | "LLM_GENERATED"
+  | "STATIC";
+/** Configuration for the text response returned with the widget. */
+export interface WidgetToolTextResponseConfig {
+  /** Optional. Instruction for the LLM on how to generate the text response. Used as the description for the text response parameter if type is LLM_GENERATED. */
+  textResponseInstruction?: string | undefined;
+  /** Optional. The strategy for providing the text response. */
+  type?: WidgetToolTextResponseConfigTypeEnum | (string & {}) | undefined;
+  /** Optional. The static text response to return when type is STATIC. */
+  staticText?: string | undefined;
+}
+export type WidgetToolWidgetTypeEnum =
+  | "WIDGET_TYPE_UNSPECIFIED"
+  | "CUSTOM"
+  | "PRODUCT_CAROUSEL"
+  | "PRODUCT_DETAILS"
+  | "QUICK_ACTIONS"
+  | "PRODUCT_COMPARISON"
+  | "ADVANCED_PRODUCT_DETAILS"
+  | "SHORT_FORM"
+  | "OVERALL_SATISFACTION"
+  | "ORDER_SUMMARY"
+  | "APPOINTMENT_DETAILS"
+  | "APPOINTMENT_SCHEDULER"
+  | "CONTACT_FORM";
+/** Represents a widget tool that the agent can invoke. When the tool is chosen by the agent, agent will return the widget to the client. The client is responsible for processing the widget and generating the next user query to continue the interaction with the agent. */
+export interface WidgetTool {
+  /** Optional. The input parameters of the widget tool. */
+  parameters?: Ces_Schema | undefined;
+  /** Optional. The description of the widget tool. */
+  description?: string | undefined;
+  /** Optional. The mapping that defines how data from a source tool is mapped to the widget's input parameters. */
+  dataMapping?: WidgetToolDataMapping | undefined;
+  /** Optional. Configuration for rendering the widget. */
+  uiConfig?: DocumentMap | undefined;
+  /** Optional. Configuration for always-included text responses. */
+  textResponseConfig?: WidgetToolTextResponseConfig | undefined;
+  /** Required. The display name of the widget tool. */
+  name?: string | undefined;
+  /** Optional. The type of the widget tool. If not specified, the default type will be CUSTOMIZED. */
+  widgetType?: WidgetToolWidgetTypeEnum | (string & {}) | undefined;
+}
+/** Represents a tool that allows the agent to call another remote agent. */
+export interface RemoteAgentTool {
+  /** Optional. Mapping of output variable names of remote agent to GECX variable names. */
+  outputVariableMapping?: StringMap | undefined;
+  /** Required. The name of the tool. */
+  name?: string | undefined;
+  /** Required. The description of the tool. */
+  description?: string | undefined;
+  /** Optional. Mapping of input variable names of remote agent to GECX variable names. */
+  inputVariableMapping?: StringMap | undefined;
+  /** Optional. When enabled, the interaction between the CXAS app and the remote agent will share the same context. If the remote agent returns a context_id, it will be persisted for the entirety of the session for this remote agent tool. */
+  statefulAgent?: boolean | undefined;
+  /** Optional. Authentication configuration for calling the remote agent. */
+  apiAuthentication?: ApiAuthentication | undefined;
+  /** Required. The agent card of the remote agent that this tool invokes. */
+  agentCard?: AgentCard | undefined;
+}
+export type McpToolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE" | "STALE";
+/** An MCP tool. See https://modelcontextprotocol.io/specification/2025-06-18/server/tools for more details. */
+export interface McpTool {
+  /** Optional. Service Directory configuration for VPC-SC, used to resolve service names within a perimeter. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. The schema of the output arguments of the MCP tool. */
+  outputSchema?: Ces_Schema | undefined;
+  /** Optional. The description of the MCP tool. */
+  description?: string | undefined;
+  /** Required. The server address of the MCP server, e.g., "https://example.com/mcp/". If the server is built with the MCP SDK, the url should be suffixed with "/mcp/". Only Streamable HTTP transport based servers are supported. This is the same as the server_address in the McpToolset. See https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http for more details. */
+  serverAddress?: string | undefined;
+  /** Optional. Authentication information required to execute the tool against the MCP server. For bearer token authentication, the token applies only to tool execution, not to listing tools. This requires that tools can be listed without authentication. */
+  apiAuthentication?: ApiAuthentication | undefined;
+  /** Required. The name of the MCP tool. */
+  name?: string | undefined;
+  /** Optional. The TLS configuration. Includes the custom server certificates that the client should trust. */
+  tlsConfig?: TlsConfig | undefined;
+  /** Optional. The custom headers to send in the request to the MCP server. The values must be in the format `$context.variables.` and can be set in the session variables. See https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/open-api#openapi-injection for more details. */
+  customHeaders?: StringMap | undefined;
+  /** Optional. The name override of the MCP tool. This is populated if the name was overridden by a Toolset override. */
+  nameOverride?: string | undefined;
+  /** Output only. The dynamic availability state of the tool on the external server. */
+  state?: McpToolStateEnum | (string & {}) | undefined;
+  /** Optional. The schema of the input arguments of the MCP tool. */
+  inputSchema?: Ces_Schema | undefined;
 }
 export type FileSearchToolCorpusTypeEnum =
   | "CORPUS_TYPE_UNSPECIFIED"
@@ -2764,29 +2783,13 @@ export type FileSearchToolCorpusTypeEnum =
   | "FULLY_MANAGED";
 /** The file search tool allows the agent to search across the files uploaded by the app/agent developer. It has presets to give relatively good quality search over the uploaded files and summarization of the retrieved results. */
 export interface FileSearchTool {
-  /** Optional. The type of the corpus. Default is FULLY_MANAGED. */
-  corpusType?: FileSearchToolCorpusTypeEnum | (string & {}) | undefined;
-  /** Optional. The corpus where files are stored. Format: projects/{project}/locations/{location}/ragCorpora/{rag_corpus} */
-  fileCorpus?: string | undefined;
-  /** Optional. The tool description. */
-  description?: string | undefined;
   /** Required. The tool name. */
   name?: string | undefined;
-}
-/** Configuration for tools using Service Directory. */
-export interface ServiceDirectoryConfig {
-  /** Required. The name of [Service Directory](https://cloud.google.com/service-directory) service. Format: `projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}`. Location of the service directory must be the same as the location of the app. */
-  service?: string | undefined;
-}
-/** A Python function tool. */
-export interface PythonFunction {
-  /** Optional. The name of the Python function to execute. Must match a Python function name defined in the python code. Case sensitive. If the name is not provided, the first function defined in the python code will be used. */
-  name?: string | undefined;
-  /** Optional. The Python code to execute for the tool. */
-  pythonCode?: string | undefined;
-  /** Optional. Service Directory configuration for the tool. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-  /** Output only. The description of the Python function, parsed from the python code's docstring. */
+  /** Optional. The corpus where files are stored. Format: projects/{project}/locations/{location}/ragCorpora/{rag_corpus} */
+  fileCorpus?: string | undefined;
+  /** Optional. The type of the corpus. Default is FULLY_MANAGED. */
+  corpusType?: FileSearchToolCorpusTypeEnum | (string & {}) | undefined;
+  /** Optional. The tool description. */
   description?: string | undefined;
 }
 export type ActionEntityOperationOperationEnum =
@@ -2805,12 +2808,12 @@ export interface ActionEntityOperation {
 }
 /** Configuration of an Action for the tool to use. Note: This can be either an Action or an Operation. See https://cloud.google.com/integration-connectors/docs/entities-operation-action for details. */
 export interface Action {
+  /** ID of a Connection action for the tool to use. */
+  connectionActionId?: string | undefined;
   /** Optional. Entity fields to return from the operation. If no fields are specified, all fields of the Entity will be returned. */
   outputFields?: StringList | undefined;
   /** Entity operation configuration for the tool to use. */
   entityOperation?: ActionEntityOperation | undefined;
-  /** ID of a Connection action for the tool to use. */
-  connectionActionId?: string | undefined;
   /** Optional. Entity fields to use as inputs for the operation. If no fields are specified, all fields of the Entity will be used. */
   inputFields?: StringList | undefined;
 }
@@ -2837,208 +2840,205 @@ export interface EndUserAuthConfig {
 }
 /** A ConnectorTool allows connections to different integrations. See: https://cloud.google.com/integration-connectors/docs/overview. */
 export interface ConnectorTool {
-  /** Required. Action for the tool to use. */
-  action?: Action | undefined;
   /** Optional. The name of the tool that can be used by the Agent to decide whether to call this ConnectorTool. */
   name?: string | undefined;
+  /** Optional. The description of the tool that can be used by the Agent to decide whether to call this ConnectorTool. */
+  description?: string | undefined;
+  /** Required. Action for the tool to use. */
+  action?: Action | undefined;
   /** Required. The full resource name of the referenced Integration Connectors Connection. Format: `projects/{project}/locations/{location}/connections/{connection}` */
   connection?: string | undefined;
   /** Optional. Configures how authentication is handled in Integration Connectors. By default, an admin authentication is passed in the Integration Connectors API requests. You can override it with a different end-user authentication config. **Note**: The Connection must have authentication override enabled in order to specify an EUC configuration here - otherwise, the ConnectorTool creation will fail. See https://cloud.google.com/application-integration/docs/configure-connectors-task#configure-authentication-override for details. */
   authConfig?: EndUserAuthConfig | undefined;
-  /** Optional. The description of the tool that can be used by the Agent to decide whether to call this ConnectorTool. */
-  description?: string | undefined;
 }
-/** The CA certificate. */
-export interface TlsConfigCaCert {
-  /** Required. The name of the allowed custom CA certificates. This can be used to disambiguate the custom CA certificates. */
+export type DataStoreDocumentProcessingModeEnum =
+  | "DOCUMENT_PROCESSING_MODE_UNSPECIFIED"
+  | "DOCUMENTS"
+  | "CHUNKS";
+export type DataStoreTypeEnum =
+  | "DATA_STORE_TYPE_UNSPECIFIED"
+  | "PUBLIC_WEB"
+  | "UNSTRUCTURED"
+  | "FAQ"
+  | "CONNECTOR";
+/** The connector config for the data store connection. */
+export interface DataStoreConnectorConfig {
+  /** Display name of the collection the data store belongs to. */
+  collectionDisplayName?: string | undefined;
+  /** The name of the data source. Example: `salesforce`, `jira`, `confluence`, `bigquery`. */
+  dataSource?: string | undefined;
+  /** Resource name of the collection the data store belongs to. */
+  collection?: string | undefined;
+}
+/** A DataStore resource in Vertex AI Search. */
+export interface DataStore {
+  /** Output only. The document processing mode for the data store connection. Only set for PUBLIC_WEB and UNSTRUCTURED data stores. */
+  documentProcessingMode?: DataStoreDocumentProcessingModeEnum | (string & {}) | undefined;
+  /** Required. Full resource name of the DataStore. Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}` */
+  name?: string | undefined;
+  /** Output only. The type of the data store. This field is readonly and populated by the server. */
+  type?: DataStoreTypeEnum | (string & {}) | undefined;
+  /** Output only. Timestamp when the data store was created. */
+  createTime?: string | undefined;
+  /** Output only. The connector config for the data store connection. */
+  connectorConfig?: DataStoreConnectorConfig | undefined;
+  /** Output only. The display name of the data store. */
   displayName?: string | undefined;
-  /** Required. The allowed custom CA certificates (in DER format) for HTTPS verification. This overrides the default SSL trust store. If this is empty or unspecified, CES will use Google's default trust store to verify certificates. N.B. Make sure the HTTPS server certificates are signed with "subject alt name". For instance a certificate can be self-signed using the following command: ``` openssl x509 -req -days 200 -in example.com.csr \ -signkey example.com.key \ -out example.com.crt \ -extfile <(printf "\nsubjectAltName='DNS:www.example.com'") ``` */
-  cert?: string | undefined;
 }
-export type TlsConfigCaCertList = Array<TlsConfigCaCert>;
-/** The TLS configuration. */
-export interface TlsConfig {
-  /** Required. Specifies a list of allowed custom CA certificates for HTTPS verification. */
-  caCerts?: TlsConfigCaCertList | undefined;
+/** Configuration for searching within a specific DataStore. */
+export interface DataStoreToolDataStoreSource {
+  /** Optional. Filter specification for the DataStore. See: https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata */
+  filter?: string | undefined;
+  /** Optional. The data store. */
+  dataStore?: DataStore | undefined;
 }
-/** A remote API tool defined by an OpenAPI schema. */
-export interface OpenApiTool {
-  /** Optional. The description of the tool. If not provided, the description of the tool will be derived from the OpenAPI schema, from `operation.description` or `operation.summary`. */
+export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum =
+  | "INTERPOLATION_TYPE_UNSPECIFIED"
+  | "LINEAR";
+export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum =
+  | "ATTRIBUTE_TYPE_UNSPECIFIED"
+  | "NUMERICAL"
+  | "FRESHNESS";
+/** The control points used to define the curve. The curve defined through these control points can only be monotonically increasing or decreasing(constant values are acceptable). */
+export interface DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint {
+  /** Optional. The value between -1 to 1 by which to boost the score if the attribute_value evaluates to the value specified above. */
+  boostAmount?: number | undefined;
+  /** Optional. Can be one of: 1. The numerical field value. 2. The duration spec for freshness: The value must be formatted as an XSD `dayTimeDuration` value (a restricted subset of an ISO 8601 duration value). The pattern for this is: `nDnM]`. */
+  attributeValue?: string | undefined;
+}
+export type DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPointList =
+  Array<DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint>;
+/** Specification for custom ranking based on customer specified attribute value. It provides more controls for customized ranking than the simple (condition, boost) combination above. */
+export interface DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec {
+  /** Optional. The interpolation type to be applied to connect the control points listed below. */
+  interpolationType?:
+    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The attribute type to be used to determine the boost amount. The attribute value can be derived from the field value of the specified field_name. In the case of numerical it is straightforward i.e. attribute_value = numerical_field_value. In the case of freshness however, attribute_value = (time.now() - datetime_field_value). */
+  attributeType?:
+    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The name of the field whose value will be used to determine the boost amount. */
+  fieldName?: string | undefined;
+  /** Optional. The control points used to define the curve. The monotonic function (defined through the interpolation_type above) passes through the control points listed here. */
+  controlPoints?:
+    | DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPointList
+    | undefined;
+}
+/** Boost specification for a condition. */
+export interface DataStoreToolBoostSpecConditionBoostSpec {
+  /** Required. An expression which specifies a boost condition. The syntax is the same as filter expression syntax. Currently, the only supported condition is a list of BCP-47 lang codes. Example: To boost suggestions in languages en or fr: (lang_code: ANY("en", "fr")) */
+  condition?: string | undefined;
+  /** Optional. Complex specification for custom ranking based on customer defined attribute value. */
+  boostControlSpec?: DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec | undefined;
+  /** Optional. Strength of the boost, which should be in [-1, 1]. Negative boost means demotion. Default is 0.0. Setting to 1.0 gives the suggestions a big promotion. However, it does not necessarily mean that the top result will be a boosted suggestion. Setting to -1.0 gives the suggestions a big demotion. However, other suggestions that are relevant might still be shown. Setting to 0.0 means no boost applied. The boosting condition is ignored. */
+  boost?: number | undefined;
+}
+export type DataStoreToolBoostSpecConditionBoostSpecList =
+  Array<DataStoreToolBoostSpecConditionBoostSpec>;
+/** Boost specification to boost certain documents. */
+export interface DataStoreToolBoostSpec {
+  /** Required. A list of boosting specifications. */
+  conditionBoostSpecs?: DataStoreToolBoostSpecConditionBoostSpecList | undefined;
+}
+export type DataStoreToolBoostSpecList = Array<DataStoreToolBoostSpec>;
+/** Boost specifications to boost certain documents. For more information, please refer to https://cloud.google.com/generative-ai-app-builder/docs/boosting. */
+export interface DataStoreToolBoostSpecs {
+  /** Required. The Data Store where the boosting configuration is applied. Full resource name of DataStore, such as projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}. */
+  dataStores?: StringList | undefined;
+  /** Required. A list of boosting specifications. */
+  spec?: DataStoreToolBoostSpecList | undefined;
+}
+export type DataStoreToolBoostSpecsList = Array<DataStoreToolBoostSpecs>;
+/** Grounding configuration. */
+export interface DataStoreToolGroundingConfig {
+  /** Optional. The groundedness threshold of the answer based on the retrieved sources. The value has a configurable range of [1, 5]. The level is used to threshold the groundedness of the answer, meaning that all responses with a groundedness score below the threshold will fall back to returning relevant snippets only. For example, a level of 3 means that the groundedness score must be 3 or higher for the response to be returned. */
+  groundingLevel?: number | undefined;
+  /** Optional. Whether grounding is disabled. */
+  disabled?: boolean | undefined;
+}
+export type DataStoreToolModalityConfigModalityTypeEnum =
+  | "MODALITY_TYPE_UNSPECIFIED"
+  | "TEXT"
+  | "AUDIO";
+/** Snippets configuration. */
+export interface DataStoreToolSnippetsConfig {
+  /** Optional. Number of snippets to return per query. If unset, returns all snippets from the service by default. */
+  maxSnippets?: number | undefined;
+  /** Optional. Whether snippets are enabled. */
+  enableSnippets?: boolean | undefined;
+}
+/** Rewriter configuration. */
+export interface DataStoreToolRewriterConfig {
+  /** Optional. Whether the rewriter is disabled. */
+  disabled?: boolean | undefined;
+  /** Optional. The prompt definition. If not set, default prompt will be used. */
+  prompt?: string | undefined;
+  /** Required. Configurations for the LLM model. */
+  modelSettings?: ModelSettings | undefined;
+}
+/** Summarization configuration. */
+export interface DataStoreToolSummarizationConfig {
+  /** Optional. The prompt definition. If not set, default prompt will be used. */
+  prompt?: string | undefined;
+  /** Optional. Configurations for the LLM model. */
+  modelSettings?: ModelSettings | undefined;
+  /** Optional. Whether summarization is disabled. */
+  disabled?: boolean | undefined;
+}
+/** If specified, will apply the given configuration for the specified modality. */
+export interface DataStoreToolModalityConfig {
+  /** Optional. The grounding configuration. */
+  groundingConfig?: DataStoreToolGroundingConfig | undefined;
+  /** Required. The modality type. */
+  modalityType?: DataStoreToolModalityConfigModalityTypeEnum | (string & {}) | undefined;
+  /** Optional. The snippets configuration. */
+  snippetsConfig?: DataStoreToolSnippetsConfig | undefined;
+  /** Optional. The rewriter config. */
+  rewriterConfig?: DataStoreToolRewriterConfig | undefined;
+  /** Optional. The summarization config. */
+  summarizationConfig?: DataStoreToolSummarizationConfig | undefined;
+}
+export type DataStoreToolModalityConfigList = Array<DataStoreToolModalityConfig>;
+export type DataStoreToolFilterParameterBehaviorEnum =
+  | "FILTER_PARAMETER_BEHAVIOR_UNSPECIFIED"
+  | "ALWAYS_INCLUDE"
+  | "NEVER_INCLUDE";
+export type DataStoreToolDataStoreSourceList = Array<DataStoreToolDataStoreSource>;
+/** Configuration for searching within an Engine, potentially targeting specific DataStores. */
+export interface DataStoreToolEngineSource {
+  /** Optional. A filter applied to the search across the Engine. Not relevant and not used if 'data_store_sources' is provided. See: https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata */
+  filter?: string | undefined;
+  /** Optional. Use to target specific DataStores within the Engine. If empty, the search applies to all DataStores associated with the Engine. */
+  dataStoreSources?: DataStoreToolDataStoreSourceList | undefined;
+  /** Required. Full resource name of the Engine. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}` */
+  engine?: string | undefined;
+}
+/** Tool to retrieve from Vertex AI Search datastore or engine for grounding. Accepts either a datastore or an engine, but not both. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction. */
+export interface DataStoreTool {
+  /** Optional. The tool description. */
   description?: string | undefined;
-  /** Optional. The name of the tool. If not provided, the name of the tool will be derived from the OpenAPI schema, from `operation.operationId`. */
+  /** Optional. Search within a single specific DataStore. */
+  dataStoreSource?: DataStoreToolDataStoreSource | undefined;
+  /** Optional. Boost specification to boost certain documents. */
+  boostSpecs?: DataStoreToolBoostSpecsList | undefined;
+  /** Optional. The modality configs for the data store. */
+  modalityConfigs?: DataStoreToolModalityConfigList | undefined;
+  /** Optional. The filter parameter behavior. */
+  filterParameterBehavior?: DataStoreToolFilterParameterBehaviorEnum | (string & {}) | undefined;
+  /** Required. The data store tool name. */
   name?: string | undefined;
-  /** Required. The OpenAPI schema in JSON or YAML format. */
-  openApiSchema?: string | undefined;
-  /** Optional. If true, the agent will ignore unknown fields in the API response. */
-  ignoreUnknownFields?: boolean | undefined;
-  /** Optional. The TLS configuration. Includes the custom server certificates that the client will trust. */
-  tlsConfig?: TlsConfig | undefined;
-  /** Optional. Authentication information required by the API. */
-  apiAuthentication?: ApiAuthentication | undefined;
-  /** Optional. The server URL of the Open API schema. This field is only set in tools in the environment dependencies during the export process if the schema contains a server url. During the import process, if this url is present in the environment dependencies and the schema has the $env_var placeholder, it will replace the placeholder in the schema. */
-  url?: string | undefined;
-  /** Optional. Service Directory configuration. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-}
-/** Represents a tool that allows the agent to call another agent. */
-export interface AgentTool {
-  /** Optional. Description of the tool's purpose. */
-  description?: string | undefined;
-  /** Required. The name of the agent tool. */
-  name?: string | undefined;
-  /** Optional. The resource name of the agent that is the entry point of the tool. Format: `projects/{project}/locations/{location}/agents/{agent}` */
-  agent?: string | undefined;
-}
-export type WidgetToolDataMappingModeEnum = "MODE_UNSPECIFIED" | "FIELD_MAPPING" | "PYTHON_SCRIPT";
-/** Configuration for mapping data from a source tool to the widget's input parameters. */
-export interface WidgetToolDataMapping {
-  /** Optional. The mode of the data mapping. */
-  mode?: WidgetToolDataMappingModeEnum | (string & {}) | undefined;
-  /** Deprecated: Use `python_function` instead. */
-  pythonScript?: string | undefined;
-  /** Optional. The resource name of the tool that provides the data for the widget (e.g., a search tool or a custom function). Format: `projects/{project}/locations/{location}/agents/{agent}/tools/{tool}` */
-  sourceToolName?: string | undefined;
-  /** Optional. A map of widget input parameter fields to the corresponding output fields of the source tool. */
-  fieldMappings?: StringMap | undefined;
-  /** Optional. Configuration for a Python function used to transform the source tool's output into the widget's input format. */
-  pythonFunction?: PythonFunction | undefined;
-}
-export type WidgetToolWidgetTypeEnum =
-  | "WIDGET_TYPE_UNSPECIFIED"
-  | "CUSTOM"
-  | "PRODUCT_CAROUSEL"
-  | "PRODUCT_DETAILS"
-  | "QUICK_ACTIONS"
-  | "PRODUCT_COMPARISON"
-  | "ADVANCED_PRODUCT_DETAILS"
-  | "SHORT_FORM"
-  | "OVERALL_SATISFACTION"
-  | "ORDER_SUMMARY"
-  | "APPOINTMENT_DETAILS"
-  | "APPOINTMENT_SCHEDULER"
-  | "CONTACT_FORM";
-export type WidgetToolTextResponseConfigTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "NONE"
-  | "LLM_GENERATED"
-  | "STATIC";
-/** Configuration for the text response returned with the widget. */
-export interface WidgetToolTextResponseConfig {
-  /** Optional. Instruction for the LLM on how to generate the text response. Used as the description for the text response parameter if type is LLM_GENERATED. */
-  textResponseInstruction?: string | undefined;
-  /** Optional. The strategy for providing the text response. */
-  type?: WidgetToolTextResponseConfigTypeEnum | (string & {}) | undefined;
-  /** Optional. The static text response to return when type is STATIC. */
-  staticText?: string | undefined;
-}
-/** Represents a widget tool that the agent can invoke. When the tool is chosen by the agent, agent will return the widget to the client. The client is responsible for processing the widget and generating the next user query to continue the interaction with the agent. */
-export interface WidgetTool {
-  /** Optional. The mapping that defines how data from a source tool is mapped to the widget's input parameters. */
-  dataMapping?: WidgetToolDataMapping | undefined;
-  /** Required. The display name of the widget tool. */
-  name?: string | undefined;
-  /** Optional. The input parameters of the widget tool. */
-  parameters?: Ces_Schema | undefined;
-  /** Optional. The description of the widget tool. */
-  description?: string | undefined;
-  /** Optional. The type of the widget tool. If not specified, the default type will be CUSTOMIZED. */
-  widgetType?: WidgetToolWidgetTypeEnum | (string & {}) | undefined;
-  /** Optional. Configuration for always-included text responses. */
-  textResponseConfig?: WidgetToolTextResponseConfig | undefined;
-  /** Optional. Configuration for rendering the widget. */
-  uiConfig?: DocumentMap | undefined;
-}
-/** Prompt settings used by the model when processing or summarizing the google search results. */
-export interface GoogleSearchToolPromptConfig {
-  /** Optional. Defines the prompt used for the system instructions when interacting with the agent in voice conversations. If not set, default prompt will be used. */
-  voicePrompt?: string | undefined;
-  /** Optional. Defines the prompt used for the system instructions when interacting with the agent in chat conversations. If not set, default prompt will be used. */
-  textPrompt?: string | undefined;
-}
-/** Represents a tool to perform Google web searches for grounding. See https://cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool#google-search. */
-export interface GoogleSearchTool {
-  /** Optional. Prompt instructions passed to planner on how the search results should be processed for text and voice. */
-  promptConfig?: GoogleSearchToolPromptConfig | undefined;
-  /** Optional. Specifies domains to restrict search results to. Example: "example.com", "another.site". A maximum of 20 domains can be specified. */
-  preferredDomains?: StringList | undefined;
-  /** Optional. List of domains to be excluded from the search results. Example: "example.com". A maximum of 2000 domains can be excluded. */
-  excludeDomains?: StringList | undefined;
-  /** Optional. Description of the tool's purpose. */
-  description?: string | undefined;
-  /** Optional. Content will be fetched directly from these URLs for context and grounding. Example: "https://example.com/path.html". A maximum of 20 URLs are allowed. */
-  contextUrls?: StringList | undefined;
-  /** Required. The name of the tool. */
-  name?: string | undefined;
-}
-/** Pre-defined system tool. */
-export interface SystemTool {
-  /** Required. The name of the system tool. */
-  name?: string | undefined;
-  /** Output only. The description of the system tool. */
-  description?: string | undefined;
-}
-/** A code block to be executed instead of a real tool call. */
-export interface CodeBlock {
-  /** Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead. */
-  pythonCode?: string | undefined;
-}
-/** Configuration for tool behavior in fake mode. */
-export interface ToolFakeConfig {
-  /** Optional. Code block which will be executed instead of a real tool call. */
-  codeBlock?: CodeBlock | undefined;
-  /** Optional. Whether the tool is using fake mode. */
-  enableFakeMode?: boolean | undefined;
-}
-export type ToolExecutionTypeEnum = "EXECUTION_TYPE_UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
-/** Represents a tool that allows the agent to call another remote agent. */
-export interface RemoteAgentTool {
-  /** Optional. Mapping of output variable names of remote agent to GECX variable names. */
-  outputVariableMapping?: StringMap | undefined;
-  /** Optional. When enabled, the interaction between the CXAS app and the remote agent will share the same context. If the remote agent returns a context_id, it will be persisted for the entirety of the session for this remote agent tool. */
-  statefulAgent?: boolean | undefined;
-  /** Optional. Mapping of input variable names of remote agent to GECX variable names. */
-  inputVariableMapping?: StringMap | undefined;
-  /** Optional. Authentication configuration for calling the remote agent. */
-  apiAuthentication?: ApiAuthentication | undefined;
-  /** Required. The agent card of the remote agent that this tool invokes. */
-  agentCard?: AgentCard | undefined;
-  /** Required. The description of the tool. */
-  description?: string | undefined;
-  /** Required. The name of the tool. */
-  name?: string | undefined;
-}
-export type McpToolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE" | "STALE";
-/** An MCP tool. See https://modelcontextprotocol.io/specification/2025-06-18/server/tools for more details. */
-export interface McpTool {
-  /** Optional. The name override of the MCP tool. This is populated if the name was overridden by a Toolset override. */
-  nameOverride?: string | undefined;
-  /** Optional. The schema of the input arguments of the MCP tool. */
-  inputSchema?: Ces_Schema | undefined;
-  /** Required. The name of the MCP tool. */
-  name?: string | undefined;
-  /** Optional. The schema of the output arguments of the MCP tool. */
-  outputSchema?: Ces_Schema | undefined;
-  /** Required. The server address of the MCP server, e.g., "https://example.com/mcp/". If the server is built with the MCP SDK, the url should be suffixed with "/mcp/". Only Streamable HTTP transport based servers are supported. This is the same as the server_address in the McpToolset. See https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http for more details. */
-  serverAddress?: string | undefined;
-  /** Optional. The custom headers to send in the request to the MCP server. The values must be in the format `$context.variables.` and can be set in the session variables. See https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/open-api#openapi-injection for more details. */
-  customHeaders?: StringMap | undefined;
-  /** Optional. Authentication information required to execute the tool against the MCP server. For bearer token authentication, the token applies only to tool execution, not to listing tools. This requires that tools can be listed without authentication. */
-  apiAuthentication?: ApiAuthentication | undefined;
-  /** Output only. The dynamic availability state of the tool on the external server. */
-  state?: McpToolStateEnum | (string & {}) | undefined;
-  /** Optional. The TLS configuration. Includes the custom server certificates that the client should trust. */
-  tlsConfig?: TlsConfig | undefined;
-  /** Optional. The description of the MCP tool. */
-  description?: string | undefined;
-  /** Optional. Service Directory configuration for VPC-SC, used to resolve service names within a perimeter. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. Search within an Engine (potentially across multiple DataStores). */
+  engineSource?: DataStoreToolEngineSource | undefined;
 }
 /** Represents a client-side function that the agent can invoke. When the tool is chosen by the agent, control is handed off to the client. The client is responsible for executing the function and returning the result as a ToolResponse to continue the interaction with the agent. */
 export interface ClientFunction {
-  /** Required. The function name. */
-  name?: string | undefined;
   /** Optional. The schema of the function response. */
   response?: Ces_Schema | undefined;
+  /** Required. The function name. */
+  name?: string | undefined;
   /** Optional. The function description. */
   description?: string | undefined;
   /** Optional. The schema of the function parameters. */
@@ -3046,48 +3046,48 @@ export interface ClientFunction {
 }
 /** A tool represents an action that the CES agent can take to achieve certain goals. */
 export interface Tool {
-  /** Optional. The data store tool. */
-  dataStoreTool?: DataStoreTool | undefined;
-  /** Optional. The file search tool. */
-  fileSearchTool?: FileSearchTool | undefined;
-  /** Optional. The python function tool. */
-  pythonFunction?: PythonFunction | undefined;
-  /** Optional. The Integration Connector tool. */
-  connectorTool?: ConnectorTool | undefined;
-  /** Optional. The open API tool. */
-  openApiTool?: OpenApiTool | undefined;
-  /** Optional. The agent tool. */
-  agentTool?: AgentTool | undefined;
-  /** Optional. The widget tool. */
-  widgetTool?: WidgetTool | undefined;
-  /** Optional. The timeout for the tool execution. If not set, the default timeout is 30 seconds for `SYNCHRONOUS` tools and 60 seconds for `ASYNCHRONOUS` tools. */
-  timeout?: string | undefined;
   /** Optional. The google search tool. */
   googleSearchTool?: GoogleSearchTool | undefined;
   /** Optional. The system tool. */
   systemTool?: SystemTool | undefined;
-  /** Output only. Indicates whether the tool is read-only. If true, the tool cannot be modified by the user. */
-  readOnly?: boolean | undefined;
   /** Output only. If the tool is generated by the LLM assistant, this field contains a descriptive summary of the generation. */
   generatedSummary?: string | undefined;
-  /** Output only. Timestamp when the tool was created. */
-  createTime?: string | undefined;
-  /** Identifier. The resource name of the tool. Format: * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for standalone tools. * `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These tools are dynamic and output-only; they cannot be referenced directly where a tool is expected. */
-  name?: string | undefined;
-  /** Optional. Configuration for tool behavior in fake mode. */
-  toolFakeConfig?: ToolFakeConfig | undefined;
   /** Optional. The execution type of the tool. */
   executionType?: ToolExecutionTypeEnum | (string & {}) | undefined;
-  /** Optional. The remote agent tool. */
-  remoteAgentTool?: RemoteAgentTool | undefined;
-  /** Optional. The MCP tool. An MCP tool cannot be created or updated directly and is managed by the MCP toolset. */
-  mcpTool?: McpTool | undefined;
   /** Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
   etag?: string | undefined;
-  /** Optional. The client function. */
-  clientFunction?: ClientFunction | undefined;
+  /** Output only. Timestamp when the tool was created. */
+  createTime?: string | undefined;
+  /** Optional. The timeout for the tool execution. If not set, the default timeout is 30 seconds for `SYNCHRONOUS` tools and 60 seconds for `ASYNCHRONOUS` tools. */
+  timeout?: string | undefined;
+  /** Optional. The agent tool. */
+  agentTool?: AgentTool | undefined;
+  /** Optional. The open API tool. */
+  openApiTool?: OpenApiTool | undefined;
+  /** Optional. Configuration for tool behavior in fake mode. */
+  toolFakeConfig?: ToolFakeConfig | undefined;
+  /** Optional. The widget tool. */
+  widgetTool?: WidgetTool | undefined;
+  /** Identifier. The resource name of the tool. Format: * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for standalone tools. * `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These tools are dynamic and output-only; they cannot be referenced directly where a tool is expected. */
+  name?: string | undefined;
+  /** Optional. The remote agent tool. */
+  remoteAgentTool?: RemoteAgentTool | undefined;
   /** Output only. The display name of the tool, derived based on the tool's type. For example, display name of a ClientFunction is derived from its `name` property. */
   displayName?: string | undefined;
+  /** Optional. The MCP tool. An MCP tool cannot be created or updated directly and is managed by the MCP toolset. */
+  mcpTool?: McpTool | undefined;
+  /** Optional. The file search tool. */
+  fileSearchTool?: FileSearchTool | undefined;
+  /** Optional. The Integration Connector tool. */
+  connectorTool?: ConnectorTool | undefined;
+  /** Optional. The data store tool. */
+  dataStoreTool?: DataStoreTool | undefined;
+  /** Optional. The python function tool. */
+  pythonFunction?: PythonFunction | undefined;
+  /** Output only. Indicates whether the tool is read-only. If true, the tool cannot be modified by the user. */
+  readOnly?: boolean | undefined;
+  /** Optional. The client function. */
+  clientFunction?: ClientFunction | undefined;
   /** Output only. Timestamp when the tool was last updated. */
   updateTime?: string | undefined;
 }
@@ -3104,135 +3104,135 @@ export type ToolsetExecutionTypeEnum =
 export type ActionList = Array<Action>;
 /** A toolset that generates tools from an Integration Connectors Connection. */
 export interface ConnectorToolset {
+  /** Required. The list of connector actions/entity operations to generate tools for. */
+  connectorActions?: ActionList | undefined;
   /** Required. The full resource name of the referenced Integration Connectors Connection. Format: `projects/{project}/locations/{location}/connections/{connection}` */
   connection?: string | undefined;
   /** Optional. Configures how authentication is handled in Integration Connectors. By default, an admin authentication is passed in the Integration Connectors API requests. You can override it with a different end-user authentication config. **Note**: The Connection must have authentication override enabled in order to specify an EUC configuration here - otherwise, the Toolset creation will fail. See: https://cloud.google.com/application-integration/docs/configure-connectors-task#configure-authentication-override */
   authConfig?: EndUserAuthConfig | undefined;
-  /** Required. The list of connector actions/entity operations to generate tools for. */
-  connectorActions?: ActionList | undefined;
 }
 /** A toolset that contains a list of tools that are defined by an OpenAPI schema. */
 export interface OpenApiToolset {
   /** Optional. If true, the agent will ignore unknown fields in the API response for all operations defined in the OpenAPI schema. */
   ignoreUnknownFields?: boolean | undefined;
-  /** Required. The OpenAPI schema of the toolset. */
-  openApiSchema?: string | undefined;
-  /** Optional. Service Directory configuration. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-  /** Optional. The TLS configuration. Includes the custom server certificates */
-  tlsConfig?: TlsConfig | undefined;
   /** Optional. The server URL of the Open API schema. This field is only set in toolsets in the environment dependencies during the export process if the schema contains a server url. During the import process, if this url is present in the environment dependencies and the schema has the $env_var placeholder, it will replace the placeholder in the schema. */
   url?: string | undefined;
+  /** Optional. Service Directory configuration. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
   /** Optional. Authentication information required by the API. */
   apiAuthentication?: ApiAuthentication | undefined;
+  /** Required. The OpenAPI schema of the toolset. */
+  openApiSchema?: string | undefined;
+  /** Optional. The TLS configuration. Includes the custom server certificates */
+  tlsConfig?: TlsConfig | undefined;
 }
 /** Container for a tool's core definition elements that are snapshot. Schemas in the snapshot are used as-is and cannot be overridden. */
 export interface McpToolDefinition {
-  /** Output only. The schema of the output arguments of the MCP tool. */
-  outputSchema?: Ces_Schema | undefined;
-  /** Output only. The schema of the input arguments of the MCP tool. */
-  inputSchema?: Ces_Schema | undefined;
   /** Output only. The description of the MCP tool. This can be overridden by `description_override` in `McpToolOverride`. */
   description?: string | undefined;
+  /** Output only. The schema of the input arguments of the MCP tool. */
+  inputSchema?: Ces_Schema | undefined;
+  /** Output only. The schema of the output arguments of the MCP tool. */
+  outputSchema?: Ces_Schema | undefined;
 }
 /** Overrides associated with a given tool in a Toolset. This enables "pinning" or "overriding" of tool definitions from the external dynamic server. */
 export interface McpToolOverride {
-  /** Output only. If present, this tool is "Pinned" and uses the snapshot values as fallbacks if the server becomes temporarily unavailable or if no Override is present. */
-  snapshot?: McpToolDefinition | undefined;
-  /** Optional. If present, this tool uses this description instead of the original description from the server. */
-  descriptionOverride?: string | undefined;
-  /** Optional. If present, this tool uses this name in the Agent instead of the original name. This is primarily used as an alias if the MCP server offers poorly named tools. */
-  nameOverride?: string | undefined;
   /** Required. The original name of the tool as it is emitted by the MCP server. */
   tool?: string | undefined;
+  /** Optional. If present, this tool uses this name in the Agent instead of the original name. This is primarily used as an alias if the MCP server offers poorly named tools. */
+  nameOverride?: string | undefined;
+  /** Optional. If present, this tool uses this description instead of the original description from the server. */
+  descriptionOverride?: string | undefined;
+  /** Output only. If present, this tool is "Pinned" and uses the snapshot values as fallbacks if the server becomes temporarily unavailable or if no Override is present. */
+  snapshot?: McpToolDefinition | undefined;
 }
 export type McpToolOverrideList = Array<McpToolOverride>;
 /** A toolset that contains a list of tools that are offered by the MCP server. */
 export interface McpToolset {
-  /** Optional. The TLS configuration. Includes the custom server certificates that the client should trust. */
-  tlsConfig?: TlsConfig | undefined;
-  /** Required. The address of the MCP server, for example, "https://example.com/mcp/". If the server is built with the MCP SDK, the url should be suffixed with "/mcp/". Only Streamable HTTP transport based servers are supported. See https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http for more details. */
-  serverAddress?: string | undefined;
-  /** Optional. Service Directory configuration for VPC-SC, used to resolve service names within a perimeter. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. Authentication information required to access tools and execute a tool against the MCP server. For bearer token authentication, the token applies only to tool execution, not to listing tools. This requires that tools can be listed without authentication. */
+  apiAuthentication?: ApiAuthentication | undefined;
   /** Optional. The custom headers to send in the request to the MCP server. The values must be in the format `$context.variables.` and can be set in the session variables. See https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/open-api#openapi-injection for more details. */
   customHeaders?: StringMap | undefined;
   /** Optional. Overrides for individual tools within this toolset. This allows overriding specific details like descriptions, names, or pinning the tools' states so they aren't fully dynamic. */
   toolOverrides?: McpToolOverrideList | undefined;
-  /** Optional. Authentication information required to access tools and execute a tool against the MCP server. For bearer token authentication, the token applies only to tool execution, not to listing tools. This requires that tools can be listed without authentication. */
-  apiAuthentication?: ApiAuthentication | undefined;
+  /** Required. The address of the MCP server, for example, "https://example.com/mcp/". If the server is built with the MCP SDK, the url should be suffixed with "/mcp/". Only Streamable HTTP transport based servers are supported. See https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http for more details. */
+  serverAddress?: string | undefined;
+  /** Optional. The TLS configuration. Includes the custom server certificates that the client should trust. */
+  tlsConfig?: TlsConfig | undefined;
+  /** Optional. Service Directory configuration for VPC-SC, used to resolve service names within a perimeter. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
 }
 /** A toolset represents a group of dynamically managed tools that can be used by the agent. */
 export interface Toolset {
   /** Optional. The execution type of the tools in the toolset. */
   executionType?: ToolsetExecutionTypeEnum | (string & {}) | undefined;
-  /** Optional. The display name of the toolset. Must be unique within the same app. */
-  displayName?: string | undefined;
-  /** ETag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
-  etag?: string | undefined;
-  /** Output only. Timestamp when the toolset was created. */
-  createTime?: string | undefined;
-  /** Optional. A toolset that generates tools from an Integration Connectors Connection. */
-  connectorToolset?: ConnectorToolset | undefined;
   /** Optional. The timeout for the toolset execution. If not set, the default timeout is 30 seconds for `SYNCHRONOUS` toolsets and 60 seconds for `ASYNCHRONOUS` toolsets. */
   timeout?: string | undefined;
-  /** Optional. A toolset that contains a list of tools that are defined by an OpenAPI schema. */
-  openApiToolset?: OpenApiToolset | undefined;
-  /** Identifier. The unique identifier of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
-  name?: string | undefined;
-  /** Output only. Timestamp when the toolset was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. A toolset that contains a list of tools that are offered by the MCP server. */
-  mcpToolset?: McpToolset | undefined;
   /** Optional. Configuration for tools behavior in fake mode. */
   toolFakeConfig?: ToolFakeConfig | undefined;
+  /** Identifier. The unique identifier of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` */
+  name?: string | undefined;
+  /** Output only. Timestamp when the toolset was created. */
+  createTime?: string | undefined;
+  /** Output only. Timestamp when the toolset was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. The display name of the toolset. Must be unique within the same app. */
+  displayName?: string | undefined;
+  /** Optional. A toolset that generates tools from an Integration Connectors Connection. */
+  connectorToolset?: ConnectorToolset | undefined;
+  /** Optional. A toolset that contains a list of tools that are defined by an OpenAPI schema. */
+  openApiToolset?: OpenApiToolset | undefined;
+  /** Optional. A toolset that contains a list of tools that are offered by the MCP server. */
+  mcpToolset?: McpToolset | undefined;
+  /** ETag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
+  etag?: string | undefined;
   /** Optional. The description of the toolset. */
   description?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsToolsetsRequest extends Toolset {
-  /** Required. The resource name of the app to create a toolset in. */
-  parent: string;
   /** Optional. The ID to use for the toolset, which will become the final component of the toolset's resource name. If not provided, a unique ID will be automatically assigned for the toolset. */
   toolsetId?: string | undefined;
+  /** Required. The resource name of the app to create a toolset in. */
+  parent: string;
 }
-export type ExampleList = Array<Example>;
+export type AgentList = Array<Agent>;
+export type ToolList = Array<Tool>;
 export type GuardrailList = Array<Guardrail>;
 export type ToolsetList = Array<Toolset>;
-export type ToolList = Array<Tool>;
-export type AgentList = Array<Agent>;
+export type ExampleList = Array<Example>;
 /** A snapshot of the app. */
 export interface AppSnapshot {
-  /** Optional. List of examples in the app. */
-  examples?: ExampleList | undefined;
-  /** Optional. List of guardrails in the app. */
-  guardrails?: GuardrailList | undefined;
-  /** Optional. The basic settings for the app. */
-  app?: App | undefined;
-  /** Optional. List of toolsets in the app. */
-  toolsets?: ToolsetList | undefined;
-  /** Optional. List of tools in the app. */
-  tools?: ToolList | undefined;
   /** Optional. List of agents in the app. */
   agents?: AgentList | undefined;
+  /** Optional. List of tools in the app. */
+  tools?: ToolList | undefined;
+  /** Optional. List of guardrails in the app. */
+  guardrails?: GuardrailList | undefined;
+  /** Optional. List of toolsets in the app. */
+  toolsets?: ToolsetList | undefined;
+  /** Optional. List of examples in the app. */
+  examples?: ExampleList | undefined;
+  /** Optional. The basic settings for the app. */
+  app?: App | undefined;
 }
 /** In Customer Engagement Suite (CES), an app version is a snapshot of the app at a specific point in time. It is immutable and cannot be modified once created. */
 export interface AppVersion {
-  /** Optional. The description of the app version. */
-  description?: string | undefined;
-  /** Identifier. The unique identifier of the app version. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
-  name?: string | undefined;
   /** Output only. Timestamp when the app version was created. */
   createTime?: string | undefined;
-  /** Output only. The snapshot of the app when the version is created. */
-  snapshot?: AppSnapshot | undefined;
-  /** Optional. The display name of the app version. */
-  displayName?: string | undefined;
   /** Output only. Email of the user who created the app version. */
   creator?: string | undefined;
   /** Output only. Timestamp when the app version was last updated. */
   updateTime?: string | undefined;
+  /** Output only. The snapshot of the app when the version is created. */
+  snapshot?: AppSnapshot | undefined;
+  /** Optional. The display name of the app version. */
+  displayName?: string | undefined;
   /** Output only. Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. */
   etag?: string | undefined;
+  /** Optional. The description of the app version. */
+  description?: string | undefined;
+  /** Identifier. The unique identifier of the app version. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsAppsVersionsRequest extends AppVersion {
   /** Optional. The ID to use for the app version, which will become the final component of the app version's resource name. If not provided, a unique ID will be automatically assigned for the app version. */
@@ -3247,12 +3247,12 @@ export interface DeleteProjectsLocationsAppsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsAgentsRequest {
-  /** Optional. The current etag of the agent. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the agent, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
-  /** Optional. Indicates whether to forcefully delete the agent, even if it is still referenced by other app/agents/examples. * If `force = false`, the deletion fails if other agents/examples reference it. * If `force = true`, delete the agent and remove it from all referencing apps/agents/examples. */
-  force?: boolean | undefined;
   /** Required. The resource name of the agent to delete. */
   name: string;
+  /** Optional. Indicates whether to forcefully delete the agent, even if it is still referenced by other app/agents/examples. * If `force = false`, the deletion fails if other agents/examples reference it. * If `force = true`, delete the agent and remove it from all referencing apps/agents/examples. */
+  force?: boolean | undefined;
+  /** Optional. The current etag of the agent. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the agent, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsAssistantSessionsRequest {
   /** Required. The name of the assistant session to delete. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}` */
@@ -3293,12 +3293,12 @@ export interface DeleteProjectsLocationsAppsEvaluationRunsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsAppsEvaluationsRequest {
-  /** Optional. The current etag of the evaluation. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the evaluation, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the evaluation, even if it is still referenced by evaluation datasets. * If `force = false`, the deletion will fail if any datasets still reference the evaluation. * If `force = true`, all existing references from datasets will be removed and the evaluation will be deleted. */
   force?: boolean | undefined;
   /** Required. The resource name of the evaluation to delete. */
   name: string;
+  /** Optional. The current etag of the evaluation. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the evaluation, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsEvaluationsResultsRequest {
   /** Required. The resource name of the evaluation result to delete. */
@@ -3313,10 +3313,10 @@ export interface DeleteProjectsLocationsAppsExamplesRequest {
 export interface DeleteProjectsLocationsAppsGuardrailsRequest {
   /** Required. The resource name of the guardrail to delete. */
   name: string;
-  /** Optional. The current etag of the guardrail. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the guardrail, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the guardrail, even if it is still referenced by app/agents. * If `force = false`, the deletion fails if any apps/agents still reference the guardrail. * If `force = true`, all existing references from apps/agents will be removed and the guardrail will be deleted. */
   force?: boolean | undefined;
+  /** Optional. The current etag of the guardrail. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the guardrail, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsScheduledEvaluationRunsRequest {
   /** Required. The resource name of the scheduled evaluation run to delete. */
@@ -3325,18 +3325,18 @@ export interface DeleteProjectsLocationsAppsScheduledEvaluationRunsRequest {
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAppsToolsRequest {
-  /** Optional. The current etag of the tool. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the tool, deletion will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Optional. Indicates whether to forcefully delete the tool, even if it is still referenced by agents/examples. * If `force = false`, the deletion will fail if any agents still reference the tool. * If `force = true`, all existing references from agents will be removed and the tool will be deleted. */
   force?: boolean | undefined;
+  /** Optional. The current etag of the tool. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the tool, deletion will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
   /** Required. The resource name of the tool to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsAppsToolsetsRequest {
-  /** Required. The resource name of the toolset to delete. */
-  name: string;
   /** Optional. Indicates whether to forcefully delete the toolset, even if it is still referenced by app/agents. * If `force = false`, the deletion fails if any agents still reference the toolset. * If `force = true`, all existing references from agents will be removed and the toolset will be deleted. */
   force?: boolean | undefined;
+  /** Required. The resource name of the toolset to delete. */
+  name: string;
   /** Optional. The current etag of the toolset. If an etag is not provided, the deletion will overwrite any concurrent changes. If an etag is provided and does not match the current etag of the toolset, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
 }
@@ -3350,45 +3350,45 @@ export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
   name: string;
 }
-/** A mocked tool call. Expresses the target tool + a pattern to match against that tool's args / inputs. If the pattern matches, then the mock response will be returned. */
-export interface MockedToolCall {
-  /** Optional. The toolset to mock. */
-  toolset?: ToolsetTool | undefined;
-  /** Optional. Deprecated. Use tool_identifier instead. */
-  tool?: string | undefined;
-  /** Required. A pattern to match against the args / inputs of all dispatched tool calls. If the tool call inputs match this pattern, then mock output will be returned. */
-  expectedArgsPattern?: DocumentMap | undefined;
-  /** Optional. The name of the tool to mock. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  toolId?: string | undefined;
-  /** Optional. The mock response / output to return if the tool call args / inputs match the pattern. */
-  mockResponse?: DocumentMap | undefined;
-}
-export type MockedToolCallList = Array<MockedToolCall>;
 export type MockConfigUnmatchedToolCallBehaviorEnum =
   | "UNMATCHED_TOOL_CALL_BEHAVIOR_UNSPECIFIED"
   | "FAIL"
   | "PASS_THROUGH";
+/** A mocked tool call. Expresses the target tool + a pattern to match against that tool's args / inputs. If the pattern matches, then the mock response will be returned. */
+export interface MockedToolCall {
+  /** Required. A pattern to match against the args / inputs of all dispatched tool calls. If the tool call inputs match this pattern, then mock output will be returned. */
+  expectedArgsPattern?: DocumentMap | undefined;
+  /** Optional. The toolset to mock. */
+  toolset?: ToolsetTool | undefined;
+  /** Optional. The mock response / output to return if the tool call args / inputs match the pattern. */
+  mockResponse?: DocumentMap | undefined;
+  /** Optional. Deprecated. Use tool_identifier instead. */
+  tool?: string | undefined;
+  /** Optional. The name of the tool to mock. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  toolId?: string | undefined;
+}
+export type MockedToolCallList = Array<MockedToolCall>;
 /** Mock tool calls configuration for the session. */
 export interface MockConfig {
-  /** Optional. All tool calls to mock for the duration of the session. */
-  mockedToolCalls?: MockedToolCallList | undefined;
   /** Required. Beavhior for tool calls that don't match any args patterns in mocked_tool_calls. */
   unmatchedToolCallBehavior?: MockConfigUnmatchedToolCallBehaviorEnum | (string & {}) | undefined;
+  /** Optional. All tool calls to mock for the duration of the session. */
+  mockedToolCalls?: MockedToolCallList | undefined;
 }
 /** Request message for ToolService.ExecuteTool. */
 export interface ExecuteToolRequest {
-  /** Optional. The variables that are available for the tool execution. */
-  variables?: DocumentMap | undefined;
-  /** Optional. The toolset tool to execute. Only one tool should match the predicate from the toolset. Otherwise, an error will be returned. */
-  toolsetTool?: ToolsetTool | undefined;
-  /** Optional. The name of the tool to execute. Format: projects/{project}/locations/{location}/apps/{app}/tools/{tool} */
-  tool?: string | undefined;
   /** Optional. Mock configuration for the tool execution. If this field is set, tools that call other tools will be mocked based on the provided patterns and responses. */
   mockConfig?: MockConfig | undefined;
-  /** Optional. The [ToolCallContext](https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. */
-  context?: DocumentMap | undefined;
+  /** Optional. The toolset tool to execute. Only one tool should match the predicate from the toolset. Otherwise, an error will be returned. */
+  toolsetTool?: ToolsetTool | undefined;
+  /** Optional. The variables that are available for the tool execution. */
+  variables?: DocumentMap | undefined;
+  /** Optional. The name of the tool to execute. Format: projects/{project}/locations/{location}/apps/{app}/tools/{tool} */
+  tool?: string | undefined;
   /** Optional. The input parameters and values for the tool in JSON object format. */
   args?: DocumentMap | undefined;
+  /** Optional. The [ToolCallContext](https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. */
+  context?: DocumentMap | undefined;
 }
 export interface ExecuteToolProjectsLocationsAppsRequest extends ExecuteToolRequest {
   /** Required. The resource name of the app which the tool/toolset belongs to. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -3415,20 +3415,20 @@ export interface CitationsCitedChunk {
   text?: string | undefined;
   /** Title of the cited document. */
   title?: string | undefined;
-  /** URI used for citation. */
-  uri?: string | undefined;
   /** Whether this citation requires attribution to be shown to the end users. */
   requiresAttribution?: boolean | undefined;
+  /** URI used for citation. */
+  uri?: string | undefined;
 }
 export type CitationsCitedChunkList = Array<CitationsCitedChunk>;
 /** An inline citation in the response text. */
 export interface CitationsInlineCitation {
   /** The ending index (in bytes) of the text segment in the agent response. */
   endIndex?: number | undefined;
-  /** The starting index (in bytes) of the text segment in the agent response. */
-  startIndex?: number | undefined;
   /** The indices of the cited chunks that back this text segment. Indices refer to the elements in `cited_chunks`. */
   citedChunkIndices?: IntegerList | undefined;
+  /** The starting index (in bytes) of the text segment in the agent response. */
+  startIndex?: number | undefined;
 }
 export type CitationsInlineCitationList = Array<CitationsInlineCitation>;
 /** Citations associated with the agent response. */
@@ -3440,28 +3440,28 @@ export interface Citations {
 }
 /** Response message for ToolService.ExecuteTool. */
 export interface ExecuteToolResponse {
-  /** The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  tool?: string | undefined;
   /** The variable values at the end of the tool execution. */
   variables?: DocumentMap | undefined;
-  /** The tool execution result in JSON object format. Use "output" key to specify tool response and "error" key to specify error details (if any). If "output" and "error" keys are not specified, then whole "response" is treated as tool execution result. */
-  response?: DocumentMap | undefined;
   /** The suggestions returned from Google Search as a result of invoking the Google Search Tool during the tool execution. */
   googleSearchSuggestions?: GoogleSearchSuggestions | undefined;
-  /** The toolset tool that got executed. */
-  toolsetTool?: ToolsetTool | undefined;
+  /** The tool execution result in JSON object format. Use "output" key to specify tool response and "error" key to specify error details (if any). If "output" and "error" keys are not specified, then whole "response" is treated as tool execution result. */
+  response?: DocumentMap | undefined;
   /** Citations that provide the source information for the tool's execution. */
   citations?: Citations | undefined;
+  /** The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  tool?: string | undefined;
+  /** The toolset tool that got executed. */
+  toolsetTool?: ToolsetTool | undefined;
 }
 export type ExportAppRequestExportFormatEnum = "EXPORT_FORMAT_UNSPECIFIED" | "JSON" | "YAML";
 /** Request message for AgentService.ExportApp. */
 export interface ExportAppRequest {
-  /** Optional. The resource name of the app version to export. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}`. */
-  appVersion?: string | undefined;
-  /** Optional. The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs:///`. The exported app archive will be written directly to the specified Cloud Storage object. */
-  gcsUri?: string | undefined;
   /** Required. The format to export the app in. */
   exportFormat?: ExportAppRequestExportFormatEnum | (string & {}) | undefined;
+  /** Optional. The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs:///`. The exported app archive will be written directly to the specified Cloud Storage object. */
+  gcsUri?: string | undefined;
+  /** Optional. The resource name of the app version to export. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}`. */
+  appVersion?: string | undefined;
 }
 export interface ExportAppProjectsLocationsAppsRequest extends ExportAppRequest {
   /** Required. The resource name of the app to export. */
@@ -3470,10 +3470,10 @@ export interface ExportAppProjectsLocationsAppsRequest extends ExportAppRequest 
 export type ExportOptionsExportFormatEnum = "EXPORT_FORMAT_UNSPECIFIED" | "JSON" | "YAML";
 /** Options for exporting CES evaluation resources. */
 export interface ExportOptions {
-  /** Optional. The format to export the evaluation results in. Defaults to JSON if not specified. */
-  exportFormat?: ExportOptionsExportFormatEnum | (string & {}) | undefined;
   /** Optional. The Google Cloud Storage URI to write the exported Evaluation Results to. */
   gcsUri?: string | undefined;
+  /** Optional. The format to export the evaluation results in. Defaults to JSON if not specified. */
+  exportFormat?: ExportOptionsExportFormatEnum | (string & {}) | undefined;
 }
 /** Request message for EvaluationService.ExportEvaluationRuns. */
 export interface ExportEvaluationRunsRequest {
@@ -3490,12 +3490,12 @@ export interface ExportProjectsLocationsAppsEvaluationRunsRequest extends Export
 export interface ExportEvaluationsRequest {
   /** Optional. Includes evaluations in the export. At least one of include_evaluation_results or include_evaluations must be set. */
   includeEvaluations?: boolean | undefined;
-  /** Optional. The export options for the evaluations. */
-  exportOptions?: ExportOptions | undefined;
-  /** Optional. Includes evaluation results in the export. At least one of include_evaluation_results or include_evaluations must be set. */
-  includeEvaluationResults?: boolean | undefined;
   /** Required. The resource names of the evaluations to export. */
   names?: StringList | undefined;
+  /** Optional. Includes evaluation results in the export. At least one of include_evaluation_results or include_evaluations must be set. */
+  includeEvaluationResults?: boolean | undefined;
+  /** Optional. The export options for the evaluations. */
+  exportOptions?: ExportOptions | undefined;
 }
 export interface ExportProjectsLocationsAppsEvaluationsRequest extends ExportEvaluationsRequest {
   /** Required. The resource name of the app to export evaluations from. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -3503,10 +3503,10 @@ export interface ExportProjectsLocationsAppsEvaluationsRequest extends ExportEva
 }
 /** Request message for EvaluationService.ExportEvaluationResults. */
 export interface ExportEvaluationResultsRequest {
-  /** Required. The resource names of the evaluation results to export. */
-  names?: StringList | undefined;
   /** Optional. The export options for the evaluation results. */
   exportOptions?: ExportOptions | undefined;
+  /** Required. The resource names of the evaluation results to export. */
+  names?: StringList | undefined;
 }
 export interface ExportProjectsLocationsAppsEvaluationsResultsRequest extends ExportEvaluationResultsRequest {
   /** Required. The resource name of the evaluation to export evaluation results from. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
@@ -3516,30 +3516,30 @@ export interface ExportProjectsLocationsAppsEvaluationsResultsRequest extends Ex
 export type GenerateAppResourceRequestEvaluationPersonasGenerationConfig = CancelOperationRequest;
 /** The issue identified. */
 export interface QualityReportIssue {
-  /** Optional. Proposed solution to fix the issue by modifying instructions or tools. */
-  proposedSolution?: string | undefined;
-  /** Optional. Description of the issue found. */
-  description?: string | undefined;
   /** Optional. How many times this issue occurred. */
   occurrenceCount?: number | undefined;
+  /** Optional. Description of the issue found. */
+  description?: string | undefined;
+  /** Optional. Proposed solution to fix the issue by modifying instructions or tools. */
+  proposedSolution?: string | undefined;
 }
 export type QualityReportIssueList = Array<QualityReportIssue>;
 /** Issues identified for a single agent. */
 export interface QualityReportAgentIssues {
-  /** Optional. The name of the agent to which the issues are related. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  agent?: string | undefined;
   /** Optional. List of issues found for this agent. */
   issues?: QualityReportIssueList | undefined;
+  /** Optional. The name of the agent to which the issues are related. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  agent?: string | undefined;
 }
 export type QualityReportAgentIssuesList = Array<QualityReportAgentIssues>;
 /** The report describing any identified quality issues in the app. */
 export interface QualityReport {
+  /** Optional. General issues not specific to any agent. */
+  generalIssues?: QualityReportIssueList | undefined;
   /** Optional. The issues grouped by agent. */
   issues?: QualityReportAgentIssuesList | undefined;
   /** Optional. A list of evaluation runs used to generate the quality report. Format: `projects/{project}/locations/{location}/evaluationRuns/{evaluationRun}`. */
   evaluationRuns?: StringList | undefined;
-  /** Optional. General issues not specific to any agent. */
-  generalIssues?: QualityReportIssueList | undefined;
 }
 /** The configuration to be used for hill climbing fixes. */
 export interface GenerateAppResourceRequestHillClimbingFixConfig {
@@ -3552,20 +3552,6 @@ export interface GenerateAppResourceRequestAppVersionContext {
   appVersion?: string | undefined;
   /** The resource name of the target agent to be used by the LLM assistant. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
   agentResourceName?: string | undefined;
-}
-export type GenerateAppResourceRequestQualityReportGenerationConfigAlgorithmEnum =
-  | "LOSS_ATTRIBUTION_ALGORITHM_UNSPECIFIED"
-  | "APP_CENTRIC"
-  | "AGENT_CENTRIC";
-/** The configuration to be used for quality report generation. */
-export interface GenerateAppResourceRequestQualityReportGenerationConfig {
-  /** Optional. The loss attribution algorithm to use. */
-  algorithm?:
-    | GenerateAppResourceRequestQualityReportGenerationConfigAlgorithmEnum
-    | (string & {})
-    | undefined;
-  /** Required. The evaluation run used to inform quality report analysis. */
-  evaluationRun?: string | undefined;
 }
 /** File provided as raw bytes. */
 export interface FileContextFileBytes {
@@ -3584,27 +3570,27 @@ export interface FileContext {
 export type FileContextList = Array<FileContext>;
 /** The configuration to be used to generate the app. */
 export interface GenerateAppResourceRequestAppGenerationConfig {
-  /** Optional. The Cloud Storage location to store the generated question answer data to be used by the Datastore tool. This data is generated only when using conversation data as an input source. The location must be in the same project as the app. Format: `gs://...`. */
-  gcsLocation?: string | undefined;
-  /** Optional. The insights dataset to be used to fetch conversation data for generating the agents & tools. Format: `projects/{project}/locations/{location}/datasets/{dataset}`. */
-  datasetId?: string | undefined;
-  /** Optional. Whether to generate the evaluations for the app. If true, the provided context will be used to generate the evaluations data. */
-  generateEvaluations?: boolean | undefined;
   /** Optional. The files to be used as context. */
   fileContexts?: FileContextList | undefined;
+  /** Optional. Whether to generate the evaluations for the app. If true, the provided context will be used to generate the evaluations data. */
+  generateEvaluations?: boolean | undefined;
+  /** Optional. The Cloud Storage location to store the generated question answer data to be used by the Datastore tool. This data is generated only when using conversation data as an input source. The location must be in the same project as the app. Format: `gs://...`. */
+  gcsLocation?: string | undefined;
   /** Optional. The context which describes the requirements of the agents & tools to be generated. */
   context?: string | undefined;
+  /** Optional. The insights dataset to be used to fetch conversation data for generating the agents & tools. Format: `projects/{project}/locations/{location}/datasets/{dataset}`. */
+  datasetId?: string | undefined;
 }
 /** The configuration to be used to generate an operation in the Open API schema. */
 export interface GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfigOperationGenerationConfig {
-  /** Required. A sample request to the tool in JSON format. Skip if the tool does not support request body. */
-  requestJson?: string | undefined;
-  /** Required. A sample response from the tool in JSON format. */
-  responseJson?: string | undefined;
   /** Required. The uri of the tool. This should include query and path parameters if any. */
   method?: string | undefined;
+  /** Required. A sample response from the tool in JSON format. */
+  responseJson?: string | undefined;
   /** Required. The path of the tool to be appended to the base uri. This should include query and path parameters if any. */
   path?: string | undefined;
+  /** Required. A sample request to the tool in JSON format. Skip if the tool does not support request body. */
+  requestJson?: string | undefined;
 }
 export type GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfigOperationGenerationConfigList =
   Array<GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfigOperationGenerationConfig>;
@@ -3619,25 +3605,39 @@ export interface GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGen
 }
 /** The configuration to be used to generate a tool. */
 export interface GenerateAppResourceRequestToolGenerationConfig {
-  /** Optional. The files to be used as context. */
-  fileContexts?: FileContextList | undefined;
-  /** Optional. The context which describes the tool to be generated. This can be empty if the tool request & response are provided. */
-  context?: string | undefined;
   /** Optional. The configuration to be used to generate an Open API schema. */
   openApiToolsetGenerationConfig?:
     | GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfig
     | undefined;
+  /** Optional. The files to be used as context. */
+  fileContexts?: FileContextList | undefined;
+  /** Optional. The context which describes the tool to be generated. This can be empty if the tool request & response are provided. */
+  context?: string | undefined;
+}
+export type GenerateAppResourceRequestQualityReportGenerationConfigAlgorithmEnum =
+  | "LOSS_ATTRIBUTION_ALGORITHM_UNSPECIFIED"
+  | "APP_CENTRIC"
+  | "AGENT_CENTRIC";
+/** The configuration to be used for quality report generation. */
+export interface GenerateAppResourceRequestQualityReportGenerationConfig {
+  /** Required. The evaluation run used to inform quality report analysis. */
+  evaluationRun?: string | undefined;
+  /** Optional. The loss attribution algorithm to use. */
+  algorithm?:
+    | GenerateAppResourceRequestQualityReportGenerationConfigAlgorithmEnum
+    | (string & {})
+    | undefined;
 }
 /** The instructions to be used to refine a part of the resource. The part of the resource can be specified with a start index, end index and a field mask. For example, if you want to refine a part of the agent instructions you can specify the index of the first character of the instructions, the index of the last character of the instructions and the field mask as "instructions". */
 export interface GenerateAppResourceRequestRefineInstructions {
+  /** Required. The field of the resource being refined. Only one field is allowed per RefineInstructions. If refining agent instructions, the field mask should be "instructions". */
+  fieldMask?: string | undefined;
   /** Required. The last character (inclusive) of the text to refine. */
   endIndex?: string | undefined;
   /** Required. The first character (inclusive) of the text to refine. */
   startIndex?: string | undefined;
   /** Required. The instructions to refine the resource. */
   instructions?: string | undefined;
-  /** Required. The field of the resource being refined. Only one field is allowed per RefineInstructions. If refining agent instructions, the field mask should be "instructions". */
-  fieldMask?: string | undefined;
 }
 export type GenerateAppResourceRequestRefineInstructionsList =
   Array<GenerateAppResourceRequestRefineInstructions>;
@@ -3650,24 +3650,24 @@ export interface GenerateAppResourceRequestEvaluationGenerationConfig {
 export interface GenerateAppResourceRequest {
   /** Optional. The configuration to be used to generate the evaluation personas. */
   evaluationPersonasGenerationConfig?: CancelOperationRequest | undefined;
+  /** The agent resource to be used by the LLM assistant, can be empty for generating a new agent. */
+  agent?: Agent | undefined;
   /** Optional. The configuration to be used for hill climbing fixes. */
   hillClimbingFixConfig?: GenerateAppResourceRequestHillClimbingFixConfig | undefined;
+  /** The toolset resource to be used by the LLM assistant, can be empty for generating a new toolset. */
+  toolset?: Toolset | undefined;
   /** The app version context specifying the base snapshot and target agent. */
   appVersionContext?: GenerateAppResourceRequestAppVersionContext | undefined;
+  /** Optional. The configuration to be used to generate the agents and tools. */
+  appGenerationConfig?: GenerateAppResourceRequestAppGenerationConfig | undefined;
+  /** The tool resource to be used by the LLM assistant, can be empty for generating a new tool. */
+  tool?: Tool | undefined;
+  /** Optional. The configuration to be used to generate the tool. */
+  toolGenerationConfig?: GenerateAppResourceRequestToolGenerationConfig | undefined;
   /** Optional. The configuration to be used for quality report generation. */
   qualityReportGenerationConfig?:
     | GenerateAppResourceRequestQualityReportGenerationConfig
     | undefined;
-  /** Optional. The configuration to be used to generate the agents and tools. */
-  appGenerationConfig?: GenerateAppResourceRequestAppGenerationConfig | undefined;
-  /** The toolset resource to be used by the LLM assistant, can be empty for generating a new toolset. */
-  toolset?: Toolset | undefined;
-  /** Optional. The configuration to be used to generate the tool. */
-  toolGenerationConfig?: GenerateAppResourceRequestToolGenerationConfig | undefined;
-  /** The tool resource to be used by the LLM assistant, can be empty for generating a new tool. */
-  tool?: Tool | undefined;
-  /** The agent resource to be used by the LLM assistant, can be empty for generating a new agent. */
-  agent?: Agent | undefined;
   /** Optional. List of refine instructions to be used to refine the resource. */
   refineInstructions?: GenerateAppResourceRequestRefineInstructionsList | undefined;
   /** Optional. The configuration to be used to generate the evaluations. */
@@ -3679,10 +3679,10 @@ export interface GenerateAppResourceProjectsLocationsAppsRequest extends Generat
 }
 /** Request message for WidgetService.GenerateChatToken. */
 export interface GenerateChatTokenRequest {
-  /** Optional. Indicates if live handoff is enabled for the session. */
-  liveHandoffEnabled?: boolean | undefined;
   /** Required. The deployment of the app to use for the session. Format: projects/{project}/locations/{location}/apps/{app}/deployments/{deployment} */
   deployment?: string | undefined;
+  /** Optional. Indicates if live handoff is enabled for the session. */
+  liveHandoffEnabled?: boolean | undefined;
   /** Optional. The reCAPTCHA token generated by the client-side chat widget. */
   recaptchaToken?: string | Redacted.Redacted<string> | undefined;
 }
@@ -3727,11 +3727,12 @@ export interface GenerateOnboardingSuggestionsProjectsLocationsAppsRequest exten
   /** Required. The app whose zero state is being rendered. Format: `projects/{project}/locations/{location}/apps/{app}` */
   name: string;
 }
-export type GenerateOnboardingSuggestionsResponseUserProfileEnum =
-  | "USER_PROFILE_UNSPECIFIED"
-  | "NEW"
-  | "EXPLORING"
-  | "RETURNING";
+/** Parameters for the load_session action. */
+export interface AssistantSuggestionLoadSession {
+  /** Identifier of the assistant session to open (the final segment of the AssistantSession resource name). */
+  assistantSessionId?: string | undefined;
+}
+export type AssistantSuggestionSourceEnum = "SOURCE_UNSPECIFIED" | "RULE" | "LLM_RANKED";
 export type AssistantSuggestionIconEnum =
   | "ICON_UNSPECIFIED"
   | "RESUME"
@@ -3740,59 +3741,46 @@ export type AssistantSuggestionIconEnum =
   | "DEPLOY"
   | "EXPLORE"
   | "FIX";
-/** Parameters for the load_session action. */
-export interface AssistantSuggestionLoadSession {
-  /** Identifier of the assistant session to open (the final segment of the AssistantSession resource name). */
-  assistantSessionId?: string | undefined;
-}
-export type AssistantSuggestionSourceEnum = "SOURCE_UNSPECIFIED" | "RULE" | "LLM_RANKED";
 /** A single personalized onboarding suggestion chip for Arc's zero state. */
 export interface AssistantSuggestion {
-  /** Rule-table candidate type in kebab-case (e.g. "resume-pending-review"), for metrics. */
-  candidateType?: string | undefined;
   /** Optional short explanation of why this suggestion is shown (tooltip / rationale popover). */
   rationale?: string | undefined;
-  /** Prefill the composer with this text; the user reviews and sends. */
-  seedPrompt?: string | undefined;
-  /** Icon hint for the chip. */
-  icon?: AssistantSuggestionIconEnum | undefined;
   /** Open an existing assistant session. */
   loadSession?: AssistantSuggestionLoadSession | undefined;
-  /** Prefill the composer with this text and submit immediately. Only used for quick-reply chips inside an active onboarding conversation. */
-  sendMessage?: string | undefined;
-  /** Stable identifier for this suggestion, round-tripped by clients in interaction logging. */
-  suggestionId?: string | undefined;
-  /** Chip label shown to the user (at most 60 characters). */
-  label?: string | undefined;
+  /** Rule-table candidate type in kebab-case (e.g. "resume-pending-review"), for metrics. */
+  candidateType?: string | undefined;
   /** How this suggestion was produced. */
   source?: AssistantSuggestionSourceEnum | undefined;
+  /** Stable identifier for this suggestion, round-tripped by clients in interaction logging. */
+  suggestionId?: string | undefined;
+  /** Prefill the composer with this text and submit immediately. Only used for quick-reply chips inside an active onboarding conversation. */
+  sendMessage?: string | undefined;
+  /** Icon hint for the chip. */
+  icon?: AssistantSuggestionIconEnum | undefined;
+  /** Prefill the composer with this text; the user reviews and sends. */
+  seedPrompt?: string | undefined;
+  /** Chip label shown to the user (at most 60 characters). */
+  label?: string | undefined;
 }
 export type AssistantSuggestionList = Array<AssistantSuggestion>;
+export type GenerateOnboardingSuggestionsResponseUserProfileEnum =
+  | "USER_PROFILE_UNSPECIFIED"
+  | "NEW"
+  | "EXPLORING"
+  | "RETURNING";
 /** Response message for SessionService.GenerateOnboardingSuggestions. */
 export interface GenerateOnboardingSuggestionsResponse {
-  /** Opaque token capturing the onboarding snapshot used to generate these suggestions. Clients echo it on the first StreamChatAiAssistantRequest so the server can reuse the snapshot. */
-  contextToken?: string | undefined;
-  /** Classification of the requesting user's history. */
-  userProfile?: GenerateOnboardingSuggestionsResponseUserProfileEnum | undefined;
   /** Personalized suggestions, ranked most relevant first. */
   suggestions?: AssistantSuggestionList | undefined;
+  /** Classification of the requesting user's history. */
+  userProfile?: GenerateOnboardingSuggestionsResponseUserProfileEnum | undefined;
+  /** Opaque token capturing the onboarding snapshot used to generate these suggestions. Clients echo it on the first StreamChatAiAssistantRequest so the server can reuse the snapshot. */
+  contextToken?: string | undefined;
 }
 export interface GetExtendedAgentCardProjectsLocationsAppsRequest {
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
-/** Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms. */
-export interface LfA2aV1AgentInterface {
-  /** Required. The URL where this interface is available. Must be a valid absolute HTTPS URL in production. Example: "https://api.example.com/a2a/v1", "https://grpc.example.com/a2a" */
-  url?: string | undefined;
-  /** Required. The protocol binding supported at this URL. This is an open form string, to be easily extended for other protocol bindings. The core ones officially supported are `JSONRPC`, `GRPC` and `HTTP+JSON`. */
-  protocolBinding?: string | undefined;
-  /** Required. The version of the A2A protocol this interface exposes. Use the latest supported minor version per major version. Examples: "0.3", "1.0" */
-  protocolVersion?: string | undefined;
-  /** Optional. An opaque string used for routing requests to a specific agent or tenant when multiple agents are served behind a single A2A endpoint. When set, clients MUST include this value in the `tenant` field of all request messages sent to this interface. The server is responsible for interpreting the value and routing requests accordingly; the protocol does not define its format or semantics. */
-  tenant?: string | undefined;
-}
-export type LfA2aV1AgentInterfaceList = Array<LfA2aV1AgentInterface>;
 /** protolint:disable REPEATED_FIELD_NAMES_PLURALIZED A list of strings. */
 export interface LfA2aV1StringList {
   /** The individual string values. */
@@ -3805,82 +3793,99 @@ export interface LfA2aV1SecurityRequirement {
   schemes?: LfA2aV1StringListMap | undefined;
 }
 export type LfA2aV1SecurityRequirementList = Array<LfA2aV1SecurityRequirement>;
-/** AgentCardSignature represents a JWS signature of an AgentCard. This follows the JSON format of an RFC 7515 JSON Web Signature (JWS). */
-export interface LfA2aV1AgentCardSignature {
-  /** The unprotected JWS header values. */
-  header?: DocumentMap | undefined;
-  /** Required. Required. The protected JWS header for the signature. This is always a base64url-encoded JSON object. */
-  protected?: string | undefined;
-  /** Required. The computed signature, base64url-encoded. */
-  signature?: string | undefined;
+/** Represents the service provider of an agent. */
+export interface LfA2aV1AgentProvider {
+  /** Required. A URL for the agent provider's website or relevant documentation. Example: "https://ai.google.dev" */
+  url?: string | undefined;
+  /** Required. The name of the agent provider's organization. Example: "Google" */
+  organization?: string | undefined;
 }
-export type LfA2aV1AgentCardSignatureList = Array<LfA2aV1AgentCardSignature>;
+/** Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms. */
+export interface LfA2aV1AgentInterface {
+  /** Required. The protocol binding supported at this URL. This is an open form string, to be easily extended for other protocol bindings. The core ones officially supported are `JSONRPC`, `GRPC` and `HTTP+JSON`. */
+  protocolBinding?: string | undefined;
+  /** Required. The URL where this interface is available. Must be a valid absolute HTTPS URL in production. Example: "https://api.example.com/a2a/v1", "https://grpc.example.com/a2a" */
+  url?: string | undefined;
+  /** Optional. An opaque string used for routing requests to a specific agent or tenant when multiple agents are served behind a single A2A endpoint. When set, clients MUST include this value in the `tenant` field of all request messages sent to this interface. The server is responsible for interpreting the value and routing requests accordingly; the protocol does not define its format or semantics. */
+  tenant?: string | undefined;
+  /** Required. The version of the A2A protocol this interface exposes. Use the latest supported minor version per major version. Examples: "0.3", "1.0" */
+  protocolVersion?: string | undefined;
+}
+export type LfA2aV1AgentInterfaceList = Array<LfA2aV1AgentInterface>;
 /** A declaration of a protocol extension supported by an Agent. */
 export interface LfA2aV1AgentExtension {
   /** A human-readable description of how this agent uses the extension. */
   description?: string | undefined;
-  /** The unique URI identifying the extension. */
-  uri?: string | undefined;
-  /** Optional. Extension-specific configuration parameters. */
-  params?: DocumentMap | undefined;
   /** If true, the client must understand and comply with the extension's requirements. */
   required?: boolean | undefined;
+  /** Optional. Extension-specific configuration parameters. */
+  params?: DocumentMap | undefined;
+  /** The unique URI identifying the extension. */
+  uri?: string | undefined;
 }
 export type LfA2aV1AgentExtensionList = Array<LfA2aV1AgentExtension>;
 /** Defines optional capabilities supported by an agent. */
 export interface LfA2aV1AgentCapabilities {
-  /** Indicates if the agent supports sending push notifications for asynchronous task updates. */
-  pushNotifications?: boolean | undefined;
-  /** Indicates if the agent supports streaming responses. */
-  streaming?: boolean | undefined;
   /** A list of protocol extensions supported by the agent. */
   extensions?: LfA2aV1AgentExtensionList | undefined;
+  /** Indicates if the agent supports streaming responses. */
+  streaming?: boolean | undefined;
+  /** Indicates if the agent supports sending push notifications for asynchronous task updates. */
+  pushNotifications?: boolean | undefined;
   /** Indicates if the agent supports providing an extended agent card when authenticated. */
   extendedAgentCard?: boolean | undefined;
 }
+/** AgentCardSignature represents a JWS signature of an AgentCard. This follows the JSON format of an RFC 7515 JSON Web Signature (JWS). */
+export interface LfA2aV1AgentCardSignature {
+  /** Required. The computed signature, base64url-encoded. */
+  signature?: string | undefined;
+  /** Required. Required. The protected JWS header for the signature. This is always a base64url-encoded JSON object. */
+  protected?: string | undefined;
+  /** The unprotected JWS header values. */
+  header?: DocumentMap | undefined;
+}
+export type LfA2aV1AgentCardSignatureList = Array<LfA2aV1AgentCardSignature>;
 /** Represents a distinct capability or function that an agent can perform. */
 export interface LfA2aV1AgentSkill {
-  /** Security schemes necessary for this skill. */
-  securityRequirements?: LfA2aV1SecurityRequirementList | undefined;
-  /** The set of supported output media types for this skill, overriding the agent's defaults. */
-  outputModes?: StringList | undefined;
-  /** Required. A human-readable name for the skill. */
-  name?: string | undefined;
-  /** The set of supported input media types for this skill, overriding the agent's defaults. */
-  inputModes?: StringList | undefined;
   /** Required. A set of keywords describing the skill's capabilities. */
   tags?: StringList | undefined;
+  /** The set of supported input media types for this skill, overriding the agent's defaults. */
+  inputModes?: StringList | undefined;
+  /** Required. A human-readable name for the skill. */
+  name?: string | undefined;
+  /** Required. A unique identifier for the agent's skill. */
+  id?: string | undefined;
+  /** The set of supported output media types for this skill, overriding the agent's defaults. */
+  outputModes?: StringList | undefined;
   /** Example prompts or scenarios that this skill can handle. */
   examples?: StringList | undefined;
   /** Required. A detailed description of the skill. */
   description?: string | undefined;
-  /** Required. A unique identifier for the agent's skill. */
-  id?: string | undefined;
+  /** Security schemes necessary for this skill. */
+  securityRequirements?: LfA2aV1SecurityRequirementList | undefined;
 }
 export type LfA2aV1AgentSkillList = Array<LfA2aV1AgentSkill>;
+/** Defines a security scheme using HTTP authentication. */
+export interface LfA2aV1HTTPAuthSecurityScheme {
+  /** An optional description for the security scheme. */
+  description?: string | undefined;
+  /** A hint to the client to identify how the bearer token is formatted (e.g., "JWT"). Primarily for documentation purposes. */
+  bearerFormat?: string | undefined;
+  /** Required. The name of the HTTP Authentication scheme to be used in the Authorization header, as defined in RFC7235 (e.g., "Bearer"). This value should be registered in the IANA Authentication Scheme registry. */
+  scheme?: string | undefined;
+}
 /** Defines configuration details for the OAuth 2.0 Authorization Code flow. */
 export interface LfA2aV1AuthorizationCodeOAuthFlow {
-  /** Required. The authorization URL to be used for this flow. */
-  authorizationUrl?: string | undefined;
-  /** Required. The available scopes for the OAuth2 security scheme. */
-  scopes?: StringMap | undefined;
-  /** The URL to be used for obtaining refresh tokens. */
-  refreshUrl?: string | undefined;
   /** Indicates if PKCE (RFC 7636) is required for this flow. PKCE should always be used for public clients and is recommended for all clients. */
   pkceRequired?: boolean | undefined;
-  /** Required. The token URL to be used for this flow. */
-  tokenUrl?: string | undefined;
-}
-/** Defines configuration details for the OAuth 2.0 Device Code flow (RFC 8628). This flow is designed for input-constrained devices such as IoT devices, and CLI tools where the user authenticates on a separate device. */
-export interface LfA2aV1DeviceCodeOAuthFlow {
-  /** The URL to be used for obtaining refresh tokens. */
-  refreshUrl?: string | undefined;
-  /** Required. The device authorization endpoint URL. */
-  deviceAuthorizationUrl?: string | undefined;
-  /** Required. The token URL to be used for this flow. */
-  tokenUrl?: string | undefined;
   /** Required. The available scopes for the OAuth2 security scheme. */
   scopes?: StringMap | undefined;
+  /** Required. The token URL to be used for this flow. */
+  tokenUrl?: string | undefined;
+  /** Required. The authorization URL to be used for this flow. */
+  authorizationUrl?: string | undefined;
+  /** The URL to be used for obtaining refresh tokens. */
+  refreshUrl?: string | undefined;
 }
 /** Deprecated: Use Authorization Code + PKCE instead. */
 export interface LfA2aV1ImplicitOAuthFlow {
@@ -3900,25 +3905,36 @@ export interface LfA2aV1PasswordOAuthFlow {
   /** The available scopes for the OAuth2 security scheme. A map between the scope name and a short description for it. The map MAY be empty. */
   scopes?: StringMap | undefined;
 }
-/** Defines configuration details for the OAuth 2.0 Client Credentials flow. */
-export interface LfA2aV1ClientCredentialsOAuthFlow {
-  /** Required. The available scopes for the OAuth2 security scheme. */
-  scopes?: StringMap | undefined;
+/** Defines configuration details for the OAuth 2.0 Device Code flow (RFC 8628). This flow is designed for input-constrained devices such as IoT devices, and CLI tools where the user authenticates on a separate device. */
+export interface LfA2aV1DeviceCodeOAuthFlow {
+  /** Required. The device authorization endpoint URL. */
+  deviceAuthorizationUrl?: string | undefined;
   /** The URL to be used for obtaining refresh tokens. */
   refreshUrl?: string | undefined;
   /** Required. The token URL to be used for this flow. */
   tokenUrl?: string | undefined;
+  /** Required. The available scopes for the OAuth2 security scheme. */
+  scopes?: StringMap | undefined;
+}
+/** Defines configuration details for the OAuth 2.0 Client Credentials flow. */
+export interface LfA2aV1ClientCredentialsOAuthFlow {
+  /** Required. The token URL to be used for this flow. */
+  tokenUrl?: string | undefined;
+  /** Required. The available scopes for the OAuth2 security scheme. */
+  scopes?: StringMap | undefined;
+  /** The URL to be used for obtaining refresh tokens. */
+  refreshUrl?: string | undefined;
 }
 /** Defines the configuration for the supported OAuth 2.0 flows. */
 export interface LfA2aV1OAuthFlows {
   /** Configuration for the OAuth Authorization Code flow. */
   authorizationCode?: LfA2aV1AuthorizationCodeOAuthFlow | undefined;
-  /** Configuration for the OAuth Device Code flow. */
-  deviceCode?: LfA2aV1DeviceCodeOAuthFlow | undefined;
   /** Deprecated: Use Authorization Code + PKCE instead. */
   implicit?: LfA2aV1ImplicitOAuthFlow | undefined;
   /** Deprecated: Use Authorization Code + PKCE or Device Code. */
   password?: LfA2aV1PasswordOAuthFlow | undefined;
+  /** Configuration for the OAuth Device Code flow. */
+  deviceCode?: LfA2aV1DeviceCodeOAuthFlow | undefined;
   /** Configuration for the OAuth Client Credentials flow. */
   clientCredentials?: LfA2aV1ClientCredentialsOAuthFlow | undefined;
 }
@@ -3926,33 +3942,19 @@ export interface LfA2aV1OAuthFlows {
 export interface LfA2aV1OAuth2SecurityScheme {
   /** URL to the OAuth2 authorization server metadata [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414). TLS is required. */
   oauth2MetadataUrl?: string | undefined;
-  /** An optional description for the security scheme. */
-  description?: string | undefined;
   /** Required. An object containing configuration information for the supported OAuth 2.0 flows. */
   flows?: LfA2aV1OAuthFlows | undefined;
-}
-/** Defines a security scheme using HTTP authentication. */
-export interface LfA2aV1HTTPAuthSecurityScheme {
-  /** A hint to the client to identify how the bearer token is formatted (e.g., "JWT"). Primarily for documentation purposes. */
-  bearerFormat?: string | undefined;
-  /** An optional description for the security scheme. */
-  description?: string | undefined;
-  /** Required. The name of the HTTP Authentication scheme to be used in the Authorization header, as defined in RFC7235 (e.g., "Bearer"). This value should be registered in the IANA Authentication Scheme registry. */
-  scheme?: string | undefined;
-}
-/** Defines a security scheme using mTLS authentication. */
-export interface LfA2aV1MutualTlsSecurityScheme {
   /** An optional description for the security scheme. */
   description?: string | undefined;
 }
 /** Defines a security scheme using an API key. */
 export interface LfA2aV1APIKeySecurityScheme {
+  /** Required. The location of the API key. Valid values are "query", "header", or "cookie". */
+  location?: string | undefined;
   /** Required. The name of the header, query, or cookie parameter to be used. */
   name?: string | undefined;
   /** An optional description for the security scheme. */
   description?: string | undefined;
-  /** Required. The location of the API key. Valid values are "query", "header", or "cookie". */
-  location?: string | undefined;
 }
 /** Defines a security scheme using OpenID Connect. */
 export interface LfA2aV1OpenIdConnectSecurityScheme {
@@ -3961,57 +3963,55 @@ export interface LfA2aV1OpenIdConnectSecurityScheme {
   /** An optional description for the security scheme. */
   description?: string | undefined;
 }
+/** Defines a security scheme using mTLS authentication. */
+export interface LfA2aV1MutualTlsSecurityScheme {
+  /** An optional description for the security scheme. */
+  description?: string | undefined;
+}
 /** Defines a security scheme that can be used to secure an agent's endpoints. This is a discriminated union type based on the OpenAPI 3.2 Security Scheme Object. See: https://spec.openapis.org/oas/v3.2.0.html#security-scheme-object */
 export interface LfA2aV1SecurityScheme {
-  /** OAuth 2.0 authentication. */
-  oauth2SecurityScheme?: LfA2aV1OAuth2SecurityScheme | undefined;
   /** HTTP authentication (Basic, Bearer, etc.). */
   httpAuthSecurityScheme?: LfA2aV1HTTPAuthSecurityScheme | undefined;
-  /** Mutual TLS authentication. */
-  mtlsSecurityScheme?: LfA2aV1MutualTlsSecurityScheme | undefined;
+  /** OAuth 2.0 authentication. */
+  oauth2SecurityScheme?: LfA2aV1OAuth2SecurityScheme | undefined;
   /** API key-based authentication. */
   apiKeySecurityScheme?: LfA2aV1APIKeySecurityScheme | undefined;
   /** OpenID Connect authentication. */
   openIdConnectSecurityScheme?: LfA2aV1OpenIdConnectSecurityScheme | undefined;
+  /** Mutual TLS authentication. */
+  mtlsSecurityScheme?: LfA2aV1MutualTlsSecurityScheme | undefined;
 }
 export type LfA2aV1SecuritySchemeMap = { [key: string]: LfA2aV1SecurityScheme | undefined };
-/** Represents the service provider of an agent. */
-export interface LfA2aV1AgentProvider {
-  /** Required. The name of the agent provider's organization. Example: "Google" */
-  organization?: string | undefined;
-  /** Required. A URL for the agent provider's website or relevant documentation. Example: "https://ai.google.dev" */
-  url?: string | undefined;
-}
 /** A self-describing manifest for an agent. It provides essential metadata including the agent's identity, capabilities, skills, supported communication methods, and security requirements. Next ID: 20 */
 export interface LfA2aV1AgentCard {
-  /** Required. Ordered list of supported interfaces. The first entry is preferred. */
-  supportedInterfaces?: LfA2aV1AgentInterfaceList | undefined;
-  /** Required. protolint:enable REPEATED_FIELD_NAMES_PLURALIZED The set of interaction modes that the agent supports across all skills. This can be overridden per skill. Defined as media types. */
-  defaultInputModes?: StringList | undefined;
-  /** Required. The version of the agent. Example: "1.0.0" */
-  version?: string | undefined;
-  /** Required. A human readable name for the agent. Example: "Recipe Agent" */
-  name?: string | undefined;
-  /** Required. A human-readable description of the agent, assisting users and other agents in understanding its purpose. Example: "Agent that helps users with recipes and cooking." */
-  description?: string | undefined;
-  /** Optional. A URL to an icon for the agent. */
-  iconUrl?: string | undefined;
   /** Security requirements for contacting the agent. */
   securityRequirements?: LfA2aV1SecurityRequirementList | undefined;
-  /** JSON Web Signatures computed for this `AgentCard`. */
-  signatures?: LfA2aV1AgentCardSignatureList | undefined;
-  /** Required. A2A Capability set supported by the agent. */
-  capabilities?: LfA2aV1AgentCapabilities | undefined;
-  /** Required. Skills represent the abilities of an agent. It is largely a descriptive concept but represents a more focused set of behaviors that the agent is likely to succeed at. */
-  skills?: LfA2aV1AgentSkillList | undefined;
-  /** The security scheme details used for authenticating with this agent. */
-  securitySchemes?: LfA2aV1SecuritySchemeMap | undefined;
-  /** A URL providing additional documentation about the agent. */
-  documentationUrl?: string | undefined;
+  /** Required. The version of the agent. Example: "1.0.0" */
+  version?: string | undefined;
   /** The service provider of the agent. */
   provider?: LfA2aV1AgentProvider | undefined;
+  /** Optional. A URL to an icon for the agent. */
+  iconUrl?: string | undefined;
+  /** Required. Ordered list of supported interfaces. The first entry is preferred. */
+  supportedInterfaces?: LfA2aV1AgentInterfaceList | undefined;
+  /** Required. A2A Capability set supported by the agent. */
+  capabilities?: LfA2aV1AgentCapabilities | undefined;
+  /** JSON Web Signatures computed for this `AgentCard`. */
+  signatures?: LfA2aV1AgentCardSignatureList | undefined;
+  /** Required. A human readable name for the agent. Example: "Recipe Agent" */
+  name?: string | undefined;
+  /** Required. protolint:enable REPEATED_FIELD_NAMES_PLURALIZED The set of interaction modes that the agent supports across all skills. This can be overridden per skill. Defined as media types. */
+  defaultInputModes?: StringList | undefined;
+  /** A URL providing additional documentation about the agent. */
+  documentationUrl?: string | undefined;
+  /** Required. Skills represent the abilities of an agent. It is largely a descriptive concept but represents a more focused set of behaviors that the agent is likely to succeed at. */
+  skills?: LfA2aV1AgentSkillList | undefined;
+  /** Required. A human-readable description of the agent, assisting users and other agents in understanding its purpose. Example: "Agent that helps users with recipes and cooking." */
+  description?: string | undefined;
   /** Required. The media types supported as outputs from this agent. */
   defaultOutputModes?: StringList | undefined;
+  /** The security scheme details used for authenticating with this agent. */
+  securitySchemes?: LfA2aV1SecuritySchemeMap | undefined;
 }
 export interface GetExtendedAgentCardProjectsLocationsAppsDeploymentsRequest {
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
@@ -4029,14 +4029,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsAppsRequest {
   /** Required. The resource name of the app to retrieve. */
@@ -4056,28 +4056,28 @@ export interface GetProjectsLocationsAppsChangelogsRequest {
 }
 /** Changelogs represent a change made to the app or to an resource within the app. */
 export interface Changelog {
-  /** Output only. The new resource after the change. */
-  newResource?: DocumentMap | undefined;
-  /** Output only. The time when the change was made. */
-  createTime?: string | undefined;
-  /** Output only. The monotonically increasing sequence number of the changelog. */
-  sequenceNumber?: string | undefined;
+  /** Identifier. The unique identifier of the changelog. Format: `projects/{project}/locations/{location}/apps/{app}/changelogs/{changelog}` */
+  name?: string | undefined;
+  /** Output only. Display name of the change. It typically should be the display name of the resource that was changed. */
+  displayName?: string | undefined;
   /** Output only. Email address of the change author. */
   author?: string | undefined;
   /** Output only. The original resource before the change. */
   originalResource?: DocumentMap | undefined;
-  /** Output only. The type of the resource that was changed. */
-  resourceType?: string | undefined;
-  /** Output only. Display name of the change. It typically should be the display name of the resource that was changed. */
-  displayName?: string | undefined;
+  /** Output only. The monotonically increasing sequence number of the changelog. */
+  sequenceNumber?: string | undefined;
+  /** Output only. The new resource after the change. */
+  newResource?: DocumentMap | undefined;
   /** Output only. Description of the change. which typically captures the changed fields in the resource. */
   description?: string | undefined;
-  /** Output only. The action that was performed on the resource. */
-  action?: string | undefined;
+  /** Output only. The type of the resource that was changed. */
+  resourceType?: string | undefined;
   /** Output only. The resource that was changed. */
   resource?: string | undefined;
-  /** Identifier. The unique identifier of the changelog. Format: `projects/{project}/locations/{location}/apps/{app}/changelogs/{changelog}` */
-  name?: string | undefined;
+  /** Output only. The action that was performed on the resource. */
+  action?: string | undefined;
+  /** Output only. The time when the change was made. */
+  createTime?: string | undefined;
   /** Output only. The dependent resources that were changed. */
   dependentResources?: DocumentMapList | undefined;
 }
@@ -4093,6 +4093,27 @@ export interface GetProjectsLocationsAppsConversationsRequest {
   /** Optional. Indicate the source of the conversation. If not set, all source will be searched. */
   source?: GetProjectsLocationsAppsConversationsSourceEnum | (string & {}) | undefined;
 }
+export type ConversationSourceEnum =
+  | "SOURCE_UNSPECIFIED"
+  | "LIVE"
+  | "SIMULATOR"
+  | "EVAL"
+  | "AGENT_TOOL";
+export type ConversationChannelTypeEnum =
+  | "CHANNEL_TYPE_UNSPECIFIED"
+  | "TEXT"
+  | "AUDIO"
+  | "MULTIMODAL";
+/** All information about a single turn in the conversation. */
+export interface ConversationTurn {
+  /** Optional. List of messages in the conversation turn, including user input, agent responses and intermediate events during the processing. */
+  messages?: MessageList | undefined;
+  /** Optional. The root span of the action processing. */
+  rootSpan?: Span | undefined;
+  /** Optional. The intended ground-truth text from the Simulated Caller (Polysynth). Only populated when word error rate metrics are enabled. */
+  userIntendedText?: string | undefined;
+}
+export type ConversationTurnList = Array<ConversationTurn>;
 export type ConversationInputTypesItemEnum =
   | "INPUT_TYPE_UNSPECIFIED"
   | "INPUT_TYPE_TEXT"
@@ -4103,55 +4124,34 @@ export type ConversationInputTypesItemEnum =
   | "INPUT_TYPE_TOOL_RESPONSE"
   | "INPUT_TYPE_VARIABLES";
 export type ConversationInputTypesItemEnumList = Array<ConversationInputTypesItemEnum>;
-export type ConversationChannelTypeEnum =
-  | "CHANNEL_TYPE_UNSPECIFIED"
-  | "TEXT"
-  | "AUDIO"
-  | "MULTIMODAL";
-/** All information about a single turn in the conversation. */
-export interface ConversationTurn {
-  /** Optional. List of messages in the conversation turn, including user input, agent responses and intermediate events during the processing. */
-  messages?: MessageList | undefined;
-  /** Optional. The intended ground-truth text from the Simulated Caller (Polysynth). Only populated when word error rate metrics are enabled. */
-  userIntendedText?: string | undefined;
-  /** Optional. The root span of the action processing. */
-  rootSpan?: Span | undefined;
-}
-export type ConversationTurnList = Array<ConversationTurn>;
-export type ConversationSourceEnum =
-  | "SOURCE_UNSPECIFIED"
-  | "LIVE"
-  | "SIMULATOR"
-  | "EVAL"
-  | "AGENT_TOOL";
 /** A conversation represents an interaction between an end user and the CES app. */
 export interface Conversation {
-  /** Output only. The version of the app used for processing the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
-  appVersion?: string | undefined;
-  /** Output only. The agent that initially handles the conversation. If not specified, the conversation is handled by the root agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  entryAgent?: string | undefined;
-  /** Output only. The input types of the conversation. */
-  inputTypes?: ConversationInputTypesItemEnumList | undefined;
-  /** Output only. The number of turns in the conversation. */
-  turnCount?: number | undefined;
-  /** Identifier. The unique identifier of the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/conversations/{conversation}` */
-  name?: string | undefined;
-  /** Output only. Timestamp when the conversation was created. */
-  startTime?: string | undefined;
-  /** DEPRECATED. Please use input_types instead. */
-  channelType?: ConversationChannelTypeEnum | undefined;
-  /** Required. The turns in the conversation. */
-  turns?: ConversationTurnList | undefined;
-  /** Output only. Indicate the source of the conversation. */
-  source?: ConversationSourceEnum | undefined;
-  /** Output only. The deployment of the app used for processing the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
-  deployment?: string | undefined;
-  /** Output only. The language code of the conversation. */
-  languageCode?: string | undefined;
   /** Output only. Timestamp when the conversation was completed. */
   endTime?: string | undefined;
+  /** Output only. Timestamp when the conversation was created. */
+  startTime?: string | undefined;
+  /** Identifier. The unique identifier of the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/conversations/{conversation}` */
+  name?: string | undefined;
+  /** Output only. Indicate the source of the conversation. */
+  source?: ConversationSourceEnum | undefined;
+  /** Output only. The number of turns in the conversation. */
+  turnCount?: number | undefined;
+  /** DEPRECATED. Please use input_types instead. */
+  channelType?: ConversationChannelTypeEnum | undefined;
+  /** Output only. The deployment of the app used for processing the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
+  deployment?: string | undefined;
+  /** Required. The turns in the conversation. */
+  turns?: ConversationTurnList | undefined;
+  /** Output only. The input types of the conversation. */
+  inputTypes?: ConversationInputTypesItemEnumList | undefined;
+  /** Output only. The language code of the conversation. */
+  languageCode?: string | undefined;
+  /** Output only. The version of the app used for processing the conversation. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
+  appVersion?: string | undefined;
   /** Deprecated. Use turns instead. */
   messages?: MessageList | undefined;
+  /** Output only. The agent that initially handles the conversation. If not specified, the conversation is handled by the root agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  entryAgent?: string | undefined;
 }
 export interface GetProjectsLocationsAppsDeploymentsRequest {
   /** Required. The name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
@@ -4173,64 +4173,72 @@ export interface GetProjectsLocationsAppsEvaluationRunsRequest {
 export interface LatencyReportLatencyMetrics {
   /** Output only. The 99th percentile latency. */
   p99Latency?: string | undefined;
-  /** Output only. The 90th percentile latency. */
-  p90Latency?: string | undefined;
   /** Output only. The number of times the resource was called. */
   callCount?: number | undefined;
   /** Output only. The 50th percentile latency. */
   p50Latency?: string | undefined;
+  /** Output only. The 90th percentile latency. */
+  p90Latency?: string | undefined;
 }
+/** Latency metrics for a single guardrail. */
+export interface LatencyReportGuardrailLatency {
+  /** Output only. The name of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}`. */
+  guardrail?: string | undefined;
+  /** Output only. The display name of the guardrail. */
+  guardrailDisplayName?: string | undefined;
+  /** Output only. The latency metrics for the guardrail. */
+  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
+}
+export type LatencyReportGuardrailLatencyList = Array<LatencyReportGuardrailLatency>;
 /** Latency metrics for a single tool. */
 export interface LatencyReportToolLatency {
   /** Output only. The toolset tool identifier. */
   toolsetTool?: ToolsetTool | undefined;
   /** Output only. The latency metrics for the tool. */
   latencyMetrics?: LatencyReportLatencyMetrics | undefined;
-  /** Output only. The display name of the tool. */
-  toolDisplayName?: string | undefined;
   /** Output only. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`. */
   tool?: string | undefined;
+  /** Output only. The display name of the tool. */
+  toolDisplayName?: string | undefined;
 }
 export type LatencyReportToolLatencyList = Array<LatencyReportToolLatency>;
 /** Latency metrics for a single LLM call. */
 export interface LatencyReportLlmCallLatency {
-  /** Output only. The latency metrics for the LLM call. */
-  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
   /** Output only. The name of the model. */
   model?: string | undefined;
+  /** Output only. The latency metrics for the LLM call. */
+  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
 }
 export type LatencyReportLlmCallLatencyList = Array<LatencyReportLlmCallLatency>;
-/** Latency metrics for a single guardrail. */
-export interface LatencyReportGuardrailLatency {
-  /** Output only. The latency metrics for the guardrail. */
-  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
-  /** Output only. The display name of the guardrail. */
-  guardrailDisplayName?: string | undefined;
-  /** Output only. The name of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}`. */
-  guardrail?: string | undefined;
-}
-export type LatencyReportGuardrailLatencyList = Array<LatencyReportGuardrailLatency>;
 /** Latency metrics for a single callback. */
 export interface LatencyReportCallbackLatency {
-  /** Output only. The latency metrics for the callback. */
-  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
   /** Output only. The stage of the callback. */
   stage?: string | undefined;
+  /** Output only. The latency metrics for the callback. */
+  latencyMetrics?: LatencyReportLatencyMetrics | undefined;
 }
 export type LatencyReportCallbackLatencyList = Array<LatencyReportCallbackLatency>;
 /** Latency report for the evaluation run. */
 export interface LatencyReport {
+  /** Output only. Unordered list. Latency metrics for each guardrail. */
+  guardrailLatencies?: LatencyReportGuardrailLatencyList | undefined;
   /** Output only. Unordered list. Latency metrics for each tool. */
   toolLatencies?: LatencyReportToolLatencyList | undefined;
   /** Output only. Unordered list. Latency metrics for each LLM call. */
   llmCallLatencies?: LatencyReportLlmCallLatencyList | undefined;
-  /** Output only. Unordered list. Latency metrics for each guardrail. */
-  guardrailLatencies?: LatencyReportGuardrailLatencyList | undefined;
-  /** Output only. The total number of sessions considered in the latency report. */
-  sessionCount?: number | undefined;
   /** Output only. Unordered list. Latency metrics for each callback. */
   callbackLatencies?: LatencyReportCallbackLatencyList | undefined;
+  /** Output only. The total number of sessions considered in the latency report. */
+  sessionCount?: number | undefined;
 }
+export type EvaluationRunGoldenRunMethodEnum = "GOLDEN_RUN_METHOD_UNSPECIFIED" | "STABLE" | "NAIVE";
+export type EvaluationRunStateEnum =
+  | "EVALUATION_RUN_STATE_UNSPECIFIED"
+  | "QUEUED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "ERROR"
+  | "CANCELLED";
 /** Contains the summary of passed and failed result counts for a specific evaluation in an evaluation run. */
 export interface EvaluationRunEvaluationRunSummary {
   /** Output only. Number of error results for the associated Evaluation in this run. */
@@ -4243,86 +4251,78 @@ export interface EvaluationRunEvaluationRunSummary {
 export type EvaluationRunEvaluationRunSummaryMap = {
   [key: string]: EvaluationRunEvaluationRunSummary | undefined;
 };
+/** The progress of the evaluation run. */
+export interface EvaluationRunProgress {
+  /** Output only. Number of evaluation results that failed to execute. (EvaluationResult.execution_state is ERROR). */
+  errorCount?: number | undefined;
+  /** Output only. Number of evaluation results that finished successfully. (EvaluationResult.execution_state is COMPLETED). */
+  completedCount?: number | undefined;
+  /** Output only. Number of completed evaluation results with an outcome of FAIL. (EvaluationResult.execution_state is COMPLETED and EvaluationResult.evaluation_status is FAIL). */
+  failedCount?: number | undefined;
+  /** Output only. Number of completed evaluation results with an outcome of PASS. (EvaluationResult.execution_state is COMPLETED and EvaluationResult.evaluation_status is PASS). */
+  passedCount?: number | undefined;
+  /** Output only. Total number of evaluation results in this run. */
+  totalCount?: number | undefined;
+  /** Output only. Number of evaluation results that were cancelled. (EvaluationResult.execution_state is CANCELLED). */
+  cancelledCount?: number | undefined;
+}
 export type EvaluationRunEvaluationTypeEnum =
   | "EVALUATION_TYPE_UNSPECIFIED"
   | "GOLDEN"
   | "SCENARIO"
   | "MIXED";
-export type EvaluationRunStateEnum =
-  | "EVALUATION_RUN_STATE_UNSPECIFIED"
-  | "QUEUED"
-  | "RUNNING"
-  | "COMPLETED"
-  | "ERROR"
-  | "CANCELLED";
-export type EvaluationRunGoldenRunMethodEnum = "GOLDEN_RUN_METHOD_UNSPECIFIED" | "STABLE" | "NAIVE";
-/** The progress of the evaluation run. */
-export interface EvaluationRunProgress {
-  /** Output only. Number of completed evaluation results with an outcome of FAIL. (EvaluationResult.execution_state is COMPLETED and EvaluationResult.evaluation_status is FAIL). */
-  failedCount?: number | undefined;
-  /** Output only. Number of completed evaluation results with an outcome of PASS. (EvaluationResult.execution_state is COMPLETED and EvaluationResult.evaluation_status is PASS). */
-  passedCount?: number | undefined;
-  /** Output only. Number of evaluation results that were cancelled. (EvaluationResult.execution_state is CANCELLED). */
-  cancelledCount?: number | undefined;
-  /** Output only. Total number of evaluation results in this run. */
-  totalCount?: number | undefined;
-  /** Output only. Number of evaluation results that failed to execute. (EvaluationResult.execution_state is ERROR). */
-  errorCount?: number | undefined;
-  /** Output only. Number of evaluation results that finished successfully. (EvaluationResult.execution_state is COMPLETED). */
-  completedCount?: number | undefined;
-}
 /** An evaluation run represents an all the evaluation results from an evaluation execution. */
 export interface EvaluationRun {
-  /** Output only. The display name of the `app_version` that the evaluation ran against. */
-  appVersionDisplayName?: string | undefined;
-  /** Optional. Configuration for running the optimization step after the evaluation run. If not set, the optimization step will not be run. */
-  optimizationConfig?: OptimizationConfig | undefined;
-  /** Optional. User-defined display name of the evaluation run. default: " run - ". */
-  displayName?: string | undefined;
   /** Output only. Latency report for the evaluation run. */
   latencyReport?: LatencyReport | undefined;
-  /** Output only. The changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
-  changelog?: string | undefined;
-  /** Output only. The user who initiated the evaluation run. */
-  initiatedBy?: string | undefined;
-  /** Output only. Map of evaluation name to EvaluationRunSummary. */
-  evaluationRunSummaries?: EvaluationRunEvaluationRunSummaryMap | undefined;
-  /** Output only. Error information for the evaluation run. */
-  errorInfo?: EvaluationErrorInfo | undefined;
-  /** Output only. The evaluations that are part of this run. The list may contain evaluations of either type. This field is mutually exclusive with `evaluation_dataset`. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
-  evaluations?: StringList | undefined;
-  /** Output only. The type of the evaluations in this run. */
-  evaluationType?: EvaluationRunEvaluationTypeEnum | undefined;
-  /** Identifier. The unique identifier of the evaluation run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
-  name?: string | undefined;
-  /** Output only. The operation that created this evaluation run. Format: `projects/{project}/locations/{location}/operations/{operation}` */
-  operation?: string | undefined;
-  /** Output only. Deprecated: Use error_info instead. Errors encountered during execution. */
-  error?: Status | undefined;
-  /** Output only. The state of the evaluation run. */
-  state?: EvaluationRunStateEnum | undefined;
-  /** Output only. The app version to evaluate. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
-  appVersion?: string | undefined;
-  /** Output only. The evaluation results that are part of this run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}/results/{result}` */
-  evaluationResults?: StringList | undefined;
-  /** Output only. The create time of the changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
-  changelogCreateTime?: string | undefined;
-  /** Output only. The evaluation dataset that this run is associated with. This field is mutually exclusive with `evaluations`. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
-  evaluationDataset?: string | undefined;
-  /** Output only. Timestamp when the evaluation run was created. */
-  createTime?: string | undefined;
   /** Output only. The configuration to use for the run per persona. */
   personaRunConfigs?: PersonaRunConfigList | undefined;
+  /** Identifier. The unique identifier of the evaluation run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationRuns/{evaluationRun}` */
+  name?: string | undefined;
   /** Output only. The method used to run the evaluation. */
   goldenRunMethod?: EvaluationRunGoldenRunMethodEnum | undefined;
+  /** Output only. The operation that created this evaluation run. Format: `projects/{project}/locations/{location}/operations/{operation}` */
+  operation?: string | undefined;
+  /** Output only. The state of the evaluation run. */
+  state?: EvaluationRunStateEnum | undefined;
+  /** Output only. Map of evaluation name to EvaluationRunSummary. */
+  evaluationRunSummaries?: EvaluationRunEvaluationRunSummaryMap | undefined;
+  /** Output only. The changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
+  changelog?: string | undefined;
   /** Output only. The configuration used in the run. */
   config?: EvaluationConfig | undefined;
   /** Output only. The scheduled evaluation run resource name that created this evaluation run. This field is only set if the evaluation run was created by a scheduled evaluation run. Format: `projects/{project}/locations/{location}/apps/{app}/scheduledEvaluationRuns/{scheduled_evaluation_run}` */
   scheduledEvaluationRun?: string | undefined;
-  /** Output only. The progress of the evaluation run. */
-  progress?: EvaluationRunProgress | undefined;
   /** Output only. The number of times the evaluations inside the run were run. */
   runCount?: number | undefined;
+  /** Output only. The display name of the `app_version` that the evaluation ran against. */
+  appVersionDisplayName?: string | undefined;
+  /** Output only. The progress of the evaluation run. */
+  progress?: EvaluationRunProgress | undefined;
+  /** Optional. Configuration for running the optimization step after the evaluation run. If not set, the optimization step will not be run. */
+  optimizationConfig?: OptimizationConfig | undefined;
+  /** Output only. The evaluations that are part of this run. The list may contain evaluations of either type. This field is mutually exclusive with `evaluation_dataset`. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
+  evaluations?: StringList | undefined;
+  /** Output only. Error information for the evaluation run. */
+  errorInfo?: EvaluationErrorInfo | undefined;
+  /** Output only. Timestamp when the evaluation run was created. */
+  createTime?: string | undefined;
+  /** Output only. The evaluation results that are part of this run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}/results/{result}` */
+  evaluationResults?: StringList | undefined;
+  /** Output only. The evaluation dataset that this run is associated with. This field is mutually exclusive with `evaluations`. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` */
+  evaluationDataset?: string | undefined;
+  /** Output only. The create time of the changelog of the app version that the evaluation ran against. This is populated if user runs evaluation on latest/draft. */
+  changelogCreateTime?: string | undefined;
+  /** Optional. User-defined display name of the evaluation run. default: " run - ". */
+  displayName?: string | undefined;
+  /** Output only. The user who initiated the evaluation run. */
+  initiatedBy?: string | undefined;
+  /** Output only. The app version to evaluate. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
+  appVersion?: string | undefined;
+  /** Output only. Deprecated: Use error_info instead. Errors encountered during execution. */
+  error?: Status | undefined;
+  /** Output only. The type of the evaluations in this run. */
+  evaluationType?: EvaluationRunEvaluationTypeEnum | undefined;
 }
 export interface GetProjectsLocationsAppsEvaluationsRequest {
   /** Required. The resource name of the evaluation to retrieve. */
@@ -4377,16 +4377,16 @@ export interface EndpointControlPolicy {
 }
 /** Project/Location level security settings for CES. */
 export interface SecuritySettings {
-  /** Output only. Etag of the security settings. */
-  etag?: string | undefined;
-  /** Output only. Last update time of the security settings. */
-  updateTime?: string | undefined;
   /** Output only. Create time of the security settings. */
   createTime?: string | undefined;
-  /** Optional. Endpoint control related settings. */
-  endpointControlPolicy?: EndpointControlPolicy | undefined;
+  /** Output only. Last update time of the security settings. */
+  updateTime?: string | undefined;
   /** Identifier. The unique identifier of the security settings. Format: `projects/{project}/locations/{location}/securitySettings` */
   name?: string | undefined;
+  /** Output only. Etag of the security settings. */
+  etag?: string | undefined;
+  /** Optional. Endpoint control related settings. */
+  endpointControlPolicy?: EndpointControlPolicy | undefined;
 }
 /** Request message for ToolService.RetrieveToolSchema. */
 export interface RetrieveToolSchemaRequest {
@@ -4401,12 +4401,12 @@ export interface GetToolSchemaProjectsLocationsAppsRequest extends RetrieveToolS
 }
 /** Response message for ToolService.RetrieveToolSchema. */
 export interface RetrieveToolSchemaResponse {
-  /** The toolset tool that the schema is for. */
-  toolsetTool?: ToolsetTool | undefined;
-  /** The name of the tool that the schema is for. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
-  tool?: string | undefined;
   /** The schema of the tool output parameters. */
   outputSchema?: Ces_Schema | undefined;
+  /** The name of the tool that the schema is for. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` */
+  tool?: string | undefined;
+  /** The toolset tool that the schema is for. */
+  toolsetTool?: ToolsetTool | undefined;
   /** The schema of the tool input parameters. */
   inputSchema?: Ces_Schema | undefined;
 }
@@ -4442,20 +4442,20 @@ export interface ImportAppRequestImportOptions {
 }
 /** Request message for AgentService.ImportApp. */
 export interface ImportAppRequest {
-  /** Optional. Options governing the import process for the app. */
-  importOptions?: ImportAppRequestImportOptions | undefined;
-  /** Optional. The ID to use for the imported app. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the imported app will use this ID as the final component of its resource name. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. */
-  appId?: string | undefined;
   /** Optional. A Cloud Storage URI pointing to a JSON file containing the patches. */
   jsonPatchGcsUri?: string | undefined;
   /** Optional. Flag for overriding the app lock during import. If set to true, the import process will ignore the app lock. */
   ignoreAppLock?: boolean | undefined;
-  /** Optional. Patch content as a JSON string. */
-  jsonPatchContent?: string | undefined;
   /** Optional. The display name of the app to import. * If the app is created on import, and the display name is specified, the imported app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. * If the app is a reimport, this field should not be set. Providing a display name during reimport will result in an INVALID_ARGUMENT error. */
   displayName?: string | undefined;
+  /** Optional. The ID to use for the imported app. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the imported app will use this ID as the final component of its resource name. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. */
+  appId?: string | undefined;
   /** Raw bytes representing the compressed zip file with the app folder structure. */
   appContent?: string | undefined;
+  /** Optional. Options governing the import process for the app. */
+  importOptions?: ImportAppRequestImportOptions | undefined;
+  /** Optional. Patch content as a JSON string. */
+  jsonPatchContent?: string | undefined;
   /** The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs:///`. */
   gcsUri?: string | undefined;
 }
@@ -4485,10 +4485,10 @@ export interface ImportEvaluationsRequestConversationList {
 export interface ImportEvaluationsRequest {
   /** Raw bytes representing the csv file with the evaluations structure. */
   csvContent?: string | undefined;
-  /** The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs:///`. */
-  gcsUri?: string | undefined;
   /** Optional. Options governing the import process for the evaluations. */
   importOptions?: ImportEvaluationsRequestImportOptions | undefined;
+  /** The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs:///`. */
+  gcsUri?: string | undefined;
   /** The conversations to import the evaluations from. */
   conversationList?: ImportEvaluationsRequestConversationList | undefined;
 }
@@ -4497,75 +4497,75 @@ export interface ImportEvaluationsProjectsLocationsAppsRequest extends ImportEva
   parent: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsRequest {
   /** Optional. The next_page_token value returned from a previous list AgentService.ListApps call. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. Filter to be applied when listing the apps. See https://google.aip.dev/160 for more details. */
-  filter?: string | undefined;
   /** Required. The resource name of the location to list apps from. */
   parent: string;
+  /** Optional. Filter to be applied when listing the apps. See https://google.aip.dev/160 for more details. */
+  filter?: string | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type AppList = Array<App>;
 /** Response message for AgentService.ListApps. */
 export interface ListAppsResponse {
+  /** A token that can be sent as ListAppsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of apps. */
   apps?: AppList | undefined;
-  /** A token that can be sent as ListAppsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsAgentsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous list AgentService.ListAgents call. */
-  pageToken?: string | undefined;
   /** Required. The resource name of the app to list agents from. */
   parent: string;
+  /** Optional. The next_page_token value returned from a previous list AgentService.ListAgents call. */
+  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. Filter to be applied when listing the agents. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
 }
 /** Response message for AgentService.ListAgents. */
 export interface ListAgentsResponse {
-  /** The list of agents. */
-  agents?: AgentList | undefined;
   /** A token that can be sent as ListAgentsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of agents. */
+  agents?: AgentList | undefined;
 }
 export interface ListProjectsLocationsAppsAssistantSessionsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The app to list assistant sessions from. Format: `projects/{project}/locations/{location}/apps/{app}` */
   parent: string;
-  /** Optional. Filter to be applied when listing the assistant sessions. See https://google.aip.dev/160 for more details. */
-  filter?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list AssistantService.ListAssistantSessions call. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Filter to be applied when listing the assistant sessions. See https://google.aip.dev/160 for more details. */
+  filter?: string | undefined;
 }
 export type AssistantSessionList = Array<AssistantSession>;
 /** Response message for AssistantService.ListAssistantSessions. */
@@ -4576,16 +4576,16 @@ export interface ListAssistantSessionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsChangelogsRequest {
-  /** Required. The resource name of the app to list changelogs from. */
-  parent: string;
-  /** Optional. The next_page_token value returned from a previous list AgentService.ListChangelogs call. */
-  pageToken?: string | undefined;
-  /** Optional. Filter to be applied when listing the changelogs. See https://google.aip.dev/160 for more details. The filter string can be used to filter by `action`, `resource_type`, `resource_name`, `author`, and `create_time`. The `:` comparator can be used for case-insensitive partial matching on string fields, while `=` performs an exact case-sensitive match. Examples: * `action:update` (case-insensitive partial match) * `action="Create"` (case-sensitive exact match) * `resource_type:agent` * `resource_name:my-agent` * `author:me@example.com` * `create_time > "2025-01-01T00:00:00Z"` * `create_time <= "2025-01-01T00:00:00Z" AND resource_type:tool` */
-  filter?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Filter to be applied when listing the changelogs. See https://google.aip.dev/160 for more details. The filter string can be used to filter by `action`, `resource_type`, `resource_name`, `author`, and `create_time`. The `:` comparator can be used for case-insensitive partial matching on string fields, while `=` performs an exact case-sensitive match. Examples: * `action:update` (case-insensitive partial match) * `action="Create"` (case-sensitive exact match) * `resource_type:agent` * `resource_name:my-agent` * `author:me@example.com` * `create_time > "2025-01-01T00:00:00Z"` * `create_time <= "2025-01-01T00:00:00Z" AND resource_type:tool` */
+  filter?: string | undefined;
+  /** Required. The resource name of the app to list changelogs from. */
+  parent: string;
+  /** Optional. The next_page_token value returned from a previous list AgentService.ListChangelogs call. */
+  pageToken?: string | undefined;
 }
 export type ChangelogList = Array<Changelog>;
 /** Response message for AgentService.ListChangelogs. */
@@ -4595,6 +4595,12 @@ export interface ListChangelogsResponse {
   /** A token that can be sent as ListChangelogsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
+export type ListProjectsLocationsAppsConversationsSourceEnum =
+  | "SOURCE_UNSPECIFIED"
+  | "LIVE"
+  | "SIMULATOR"
+  | "EVAL"
+  | "AGENT_TOOL";
 export type ListProjectsLocationsAppsConversationsSourcesEnum =
   | "SOURCE_UNSPECIFIED"
   | "LIVE"
@@ -4604,25 +4610,19 @@ export type ListProjectsLocationsAppsConversationsSourcesEnum =
 export type ListProjectsLocationsAppsConversationsSourcesEnumList = Array<
   ListProjectsLocationsAppsConversationsSourcesEnum | (string & {})
 >;
-export type ListProjectsLocationsAppsConversationsSourceEnum =
-  | "SOURCE_UNSPECIFIED"
-  | "LIVE"
-  | "SIMULATOR"
-  | "EVAL"
-  | "AGENT_TOOL";
 export interface ListProjectsLocationsAppsConversationsRequest {
-  /** Optional. Indicate the sources of the conversations. If not set, all available sources will be applied by default. */
-  sources?: ListProjectsLocationsAppsConversationsSourcesEnumList | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. The resource name of the app to list conversations from. */
-  parent: string;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListConversations call. */
   pageToken?: string | undefined;
   /** Optional. Filter to be applied when listing the conversations. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Indicate the source of the conversation. If not set, Source.Live will be applied by default. Will be deprecated in favor of `sources` field. */
   source?: ListProjectsLocationsAppsConversationsSourceEnum | (string & {}) | undefined;
+  /** Required. The resource name of the app to list conversations from. */
+  parent: string;
+  /** Optional. Indicate the sources of the conversations. If not set, all available sources will be applied by default. */
+  sources?: ListProjectsLocationsAppsConversationsSourcesEnumList | undefined;
 }
 export type ConversationList = Array<Conversation>;
 /** Response message for AgentService.ListConversations. */
@@ -4633,14 +4633,14 @@ export interface ListConversationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsDeploymentsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Required. The parent app. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDeployments` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of deployments to return. The service may return fewer than this value. If unspecified, at most 50 deployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDeployments` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent app. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  parent: string;
+  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
 }
 export type DeploymentList = Array<Deployment>;
 /** Response message for AgentService.ListDeployments. */
@@ -4651,56 +4651,56 @@ export interface ListDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsEvaluationDatasetsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. Filter to be applied when listing the evaluation datasets. See https://google.aip.dev/160 for more details. */
-  filter?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationDatasets call. */
   pageToken?: string | undefined;
+  /** Optional. Filter to be applied when listing the evaluation datasets. See https://google.aip.dev/160 for more details. */
+  filter?: string | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Required. The resource name of the app to list evaluation datasets from. */
   parent: string;
 }
 export type EvaluationDatasetList = Array<EvaluationDataset>;
 /** Response message for EvaluationService.ListEvaluationDatasets. */
 export interface ListEvaluationDatasetsResponse {
-  /** A token that can be sent as ListEvaluationDatasetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of evaluation datasets. */
   evaluationDatasets?: EvaluationDatasetList | undefined;
+  /** A token that can be sent as ListEvaluationDatasetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsEvaluationExpectationsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. Filter to be applied when listing the evaluation expectations. See https://google.aip.dev/160 for more details. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationExpectations call. */
-  pageToken?: string | undefined;
   /** Required. The resource name of the app to list evaluation expectations from. */
   parent: string;
+  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationExpectations call. */
+  pageToken?: string | undefined;
+  /** Optional. Filter to be applied when listing the evaluation expectations. See https://google.aip.dev/160 for more details. */
+  filter?: string | undefined;
 }
 export type EvaluationExpectationList = Array<EvaluationExpectation>;
 /** Response message for EvaluationService.ListEvaluationExpectations. */
 export interface ListEvaluationExpectationsResponse {
-  /** The list of evaluation expectations. */
-  evaluationExpectations?: EvaluationExpectationList | undefined;
   /** A token that can be sent as ListEvaluationExpectationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of evaluation expectations. */
+  evaluationExpectations?: EvaluationExpectationList | undefined;
 }
 export interface ListProjectsLocationsAppsEvaluationRunsRequest {
+  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationRuns call. */
+  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationRuns call. */
-  pageToken?: string | undefined;
-  /** Optional. Filter to be applied when listing the evaluation runs. See https://google.aip.dev/160 for more details. */
-  filter?: string | undefined;
   /** Required. The resource name of the app to list evaluation runs from. */
   parent: string;
+  /** Optional. Filter to be applied when listing the evaluation runs. See https://google.aip.dev/160 for more details. */
+  filter?: string | undefined;
 }
 export type EvaluationRunList = Array<EvaluationRun>;
 /** Response message for EvaluationService.ListEvaluationRuns. */
@@ -4711,42 +4711,42 @@ export interface ListEvaluationRunsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsEvaluationsRequest {
+  /** Required. The resource name of the app to list evaluations from. */
+  parent: string;
+  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluations call. */
+  pageToken?: string | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Filter to be applied on the evaluation when listing the evaluations. See https://google.aip.dev/160 for more details. Supported fields: evaluation_datasets */
+  evaluationFilter?: string | undefined;
   /** Optional. Whether to include the last 10 evaluation results for each evaluation in the response. */
   lastTenResults?: boolean | undefined;
   /** Optional. Deprecated: Use evaluation_filter and evaluation_run_filter instead. */
   filter?: string | undefined;
-  /** Required. The resource name of the app to list evaluations from. */
-  parent: string;
   /** Optional. Filter string for fields on the associated EvaluationRun resources. See https://google.aip.dev/160 for more details. Supported fields: create_time, initiated_by, app_version_display_name */
   evaluationRunFilter?: string | undefined;
-  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. Filter to be applied on the evaluation when listing the evaluations. See https://google.aip.dev/160 for more details. Supported fields: evaluation_datasets */
-  evaluationFilter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluations call. */
-  pageToken?: string | undefined;
 }
 export type EvaluationList = Array<Evaluation>;
 /** Response message for EvaluationService.ListEvaluations. */
 export interface ListEvaluationsResponse {
-  /** A token that can be sent as ListEvaluationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of evaluations. */
   evaluations?: EvaluationList | undefined;
+  /** A token that can be sent as ListEvaluationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsEvaluationsResultsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. The resource name of the evaluation to list evaluation results from. To filter by evaluation run, use `-` as the evaluation ID and specify the evaluation run ID in the filter. For example: `projects/{project}/locations/{location}/apps/{app}/evaluations/-` */
-  parent: string;
   /** Optional. Filter to be applied when listing the evaluation results. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
   /** Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationResults call. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Required. The resource name of the evaluation to list evaluation results from. To filter by evaluation run, use `-` as the evaluation ID and specify the evaluation run ID in the filter. For example: `projects/{project}/locations/{location}/apps/{app}/evaluations/-` */
+  parent: string;
 }
 /** Response message for EvaluationService.ListEvaluationResults. */
 export interface ListEvaluationResultsResponse {
@@ -4756,35 +4756,35 @@ export interface ListEvaluationResultsResponse {
   evaluationResults?: EvaluationResultList | undefined;
 }
 export interface ListProjectsLocationsAppsExamplesRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the app to list examples from. */
   parent: string;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListExamples call. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Filter to be applied when listing the examples. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
 }
 /** Response message for AgentService.ListExamples. */
 export interface ListExamplesResponse {
-  /** The list of examples. */
-  examples?: ExampleList | undefined;
   /** A token that can be sent as ListExamplesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of examples. */
+  examples?: ExampleList | undefined;
 }
 export interface ListProjectsLocationsAppsGuardrailsRequest {
-  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Required. The resource name of the app to list guardrails from. */
-  parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. The next_page_token value returned from a previous list AgentService.ListGuardrails call. */
-  pageToken?: string | undefined;
   /** Optional. Filter to be applied when listing the guardrails. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Optional. The next_page_token value returned from a previous list AgentService.ListGuardrails call. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. The resource name of the app to list guardrails from. */
+  parent: string;
 }
 /** Response message for AgentService.ListGuardrails. */
 export interface ListGuardrailsResponse {
@@ -4794,36 +4794,36 @@ export interface ListGuardrailsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsScheduledEvaluationRunsRequest {
+  /** Optional. Filter to be applied when listing the scheduled evaluation runs. See https://google.aip.dev/160 for more details. Currently supports filtering by: * request.evaluations:evaluation_id * request.evaluation_dataset:evaluation_dataset_id */
+  filter?: string | undefined;
+  /** Optional. Field to sort by. Supported fields are: "name" (ascending), "create_time" (descending), "update_time" (descending), "next_scheduled_execution" (ascending), and "last_completed_run.create_time" (descending). If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous list EvaluationService.ListScheduledEvaluationRuns call. */
   pageToken?: string | undefined;
   /** Required. The resource name of the app to list scheduled evaluation runs from. */
   parent: string;
-  /** Optional. Filter to be applied when listing the scheduled evaluation runs. See https://google.aip.dev/160 for more details. Currently supports filtering by: * request.evaluations:evaluation_id * request.evaluation_dataset:evaluation_dataset_id */
-  filter?: string | undefined;
-  /** Optional. Field to sort by. Supported fields are: "name" (ascending), "create_time" (descending), "update_time" (descending), "next_scheduled_execution" (ascending), and "last_completed_run.create_time" (descending). If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
 }
 export type ScheduledEvaluationRunList = Array<ScheduledEvaluationRun>;
 /** Response message for EvaluationService.ListScheduledEvaluationRuns. */
 export interface ListScheduledEvaluationRunsResponse {
-  /** The list of scheduled evaluation runs. */
-  scheduledEvaluationRuns?: ScheduledEvaluationRunList | undefined;
   /** A token that can be sent as ListScheduledEvaluationRunsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of scheduled evaluation runs. */
+  scheduledEvaluationRuns?: ScheduledEvaluationRunList | undefined;
 }
 export interface ListProjectsLocationsAppsToolsRequest {
-  /** Optional. The next_page_token value returned from a previous list AgentService.ListTools call. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
   /** Optional. Filter to be applied when listing the tools. Use "include_system_tools=true" to include system tools in the response. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
   /** Required. The resource name of the app to list tools from. */
   parent: string;
+  /** Optional. The next_page_token value returned from a previous list AgentService.ListTools call. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Response message for AgentService.ListTools. */
 export interface ListToolsResponse {
@@ -4833,65 +4833,65 @@ export interface ListToolsResponse {
   tools?: ToolList | undefined;
 }
 export interface ListProjectsLocationsAppsToolsetsRequest {
-  /** Required. The resource name of the app to list toolsets from. */
-  parent: string;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. The next_page_token value returned from a previous list AgentService.ListToolsets call. */
-  pageToken?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filter to be applied when listing the toolsets. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Required. The resource name of the app to list toolsets from. */
+  parent: string;
+  /** Optional. The next_page_token value returned from a previous list AgentService.ListToolsets call. */
+  pageToken?: string | undefined;
 }
 /** Response message for AgentService.ListToolsets. */
 export interface ListToolsetsResponse {
-  /** A token that can be sent as ListToolsetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of toolsets. */
   toolsets?: ToolsetList | undefined;
+  /** A token that can be sent as ListToolsetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAppsVersionsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Filter to be applied when listing the app versions. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
   /** Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Required. The resource name of the app to list app versions from. */
-  parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous list AgentService.ListAppVersions call. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the app to list app versions from. */
+  parent: string;
 }
 export type AppVersionList = Array<AppVersion>;
 /** Response message for AgentService.ListAppVersions. */
 export interface ListAppVersionsResponse {
-  /** The list of app versions. */
-  appVersions?: AppVersionList | undefined;
   /** A token that can be sent as ListAppVersionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of app versions. */
+  appVersions?: AppVersionList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsAppsRequest extends Omit<App, "name"> {
   /** Identifier. The unique identifier of the app. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -4924,10 +4924,10 @@ export interface PatchProjectsLocationsAppsEvaluationExpectationsRequest extends
   EvaluationExpectation,
   "name"
 > {
-  /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The unique identifier of this evaluation expectation. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluation_expectation}` */
   name: string;
+  /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsEvaluationsRequest extends Omit<Evaluation, "name"> {
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
@@ -4936,16 +4936,16 @@ export interface PatchProjectsLocationsAppsEvaluationsRequest extends Omit<Evalu
   name: string;
 }
 export interface PatchProjectsLocationsAppsExamplesRequest extends Omit<Example, "name"> {
+  /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
+  updateMask?: string | undefined;
   /** Identifier. The unique identifier of the example. Format: `projects/{project}/locations/{location}/apps/{app}/examples/{example}` */
   name: string;
-  /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsGuardrailsRequest extends Omit<Guardrail, "name"> {
-  /** Identifier. The unique identifier of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
-  name: string;
   /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all fields will be updated. */
   updateMask?: string | undefined;
+  /** Identifier. The unique identifier of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` */
+  name: string;
 }
 export interface PatchProjectsLocationsAppsScheduledEvaluationRunsRequest extends Omit<
   ScheduledEvaluationRun,
@@ -4969,10 +4969,10 @@ export interface PatchProjectsLocationsAppsToolsetsRequest extends Omit<Toolset,
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAppsVersionsRequest extends Omit<AppVersion, "name"> {
-  /** Identifier. The unique identifier of the app version. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
-  name: string;
   /** Optional. The list of fields to update. If empty, fields `display_name` and `description` will be updated. */
   updateMask?: string | undefined;
+  /** Identifier. The unique identifier of the app version. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` */
+  name: string;
 }
 /** Request message for AgentService.RestoreAppVersion */
 export type RestoreAppVersionRequest = CancelOperationRequest;
@@ -5034,65 +5034,60 @@ export interface RunEvaluationResultMetricsProjectsLocationsAppsEvaluationsResul
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
-export type SessionInputList = Array<SessionInput>;
 /** [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters) to send to the remote [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent when the session control is transferred to the remote agent. */
 export interface SessionConfigRemoteDialogflowQueryParameters {
+  /** Optional. The HTTP headers to be sent as webhook_headers in [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters). */
+  webhookHeaders?: StringMap | undefined;
   /** Optional. The payload to be sent in [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters). */
   payload?: DocumentMap | undefined;
   /** Optional. The end user metadata to be sent in [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters). */
   endUserMetadata?: DocumentMap | undefined;
-  /** Optional. The HTTP headers to be sent as webhook_headers in [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters). */
-  webhookHeaders?: StringMap | undefined;
 }
 /** The configuration for the session. */
 export interface SessionConfig {
-  /** Optional. Whether to use tool fakes for the session. If this field is set, the agent will attempt use tool fakes instead of calling the real tools. */
-  useToolFakes?: boolean | undefined;
   /** Optional. Configuration for processing the input audio. */
   inputAudioConfig?: InputAudioConfig | undefined;
-  /** Optional. Whether to include LLM thought summaries in the session outputs. */
-  includeLlmThoughtSummary?: boolean | undefined;
-  /** Optional. Configuration for generating the output audio. */
-  outputAudioConfig?: OutputAudioConfig | undefined;
-  /** Optional. Whether to exclude diagnostic info from the session output. */
-  excludeDiagnosticInfo?: boolean | undefined;
-  /** Optional. [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters) to send to the remote [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent when the session control is transferred to the remote agent. */
-  remoteDialogflowQueryParameters?: SessionConfigRemoteDialogflowQueryParameters | undefined;
-  /** Optional. The time zone of the user. If provided, the agent will use the time zone for date and time related variables. Otherwise, the agent will use the time zone specified in the App.time_zone_settings. The format is the IANA Time Zone Database time zone, e.g. "America/Los_Angeles". */
-  timeZone?: string | undefined;
-  /** Optional. The entry agent to handle the session. If not specified, the session will be handled by the root agent of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
-  entryAgent?: string | undefined;
-  /** Optional. Whether to stream text output from the model to the client incrementally as it is generated. Defaults to `false`. * When disabled, the model's text output is buffered, and each text output sent to the client is a complete sentence. Clients can render each text output on a new line. * When enabled, each text output may contain only part of a sentence. Clients should concatenate consecutive text outputs to render the complete response. NOTE: This is only supported for text (non-voice) sessions using StreamRunSession or BidiRunSession. */
-  enableTextStreaming?: boolean | undefined;
-  /** Optional. The historical context of the session, including user inputs, agent responses, and other messages. Typically, CES agent would manage session automatically so client doesn't need to explicitly populate this field. However, client can optionally override the historical contexts to force the session start from certain state. */
-  historicalContexts?: MessageList | undefined;
-  /** Optional. Whether to include intermediate processing update to the client. If enabled, the update will be sent back in SessionOutput.progress. */
-  includeProgressUpdate?: boolean | undefined;
   /** Optional. The deployment of the app to use for the session. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}` */
   deployment?: string | undefined;
+  /** Optional. The historical context of the session, including user inputs, agent responses, and other messages. Typically, CES agent would manage session automatically so client doesn't need to explicitly populate this field. However, client can optionally override the historical contexts to force the session start from certain state. */
+  historicalContexts?: MessageList | undefined;
+  /** Optional. The entry agent to handle the session. If not specified, the session will be handled by the root agent of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` */
+  entryAgent?: string | undefined;
+  /** Optional. The time zone of the user. If provided, the agent will use the time zone for date and time related variables. Otherwise, the agent will use the time zone specified in the App.time_zone_settings. The format is the IANA Time Zone Database time zone, e.g. "America/Los_Angeles". */
+  timeZone?: string | undefined;
+  /** Optional. Whether to use tool fakes for the session. If this field is set, the agent will attempt use tool fakes instead of calling the real tools. */
+  useToolFakes?: boolean | undefined;
+  /** Optional. Configuration for generating the output audio. */
+  outputAudioConfig?: OutputAudioConfig | undefined;
+  /** Optional. Whether to include LLM thought summaries in the session outputs. */
+  includeLlmThoughtSummary?: boolean | undefined;
+  /** Optional. [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#queryparameters) to send to the remote [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent when the session control is transferred to the remote agent. */
+  remoteDialogflowQueryParameters?: SessionConfigRemoteDialogflowQueryParameters | undefined;
+  /** Optional. Whether to stream text output from the model to the client incrementally as it is generated. Defaults to `false`. * When disabled, the model's text output is buffered, and each text output sent to the client is a complete sentence. Clients can render each text output on a new line. * When enabled, each text output may contain only part of a sentence. Clients should concatenate consecutive text outputs to render the complete response. NOTE: This is only supported for text (non-voice) sessions using StreamRunSession or BidiRunSession. */
+  enableTextStreaming?: boolean | undefined;
+  /** Optional. Whether to include intermediate processing update to the client. If enabled, the update will be sent back in SessionOutput.progress. */
+  includeProgressUpdate?: boolean | undefined;
+  /** Optional. Whether to exclude diagnostic info from the session output. */
+  excludeDiagnosticInfo?: boolean | undefined;
 }
+export type SessionInputList = Array<SessionInput>;
 /** Request message for SessionService.RunSession. */
 export interface RunSessionRequest {
-  /** Required. Inputs for the session. */
-  inputs?: SessionInputList | undefined;
   /** Required. The configuration for the session. */
   config?: SessionConfig | undefined;
+  /** Required. Inputs for the session. */
+  inputs?: SessionInputList | undefined;
 }
 export interface RunSessionProjectsLocationsAppsSessionsRequest extends RunSessionRequest {
   /** Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` */
   session: string;
 }
-/** Indicates the session has terminated, due to either successful completion (e.g. user says "Good bye!" ) or an agent escalation. The agent will not process any further inputs after session is terminated and the client should half-close and disconnect after receiving all remaining responses from the agent. */
-export interface EndSession {
-  /** Optional. Provides additional information about the end session signal, such as the reason for ending the session. */
-  metadata?: DocumentMap | undefined;
-}
 /** Contains execution details during the processing. */
 export interface SessionOutputDiagnosticInfo {
-  /** A trace of the entire request processing, represented as a root span. This span can contain nested child spans for specific operations. */
-  rootSpan?: Span | undefined;
   /** List of the messages that happened during the processing. */
   messages?: MessageList | undefined;
+  /** A trace of the entire request processing, represented as a root span. This span can contain nested child spans for specific operations. */
+  rootSpan?: Span | undefined;
 }
 export type ToolCallList = Array<ToolCall>;
 /** Request for the client to execute the tools and return the execution results before continuing the session. */
@@ -5100,32 +5095,37 @@ export interface ToolCalls {
   /** Optional. The list of tool calls to execute. */
   toolCalls?: ToolCallList | undefined;
 }
+/** Indicates the session has terminated, due to either successful completion (e.g. user says "Good bye!" ) or an agent escalation. The agent will not process any further inputs after session is terminated and the client should half-close and disconnect after receiving all remaining responses from the agent. */
+export interface EndSession {
+  /** Optional. Provides additional information about the end session signal, such as the reason for ending the session. */
+  metadata?: DocumentMap | undefined;
+}
 /** Output for the session. */
 export interface SessionOutput {
-  /** The suggestions returned from Google Search as a result of invoking the GoogleSearchTool. */
-  googleSearchSuggestions?: GoogleSearchSuggestions | undefined;
-  /** If true, the CES agent has detected the end of the current conversation turn and will provide no further output for this turn. */
-  turnCompleted?: boolean | undefined;
-  /** Indicates the session has ended. */
-  endSession?: EndSession | undefined;
-  /** Output audio from the CES agent. */
-  audio?: string | undefined;
-  /** Optional. Diagnostic information contains execution details during the processing of the input. Only populated in the last SessionOutput (with `turn_completed=true`) for each turn. */
-  diagnosticInfo?: SessionOutputDiagnosticInfo | undefined;
-  /** Output text from the CES agent. */
-  text?: string | undefined;
-  /** Output image from the CES agent. */
-  image?: Image | undefined;
-  /** Intermediate progress update from the CES agent. */
-  progress?: string | undefined;
-  /** Indicates the sequential order of conversation turn to which this output belongs to, starting from 1. */
-  turnIndex?: number | undefined;
   /** Custom payload with structured output from the CES agent. */
   payload?: DocumentMap | undefined;
   /** Citations that provide the source information for the agent's generated text. */
   citations?: Citations | undefined;
+  /** If true, the CES agent has detected the end of the current conversation turn and will provide no further output for this turn. */
+  turnCompleted?: boolean | undefined;
+  /** Optional. Diagnostic information contains execution details during the processing of the input. Only populated in the last SessionOutput (with `turn_completed=true`) for each turn. */
+  diagnosticInfo?: SessionOutputDiagnosticInfo | undefined;
+  /** Output text from the CES agent. */
+  text?: string | undefined;
   /** Request for the client to execute the tools. */
   toolCalls?: ToolCalls | undefined;
+  /** Output image from the CES agent. */
+  image?: Image | undefined;
+  /** The suggestions returned from Google Search as a result of invoking the GoogleSearchTool. */
+  googleSearchSuggestions?: GoogleSearchSuggestions | undefined;
+  /** Indicates the session has ended. */
+  endSession?: EndSession | undefined;
+  /** Output audio from the CES agent. */
+  audio?: string | undefined;
+  /** Indicates the sequential order of conversation turn to which this output belongs to, starting from 1. */
+  turnIndex?: number | undefined;
+  /** Intermediate progress update from the CES agent. */
+  progress?: string | undefined;
 }
 export type SessionOutputList = Array<SessionOutput>;
 /** Response message for SessionService.RunSession. */
@@ -5133,107 +5133,90 @@ export interface RunSessionResponse {
   /** Outputs for the session. */
   outputs?: SessionOutputList | undefined;
 }
-/** Defines authentication details, used for push notifications. */
-export interface LfA2aV1AuthenticationInfo {
-  /** Push Notification credentials. Format depends on the scheme (e.g., token for Bearer). */
-  credentials?: string | Redacted.Redacted<string> | undefined;
-  /** Required. HTTP Authentication Scheme from the [IANA registry](https://www.iana.org/assignments/http-authschemes/). Examples: `Bearer`, `Basic`, `Digest`. Scheme names are case-insensitive per [RFC 9110 Section 11.1](https://www.rfc-editor.org/rfc/rfc9110#section-11.1). */
-  scheme?: string | undefined;
-}
-/** A container associating a push notification configuration with a specific task. */
-export interface LfA2aV1TaskPushNotificationConfig {
-  /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
-  tenant?: string | undefined;
-  /** A token unique for this task or session. */
-  token?: string | Redacted.Redacted<string> | undefined;
-  /** The push notification configuration details. A unique identifier (e.g. UUID) for this push notification configuration. */
-  id?: string | undefined;
-  /** The ID of the task this configuration is associated with. */
-  taskId?: string | undefined;
-  /** Authentication information required to send the notification. */
-  authentication?: LfA2aV1AuthenticationInfo | undefined;
-  /** Required. The URL where the notification should be sent. */
-  url?: string | undefined;
-}
-/** Configuration of a send message request. */
-export interface LfA2aV1SendMessageConfiguration {
-  /** The maximum number of most recent messages from the task's history to retrieve in the response. An unset value means the client does not impose any limit. A value of zero is a request to not include any messages. The server MUST NOT return more messages than the provided value, but MAY apply a lower limit. */
-  historyLength?: number | undefined;
-  /** A list of media types the client is prepared to accept for response parts. Agents SHOULD use this to tailor their output. */
-  acceptedOutputModes?: StringList | undefined;
-  /** If `true`, the operation returns immediately after creating the task, even if processing is still in progress. If `false` (default), the operation MUST wait until the task reaches a terminal (`COMPLETED`, `FAILED`, `CANCELED`, `REJECTED`) or interrupted (`INPUT_REQUIRED`, `AUTH_REQUIRED`) state before returning. */
-  returnImmediately?: boolean | undefined;
-  /** Configuration for the agent to send push notifications for task updates. Task id should be empty when sending this configuration in a `SendMessage` request. */
-  taskPushNotificationConfig?: LfA2aV1TaskPushNotificationConfig | undefined;
-}
+export type LfA2aV1MessageRoleEnum = "ROLE_UNSPECIFIED" | "ROLE_USER" | "ROLE_AGENT";
 /** `Part` represents a container for a section of communication content. Parts can be purely textual, some sort of file (image, video, etc) or a structured data blob (i.e. JSON). */
 export interface LfA2aV1Part {
-  /** The string content of the `text` part. */
-  text?: string | undefined;
-  /** Optional. metadata associated with this part. */
-  metadata?: DocumentMap | undefined;
-  /** A `url` pointing to the file's content. */
-  url?: string | undefined;
   /** Arbitrary structured `data` as a JSON value (object, array, string, number, boolean, or null). */
   data?: unknown | undefined;
+  /** A `url` pointing to the file's content. */
+  url?: string | undefined;
   /** The `raw` byte content of a file. In JSON serialization, this is encoded as a base64 string. */
   raw?: string | undefined;
+  /** Optional. metadata associated with this part. */
+  metadata?: DocumentMap | undefined;
   /** An optional `filename` for the file (e.g., "document.pdf"). */
   filename?: string | undefined;
+  /** The string content of the `text` part. */
+  text?: string | undefined;
   /** The `media_type` (MIME type) of the part content (e.g., "text/plain", "application/json", "image/png"). This field is available for all part types. */
   mediaType?: string | undefined;
 }
 export type LfA2aV1PartList = Array<LfA2aV1Part>;
-export type LfA2aV1MessageRoleEnum = "ROLE_UNSPECIFIED" | "ROLE_USER" | "ROLE_AGENT";
 /** `Message` is one unit of communication between client and server. It can be associated with a context and/or a task. For server messages, `context_id` must be provided, and `task_id` only if a task was created. For client messages, both fields are optional, with the caveat that if both are provided, they have to match (the `context_id` has to be the one that is set on the task). If only `task_id` is provided, the server will infer `context_id` from it. */
 export interface LfA2aV1Message {
-  /** Required. Parts is the container of the message content. */
-  parts?: LfA2aV1PartList | undefined;
-  /** Optional. Any metadata to provide along with the message. */
-  metadata?: DocumentMap | undefined;
-  /** Optional. The context id of the message. If set, the message will be associated with the given context. */
-  contextId?: string | undefined;
-  /** A list of task IDs that this message references for additional context. */
-  referenceTaskIds?: StringList | undefined;
-  /** Optional. The task id of the message. If set, the message will be associated with the given task. */
-  taskId?: string | undefined;
   /** Required. Identifies the sender of the message. */
   role?: LfA2aV1MessageRoleEnum | (string & {}) | undefined;
+  /** Required. Parts is the container of the message content. */
+  parts?: LfA2aV1PartList | undefined;
+  /** Optional. The context id of the message. If set, the message will be associated with the given context. */
+  contextId?: string | undefined;
   /** The URIs of extensions that are present or contributed to this Message. */
   extensions?: StringList | undefined;
+  /** Optional. The task id of the message. If set, the message will be associated with the given task. */
+  taskId?: string | undefined;
   /** Required. The unique identifier (e.g. UUID) of the message. This is created by the message creator. */
   messageId?: string | undefined;
+  /** Optional. Any metadata to provide along with the message. */
+  metadata?: DocumentMap | undefined;
+  /** A list of task IDs that this message references for additional context. */
+  referenceTaskIds?: StringList | undefined;
+}
+/** Defines authentication details, used for push notifications. */
+export interface LfA2aV1AuthenticationInfo {
+  /** Required. HTTP Authentication Scheme from the [IANA registry](https://www.iana.org/assignments/http-authschemes/). Examples: `Bearer`, `Basic`, `Digest`. Scheme names are case-insensitive per [RFC 9110 Section 11.1](https://www.rfc-editor.org/rfc/rfc9110#section-11.1). */
+  scheme?: string | undefined;
+  /** Push Notification credentials. Format depends on the scheme (e.g., token for Bearer). */
+  credentials?: string | Redacted.Redacted<string> | undefined;
+}
+/** A container associating a push notification configuration with a specific task. */
+export interface LfA2aV1TaskPushNotificationConfig {
+  /** Required. The URL where the notification should be sent. */
+  url?: string | undefined;
+  /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
+  tenant?: string | undefined;
+  /** Authentication information required to send the notification. */
+  authentication?: LfA2aV1AuthenticationInfo | undefined;
+  /** The ID of the task this configuration is associated with. */
+  taskId?: string | undefined;
+  /** A token unique for this task or session. */
+  token?: string | Redacted.Redacted<string> | undefined;
+  /** The push notification configuration details. A unique identifier (e.g. UUID) for this push notification configuration. */
+  id?: string | undefined;
+}
+/** Configuration of a send message request. */
+export interface LfA2aV1SendMessageConfiguration {
+  /** Configuration for the agent to send push notifications for task updates. Task id should be empty when sending this configuration in a `SendMessage` request. */
+  taskPushNotificationConfig?: LfA2aV1TaskPushNotificationConfig | undefined;
+  /** If `true`, the operation returns immediately after creating the task, even if processing is still in progress. If `false` (default), the operation MUST wait until the task reaches a terminal (`COMPLETED`, `FAILED`, `CANCELED`, `REJECTED`) or interrupted (`INPUT_REQUIRED`, `AUTH_REQUIRED`) state before returning. */
+  returnImmediately?: boolean | undefined;
+  /** The maximum number of most recent messages from the task's history to retrieve in the response. An unset value means the client does not impose any limit. A value of zero is a request to not include any messages. The server MUST NOT return more messages than the provided value, but MAY apply a lower limit. */
+  historyLength?: number | undefined;
+  /** A list of media types the client is prepared to accept for response parts. Agents SHOULD use this to tailor their output. */
+  acceptedOutputModes?: StringList | undefined;
 }
 /** Represents a request for the `SendMessage` method. */
 export interface LfA2aV1SendMessageRequest {
-  /** Configuration for the send request. */
-  configuration?: LfA2aV1SendMessageConfiguration | undefined;
-  /** Required. The message to send to the agent. */
-  message?: LfA2aV1Message | undefined;
   /** A flexible key-value map for passing additional context or parameters. */
   metadata?: DocumentMap | undefined;
+  /** Required. The message to send to the agent. */
+  message?: LfA2aV1Message | undefined;
+  /** Configuration for the send request. */
+  configuration?: LfA2aV1SendMessageConfiguration | undefined;
 }
 export interface SendProjectsLocationsAppsDeploymentsMessageRequest extends LfA2aV1SendMessageRequest {
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
-export type LfA2aV1MessageList = Array<LfA2aV1Message>;
-/** Artifacts represent task outputs. */
-export interface LfA2aV1Artifact {
-  /** Optional. Metadata included with the artifact. */
-  metadata?: DocumentMap | undefined;
-  /** A human readable name for the artifact. */
-  name?: string | undefined;
-  /** Required. Unique identifier (e.g. UUID) for the artifact. It must be unique within a task. */
-  artifactId?: string | undefined;
-  /** The URIs of extensions that are present or contributed to this Artifact. */
-  extensions?: StringList | undefined;
-  /** Required. The content of the artifact. Must contain at least one part. */
-  parts?: LfA2aV1PartList | undefined;
-  /** Optional. A human readable description of the artifact. */
-  description?: string | undefined;
-}
-export type LfA2aV1ArtifactList = Array<LfA2aV1Artifact>;
 export type LfA2aV1TaskStatusStateEnum =
   | "TASK_STATE_UNSPECIFIED"
   | "TASK_STATE_SUBMITTED"
@@ -5246,27 +5229,44 @@ export type LfA2aV1TaskStatusStateEnum =
   | "TASK_STATE_AUTH_REQUIRED";
 /** A container for the status of a task */
 export interface LfA2aV1TaskStatus {
+  /** Required. The current state of this task. */
+  state?: LfA2aV1TaskStatusStateEnum | undefined;
   /** ISO 8601 Timestamp when the status was recorded. Example: "2023-10-27T10:00:00Z" */
   timestamp?: string | undefined;
   /** A message associated with the status. */
   message?: LfA2aV1Message | undefined;
-  /** Required. The current state of this task. */
-  state?: LfA2aV1TaskStatusStateEnum | undefined;
 }
+/** Artifacts represent task outputs. */
+export interface LfA2aV1Artifact {
+  /** Optional. A human readable description of the artifact. */
+  description?: string | undefined;
+  /** A human readable name for the artifact. */
+  name?: string | undefined;
+  /** Required. The content of the artifact. Must contain at least one part. */
+  parts?: LfA2aV1PartList | undefined;
+  /** Optional. Metadata included with the artifact. */
+  metadata?: DocumentMap | undefined;
+  /** The URIs of extensions that are present or contributed to this Artifact. */
+  extensions?: StringList | undefined;
+  /** Required. Unique identifier (e.g. UUID) for the artifact. It must be unique within a task. */
+  artifactId?: string | undefined;
+}
+export type LfA2aV1ArtifactList = Array<LfA2aV1Artifact>;
+export type LfA2aV1MessageList = Array<LfA2aV1Message>;
 /** `Task` is the core unit of action for A2A. It has a current status and when results are created for the task they are stored in the artifact. If there are multiple turns for a task, these are stored in history. */
 export interface LfA2aV1Task {
-  /** protolint:enable REPEATED_FIELD_NAMES_PLURALIZED A key/value object to store custom metadata about a task. */
-  metadata?: DocumentMap | undefined;
-  /** Unique identifier (e.g. UUID) for the contextual collection of interactions (tasks and messages). */
-  contextId?: string | undefined;
-  /** protolint:disable REPEATED_FIELD_NAMES_PLURALIZED The history of interactions from a `Task`. */
-  history?: LfA2aV1MessageList | undefined;
-  /** A set of output artifacts for a `Task`. */
-  artifacts?: LfA2aV1ArtifactList | undefined;
   /** Required. The current status of a `Task`, including `state` and a `message`. */
   status?: LfA2aV1TaskStatus | undefined;
+  /** A set of output artifacts for a `Task`. */
+  artifacts?: LfA2aV1ArtifactList | undefined;
   /** Required. Unique identifier (e.g. UUID) for the task, generated by the server for a new task. */
   id?: string | undefined;
+  /** protolint:enable REPEATED_FIELD_NAMES_PLURALIZED A key/value object to store custom metadata about a task. */
+  metadata?: DocumentMap | undefined;
+  /** protolint:disable REPEATED_FIELD_NAMES_PLURALIZED The history of interactions from a `Task`. */
+  history?: LfA2aV1MessageList | undefined;
+  /** Unique identifier (e.g. UUID) for the contextual collection of interactions (tasks and messages). */
+  contextId?: string | undefined;
 }
 /** Represents the response for the `SendMessage` method. */
 export interface LfA2aV1SendMessageResponse {
@@ -5283,14 +5283,31 @@ export interface SendProjectsLocationsAppsVersionsMessageRequest extends LfA2aV1
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
+/** Event sent by the client or background worker to resume an assistant session after an asynchronous Long-Running Operation (LRO) completes. */
+export interface OperationCompletedEvent {
+  /** Status of the operation run (e.g. "SUCCEEDED", "FAILED", "CANCELLED"). */
+  status?: string | undefined;
+  /** Optional canonical error status if the operation failed. */
+  error?: Status | undefined;
+  /** The operation type or tool name (e.g. "run_evaluation", "copy_app", "export_app"). */
+  operationType?: string | undefined;
+  /** Optional deduplication token (e.g. UUID) to prevent duplicate turn execution from concurrent browser tabs. */
+  deduplicationToken?: string | undefined;
+  /** Optional structured result metadata (e.g. pass_rate, total_examples, export_uri). */
+  metadata?: DocumentMap | undefined;
+  /** The operation resource name (e.g. `operations/{op}`). */
+  operationName?: string | undefined;
+  /** The primary resource targeted or produced by the operation (e.g. evaluation run ID, app ID, dataset ID). */
+  targetResourceName?: string | undefined;
+}
 /** The user's answer to an AssistantConfirmationRequest, sent on the next SessionService.StreamChatAiAssistant call to resume the paused agent. */
 export interface AssistantConfirmationResponse {
-  /** The chosen option's submit_text, or free-form user text. The paused action is cancelled and the text is handed to the agent to act on. */
-  answerText?: string | undefined;
-  /** Binary answer: true approves the paused action, false declines it. */
-  confirmed?: boolean | undefined;
   /** The AssistantConfirmationRequest.confirmation_id being answered. */
   confirmationId?: string | undefined;
+  /** Binary answer: true approves the paused action, false declines it. */
+  confirmed?: boolean | undefined;
+  /** The chosen option's submit_text, or free-form user text. The paused action is cancelled and the text is handed to the agent to act on. */
+  answerText?: string | undefined;
 }
 export type StreamChatAiAssistantRequestClientCapabilitiesItemEnum =
   | "CLIENT_CAPABILITY_UNSPECIFIED"
@@ -5300,41 +5317,24 @@ export type StreamChatAiAssistantRequestClientCapabilitiesItemEnum =
 export type StreamChatAiAssistantRequestClientCapabilitiesItemEnumList = Array<
   StreamChatAiAssistantRequestClientCapabilitiesItemEnum | (string & {})
 >;
-/** Event sent by the client or background worker to resume an assistant session after an asynchronous Long-Running Operation (LRO) completes. */
-export interface OperationCompletedEvent {
-  /** The primary resource targeted or produced by the operation (e.g. evaluation run ID, app ID, dataset ID). */
-  targetResourceName?: string | undefined;
-  /** The operation type or tool name (e.g. "run_evaluation", "copy_app", "export_app"). */
-  operationType?: string | undefined;
-  /** Optional structured result metadata (e.g. pass_rate, total_examples, export_uri). */
-  metadata?: DocumentMap | undefined;
-  /** The operation resource name (e.g. `operations/{op}`). */
-  operationName?: string | undefined;
-  /** Optional deduplication token (e.g. UUID) to prevent duplicate turn execution from concurrent browser tabs. */
-  deduplicationToken?: string | undefined;
-  /** Status of the operation run (e.g. "SUCCEEDED", "FAILED", "CANCELLED"). */
-  status?: string | undefined;
-  /** Optional canonical error status if the operation failed. */
-  error?: Status | undefined;
-}
 /** Request message for SessionService.StreamChatAiAssistant. */
 export interface StreamChatAiAssistantRequest {
-  /** Optional. The user's answer to a pending AssistantConfirmationRequest. When set, the server resumes the paused agent with this answer instead of (or in addition to) starting a new prompt turn. */
-  confirmationResponse?: AssistantConfirmationResponse | undefined;
-  /** Optional. Optional cursor to resume and replay events from an in-flight or completed turn. */
-  resumeFromSequenceNumber?: string | undefined;
-  /** Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. */
-  contextToken?: string | undefined;
-  /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
-  attachedGcsUris?: StringList | undefined;
-  /** Optional. Response features this client can render. The server only emits events that need a capability (e.g. `confirmation_request`) when the capability is declared, so older clients never receive events they would silently drop. */
-  clientCapabilities?: StreamChatAiAssistantRequestClientCapabilitiesItemEnumList | undefined;
-  /** Optional. Optional flag to attach to an existing in-flight turn without submitting a new message. */
-  attachOnly?: boolean | undefined;
-  /** Optional. The message to send to the assistant agent. May be empty when `confirmation_response` is set (answering a pending confirmation without adding a new message); at least one of the two must be provided. */
-  message?: string | undefined;
   /** Optional. Resumes an assistant session paused waiting for a client-managed long-running operation to complete. */
   operationCompletedEvent?: OperationCompletedEvent | undefined;
+  /** Optional. Optional flag to attach to an existing in-flight turn without submitting a new message. */
+  attachOnly?: boolean | undefined;
+  /** Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. */
+  contextToken?: string | undefined;
+  /** Optional. The message to send to the assistant agent. May be empty when `confirmation_response` is set (answering a pending confirmation without adding a new message); at least one of the two must be provided. */
+  message?: string | undefined;
+  /** Optional. The user's answer to a pending AssistantConfirmationRequest. When set, the server resumes the paused agent with this answer instead of (or in addition to) starting a new prompt turn. */
+  confirmationResponse?: AssistantConfirmationResponse | undefined;
+  /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
+  attachedGcsUris?: StringList | undefined;
+  /** Optional. Optional cursor to resume and replay events from an in-flight or completed turn. */
+  resumeFromSequenceNumber?: string | undefined;
+  /** Optional. Response features this client can render. The server only emits events that need a capability (e.g. `confirmation_request`) when the capability is declared, so older clients never receive events they would silently drop. */
+  clientCapabilities?: StreamChatAiAssistantRequestClientCapabilitiesItemEnumList | undefined;
 }
 export interface StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsRequest extends StreamChatAiAssistantRequest {
   /** Required. The assistant session to be used to run the assistant. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}` */
@@ -5347,14 +5347,65 @@ export type TurnCompletedEventReasonEnum =
   | "RESUME_UNAVAILABLE";
 /** Terminal event of a turn (see StreamChatAiAssistantResponse.turn_completed). */
 export interface TurnCompletedEvent {
-  /** Apps this turn targeted or changed, so the console can refresh exactly those apps' stores. Project-scoped sessions only. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  touchedApps?: StringList | undefined;
-  /** Sequence number of the last event the turn produced. A client whose cursor is lower missed content and should reload the session to see it. */
-  finalSequenceNumber?: string | undefined;
-  /** Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and ActiveTurnInfo.turn_id. */
-  turnId?: string | undefined;
   /** Why the turn ended. */
   reason?: TurnCompletedEventReasonEnum | undefined;
+  /** Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and ActiveTurnInfo.turn_id. */
+  turnId?: string | undefined;
+  /** Sequence number of the last event the turn produced. A client whose cursor is lower missed content and should reload the session to see it. */
+  finalSequenceNumber?: string | undefined;
+  /** Apps this turn targeted or changed, so the console can refresh exactly those apps' stores. Project-scoped sessions only. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  touchedApps?: StringList | undefined;
+}
+/** A single selectable option. */
+export interface OptionQuestionsChunkOption {
+  /** Optional trade-off details shown as secondary text. */
+  details?: string | undefined;
+  /** Optional message text to send when the option is chosen; defaults to `title` when empty. */
+  submitText?: string | undefined;
+  /** Short plain-text option title (no markdown, no numbering). */
+  title?: string | undefined;
+}
+export type OptionQuestionsChunkOptionList = Array<OptionQuestionsChunkOption>;
+/** One question with its options. */
+export interface OptionQuestionsChunkQuestion {
+  /** The question header text. */
+  question?: string | undefined;
+  /** The selectable options, in presentation order. */
+  options?: OptionQuestionsChunkOptionList | undefined;
+}
+export type OptionQuestionsChunkQuestionList = Array<OptionQuestionsChunkQuestion>;
+/** One resource the confirmed action will change. */
+export interface AssistantConfirmationRequestTarget {
+  /** The resource that will change, as a full resource name. */
+  resource?: string | undefined;
+  /** Display name of the resource or app, for the card. */
+  displayName?: string | undefined;
+  /** The app the resource belongs to, or empty for a location-scoped action such as creating an app. Format: `projects/{project}/locations/{location}/apps/{app}` */
+  targetApp?: string | undefined;
+  /** The action, e.g. `CREATE`, `UPDATE`, `DELETE`, `COPY`, `LINK`. */
+  action?: string | undefined;
+}
+export type AssistantConfirmationRequestTargetList = Array<AssistantConfirmationRequestTarget>;
+/** A blocking question or confirmation the assistant needs answered before an agent action can proceed. The requesting agent is paused and resumes only when the answer arrives on a later StreamChatAiAssistantRequest.confirmation_response. */
+export interface AssistantConfirmationRequest {
+  /** Multi-choice form of the confirmation. When populated, the card renders a selectable option list and the chosen option's submit_text (or free-form user text) is returned as AssistantConfirmationResponse.answer_text. */
+  questions?: OptionQuestionsChunkQuestionList | undefined;
+  /** Label for the declining action of a binary confirmation (e.g. "Not yet"). Unset when `questions` is populated. */
+  negativeLabel?: string | undefined;
+  /** Identifier correlating this request with its response. Opaque to clients; must be echoed verbatim on the answering request. */
+  confirmationId?: string | undefined;
+  /** Everything the confirmed action will change, so the console can render "Update 2 apps" and one badge per app. Empty for legacy single-target cards. */
+  targets?: AssistantConfirmationRequestTargetList | undefined;
+  /** Name of the tool call the agent paused on (e.g. "update_app"), for the card header. Unset for pure questions. */
+  tool?: string | undefined;
+  /** Display label of the agent that raised the confirmation (e.g. `"Contract Architect"`), for the card header. */
+  agentName?: string | undefined;
+  /** Context describing what is being confirmed (e.g. the action the agent wants to take, or the question it needs answered). Rendered as plain text, not Markdown. */
+  context?: string | undefined;
+  /** Label for the approving action of a binary confirmation (e.g. "Publish"). Unset when `questions` is populated. */
+  positiveLabel?: string | undefined;
+  /** Time after which this confirmation can no longer be answered. An expired card renders as inactive, and the server declines the confirmation on the next turn so the paused agent does not wait indefinitely. */
+  expireTime?: string | undefined;
 }
 export type TurnMetadataContractStreamingPhaseEnum =
   | "CONTRACT_STREAMING_PHASE_UNSPECIFIED"
@@ -5362,14 +5413,14 @@ export type TurnMetadataContractStreamingPhaseEnum =
   | "REVISING";
 /** Turn-level metadata and intent categorization. */
 export interface TurnMetadata {
-  /** Set on the final artifact event of a turn whose contract draft was published (a revision was activated). Terminal for the clarification flow of this draft: contract_progress is authoritative and complete. */
-  contractFinalized?: boolean | undefined;
   /** Set only on in-flight progress estimates emitted while a contract artifact fence is streaming, and on the revision-turn-start event. Unset on authoritative payloads. */
   contractStreamingPhase?: TurnMetadataContractStreamingPhaseEnum | undefined;
-  /** Set on the terminal event of a contract draft whose every placeholder is resolved (contract_progress is 100%), whether or not the draft was published. Clients complete and dismiss the contract progress display on it; publication is reported separately by contract_finalized. */
-  contractDraftComplete?: boolean | undefined;
+  /** Set on the final artifact event of a turn whose contract draft was published (a revision was activated). Terminal for the clarification flow of this draft: contract_progress is authoritative and complete. */
+  contractFinalized?: boolean | undefined;
   /** Indicates whether this assistant turn was contract-related (e.g. contract drafting, alignment, extraction, or revision). */
   contractRelated?: boolean | undefined;
+  /** Set on the terminal event of a contract draft whose every placeholder is resolved (contract_progress is 100%), whether or not the draft was published. Clients complete and dismiss the contract progress display on it; publication is reported separately by contract_finalized. */
+  contractDraftComplete?: boolean | undefined;
 }
 export type TurnHandoffEventReasonEnum = "REASON_UNSPECIFIED" | "SERVER_RESTART";
 /** Emitted before this task stops serving the stream mid-turn (e.g. a server restart). The turn's state is persisted; a reconnect carrying resume_from_sequence_number continues it on another task. */
@@ -5379,68 +5430,10 @@ export interface TurnHandoffEvent {
   /** Why the stream is handing off. */
   reason?: TurnHandoffEventReasonEnum | undefined;
 }
-/** One resource the confirmed action will change. */
-export interface AssistantConfirmationRequestTarget {
-  /** The action, e.g. `CREATE`, `UPDATE`, `DELETE`, `COPY`, `LINK`. */
-  action?: string | undefined;
-  /** Display name of the resource or app, for the card. */
-  displayName?: string | undefined;
-  /** The resource that will change, as a full resource name. */
-  resource?: string | undefined;
-  /** The app the resource belongs to, or empty for a location-scoped action such as creating an app. Format: `projects/{project}/locations/{location}/apps/{app}` */
-  targetApp?: string | undefined;
-}
-export type AssistantConfirmationRequestTargetList = Array<AssistantConfirmationRequestTarget>;
-/** A single selectable option. */
-export interface OptionQuestionsChunkOption {
-  /** Short plain-text option title (no markdown, no numbering). */
-  title?: string | undefined;
-  /** Optional trade-off details shown as secondary text. */
-  details?: string | undefined;
-  /** Optional message text to send when the option is chosen; defaults to `title` when empty. */
-  submitText?: string | undefined;
-}
-export type OptionQuestionsChunkOptionList = Array<OptionQuestionsChunkOption>;
-/** One question with its options. */
-export interface OptionQuestionsChunkQuestion {
-  /** The selectable options, in presentation order. */
-  options?: OptionQuestionsChunkOptionList | undefined;
-  /** The question header text. */
-  question?: string | undefined;
-}
-export type OptionQuestionsChunkQuestionList = Array<OptionQuestionsChunkQuestion>;
-/** A blocking question or confirmation the assistant needs answered before an agent action can proceed. The requesting agent is paused and resumes only when the answer arrives on a later StreamChatAiAssistantRequest.confirmation_response. */
-export interface AssistantConfirmationRequest {
-  /** Label for the declining action of a binary confirmation (e.g. "Not yet"). Unset when `questions` is populated. */
-  negativeLabel?: string | undefined;
-  /** Display label of the agent that raised the confirmation (e.g. `"Contract Architect"`), for the card header. */
-  agentName?: string | undefined;
-  /** Identifier correlating this request with its response. Opaque to clients; must be echoed verbatim on the answering request. */
-  confirmationId?: string | undefined;
-  /** Context describing what is being confirmed (e.g. the action the agent wants to take, or the question it needs answered). Rendered as plain text, not Markdown. */
-  context?: string | undefined;
-  /** Everything the confirmed action will change, so the console can render "Update 2 apps" and one badge per app. Empty for legacy single-target cards. */
-  targets?: AssistantConfirmationRequestTargetList | undefined;
-  /** Name of the tool call the agent paused on (e.g. "update_app"), for the card header. Unset for pure questions. */
-  tool?: string | undefined;
-  /** Label for the approving action of a binary confirmation (e.g. "Publish"). Unset when `questions` is populated. */
-  positiveLabel?: string | undefined;
-  /** Multi-choice form of the confirmation. When populated, the card renders a selectable option list and the chosen option's submit_text (or free-form user text) is returned as AssistantConfirmationResponse.answer_text. */
+/** Structured clarification options the assistant asks the user to choose among, transduced server-side out of the model's turn (the option block is stripped from the streamed and persisted text). The console renders a keyboard-navigable option list docked above the composer. */
+export interface OptionQuestionsChunk {
+  /** The questions asked this turn. More than one entry drives the console's "1 of N" pager. */
   questions?: OptionQuestionsChunkQuestionList | undefined;
-  /** Time after which this confirmation can no longer be answered. An expired card renders as inactive, and the server declines the confirmation on the next turn so the paused agent does not wait indefinitely. */
-  expireTime?: string | undefined;
-}
-export type StreamChatAiAssistantResponseList = Array<StreamChatAiAssistantResponse>;
-/** A compacted replay of an in-flight turn: everything needed to render the turn's visible output so far, plus the position live events continue from. */
-export interface TurnResumeSnapshot {
-  /** When the turn will be wound down if no client remains attached. */
-  orphanDeadlineTime?: string | undefined;
-  /** The position this snapshot represents. Live events follow with sequence_number strictly greater than this. When lower than the resume_from_sequence_number the client requested, flushed progress lags what the client already rendered: the client must discard its rendered content of this turn beyond this position before applying the snapshot. */
-  resolvedSequenceNumber?: string | undefined;
-  /** Identifies the turn being attached to. */
-  turnId?: string | undefined;
-  /** Compacted events reconstructing the turn's visible output, in render order, using the same event shapes as live streaming. */
-  events?: StreamChatAiAssistantResponseList | undefined;
 }
 export type ArtifactChunkStateEnum =
   | "STATE_UNSPECIFIED"
@@ -5455,101 +5448,108 @@ export interface ArtifactChunk {
   contentDelta?: string | undefined;
   /** The file name shown to the user, e.g. "hotel_booking_tdd.md". Set on STARTED (and repeated on FINALIZED). */
   displayName?: string | undefined;
-  /** The IANA media type of the artifact content, e.g. "text/markdown". */
-  mimeType?: string | undefined;
   /** Output only. The app this artifact was produced for, when it was produced for one. Format: `projects/{project}/locations/{location}/apps/{app}` */
   targetApp?: string | undefined;
-  /** The Cloud Storage object the artifact was persisted to. Set on FINALIZED chunks. */
-  gcsUri?: string | undefined;
   /** Lifecycle position of this chunk. */
   state?: ArtifactChunkStateEnum | undefined;
   /** Identifier of the artifact, stable across all chunks of one artifact within the stream. */
   artifactId?: string | undefined;
+  /** The Cloud Storage object the artifact was persisted to. Set on FINALIZED chunks. */
+  gcsUri?: string | undefined;
+  /** The IANA media type of the artifact content, e.g. "text/markdown". */
+  mimeType?: string | undefined;
 }
-/** Structured clarification options the assistant asks the user to choose among, transduced server-side out of the model's turn (the option block is stripped from the streamed and persisted text). The console renders a keyboard-navigable option list docked above the composer. */
-export interface OptionQuestionsChunk {
-  /** The questions asked this turn. More than one entry drives the console's "1 of N" pager. */
-  questions?: OptionQuestionsChunkQuestionList | undefined;
+export type StreamChatAiAssistantResponseList = Array<StreamChatAiAssistantResponse>;
+/** A compacted replay of an in-flight turn: everything needed to render the turn's visible output so far, plus the position live events continue from. */
+export interface TurnResumeSnapshot {
+  /** When the turn will be wound down if no client remains attached. */
+  orphanDeadlineTime?: string | undefined;
+  /** Compacted events reconstructing the turn's visible output, in render order, using the same event shapes as live streaming. */
+  events?: StreamChatAiAssistantResponseList | undefined;
+  /** The position this snapshot represents. Live events follow with sequence_number strictly greater than this. When lower than the resume_from_sequence_number the client requested, flushed progress lags what the client already rendered: the client must discard its rendered content of this turn beyond this position before applying the snapshot. */
+  resolvedSequenceNumber?: string | undefined;
+  /** Identifies the turn being attached to. */
+  turnId?: string | undefined;
 }
 /** Response message for SessionService.StreamChatAiAssistant. */
 export interface StreamChatAiAssistantResponse {
   /** The turn has ended. Sent as the last event of every turn, on the original stream and on every attached or resumed stream, so clients can end the turn on an explicit signal instead of inferring it from stream closure. */
   turnCompleted?: TurnCompletedEvent | undefined;
-  /** Optional. Turn-level metadata and intent categorization. */
-  turnMetadata?: TurnMetadata | undefined;
-  /** Tool call execution event. */
-  toolCall?: ToolCall | undefined;
-  /** Optional. UI event payload. */
-  uiEvent?: UiEvent | undefined;
-  /** Tool call response event. */
-  toolResponse?: ToolResponse | undefined;
-  /** Tells the client to silently reconnect with resume_from_sequence_number: the task serving this stream is going away and the turn will continue elsewhere. Not an error; the stream completes normally after this event. */
-  handoff?: TurnHandoffEvent | undefined;
+  /** A blocking confirmation the agent paused on. The agent resumes when the answer arrives on a later request's `confirmation_response`. Only sent to clients that declared the CONFIRMATION_CARDS capability on the request. */
+  confirmationRequest?: AssistantConfirmationRequest | undefined;
+  /** Unique identifier for the event. */
+  eventId?: string | undefined;
+  /** Thought text chunk (agent's reasoning before generating response). */
+  thoughtChunk?: string | undefined;
   /** Timestamp when the event occurred. */
   eventTime?: string | undefined;
   /** Text Token (for streaming Gemini responses word-by-word). */
   textChunk?: string | undefined;
-  /** A blocking confirmation the agent paused on. The agent resumes when the answer arrives on a later request's `confirmation_response`. Only sent to clients that declared the CONFIRMATION_CARDS capability on the request. */
-  confirmationRequest?: AssistantConfirmationRequest | undefined;
-  /** Optional. Indicates whether the turn is still actively running in the background. */
-  turnInProgress?: boolean | undefined;
-  /** A compacted replay of an in-flight turn, sent as the first event of every attach or resume before any live event. The client replaces any locally rendered state for this turn with the snapshot's contents. */
-  resumeSnapshot?: TurnResumeSnapshot | undefined;
-  /** Generated-document artifact event (live preview deltas + final Cloud Storage pointer). */
-  artifactChunk?: ArtifactChunk | undefined;
-  /** Unique identifier for the event. */
-  eventId?: string | undefined;
-  /** Structured clarification options parsed out of the model turn. The console renders these as a selectable option list instead of raw text. */
-  optionQuestionsChunk?: OptionQuestionsChunk | undefined;
-  /** Thought text chunk (agent's reasoning before generating response). */
-  thoughtChunk?: string | undefined;
-  /** Simple status update. */
-  status?: Status | undefined;
-  /** Session checkpoint/compaction recap event containing user intent and rolling summary. */
-  sessionCheckpoint?: SessionCheckpoint | undefined;
   /** Optional. Monotonically increasing sequence number for this session turn. */
   sequenceNumber?: string | undefined;
+  /** Optional. UI event payload. */
+  uiEvent?: UiEvent | undefined;
+  /** Optional. Indicates whether the turn is still actively running in the background. */
+  turnInProgress?: boolean | undefined;
+  /** Tool call response event. */
+  toolResponse?: ToolResponse | undefined;
+  /** Optional. Turn-level metadata and intent categorization. */
+  turnMetadata?: TurnMetadata | undefined;
+  /** Simple status update. */
+  status?: Status | undefined;
+  /** Tool call execution event. */
+  toolCall?: ToolCall | undefined;
+  /** Session checkpoint/compaction recap event containing user intent and rolling summary. */
+  sessionCheckpoint?: SessionCheckpoint | undefined;
+  /** Tells the client to silently reconnect with resume_from_sequence_number: the task serving this stream is going away and the turn will continue elsewhere. Not an error; the stream completes normally after this event. */
+  handoff?: TurnHandoffEvent | undefined;
+  /** Structured clarification options parsed out of the model turn. The console renders these as a selectable option list instead of raw text. */
+  optionQuestionsChunk?: OptionQuestionsChunk | undefined;
+  /** Generated-document artifact event (live preview deltas + final Cloud Storage pointer). */
+  artifactChunk?: ArtifactChunk | undefined;
+  /** A compacted replay of an in-flight turn, sent as the first event of every attach or resume before any live event. The client replaces any locally rendered state for this turn with the snapshot's contents. */
+  resumeSnapshot?: TurnResumeSnapshot | undefined;
 }
 export interface StreamProjectsLocationsAppsDeploymentsMessageRequest extends LfA2aV1SendMessageRequest {
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
   tenant: string;
 }
-/** A task delta where an artifact has been generated. */
-export interface LfA2aV1TaskArtifactUpdateEvent {
-  /** If true, the content of this artifact should be appended to a previously sent artifact with the same ID. */
-  append?: boolean | undefined;
-  /** Required. The ID of the context that this task belongs to. */
-  contextId?: string | undefined;
-  /** Required. The ID of the task for this artifact. */
-  taskId?: string | undefined;
-  /** Required. The artifact that was generated or updated. */
-  artifact?: LfA2aV1Artifact | undefined;
-  /** Optional. Metadata associated with the artifact update. */
-  metadata?: DocumentMap | undefined;
-  /** If true, this is the final chunk of the artifact. */
-  lastChunk?: boolean | undefined;
-}
 /** An event sent by the agent to notify the client of a change in a task's status. */
 export interface LfA2aV1TaskStatusUpdateEvent {
-  /** Optional. Metadata associated with the task update. */
-  metadata?: DocumentMap | undefined;
   /** Required. The new status of the task. */
   status?: LfA2aV1TaskStatus | undefined;
-  /** Required. The ID of the task that has changed. */
-  taskId?: string | undefined;
   /** Required. The ID of the context that the task belongs to. */
   contextId?: string | undefined;
+  /** Optional. Metadata associated with the task update. */
+  metadata?: DocumentMap | undefined;
+  /** Required. The ID of the task that has changed. */
+  taskId?: string | undefined;
+}
+/** A task delta where an artifact has been generated. */
+export interface LfA2aV1TaskArtifactUpdateEvent {
+  /** Required. The ID of the context that this task belongs to. */
+  contextId?: string | undefined;
+  /** Optional. Metadata associated with the artifact update. */
+  metadata?: DocumentMap | undefined;
+  /** Required. The ID of the task for this artifact. */
+  taskId?: string | undefined;
+  /** If true, the content of this artifact should be appended to a previously sent artifact with the same ID. */
+  append?: boolean | undefined;
+  /** If true, this is the final chunk of the artifact. */
+  lastChunk?: boolean | undefined;
+  /** Required. The artifact that was generated or updated. */
+  artifact?: LfA2aV1Artifact | undefined;
 }
 /** A wrapper object used in streaming operations to encapsulate different types of response data. */
 export interface LfA2aV1StreamResponse {
-  /** A Message object containing a message from the agent. */
-  message?: LfA2aV1Message | undefined;
-  /** An event indicating a task artifact update. */
-  artifactUpdate?: LfA2aV1TaskArtifactUpdateEvent | undefined;
-  /** A Task object containing the current state of the task. */
-  task?: LfA2aV1Task | undefined;
   /** An event indicating a task status update. */
   statusUpdate?: LfA2aV1TaskStatusUpdateEvent | undefined;
+  /** A Task object containing the current state of the task. */
+  task?: LfA2aV1Task | undefined;
+  /** An event indicating a task artifact update. */
+  artifactUpdate?: LfA2aV1TaskArtifactUpdateEvent | undefined;
+  /** A Message object containing a message from the agent. */
+  message?: LfA2aV1Message | undefined;
 }
 export interface StreamProjectsLocationsAppsMessageRequest extends LfA2aV1SendMessageRequest {
   /** Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. */
@@ -5565,10 +5565,10 @@ export interface StreamRunSessionProjectsLocationsAppsSessionsRequest extends Ru
 }
 /** Request message for EvaluationService.TestPersonaVoice. */
 export interface TestPersonaVoiceRequest {
-  /** Required. The persona ID to test the voice for. Also accepts "default". */
-  personaId?: string | undefined;
   /** Required. The text to test the voice for. */
   text?: string | undefined;
+  /** Required. The persona ID to test the voice for. Also accepts "default". */
+  personaId?: string | undefined;
 }
 export interface TestPersonaVoiceProjectsLocationsAppsRequest extends TestPersonaVoiceRequest {
   /** Required. the resource name of the app to test the persona voice for. Format: `projects/{project}/locations/{location}/apps/{app}` */
@@ -5590,10 +5590,10 @@ export interface UpdateSecuritySettingsProjectsLocationsRequest extends Omit<
 }
 /** Request message for EvaluationService.UploadEvaluationAudio. */
 export interface UploadEvaluationAudioRequest {
-  /** Optional. The Google Cloud Storage URI of the previously uploaded audio file to be deleted. Format: `gs:///` */
-  previousAudioGcsUri?: string | undefined;
   /** Required. The raw audio bytes. The format of the audio must be single-channel LINEAR16 with a sample rate of 16kHz (default InputAudioConfig). */
   audioContent?: string | undefined;
+  /** Optional. The Google Cloud Storage URI of the previously uploaded audio file to be deleted. Format: `gs:///` */
+  previousAudioGcsUri?: string | undefined;
 }
 export interface UploadEvaluationAudioProjectsLocationsAppsEvaluationsRequest extends UploadEvaluationAudioRequest {
   /** Required. The resource name of the Evaluation for which to upload the evaluation audio. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}` */
@@ -5601,12 +5601,12 @@ export interface UploadEvaluationAudioProjectsLocationsAppsEvaluationsRequest ex
 }
 /** Response message for EvaluationService.UploadEvaluationAudio. */
 export interface UploadEvaluationAudioResponse {
-  /** The transcript of the audio, generated by Cloud Speech-to-Text. */
-  transcript?: string | undefined;
-  /** The duration of the audio. */
-  duration?: string | undefined;
   /** The Google Cloud Storage URI where the uploaded audio file is stored. Format: `gs:///` */
   audioGcsUri?: string | undefined;
+  /** The duration of the audio. */
+  duration?: string | undefined;
+  /** The transcript of the audio, generated by Cloud Speech-to-Text. */
+  transcript?: string | undefined;
 }
 export type BatchDeleteProjectsLocationsAppsConversationsError =
   | NotFound
@@ -5649,11 +5649,11 @@ export const cancelAssistantTurnProjectsLocationsAppsAssistantSessions: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3585,
-    __c112,
+    3617,
+    __c113,
     1,
   ) as any as S.Schema<CancelAssistantTurnProjectsLocationsAppsAssistantSessionsRequest>,
-  output: __S(3586, __c112, 2) as any as S.Schema<CancelAssistantTurnResponse>,
+  output: __S(3618, __c113, 2) as any as S.Schema<CancelAssistantTurnResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5675,8 +5675,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  input: __S(4128, __c129, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5698,8 +5698,8 @@ export const chatAiAssistantProjectsLocationsApps: API.OperationMethod<
   ChatAiAssistantProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4513, __c141, 1) as any as S.Schema<ChatAiAssistantProjectsLocationsAppsRequest>,
-  output: __S(4514, __c141, 2) as any as S.Schema<ChatAiAssistantResponse>,
+  input: __S(4545, __c142, 1) as any as S.Schema<ChatAiAssistantProjectsLocationsAppsRequest>,
+  output: __S(4546, __c142, 2) as any as S.Schema<ChatAiAssistantResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5721,7 +5721,7 @@ export const createProjectsLocationsApps: API.OperationMethod<
   CreateProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<CreateProjectsLocationsAppsRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<CreateProjectsLocationsAppsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -5744,8 +5744,8 @@ export const createProjectsLocationsAppsAgents: API.OperationMethod<
   CreateProjectsLocationsAppsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<CreateProjectsLocationsAppsAgentsRequest>,
-  output: __S(5675, __c177, 11) as any as S.Schema<Agent>,
+  input: __S(5568, __c174, 0) as any as S.Schema<CreateProjectsLocationsAppsAgentsRequest>,
+  output: __S(5707, __c178, 11) as any as S.Schema<Agent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6056,7 +6056,7 @@ export const deleteProjectsLocationsAppsAgents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<DeleteProjectsLocationsAppsAgentsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6083,7 +6083,7 @@ export const deleteProjectsLocationsAppsAssistantSessions: API.OperationMethod<
     __c75,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAppsAssistantSessionsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6106,7 +6106,7 @@ export const deleteProjectsLocationsAppsConversations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<DeleteProjectsLocationsAppsConversationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6129,7 +6129,7 @@ export const deleteProjectsLocationsAppsDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<DeleteProjectsLocationsAppsDeploymentsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6156,7 +6156,7 @@ export const deleteProjectsLocationsAppsEvaluationDatasets: API.OperationMethod<
     __c78,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAppsEvaluationDatasetsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6183,7 +6183,7 @@ export const deleteProjectsLocationsAppsEvaluationExpectations: API.OperationMet
     __c79,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAppsEvaluationExpectationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6229,7 +6229,7 @@ export const deleteProjectsLocationsAppsEvaluations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<DeleteProjectsLocationsAppsEvaluationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6256,7 +6256,7 @@ export const deleteProjectsLocationsAppsEvaluationsResults: API.OperationMethod<
     __c82,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAppsEvaluationsResultsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6279,7 +6279,7 @@ export const deleteProjectsLocationsAppsExamples: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<DeleteProjectsLocationsAppsExamplesRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6302,7 +6302,7 @@ export const deleteProjectsLocationsAppsGuardrails: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<DeleteProjectsLocationsAppsGuardrailsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6329,7 +6329,7 @@ export const deleteProjectsLocationsAppsScheduledEvaluationRuns: API.OperationMe
     __c85,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAppsScheduledEvaluationRunsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6352,7 +6352,7 @@ export const deleteProjectsLocationsAppsTools: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<DeleteProjectsLocationsAppsToolsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6375,7 +6375,7 @@ export const deleteProjectsLocationsAppsToolsets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<DeleteProjectsLocationsAppsToolsetsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6398,7 +6398,7 @@ export const deleteProjectsLocationsAppsVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<DeleteProjectsLocationsAppsVersionsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6421,7 +6421,7 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<Empty>,
+  output: __S(4160, __c130, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6489,7 +6489,7 @@ export const exportProjectsLocationsAppsEvaluationRuns: API.OperationMethod<
   ExportProjectsLocationsAppsEvaluationRunsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3201, __c100, 1) as any as S.Schema<ExportProjectsLocationsAppsEvaluationRunsRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ExportProjectsLocationsAppsEvaluationRunsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6512,7 +6512,7 @@ export const exportProjectsLocationsAppsEvaluations: API.OperationMethod<
   ExportProjectsLocationsAppsEvaluationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3265, __c102, 1) as any as S.Schema<ExportProjectsLocationsAppsEvaluationsRequest>,
+  input: __S(3297, __c103, 1) as any as S.Schema<ExportProjectsLocationsAppsEvaluationsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6536,9 +6536,9 @@ export const exportProjectsLocationsAppsEvaluationsResults: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3297,
-    __c103,
-    1,
+    3328,
+    __c104,
+    0,
   ) as any as S.Schema<ExportProjectsLocationsAppsEvaluationsResultsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6562,7 +6562,7 @@ export const generateAppResourceProjectsLocationsApps: API.OperationMethod<
   GenerateAppResourceProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3348, __c104, 20) as any as S.Schema<GenerateAppResourceProjectsLocationsAppsRequest>,
+  input: __S(3380, __c105, 20) as any as S.Schema<GenerateAppResourceProjectsLocationsAppsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -6586,11 +6586,11 @@ export const generateChatTokenProjectsLocationsAppsSessions: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3361,
-    __c105,
+    3393,
+    __c106,
     1,
   ) as any as S.Schema<GenerateChatTokenProjectsLocationsAppsSessionsRequest>,
-  output: __S(3362, __c105, 2) as any as S.Schema<GenerateChatTokenResponse>,
+  output: __S(3394, __c106, 2) as any as S.Schema<GenerateChatTokenResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6613,8 +6613,8 @@ export const generateEvaluationProjectsLocationsAppsConversations: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3393,
-    __c106,
+    3425,
+    __c107,
     1,
   ) as any as S.Schema<GenerateEvaluationProjectsLocationsAppsConversationsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
@@ -6640,11 +6640,11 @@ export const generateOnboardingSuggestionsProjectsLocationsApps: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3425,
-    __c107,
+    3457,
+    __c108,
     1,
   ) as any as S.Schema<GenerateOnboardingSuggestionsProjectsLocationsAppsRequest>,
-  output: __S(3429, __c107, 5) as any as S.Schema<GenerateOnboardingSuggestionsResponse>,
+  output: __S(3461, __c108, 5) as any as S.Schema<GenerateOnboardingSuggestionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6661,8 +6661,8 @@ export const getExtendedAgentCardProjectsLocationsApps: API.OperationMethod<
   GetExtendedAgentCardProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<GetExtendedAgentCardProjectsLocationsAppsRequest>,
-  output: __S(3515, __c109, 27) as any as S.Schema<LfA2aV1AgentCard>,
+  input: __S(3488, __c109, 0) as any as S.Schema<GetExtendedAgentCardProjectsLocationsAppsRequest>,
+  output: __S(3547, __c110, 27) as any as S.Schema<LfA2aV1AgentCard>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6683,11 +6683,11 @@ export const getExtendedAgentCardProjectsLocationsAppsDeployments: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3520,
-    __c110,
+    3552,
+    __c111,
     0,
   ) as any as S.Schema<GetExtendedAgentCardProjectsLocationsAppsDeploymentsRequest>,
-  output: __S(3515, __c109, 27) as any as S.Schema<LfA2aV1AgentCard>,
+  output: __S(3547, __c110, 27) as any as S.Schema<LfA2aV1AgentCard>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6708,11 +6708,11 @@ export const getExtendedAgentCardProjectsLocationsAppsVersions: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3552,
-    __c111,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<GetExtendedAgentCardProjectsLocationsAppsVersionsRequest>,
-  output: __S(3515, __c109, 27) as any as S.Schema<LfA2aV1AgentCard>,
+  output: __S(3547, __c110, 27) as any as S.Schema<LfA2aV1AgentCard>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6729,8 +6729,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<Location>,
+  input: __S(3648, __c114, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6747,8 +6747,8 @@ export const getProjectsLocationsApps: API.OperationMethod<
   GetProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetProjectsLocationsAppsRequest>,
-  output: __S(5151, __c160, 31) as any as S.Schema<App>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetProjectsLocationsAppsRequest>,
+  output: __S(5183, __c161, 31) as any as S.Schema<App>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6765,8 +6765,8 @@ export const getProjectsLocationsAppsAgents: API.OperationMethod<
   GetProjectsLocationsAppsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetProjectsLocationsAppsAgentsRequest>,
-  output: __S(5675, __c177, 11) as any as S.Schema<Agent>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsAppsAgentsRequest>,
+  output: __S(5707, __c178, 11) as any as S.Schema<Agent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6783,7 +6783,7 @@ export const getProjectsLocationsAppsAssistantSessions: API.OperationMethod<
   GetProjectsLocationsAppsAssistantSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsAppsAssistantSessionsRequest>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetProjectsLocationsAppsAssistantSessionsRequest>,
   output: __S(36, __c1, 4) as any as S.Schema<AssistantSession>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6801,8 +6801,8 @@ export const getProjectsLocationsAppsChangelogs: API.OperationMethod<
   GetProjectsLocationsAppsChangelogsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<GetProjectsLocationsAppsChangelogsRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<Changelog>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetProjectsLocationsAppsChangelogsRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<Changelog>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6819,8 +6819,8 @@ export const getProjectsLocationsAppsConversations: API.OperationMethod<
   GetProjectsLocationsAppsConversationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetProjectsLocationsAppsConversationsRequest>,
-  output: __S(3874, __c121, 2) as any as S.Schema<Conversation>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetProjectsLocationsAppsConversationsRequest>,
+  output: __S(3906, __c122, 2) as any as S.Schema<Conversation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6837,7 +6837,7 @@ export const getProjectsLocationsAppsDeployments: API.OperationMethod<
   GetProjectsLocationsAppsDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetProjectsLocationsAppsDeploymentsRequest>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectsLocationsAppsDeploymentsRequest>,
   output: __S(487, __c15, 7) as any as S.Schema<Deployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6855,7 +6855,7 @@ export const getProjectsLocationsAppsEvaluationDatasets: API.OperationMethod<
   GetProjectsLocationsAppsEvaluationDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationDatasetsRequest>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationDatasetsRequest>,
   output: __S(992, __c31, 0) as any as S.Schema<EvaluationDataset>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6874,8 +6874,8 @@ export const getProjectsLocationsAppsEvaluationExpectations: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4000,
-    __c125,
+    4032,
+    __c126,
     0,
   ) as any as S.Schema<GetProjectsLocationsAppsEvaluationExpectationsRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<EvaluationExpectation>,
@@ -6895,8 +6895,8 @@ export const getProjectsLocationsAppsEvaluationRuns: API.OperationMethod<
   GetProjectsLocationsAppsEvaluationRunsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationRunsRequest>,
-  output: __S(4077, __c127, 13) as any as S.Schema<EvaluationRun>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationRunsRequest>,
+  output: __S(4109, __c128, 13) as any as S.Schema<EvaluationRun>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6913,7 +6913,7 @@ export const getProjectsLocationsAppsEvaluations: API.OperationMethod<
   GetProjectsLocationsAppsEvaluationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationsRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationsRequest>,
   output: __S(1544, __c48, 8) as any as S.Schema<Evaluation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6931,8 +6931,8 @@ export const getProjectsLocationsAppsEvaluationsResults: API.OperationMethod<
   GetProjectsLocationsAppsEvaluationsResultsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationsResultsRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<EvaluationResult>,
+  input: __S(4224, __c132, 0) as any as S.Schema<GetProjectsLocationsAppsEvaluationsResultsRequest>,
+  output: __S(1440, __c45, 0) as any as S.Schema<EvaluationResult>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6949,7 +6949,7 @@ export const getProjectsLocationsAppsExamples: API.OperationMethod<
   GetProjectsLocationsAppsExamplesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetProjectsLocationsAppsExamplesRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetProjectsLocationsAppsExamplesRequest>,
   output: __S(1664, __c52, 0) as any as S.Schema<Example>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6967,7 +6967,7 @@ export const getProjectsLocationsAppsGuardrails: API.OperationMethod<
   GetProjectsLocationsAppsGuardrailsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetProjectsLocationsAppsGuardrailsRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<GetProjectsLocationsAppsGuardrailsRequest>,
   output: __S(1742, __c54, 14) as any as S.Schema<Guardrail>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -6989,8 +6989,8 @@ export const getProjectsLocationsAppsScheduledEvaluationRuns: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4288,
-    __c134,
+    4320,
+    __c135,
     0,
   ) as any as S.Schema<GetProjectsLocationsAppsScheduledEvaluationRunsRequest>,
   output: __S(1857, __c58, 1) as any as S.Schema<ScheduledEvaluationRun>,
@@ -7010,7 +7010,7 @@ export const getProjectsLocationsAppsTools: API.OperationMethod<
   GetProjectsLocationsAppsToolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetProjectsLocationsAppsToolsRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetProjectsLocationsAppsToolsRequest>,
   output: __S(2019, __c63, 3) as any as S.Schema<Tool>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -7028,7 +7028,7 @@ export const getProjectsLocationsAppsToolsets: API.OperationMethod<
   GetProjectsLocationsAppsToolsetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetProjectsLocationsAppsToolsetsRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetProjectsLocationsAppsToolsetsRequest>,
   output: __S(2087, __c65, 7) as any as S.Schema<Toolset>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -7046,7 +7046,7 @@ export const getProjectsLocationsAppsVersions: API.OperationMethod<
   GetProjectsLocationsAppsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetProjectsLocationsAppsVersionsRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetProjectsLocationsAppsVersionsRequest>,
   output: __S(2305, __c72, 1) as any as S.Schema<AppVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -7064,7 +7064,7 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -7082,8 +7082,8 @@ export const getSecuritySettingsProjectsLocations: API.OperationMethod<
   GetSecuritySettingsProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetSecuritySettingsProjectsLocationsRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<SecuritySettings>,
+  input: __S(4480, __c140, 0) as any as S.Schema<GetSecuritySettingsProjectsLocationsRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<SecuritySettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7105,8 +7105,8 @@ export const getToolSchemaProjectsLocationsApps: API.OperationMethod<
   GetToolSchemaProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4609, __c144, 1) as any as S.Schema<GetToolSchemaProjectsLocationsAppsRequest>,
-  output: __S(4610, __c144, 2) as any as S.Schema<RetrieveToolSchemaResponse>,
+  input: __S(4641, __c145, 1) as any as S.Schema<GetToolSchemaProjectsLocationsAppsRequest>,
+  output: __S(4642, __c145, 2) as any as S.Schema<RetrieveToolSchemaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7128,8 +7128,8 @@ export const getToolsProjectsLocationsAppsToolsets: API.OperationMethod<
   GetToolsProjectsLocationsAppsToolsetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4641, __c145, 1) as any as S.Schema<GetToolsProjectsLocationsAppsToolsetsRequest>,
-  output: __S(4642, __c145, 2) as any as S.Schema<RetrieveToolsResponse>,
+  input: __S(4673, __c146, 1) as any as S.Schema<GetToolsProjectsLocationsAppsToolsetsRequest>,
+  output: __S(4674, __c146, 2) as any as S.Schema<RetrieveToolsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7151,7 +7151,7 @@ export const importAppProjectsLocationsApps: API.OperationMethod<
   ImportAppProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4674, __c146, 2) as any as S.Schema<ImportAppProjectsLocationsAppsRequest>,
+  input: __S(4706, __c147, 2) as any as S.Schema<ImportAppProjectsLocationsAppsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7174,7 +7174,7 @@ export const importEvaluationsProjectsLocationsApps: API.OperationMethod<
   ImportEvaluationsProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4706, __c147, 2) as any as S.Schema<ImportEvaluationsProjectsLocationsAppsRequest>,
+  input: __S(4738, __c148, 2) as any as S.Schema<ImportEvaluationsProjectsLocationsAppsRequest>,
   output: __S(3168, __c99, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7193,8 +7193,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(4770, __c149, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7213,8 +7213,8 @@ export const listProjectsLocationsApps: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAppsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListProjectsLocationsAppsRequest>,
-  output: __S(4770, __c149, 2) as any as S.Schema<ListAppsResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ListProjectsLocationsAppsRequest>,
+  output: __S(4802, __c150, 2) as any as S.Schema<ListAppsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7233,8 +7233,8 @@ export const listProjectsLocationsAppsAgents: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListProjectsLocationsAppsAgentsRequest>,
-  output: __S(4801, __c150, 1) as any as S.Schema<ListAgentsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListProjectsLocationsAppsAgentsRequest>,
+  output: __S(4833, __c151, 1) as any as S.Schema<ListAgentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7253,8 +7253,8 @@ export const listProjectsLocationsAppsAssistantSessions: API.PaginatedOperationM
   GcpOpContext,
   ListAssistantSessionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListProjectsLocationsAppsAssistantSessionsRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<ListAssistantSessionsResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ListProjectsLocationsAppsAssistantSessionsRequest>,
+  output: __S(4866, __c152, 2) as any as S.Schema<ListAssistantSessionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7273,8 +7273,8 @@ export const listProjectsLocationsAppsChangelogs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListChangelogsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListProjectsLocationsAppsChangelogsRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<ListChangelogsResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ListProjectsLocationsAppsChangelogsRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<ListChangelogsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7293,8 +7293,8 @@ export const listProjectsLocationsAppsConversations: API.PaginatedOperationMetho
   GcpOpContext,
   ListConversationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListProjectsLocationsAppsConversationsRequest>,
-  output: __S(4898, __c153, 2) as any as S.Schema<ListConversationsResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListProjectsLocationsAppsConversationsRequest>,
+  output: __S(4930, __c154, 2) as any as S.Schema<ListConversationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7313,8 +7313,8 @@ export const listProjectsLocationsAppsDeployments: API.PaginatedOperationMethod<
   GcpOpContext,
   ListDeploymentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ListProjectsLocationsAppsDeploymentsRequest>,
-  output: __S(5218, __c163, 2) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsLocationsAppsDeploymentsRequest>,
+  output: __S(5250, __c164, 2) as any as S.Schema<ListDeploymentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7334,11 +7334,11 @@ export const listProjectsLocationsAppsEvaluationDatasets: API.PaginatedOperation
   ListEvaluationDatasetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5248,
-    __c164,
+    5280,
+    __c165,
     0,
   ) as any as S.Schema<ListProjectsLocationsAppsEvaluationDatasetsRequest>,
-  output: __S(5250, __c164, 2) as any as S.Schema<ListEvaluationDatasetsResponse>,
+  output: __S(5282, __c165, 2) as any as S.Schema<ListEvaluationDatasetsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7361,11 +7361,11 @@ export const listProjectsLocationsAppsEvaluationExpectations: API.PaginatedOpera
   ListEvaluationExpectationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5280,
-    __c165,
+    5312,
+    __c166,
     0,
   ) as any as S.Schema<ListProjectsLocationsAppsEvaluationExpectationsRequest>,
-  output: __S(5282, __c165, 2) as any as S.Schema<ListEvaluationExpectationsResponse>,
+  output: __S(5314, __c166, 2) as any as S.Schema<ListEvaluationExpectationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7384,8 +7384,8 @@ export const listProjectsLocationsAppsEvaluationRuns: API.PaginatedOperationMeth
   GcpOpContext,
   ListEvaluationRunsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<ListProjectsLocationsAppsEvaluationRunsRequest>,
-  output: __S(5314, __c166, 2) as any as S.Schema<ListEvaluationRunsResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ListProjectsLocationsAppsEvaluationRunsRequest>,
+  output: __S(5346, __c167, 2) as any as S.Schema<ListEvaluationRunsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7404,8 +7404,8 @@ export const listProjectsLocationsAppsEvaluations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListEvaluationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<ListProjectsLocationsAppsEvaluationsRequest>,
-  output: __S(5346, __c167, 2) as any as S.Schema<ListEvaluationsResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsAppsEvaluationsRequest>,
+  output: __S(5378, __c168, 2) as any as S.Schema<ListEvaluationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7425,11 +7425,11 @@ export const listProjectsLocationsAppsEvaluationsResults: API.PaginatedOperation
   ListEvaluationResultsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5376,
-    __c168,
+    5408,
+    __c169,
     0,
   ) as any as S.Schema<ListProjectsLocationsAppsEvaluationsResultsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<ListEvaluationResultsResponse>,
+  output: __S(5409, __c169, 1) as any as S.Schema<ListEvaluationResultsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7448,8 +7448,8 @@ export const listProjectsLocationsAppsExamples: API.PaginatedOperationMethod<
   GcpOpContext,
   ListExamplesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ListProjectsLocationsAppsExamplesRequest>,
-  output: __S(5409, __c169, 1) as any as S.Schema<ListExamplesResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsAppsExamplesRequest>,
+  output: __S(5441, __c170, 1) as any as S.Schema<ListExamplesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7468,8 +7468,8 @@ export const listProjectsLocationsAppsGuardrails: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGuardrailsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsAppsGuardrailsRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<ListGuardrailsResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ListProjectsLocationsAppsGuardrailsRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<ListGuardrailsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7492,11 +7492,11 @@ export const listProjectsLocationsAppsScheduledEvaluationRuns: API.PaginatedOper
   ListScheduledEvaluationRunsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5472,
-    __c171,
+    5504,
+    __c172,
     0,
   ) as any as S.Schema<ListProjectsLocationsAppsScheduledEvaluationRunsRequest>,
-  output: __S(5474, __c171, 2) as any as S.Schema<ListScheduledEvaluationRunsResponse>,
+  output: __S(5506, __c172, 2) as any as S.Schema<ListScheduledEvaluationRunsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7515,8 +7515,8 @@ export const listProjectsLocationsAppsTools: API.PaginatedOperationMethod<
   GcpOpContext,
   ListToolsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListProjectsLocationsAppsToolsRequest>,
-  output: __S(5505, __c172, 1) as any as S.Schema<ListToolsResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ListProjectsLocationsAppsToolsRequest>,
+  output: __S(5537, __c173, 1) as any as S.Schema<ListToolsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7535,8 +7535,8 @@ export const listProjectsLocationsAppsToolsets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListToolsetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<ListProjectsLocationsAppsToolsetsRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<ListToolsetsResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<ListProjectsLocationsAppsToolsetsRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<ListToolsetsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7555,8 +7555,8 @@ export const listProjectsLocationsAppsVersions: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAppVersionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<ListProjectsLocationsAppsVersionsRequest>,
-  output: __S(5730, __c179, 2) as any as S.Schema<ListAppVersionsResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListProjectsLocationsAppsVersionsRequest>,
+  output: __S(5762, __c180, 2) as any as S.Schema<ListAppVersionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7575,8 +7575,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(5794, __c181, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7599,8 +7599,8 @@ export const patchProjectsLocationsApps: API.OperationMethod<
   PatchProjectsLocationsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<PatchProjectsLocationsAppsRequest>,
-  output: __S(5151, __c160, 31) as any as S.Schema<App>,
+  input: __S(5824, __c182, 0) as any as S.Schema<PatchProjectsLocationsAppsRequest>,
+  output: __S(5183, __c161, 31) as any as S.Schema<App>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7622,8 +7622,8 @@ export const patchProjectsLocationsAppsAgents: API.OperationMethod<
   PatchProjectsLocationsAppsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<PatchProjectsLocationsAppsAgentsRequest>,
-  output: __S(5675, __c177, 11) as any as S.Schema<Agent>,
+  input: __S(5856, __c183, 0) as any as S.Schema<PatchProjectsLocationsAppsAgentsRequest>,
+  output: __S(5707, __c178, 11) as any as S.Schema<Agent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7645,7 +7645,7 @@ export const patchProjectsLocationsAppsDeployments: API.OperationMethod<
   PatchProjectsLocationsAppsDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<PatchProjectsLocationsAppsDeploymentsRequest>,
+  input: __S(5888, __c184, 0) as any as S.Schema<PatchProjectsLocationsAppsDeploymentsRequest>,
   output: __S(487, __c15, 7) as any as S.Schema<Deployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7669,8 +7669,8 @@ export const patchProjectsLocationsAppsEvaluationDatasets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5888,
-    __c184,
+    5920,
+    __c185,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAppsEvaluationDatasetsRequest>,
   output: __S(992, __c31, 0) as any as S.Schema<EvaluationDataset>,
@@ -7696,8 +7696,8 @@ export const patchProjectsLocationsAppsEvaluationExpectations: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5920,
-    __c185,
+    5952,
+    __c186,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAppsEvaluationExpectationsRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<EvaluationExpectation>,
@@ -7722,7 +7722,7 @@ export const patchProjectsLocationsAppsEvaluations: API.OperationMethod<
   PatchProjectsLocationsAppsEvaluationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<PatchProjectsLocationsAppsEvaluationsRequest>,
+  input: __S(5984, __c187, 0) as any as S.Schema<PatchProjectsLocationsAppsEvaluationsRequest>,
   output: __S(1544, __c48, 8) as any as S.Schema<Evaluation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -7745,7 +7745,7 @@ export const patchProjectsLocationsAppsExamples: API.OperationMethod<
   PatchProjectsLocationsAppsExamplesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<PatchProjectsLocationsAppsExamplesRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<PatchProjectsLocationsAppsExamplesRequest>,
   output: __S(1664, __c52, 0) as any as S.Schema<Example>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -8226,7 +8226,7 @@ export const updateSecuritySettingsProjectsLocations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<UpdateSecuritySettingsProjectsLocationsRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<SecuritySettings>,
+  output: __S(4513, __c141, 1) as any as S.Schema<SecuritySettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8298,20 +8298,20 @@ function __c1(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           startTime: S.optional(S.String),
-          lastProgressTime: S.optional(S.String),
           orphanDeadlineTime: S.optional(S.String),
           turnId: S.optional(S.String),
+          lastProgressTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActiveTurnInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          turnIndex: S.optional(S.Number),
-          gcsUri: S.optional(S.String),
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
+          gcsUri: S.optional(S.String),
+          id: S.optional(S.String),
           mimeType: S.optional(S.String),
+          turnIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AssistantSessionArtifact" });
     case 3:
@@ -8319,18 +8319,18 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          activeTurn: S.optional(__S(33, __c1, 1)),
-          userResponseSuggestions: S.optional(__S(68, __c2, 4)),
-          updateTime: S.optional(S.String),
-          sessionCheckpoint: S.optional(__S(4544, __c142, 0)),
+          messages: S.optional(__S(32, __c1, 0)),
           touchedApps: S.optional(__S(3008, __c94, 0)),
+          state: S.optional(S.String),
+          activeTurn: S.optional(__S(33, __c1, 1)),
+          sessionCheckpoint: S.optional(__S(4576, __c143, 0)),
           name: S.optional(S.String),
+          userResponseSuggestions: S.optional(__S(68, __c2, 4)),
           requestor: S.optional(S.String),
           artifacts: S.optional(__S(35, __c1, 3)),
-          messages: S.optional(__S(32, __c1, 0)),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssistantSession" });
   }
@@ -8340,8 +8340,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           value: S.optional(__S(3072, __c96, 0)),
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(3072, __c96, 0)),
           type: S.optional(S.String),
         }),
@@ -8349,11 +8349,11 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
-          createTime: S.optional(S.String),
-          typedPayload: S.optional(__S(64, __c2, 0)),
           payload: S.optional(__S(3072, __c96, 0)),
+          typedPayload: S.optional(__S(64, __c2, 0)),
+          createTime: S.optional(S.String),
           thought: S.optional(S.String),
+          text: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssistantChunk" });
     case 2:
@@ -8362,9 +8362,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           eventTime: S.optional(S.String),
-          attachedGcsUris: S.optional(__S(3008, __c94, 0)),
-          chunks: S.optional(__S(66, __c2, 2)),
           role: S.optional(S.String),
+          chunks: S.optional(__S(66, __c2, 2)),
+          attachedGcsUris: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "AssistantMessage" });
     case 4:
@@ -8382,8 +8382,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(1742, __c54, 14),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8462,8 +8462,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(2305, __c72, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8481,7 +8481,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4128, __c129, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4160, __c130, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8558,7 +8558,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           evaluationResultId: S.String.pipe(T.Label()),
-          body: S.optional(__S(4128, __c129, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4160, __c130, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8593,75 +8593,75 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1570, __c49, 2));
+      return S.suspend(() =>
+        S.Struct({
+          webhookHeaders: S.optional(__S(5216, __c163, 0)),
+          payload: S.optional(__S(3072, __c96, 0)),
+          endUserMetadata: S.optional(__S(3072, __c96, 0)),
+        }),
+      ).annotate({ identifier: "SessionConfigRemoteDialogflowQueryParameters" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          payload: S.optional(__S(3072, __c96, 0)),
-          endUserMetadata: S.optional(__S(3072, __c96, 0)),
-          webhookHeaders: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "SessionConfigRemoteDialogflowQueryParameters" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          useToolFakes: S.optional(S.Boolean),
-          inputAudioConfig: S.optional(__S(1313, __c41, 1)),
-          includeLlmThoughtSummary: S.optional(S.Boolean),
-          outputAudioConfig: S.optional(__S(1312, __c41, 0)),
-          excludeDiagnosticInfo: S.optional(S.Boolean),
-          remoteDialogflowQueryParameters: S.optional(__S(417, __c13, 1)),
-          timeZone: S.optional(S.String),
-          entryAgent: S.optional(S.String),
-          enableTextStreaming: S.optional(S.Boolean),
-          historicalContexts: S.optional(__S(1632, __c51, 0)),
-          includeProgressUpdate: S.optional(S.Boolean),
+          inputAudioConfig: S.optional(__S(1312, __c41, 0)),
           deployment: S.optional(S.String),
+          historicalContexts: S.optional(__S(1632, __c51, 0)),
+          entryAgent: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          useToolFakes: S.optional(S.Boolean),
+          outputAudioConfig: S.optional(__S(1313, __c41, 1)),
+          includeLlmThoughtSummary: S.optional(S.Boolean),
+          remoteDialogflowQueryParameters: S.optional(__S(416, __c13, 0)),
+          enableTextStreaming: S.optional(S.Boolean),
+          includeProgressUpdate: S.optional(S.Boolean),
+          excludeDiagnosticInfo: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SessionConfig" });
+    case 2:
+      return S.Array(__S(1570, __c49, 2));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inputs: S.optional(__S(416, __c13, 0)),
-          config: S.optional(__S(418, __c13, 2)),
+          config: S.optional(__S(417, __c13, 1)),
+          inputs: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "RunSessionRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(3072, __c96, 0)),
-        }),
-      ).annotate({ identifier: "EndSession" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          rootSpan: S.optional(__S(1345, __c42, 1)),
           messages: S.optional(__S(1632, __c51, 0)),
+          rootSpan: S.optional(__S(1345, __c42, 1)),
         }),
       ).annotate({ identifier: "SessionOutputDiagnosticInfo" });
+    case 5:
+      return S.Array(__S(1216, __c38, 0));
     case 6:
-      return S.Array(__S(1217, __c38, 1));
+      return S.suspend(() =>
+        S.Struct({
+          toolCalls: S.optional(__S(421, __c13, 5)),
+        }),
+      ).annotate({ identifier: "ToolCalls" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          toolCalls: S.optional(__S(422, __c13, 6)),
+          metadata: S.optional(__S(3072, __c96, 0)),
         }),
-      ).annotate({ identifier: "ToolCalls" });
+      ).annotate({ identifier: "EndSession" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          googleSearchSuggestions: S.optional(__S(2914, __c91, 2)),
-          turnCompleted: S.optional(S.Boolean),
-          endSession: S.optional(__S(420, __c13, 4)),
-          audio: S.optional(S.String),
-          diagnosticInfo: S.optional(__S(421, __c13, 5)),
-          text: S.optional(S.String),
-          image: S.optional(__S(1249, __c39, 1)),
-          progress: S.optional(S.String),
-          turnIndex: S.optional(S.Number),
           payload: S.optional(__S(3072, __c96, 0)),
           citations: S.optional(__S(2919, __c91, 7)),
-          toolCalls: S.optional(__S(423, __c13, 7)),
+          turnCompleted: S.optional(S.Boolean),
+          diagnosticInfo: S.optional(__S(420, __c13, 4)),
+          text: S.optional(S.String),
+          toolCalls: S.optional(__S(422, __c13, 6)),
+          image: S.optional(__S(1248, __c39, 0)),
+          googleSearchSuggestions: S.optional(__S(2914, __c91, 2)),
+          endSession: S.optional(__S(423, __c13, 7)),
+          audio: S.optional(S.String),
+          turnIndex: S.optional(S.Number),
+          progress: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionOutput" });
     case 9:
@@ -8699,10 +8699,14 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authCode: S.optional(S.String),
+          wabaId: S.optional(S.String),
+          pin: S.optional(S.String),
           conversationProfileId: S.optional(S.String),
+          authCode: S.optional(S.String),
+          businessAccountId: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InstagramCredentials" });
+      ).annotate({ identifier: "WhatsAppCredentials" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8712,53 +8716,49 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          appVersion: S.optional(S.String),
-          id: S.optional(S.String),
-          trafficPercentage: S.optional(S.Number),
+          conversationProfileId: S.optional(S.String),
+          authCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExperimentConfigVersionReleaseTrafficAllocation" });
+      ).annotate({ identifier: "InstagramCredentials" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          trafficAllocations: S.optional(__S(483, __c15, 3)),
-          state: S.optional(S.String),
+          trafficPercentage: S.optional(S.Number),
+          appVersion: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExperimentConfigVersionRelease" });
+      ).annotate({ identifier: "ExperimentConfigVersionReleaseTrafficAllocation" });
+    case 4:
+      return S.Array(__S(483, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          versionRelease: S.optional(__S(484, __c15, 4)),
+          state: S.optional(S.String),
+          trafficAllocations: S.optional(__S(484, __c15, 4)),
         }),
-      ).annotate({ identifier: "ExperimentConfig" });
+      ).annotate({ identifier: "ExperimentConfigVersionRelease" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          businessAccountId: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-          pin: S.optional(S.String),
-          wabaId: S.optional(S.String),
-          authCode: S.optional(S.String),
-          conversationProfileId: S.optional(S.String),
+          versionRelease: S.optional(__S(485, __c15, 5)),
         }),
-      ).annotate({ identifier: "WhatsAppCredentials" });
+      ).annotate({ identifier: "ExperimentConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          instagramCredentials: S.optional(__S(480, __c15, 0)),
-          createTime: S.optional(S.String),
-          agentRegistryDeployment: S.optional(__S(481, __c15, 1)),
-          modelSettings: S.optional(__S(5152, __c161, 0)),
-          experimentConfig: S.optional(__S(485, __c15, 5)),
-          channelProfile: S.optional(__S(4965, __c155, 5)),
-          appVersion: S.optional(S.String),
-          modality: S.optional(S.String),
-          whatsappCredentials: S.optional(__S(486, __c15, 6)),
           updateTime: S.optional(S.String),
+          whatsappCredentials: S.optional(__S(480, __c15, 0)),
+          displayName: S.optional(S.String),
+          etag: S.optional(S.String),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
+          agentRegistryDeployment: S.optional(__S(481, __c15, 1)),
+          instagramCredentials: S.optional(__S(482, __c15, 2)),
+          modality: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          experimentConfig: S.optional(__S(486, __c15, 6)),
+          channelProfile: S.optional(__S(4997, __c156, 5)),
+          appVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Deployment" });
   }
@@ -8788,7 +8788,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           task: S.optional(__S(587, __c18, 11)),
-          message: S.optional(__S(581, __c18, 5)),
+          message: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "LfA2aV1SendMessageResponse" });
   }
@@ -8798,97 +8798,97 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scheme: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1AuthenticationInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tenant: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          id: S.optional(S.String),
-          taskId: S.optional(S.String),
-          authentication: S.optional(__S(576, __c18, 0)),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1TaskPushNotificationConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          historyLength: S.optional(S.Number),
-          acceptedOutputModes: S.optional(__S(3008, __c94, 0)),
-          returnImmediately: S.optional(S.Boolean),
-          taskPushNotificationConfig: S.optional(__S(577, __c18, 1)),
-        }),
-      ).annotate({ identifier: "LfA2aV1SendMessageConfiguration" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          metadata: S.optional(__S(3072, __c96, 0)),
-          url: S.optional(S.String),
           data: S.optional(S.Unknown),
+          url: S.optional(S.String),
           raw: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
           filename: S.optional(S.String),
+          text: S.optional(S.String),
           mediaType: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1Part" });
+    case 1:
+      return S.Array(__S(576, __c18, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          parts: S.optional(__S(577, __c18, 1)),
+          contextId: S.optional(S.String),
+          extensions: S.optional(__S(3008, __c94, 0)),
+          taskId: S.optional(S.String),
+          messageId: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
+          referenceTaskIds: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "LfA2aV1Message" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          scheme: S.optional(S.String),
+          credentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "LfA2aV1AuthenticationInfo" });
     case 4:
-      return S.Array(__S(579, __c18, 3));
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          tenant: S.optional(S.String),
+          authentication: S.optional(__S(579, __c18, 3)),
+          taskId: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LfA2aV1TaskPushNotificationConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          parts: S.optional(__S(580, __c18, 4)),
-          metadata: S.optional(__S(3072, __c96, 0)),
-          contextId: S.optional(S.String),
-          referenceTaskIds: S.optional(__S(3008, __c94, 0)),
-          taskId: S.optional(S.String),
-          role: S.optional(S.String),
-          extensions: S.optional(__S(3008, __c94, 0)),
-          messageId: S.optional(S.String),
+          taskPushNotificationConfig: S.optional(__S(580, __c18, 4)),
+          returnImmediately: S.optional(S.Boolean),
+          historyLength: S.optional(S.Number),
+          acceptedOutputModes: S.optional(__S(3008, __c94, 0)),
         }),
-      ).annotate({ identifier: "LfA2aV1Message" });
+      ).annotate({ identifier: "LfA2aV1SendMessageConfiguration" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          configuration: S.optional(__S(578, __c18, 2)),
-          message: S.optional(__S(581, __c18, 5)),
           metadata: S.optional(__S(3072, __c96, 0)),
+          message: S.optional(__S(578, __c18, 2)),
+          configuration: S.optional(__S(581, __c18, 5)),
         }),
       ).annotate({ identifier: "LfA2aV1SendMessageRequest" });
     case 7:
-      return S.Array(__S(581, __c18, 5));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          message: S.optional(__S(578, __c18, 2)),
+        }),
+      ).annotate({ identifier: "LfA2aV1TaskStatus" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(3072, __c96, 0)),
-          name: S.optional(S.String),
-          artifactId: S.optional(S.String),
-          extensions: S.optional(__S(3008, __c94, 0)),
-          parts: S.optional(__S(580, __c18, 4)),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          parts: S.optional(__S(577, __c18, 1)),
+          metadata: S.optional(__S(3072, __c96, 0)),
+          extensions: S.optional(__S(3008, __c94, 0)),
+          artifactId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1Artifact" });
     case 9:
       return S.Array(__S(584, __c18, 8));
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.optional(S.String),
-          message: S.optional(__S(581, __c18, 5)),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1TaskStatus" });
+      return S.Array(__S(578, __c18, 2));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(3072, __c96, 0)),
-          contextId: S.optional(S.String),
-          history: S.optional(__S(583, __c18, 7)),
+          status: S.optional(__S(583, __c18, 7)),
           artifacts: S.optional(__S(585, __c18, 9)),
-          status: S.optional(__S(586, __c18, 10)),
           id: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
+          history: S.optional(__S(586, __c18, 10)),
+          contextId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1Task" });
   }
@@ -8936,34 +8936,34 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          answerText: S.optional(S.String),
-          confirmed: S.optional(S.Boolean),
-          confirmationId: S.optional(S.String),
+          status: S.optional(S.String),
+          error: S.optional(__S(3136, __c98, 0)),
+          operationType: S.optional(S.String),
+          deduplicationToken: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
+          operationName: S.optional(S.String),
+          targetResourceName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AssistantConfirmationResponse" });
+      ).annotate({ identifier: "OperationCompletedEvent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          targetResourceName: S.optional(S.String),
-          operationType: S.optional(S.String),
-          metadata: S.optional(__S(3072, __c96, 0)),
-          operationName: S.optional(S.String),
-          deduplicationToken: S.optional(S.String),
-          status: S.optional(S.String),
-          error: S.optional(__S(3136, __c98, 0)),
+          confirmationId: S.optional(S.String),
+          confirmed: S.optional(S.Boolean),
+          answerText: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperationCompletedEvent" });
+      ).annotate({ identifier: "AssistantConfirmationResponse" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          confirmationResponse: S.optional(__S(672, __c21, 0)),
-          resumeFromSequenceNumber: S.optional(S.String),
-          contextToken: S.optional(S.String),
-          attachedGcsUris: S.optional(__S(3008, __c94, 0)),
-          clientCapabilities: S.optional(__S(3904, __c122, 0)),
+          operationCompletedEvent: S.optional(__S(672, __c21, 0)),
           attachOnly: S.optional(S.Boolean),
+          contextToken: S.optional(S.String),
           message: S.optional(S.String),
-          operationCompletedEvent: S.optional(__S(673, __c21, 1)),
+          confirmationResponse: S.optional(__S(673, __c21, 1)),
+          attachedGcsUris: S.optional(__S(3008, __c94, 0)),
+          resumeFromSequenceNumber: S.optional(S.String),
+          clientCapabilities: S.optional(__S(3936, __c123, 0)),
         }),
       ).annotate({ identifier: "StreamChatAiAssistantRequest" });
     case 3:
@@ -8986,122 +8986,122 @@ function __c21(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          touchedApps: S.optional(__S(3008, __c94, 0)),
-          finalSequenceNumber: S.optional(S.String),
-          turnId: S.optional(S.String),
           reason: S.optional(S.String),
+          turnId: S.optional(S.String),
+          finalSequenceNumber: S.optional(S.String),
+          touchedApps: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "TurnCompletedEvent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          contractFinalized: S.optional(S.Boolean),
+          details: S.optional(S.String),
+          submitText: S.optional(S.String),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OptionQuestionsChunkOption" });
+    case 6:
+      return S.Array(__S(677, __c21, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          question: S.optional(S.String),
+          options: S.optional(__S(678, __c21, 6)),
+        }),
+      ).annotate({ identifier: "OptionQuestionsChunkQuestion" });
+    case 8:
+      return S.Array(__S(679, __c21, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.optional(S.String),
+          displayName: S.optional(S.String),
+          targetApp: S.optional(S.String),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssistantConfirmationRequestTarget" });
+    case 10:
+      return S.Array(__S(681, __c21, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          questions: S.optional(__S(680, __c21, 8)),
+          negativeLabel: S.optional(S.String),
+          confirmationId: S.optional(S.String),
+          targets: S.optional(__S(682, __c21, 10)),
+          tool: S.optional(S.String),
+          agentName: S.optional(S.String),
+          context: S.optional(S.String),
+          positiveLabel: S.optional(S.String),
+          expireTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssistantConfirmationRequest" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           contractStreamingPhase: S.optional(S.String),
-          contractDraftComplete: S.optional(S.Boolean),
+          contractFinalized: S.optional(S.Boolean),
           contractRelated: S.optional(S.Boolean),
+          contractDraftComplete: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TurnMetadata" });
-    case 6:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           turnId: S.optional(S.String),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "TurnHandoffEvent" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          displayName: S.optional(S.String),
-          resource: S.optional(S.String),
-          targetApp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssistantConfirmationRequestTarget" });
-    case 8:
-      return S.Array(__S(679, __c21, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          details: S.optional(S.String),
-          submitText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OptionQuestionsChunkOption" });
-    case 10:
-      return S.Array(__S(681, __c21, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          options: S.optional(__S(682, __c21, 10)),
-          question: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OptionQuestionsChunkQuestion" });
-    case 12:
-      return S.Array(__S(683, __c21, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          negativeLabel: S.optional(S.String),
-          agentName: S.optional(S.String),
-          confirmationId: S.optional(S.String),
-          context: S.optional(S.String),
-          targets: S.optional(__S(680, __c21, 8)),
-          tool: S.optional(S.String),
-          positiveLabel: S.optional(S.String),
-          questions: S.optional(__S(684, __c21, 12)),
-          expireTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssistantConfirmationRequest" });
     case 14:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(690, __c21, 18)));
-    case 15:
       return S.suspend(() =>
         S.Struct({
-          orphanDeadlineTime: S.optional(S.String),
-          resolvedSequenceNumber: S.optional(S.String),
-          turnId: S.optional(S.String),
-          events: S.optional(__S(686, __c21, 14)),
+          questions: S.optional(__S(680, __c21, 8)),
         }),
-      ).annotate({ identifier: "TurnResumeSnapshot" });
-    case 16:
+      ).annotate({ identifier: "OptionQuestionsChunk" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           contentDelta: S.optional(S.String),
           displayName: S.optional(S.String),
-          mimeType: S.optional(S.String),
           targetApp: S.optional(S.String),
-          gcsUri: S.optional(S.String),
           state: S.optional(S.String),
           artifactId: S.optional(S.String),
+          gcsUri: S.optional(S.String),
+          mimeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArtifactChunk" });
+    case 16:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(690, __c21, 18)));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          questions: S.optional(__S(684, __c21, 12)),
+          orphanDeadlineTime: S.optional(S.String),
+          events: S.optional(__S(688, __c21, 16)),
+          resolvedSequenceNumber: S.optional(S.String),
+          turnId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OptionQuestionsChunk" });
+      ).annotate({ identifier: "TurnResumeSnapshot" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           turnCompleted: S.optional(__S(676, __c21, 4)),
-          turnMetadata: S.optional(__S(677, __c21, 5)),
-          toolCall: S.optional(__S(1217, __c38, 1)),
-          uiEvent: S.optional(__S(4576, __c143, 0)),
-          toolResponse: S.optional(__S(1216, __c38, 0)),
-          handoff: S.optional(__S(678, __c21, 6)),
+          confirmationRequest: S.optional(__S(683, __c21, 11)),
+          eventId: S.optional(S.String),
+          thoughtChunk: S.optional(S.String),
           eventTime: S.optional(S.String),
           textChunk: S.optional(S.String),
-          confirmationRequest: S.optional(__S(685, __c21, 13)),
-          turnInProgress: S.optional(S.Boolean),
-          resumeSnapshot: S.optional(__S(687, __c21, 15)),
-          artifactChunk: S.optional(__S(688, __c21, 16)),
-          eventId: S.optional(S.String),
-          optionQuestionsChunk: S.optional(__S(689, __c21, 17)),
-          thoughtChunk: S.optional(S.String),
-          status: S.optional(__S(3136, __c98, 0)),
-          sessionCheckpoint: S.optional(__S(4544, __c142, 0)),
           sequenceNumber: S.optional(S.String),
+          uiEvent: S.optional(__S(4608, __c144, 0)),
+          turnInProgress: S.optional(S.Boolean),
+          toolResponse: S.optional(__S(1217, __c38, 1)),
+          turnMetadata: S.optional(__S(684, __c21, 12)),
+          status: S.optional(__S(3136, __c98, 0)),
+          toolCall: S.optional(__S(1216, __c38, 0)),
+          sessionCheckpoint: S.optional(__S(4576, __c143, 0)),
+          handoff: S.optional(__S(685, __c21, 13)),
+          optionQuestionsChunk: S.optional(__S(686, __c21, 14)),
+          artifactChunk: S.optional(__S(687, __c21, 15)),
+          resumeSnapshot: S.optional(__S(689, __c21, 17)),
         }),
       ).annotate({ identifier: "StreamChatAiAssistantResponse" });
   }
@@ -9130,30 +9130,30 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          append: S.optional(S.Boolean),
+          status: S.optional(__S(583, __c18, 7)),
           contextId: S.optional(S.String),
-          taskId: S.optional(S.String),
-          artifact: S.optional(__S(584, __c18, 8)),
           metadata: S.optional(__S(3072, __c96, 0)),
-          lastChunk: S.optional(S.Boolean),
+          taskId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LfA2aV1TaskArtifactUpdateEvent" });
+      ).annotate({ identifier: "LfA2aV1TaskStatusUpdateEvent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(3072, __c96, 0)),
-          status: S.optional(__S(586, __c18, 10)),
-          taskId: S.optional(S.String),
           contextId: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
+          taskId: S.optional(S.String),
+          append: S.optional(S.Boolean),
+          lastChunk: S.optional(S.Boolean),
+          artifact: S.optional(__S(584, __c18, 8)),
         }),
-      ).annotate({ identifier: "LfA2aV1TaskStatusUpdateEvent" });
+      ).annotate({ identifier: "LfA2aV1TaskArtifactUpdateEvent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(581, __c18, 5)),
-          artifactUpdate: S.optional(__S(736, __c23, 0)),
+          statusUpdate: S.optional(__S(736, __c23, 0)),
           task: S.optional(__S(587, __c18, 11)),
-          statusUpdate: S.optional(__S(737, __c23, 1)),
+          artifactUpdate: S.optional(__S(737, __c23, 1)),
+          message: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "LfA2aV1StreamResponse" });
   }
@@ -9220,8 +9220,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          personaId: S.optional(S.String),
           text: S.optional(S.String),
+          personaId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestPersonaVoiceRequest" });
     case 1:
@@ -9252,7 +9252,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4481, __c140, 1),
+          __S(4513, __c141, 1),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9300,10 +9300,11 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          failCount: S.optional(S.Number),
+          passCount: S.optional(S.Number),
           tool: S.optional(S.String),
-          averageLatency: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AggregatedMetricsToolCallLatencyMetrics" });
+      ).annotate({ identifier: "AggregatedMetricsToolMetrics" });
     case 3:
       return S.Array(__S(962, __c30, 2));
     case 4:
@@ -9311,28 +9312,27 @@ function __c30(j: number): any {
         S.Struct({
           score: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AggregatedMetricsHallucinationMetrics" });
+      ).annotate({ identifier: "AggregatedMetricsSemanticSimilarityMetrics" });
     case 5:
       return S.Array(__S(964, __c30, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
+          averageLatency: S.optional(S.String),
           tool: S.optional(S.String),
-          passCount: S.optional(S.Number),
-          failCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AggregatedMetricsToolMetrics" });
+      ).annotate({ identifier: "AggregatedMetricsToolCallLatencyMetrics" });
     case 7:
       return S.Array(__S(966, __c30, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           turnLatencyMetrics: S.optional(__S(961, __c30, 1)),
-          toolCallLatencyMetrics: S.optional(__S(963, __c30, 3)),
-          hallucinationMetrics: S.optional(__S(965, __c30, 5)),
-          turnIndex: S.optional(S.Number),
+          toolMetrics: S.optional(__S(963, __c30, 3)),
           semanticSimilarityMetrics: S.optional(__S(965, __c30, 5)),
-          toolMetrics: S.optional(__S(967, __c30, 7)),
+          turnIndex: S.optional(S.Number),
+          hallucinationMetrics: S.optional(__S(965, __c30, 5)),
+          toolCallLatencyMetrics: S.optional(__S(967, __c30, 7)),
         }),
       ).annotate({ identifier: "AggregatedMetricsMetricsByTurn" });
     case 9:
@@ -9340,15 +9340,15 @@ function __c30(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          failCount: S.optional(S.Number),
           metricsByTurn: S.optional(__S(969, __c30, 9)),
-          toolCallLatencyMetrics: S.optional(__S(963, __c30, 3)),
+          failCount: S.optional(S.Number),
+          turnLatencyMetrics: S.optional(__S(961, __c30, 1)),
+          appVersionId: S.optional(S.String),
+          toolCallLatencyMetrics: S.optional(__S(967, __c30, 7)),
+          toolMetrics: S.optional(__S(963, __c30, 3)),
           hallucinationMetrics: S.optional(__S(965, __c30, 5)),
           semanticSimilarityMetrics: S.optional(__S(965, __c30, 5)),
           passCount: S.optional(S.Number),
-          appVersionId: S.optional(S.String),
-          turnLatencyMetrics: S.optional(__S(961, __c30, 1)),
-          toolMetrics: S.optional(__S(967, __c30, 7)),
         }),
       ).annotate({ identifier: "AggregatedMetricsMetricsByAppVersion" });
     case 11:
@@ -9366,15 +9366,15 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          createdBy: S.optional(S.String),
-          name: S.optional(S.String),
+          lastUpdatedBy: S.optional(S.String),
           aggregatedMetrics: S.optional(__S(972, __c30, 12)),
           etag: S.optional(S.String),
-          lastUpdatedBy: S.optional(S.String),
           evaluations: S.optional(__S(3008, __c94, 0)),
+          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          createdBy: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationDataset" });
   }
@@ -9384,8 +9384,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          previousAudioGcsUri: S.optional(S.String),
           audioContent: S.optional(S.String),
+          previousAudioGcsUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadEvaluationAudioRequest" });
     case 1:
@@ -9406,9 +9406,9 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transcript: S.optional(S.String),
-          duration: S.optional(S.String),
           audioGcsUri: S.optional(S.String),
+          duration: S.optional(S.String),
+          transcript: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadEvaluationAudioResponse" });
   }
@@ -9448,13 +9448,13 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          llmCriteria: S.optional(__S(1088, __c34, 0)),
           name: S.optional(S.String),
           tags: S.optional(__S(3008, __c94, 0)),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
           etag: S.optional(S.String),
-          llmCriteria: S.optional(__S(1088, __c34, 0)),
         }),
       ).annotate({ identifier: "EvaluationExpectation" });
   }
@@ -9466,8 +9466,8 @@ function __c36(j: number): any {
         S.Extend(
           __S(1544, __c48, 8),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             evaluationId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9495,29 +9495,29 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetApp: S.optional(S.String),
           toolsetTool: S.optional(__S(1184, __c37, 0)),
-          tool: S.optional(S.String),
-          id: S.optional(S.String),
+          displayName: S.optional(S.String),
           agentName: S.optional(S.String),
           parentToolCallId: S.optional(S.String),
-          response: S.optional(__S(3072, __c96, 0)),
-          displayName: S.optional(S.String),
+          tool: S.optional(S.String),
+          args: S.optional(__S(3072, __c96, 0)),
+          targetApp: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ToolResponse" });
+      ).annotate({ identifier: "ToolCall" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          toolsetTool: S.optional(__S(1184, __c37, 0)),
-          id: S.optional(S.String),
-          args: S.optional(__S(3072, __c96, 0)),
-          targetApp: S.optional(S.String),
-          agentName: S.optional(S.String),
-          displayName: S.optional(S.String),
           tool: S.optional(S.String),
           parentToolCallId: S.optional(S.String),
+          targetApp: S.optional(S.String),
+          response: S.optional(__S(3072, __c96, 0)),
+          agentName: S.optional(S.String),
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          toolsetTool: S.optional(__S(1184, __c37, 0)),
         }),
-      ).annotate({ identifier: "ToolCall" });
+      ).annotate({ identifier: "ToolResponse" });
   }
 }
 function __c39(j: number): any {
@@ -9525,18 +9525,18 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          altText: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          data: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           mimeType: S.optional(S.String),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "Blob" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          altText: S.optional(S.String),
-          data: S.optional(S.String),
-          mimeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Image" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9547,16 +9547,16 @@ function __c39(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(1249, __c39, 1)),
-          defaultVariables: S.optional(__S(3072, __c96, 0)),
-          toolCall: S.optional(__S(1217, __c38, 1)),
-          blob: S.optional(__S(1248, __c39, 0)),
+          updatedVariables: S.optional(__S(3072, __c96, 0)),
           transcript: S.optional(S.String),
           text: S.optional(S.String),
-          toolResponse: S.optional(__S(1216, __c38, 0)),
-          agentTransfer: S.optional(__S(1250, __c39, 2)),
-          updatedVariables: S.optional(__S(3072, __c96, 0)),
+          toolCall: S.optional(__S(1216, __c38, 0)),
+          image: S.optional(__S(1248, __c39, 0)),
           payload: S.optional(__S(3072, __c96, 0)),
+          toolResponse: S.optional(__S(1217, __c38, 1)),
+          blob: S.optional(__S(1249, __c39, 1)),
+          agentTransfer: S.optional(__S(1250, __c39, 2)),
+          defaultVariables: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "Chunk" });
     case 4:
@@ -9564,8 +9564,8 @@ function __c39(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          chunks: S.optional(__S(1252, __c39, 4)),
           role: S.optional(S.String),
+          chunks: S.optional(__S(1252, __c39, 4)),
           eventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Message" });
@@ -9576,9 +9576,9 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          outputAudioConfig: S.optional(__S(1312, __c41, 0)),
+          inputAudioConfig: S.optional(__S(1312, __c41, 0)),
+          outputAudioConfig: S.optional(__S(1313, __c41, 1)),
           toolCallBehaviour: S.optional(S.String),
-          inputAudioConfig: S.optional(__S(1313, __c41, 1)),
           evaluationChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationConfig" });
@@ -9589,18 +9589,18 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          audioEncoding: S.optional(S.String),
           sampleRateHertz: S.optional(S.Number),
+          audioEncoding: S.optional(S.String),
+          noiseSuppressionLevel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OutputAudioConfig" });
+      ).annotate({ identifier: "InputAudioConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          audioEncoding: S.optional(S.String),
-          noiseSuppressionLevel: S.optional(S.String),
           sampleRateHertz: S.optional(S.Number),
+          audioEncoding: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InputAudioConfig" });
+      ).annotate({ identifier: "OutputAudioConfig" });
   }
 }
 function __c42(j: number): any {
@@ -9610,12 +9610,12 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          name: S.optional(S.String),
-          duration: S.optional(S.String),
-          childSpans: S.optional(__S(1344, __c42, 0)),
+          startTime: S.optional(S.String),
           attributes: S.optional(__S(3072, __c96, 0)),
+          duration: S.optional(S.String),
+          name: S.optional(S.String),
+          childSpans: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "Span" });
   }
@@ -9625,10 +9625,10 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
-          userFacingErrorMessage: S.optional(S.String),
           errorType: S.optional(S.String),
+          userFacingErrorMessage: S.optional(S.String),
           sessionId: S.optional(S.String),
+          errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationErrorInfo" });
   }
@@ -9638,241 +9638,240 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableHallucinationMetrics: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EvaluationMetricsConfigHallucinationMetricsConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expectationLevelMetricsThresholdsOverride: S.optional(__S(4993, __c156, 1)),
-          noToolCalls: S.optional(S.Boolean),
-          agentTransfer: S.optional(__S(1250, __c39, 2)),
-          agentResponse: S.optional(__S(1253, __c39, 5)),
-          note: S.optional(S.String),
-          agentResponseHallucinationMetricsConfigOverride: S.optional(__S(1408, __c44, 0)),
-          mockToolResponse: S.optional(__S(1216, __c38, 0)),
-          skipEvaluation: S.optional(S.Boolean),
-          agentResponseSemanticSimilarityMetricsConfigOverride: S.optional(__S(4999, __c156, 7)),
-          comparisonType: S.optional(S.String),
-          toolResponse: S.optional(__S(1216, __c38, 0)),
-          toolCall: S.optional(__S(1217, __c38, 1)),
-          updatedVariables: S.optional(__S(3072, __c96, 0)),
-        }),
-      ).annotate({ identifier: "EvaluationGoldenExpectation" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          explanation: S.optional(S.String),
-          score: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EvaluationResultHallucinationResult" });
-    case 3:
-      return S.Array(__S(1410, __c44, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          outcome: S.optional(S.String),
-          evaluationExpectation: S.optional(S.String),
-          prompt: S.optional(S.String),
-          explanation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluationResultEvaluationExpectationResult" });
-    case 5:
-      return S.Array(__S(1412, __c44, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationScenarioUserFact" });
+    case 1:
+      return S.Array(__S(1408, __c44, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          explanation: S.optional(S.String),
+          label: S.optional(S.String),
+          score: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EvaluationResultUserGoalSatisfactionResult" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          toolCall: S.optional(__S(1216, __c38, 0)),
+          toolResponse: S.optional(__S(1217, __c38, 1)),
+        }),
+      ).annotate({ identifier: "EvaluationResultScenarioExpectationOutcomeObservedToolCall" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mockToolResponse: S.optional(__S(1217, __c38, 1)),
+          expectedToolCall: S.optional(__S(1216, __c38, 0)),
+        }),
+      ).annotate({ identifier: "EvaluationScenarioExpectationToolExpectation" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          toolExpectation: S.optional(__S(1412, __c44, 4)),
+          agentResponse: S.optional(__S(1253, __c39, 5)),
+        }),
+      ).annotate({ identifier: "EvaluationScenarioExpectation" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          observedToolCall: S.optional(__S(1411, __c44, 3)),
+          outcome: S.optional(S.String),
+          observedAgentResponse: S.optional(__S(1253, __c39, 5)),
+          expectation: S.optional(__S(1413, __c44, 5)),
+        }),
+      ).annotate({ identifier: "EvaluationResultScenarioExpectationOutcome" });
     case 7:
       return S.Array(__S(1414, __c44, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          startTime: S.optional(S.String),
-          executionLatency: S.optional(S.String),
-          endTime: S.optional(S.String),
-          tool: S.optional(S.String),
+          score: S.optional(S.Number),
+          scoreExplanation: S.optional(S.String),
+          rubric: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationResultToolCallLatency" });
+      ).annotate({ identifier: "EvaluationResultScenarioRubricOutcome" });
     case 9:
       return S.Array(__S(1416, __c44, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          model: S.optional(S.String),
-          resource: S.optional(S.String),
-          endTime: S.optional(S.String),
-          callback: S.optional(S.String),
           startTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          type: S.optional(S.String),
-          toolset: S.optional(__S(1184, __c37, 0)),
+          endTime: S.optional(S.String),
           executionLatency: S.optional(S.String),
+          tool: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationResultSpanLatency" });
+      ).annotate({ identifier: "EvaluationResultToolCallLatency" });
     case 11:
       return S.Array(__S(1418, __c44, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
+          explanation: S.optional(S.String),
+          prompt: S.optional(S.String),
+          evaluationExpectation: S.optional(S.String),
+          outcome: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluationResultEvaluationExpectationResult" });
+    case 13:
+      return S.Array(__S(1420, __c44, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           label: S.optional(S.String),
           score: S.optional(S.Number),
           explanation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationResultUserGoalSatisfactionResult" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          rubric: S.optional(S.String),
-          scoreExplanation: S.optional(S.String),
-          score: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EvaluationResultScenarioRubricOutcome" });
-    case 14:
-      return S.Array(__S(1421, __c44, 13));
+      ).annotate({ identifier: "EvaluationResultHallucinationResult" });
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          expectedToolCall: S.optional(__S(1217, __c38, 1)),
-          mockToolResponse: S.optional(__S(1216, __c38, 0)),
-        }),
-      ).annotate({ identifier: "EvaluationScenarioExpectationToolExpectation" });
+      return S.Array(__S(1422, __c44, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          agentResponse: S.optional(__S(1253, __c39, 5)),
-          toolExpectation: S.optional(__S(1423, __c44, 15)),
+          goal: S.optional(S.String),
+          successCriteria: S.optional(S.String),
+          event: S.optional(__S(1472, __c46, 0)),
+          maxTurnCount: S.optional(S.Number),
+          protocol: S.optional(S.String),
+          staticUtterance: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationScenarioExpectation" });
+      ).annotate({ identifier: "EvaluationScenarioMilestone" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          toolCall: S.optional(__S(1217, __c38, 1)),
-          toolResponse: S.optional(__S(1216, __c38, 0)),
+          justification: S.optional(S.String),
+          status: S.optional(S.String),
+          milestone: S.optional(__S(1424, __c44, 16)),
         }),
-      ).annotate({ identifier: "EvaluationResultScenarioExpectationOutcomeObservedToolCall" });
+      ).annotate({ identifier: "EvaluationResultScenarioResultMilestoneResult" });
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          expectation: S.optional(__S(1424, __c44, 16)),
-          observedAgentResponse: S.optional(__S(1253, __c39, 5)),
-          outcome: S.optional(S.String),
-          observedToolCall: S.optional(__S(1425, __c44, 17)),
-        }),
-      ).annotate({ identifier: "EvaluationResultScenarioExpectationOutcome" });
+      return S.Array(__S(1425, __c44, 17));
     case 19:
-      return S.Array(__S(1426, __c44, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
-          explanation: S.optional(S.String),
-          label: S.optional(S.String),
-          score: S.optional(S.Number),
+          toolset: S.optional(__S(1184, __c37, 0)),
+          callback: S.optional(S.String),
+          endTime: S.optional(S.String),
+          executionLatency: S.optional(S.String),
+          displayName: S.optional(S.String),
+          type: S.optional(S.String),
+          startTime: S.optional(S.String),
+          model: S.optional(S.String),
+          resource: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationResultTaskCompletionResult" });
+      ).annotate({ identifier: "EvaluationResultSpanLatency" });
+    case 20:
+      return S.Array(__S(1427, __c44, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          staticUtterance: S.optional(S.String),
-          protocol: S.optional(S.String),
-          successCriteria: S.optional(S.String),
-          goal: S.optional(S.String),
-          maxTurnCount: S.optional(S.Number),
-          event: S.optional(__S(1472, __c46, 0)),
+          userFacts: S.optional(__S(1409, __c44, 1)),
+          userGoalSatisfactionResult: S.optional(__S(1410, __c44, 2)),
+          allExpectationsSatisfied: S.optional(S.Boolean),
+          expectationOutcomes: S.optional(__S(1415, __c44, 7)),
+          rubricOutcomes: S.optional(__S(1417, __c44, 9)),
+          toolCallLatencies: S.optional(__S(1419, __c44, 11)),
+          task: S.optional(S.String),
+          conversation: S.optional(S.String),
+          taskCompletionResult: S.optional(__S(1410, __c44, 2)),
+          evaluationExpectationResults: S.optional(__S(1421, __c44, 13)),
+          hallucinationResult: S.optional(__S(1423, __c44, 15)),
+          milestoneResults: S.optional(__S(1426, __c44, 18)),
+          taskCompleted: S.optional(S.Boolean),
+          spanLatencies: S.optional(__S(1428, __c44, 20)),
         }),
-      ).annotate({ identifier: "EvaluationScenarioMilestone" });
+      ).annotate({ identifier: "EvaluationResultScenarioResult" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          milestone: S.optional(__S(1429, __c44, 21)),
-          status: S.optional(S.String),
-          justification: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluationResultScenarioResultMilestoneResult" });
-    case 23:
-      return S.Array(__S(1430, __c44, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          hallucinationResult: S.optional(__S(1411, __c44, 3)),
-          taskCompleted: S.optional(S.Boolean),
-          evaluationExpectationResults: S.optional(__S(1413, __c44, 5)),
-          userFacts: S.optional(__S(1415, __c44, 7)),
-          task: S.optional(S.String),
-          toolCallLatencies: S.optional(__S(1417, __c44, 9)),
-          spanLatencies: S.optional(__S(1419, __c44, 11)),
-          userGoalSatisfactionResult: S.optional(__S(1420, __c44, 12)),
-          rubricOutcomes: S.optional(__S(1422, __c44, 14)),
-          conversation: S.optional(S.String),
-          expectationOutcomes: S.optional(__S(1427, __c44, 19)),
-          taskCompletionResult: S.optional(__S(1428, __c44, 20)),
-          milestoneResults: S.optional(__S(1431, __c44, 23)),
-          allExpectationsSatisfied: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EvaluationResultScenarioResult" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          toolInvocationScore: S.optional(S.Number),
-          outcome: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluationResultOverallToolInvocationResult" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          score: S.optional(S.Number),
-          explanation: S.optional(S.String),
           label: S.optional(S.String),
+          explanation: S.optional(S.String),
+          score: S.optional(S.Number),
           outcome: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationResultSemanticSimilarityResult" });
-    case 27:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           parameterCorrectnessScore: S.optional(S.Number),
-          explanation: S.optional(S.String),
           outcome: S.optional(S.String),
+          explanation: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationResultGoldenExpectationOutcomeToolInvocationResult" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          enableHallucinationMetrics: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EvaluationMetricsConfigHallucinationMetricsConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          expectationLevelMetricsThresholdsOverride: S.optional(__S(5028, __c157, 4)),
+          updatedVariables: S.optional(__S(3072, __c96, 0)),
+          skipEvaluation: S.optional(S.Boolean),
+          toolCall: S.optional(__S(1216, __c38, 0)),
+          agentResponse: S.optional(__S(1253, __c39, 5)),
+          agentResponseHallucinationMetricsConfigOverride: S.optional(__S(1432, __c44, 24)),
+          agentTransfer: S.optional(__S(1250, __c39, 2)),
+          noToolCalls: S.optional(S.Boolean),
+          note: S.optional(S.String),
+          agentResponseSemanticSimilarityMetricsConfigOverride: S.optional(__S(5031, __c157, 7)),
+          comparisonType: S.optional(S.String),
+          mockToolResponse: S.optional(__S(1217, __c38, 1)),
+          toolResponse: S.optional(__S(1217, __c38, 1)),
+        }),
+      ).annotate({ identifier: "EvaluationGoldenExpectation" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          observedToolResponse: S.optional(__S(1217, __c38, 1)),
+          semanticSimilarityResult: S.optional(__S(1430, __c44, 22)),
+          observedAgentResponse: S.optional(__S(1253, __c39, 5)),
+          observedPayload: S.optional(__S(3072, __c96, 0)),
+          observedToolCall: S.optional(__S(1216, __c38, 0)),
+          observedAgentTransfer: S.optional(__S(1250, __c39, 2)),
+          toolInvocationResult: S.optional(__S(1431, __c44, 23)),
+          expectation: S.optional(__S(1433, __c44, 25)),
+          outcome: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluationResultGoldenExpectationOutcome" });
+    case 27:
+      return S.Array(__S(1434, __c44, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          observedAgentTransfer: S.optional(__S(1250, __c39, 2)),
           outcome: S.optional(S.String),
-          observedPayload: S.optional(__S(3072, __c96, 0)),
-          observedToolCall: S.optional(__S(1217, __c38, 1)),
-          expectation: S.optional(__S(1409, __c44, 1)),
-          toolInvocationResult: S.optional(__S(1435, __c44, 27)),
-          observedToolResponse: S.optional(__S(1216, __c38, 0)),
-          semanticSimilarityResult: S.optional(__S(1434, __c44, 26)),
-          observedAgentResponse: S.optional(__S(1253, __c39, 5)),
+          toolInvocationScore: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EvaluationResultGoldenExpectationOutcome" });
+      ).annotate({ identifier: "EvaluationResultOverallToolInvocationResult" });
     case 29:
-      return S.Array(__S(1436, __c44, 28));
-    case 30:
       return S.suspend(() =>
         S.Struct({
           errorInfo: S.optional(__S(1376, __c43, 0)),
-          toolCallLatencies: S.optional(__S(1417, __c44, 9)),
-          overallToolInvocationResult: S.optional(__S(1433, __c44, 25)),
-          hallucinationResult: S.optional(__S(1410, __c44, 2)),
-          spanLatencies: S.optional(__S(1419, __c44, 11)),
-          conversation: S.optional(S.String),
-          turnLatency: S.optional(S.String),
-          semanticSimilarityResult: S.optional(__S(1434, __c44, 26)),
           toolInvocationScore: S.optional(S.Number),
-          expectationOutcome: S.optional(__S(1437, __c44, 29)),
+          turnLatency: S.optional(S.String),
+          spanLatencies: S.optional(__S(1428, __c44, 20)),
+          semanticSimilarityResult: S.optional(__S(1430, __c44, 22)),
+          conversation: S.optional(S.String),
+          hallucinationResult: S.optional(__S(1422, __c44, 14)),
           toolOrderedInvocationScore: S.optional(S.Number),
+          expectationOutcome: S.optional(__S(1435, __c44, 27)),
+          toolCallLatencies: S.optional(__S(1419, __c44, 11)),
+          overallToolInvocationResult: S.optional(__S(1436, __c44, 28)),
         }),
       ).annotate({ identifier: "EvaluationResultGoldenResultTurnReplayResult" });
+    case 30:
+      return S.Array(__S(1437, __c44, 29));
     case 31:
-      return S.Array(__S(1438, __c44, 30));
+      return S.suspend(() =>
+        S.Struct({
+          turnReplayResults: S.optional(__S(1438, __c44, 30)),
+          evaluationExpectationResults: S.optional(__S(1421, __c44, 13)),
+        }),
+      ).annotate({ identifier: "EvaluationResultGoldenResult" });
   }
 }
 function __c45(j: number): any {
@@ -9880,34 +9879,27 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          evaluationExpectationResults: S.optional(__S(1413, __c44, 5)),
-          turnReplayResults: S.optional(__S(1439, __c44, 31)),
-        }),
-      ).annotate({ identifier: "EvaluationResultGoldenResult" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          evaluationRun: S.optional(S.String),
-          appVersionDisplayName: S.optional(S.String),
-          goldenRunMethod: S.optional(S.String),
-          scenarioResult: S.optional(__S(1432, __c44, 24)),
-          changelog: S.optional(S.String),
-          evaluationStatus: S.optional(S.String),
-          evaluationMetricsThresholds: S.optional(__S(4996, __c156, 4)),
-          initiatedBy: S.optional(S.String),
-          displayName: S.optional(S.String),
-          changelogCreateTime: S.optional(S.String),
-          config: S.optional(__S(1280, __c40, 0)),
-          goldenResult: S.optional(__S(1440, __c45, 0)),
-          createTime: S.optional(S.String),
-          persona: S.optional(__S(4998, __c156, 6)),
           appVersion: S.optional(S.String),
-          rootSpan: S.optional(__S(1345, __c42, 1)),
-          errorInfo: S.optional(__S(1376, __c43, 0)),
-          outcomeMetadata: S.optional(S.String),
-          name: S.optional(S.String),
-          executionState: S.optional(S.String),
+          evaluationStatus: S.optional(S.String),
+          changelog: S.optional(S.String),
+          persona: S.optional(__S(5025, __c157, 1)),
           error: S.optional(__S(3136, __c98, 0)),
+          evaluationRun: S.optional(S.String),
+          rootSpan: S.optional(__S(1345, __c42, 1)),
+          outcomeMetadata: S.optional(S.String),
+          errorInfo: S.optional(__S(1376, __c43, 0)),
+          executionState: S.optional(S.String),
+          appVersionDisplayName: S.optional(S.String),
+          evaluationMetricsThresholds: S.optional(__S(5030, __c157, 6)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          initiatedBy: S.optional(S.String),
+          config: S.optional(__S(1280, __c40, 0)),
+          scenarioResult: S.optional(__S(1429, __c44, 21)),
+          goldenRunMethod: S.optional(S.String),
+          goldenResult: S.optional(__S(1439, __c44, 31)),
+          changelogCreateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationResult" });
   }
@@ -9917,8 +9909,8 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variables: S.optional(__S(3072, __c96, 0)),
           event: S.optional(S.String),
+          variables: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "Event" });
   }
@@ -9926,7 +9918,7 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1441, __c45, 1));
+      return S.Array(__S(1440, __c45, 0));
   }
 }
 function __c48(j: number): any {
@@ -9935,8 +9927,8 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userInput: S.optional(__S(1570, __c49, 2)),
-          expectation: S.optional(__S(1409, __c44, 1)),
           agentTransfer: S.optional(__S(1250, __c39, 2)),
+          expectation: S.optional(__S(1433, __c44, 25)),
         }),
       ).annotate({ identifier: "EvaluationStep" });
     case 1:
@@ -9944,10 +9936,10 @@ function __c48(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          turnLevelMetricsThresholdsOverride: S.optional(__S(4994, __c156, 2)),
-          steps: S.optional(__S(1537, __c48, 1)),
+          turnLevelMetricsThresholdsOverride: S.optional(__S(5027, __c157, 3)),
           rootSpan: S.optional(__S(1345, __c42, 1)),
           hallucinationMetricBehaviorOverride: S.optional(S.String),
+          steps: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "EvaluationGoldenTurn" });
     case 3:
@@ -9955,52 +9947,52 @@ function __c48(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          turns: S.optional(__S(1539, __c48, 3)),
           evaluationExpectations: S.optional(__S(3008, __c94, 0)),
+          turns: S.optional(__S(1539, __c48, 3)),
         }),
       ).annotate({ identifier: "EvaluationGolden" });
     case 5:
-      return S.Array(__S(1429, __c44, 21));
+      return S.Array(__S(1413, __c44, 5));
     case 6:
       return S.Array(__S(1424, __c44, 16));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          milestones: S.optional(__S(1541, __c48, 5)),
-          userGoalBehavior: S.optional(S.String),
-          evaluationExpectations: S.optional(__S(3008, __c94, 0)),
-          task: S.optional(S.String),
-          rubrics: S.optional(__S(3008, __c94, 0)),
           taskCompletionBehavior: S.optional(S.String),
+          evaluationExpectations: S.optional(__S(3008, __c94, 0)),
+          rubrics: S.optional(__S(3008, __c94, 0)),
           variableOverrides: S.optional(__S(3072, __c96, 0)),
-          userFacts: S.optional(__S(1415, __c44, 7)),
+          scenarioExpectations: S.optional(__S(1541, __c48, 5)),
+          userGoalBehavior: S.optional(S.String),
+          task: S.optional(S.String),
+          milestones: S.optional(__S(1542, __c48, 6)),
           maxTurns: S.optional(S.Number),
-          scenarioExpectations: S.optional(__S(1542, __c48, 6)),
           scenarioExecutionMode: S.optional(S.String),
+          userFacts: S.optional(__S(1409, __c44, 1)),
         }),
       ).annotate({ identifier: "EvaluationScenario" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          evaluationDatasets: S.optional(__S(3008, __c94, 0)),
-          displayName: S.optional(S.String),
-          aggregatedMetrics: S.optional(__S(972, __c30, 12)),
-          invalid: S.optional(S.Boolean),
-          createdBy: S.optional(S.String),
-          description: S.optional(S.String),
-          golden: S.optional(__S(1540, __c48, 4)),
-          evaluationMetricsThresholdOverride: S.optional(__S(4996, __c156, 4)),
-          lastCompletedResult: S.optional(__S(1441, __c45, 1)),
-          evaluationMetricsConfigOverride: S.optional(__S(5029, __c157, 5)),
-          name: S.optional(S.String),
+          lastCompletedResult: S.optional(__S(1440, __c45, 0)),
           createTime: S.optional(S.String),
-          scenario: S.optional(__S(1543, __c48, 7)),
-          lastTenResults: S.optional(__S(1504, __c47, 0)),
-          tags: S.optional(__S(3008, __c94, 0)),
-          etag: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          evaluationRuns: S.optional(__S(3008, __c94, 0)),
+          invalid: S.optional(S.Boolean),
           lastUpdatedBy: S.optional(S.String),
+          createdBy: S.optional(S.String),
+          tags: S.optional(__S(3008, __c94, 0)),
+          evaluationDatasets: S.optional(__S(3008, __c94, 0)),
+          aggregatedMetrics: S.optional(__S(972, __c30, 12)),
+          lastTenResults: S.optional(__S(1504, __c47, 0)),
+          evaluationMetricsThresholdOverride: S.optional(__S(5030, __c157, 6)),
+          name: S.optional(S.String),
+          evaluationMetricsConfigOverride: S.optional(__S(5061, __c158, 5)),
+          evaluationRuns: S.optional(__S(3008, __c94, 0)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          golden: S.optional(__S(1540, __c48, 4)),
+          displayName: S.optional(S.String),
+          scenario: S.optional(__S(1543, __c48, 7)),
         }),
       ).annotate({ identifier: "Evaluation" });
   }
@@ -10008,7 +10000,7 @@ function __c48(j: number): any {
 function __c49(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1217, __c38, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -10018,16 +10010,16 @@ function __c49(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          blob: S.optional(__S(1248, __c39, 0)),
-          event: S.optional(__S(1472, __c46, 0)),
-          text: S.optional(S.String),
-          variables: S.optional(__S(3072, __c96, 0)),
-          dtmf: S.optional(S.String),
-          audio: S.optional(S.String),
-          willContinue: S.optional(S.Boolean),
+          blob: S.optional(__S(1249, __c39, 1)),
           toolResponses: S.optional(__S(1569, __c49, 1)),
+          image: S.optional(__S(1248, __c39, 0)),
+          event: S.optional(__S(1472, __c46, 0)),
+          variables: S.optional(__S(3072, __c96, 0)),
+          text: S.optional(S.String),
+          audio: S.optional(S.String),
           recordingControl: S.optional(S.String),
-          image: S.optional(__S(1249, __c39, 1)),
+          willContinue: S.optional(S.Boolean),
+          dtmf: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionInput" });
   }
@@ -10063,14 +10055,14 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          entryAgent: S.optional(S.String),
           createTime: S.optional(S.String),
-          invalid: S.optional(S.Boolean),
+          entryAgent: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
           etag: S.optional(S.String),
+          invalid: S.optional(S.Boolean),
           messages: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "Example" });
@@ -10101,63 +10093,53 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          afterModelCallback: S.optional(__S(5568, __c174, 0)),
-          beforeModelCallback: S.optional(__S(5568, __c174, 0)),
-          beforeAgentCallback: S.optional(__S(5568, __c174, 0)),
-          afterAgentCallback: S.optional(__S(5568, __c174, 0)),
+          afterAgentCallback: S.optional(__S(5600, __c175, 0)),
+          beforeAgentCallback: S.optional(__S(5600, __c175, 0)),
+          afterModelCallback: S.optional(__S(5600, __c175, 0)),
+          beforeModelCallback: S.optional(__S(5600, __c175, 0)),
         }),
       ).annotate({ identifier: "GuardrailCodeCallback" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sensitiveWordsExemptions: S.optional(__S(3008, __c94, 0)),
-          disregardDiacritics: S.optional(S.Boolean),
-          bannedContentsInAgentResponse: S.optional(__S(3008, __c94, 0)),
-          matchType: S.optional(S.String),
-          bannedContents: S.optional(__S(3008, __c94, 0)),
-          bannedContentsInUserInput: S.optional(__S(3008, __c94, 0)),
-        }),
-      ).annotate({ identifier: "GuardrailContentFilter" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.String),
           threshold: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuardrailModelSafetySafetySetting" });
+    case 2:
+      return S.Array(__S(1729, __c54, 1));
     case 3:
-      return S.Array(__S(1730, __c54, 2));
+      return S.suspend(() =>
+        S.Struct({
+          safetySettings: S.optional(__S(1730, __c54, 2)),
+        }),
+      ).annotate({ identifier: "GuardrailModelSafety" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          safetySettings: S.optional(__S(1731, __c54, 3)),
+          matchType: S.optional(S.String),
+          sensitiveWordsExemptions: S.optional(__S(3008, __c94, 0)),
+          bannedContentsInUserInput: S.optional(__S(3008, __c94, 0)),
+          bannedContents: S.optional(__S(3008, __c94, 0)),
+          disregardDiacritics: S.optional(S.Boolean),
+          bannedContentsInAgentResponse: S.optional(__S(3008, __c94, 0)),
         }),
-      ).annotate({ identifier: "GuardrailModelSafety" });
+      ).annotate({ identifier: "GuardrailContentFilter" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          maxConversationMessages: S.optional(S.Number),
-          modelSettings: S.optional(__S(5152, __c161, 0)),
-          policyScope: S.optional(S.String),
-          failOpen: S.optional(S.Boolean),
-          prompt: S.optional(S.String),
-          allowShortUtterance: S.optional(S.Boolean),
+          disabled: S.optional(S.Boolean),
+          text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GuardrailLlmPolicy" });
+      ).annotate({ identifier: "TriggerActionResponse" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          defaultPromptTemplate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GuardrailLlmPromptSecurityDefaultSecuritySettings" });
+      return S.Array(__S(1733, __c54, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          customPolicy: S.optional(__S(1733, __c54, 5)),
-          defaultSettings: S.optional(__S(1734, __c54, 6)),
-          failOpen: S.optional(S.Boolean),
+          responses: S.optional(__S(1734, __c54, 6)),
         }),
-      ).annotate({ identifier: "GuardrailLlmPromptSecurity" });
+      ).annotate({ identifier: "TriggerActionRespondImmediately" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -10167,50 +10149,60 @@ function __c54(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          text: S.optional(S.String),
+          generativeAnswer: S.optional(__S(1088, __c34, 0)),
+          respondImmediately: S.optional(__S(1735, __c54, 7)),
+          transferAgent: S.optional(__S(1736, __c54, 8)),
         }),
-      ).annotate({ identifier: "TriggerActionResponse" });
+      ).annotate({ identifier: "TriggerAction" });
     case 10:
-      return S.Array(__S(1737, __c54, 9));
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.optional(S.String),
+          maxConversationMessages: S.optional(S.Number),
+          failOpen: S.optional(S.Boolean),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
+          policyScope: S.optional(S.String),
+          allowShortUtterance: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GuardrailLlmPolicy" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(1738, __c54, 10)),
+          type: S.optional(S.String),
+          detectionMode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TriggerActionRespondImmediately" });
+      ).annotate({ identifier: "GuardrailSupervisor" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          transferAgent: S.optional(__S(1736, __c54, 8)),
-          respondImmediately: S.optional(__S(1739, __c54, 11)),
-          generativeAnswer: S.optional(__S(1088, __c34, 0)),
+          defaultPromptTemplate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TriggerAction" });
+      ).annotate({ identifier: "GuardrailLlmPromptSecurityDefaultSecuritySettings" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          detectionMode: S.optional(S.String),
-          type: S.optional(S.String),
+          defaultSettings: S.optional(__S(1740, __c54, 12)),
+          customPolicy: S.optional(__S(1738, __c54, 10)),
+          failOpen: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GuardrailSupervisor" });
+      ).annotate({ identifier: "GuardrailLlmPromptSecurity" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           codeCallback: S.optional(__S(1728, __c54, 0)),
           enabled: S.optional(S.Boolean),
-          contentFilter: S.optional(__S(1729, __c54, 1)),
-          modelSafety: S.optional(__S(1732, __c54, 4)),
-          displayName: S.optional(S.String),
-          llmPolicy: S.optional(__S(1733, __c54, 5)),
-          llmPromptSecurity: S.optional(__S(1735, __c54, 7)),
-          name: S.optional(S.String),
+          modelSafety: S.optional(__S(1731, __c54, 3)),
           createTime: S.optional(S.String),
-          action: S.optional(__S(1740, __c54, 12)),
-          supervisor: S.optional(__S(1741, __c54, 13)),
-          updateTime: S.optional(S.String),
           etag: S.optional(S.String),
+          contentFilter: S.optional(__S(1732, __c54, 4)),
+          action: S.optional(__S(1737, __c54, 9)),
+          displayName: S.optional(S.String),
+          llmPolicy: S.optional(__S(1738, __c54, 10)),
+          name: S.optional(S.String),
+          supervisor: S.optional(__S(1739, __c54, 11)),
           description: S.optional(S.String),
+          llmPromptSecurity: S.optional(__S(1741, __c54, 13)),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Guardrail" });
   }
@@ -10222,8 +10214,8 @@ function __c55(j: number): any {
         S.Extend(
           __S(1857, __c58, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             scheduledEvaluationRunId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10246,24 +10238,24 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          taskCount: S.optional(S.Number),
-          persona: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PersonaRunConfig" });
-    case 1:
-      return S.Array(__S(1824, __c57, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          assistantSession: S.optional(S.String),
+          shouldSuggestFix: S.optional(S.Boolean),
           generateLossReport: S.optional(S.Boolean),
           lossReport: S.optional(__S(3072, __c96, 0)),
-          status: S.optional(S.String),
-          shouldSuggestFix: S.optional(S.Boolean),
-          errorMessage: S.optional(S.String),
           reportSummary: S.optional(S.String),
-          assistantSession: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "OptimizationConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          persona: S.optional(S.String),
+          taskCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PersonaRunConfig" });
+    case 2:
+      return S.Array(__S(1825, __c57, 1));
   }
 }
 function __c58(j: number): any {
@@ -10271,28 +10263,28 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: S.optional(__S(1792, __c56, 0)),
           frequency: S.optional(S.String),
           startTime: S.optional(S.String),
+          daysOfWeek: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "ScheduledEvaluationRunSchedulingConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           schedulingConfig: S.optional(__S(1856, __c58, 0)),
-          lastCompletedRun: S.optional(S.String),
-          etag: S.optional(S.String),
+          request: S.optional(__S(1888, __c59, 0)),
+          lastUpdatedBy: S.optional(S.String),
           createdBy: S.optional(S.String),
-          name: S.optional(S.String),
-          totalExecutions: S.optional(S.Number),
+          description: S.optional(S.String),
           updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          totalExecutions: S.optional(S.Number),
+          name: S.optional(S.String),
           active: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          lastCompletedRun: S.optional(S.String),
           nextScheduledExecutionTime: S.optional(S.String),
-          lastUpdatedBy: S.optional(S.String),
-          description: S.optional(S.String),
           createTime: S.optional(S.String),
-          request: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "ScheduledEvaluationRun" });
   }
@@ -10302,19 +10294,19 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          runCount: S.optional(S.Number),
-          personaRunConfigs: S.optional(__S(1825, __c57, 1)),
-          optimizationConfig: S.optional(__S(1826, __c57, 2)),
+          optimizationConfig: S.optional(__S(1824, __c57, 0)),
           config: S.optional(__S(1280, __c40, 0)),
           goldenRunMethod: S.optional(S.String),
           evaluations: S.optional(__S(3008, __c94, 0)),
-          displayName: S.optional(S.String),
-          generateLatencyReport: S.optional(S.Boolean),
-          scheduledEvaluationRun: S.optional(S.String),
           appVersion: S.optional(S.String),
           evaluationDataset: S.optional(S.String),
+          personaRunConfigs: S.optional(__S(1826, __c57, 2)),
+          displayName: S.optional(S.String),
+          runCount: S.optional(S.Number),
+          generateLatencyReport: S.optional(S.Boolean),
+          evaluationRunCachingSettings: S.optional(__S(5088, __c159, 0)),
           app: S.optional(S.String),
-          evaluationRunCachingSettings: S.optional(__S(5056, __c158, 0)),
+          scheduledEvaluationRun: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunEvaluationRequest" });
   }
@@ -10344,32 +10336,54 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cert: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TlsConfigCaCert" });
+    case 1:
+      return S.Array(__S(1952, __c61, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          caCerts: S.optional(__S(1953, __c61, 1)),
+        }),
+      ).annotate({ identifier: "TlsConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           service: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceDirectoryConfig" });
-    case 1:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          codeBlock: S.optional(__S(5632, __c176, 0)),
+          enableFakeMode: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ToolFakeConfig" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           operation: S.optional(S.String),
           entityId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActionEntityOperation" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          outputFields: S.optional(__S(3008, __c94, 0)),
-          entityOperation: S.optional(__S(1953, __c61, 1)),
           connectionActionId: S.optional(S.String),
+          outputFields: S.optional(__S(3008, __c94, 0)),
+          entityOperation: S.optional(__S(1957, __c61, 5)),
           inputFields: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "Action" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "EndUserAuthConfigOauth2AuthCodeConfig" });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           subject: S.optional(S.String),
@@ -10377,35 +10391,13 @@ function __c61(j: number): any {
           issuer: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndUserAuthConfigOauth2JwtBearerConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          oauth2AuthCodeConfig: S.optional(__S(1955, __c61, 3)),
-          oauth2JwtBearerConfig: S.optional(__S(1956, __c61, 4)),
-        }),
-      ).annotate({ identifier: "EndUserAuthConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          cert: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TlsConfigCaCert" });
-    case 7:
-      return S.Array(__S(1958, __c61, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          caCerts: S.optional(__S(1959, __c61, 7)),
-        }),
-      ).annotate({ identifier: "TlsConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          codeBlock: S.optional(__S(5600, __c175, 0)),
-          enableFakeMode: S.optional(S.Boolean),
+          oauth2AuthCodeConfig: S.optional(__S(1959, __c61, 7)),
+          oauth2JwtBearerConfig: S.optional(__S(1960, __c61, 8)),
         }),
-      ).annotate({ identifier: "ToolFakeConfig" });
+      ).annotate({ identifier: "EndUserAuthConfig" });
   }
 }
 function __c62(j: number): any {
@@ -10413,46 +10405,162 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          prompt: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          modelSettings: S.optional(__S(5152, __c161, 0)),
+          textPrompt: S.optional(S.String),
+          voicePrompt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataStoreToolSummarizationConfig" });
+      ).annotate({ identifier: "GoogleSearchToolPromptConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          modelSettings: S.optional(__S(5152, __c161, 0)),
-          disabled: S.optional(S.Boolean),
-          prompt: S.optional(S.String),
+          contextUrls: S.optional(__S(3008, __c94, 0)),
+          description: S.optional(S.String),
+          excludeDomains: S.optional(__S(3008, __c94, 0)),
+          name: S.optional(S.String),
+          preferredDomains: S.optional(__S(3008, __c94, 0)),
+          promptConfig: S.optional(__S(1984, __c62, 0)),
         }),
-      ).annotate({ identifier: "DataStoreToolRewriterConfig" });
+      ).annotate({ identifier: "GoogleSearchTool" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          groundingLevel: S.optional(S.Number),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataStoreToolGroundingConfig" });
+      ).annotate({ identifier: "SystemTool" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxSnippets: S.optional(S.Number),
-          enableSnippets: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          agent: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataStoreToolSnippetsConfig" });
+      ).annotate({ identifier: "AgentTool" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          summarizationConfig: S.optional(__S(1984, __c62, 0)),
-          rewriterConfig: S.optional(__S(1985, __c62, 1)),
-          modalityType: S.optional(S.String),
-          groundingConfig: S.optional(__S(1986, __c62, 2)),
-          snippetsConfig: S.optional(__S(1987, __c62, 3)),
+          openApiSchema: S.optional(S.String),
+          url: S.optional(S.String),
+          tlsConfig: S.optional(__S(1954, __c61, 2)),
+          description: S.optional(S.String),
+          serviceDirectoryConfig: S.optional(__S(1955, __c61, 3)),
+          name: S.optional(S.String),
+          ignoreUnknownFields: S.optional(S.Boolean),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
         }),
-      ).annotate({ identifier: "DataStoreToolModalityConfig" });
+      ).annotate({ identifier: "OpenApiTool" });
     case 5:
-      return S.Array(__S(1988, __c62, 4));
+      return S.suspend(() =>
+        S.Struct({
+          serviceDirectoryConfig: S.optional(__S(1955, __c61, 3)),
+          pythonCode: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PythonFunction" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          pythonFunction: S.optional(__S(1989, __c62, 5)),
+          pythonScript: S.optional(S.String),
+          fieldMappings: S.optional(__S(5216, __c163, 0)),
+          mode: S.optional(S.String),
+          sourceToolName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetToolDataMapping" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          textResponseInstruction: S.optional(S.String),
+          type: S.optional(S.String),
+          staticText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetToolTextResponseConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(5122, __c160, 2)),
+          description: S.optional(S.String),
+          dataMapping: S.optional(__S(1990, __c62, 6)),
+          uiConfig: S.optional(__S(3072, __c96, 0)),
+          textResponseConfig: S.optional(__S(1991, __c62, 7)),
+          name: S.optional(S.String),
+          widgetType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetTool" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          outputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          inputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          statefulAgent: S.optional(S.Boolean),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
+          agentCard: S.optional(__S(5668, __c177, 4)),
+        }),
+      ).annotate({ identifier: "RemoteAgentTool" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          serviceDirectoryConfig: S.optional(__S(1955, __c61, 3)),
+          outputSchema: S.optional(__S(5122, __c160, 2)),
+          description: S.optional(S.String),
+          serverAddress: S.optional(S.String),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
+          name: S.optional(S.String),
+          tlsConfig: S.optional(__S(1954, __c61, 2)),
+          customHeaders: S.optional(__S(5216, __c163, 0)),
+          nameOverride: S.optional(S.String),
+          state: S.optional(S.String),
+          inputSchema: S.optional(__S(5122, __c160, 2)),
+        }),
+      ).annotate({ identifier: "McpTool" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          fileCorpus: S.optional(S.String),
+          corpusType: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FileSearchTool" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          action: S.optional(__S(1958, __c61, 6)),
+          connection: S.optional(S.String),
+          authConfig: S.optional(__S(1961, __c61, 9)),
+        }),
+      ).annotate({ identifier: "ConnectorTool" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          collectionDisplayName: S.optional(S.String),
+          dataSource: S.optional(S.String),
+          collection: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataStoreConnectorConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          documentProcessingMode: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          createTime: S.optional(S.String),
+          connectorConfig: S.optional(__S(1997, __c62, 13)),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataStore" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(S.String),
+          dataStore: S.optional(__S(1998, __c62, 14)),
+        }),
+      ).annotate({ identifier: "DataStoreToolDataStoreSource" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           boostAmount: S.optional(S.Number),
@@ -10461,196 +10569,88 @@ function __c62(j: number): any {
       ).annotate({
         identifier: "DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint",
       });
-    case 7:
-      return S.Array(__S(1990, __c62, 6));
-    case 8:
+    case 17:
+      return S.Array(__S(2000, __c62, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          fieldName: S.optional(S.String),
           interpolationType: S.optional(S.String),
           attributeType: S.optional(S.String),
-          controlPoints: S.optional(__S(1991, __c62, 7)),
+          fieldName: S.optional(S.String),
+          controlPoints: S.optional(__S(2001, __c62, 17)),
         }),
       ).annotate({ identifier: "DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          boostControlSpec: S.optional(__S(1992, __c62, 8)),
-          condition: S.optional(S.String),
-          boost: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DataStoreToolBoostSpecConditionBoostSpec" });
-    case 10:
-      return S.Array(__S(1993, __c62, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditionBoostSpecs: S.optional(__S(1994, __c62, 10)),
-        }),
-      ).annotate({ identifier: "DataStoreToolBoostSpec" });
-    case 12:
-      return S.Array(__S(1995, __c62, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          spec: S.optional(__S(1996, __c62, 12)),
-          dataStores: S.optional(__S(3008, __c94, 0)),
-        }),
-      ).annotate({ identifier: "DataStoreToolBoostSpecs" });
-    case 14:
-      return S.Array(__S(1997, __c62, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          collection: S.optional(S.String),
-          dataSource: S.optional(S.String),
-          collectionDisplayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataStoreConnectorConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          connectorConfig: S.optional(__S(1999, __c62, 15)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          documentProcessingMode: S.optional(S.String),
-          type: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataStore" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String),
-          dataStore: S.optional(__S(2000, __c62, 16)),
-        }),
-      ).annotate({ identifier: "DataStoreToolDataStoreSource" });
-    case 18:
-      return S.Array(__S(2001, __c62, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          dataStoreSources: S.optional(__S(2002, __c62, 18)),
-          engine: S.optional(S.String),
+          condition: S.optional(S.String),
+          boostControlSpec: S.optional(__S(2002, __c62, 18)),
+          boost: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DataStoreToolEngineSource" });
+      ).annotate({ identifier: "DataStoreToolBoostSpecConditionBoostSpec" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          modalityConfigs: S.optional(__S(1989, __c62, 5)),
-          boostSpecs: S.optional(__S(1998, __c62, 14)),
-          engineSource: S.optional(__S(2003, __c62, 19)),
-          dataStoreSource: S.optional(__S(2001, __c62, 17)),
-          description: S.optional(S.String),
-          filterParameterBehavior: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataStoreTool" });
+      return S.Array(__S(2003, __c62, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          corpusType: S.optional(S.String),
-          fileCorpus: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
+          conditionBoostSpecs: S.optional(__S(2004, __c62, 20)),
         }),
-      ).annotate({ identifier: "FileSearchTool" });
+      ).annotate({ identifier: "DataStoreToolBoostSpec" });
     case 22:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          pythonCode: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1952, __c61, 0)),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PythonFunction" });
+      return S.Array(__S(2005, __c62, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(__S(1954, __c61, 2)),
-          name: S.optional(S.String),
-          connection: S.optional(S.String),
-          authConfig: S.optional(__S(1957, __c61, 5)),
-          description: S.optional(S.String),
+          dataStores: S.optional(__S(3008, __c94, 0)),
+          spec: S.optional(__S(2006, __c62, 22)),
         }),
-      ).annotate({ identifier: "ConnectorTool" });
+      ).annotate({ identifier: "DataStoreToolBoostSpecs" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          openApiSchema: S.optional(S.String),
-          ignoreUnknownFields: S.optional(S.Boolean),
-          tlsConfig: S.optional(__S(1960, __c61, 8)),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
-          url: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1952, __c61, 0)),
-        }),
-      ).annotate({ identifier: "OpenApiTool" });
+      return S.Array(__S(2007, __c62, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          agent: S.optional(S.String),
+          groundingLevel: S.optional(S.Number),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AgentTool" });
+      ).annotate({ identifier: "DataStoreToolGroundingConfig" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          pythonScript: S.optional(S.String),
-          sourceToolName: S.optional(S.String),
-          fieldMappings: S.optional(__S(5184, __c162, 0)),
-          pythonFunction: S.optional(__S(2006, __c62, 22)),
+          maxSnippets: S.optional(S.Number),
+          enableSnippets: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "WidgetToolDataMapping" });
+      ).annotate({ identifier: "DataStoreToolSnippetsConfig" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          textResponseInstruction: S.optional(S.String),
-          type: S.optional(S.String),
-          staticText: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          prompt: S.optional(S.String),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
         }),
-      ).annotate({ identifier: "WidgetToolTextResponseConfig" });
+      ).annotate({ identifier: "DataStoreToolRewriterConfig" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          dataMapping: S.optional(__S(2010, __c62, 26)),
-          name: S.optional(S.String),
-          parameters: S.optional(__S(5090, __c159, 2)),
-          description: S.optional(S.String),
-          widgetType: S.optional(S.String),
-          textResponseConfig: S.optional(__S(2011, __c62, 27)),
-          uiConfig: S.optional(__S(3072, __c96, 0)),
+          prompt: S.optional(S.String),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "WidgetTool" });
+      ).annotate({ identifier: "DataStoreToolSummarizationConfig" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          voicePrompt: S.optional(S.String),
-          textPrompt: S.optional(S.String),
+          groundingConfig: S.optional(__S(2009, __c62, 25)),
+          modalityType: S.optional(S.String),
+          snippetsConfig: S.optional(__S(2010, __c62, 26)),
+          rewriterConfig: S.optional(__S(2011, __c62, 27)),
+          summarizationConfig: S.optional(__S(2012, __c62, 28)),
         }),
-      ).annotate({ identifier: "GoogleSearchToolPromptConfig" });
+      ).annotate({ identifier: "DataStoreToolModalityConfig" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          promptConfig: S.optional(__S(2013, __c62, 29)),
-          preferredDomains: S.optional(__S(3008, __c94, 0)),
-          excludeDomains: S.optional(__S(3008, __c94, 0)),
-          description: S.optional(S.String),
-          contextUrls: S.optional(__S(3008, __c94, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleSearchTool" });
+      return S.Array(__S(2013, __c62, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SystemTool" });
+      return S.Array(__S(1999, __c62, 15));
   }
 }
 function __c63(j: number): any {
@@ -10658,64 +10658,56 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          outputVariableMapping: S.optional(__S(5184, __c162, 0)),
-          statefulAgent: S.optional(S.Boolean),
-          inputVariableMapping: S.optional(__S(5184, __c162, 0)),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
-          agentCard: S.optional(__S(5636, __c176, 4)),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
+          filter: S.optional(S.String),
+          dataStoreSources: S.optional(__S(2015, __c62, 31)),
+          engine: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RemoteAgentTool" });
+      ).annotate({ identifier: "DataStoreToolEngineSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nameOverride: S.optional(S.String),
-          inputSchema: S.optional(__S(5090, __c159, 2)),
-          name: S.optional(S.String),
-          outputSchema: S.optional(__S(5090, __c159, 2)),
-          serverAddress: S.optional(S.String),
-          customHeaders: S.optional(__S(5184, __c162, 0)),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
-          state: S.optional(S.String),
-          tlsConfig: S.optional(__S(1960, __c61, 8)),
           description: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1952, __c61, 0)),
+          dataStoreSource: S.optional(__S(1999, __c62, 15)),
+          boostSpecs: S.optional(__S(2008, __c62, 24)),
+          modalityConfigs: S.optional(__S(2014, __c62, 30)),
+          filterParameterBehavior: S.optional(S.String),
+          name: S.optional(S.String),
+          engineSource: S.optional(__S(2016, __c63, 0)),
         }),
-      ).annotate({ identifier: "McpTool" });
+      ).annotate({ identifier: "DataStoreTool" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(5122, __c160, 2)),
           name: S.optional(S.String),
-          response: S.optional(__S(5090, __c159, 2)),
           description: S.optional(S.String),
-          parameters: S.optional(__S(5090, __c159, 2)),
+          parameters: S.optional(__S(5122, __c160, 2)),
         }),
       ).annotate({ identifier: "ClientFunction" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataStoreTool: S.optional(__S(2004, __c62, 20)),
-          fileSearchTool: S.optional(__S(2005, __c62, 21)),
-          pythonFunction: S.optional(__S(2006, __c62, 22)),
-          connectorTool: S.optional(__S(2007, __c62, 23)),
-          openApiTool: S.optional(__S(2008, __c62, 24)),
-          agentTool: S.optional(__S(2009, __c62, 25)),
-          widgetTool: S.optional(__S(2012, __c62, 28)),
-          timeout: S.optional(S.String),
-          googleSearchTool: S.optional(__S(2014, __c62, 30)),
-          systemTool: S.optional(__S(2015, __c62, 31)),
-          readOnly: S.optional(S.Boolean),
+          googleSearchTool: S.optional(__S(1985, __c62, 1)),
+          systemTool: S.optional(__S(1986, __c62, 2)),
           generatedSummary: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          toolFakeConfig: S.optional(__S(1961, __c61, 9)),
           executionType: S.optional(S.String),
-          remoteAgentTool: S.optional(__S(2016, __c63, 0)),
-          mcpTool: S.optional(__S(2017, __c63, 1)),
           etag: S.optional(S.String),
-          clientFunction: S.optional(__S(2018, __c63, 2)),
+          createTime: S.optional(S.String),
+          timeout: S.optional(S.String),
+          agentTool: S.optional(__S(1987, __c62, 3)),
+          openApiTool: S.optional(__S(1988, __c62, 4)),
+          toolFakeConfig: S.optional(__S(1956, __c61, 4)),
+          widgetTool: S.optional(__S(1992, __c62, 8)),
+          name: S.optional(S.String),
+          remoteAgentTool: S.optional(__S(1993, __c62, 9)),
           displayName: S.optional(S.String),
+          mcpTool: S.optional(__S(1994, __c62, 10)),
+          fileSearchTool: S.optional(__S(1995, __c62, 11)),
+          connectorTool: S.optional(__S(1996, __c62, 12)),
+          dataStoreTool: S.optional(__S(2017, __c63, 1)),
+          pythonFunction: S.optional(__S(1989, __c62, 5)),
+          readOnly: S.optional(S.Boolean),
+          clientFunction: S.optional(__S(2018, __c63, 2)),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tool" });
@@ -10728,8 +10720,8 @@ function __c64(j: number): any {
         S.Extend(
           __S(2087, __c65, 7),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             toolsetId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10744,41 +10736,41 @@ function __c64(j: number): any {
 function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1954, __c61, 2));
+      return S.Array(__S(1958, __c61, 6));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connection: S.optional(S.String),
-          authConfig: S.optional(__S(1957, __c61, 5)),
           connectorActions: S.optional(__S(2080, __c65, 0)),
+          connection: S.optional(S.String),
+          authConfig: S.optional(__S(1961, __c61, 9)),
         }),
       ).annotate({ identifier: "ConnectorToolset" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           ignoreUnknownFields: S.optional(S.Boolean),
-          openApiSchema: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1952, __c61, 0)),
-          tlsConfig: S.optional(__S(1960, __c61, 8)),
           url: S.optional(S.String),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
+          serviceDirectoryConfig: S.optional(__S(1955, __c61, 3)),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
+          openApiSchema: S.optional(S.String),
+          tlsConfig: S.optional(__S(1954, __c61, 2)),
         }),
       ).annotate({ identifier: "OpenApiToolset" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          outputSchema: S.optional(__S(5090, __c159, 2)),
-          inputSchema: S.optional(__S(5090, __c159, 2)),
           description: S.optional(S.String),
+          inputSchema: S.optional(__S(5122, __c160, 2)),
+          outputSchema: S.optional(__S(5122, __c160, 2)),
         }),
       ).annotate({ identifier: "McpToolDefinition" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          snapshot: S.optional(__S(2083, __c65, 3)),
-          descriptionOverride: S.optional(S.String),
-          nameOverride: S.optional(S.String),
           tool: S.optional(S.String),
+          nameOverride: S.optional(S.String),
+          descriptionOverride: S.optional(S.String),
+          snapshot: S.optional(__S(2083, __c65, 3)),
         }),
       ).annotate({ identifier: "McpToolOverride" });
     case 5:
@@ -10786,28 +10778,28 @@ function __c65(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          tlsConfig: S.optional(__S(1960, __c61, 8)),
-          serverAddress: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1952, __c61, 0)),
-          customHeaders: S.optional(__S(5184, __c162, 0)),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
+          customHeaders: S.optional(__S(5216, __c163, 0)),
           toolOverrides: S.optional(__S(2085, __c65, 5)),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
+          serverAddress: S.optional(S.String),
+          tlsConfig: S.optional(__S(1954, __c61, 2)),
+          serviceDirectoryConfig: S.optional(__S(1955, __c61, 3)),
         }),
       ).annotate({ identifier: "McpToolset" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           executionType: S.optional(S.String),
-          displayName: S.optional(S.String),
-          etag: S.optional(S.String),
-          createTime: S.optional(S.String),
-          connectorToolset: S.optional(__S(2081, __c65, 1)),
           timeout: S.optional(S.String),
-          openApiToolset: S.optional(__S(2082, __c65, 2)),
+          toolFakeConfig: S.optional(__S(1956, __c61, 4)),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          connectorToolset: S.optional(__S(2081, __c65, 1)),
+          openApiToolset: S.optional(__S(2082, __c65, 2)),
           mcpToolset: S.optional(__S(2086, __c65, 6)),
-          toolFakeConfig: S.optional(__S(1961, __c61, 9)),
+          etag: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Toolset" });
@@ -10842,7 +10834,7 @@ function __c67(j: number): any {
 function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5675, __c177, 11));
+      return S.Array(__S(5707, __c178, 11));
   }
 }
 function __c69(j: number): any {
@@ -10868,25 +10860,25 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          examples: S.optional(__S(2208, __c69, 0)),
-          guardrails: S.optional(__S(2240, __c70, 0)),
-          app: S.optional(__S(5151, __c160, 31)),
-          toolsets: S.optional(__S(2272, __c71, 0)),
-          tools: S.optional(__S(2144, __c67, 0)),
           agents: S.optional(__S(2176, __c68, 0)),
+          tools: S.optional(__S(2144, __c67, 0)),
+          guardrails: S.optional(__S(2240, __c70, 0)),
+          toolsets: S.optional(__S(2272, __c71, 0)),
+          examples: S.optional(__S(2208, __c69, 0)),
+          app: S.optional(__S(5183, __c161, 31)),
         }),
       ).annotate({ identifier: "AppSnapshot" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
-          snapshot: S.optional(__S(2304, __c72, 0)),
-          displayName: S.optional(S.String),
           creator: S.optional(S.String),
           updateTime: S.optional(S.String),
+          snapshot: S.optional(__S(2304, __c72, 0)),
+          displayName: S.optional(S.String),
           etag: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppVersion" });
   }
@@ -10913,9 +10905,9 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11031,9 +11023,9 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11083,8 +11075,8 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -11117,8 +11109,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11135,8 +11127,8 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -11186,11 +11178,11 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          toolset: S.optional(__S(1184, __c37, 0)),
-          tool: S.optional(S.String),
           expectedArgsPattern: S.optional(__S(3072, __c96, 0)),
-          toolId: S.optional(S.String),
+          toolset: S.optional(__S(1184, __c37, 0)),
           mockResponse: S.optional(__S(3072, __c96, 0)),
+          tool: S.optional(S.String),
+          toolId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MockedToolCall" });
     case 1:
@@ -11198,19 +11190,19 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mockedToolCalls: S.optional(__S(2881, __c90, 1)),
           unmatchedToolCallBehavior: S.optional(S.String),
+          mockedToolCalls: S.optional(__S(2881, __c90, 1)),
         }),
       ).annotate({ identifier: "MockConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          variables: S.optional(__S(3072, __c96, 0)),
-          toolsetTool: S.optional(__S(1184, __c37, 0)),
-          tool: S.optional(S.String),
           mockConfig: S.optional(__S(2882, __c90, 2)),
-          context: S.optional(__S(3072, __c96, 0)),
+          toolsetTool: S.optional(__S(1184, __c37, 0)),
+          variables: S.optional(__S(3072, __c96, 0)),
+          tool: S.optional(S.String),
           args: S.optional(__S(3072, __c96, 0)),
+          context: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "ExecuteToolRequest" });
     case 4:
@@ -11231,12 +11223,12 @@ function __c90(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tool: S.optional(S.String),
           variables: S.optional(__S(3072, __c96, 0)),
-          response: S.optional(__S(3072, __c96, 0)),
           googleSearchSuggestions: S.optional(__S(2914, __c91, 2)),
-          toolsetTool: S.optional(__S(1184, __c37, 0)),
+          response: S.optional(__S(3072, __c96, 0)),
           citations: S.optional(__S(2919, __c91, 7)),
+          tool: S.optional(S.String),
+          toolsetTool: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "ExecuteToolResponse" });
   }
@@ -11264,8 +11256,8 @@ function __c91(j: number): any {
         S.Struct({
           text: S.optional(S.String),
           title: S.optional(S.String),
-          uri: S.optional(S.String),
           requiresAttribution: S.optional(S.Boolean),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "CitationsCitedChunk" });
     case 4:
@@ -11274,8 +11266,8 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endIndex: S.optional(S.Number),
-          startIndex: S.optional(S.Number),
           citedChunkIndices: S.optional(__S(1792, __c56, 0)),
+          startIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CitationsInlineCitation" });
     case 6:
@@ -11294,9 +11286,9 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appVersion: S.optional(S.String),
-          gcsUri: S.optional(S.String),
           exportFormat: S.optional(S.String),
+          gcsUri: S.optional(S.String),
+          appVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportAppRequest" });
     case 1:
@@ -11368,9 +11360,9 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(3104, __c97, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(3104, __c97, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -11381,10 +11373,10 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(3072, __c96, 0)),
-          response: S.optional(__S(3072, __c96, 0)),
-          error: S.optional(__S(3136, __c98, 0)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          error: S.optional(__S(3136, __c98, 0)),
+          response: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -11393,15 +11385,8 @@ function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          exportOptions: S.optional(__S(3232, __c101, 0)),
-          names: S.optional(__S(3008, __c94, 0)),
-        }),
-      ).annotate({ identifier: "ExportEvaluationRunsRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(3200, __c100, 0),
+          __S(3264, __c102, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -11420,8 +11405,8 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exportFormat: S.optional(S.String),
           gcsUri: S.optional(S.String),
+          exportFormat: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportOptions" });
   }
@@ -11431,16 +11416,27 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeEvaluations: S.optional(S.Boolean),
           exportOptions: S.optional(__S(3232, __c101, 0)),
-          includeEvaluationResults: S.optional(S.Boolean),
           names: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "ExportEvaluationRunsRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          includeEvaluations: S.optional(S.Boolean),
+          names: S.optional(__S(3008, __c94, 0)),
+          includeEvaluationResults: S.optional(S.Boolean),
+          exportOptions: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "ExportEvaluationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3296, __c103, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -11454,19 +11450,12 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAppsEvaluationsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          names: S.optional(__S(3008, __c94, 0)),
-          exportOptions: S.optional(__S(3232, __c101, 0)),
-        }),
-      ).annotate({ identifier: "ExportEvaluationResultsRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(3296, __c103, 0),
+          __S(3264, __c102, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -11480,39 +11469,39 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAppsEvaluationsResultsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposedSolution: S.optional(S.String),
-          description: S.optional(S.String),
           occurrenceCount: S.optional(S.Number),
+          description: S.optional(S.String),
+          proposedSolution: S.optional(S.String),
         }),
       ).annotate({ identifier: "QualityReportIssue" });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          issues: S.optional(__S(3361, __c105, 1)),
           agent: S.optional(S.String),
-          issues: S.optional(__S(3329, __c104, 1)),
         }),
       ).annotate({ identifier: "QualityReportAgentIssues" });
     case 3:
-      return S.Array(__S(3330, __c104, 2));
+      return S.Array(__S(3362, __c105, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          issues: S.optional(__S(3331, __c104, 3)),
+          generalIssues: S.optional(__S(3361, __c105, 1)),
+          issues: S.optional(__S(3363, __c105, 3)),
           evaluationRuns: S.optional(__S(3008, __c94, 0)),
-          generalIssues: S.optional(__S(3329, __c104, 1)),
         }),
       ).annotate({ identifier: "QualityReport" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          qualityReport: S.optional(__S(3332, __c104, 4)),
+          qualityReport: S.optional(__S(3364, __c105, 4)),
         }),
       ).annotate({ identifier: "GenerateAppResourceRequestHillClimbingFixConfig" });
     case 6:
@@ -11525,78 +11514,78 @@ function __c104(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.String),
-          evaluationRun: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenerateAppResourceRequestQualityReportGenerationConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           fileName: S.optional(S.String),
           mimeType: S.optional(S.String),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileContextFileBytes" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          fileBytes: S.optional(__S(3336, __c104, 8)),
+          fileBytes: S.optional(__S(3367, __c105, 7)),
         }),
       ).annotate({ identifier: "FileContext" });
+    case 9:
+      return S.Array(__S(3368, __c105, 8));
     case 10:
-      return S.Array(__S(3337, __c104, 9));
+      return S.suspend(() =>
+        S.Struct({
+          fileContexts: S.optional(__S(3369, __c105, 9)),
+          generateEvaluations: S.optional(S.Boolean),
+          gcsLocation: S.optional(S.String),
+          context: S.optional(S.String),
+          datasetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenerateAppResourceRequestAppGenerationConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          gcsLocation: S.optional(S.String),
-          datasetId: S.optional(S.String),
-          generateEvaluations: S.optional(S.Boolean),
-          fileContexts: S.optional(__S(3338, __c104, 10)),
-          context: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenerateAppResourceRequestAppGenerationConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          requestJson: S.optional(S.String),
-          responseJson: S.optional(S.String),
           method: S.optional(S.String),
+          responseJson: S.optional(S.String),
           path: S.optional(S.String),
+          requestJson: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfigOperationGenerationConfig",
       });
+    case 12:
+      return S.Array(__S(3371, __c105, 11));
     case 13:
-      return S.Array(__S(3340, __c104, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          operationGenerationConfigs: S.optional(__S(3341, __c104, 13)),
+          operationGenerationConfigs: S.optional(__S(3372, __c105, 12)),
         }),
       ).annotate({
         identifier: "GenerateAppResourceRequestToolGenerationConfigOpenApiToolsetGenerationConfig",
       });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          openApiToolsetGenerationConfig: S.optional(__S(3373, __c105, 13)),
+          fileContexts: S.optional(__S(3369, __c105, 9)),
+          context: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenerateAppResourceRequestToolGenerationConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          fileContexts: S.optional(__S(3338, __c104, 10)),
-          context: S.optional(S.String),
-          openApiToolsetGenerationConfig: S.optional(__S(3342, __c104, 14)),
+          evaluationRun: S.optional(S.String),
+          algorithm: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GenerateAppResourceRequestToolGenerationConfig" });
+      ).annotate({ identifier: "GenerateAppResourceRequestQualityReportGenerationConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
+          fieldMask: S.optional(S.String),
           endIndex: S.optional(S.String),
           startIndex: S.optional(S.String),
           instructions: S.optional(S.String),
-          fieldMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAppResourceRequestRefineInstructions" });
     case 17:
-      return S.Array(__S(3344, __c104, 16));
+      return S.Array(__S(3376, __c105, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -11606,23 +11595,23 @@ function __c104(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          evaluationPersonasGenerationConfig: S.optional(__S(4128, __c129, 0)),
-          hillClimbingFixConfig: S.optional(__S(3333, __c104, 5)),
-          appVersionContext: S.optional(__S(3334, __c104, 6)),
-          qualityReportGenerationConfig: S.optional(__S(3335, __c104, 7)),
-          appGenerationConfig: S.optional(__S(3339, __c104, 11)),
+          evaluationPersonasGenerationConfig: S.optional(__S(4160, __c130, 0)),
+          agent: S.optional(__S(5707, __c178, 11)),
+          hillClimbingFixConfig: S.optional(__S(3365, __c105, 5)),
           toolset: S.optional(__S(2087, __c65, 7)),
-          toolGenerationConfig: S.optional(__S(3343, __c104, 15)),
+          appVersionContext: S.optional(__S(3366, __c105, 6)),
+          appGenerationConfig: S.optional(__S(3370, __c105, 10)),
           tool: S.optional(__S(2019, __c63, 3)),
-          agent: S.optional(__S(5675, __c177, 11)),
-          refineInstructions: S.optional(__S(3345, __c104, 17)),
-          evaluationGenerationConfig: S.optional(__S(3346, __c104, 18)),
+          toolGenerationConfig: S.optional(__S(3374, __c105, 14)),
+          qualityReportGenerationConfig: S.optional(__S(3375, __c105, 15)),
+          refineInstructions: S.optional(__S(3377, __c105, 17)),
+          evaluationGenerationConfig: S.optional(__S(3378, __c105, 18)),
         }),
       ).annotate({ identifier: "GenerateAppResourceRequest" });
     case 20:
       return S.suspend(() =>
         S.Extend(
-          __S(3347, __c104, 19),
+          __S(3379, __c105, 19),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -11636,20 +11625,20 @@ function __c104(j: number): any {
       ).annotate({ identifier: "GenerateAppResourceProjectsLocationsAppsRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveHandoffEnabled: S.optional(S.Boolean),
           deployment: S.optional(S.String),
+          liveHandoffEnabled: S.optional(S.Boolean),
           recaptchaToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateChatTokenRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3360, __c105, 0),
+          __S(3392, __c106, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -11670,7 +11659,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GenerateChatTokenResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11682,7 +11671,7 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3392, __c106, 0),
+          __S(3424, __c107, 0),
           S.Struct({
             conversation: S.String.pipe(T.Label()),
           }),
@@ -11696,7 +11685,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GenerateEvaluationProjectsLocationsAppsConversationsRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11707,7 +11696,7 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3424, __c107, 0),
+          __S(3456, __c108, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -11728,30 +11717,30 @@ function __c107(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          candidateType: S.optional(S.String),
           rationale: S.optional(S.String),
-          seedPrompt: S.optional(S.String),
-          icon: S.optional(S.String),
-          loadSession: S.optional(__S(3426, __c107, 2)),
-          sendMessage: S.optional(S.String),
-          suggestionId: S.optional(S.String),
-          label: S.optional(S.String),
+          loadSession: S.optional(__S(3458, __c108, 2)),
+          candidateType: S.optional(S.String),
           source: S.optional(S.String),
+          suggestionId: S.optional(S.String),
+          sendMessage: S.optional(S.String),
+          icon: S.optional(S.String),
+          seedPrompt: S.optional(S.String),
+          label: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssistantSuggestion" });
     case 4:
-      return S.Array(__S(3427, __c107, 3));
+      return S.Array(__S(3459, __c108, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          contextToken: S.optional(S.String),
+          suggestions: S.optional(__S(3460, __c108, 4)),
           userProfile: S.optional(S.String),
-          suggestions: S.optional(__S(3428, __c107, 4)),
+          contextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateOnboardingSuggestionsResponse" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11767,161 +11756,162 @@ function __c108(j: number): any {
       ).annotate({ identifier: "GetExtendedAgentCardProjectsLocationsAppsRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          protocolBinding: S.optional(S.String),
-          protocolVersion: S.optional(S.String),
-          tenant: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1AgentInterface" });
-    case 1:
-      return S.Array(__S(3488, __c109, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           list: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "LfA2aV1StringList" });
+    case 1:
+      return S.Record(S.String, __S(3520, __c110, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          schemes: S.optional(__S(3521, __c110, 1)),
+        }),
+      ).annotate({ identifier: "LfA2aV1SecurityRequirement" });
     case 3:
-      return S.Record(S.String, __S(3490, __c109, 2));
+      return S.Array(__S(3522, __c110, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          schemes: S.optional(__S(3491, __c109, 3)),
+          url: S.optional(S.String),
+          organization: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LfA2aV1SecurityRequirement" });
+      ).annotate({ identifier: "LfA2aV1AgentProvider" });
     case 5:
-      return S.Array(__S(3492, __c109, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(__S(3072, __c96, 0)),
-          protected: S.optional(S.String),
-          signature: S.optional(S.String),
+          protocolBinding: S.optional(S.String),
+          url: S.optional(S.String),
+          tenant: S.optional(S.String),
+          protocolVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LfA2aV1AgentCardSignature" });
+      ).annotate({ identifier: "LfA2aV1AgentInterface" });
+    case 6:
+      return S.Array(__S(3525, __c110, 5));
     case 7:
-      return S.Array(__S(3494, __c109, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          uri: S.optional(S.String),
-          params: S.optional(__S(3072, __c96, 0)),
           required: S.optional(S.Boolean),
+          params: S.optional(__S(3072, __c96, 0)),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1AgentExtension" });
+    case 8:
+      return S.Array(__S(3527, __c110, 7));
     case 9:
-      return S.Array(__S(3496, __c109, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          pushNotifications: S.optional(S.Boolean),
+          extensions: S.optional(__S(3528, __c110, 8)),
           streaming: S.optional(S.Boolean),
-          extensions: S.optional(__S(3497, __c109, 9)),
+          pushNotifications: S.optional(S.Boolean),
           extendedAgentCard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LfA2aV1AgentCapabilities" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          securityRequirements: S.optional(__S(3493, __c109, 5)),
-          outputModes: S.optional(__S(3008, __c94, 0)),
-          name: S.optional(S.String),
-          inputModes: S.optional(__S(3008, __c94, 0)),
+          signature: S.optional(S.String),
+          protected: S.optional(S.String),
+          header: S.optional(__S(3072, __c96, 0)),
+        }),
+      ).annotate({ identifier: "LfA2aV1AgentCardSignature" });
+    case 11:
+      return S.Array(__S(3530, __c110, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           tags: S.optional(__S(3008, __c94, 0)),
+          inputModes: S.optional(__S(3008, __c94, 0)),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+          outputModes: S.optional(__S(3008, __c94, 0)),
           examples: S.optional(__S(3008, __c94, 0)),
           description: S.optional(S.String),
-          id: S.optional(S.String),
+          securityRequirements: S.optional(__S(3523, __c110, 3)),
         }),
       ).annotate({ identifier: "LfA2aV1AgentSkill" });
-    case 12:
-      return S.Array(__S(3499, __c109, 11));
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          authorizationUrl: S.optional(S.String),
-          scopes: S.optional(__S(5184, __c162, 0)),
-          refreshUrl: S.optional(S.String),
-          pkceRequired: S.optional(S.Boolean),
-          tokenUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1AuthorizationCodeOAuthFlow" });
+      return S.Array(__S(3532, __c110, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          refreshUrl: S.optional(S.String),
-          deviceAuthorizationUrl: S.optional(S.String),
-          tokenUrl: S.optional(S.String),
-          scopes: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "LfA2aV1DeviceCodeOAuthFlow" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          authorizationUrl: S.optional(S.String),
-          scopes: S.optional(__S(5184, __c162, 0)),
-          refreshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1ImplicitOAuthFlow" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          tokenUrl: S.optional(S.String),
-          refreshUrl: S.optional(S.String),
-          scopes: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "LfA2aV1PasswordOAuthFlow" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          scopes: S.optional(__S(5184, __c162, 0)),
-          refreshUrl: S.optional(S.String),
-          tokenUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LfA2aV1ClientCredentialsOAuthFlow" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          authorizationCode: S.optional(__S(3501, __c109, 13)),
-          deviceCode: S.optional(__S(3502, __c109, 14)),
-          implicit: S.optional(__S(3503, __c109, 15)),
-          password: S.optional(__S(3504, __c109, 16)),
-          clientCredentials: S.optional(__S(3505, __c109, 17)),
-        }),
-      ).annotate({ identifier: "LfA2aV1OAuthFlows" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          oauth2MetadataUrl: S.optional(S.String),
           description: S.optional(S.String),
-          flows: S.optional(__S(3506, __c109, 18)),
-        }),
-      ).annotate({ identifier: "LfA2aV1OAuth2SecurityScheme" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
           bearerFormat: S.optional(S.String),
-          description: S.optional(S.String),
           scheme: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1HTTPAuthSecurityScheme" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          pkceRequired: S.optional(S.Boolean),
+          scopes: S.optional(__S(5216, __c163, 0)),
+          tokenUrl: S.optional(S.String),
+          authorizationUrl: S.optional(S.String),
+          refreshUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LfA2aV1AuthorizationCodeOAuthFlow" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          authorizationUrl: S.optional(S.String),
+          scopes: S.optional(__S(5216, __c163, 0)),
+          refreshUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LfA2aV1ImplicitOAuthFlow" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          tokenUrl: S.optional(S.String),
+          refreshUrl: S.optional(S.String),
+          scopes: S.optional(__S(5216, __c163, 0)),
+        }),
+      ).annotate({ identifier: "LfA2aV1PasswordOAuthFlow" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          deviceAuthorizationUrl: S.optional(S.String),
+          refreshUrl: S.optional(S.String),
+          tokenUrl: S.optional(S.String),
+          scopes: S.optional(__S(5216, __c163, 0)),
+        }),
+      ).annotate({ identifier: "LfA2aV1DeviceCodeOAuthFlow" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          tokenUrl: S.optional(S.String),
+          scopes: S.optional(__S(5216, __c163, 0)),
+          refreshUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LfA2aV1ClientCredentialsOAuthFlow" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          authorizationCode: S.optional(__S(3535, __c110, 15)),
+          implicit: S.optional(__S(3536, __c110, 16)),
+          password: S.optional(__S(3537, __c110, 17)),
+          deviceCode: S.optional(__S(3538, __c110, 18)),
+          clientCredentials: S.optional(__S(3539, __c110, 19)),
+        }),
+      ).annotate({ identifier: "LfA2aV1OAuthFlows" });
     case 21:
       return S.suspend(() =>
         S.Struct({
+          oauth2MetadataUrl: S.optional(S.String),
+          flows: S.optional(__S(3540, __c110, 20)),
           description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LfA2aV1MutualTlsSecurityScheme" });
+      ).annotate({ identifier: "LfA2aV1OAuth2SecurityScheme" });
     case 22:
       return S.suspend(() =>
         S.Struct({
+          location: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfA2aV1APIKeySecurityScheme" });
     case 23:
@@ -11934,57 +11924,40 @@ function __c109(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          oauth2SecurityScheme: S.optional(__S(3507, __c109, 19)),
-          httpAuthSecurityScheme: S.optional(__S(3508, __c109, 20)),
-          mtlsSecurityScheme: S.optional(__S(3509, __c109, 21)),
-          apiKeySecurityScheme: S.optional(__S(3510, __c109, 22)),
-          openIdConnectSecurityScheme: S.optional(__S(3511, __c109, 23)),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LfA2aV1SecurityScheme" });
+      ).annotate({ identifier: "LfA2aV1MutualTlsSecurityScheme" });
     case 25:
-      return S.Record(S.String, __S(3512, __c109, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
-          organization: S.optional(S.String),
-          url: S.optional(S.String),
+          httpAuthSecurityScheme: S.optional(__S(3534, __c110, 14)),
+          oauth2SecurityScheme: S.optional(__S(3541, __c110, 21)),
+          apiKeySecurityScheme: S.optional(__S(3542, __c110, 22)),
+          openIdConnectSecurityScheme: S.optional(__S(3543, __c110, 23)),
+          mtlsSecurityScheme: S.optional(__S(3544, __c110, 24)),
         }),
-      ).annotate({ identifier: "LfA2aV1AgentProvider" });
+      ).annotate({ identifier: "LfA2aV1SecurityScheme" });
+    case 26:
+      return S.Record(S.String, __S(3545, __c110, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          supportedInterfaces: S.optional(__S(3489, __c109, 1)),
-          defaultInputModes: S.optional(__S(3008, __c94, 0)),
+          securityRequirements: S.optional(__S(3523, __c110, 3)),
           version: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          provider: S.optional(__S(3524, __c110, 4)),
           iconUrl: S.optional(S.String),
-          securityRequirements: S.optional(__S(3493, __c109, 5)),
-          signatures: S.optional(__S(3495, __c109, 7)),
-          capabilities: S.optional(__S(3498, __c109, 10)),
-          skills: S.optional(__S(3500, __c109, 12)),
-          securitySchemes: S.optional(__S(3513, __c109, 25)),
+          supportedInterfaces: S.optional(__S(3526, __c110, 6)),
+          capabilities: S.optional(__S(3529, __c110, 9)),
+          signatures: S.optional(__S(3531, __c110, 11)),
+          name: S.optional(S.String),
+          defaultInputModes: S.optional(__S(3008, __c94, 0)),
           documentationUrl: S.optional(S.String),
-          provider: S.optional(__S(3514, __c109, 26)),
+          skills: S.optional(__S(3533, __c110, 13)),
+          description: S.optional(S.String),
           defaultOutputModes: S.optional(__S(3008, __c94, 0)),
+          securitySchemes: S.optional(__S(3546, __c110, 26)),
         }),
       ).annotate({ identifier: "LfA2aV1AgentCard" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tenant: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta/{+tenant}/extendedAgentCard",
-            baseUrl: "https://ces.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetExtendedAgentCardProjectsLocationsAppsDeploymentsRequest" });
   }
 }
 function __c111(j: number): any {
@@ -12000,10 +11973,26 @@ function __c111(j: number): any {
             baseUrl: "https://ces.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetExtendedAgentCardProjectsLocationsAppsVersionsRequest" });
+      ).annotate({ identifier: "GetExtendedAgentCardProjectsLocationsAppsDeploymentsRequest" });
   }
 }
 function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tenant: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/{+tenant}/extendedAgentCard",
+            baseUrl: "https://ces.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetExtendedAgentCardProjectsLocationsAppsVersionsRequest" });
+  }
+}
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12014,7 +12003,7 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3584, __c112, 0),
+          __S(3616, __c113, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -12036,7 +12025,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CancelAssistantTurnResponse" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12048,30 +12037,18 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          metadata: S.optional(__S(3072, __c96, 0)),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "Location" });
-  }
-}
 function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsRequest" });
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(5216, __c163, 0)),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(3072, __c96, 0)),
+        }),
+      ).annotate({ identifier: "Location" });
   }
 }
 function __c116(j: number): any {
@@ -12083,7 +12060,7 @@ function __c116(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsAgentsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsRequest" });
   }
 }
 function __c117(j: number): any {
@@ -12095,7 +12072,7 @@ function __c117(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsAssistantSessionsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsAgentsRequest" });
   }
 }
 function __c118(j: number): any {
@@ -12107,7 +12084,7 @@ function __c118(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsChangelogsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsAssistantSessionsRequest" });
   }
 }
 function __c119(j: number): any {
@@ -12115,23 +12092,35 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newResource: S.optional(__S(3072, __c96, 0)),
-          createTime: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsAppsChangelogsRequest" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           author: S.optional(S.String),
           originalResource: S.optional(__S(3072, __c96, 0)),
-          resourceType: S.optional(S.String),
-          displayName: S.optional(S.String),
+          sequenceNumber: S.optional(S.String),
+          newResource: S.optional(__S(3072, __c96, 0)),
           description: S.optional(S.String),
-          action: S.optional(S.String),
+          resourceType: S.optional(S.String),
           resource: S.optional(S.String),
-          name: S.optional(S.String),
+          action: S.optional(S.String),
+          createTime: S.optional(S.String),
           dependentResources: S.optional(__S(3104, __c97, 0)),
         }),
       ).annotate({ identifier: "Changelog" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12144,54 +12133,42 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAppsConversationsRequest" });
   }
 }
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          messages: S.optional(__S(1632, __c51, 0)),
-          userIntendedText: S.optional(S.String),
-          rootSpan: S.optional(__S(1345, __c42, 1)),
-        }),
-      ).annotate({ identifier: "ConversationTurn" });
-    case 1:
-      return S.Array(__S(3872, __c121, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          appVersion: S.optional(S.String),
-          entryAgent: S.optional(S.String),
-          inputTypes: S.optional(__S(3904, __c122, 0)),
-          turnCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          startTime: S.optional(S.String),
-          channelType: S.optional(S.String),
-          turns: S.optional(__S(3873, __c121, 1)),
-          source: S.optional(S.String),
-          deployment: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          endTime: S.optional(S.String),
-          messages: S.optional(__S(1632, __c51, 0)),
-        }),
-      ).annotate({ identifier: "Conversation" });
-  }
-}
 function __c122(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          messages: S.optional(__S(1632, __c51, 0)),
+          rootSpan: S.optional(__S(1345, __c42, 1)),
+          userIntendedText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConversationTurn" });
+    case 1:
+      return S.Array(__S(3904, __c122, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          name: S.optional(S.String),
+          source: S.optional(S.String),
+          turnCount: S.optional(S.Number),
+          channelType: S.optional(S.String),
+          deployment: S.optional(S.String),
+          turns: S.optional(__S(3905, __c122, 1)),
+          inputTypes: S.optional(__S(3936, __c123, 0)),
+          languageCode: S.optional(S.String),
+          appVersion: S.optional(S.String),
+          messages: S.optional(__S(1632, __c51, 0)),
+          entryAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Conversation" });
   }
 }
 function __c123(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsDeploymentsRequest" });
+      return S.Array(S.String);
   }
 }
 function __c124(j: number): any {
@@ -12203,7 +12180,7 @@ function __c124(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationDatasetsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsDeploymentsRequest" });
   }
 }
 function __c125(j: number): any {
@@ -12215,7 +12192,7 @@ function __c125(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationExpectationsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationDatasetsRequest" });
   }
 }
 function __c126(j: number): any {
@@ -12227,7 +12204,7 @@ function __c126(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationRunsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationExpectationsRequest" });
   }
 }
 function __c127(j: number): any {
@@ -12235,59 +12212,71 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationRunsRequest" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           p99Latency: S.optional(S.String),
-          p90Latency: S.optional(S.String),
           callCount: S.optional(S.Number),
           p50Latency: S.optional(S.String),
+          p90Latency: S.optional(S.String),
         }),
       ).annotate({ identifier: "LatencyReportLatencyMetrics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          toolsetTool: S.optional(__S(1184, __c37, 0)),
-          latencyMetrics: S.optional(__S(4064, __c127, 0)),
-          toolDisplayName: S.optional(S.String),
-          tool: S.optional(S.String),
+          guardrail: S.optional(S.String),
+          guardrailDisplayName: S.optional(S.String),
+          latencyMetrics: S.optional(__S(4096, __c128, 0)),
         }),
-      ).annotate({ identifier: "LatencyReportToolLatency" });
+      ).annotate({ identifier: "LatencyReportGuardrailLatency" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          latencyMetrics: S.optional(__S(4064, __c127, 0)),
-          model: S.optional(S.String),
+          toolsetTool: S.optional(__S(1184, __c37, 0)),
+          latencyMetrics: S.optional(__S(4096, __c128, 0)),
+          tool: S.optional(S.String),
+          toolDisplayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LatencyReportLlmCallLatency" });
+      ).annotate({ identifier: "LatencyReportToolLatency" });
     case 4:
-      return S.Array(__S(4067, __c127, 3));
+      return S.Array(__S(4099, __c128, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          latencyMetrics: S.optional(__S(4064, __c127, 0)),
-          guardrailDisplayName: S.optional(S.String),
-          guardrail: S.optional(S.String),
+          model: S.optional(S.String),
+          latencyMetrics: S.optional(__S(4096, __c128, 0)),
         }),
-      ).annotate({ identifier: "LatencyReportGuardrailLatency" });
+      ).annotate({ identifier: "LatencyReportLlmCallLatency" });
     case 6:
-      return S.Array(__S(4069, __c127, 5));
+      return S.Array(__S(4101, __c128, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          latencyMetrics: S.optional(__S(4064, __c127, 0)),
           stage: S.optional(S.String),
+          latencyMetrics: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "LatencyReportCallbackLatency" });
     case 8:
-      return S.Array(__S(4071, __c127, 7));
+      return S.Array(__S(4103, __c128, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          toolLatencies: S.optional(__S(4066, __c127, 2)),
-          llmCallLatencies: S.optional(__S(4068, __c127, 4)),
-          guardrailLatencies: S.optional(__S(4070, __c127, 6)),
+          guardrailLatencies: S.optional(__S(4098, __c128, 2)),
+          toolLatencies: S.optional(__S(4100, __c128, 4)),
+          llmCallLatencies: S.optional(__S(4102, __c128, 6)),
+          callbackLatencies: S.optional(__S(4104, __c128, 8)),
           sessionCount: S.optional(S.Number),
-          callbackLatencies: S.optional(__S(4072, __c127, 8)),
         }),
       ).annotate({ identifier: "LatencyReport" });
     case 10:
@@ -12299,57 +12288,57 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "EvaluationRunEvaluationRunSummary" });
     case 11:
-      return S.Record(S.String, __S(4074, __c127, 10));
+      return S.Record(S.String, __S(4106, __c128, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          failedCount: S.optional(S.Number),
-          passedCount: S.optional(S.Number),
-          cancelledCount: S.optional(S.Number),
-          totalCount: S.optional(S.Number),
           errorCount: S.optional(S.Number),
           completedCount: S.optional(S.Number),
+          failedCount: S.optional(S.Number),
+          passedCount: S.optional(S.Number),
+          totalCount: S.optional(S.Number),
+          cancelledCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EvaluationRunProgress" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          appVersionDisplayName: S.optional(S.String),
-          optimizationConfig: S.optional(__S(1826, __c57, 2)),
-          displayName: S.optional(S.String),
-          latencyReport: S.optional(__S(4073, __c127, 9)),
-          changelog: S.optional(S.String),
-          initiatedBy: S.optional(S.String),
-          evaluationRunSummaries: S.optional(__S(4075, __c127, 11)),
-          errorInfo: S.optional(__S(1376, __c43, 0)),
-          evaluations: S.optional(__S(3008, __c94, 0)),
-          evaluationType: S.optional(S.String),
+          latencyReport: S.optional(__S(4105, __c128, 9)),
+          personaRunConfigs: S.optional(__S(1826, __c57, 2)),
           name: S.optional(S.String),
-          operation: S.optional(S.String),
-          error: S.optional(__S(3136, __c98, 0)),
-          state: S.optional(S.String),
-          appVersion: S.optional(S.String),
-          evaluationResults: S.optional(__S(3008, __c94, 0)),
-          changelogCreateTime: S.optional(S.String),
-          evaluationDataset: S.optional(S.String),
-          createTime: S.optional(S.String),
-          personaRunConfigs: S.optional(__S(1825, __c57, 1)),
           goldenRunMethod: S.optional(S.String),
+          operation: S.optional(S.String),
+          state: S.optional(S.String),
+          evaluationRunSummaries: S.optional(__S(4107, __c128, 11)),
+          changelog: S.optional(S.String),
           config: S.optional(__S(1280, __c40, 0)),
           scheduledEvaluationRun: S.optional(S.String),
-          progress: S.optional(__S(4076, __c127, 12)),
           runCount: S.optional(S.Number),
+          appVersionDisplayName: S.optional(S.String),
+          progress: S.optional(__S(4108, __c128, 12)),
+          optimizationConfig: S.optional(__S(1824, __c57, 0)),
+          evaluations: S.optional(__S(3008, __c94, 0)),
+          errorInfo: S.optional(__S(1376, __c43, 0)),
+          createTime: S.optional(S.String),
+          evaluationResults: S.optional(__S(3008, __c94, 0)),
+          evaluationDataset: S.optional(S.String),
+          changelogCreateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          initiatedBy: S.optional(S.String),
+          appVersion: S.optional(S.String),
+          error: S.optional(__S(3136, __c98, 0)),
+          evaluationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationRun" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4128, __c129, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4160, __c130, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12360,22 +12349,10 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
-  }
-}
 function __c130(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationsRequest" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
 function __c131(j: number): any {
@@ -12387,7 +12364,7 @@ function __c131(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationsResultsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationsRequest" });
   }
 }
 function __c132(j: number): any {
@@ -12399,7 +12376,7 @@ function __c132(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsExamplesRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsEvaluationsResultsRequest" });
   }
 }
 function __c133(j: number): any {
@@ -12411,7 +12388,7 @@ function __c133(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsGuardrailsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsExamplesRequest" });
   }
 }
 function __c134(j: number): any {
@@ -12423,7 +12400,7 @@ function __c134(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsScheduledEvaluationRunsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsGuardrailsRequest" });
   }
 }
 function __c135(j: number): any {
@@ -12435,7 +12412,7 @@ function __c135(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsToolsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsScheduledEvaluationRunsRequest" });
   }
 }
 function __c136(j: number): any {
@@ -12447,7 +12424,7 @@ function __c136(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsToolsetsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsToolsRequest" });
   }
 }
 function __c137(j: number): any {
@@ -12459,7 +12436,7 @@ function __c137(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAppsVersionsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsToolsetsRequest" });
   }
 }
 function __c138(j: number): any {
@@ -12471,7 +12448,7 @@ function __c138(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAppsVersionsRequest" });
   }
 }
 function __c139(j: number): any {
@@ -12483,10 +12460,22 @@ function __c139(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "GetSecuritySettingsProjectsLocationsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
 function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1beta/{+name}", baseUrl: "https://ces.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetSecuritySettingsProjectsLocationsRequest" });
+  }
+}
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12498,30 +12487,30 @@ function __c140(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          endpointControlPolicy: S.optional(__S(4480, __c140, 0)),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          endpointControlPolicy: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "SecuritySettings" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          assistantSession: S.optional(S.String),
           contextToken: S.optional(S.String),
+          assistantSession: S.optional(S.String),
+          message: S.optional(S.String),
           attachedGcsUris: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "ChatAiAssistantRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4512, __c141, 0),
+          __S(4544, __c142, 0),
           S.Struct({
             app: S.String.pipe(T.Label()),
           }),
@@ -12536,17 +12525,17 @@ function __c141(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessionCheckpoint: S.optional(__S(4544, __c142, 0)),
           statusMessage: S.optional(S.String),
-          textChunk: S.optional(S.String),
           eventId: S.optional(S.String),
           eventTime: S.optional(S.String),
-          uiEvent: S.optional(__S(4576, __c143, 0)),
+          sessionCheckpoint: S.optional(__S(4576, __c143, 0)),
+          uiEvent: S.optional(__S(4608, __c144, 0)),
+          textChunk: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChatAiAssistantResponse" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12556,7 +12545,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "SessionCheckpoint" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12567,7 +12556,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "UiEvent" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12579,7 +12568,7 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -12594,15 +12583,15 @@ function __c144(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          toolsetTool: S.optional(__S(1184, __c37, 0)),
+          outputSchema: S.optional(__S(5122, __c160, 2)),
           tool: S.optional(S.String),
-          outputSchema: S.optional(__S(5090, __c159, 2)),
-          inputSchema: S.optional(__S(5090, __c159, 2)),
+          toolsetTool: S.optional(__S(1184, __c37, 0)),
+          inputSchema: S.optional(__S(5122, __c160, 2)),
         }),
       ).annotate({ identifier: "RetrieveToolSchemaResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12614,7 +12603,7 @@ function __c145(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4640, __c145, 0),
+          __S(4672, __c146, 0),
           S.Struct({
             toolset: S.String.pipe(T.Label()),
           }),
@@ -12634,7 +12623,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "RetrieveToolsResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12646,20 +12635,20 @@ function __c146(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          importOptions: S.optional(__S(4672, __c146, 0)),
-          appId: S.optional(S.String),
           jsonPatchGcsUri: S.optional(S.String),
           ignoreAppLock: S.optional(S.Boolean),
-          jsonPatchContent: S.optional(S.String),
           displayName: S.optional(S.String),
+          appId: S.optional(S.String),
           appContent: S.optional(S.String),
+          importOptions: S.optional(__S(4704, __c147, 0)),
+          jsonPatchContent: S.optional(S.String),
           gcsUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportAppRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4673, __c146, 1),
+          __S(4705, __c147, 1),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -12673,7 +12662,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ImportAppProjectsLocationsAppsRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12685,15 +12674,15 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           csvContent: S.optional(S.String),
+          importOptions: S.optional(__S(4736, __c148, 0)),
           gcsUri: S.optional(S.String),
-          importOptions: S.optional(__S(4704, __c147, 0)),
           conversationList: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "ImportEvaluationsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4705, __c147, 1),
+          __S(4737, __c148, 1),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -12707,15 +12696,15 @@ function __c147(j: number): any {
       ).annotate({ identifier: "ImportEvaluationsProjectsLocationsAppsRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(3008, __c94, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12726,26 +12715,26 @@ function __c148(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(3648, __c114, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          locations: S.optional(__S(4769, __c149, 1)),
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(4737, __c148, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12755,26 +12744,26 @@ function __c149(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAppsRequest" });
     case 1:
-      return S.Array(__S(5151, __c160, 31));
+      return S.Array(__S(5183, __c161, 31));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3008, __c94, 0)),
-          apps: S.optional(__S(4769, __c149, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3008, __c94, 0)),
+          apps: S.optional(__S(4801, __c150, 1)),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12787,21 +12776,21 @@ function __c150(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          agents: S.optional(__S(2176, __c68, 0)),
           nextPageToken: S.optional(S.String),
+          agents: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ListAgentsResponse" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12815,22 +12804,22 @@ function __c151(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assistantSessions: S.optional(__S(4833, __c151, 1)),
+          assistantSessions: S.optional(__S(4865, __c152, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAssistantSessionsResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12840,27 +12829,27 @@ function __c152(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAppsChangelogsRequest" });
     case 1:
-      return S.Array(__S(3808, __c119, 0));
+      return S.Array(__S(3840, __c120, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changelogs: S.optional(__S(4865, __c152, 1)),
+          changelogs: S.optional(__S(4897, __c153, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListChangelogsResponse" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(3904, __c122, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          sources: S.optional(__S(3936, __c123, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12870,25 +12859,25 @@ function __c153(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAppsConversationsRequest" });
     case 1:
-      return S.Array(__S(3874, __c121, 2));
+      return S.Array(__S(3906, __c122, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conversations: S.optional(__S(4897, __c153, 1)),
+          conversations: S.optional(__S(4929, __c154, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConversationsResponse" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5151, __c160, 31),
+          __S(5183, __c161, 31),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             appId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12900,28 +12889,28 @@ function __c154(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAppsRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          wabaId: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
           description: S.optional(S.String),
           displayName: S.optional(S.String),
-          instagramAccountId: S.optional(S.String),
+          phoneNumberId: S.optional(S.String),
           thumbnailUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelProfileInstagramConfig" });
+      ).annotate({ identifier: "ChannelProfileWhatsAppConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          phoneNumberId: S.optional(S.String),
-          wabaId: S.optional(S.String),
-          thumbnailUrl: S.optional(S.String),
-          displayName: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
           description: S.optional(S.String),
+          thumbnailUrl: S.optional(S.String),
+          instagramAccountId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelProfileWhatsAppConfig" });
+      ).annotate({ identifier: "ChannelProfileInstagramConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12931,46 +12920,75 @@ function __c155(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          enablePublicAccess: S.optional(S.Boolean),
           enableRecaptcha: S.optional(S.Boolean),
-          allowedOrigins: S.optional(__S(3008, __c94, 0)),
           enableOriginCheck: S.optional(S.Boolean),
+          allowedOrigins: S.optional(__S(3008, __c94, 0)),
+          enablePublicAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ChannelProfileWebWidgetConfigSecuritySettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          webWidgetTitle: S.optional(S.String),
           theme: S.optional(S.String),
           modality: S.optional(S.String),
-          securitySettings: S.optional(__S(4963, __c155, 3)),
+          webWidgetTitle: S.optional(S.String),
+          securitySettings: S.optional(__S(4995, __c156, 3)),
         }),
       ).annotate({ identifier: "ChannelProfileWebWidgetConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          disableBargeInControl: S.optional(S.Boolean),
-          disableDtmf: S.optional(S.Boolean),
-          channelType: S.optional(S.String),
-          instagramConfig: S.optional(__S(4960, __c155, 0)),
-          whatsappConfig: S.optional(__S(4961, __c155, 1)),
-          personaProperty: S.optional(__S(4962, __c155, 2)),
-          profileId: S.optional(S.String),
+          whatsappConfig: S.optional(__S(4992, __c156, 0)),
           noiseSuppressionLevel: S.optional(S.String),
-          webWidgetConfig: S.optional(__S(4964, __c155, 4)),
+          disableBargeInControl: S.optional(S.Boolean),
+          instagramConfig: S.optional(__S(4993, __c156, 1)),
+          channelType: S.optional(S.String),
+          disableDtmf: S.optional(S.Boolean),
+          personaProperty: S.optional(__S(4994, __c156, 2)),
+          webWidgetConfig: S.optional(__S(4996, __c156, 4)),
+          profileId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChannelProfile" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environment: S.optional(S.String),
+          speakingRate: S.optional(S.Number),
+          voiceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluationPersonaSpeechConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          speechConfig: S.optional(__S(5024, __c157, 0)),
+          displayName: S.optional(S.String),
+          personality: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluationPersona" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           extraToolCallBehavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationMetricsThresholdsToolMatchingSettings" });
-    case 1:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          overallToolInvocationCorrectnessThreshold: S.optional(S.Number),
+          semanticSimilarityChannel: S.optional(S.String),
+          semanticSimilaritySuccessThreshold: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds",
+      });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           toolInvocationParameterCorrectnessThreshold: S.optional(S.Number),
@@ -12979,52 +12997,23 @@ function __c156(j: number): any {
         identifier:
           "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds",
       });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          semanticSimilaritySuccessThreshold: S.optional(S.Number),
-          overallToolInvocationCorrectnessThreshold: S.optional(S.Number),
-          semanticSimilarityChannel: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          toolMatchingSettings: S.optional(__S(4992, __c156, 0)),
-          expectationLevelMetricsThresholds: S.optional(__S(4993, __c156, 1)),
-          turnLevelMetricsThresholds: S.optional(__S(4994, __c156, 2)),
-        }),
-      ).annotate({ identifier: "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          hallucinationMetricBehavior: S.optional(S.String),
-          scenarioHallucinationMetricBehavior: S.optional(S.String),
-          goldenEvaluationMetricsThresholds: S.optional(__S(4995, __c156, 3)),
-          goldenHallucinationMetricBehavior: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluationMetricsThresholds" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(S.String),
-          voiceId: S.optional(S.String),
-          speakingRate: S.optional(S.Number),
+          toolMatchingSettings: S.optional(__S(5026, __c157, 2)),
+          turnLevelMetricsThresholds: S.optional(__S(5027, __c157, 3)),
+          expectationLevelMetricsThresholds: S.optional(__S(5028, __c157, 4)),
         }),
-      ).annotate({ identifier: "EvaluationPersonaSpeechConfig" });
+      ).annotate({ identifier: "EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          personality: S.optional(S.String),
-          name: S.optional(S.String),
-          speechConfig: S.optional(__S(4997, __c156, 5)),
+          hallucinationMetricBehavior: S.optional(S.String),
+          goldenEvaluationMetricsThresholds: S.optional(__S(5029, __c157, 5)),
+          goldenHallucinationMetricBehavior: S.optional(S.String),
+          scenarioHallucinationMetricBehavior: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvaluationPersona" });
+      ).annotate({ identifier: "EvaluationMetricsThresholds" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -13033,7 +13022,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "EvaluationMetricsConfigSemanticSimilarityMetricsConfig" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13044,40 +13033,40 @@ function __c157(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          semanticSimilarityMetricsConfig: S.optional(__S(4999, __c156, 7)),
-          stepToolCorrectnessMetricsConfig: S.optional(__S(5024, __c157, 0)),
-          toolCorrectnessMetricsConfig: S.optional(__S(5024, __c157, 0)),
+          stepToolCorrectnessMetricsConfig: S.optional(__S(5056, __c158, 0)),
+          semanticSimilarityMetricsConfig: S.optional(__S(5031, __c157, 7)),
+          toolCorrectnessMetricsConfig: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "EvaluationMetricsConfigGoldenMetricsConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enableUserGoalMetMetrics: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EvaluationMetricsConfigUserGoalMetMetricsConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           enableExpectationsMetMetrics: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EvaluationMetricsConfigExpectationsMetMetricsConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enableUserGoalMetMetrics: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EvaluationMetricsConfigUserGoalMetMetricsConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          userGoalMetMetricsConfig: S.optional(__S(5026, __c157, 2)),
-          expectationsMetMetricsConfig: S.optional(__S(5027, __c157, 3)),
+          expectationsMetMetricsConfig: S.optional(__S(5058, __c158, 2)),
+          userGoalMetMetricsConfig: S.optional(__S(5059, __c158, 3)),
         }),
       ).annotate({ identifier: "EvaluationMetricsConfigScenarioMetricsConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          goldenMetricsConfig: S.optional(__S(5025, __c157, 1)),
-          scenarioMetricsConfig: S.optional(__S(5028, __c157, 4)),
+          goldenMetricsConfig: S.optional(__S(5057, __c158, 1)),
+          scenarioMetricsConfig: S.optional(__S(5060, __c158, 4)),
         }),
       ).annotate({ identifier: "EvaluationMetricsConfig" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13087,292 +13076,39 @@ function __c158(j: number): any {
       ).annotate({ identifier: "EvaluationRunCachingSettings" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(5090, __c159, 2)),
+        /*@__PURE__*/ S.suspend(() => __S(5122, __c160, 2)),
       );
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5090, __c159, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5122, __c160, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(5088, __c159, 0)),
-          defs: S.optional(__S(5088, __c159, 0)),
+          items: S.optional(__S(5122, __c160, 2)),
+          properties: S.optional(__S(5120, __c160, 0)),
           enum: S.optional(__S(3008, __c94, 0)),
-          maxItems: S.optional(S.String),
-          uniqueItems: S.optional(S.Boolean),
           ref: S.optional(S.String),
-          required: S.optional(__S(3008, __c94, 0)),
-          maximum: S.optional(S.Number),
-          anyOf: S.optional(__S(5089, __c159, 1)),
-          prefixItems: S.optional(__S(5089, __c159, 1)),
-          additionalProperties: S.optional(__S(5090, __c159, 2)),
-          items: S.optional(__S(5090, __c159, 2)),
-          minItems: S.optional(S.String),
-          title: S.optional(S.String),
-          default: S.optional(S.Unknown),
-          type: S.optional(S.String),
-          minimum: S.optional(S.Number),
-          description: S.optional(S.String),
+          anyOf: S.optional(__S(5121, __c160, 1)),
           nullable: S.optional(S.Boolean),
+          minItems: S.optional(S.String),
+          additionalProperties: S.optional(__S(5122, __c160, 2)),
+          uniqueItems: S.optional(S.Boolean),
+          maximum: S.optional(S.Number),
+          required: S.optional(__S(3008, __c94, 0)),
+          maxItems: S.optional(S.String),
+          description: S.optional(S.String),
+          default: S.optional(S.Unknown),
+          title: S.optional(S.String),
+          minimum: S.optional(S.Number),
+          defs: S.optional(__S(5120, __c160, 0)),
+          prefixItems: S.optional(__S(5121, __c160, 1)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Ces_Schema" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          gcsBucket: S.optional(S.String),
-          gcsPathPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AudioRecordingConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          retentionWindow: S.optional(S.String),
-          disableConversationLogging: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ConversationLoggingSettings" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          dataset: S.optional(S.String),
-          project: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryExportSettings" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enableCloudLogging: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CloudLoggingSettings" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          llmMetricsOptedOut: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MetricAnalysisSettings" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          enableRedaction: S.optional(S.Boolean),
-          deidentifyTemplate: S.optional(S.String),
-          inspectTemplate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RedactionConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          requiredRecordingConsent: S.optional(S.Boolean),
-          evaluationAudioRecordingConfig: S.optional(__S(5120, __c160, 0)),
-          conversationLoggingSettings: S.optional(__S(5121, __c160, 1)),
-          unredactedBigqueryExportSettings: S.optional(__S(5122, __c160, 2)),
-          unredactedAudioRecordingConfig: S.optional(__S(5120, __c160, 0)),
-          bigqueryExportSettings: S.optional(__S(5122, __c160, 2)),
-          cloudLoggingSettings: S.optional(__S(5123, __c160, 3)),
-          metricAnalysisSettings: S.optional(__S(5124, __c160, 4)),
-          audioRecordingConfig: S.optional(__S(5120, __c160, 0)),
-          redactionConfig: S.optional(__S(5125, __c160, 5)),
-        }),
-      ).annotate({ identifier: "LoggingSettings" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          timeZone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimeZoneSettings" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataStoreSettingsEngine" });
-    case 9:
-      return S.Array(__S(5128, __c160, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          engines: S.optional(__S(5129, __c160, 9)),
-        }),
-      ).annotate({ identifier: "DataStoreSettings" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          schema: S.optional(__S(5090, __c159, 2)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppVariableDeclaration" });
-    case 12:
-      return S.Array(__S(5131, __c160, 11));
-    case 13:
-      return S.Array(__S(4998, __c156, 6));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          tlsCertificate: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passphrase: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientCertificateSettings" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          evaluationRunCachingSettings: S.optional(__S(5056, __c158, 0)),
-          scenarioConversationInitiator: S.optional(S.String),
-          scenarioExecutionMode: S.optional(S.String),
-          goldenEvaluationToolCallBehaviour: S.optional(S.String),
-          goldenRunMethod: S.optional(S.String),
-          metricsConfig: S.optional(__S(5029, __c157, 5)),
-          scenarioEvaluationToolCallBehaviour: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluationSettings" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          defaultDashboard: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DashboardSettings" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          fallbackAction: S.optional(S.String),
-          defaultLanguageCode: S.optional(S.String),
-          supportedLanguageCodes: S.optional(__S(3008, __c94, 0)),
-          enableMultilingualSupport: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LanguageSettings" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          disableBargeIn: S.optional(S.Boolean),
-          bargeInAwareness: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BargeInConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomVoiceSampleWarning" });
-    case 20:
-      return S.Array(__S(5139, __c160, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          warnings: S.optional(__S(5140, __c160, 20)),
-          voiceInstructionMode: S.optional(S.String),
-          previewText: S.optional(S.String),
-          consentAudioGcsUri: S.optional(S.String),
-          previewAudioContent: S.optional(S.String),
-          voiceSampleGcsUri: S.optional(S.String),
-          voiceInstruction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomVoiceSample" });
-    case 22:
-      return S.Array(__S(5141, __c160, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          instruction: S.optional(S.String),
-          speakingRate: S.optional(S.Number),
-          model: S.optional(S.String),
-          voice: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SynthesizeSpeechConfig" });
-    case 24:
-      return S.Record(S.String, __S(5143, __c160, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          prebuiltAmbientNoise: S.optional(S.String),
-          volumeGainDb: S.optional(S.Number),
-          gcsUri: S.optional(S.String),
-          prebuiltAmbientSound: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AmbientSoundConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          bargeInConfig: S.optional(__S(5138, __c160, 18)),
-          customVoiceSamples: S.optional(__S(5142, __c160, 22)),
-          inactivityTimeout: S.optional(S.String),
-          synthesizeSpeechConfigs: S.optional(__S(5144, __c160, 24)),
-          ambientSoundConfig: S.optional(__S(5145, __c160, 25)),
-        }),
-      ).annotate({ identifier: "AudioProcessingConfig" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          allowedOrigins: S.optional(__S(3008, __c94, 0)),
-        }),
-      ).annotate({ identifier: "VpcScSettings" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          escalateSession: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ErrorHandlingSettingsEndSessionConfig" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          customFallbackMessages: S.optional(__S(5184, __c162, 0)),
-          maxFallbackAttempts: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ErrorHandlingSettingsFallbackResponseConfig" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          endSessionConfig: S.optional(__S(5148, __c160, 28)),
-          errorHandlingStrategy: S.optional(S.String),
-          fallbackResponseConfig: S.optional(__S(5149, __c160, 29)),
-        }),
-      ).annotate({ identifier: "ErrorHandlingSettings" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          globalInstruction: S.optional(S.String),
-          loggingSettings: S.optional(__S(5126, __c160, 6)),
-          name: S.optional(S.String),
-          timeZoneSettings: S.optional(__S(5127, __c160, 7)),
-          rootAgent: S.optional(S.String),
-          pinned: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          etag: S.optional(S.String),
-          dataStoreSettings: S.optional(__S(5130, __c160, 10)),
-          toolExecutionMode: S.optional(S.String),
-          evaluationMetricsThresholds: S.optional(__S(4996, __c156, 4)),
-          predefinedVariableDeclarations: S.optional(__S(5132, __c160, 12)),
-          deploymentCount: S.optional(S.Number),
-          variableDeclarations: S.optional(__S(5132, __c160, 12)),
-          guardrails: S.optional(__S(3008, __c94, 0)),
-          evaluationPersonas: S.optional(__S(5133, __c160, 13)),
-          clientCertificateSettings: S.optional(__S(5134, __c160, 14)),
-          locked: S.optional(S.Boolean),
-          evaluationSettings: S.optional(__S(5135, __c160, 15)),
-          dashboardSettings: S.optional(__S(5136, __c160, 16)),
-          modelSettings: S.optional(__S(5152, __c161, 0)),
-          displayName: S.optional(S.String),
-          validationErrors: S.optional(__S(3008, __c94, 0)),
-          languageSettings: S.optional(__S(5137, __c160, 17)),
-          audioProcessingConfig: S.optional(__S(5146, __c160, 26)),
-          vpcScSettings: S.optional(__S(5147, __c160, 27)),
-          errorHandlingSettings: S.optional(__S(5150, __c160, 30)),
-          createTime: S.optional(S.String),
-          defaultChannelProfile: S.optional(__S(4965, __c155, 5)),
-          updateTime: S.optional(S.String),
-          metadata: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "App" });
   }
 }
 function __c161(j: number): any {
@@ -13380,28 +13116,281 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.optional(S.String),
-          temperature: S.optional(S.Number),
-          thinkingLevel: S.optional(S.String),
+          volumeGainDb: S.optional(S.Number),
+          gcsUri: S.optional(S.String),
+          prebuiltAmbientNoise: S.optional(S.String),
+          prebuiltAmbientSound: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ModelSettings" });
+      ).annotate({ identifier: "AmbientSoundConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bargeInAwareness: S.optional(S.Boolean),
+          disableBargeIn: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BargeInConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          speakingRate: S.optional(S.Number),
+          model: S.optional(S.String),
+          instruction: S.optional(S.String),
+          voice: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SynthesizeSpeechConfig" });
+    case 3:
+      return S.Record(S.String, __S(5154, __c161, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomVoiceSampleWarning" });
+    case 5:
+      return S.Array(__S(5156, __c161, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          voiceInstructionMode: S.optional(S.String),
+          previewText: S.optional(S.String),
+          warnings: S.optional(__S(5157, __c161, 5)),
+          consentAudioGcsUri: S.optional(S.String),
+          name: S.optional(S.String),
+          voiceSampleGcsUri: S.optional(S.String),
+          previewAudioContent: S.optional(S.String),
+          voiceInstruction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomVoiceSample" });
+    case 7:
+      return S.Array(__S(5158, __c161, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          ambientSoundConfig: S.optional(__S(5152, __c161, 0)),
+          inactivityTimeout: S.optional(S.String),
+          bargeInConfig: S.optional(__S(5153, __c161, 1)),
+          synthesizeSpeechConfigs: S.optional(__S(5155, __c161, 3)),
+          customVoiceSamples: S.optional(__S(5159, __c161, 7)),
+        }),
+      ).annotate({ identifier: "AudioProcessingConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          schema: S.optional(__S(5122, __c160, 2)),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppVariableDeclaration" });
+    case 10:
+      return S.Array(__S(5161, __c161, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          passphrase: S.optional(S.String),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tlsCertificate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClientCertificateSettings" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          escalateSession: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ErrorHandlingSettingsEndSessionConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          customFallbackMessages: S.optional(__S(5216, __c163, 0)),
+          maxFallbackAttempts: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ErrorHandlingSettingsFallbackResponseConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          endSessionConfig: S.optional(__S(5164, __c161, 12)),
+          errorHandlingStrategy: S.optional(S.String),
+          fallbackResponseConfig: S.optional(__S(5165, __c161, 13)),
+        }),
+      ).annotate({ identifier: "ErrorHandlingSettings" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowedOrigins: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "VpcScSettings" });
+    case 16:
+      return S.Array(__S(5025, __c157, 1));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          timeZone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeZoneSettings" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          defaultDashboard: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DashboardSettings" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          defaultLanguageCode: S.optional(S.String),
+          enableMultilingualSupport: S.optional(S.Boolean),
+          fallbackAction: S.optional(S.String),
+          supportedLanguageCodes: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "LanguageSettings" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          scenarioConversationInitiator: S.optional(S.String),
+          metricsConfig: S.optional(__S(5061, __c158, 5)),
+          scenarioExecutionMode: S.optional(S.String),
+          goldenEvaluationToolCallBehaviour: S.optional(S.String),
+          evaluationRunCachingSettings: S.optional(__S(5088, __c159, 0)),
+          goldenRunMethod: S.optional(S.String),
+          scenarioEvaluationToolCallBehaviour: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluationSettings" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataStoreSettingsEngine" });
+    case 22:
+      return S.Array(__S(5173, __c161, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          engines: S.optional(__S(5174, __c161, 22)),
+        }),
+      ).annotate({ identifier: "DataStoreSettings" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          gcsBucket: S.optional(S.String),
+          gcsPathPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AudioRecordingConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          llmMetricsOptedOut: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MetricAnalysisSettings" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          inspectTemplate: S.optional(S.String),
+          deidentifyTemplate: S.optional(S.String),
+          enableRedaction: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RedactionConfig" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          retentionWindow: S.optional(S.String),
+          disableConversationLogging: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConversationLoggingSettings" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          project: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryExportSettings" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          enableCloudLogging: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CloudLoggingSettings" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          evaluationAudioRecordingConfig: S.optional(__S(5176, __c161, 24)),
+          metricAnalysisSettings: S.optional(__S(5177, __c161, 25)),
+          redactionConfig: S.optional(__S(5178, __c161, 26)),
+          conversationLoggingSettings: S.optional(__S(5179, __c161, 27)),
+          requiredRecordingConsent: S.optional(S.Boolean),
+          unredactedBigqueryExportSettings: S.optional(__S(5180, __c161, 28)),
+          bigqueryExportSettings: S.optional(__S(5180, __c161, 28)),
+          unredactedAudioRecordingConfig: S.optional(__S(5176, __c161, 24)),
+          audioRecordingConfig: S.optional(__S(5176, __c161, 24)),
+          cloudLoggingSettings: S.optional(__S(5181, __c161, 29)),
+        }),
+      ).annotate({ identifier: "LoggingSettings" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          audioProcessingConfig: S.optional(__S(5160, __c161, 8)),
+          predefinedVariableDeclarations: S.optional(__S(5162, __c161, 10)),
+          createTime: S.optional(S.String),
+          variableDeclarations: S.optional(__S(5162, __c161, 10)),
+          clientCertificateSettings: S.optional(__S(5163, __c161, 11)),
+          errorHandlingSettings: S.optional(__S(5166, __c161, 14)),
+          pinned: S.optional(S.Boolean),
+          vpcScSettings: S.optional(__S(5167, __c161, 15)),
+          defaultChannelProfile: S.optional(__S(4997, __c156, 5)),
+          evaluationPersonas: S.optional(__S(5168, __c161, 16)),
+          timeZoneSettings: S.optional(__S(5169, __c161, 17)),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
+          evaluationMetricsThresholds: S.optional(__S(5030, __c157, 6)),
+          locked: S.optional(S.Boolean),
+          metadata: S.optional(__S(5216, __c163, 0)),
+          dashboardSettings: S.optional(__S(5170, __c161, 18)),
+          deploymentCount: S.optional(S.Number),
+          guardrails: S.optional(__S(3008, __c94, 0)),
+          rootAgent: S.optional(S.String),
+          languageSettings: S.optional(__S(5171, __c161, 19)),
+          name: S.optional(S.String),
+          toolExecutionMode: S.optional(S.String),
+          evaluationSettings: S.optional(__S(5172, __c161, 20)),
+          globalInstruction: S.optional(S.String),
+          dataStoreSettings: S.optional(__S(5175, __c161, 23)),
+          loggingSettings: S.optional(__S(5182, __c161, 30)),
+          etag: S.optional(S.String),
+          description: S.optional(S.String),
+          validationErrors: S.optional(__S(3008, __c94, 0)),
+          updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "App" });
   }
 }
 function __c162(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          temperature: S.optional(S.Number),
+          model: S.optional(S.String),
+          thinkingLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModelSettings" });
   }
 }
 function __c163(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13415,21 +13404,21 @@ function __c163(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deployments: S.optional(__S(5217, __c163, 1)),
+          deployments: S.optional(__S(5249, __c164, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDeploymentsResponse" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13444,22 +13433,22 @@ function __c164(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          evaluationDatasets: S.optional(__S(5281, __c165, 1)),
           nextPageToken: S.optional(S.String),
-          evaluationDatasets: S.optional(__S(5249, __c164, 1)),
         }),
       ).annotate({ identifier: "ListEvaluationDatasetsResponse" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13473,22 +13462,22 @@ function __c165(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          evaluationExpectations: S.optional(__S(5281, __c165, 1)),
           nextPageToken: S.optional(S.String),
+          evaluationExpectations: S.optional(__S(5313, __c166, 1)),
         }),
       ).annotate({ identifier: "ListEvaluationExpectationsResponse" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13498,29 +13487,29 @@ function __c166(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAppsEvaluationRunsRequest" });
     case 1:
-      return S.Array(__S(4077, __c127, 13));
+      return S.Array(__S(4109, __c128, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          evaluationRuns: S.optional(__S(5313, __c166, 1)),
+          evaluationRuns: S.optional(__S(5345, __c167, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEvaluationRunsResponse" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          evaluationFilter: S.optional(S.String.pipe(T.Query())),
           lastTenResults: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           evaluationRunFilter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          evaluationFilter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13534,22 +13523,22 @@ function __c167(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          evaluations: S.optional(__S(5377, __c168, 1)),
           nextPageToken: S.optional(S.String),
-          evaluations: S.optional(__S(5345, __c167, 1)),
         }),
       ).annotate({ identifier: "ListEvaluationsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13567,16 +13556,16 @@ function __c168(j: number): any {
       ).annotate({ identifier: "ListEvaluationResultsResponse" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13588,22 +13577,22 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          examples: S.optional(__S(2208, __c69, 0)),
           nextPageToken: S.optional(S.String),
+          examples: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ListExamplesResponse" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13621,16 +13610,16 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ListGuardrailsResponse" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13644,22 +13633,22 @@ function __c171(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scheduledEvaluationRuns: S.optional(__S(5473, __c171, 1)),
           nextPageToken: S.optional(S.String),
+          scheduledEvaluationRuns: S.optional(__S(5505, __c172, 1)),
         }),
       ).annotate({ identifier: "ListScheduledEvaluationRunsResponse" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13677,15 +13666,15 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ListToolsResponse" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5675, __c177, 11),
+          __S(5707, __c178, 11),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             agentId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -13697,20 +13686,20 @@ function __c173(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAppsAgentsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          proactiveExecutionEnabled: S.optional(S.Boolean),
           pythonCode: S.optional(S.String),
           disabled: S.optional(S.Boolean),
+          proactiveExecutionEnabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Callback" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13721,18 +13710,16 @@ function __c175(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestLocation: S.optional(S.String),
-          apiKeySecretVersion: S.optional(S.String),
-          keyName: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "ApiKeyConfig" });
+      ).annotate({ identifier: "BearerTokenConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clientSecretVersion: S.optional(S.String),
           clientId: S.optional(S.String),
-          tokenEndpoint: S.optional(S.String),
+          clientSecretVersion: S.optional(S.String),
           oauthGrantType: S.optional(S.String),
+          tokenEndpoint: S.optional(S.String),
           scopes: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "OAuthConfig" });
@@ -13746,174 +13733,176 @@ function __c175(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          requestLocation: S.optional(S.String),
+          apiKeySecretVersion: S.optional(S.String),
+          keyName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BearerTokenConfig" });
+      ).annotate({ identifier: "ApiKeyConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serviceAgentIdTokenAuthConfig: S.optional(__S(4128, __c129, 0)),
-          apiKeyConfig: S.optional(__S(5601, __c175, 1)),
-          oauthConfig: S.optional(__S(5602, __c175, 2)),
-          serviceAccountAuthConfig: S.optional(__S(5603, __c175, 3)),
-          bearerTokenConfig: S.optional(__S(5604, __c175, 4)),
+          bearerTokenConfig: S.optional(__S(5633, __c176, 1)),
+          oauthConfig: S.optional(__S(5634, __c176, 2)),
+          serviceAgentIdTokenAuthConfig: S.optional(__S(4160, __c130, 0)),
+          serviceAccountAuthConfig: S.optional(__S(5635, __c176, 3)),
+          apiKeyConfig: S.optional(__S(5636, __c176, 4)),
         }),
       ).annotate({ identifier: "ApiAuthentication" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          outputModes: S.optional(__S(3008, __c94, 0)),
-          id: S.optional(S.String),
-          tags: S.optional(__S(3008, __c94, 0)),
-          examples: S.optional(__S(3008, __c94, 0)),
-          inputModes: S.optional(__S(3008, __c94, 0)),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentSkill" });
-    case 1:
-      return S.Array(__S(5632, __c176, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          tenant: S.optional(S.String),
-          protocolVersion: S.optional(S.String),
-          url: S.optional(S.String),
-          protocolBinding: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentInterface" });
-    case 3:
-      return S.Array(__S(5634, __c176, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-          skills: S.optional(__S(5633, __c176, 1)),
-          description: S.optional(S.String),
-          supportedInterfaces: S.optional(__S(5635, __c176, 3)),
-        }),
-      ).annotate({ identifier: "AgentCard" });
   }
 }
 function __c177(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5568, __c174, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
+          protocolVersion: S.optional(S.String),
+          protocolBinding: S.optional(S.String),
+          url: S.optional(S.String),
+          tenant: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExpressionCondition" });
+      ).annotate({ identifier: "AgentInterface" });
+    case 1:
+      return S.Array(__S(5664, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expressionCondition: S.optional(__S(5665, __c177, 1)),
+          tags: S.optional(__S(3008, __c94, 0)),
+          id: S.optional(S.String),
+          outputModes: S.optional(__S(3008, __c94, 0)),
+          name: S.optional(S.String),
+          inputModes: S.optional(__S(3008, __c94, 0)),
+          examples: S.optional(__S(3008, __c94, 0)),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TransferRuleDisablePlannerTransfer" });
+      ).annotate({ identifier: "AgentSkill" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          expressionCondition: S.optional(__S(5665, __c177, 1)),
-          pythonCodeCondition: S.optional(__S(5600, __c175, 0)),
-        }),
-      ).annotate({ identifier: "TransferRuleDeterministicTransfer" });
+      return S.Array(__S(5666, __c177, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          childAgent: S.optional(S.String),
-          disablePlannerTransfer: S.optional(__S(5666, __c177, 2)),
-          direction: S.optional(S.String),
-          deterministicTransfer: S.optional(__S(5667, __c177, 3)),
-        }),
-      ).annotate({ identifier: "TransferRule" });
-    case 5:
-      return S.Array(__S(5668, __c177, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          toolIds: S.optional(__S(3008, __c94, 0)),
-          toolset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentAgentToolset" });
-    case 7:
-      return S.Array(__S(5670, __c177, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          inputVariableMapping: S.optional(__S(5184, __c162, 0)),
-          languageCodeVariable: S.optional(S.String),
-          flowId: S.optional(S.String),
-          environmentId: S.optional(S.String),
-          respectResponseInterruptionSettings: S.optional(S.Boolean),
-          outputVariableMapping: S.optional(__S(5184, __c162, 0)),
-          agent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentRemoteDialogflowAgent" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          streamingEnabled: S.optional(S.Boolean),
-          outputVariableMapping: S.optional(__S(5184, __c162, 0)),
-          apiAuthentication: S.optional(__S(5605, __c175, 5)),
-          agentRegistry: S.optional(S.String),
-          agentCard: S.optional(__S(5636, __c176, 4)),
-          contextId: S.optional(S.String),
-          inputVariableMapping: S.optional(__S(5184, __c162, 0)),
-        }),
-      ).annotate({ identifier: "RemoteA2aConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          a2aConfig: S.optional(__S(5673, __c177, 9)),
-        }),
-      ).annotate({ identifier: "AgentRemoteA2aAgent" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          modelSettings: S.optional(__S(5152, __c161, 0)),
-          createTime: S.optional(S.String),
-          guardrails: S.optional(__S(3008, __c94, 0)),
-          beforeModelCallbacks: S.optional(__S(5664, __c177, 0)),
-          llmAgent: S.optional(__S(4128, __c129, 0)),
-          beforeToolCallbacks: S.optional(__S(5664, __c177, 0)),
-          transferRules: S.optional(__S(5669, __c177, 5)),
-          childAgents: S.optional(__S(3008, __c94, 0)),
-          validationErrors: S.optional(__S(3008, __c94, 0)),
-          toolsets: S.optional(__S(5671, __c177, 7)),
-          updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          remoteDialogflowAgent: S.optional(__S(5672, __c177, 8)),
-          remoteA2aAgent: S.optional(__S(5674, __c177, 10)),
-          etag: S.optional(S.String),
-          tools: S.optional(__S(3008, __c94, 0)),
-          afterToolCallbacks: S.optional(__S(5664, __c177, 0)),
-          instruction: S.optional(S.String),
-          generatedSummary: S.optional(S.String),
-          afterModelCallbacks: S.optional(__S(5664, __c177, 0)),
+          supportedInterfaces: S.optional(__S(5665, __c177, 1)),
+          skills: S.optional(__S(5667, __c177, 3)),
+          version: S.optional(S.String),
           name: S.optional(S.String),
-          beforeAgentCallbacks: S.optional(__S(5664, __c177, 0)),
-          afterAgentCallbacks: S.optional(__S(5664, __c177, 0)),
-          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Agent" });
+      ).annotate({ identifier: "AgentCard" });
   }
 }
 function __c178(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(5600, __c175, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          respectResponseInterruptionSettings: S.optional(S.Boolean),
+          inputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          outputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          flowId: S.optional(S.String),
+          agent: S.optional(S.String),
+          languageCodeVariable: S.optional(S.String),
+          environmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentRemoteDialogflowAgent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExpressionCondition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expressionCondition: S.optional(__S(5698, __c178, 2)),
+        }),
+      ).annotate({ identifier: "TransferRuleDisablePlannerTransfer" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expressionCondition: S.optional(__S(5698, __c178, 2)),
+          pythonCodeCondition: S.optional(__S(5632, __c176, 0)),
+        }),
+      ).annotate({ identifier: "TransferRuleDeterministicTransfer" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          disablePlannerTransfer: S.optional(__S(5699, __c178, 3)),
+          childAgent: S.optional(S.String),
+          direction: S.optional(S.String),
+          deterministicTransfer: S.optional(__S(5700, __c178, 4)),
+        }),
+      ).annotate({ identifier: "TransferRule" });
+    case 6:
+      return S.Array(__S(5701, __c178, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          streamingEnabled: S.optional(S.Boolean),
+          inputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          contextId: S.optional(S.String),
+          outputVariableMapping: S.optional(__S(5216, __c163, 0)),
+          apiAuthentication: S.optional(__S(5637, __c176, 5)),
+          agentRegistry: S.optional(S.String),
+          agentCard: S.optional(__S(5668, __c177, 4)),
+        }),
+      ).annotate({ identifier: "RemoteA2aConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          a2aConfig: S.optional(__S(5703, __c178, 7)),
+        }),
+      ).annotate({ identifier: "AgentRemoteA2aAgent" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          toolset: S.optional(S.String),
+          toolIds: S.optional(__S(3008, __c94, 0)),
+        }),
+      ).annotate({ identifier: "AgentAgentToolset" });
+    case 10:
+      return S.Array(__S(5705, __c178, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          beforeModelCallbacks: S.optional(__S(5696, __c178, 0)),
+          guardrails: S.optional(__S(3008, __c94, 0)),
+          afterToolCallbacks: S.optional(__S(5696, __c178, 0)),
+          etag: S.optional(S.String),
+          displayName: S.optional(S.String),
+          modelSettings: S.optional(__S(5184, __c162, 0)),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          beforeAgentCallbacks: S.optional(__S(5696, __c178, 0)),
+          afterAgentCallbacks: S.optional(__S(5696, __c178, 0)),
+          beforeToolCallbacks: S.optional(__S(5696, __c178, 0)),
+          instruction: S.optional(S.String),
+          remoteDialogflowAgent: S.optional(__S(5697, __c178, 1)),
+          llmAgent: S.optional(__S(4160, __c130, 0)),
+          name: S.optional(S.String),
+          afterModelCallbacks: S.optional(__S(5696, __c178, 0)),
+          transferRules: S.optional(__S(5702, __c178, 6)),
+          remoteA2aAgent: S.optional(__S(5704, __c178, 8)),
+          childAgents: S.optional(__S(3008, __c94, 0)),
+          tools: S.optional(__S(3008, __c94, 0)),
+          toolsets: S.optional(__S(5706, __c178, 10)),
+          validationErrors: S.optional(__S(3008, __c94, 0)),
+          generatedSummary: S.optional(S.String),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Agent" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13925,22 +13914,22 @@ function __c178(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           toolsets: S.optional(__S(2272, __c71, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListToolsetsResponse" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13954,22 +13943,22 @@ function __c179(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          appVersions: S.optional(__S(5729, __c179, 1)),
           nextPageToken: S.optional(S.String),
+          appVersions: S.optional(__S(5761, __c180, 1)),
         }),
       ).annotate({ identifier: "ListAppVersionsResponse" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13983,19 +13972,19 @@ function __c180(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3008, __c94, 0)),
-          operations: S.optional(__S(5761, __c180, 1)),
+          operations: S.optional(__S(5793, __c181, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5151, __c160, 31),
+          __S(5183, __c161, 31),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14010,12 +13999,12 @@ function __c181(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsRequest" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5675, __c177, 11),
+          __S(5707, __c178, 11),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -14030,7 +14019,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsAgentsRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14050,7 +14039,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsDeploymentsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14070,15 +14059,15 @@ function __c184(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsEvaluationDatasetsRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(1120, __c35, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14090,7 +14079,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsEvaluationExpectationsRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14110,15 +14099,15 @@ function __c186(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAppsEvaluationsRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

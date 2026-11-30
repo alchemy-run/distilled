@@ -61,6 +61,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "stackit",
       "scaleway",
       "tencentcloud",
+      "yandex-cloud",
     ],
   ],
   [
@@ -165,7 +166,10 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     [
       "slack",
       "discord",
+      "telegram",
+      "bluesky",
       "twitch",
+      "x",
       "resend",
       "whatsapp",
       "intercom",
@@ -196,15 +200,28 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
   ],
   [
     "Business & analytics",
-    ["google-workspace", "notion", "squarespace", "porkbun", "metabase", "apache-superset"],
+    [
+      "google-workspace",
+      "notion",
+      "squarespace",
+      "porkbun",
+      "metabase",
+      "apache-superset",
+      "meta-business",
+    ],
   ],
 ];
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
+  telegram: "bot api messaging chat groups channels forum topics",
+  bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
+  x: "twitter tweets posts social media direct messages",
   whatsapp: "meta messaging cloud api business templates chat",
+  "meta-business":
+    "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",
@@ -307,6 +324,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   "apache-superset": "bi dashboards",
   modrinth: "minecraft mods",
   tailscale: "vpn wireguard tailnet zero trust",
+  "yandex-cloud": "yandex cloud compute vpc kubernetes postgresql serverless",
   netbird: "vpn wireguard zero trust mesh",
   unifi:
     "ubiquiti unifi network protect innerspace mobility site manager carrier fabric wifi cameras switches access points firewall vlan hotspot",

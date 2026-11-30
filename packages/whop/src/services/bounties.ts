@@ -174,7 +174,7 @@ export interface CaptureSpecVideo {
   fps: number;
   /** Longest stall between consecutive frames a clip may contain before the client rejects it, in milliseconds. Every frame is timestamped in the frame log, so a stall stays alignable downstream -- this bounds how broken a capture may be, not how evenly it must be paced. */
   frame_gap_tolerance_ms: number;
-  /** Required frame height in pixels -- recorded footage must match exactly. */
+  /** Required frame height in pixels. Recorded footage must match exactly. */
   height: number;
   /** Minimum acceptable horizontal field of view, in degrees. */
   min_fov_degrees: number;
@@ -186,7 +186,7 @@ export interface CaptureSpecVideo {
   stabilization_mode: CaptureSpecVideoStabilizationMode;
   /** Whether hardware/software stabilization must be enabled. True exactly when stabilization_mode is `on`. */
   stabilization_required: boolean;
-  /** Required frame width in pixels -- recorded footage must match exactly. */
+  /** Required frame width in pixels. Recorded footage must match exactly. */
   width: number;
 }
 export interface CaptureSpec {

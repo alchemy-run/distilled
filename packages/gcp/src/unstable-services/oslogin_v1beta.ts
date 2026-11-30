@@ -86,14 +86,14 @@ export class NotFound
 
 /** The SSH public key information associated with a Google account. */
 export interface SshPublicKey {
-  /** Output only. The SHA-256 fingerprint of the SSH public key. */
-  fingerprint?: string | undefined;
-  /** Output only. The canonical resource name. */
-  name?: string | undefined;
   /** An expiration time in microseconds since epoch. */
   expirationTimeUsec?: string | undefined;
+  /** Output only. The canonical resource name. */
+  name?: string | undefined;
   /** Required. Public key text in SSH format, defined by [RFC4253](https://www.ietf.org/rfc/rfc4253.txt) section 6.6. */
   key?: string | undefined;
+  /** Output only. The SHA-256 fingerprint of the SSH public key. */
+  fingerprint?: string | undefined;
 }
 export interface CreateUsersSshPublicKeysRequest extends SshPublicKey {
   /** Required. The unique ID for the user in format `users/{user}`. */
@@ -114,46 +114,15 @@ export type GetLoginProfileUsersViewEnum =
   | "BASIC"
   | "SECURITY_KEY";
 export interface GetLoginProfileUsersRequest {
-  /** Required. The unique ID for the user in format `users/{user}`. */
-  name: string;
-  /** Optional. A system ID for filtering the results of the request. */
-  systemId?: string | undefined;
-  /** Required. The project ID of the Google Cloud Platform project. */
-  projectId?: string | undefined;
   /** The view configures whether to retrieve security keys information. */
   view?: GetLoginProfileUsersViewEnum | (string & {}) | undefined;
-}
-export type PosixAccountOperatingSystemTypeEnum =
-  | "OPERATING_SYSTEM_TYPE_UNSPECIFIED"
-  | "LINUX"
-  | "WINDOWS";
-/** The POSIX account information associated with a Google account. */
-export interface PosixAccount {
-  /** The default group ID. */
-  gid?: string | undefined;
-  /** Only one POSIX account can be marked as primary. */
-  primary?: boolean | undefined;
-  /** The operating system type where this account applies. */
-  operatingSystemType?: PosixAccountOperatingSystemTypeEnum | undefined;
-  /** The GECOS (user information) entry for this account. */
-  gecos?: string | undefined;
-  /** The user ID. */
-  uid?: string | undefined;
-  /** System identifier for which account the username or uid applies to. By default, the empty value is used. */
+  /** Required. The project ID of the Google Cloud Platform project. */
+  projectId?: string | undefined;
+  /** Optional. A system ID for filtering the results of the request. */
   systemId?: string | undefined;
-  /** The path to the logic shell for this account. */
-  shell?: string | undefined;
-  /** The path to the home directory for this account. */
-  homeDirectory?: string | undefined;
-  /** The username of the POSIX account. */
-  username?: string | undefined;
-  /** Output only. A POSIX account identifier. */
-  accountId?: string | undefined;
-  /** Output only. The canonical resource name. */
-  name?: string | undefined;
+  /** Required. The unique ID for the user in format `users/{user}`. */
+  name: string;
 }
-export type PosixAccountList = Array<PosixAccount>;
-export type SshPublicKeyMap = { [key: string]: SshPublicKey | undefined };
 /** Security key information specific to the Web Authentication protocol. */
 export interface WebAuthn {
   /** Relying party ID for Web Authentication. */
@@ -170,24 +139,55 @@ export interface SecurityKey {
   webAuthn?: WebAuthn | undefined;
   /** Public key text in SSH format, defined by [RFC4253]("https://www.ietf.org/rfc/rfc4253.txt") section 6.6. */
   publicKey?: string | undefined;
-  /** Hardware-backed private key text in SSH format. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
   /** The security key nickname explicitly set by the user. */
   deviceNickname?: string | undefined;
+  /** Hardware-backed private key text in SSH format. */
+  privateKey?: string | Redacted.Redacted<string> | undefined;
   /** The U2F protocol type. */
   universalTwoFactor?: UniversalTwoFactor | undefined;
 }
 export type SecurityKeyList = Array<SecurityKey>;
+export type PosixAccountOperatingSystemTypeEnum =
+  | "OPERATING_SYSTEM_TYPE_UNSPECIFIED"
+  | "LINUX"
+  | "WINDOWS";
+/** The POSIX account information associated with a Google account. */
+export interface PosixAccount {
+  /** The user ID. */
+  uid?: string | undefined;
+  /** Output only. The canonical resource name. */
+  name?: string | undefined;
+  /** The operating system type where this account applies. */
+  operatingSystemType?: PosixAccountOperatingSystemTypeEnum | undefined;
+  /** The username of the POSIX account. */
+  username?: string | undefined;
+  /** System identifier for which account the username or uid applies to. By default, the empty value is used. */
+  systemId?: string | undefined;
+  /** The default group ID. */
+  gid?: string | undefined;
+  /** The path to the home directory for this account. */
+  homeDirectory?: string | undefined;
+  /** Output only. A POSIX account identifier. */
+  accountId?: string | undefined;
+  /** The path to the logic shell for this account. */
+  shell?: string | undefined;
+  /** The GECOS (user information) entry for this account. */
+  gecos?: string | undefined;
+  /** Only one POSIX account can be marked as primary. */
+  primary?: boolean | undefined;
+}
+export type PosixAccountList = Array<PosixAccount>;
+export type SshPublicKeyMap = { [key: string]: SshPublicKey | undefined };
 /** The user profile information used for logging in to a virtual machine on Google Compute Engine. */
 export interface LoginProfile {
+  /** The registered security key credentials for a user. */
+  securityKeys?: SecurityKeyList | undefined;
   /** Required. A unique user ID. */
   name?: string | undefined;
   /** The list of POSIX accounts associated with the user. */
   posixAccounts?: PosixAccountList | undefined;
   /** A map from SSH public key fingerprint to the associated key object. */
   sshPublicKeys?: SshPublicKeyMap | undefined;
-  /** The registered security key credentials for a user. */
-  securityKeys?: SecurityKeyList | undefined;
 }
 export interface GetUsersSshPublicKeysRequest {
   /** Required. The fingerprint of the public key to retrieve. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. */
@@ -199,12 +199,12 @@ export type ImportSshPublicKeyUsersViewEnum =
   | "BASIC"
   | "SECURITY_KEY";
 export interface ImportSshPublicKeyUsersRequest extends SshPublicKey {
-  /** The unique ID for the user in format `users/{user}`. */
-  parent: string;
-  /** Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. */
-  regions?: StringList | undefined;
   /** The project ID of the Google Cloud Platform project. */
   projectId?: string | undefined;
+  /** Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. */
+  regions?: StringList | undefined;
+  /** The unique ID for the user in format `users/{user}`. */
+  parent: string;
   /** The view configures whether to retrieve security keys information. */
   view?: ImportSshPublicKeyUsersViewEnum | (string & {}) | undefined;
 }
@@ -671,10 +671,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String),
-          name: S.optional(S.String),
           expirationTimeUsec: S.optional(S.String),
+          name: S.optional(S.String),
           key: S.optional(S.String),
+          fingerprint: S.optional(S.String),
         }),
       ).annotate({ identifier: "SshPublicKey" });
   }
@@ -722,10 +722,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          systemId: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          systemId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -739,40 +739,40 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(112, __c14, 0));
-    case 1:
-      return S.Record(S.String, __S(64, __c8, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           rpId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAuthn" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UniversalTwoFactor" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          webAuthn: S.optional(__S(106, __c13, 2)),
+          webAuthn: S.optional(__S(104, __c13, 0)),
           publicKey: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           deviceNickname: S.optional(S.String),
-          universalTwoFactor: S.optional(__S(107, __c13, 3)),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          universalTwoFactor: S.optional(__S(105, __c13, 1)),
         }),
       ).annotate({ identifier: "SecurityKey" });
+    case 3:
+      return S.Array(__S(106, __c13, 2));
+    case 4:
+      return S.Array(__S(112, __c14, 0));
     case 5:
-      return S.Array(__S(108, __c13, 4));
+      return S.Record(S.String, __S(64, __c8, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
+          securityKeys: S.optional(__S(107, __c13, 3)),
           name: S.optional(S.String),
-          posixAccounts: S.optional(__S(104, __c13, 0)),
-          sshPublicKeys: S.optional(__S(105, __c13, 1)),
-          securityKeys: S.optional(__S(109, __c13, 5)),
+          posixAccounts: S.optional(__S(108, __c13, 4)),
+          sshPublicKeys: S.optional(__S(109, __c13, 5)),
         }),
       ).annotate({ identifier: "LoginProfile" });
   }
@@ -782,17 +782,17 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gid: S.optional(S.String),
-          primary: S.optional(S.Boolean),
-          operatingSystemType: S.optional(S.String),
-          gecos: S.optional(S.String),
           uid: S.optional(S.String),
-          systemId: S.optional(S.String),
-          shell: S.optional(S.String),
-          homeDirectory: S.optional(S.String),
-          username: S.optional(S.String),
-          accountId: S.optional(S.String),
           name: S.optional(S.String),
+          operatingSystemType: S.optional(S.String),
+          username: S.optional(S.String),
+          systemId: S.optional(S.String),
+          gid: S.optional(S.String),
+          homeDirectory: S.optional(S.String),
+          accountId: S.optional(S.String),
+          shell: S.optional(S.String),
+          gecos: S.optional(S.String),
+          primary: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PosixAccount" });
   }
@@ -820,9 +820,9 @@ function __c16(j: number): any {
         S.Extend(
           __S(64, __c8, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            regions: S.optional(__S(136, __c17, 0).pipe(T.Query())),
             projectId: S.optional(S.String.pipe(T.Query())),
+            regions: S.optional(__S(136, __c17, 0).pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             view: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(

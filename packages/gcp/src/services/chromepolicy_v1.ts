@@ -93,10 +93,10 @@ export interface GoogleChromePolicyVersionsV1PolicyTargetKey {
 }
 /** Request parameters for deleting the policy value of a specific group target. */
 export interface GoogleChromePolicyVersionsV1DeleteGroupPolicyRequest {
-  /** The fully qualified name of the policy schema that is being inherited. */
-  policySchema?: string | undefined;
   /** Required. The key of the target for which we want to modify a policy. The target resource must point to a Group. */
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
+  /** The fully qualified name of the policy schema that is being inherited. */
+  policySchema?: string | undefined;
 }
 export type GoogleChromePolicyVersionsV1DeleteGroupPolicyRequestList =
   Array<GoogleChromePolicyVersionsV1DeleteGroupPolicyRequest>;
@@ -139,10 +139,10 @@ export interface GoogleChromePolicyVersionsV1PolicyValue {
 }
 /** Request parameters for modifying a policy value for a specific group target. */
 export interface GoogleChromePolicyVersionsV1ModifyGroupPolicyRequest {
-  /** Required. Policy fields to update. Only fields in this mask will be updated; other fields in `policy_value` will be ignored (even if they have values). If a field is in this list it must have a value in 'policy_value'. */
-  updateMask?: string | undefined;
   /** The new value for the policy. */
   policyValue?: GoogleChromePolicyVersionsV1PolicyValue | undefined;
+  /** Required. Policy fields to update. Only fields in this mask will be updated; other fields in `policy_value` will be ignored (even if they have values). If a field is in this list it must have a value in 'policy_value'. */
+  updateMask?: string | undefined;
   /** Required. The key of the target for which we want to modify a policy. The target resource must point to a Group. */
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
 }
@@ -159,12 +159,12 @@ export interface BatchModifyCustomersPoliciesGroupsRequest extends GoogleChromeP
 }
 /** Request parameters for modifying a policy value for a specific org unit target. */
 export interface GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequest {
-  /** Required. Policy fields to update. Only fields in this mask will be updated; other fields in `policy_value` will be ignored (even if they have values). If a field is in this list it must have a value in 'policy_value'. */
-  updateMask?: string | undefined;
-  /** The new value for the policy. */
-  policyValue?: GoogleChromePolicyVersionsV1PolicyValue | undefined;
   /** Required. The key of the target for which we want to modify a policy. The target resource must point to an Org Unit. */
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
+  /** The new value for the policy. */
+  policyValue?: GoogleChromePolicyVersionsV1PolicyValue | undefined;
+  /** Required. Policy fields to update. Only fields in this mask will be updated; other fields in `policy_value` will be ignored (even if they have values). If a field is in this list it must have a value in 'policy_value'. */
+  updateMask?: string | undefined;
 }
 export type GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequestList =
   Array<GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequest>;
@@ -188,14 +188,14 @@ export type GoogleChromePolicyVersionsV1NetworkSettingList =
   Array<GoogleChromePolicyVersionsV1NetworkSetting>;
 /** Request object for creating a certificate. */
 export interface GoogleChromePolicyVersionsV1DefineCertificateRequest {
-  /** Optional. The optional name of the certificate. If not specified, the certificate issuer will be used as the name. */
-  ceritificateName?: string | undefined;
+  /** Optional. Certificate settings within the chrome.networks.certificates namespace. */
+  settings?: GoogleChromePolicyVersionsV1NetworkSettingList | undefined;
   /** Required. The target resource on which this certificate is applied. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
   targetResource?: string | undefined;
   /** Required. The raw contents of the .PEM, .CRT, or .CER file. */
   certificate?: string | undefined;
-  /** Optional. Certificate settings within the chrome.networks.certificates namespace. */
-  settings?: GoogleChromePolicyVersionsV1NetworkSettingList | undefined;
+  /** Optional. The optional name of the certificate. If not specified, the certificate issuer will be used as the name. */
+  ceritificateName?: string | undefined;
 }
 export interface DefineCertificateCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1DefineCertificateRequest {
   /** Required. The customer for which the certificate will apply. */
@@ -212,12 +212,12 @@ export interface GoogleChromePolicyVersionsV1DefineCertificateResponse {
 }
 /** Request object for creating a new network. */
 export interface GoogleChromePolicyVersionsV1DefineNetworkRequest {
+  /** Required. Name of the new created network. */
+  name?: string | undefined;
   /** Required. Detailed network settings. */
   settings?: GoogleChromePolicyVersionsV1NetworkSettingList | undefined;
   /** Required. The target resource on which this new network will be defined. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
   targetResource?: string | undefined;
-  /** Required. Name of the new created network. */
-  name?: string | undefined;
 }
 export interface DefineNetworkCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1DefineNetworkRequest {
   /** Required. The customer who will own this new network. */
@@ -225,17 +225,143 @@ export interface DefineNetworkCustomersPoliciesNetworksRequest extends GoogleChr
 }
 /** Response object for creating a network. */
 export interface GoogleChromePolicyVersionsV1DefineNetworkResponse {
+  /** The target resource on which this new network will be defined. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
+  targetResource?: string | undefined;
   /** Detailed network settings of the new created network */
   settings?: GoogleChromePolicyVersionsV1NetworkSettingList | undefined;
   /** Network ID of the new created network. */
   networkId?: string | undefined;
-  /** The target resource on which this new network will be defined. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
-  targetResource?: string | undefined;
 }
 export interface GetCustomersPolicySchemasRequest {
   /** Required. The policy schema resource name to query. */
   name: string;
 }
+export type GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnum =
+  | "TARGET_RESOURCE_UNSPECIFIED"
+  | "ORG_UNIT"
+  | "GROUP";
+export type GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnumList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnum>;
+/** Provides special notice messages related to a particular value in a field that is part of a PolicySchema. */
+export interface GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription {
+  /** Output only. The value of the field that has a notice. When setting the field to this value, the user may be required to acknowledge the notice message in order for the value to be set. */
+  noticeValue?: string | undefined;
+  /** Output only. The field name associated with the notice. */
+  field?: string | undefined;
+  /** Output only. Whether the user needs to acknowledge the notice message before the value can be set. */
+  acknowledgementRequired?: boolean | undefined;
+  /** Output only. The notice message associate with the value of the field. */
+  noticeMessage?: string | undefined;
+}
+export type GoogleChromePolicyVersionsV1PolicySchemaNoticeDescriptionList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription>;
+/** The field and the value it must have for another field to be allowed to be set. */
+export interface GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies {
+  /** The value which the source field must have for this field to be allowed to be set. */
+  sourceFieldValue?: string | undefined;
+  /** The source field which this field depends on. */
+  sourceField?: string | undefined;
+}
+export type GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies>;
+/** Provides detailed information about a known value that is allowed for a particular field in a PolicySchema. */
+export interface GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription {
+  /** Output only. Additional description for this value. */
+  description?: string | undefined;
+  /** Output only. The string represenstation of the value that can be set for the field. */
+  value?: string | undefined;
+  /** Output only. Field conditions required for this value to be valid. */
+  fieldDependencies?: GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList | undefined;
+}
+export type GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescriptionList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription>;
+export type StringList = Array<string>;
+/** The fields that will become required based on the value of this field. */
+export interface GoogleChromePolicyVersionsV1PolicySchemaRequiredItems {
+  /** The value(s) of the field that provoke required field enforcement. An empty field_conditions implies that any value assigned to this field will provoke required field enforcement. */
+  fieldConditions?: StringList | undefined;
+  /** The fields that are required as a consequence of the field conditions. */
+  requiredFields?: StringList | undefined;
+}
+export type GoogleChromePolicyVersionsV1PolicySchemaRequiredItemsList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaRequiredItems>;
+export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnum =
+  | "CONTENT_TYPE_UNSPECIFIED"
+  | "CONTENT_TYPE_PLAIN_TEXT"
+  | "CONTENT_TYPE_HTML"
+  | "CONTENT_TYPE_IMAGE_JPEG"
+  | "CONTENT_TYPE_IMAGE_GIF"
+  | "CONTENT_TYPE_IMAGE_PNG"
+  | "CONTENT_TYPE_JSON"
+  | "CONTENT_TYPE_ZIP"
+  | "CONTENT_TYPE_GZIP"
+  | "CONTENT_TYPE_CSV"
+  | "CONTENT_TYPE_YAML"
+  | "CONTENT_TYPE_IMAGE_WEBP";
+export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnumList =
+  Array<GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnum>;
+/** Constraints on the uploaded file of a file policy. */
+export interface GoogleChromePolicyVersionsV1UploadedFileConstraints {
+  /** File types that can be uploaded for a setting. */
+  supportedContentTypes?:
+    | GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnumList
+    | undefined;
+  /** The size limit of uploaded files for a setting, in bytes. */
+  sizeLimitBytes?: string | undefined;
+}
+/** A constraint on upper and/or lower bounds, with at least one being set. */
+export interface GoogleChromePolicyVersionsV1NumericRangeConstraint {
+  /** Minimum value. */
+  minimum?: string | undefined;
+  /** Maximum value. */
+  maximum?: string | undefined;
+}
+/** Information about any range constraints. */
+export interface GoogleChromePolicyVersionsV1FieldConstraints {
+  /** Constraints on the uploaded file of a file policy. If present, this policy requires a URL that can be fetched by uploading a file with the constraints specified in this proto. */
+  uploadedFileConstraints?: GoogleChromePolicyVersionsV1UploadedFileConstraints | undefined;
+  /** The allowed range for numeric fields. */
+  numericRangeConstraint?: GoogleChromePolicyVersionsV1NumericRangeConstraint | undefined;
+}
+/** Provides detailed information for a particular field that is part of a PolicySchema. */
+export interface GoogleChromePolicyVersionsV1PolicySchemaFieldDescription {
+  /** Output only. Provides the description of the fields nested in this field, if the field is a message type that defines multiple fields. Fields are suggested to be displayed by the ordering in this list, not by field number. */
+  nestedFieldDescriptions?:
+    | GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList
+    | undefined;
+  /** Output only. Any input constraints associated on the values for the field. */
+  inputConstraint?: string | undefined;
+  /** Output only. Provides a list of fields and values. At least one of the fields must have the corresponding value in order for this field to be allowed to be set. */
+  fieldDependencies?: GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList | undefined;
+  /** Output only. If the field has a set of known values, this field will provide a description for these values. */
+  knownValueDescriptions?:
+    | GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescriptionList
+    | undefined;
+  /** Output only. Provides a list of fields that are required to be set if this field has a certain value. */
+  requiredItems?: GoogleChromePolicyVersionsV1PolicySchemaRequiredItemsList | undefined;
+  /** Deprecated. Use name and field_description instead. The description for the field. */
+  description?: string | undefined;
+  /** Output only. The description of the field. */
+  fieldDescription?: string | undefined;
+  /** Output only. Information on any input constraints associated on the values for the field. */
+  fieldConstraints?: GoogleChromePolicyVersionsV1FieldConstraints | undefined;
+  /** Output only. The name of the field. */
+  name?: string | undefined;
+  /** Output only. The name of the field for associated with this description. */
+  field?: string | undefined;
+  /** Output only. Client default if the policy is unset. */
+  defaultValue?: unknown | undefined;
+}
+export type GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldDescription>;
+export type GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnum =
+  | "PLATFORM_UNSPECIFIED"
+  | "CHROME_OS"
+  | "CHROME_BROWSER"
+  | "CHROME_BROWSER_FOR_ANDROID"
+  | "CHROME_BROWSER_FOR_IOS";
+export type GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnumList =
+  Array<GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnum>;
 /** Additional key names that will be used to identify the target of the policy value. */
 export interface GoogleChromePolicyVersionsV1AdditionalTargetKeyName {
   /** Key description. */
@@ -245,6 +371,36 @@ export interface GoogleChromePolicyVersionsV1AdditionalTargetKeyName {
 }
 export type GoogleChromePolicyVersionsV1AdditionalTargetKeyNameList =
   Array<GoogleChromePolicyVersionsV1AdditionalTargetKeyName>;
+export type GoogleChromePolicyVersionsV1PolicyApiLifecyclePolicyApiLifecycleStageEnum =
+  | "API_UNSPECIFIED"
+  | "API_PREVIEW"
+  | "API_DEVELOPMENT"
+  | "API_CURRENT"
+  | "API_DEPRECATED";
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** Lifecycle information. */
+export interface GoogleChromePolicyVersionsV1PolicyApiLifecycle {
+  /** Corresponding to deprecated_in_favor_of, the fully qualified namespace(s) of the old policies that will be deprecated because of introduction of this policy. */
+  scheduledToDeprecatePolicies?: StringList | undefined;
+  /** Indicates current life cycle stage of the policy API. */
+  policyApiLifecycleStage?:
+    | GoogleChromePolicyVersionsV1PolicyApiLifecyclePolicyApiLifecycleStageEnum
+    | undefined;
+  /** End supporting date for current policy. Attempting to modify a policy after its end support date will result in a Bad Request (400 error). Could only be set if policy_api_lifecycle_stage is API_DEPRECATED. */
+  endSupport?: GoogleTypeDate | undefined;
+  /** In the event that this policy was deprecated in favor of another policy, the fully qualified namespace(s) of the new policies as they will show in PolicyAPI. Could only be set if policy_api_lifecycle_stage is API_DEPRECATED. */
+  deprecatedInFavorOf?: StringList | undefined;
+  /** Description about current life cycle. */
+  description?: string | undefined;
+}
 /** Describes a value within an enum. */
 export interface Proto2EnumValueDescriptorProto {
   name?: string | undefined;
@@ -258,11 +414,20 @@ export type Proto2EnumDescriptorProtoVisibilityEnum =
 /** Describes an enum type. */
 export interface Proto2EnumDescriptorProto {
   value?: Proto2EnumValueDescriptorProtoList | undefined;
-  name?: string | undefined;
   /** Support for `export` and `local` keywords on enums. */
   visibility?: Proto2EnumDescriptorProtoVisibilityEnum | undefined;
+  name?: string | undefined;
 }
 export type Proto2EnumDescriptorProtoList = Array<Proto2EnumDescriptorProto>;
+export type Proto2DescriptorProtoVisibilityEnum =
+  | "VISIBILITY_UNSET"
+  | "VISIBILITY_LOCAL"
+  | "VISIBILITY_EXPORT";
+/** Describes a oneof. */
+export interface Proto2OneofDescriptorProto {
+  name?: string | undefined;
+}
+export type Proto2OneofDescriptorProtoList = Array<Proto2OneofDescriptorProto>;
 export type Proto2FieldDescriptorProtoTypeEnum =
   | "TYPE_DOUBLE"
   | "TYPE_FLOAT"
@@ -288,257 +453,92 @@ export type Proto2FieldDescriptorProtoLabelEnum =
   | "LABEL_REQUIRED";
 /** Describes a field within a message. */
 export interface Proto2FieldDescriptorProto {
-  number?: number | undefined;
   /** If type_name is set, this need not be set. If both this and type_name are set, this must be one of TYPE_ENUM, TYPE_MESSAGE or TYPE_GROUP. */
   type?: Proto2FieldDescriptorProtoTypeEnum | undefined;
-  /** If true, this is a proto3 "optional". When a proto3 field is optional, it tracks presence regardless of field type. When proto3_optional is true, this field must belong to a oneof to signal to old proto3 clients that presence is tracked for this field. This oneof is known as a "synthetic" oneof, and this field must be its sole member (each proto3 optional field gets its own synthetic oneof). Synthetic oneofs exist in the descriptor only, and do not generate any API. Synthetic oneofs must be ordered after all "real" oneofs. For message fields, proto3_optional doesn't create any semantic change, since non-repeated message fields always track presence. However it still indicates the semantic detail of whether the user wrote "optional" or not. This can be useful for round-tripping the .proto file. For consistency we give message fields a synthetic oneof also, even though it is not required to track presence. This is especially important because the parser can't tell if a field is a message or an enum, so it must always create a synthetic oneof. Proto2 optional fields do not set this flag, because they already indicate optional with `LABEL_OPTIONAL`. */
-  proto3Optional?: boolean | undefined;
-  /** If set, gives the index of a oneof in the containing type's oneof_decl list. This field is a member of that oneof. */
-  oneofIndex?: number | undefined;
+  label?: Proto2FieldDescriptorProtoLabelEnum | undefined;
   /** JSON name of this field. The value is set by protocol compiler. If the user has set a "json_name" option on this field, that option's value will be used. Otherwise, it's deduced from the field's name by converting it to camelCase. */
   jsonName?: string | undefined;
-  name?: string | undefined;
-  label?: Proto2FieldDescriptorProtoLabelEnum | undefined;
   /** For numeric types, contains the original text representation of the value. For booleans, "true" or "false". For strings, contains the default text contents (not escaped in any way). For bytes, contains the C escaped value. All bytes >= 128 are escaped. */
   defaultValue?: string | undefined;
+  /** If true, this is a proto3 "optional". When a proto3 field is optional, it tracks presence regardless of field type. When proto3_optional is true, this field must belong to a oneof to signal to old proto3 clients that presence is tracked for this field. This oneof is known as a "synthetic" oneof, and this field must be its sole member (each proto3 optional field gets its own synthetic oneof). Synthetic oneofs exist in the descriptor only, and do not generate any API. Synthetic oneofs must be ordered after all "real" oneofs. For message fields, proto3_optional doesn't create any semantic change, since non-repeated message fields always track presence. However it still indicates the semantic detail of whether the user wrote "optional" or not. This can be useful for round-tripping the .proto file. For consistency we give message fields a synthetic oneof also, even though it is not required to track presence. This is especially important because the parser can't tell if a field is a message or an enum, so it must always create a synthetic oneof. Proto2 optional fields do not set this flag, because they already indicate optional with `LABEL_OPTIONAL`. */
+  proto3Optional?: boolean | undefined;
+  number?: number | undefined;
   /** For message and enum types, this is the name of the type. If the name starts with a '.', it is fully-qualified. Otherwise, C++-like scoping rules are used to find the type (i.e. first the nested types within this message are searched, then within the parent, on up to the root namespace). */
   typeName?: string | undefined;
+  /** If set, gives the index of a oneof in the containing type's oneof_decl list. This field is a member of that oneof. */
+  oneofIndex?: number | undefined;
+  name?: string | undefined;
 }
 export type Proto2FieldDescriptorProtoList = Array<Proto2FieldDescriptorProto>;
-/** Describes a oneof. */
-export interface Proto2OneofDescriptorProto {
-  name?: string | undefined;
-}
-export type Proto2OneofDescriptorProtoList = Array<Proto2OneofDescriptorProto>;
-export type Proto2DescriptorProtoVisibilityEnum =
-  | "VISIBILITY_UNSET"
-  | "VISIBILITY_LOCAL"
-  | "VISIBILITY_EXPORT";
 /** Describes a message type. */
 export interface Proto2DescriptorProto {
-  nestedType?: Proto2DescriptorProtoList | undefined;
-  enumType?: Proto2EnumDescriptorProtoList | undefined;
-  field?: Proto2FieldDescriptorProtoList | undefined;
-  oneofDecl?: Proto2OneofDescriptorProtoList | undefined;
   name?: string | undefined;
+  enumType?: Proto2EnumDescriptorProtoList | undefined;
   /** Support for `export` and `local` keywords on enums. */
   visibility?: Proto2DescriptorProtoVisibilityEnum | undefined;
+  oneofDecl?: Proto2OneofDescriptorProtoList | undefined;
+  field?: Proto2FieldDescriptorProtoList | undefined;
+  nestedType?: Proto2DescriptorProtoList | undefined;
 }
 export type Proto2DescriptorProtoList = Array<Proto2DescriptorProto>;
-export type StringList = Array<string>;
 /** Describes a complete .proto file. */
 export interface Proto2FileDescriptorProto {
-  enumType?: Proto2EnumDescriptorProtoList | undefined;
-  /** The syntax of the proto file. The supported values are "proto2", "proto3", and "editions". If `edition` is present, this value must be "editions". WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language. */
-  syntax?: string | undefined;
-  /** copybara:strip_begin TODO(b/538805613) Deprecate and remove this field in favor of enums. copybara:strip_end */
-  editionDeprecated?: string | undefined;
-  /** All top-level definitions in this file. */
-  messageType?: Proto2DescriptorProtoList | undefined;
-  /** e.g. "foo", "foo.bar", etc. */
-  package?: string | undefined;
   /** file name, relative to root of source tree */
   name?: string | undefined;
   /** Names of files imported by this file purely for the purpose of providing option extensions. These are excluded from the dependency list above. */
   optionDependency?: StringList | undefined;
+  /** All top-level definitions in this file. */
+  messageType?: Proto2DescriptorProtoList | undefined;
+  /** The syntax of the proto file. The supported values are "proto2", "proto3", and "editions". If `edition` is present, this value must be "editions". WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language. */
+  syntax?: string | undefined;
+  enumType?: Proto2EnumDescriptorProtoList | undefined;
+  /** e.g. "foo", "foo.bar", etc. */
+  package?: string | undefined;
+  /** copybara:strip_begin TODO(b/538805613) Deprecate and remove this field in favor of enums. copybara:strip_end */
+  editionDeprecated?: string | undefined;
 }
-export type GoogleChromePolicyVersionsV1PolicyApiLifecyclePolicyApiLifecycleStageEnum =
-  | "API_UNSPECIFIED"
-  | "API_PREVIEW"
-  | "API_DEVELOPMENT"
-  | "API_CURRENT"
-  | "API_DEPRECATED";
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Lifecycle information. */
-export interface GoogleChromePolicyVersionsV1PolicyApiLifecycle {
-  /** In the event that this policy was deprecated in favor of another policy, the fully qualified namespace(s) of the new policies as they will show in PolicyAPI. Could only be set if policy_api_lifecycle_stage is API_DEPRECATED. */
-  deprecatedInFavorOf?: StringList | undefined;
-  /** Indicates current life cycle stage of the policy API. */
-  policyApiLifecycleStage?:
-    | GoogleChromePolicyVersionsV1PolicyApiLifecyclePolicyApiLifecycleStageEnum
-    | undefined;
-  /** End supporting date for current policy. Attempting to modify a policy after its end support date will result in a Bad Request (400 error). Could only be set if policy_api_lifecycle_stage is API_DEPRECATED. */
-  endSupport?: GoogleTypeDate | undefined;
-  /** Corresponding to deprecated_in_favor_of, the fully qualified namespace(s) of the old policies that will be deprecated because of introduction of this policy. */
-  scheduledToDeprecatePolicies?: StringList | undefined;
-  /** Description about current life cycle. */
-  description?: string | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnum =
-  | "TARGET_RESOURCE_UNSPECIFIED"
-  | "ORG_UNIT"
-  | "GROUP";
-export type GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnumList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnum>;
-export type GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnum =
-  | "PLATFORM_UNSPECIFIED"
-  | "CHROME_OS"
-  | "CHROME_BROWSER"
-  | "CHROME_BROWSER_FOR_ANDROID"
-  | "CHROME_BROWSER_FOR_IOS";
-export type GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnumList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnum>;
-export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnum =
-  | "CONTENT_TYPE_UNSPECIFIED"
-  | "CONTENT_TYPE_PLAIN_TEXT"
-  | "CONTENT_TYPE_HTML"
-  | "CONTENT_TYPE_IMAGE_JPEG"
-  | "CONTENT_TYPE_IMAGE_GIF"
-  | "CONTENT_TYPE_IMAGE_PNG"
-  | "CONTENT_TYPE_JSON"
-  | "CONTENT_TYPE_ZIP"
-  | "CONTENT_TYPE_GZIP"
-  | "CONTENT_TYPE_CSV"
-  | "CONTENT_TYPE_YAML"
-  | "CONTENT_TYPE_IMAGE_WEBP";
-export type GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnumList =
-  Array<GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnum>;
-/** Constraints on the uploaded file of a file policy. */
-export interface GoogleChromePolicyVersionsV1UploadedFileConstraints {
-  /** The size limit of uploaded files for a setting, in bytes. */
-  sizeLimitBytes?: string | undefined;
-  /** File types that can be uploaded for a setting. */
-  supportedContentTypes?:
-    | GoogleChromePolicyVersionsV1UploadedFileConstraintsSupportedContentTypesItemEnumList
-    | undefined;
-}
-/** A constraint on upper and/or lower bounds, with at least one being set. */
-export interface GoogleChromePolicyVersionsV1NumericRangeConstraint {
-  /** Minimum value. */
-  minimum?: string | undefined;
-  /** Maximum value. */
-  maximum?: string | undefined;
-}
-/** Information about any range constraints. */
-export interface GoogleChromePolicyVersionsV1FieldConstraints {
-  /** Constraints on the uploaded file of a file policy. If present, this policy requires a URL that can be fetched by uploading a file with the constraints specified in this proto. */
-  uploadedFileConstraints?: GoogleChromePolicyVersionsV1UploadedFileConstraints | undefined;
-  /** The allowed range for numeric fields. */
-  numericRangeConstraint?: GoogleChromePolicyVersionsV1NumericRangeConstraint | undefined;
-}
-/** The fields that will become required based on the value of this field. */
-export interface GoogleChromePolicyVersionsV1PolicySchemaRequiredItems {
-  /** The value(s) of the field that provoke required field enforcement. An empty field_conditions implies that any value assigned to this field will provoke required field enforcement. */
-  fieldConditions?: StringList | undefined;
-  /** The fields that are required as a consequence of the field conditions. */
-  requiredFields?: StringList | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaRequiredItemsList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaRequiredItems>;
-/** The field and the value it must have for another field to be allowed to be set. */
-export interface GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies {
-  /** The source field which this field depends on. */
-  sourceField?: string | undefined;
-  /** The value which the source field must have for this field to be allowed to be set. */
-  sourceFieldValue?: string | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies>;
-/** Provides detailed information about a known value that is allowed for a particular field in a PolicySchema. */
-export interface GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription {
-  /** Output only. The string represenstation of the value that can be set for the field. */
-  value?: string | undefined;
-  /** Output only. Additional description for this value. */
-  description?: string | undefined;
-  /** Output only. Field conditions required for this value to be valid. */
-  fieldDependencies?: GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescriptionList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription>;
-/** Provides detailed information for a particular field that is part of a PolicySchema. */
-export interface GoogleChromePolicyVersionsV1PolicySchemaFieldDescription {
-  /** Output only. Any input constraints associated on the values for the field. */
-  inputConstraint?: string | undefined;
-  /** Output only. Information on any input constraints associated on the values for the field. */
-  fieldConstraints?: GoogleChromePolicyVersionsV1FieldConstraints | undefined;
-  /** Output only. Provides a list of fields that are required to be set if this field has a certain value. */
-  requiredItems?: GoogleChromePolicyVersionsV1PolicySchemaRequiredItemsList | undefined;
-  /** Output only. Provides a list of fields and values. At least one of the fields must have the corresponding value in order for this field to be allowed to be set. */
-  fieldDependencies?: GoogleChromePolicyVersionsV1PolicySchemaFieldDependenciesList | undefined;
-  /** Output only. Client default if the policy is unset. */
-  defaultValue?: unknown | undefined;
-  /** Output only. The description of the field. */
-  fieldDescription?: string | undefined;
-  /** Output only. Provides the description of the fields nested in this field, if the field is a message type that defines multiple fields. Fields are suggested to be displayed by the ordering in this list, not by field number. */
-  nestedFieldDescriptions?:
-    | GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList
-    | undefined;
-  /** Deprecated. Use name and field_description instead. The description for the field. */
-  description?: string | undefined;
-  /** Output only. If the field has a set of known values, this field will provide a description for these values. */
-  knownValueDescriptions?:
-    | GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescriptionList
-    | undefined;
-  /** Output only. The name of the field. */
-  name?: string | undefined;
-  /** Output only. The name of the field for associated with this description. */
-  field?: string | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaFieldDescription>;
-/** Provides special notice messages related to a particular value in a field that is part of a PolicySchema. */
-export interface GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription {
-  /** Output only. The value of the field that has a notice. When setting the field to this value, the user may be required to acknowledge the notice message in order for the value to be set. */
-  noticeValue?: string | undefined;
-  /** Output only. The field name associated with the notice. */
-  field?: string | undefined;
-  /** Output only. Whether the user needs to acknowledge the notice message before the value can be set. */
-  acknowledgementRequired?: boolean | undefined;
-  /** Output only. The notice message associate with the value of the field. */
-  noticeMessage?: string | undefined;
-}
-export type GoogleChromePolicyVersionsV1PolicySchemaNoticeDescriptionList =
-  Array<GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription>;
 /** Resource representing a policy schema. */
 export interface GoogleChromePolicyVersionsV1PolicySchema {
-  /** Output only. Additional key names that will be used to identify the target of the policy value. When specifying a `policyTargetKey`, each of the additional keys specified here will have to be included in the `additionalTargetKeys` map. */
-  additionalTargetKeyNames?: GoogleChromePolicyVersionsV1AdditionalTargetKeyNameList | undefined;
-  /** Schema definition using proto descriptor. */
-  definition?: Proto2FileDescriptorProto | undefined;
-  /** Output only. Current lifecycle information. */
-  policyApiLifecycle?: GoogleChromePolicyVersionsV1PolicyApiLifecycle | undefined;
-  /** Output only. Specific access restrictions related to this policy. */
-  accessRestrictions?: StringList | undefined;
+  /** Format: name=customers/{customer}/policySchemas/{schema_namespace} */
+  name?: string | undefined;
   /** Output only. Information about applicable target resources for the policy. */
   validTargetResources?:
     | GoogleChromePolicyVersionsV1PolicySchemaValidTargetResourcesItemEnumList
     | undefined;
+  /** Output only. Special notice messages related to setting certain values in certain fields in the schema. */
+  notices?: GoogleChromePolicyVersionsV1PolicySchemaNoticeDescriptionList | undefined;
+  /** Output only. The fully qualified name of the policy schema. This value is used to fill the field `policy_schema` in PolicyValue when calling BatchInheritOrgUnitPolicies BatchModifyOrgUnitPolicies BatchModifyGroupPolicies or BatchDeleteGroupPolicies. */
+  schemaName?: string | undefined;
+  /** Output only. Description about the policy schema for user consumption. */
+  policyDescription?: string | undefined;
+  /** Output only. URI to related support article for this schema. */
+  supportUri?: string | undefined;
+  /** Output only. Detailed description of each field that is part of the schema. Fields are suggested to be displayed by the ordering in this list, not by field number. */
+  fieldDescriptions?: GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList | undefined;
   /** Output only. List indicates that the policy will only apply to devices/users on these platforms. */
   supportedPlatforms?:
     | GoogleChromePolicyVersionsV1PolicySchemaSupportedPlatformsItemEnumList
     | undefined;
-  /** Format: name=customers/{customer}/policySchemas/{schema_namespace} */
-  name?: string | undefined;
-  /** Output only. URI to related support article for this schema. */
-  supportUri?: string | undefined;
-  /** Output only. The fully qualified name of the policy schema. This value is used to fill the field `policy_schema` in PolicyValue when calling BatchInheritOrgUnitPolicies BatchModifyOrgUnitPolicies BatchModifyGroupPolicies or BatchDeleteGroupPolicies. */
-  schemaName?: string | undefined;
-  /** Output only. Detailed description of each field that is part of the schema. Fields are suggested to be displayed by the ordering in this list, not by field number. */
-  fieldDescriptions?: GoogleChromePolicyVersionsV1PolicySchemaFieldDescriptionList | undefined;
-  /** Output only. Special notice messages related to setting certain values in certain fields in the schema. */
-  notices?: GoogleChromePolicyVersionsV1PolicySchemaNoticeDescriptionList | undefined;
-  /** Output only. Description about the policy schema for user consumption. */
-  policyDescription?: string | undefined;
+  /** Output only. Additional key names that will be used to identify the target of the policy value. When specifying a `policyTargetKey`, each of the additional keys specified here will have to be included in the `additionalTargetKeys` map. */
+  additionalTargetKeyNames?: GoogleChromePolicyVersionsV1AdditionalTargetKeyNameList | undefined;
+  /** Output only. Current lifecycle information. */
+  policyApiLifecycle?: GoogleChromePolicyVersionsV1PolicyApiLifecycle | undefined;
+  /** Output only. Specific access restrictions related to this policy. */
+  accessRestrictions?: StringList | undefined;
+  /** Schema definition using proto descriptor. */
+  definition?: Proto2FileDescriptorProto | undefined;
   /** Title of the category in which a setting belongs. */
   categoryTitle?: string | undefined;
 }
 export interface ListCustomersPolicySchemasRequest {
-  /** Required. The customer for which the listing request will apply. */
-  parent: string;
-  /** The schema filter used to find a particular schema based on fields like its resource name, description and `additionalTargetKeyNames`. */
-  filter?: string | undefined;
   /** The maximum number of policy schemas to return, defaults to 100 and has a maximum of 1000. */
   pageSize?: number | undefined;
+  /** The schema filter used to find a particular schema based on fields like its resource name, description and `additionalTargetKeyNames`. */
+  filter?: string | undefined;
   /** The page token used to retrieve a specific page of the listing request. */
   pageToken?: string | undefined;
+  /** Required. The customer for which the listing request will apply. */
+  parent: string;
 }
 export type GoogleChromePolicyVersionsV1PolicySchemaList =
   Array<GoogleChromePolicyVersionsV1PolicySchema>;
@@ -551,12 +551,12 @@ export interface GoogleChromePolicyVersionsV1ListPolicySchemasResponse {
 }
 /** Request message for listing the group priority ordering of an app. */
 export interface GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest {
-  /** Required. The key of the target for which we want to retrieve the group priority ordering. The target resource must point to an app. */
-  policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
-  /** The schema name of the policy for the request. */
-  policySchema?: string | undefined;
   /** The namespace of the policy type for the request. */
   policyNamespace?: string | undefined;
+  /** The schema name of the policy for the request. */
+  policySchema?: string | undefined;
+  /** Required. The key of the target for which we want to retrieve the group priority ordering. The target resource must point to an app. */
+  policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
 }
 export interface ListGroupPriorityOrderingCustomersPoliciesGroupsRequest extends GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest {
   /** Required. ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. */
@@ -564,21 +564,21 @@ export interface ListGroupPriorityOrderingCustomersPoliciesGroupsRequest extends
 }
 /** Response message for listing the group priority ordering of an app. */
 export interface GoogleChromePolicyVersionsV1ListGroupPriorityOrderingResponse {
-  /** Output only. The namespace of the policy type of the group IDs. */
-  policyNamespace?: string | undefined;
-  /** Output only. The schema name of the policy for the group IDs. */
-  policySchema?: string | undefined;
-  /** Output only. The group IDs, in priority ordering. */
-  groupIds?: StringList | undefined;
   /** Output only. The target resource for which the group priority ordering has been retrieved. */
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
+  /** Output only. The group IDs, in priority ordering. */
+  groupIds?: StringList | undefined;
+  /** Output only. The schema name of the policy for the group IDs. */
+  policySchema?: string | undefined;
+  /** Output only. The namespace of the policy type of the group IDs. */
+  policyNamespace?: string | undefined;
 }
 /** Request object for removing a certificate. */
 export interface GoogleChromePolicyVersionsV1RemoveCertificateRequest {
-  /** Required. The target resource on which this certificate will be removed. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
-  targetResource?: string | undefined;
   /** Required. The GUID of the certificate to remove. */
   networkId?: string | undefined;
+  /** Required. The target resource on which this certificate will be removed. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
+  targetResource?: string | undefined;
 }
 export interface RemoveCertificateCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1RemoveCertificateRequest {
   /** Required. The customer whose certificate will be removed. */
@@ -588,10 +588,10 @@ export interface RemoveCertificateCustomersPoliciesNetworksRequest extends Googl
 export interface GoogleChromePolicyVersionsV1RemoveCertificateResponse {}
 /** Request object for removing a network */
 export interface GoogleChromePolicyVersionsV1RemoveNetworkRequest {
-  /** Required. The target resource on which this network will be removed. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
-  targetResource?: string | undefined;
   /** Required. The GUID of the network to remove. */
   networkId?: string | undefined;
+  /** Required. The target resource on which this network will be removed. The following resources are supported: * Organizational Unit ("orgunits/{orgunit_id}") */
+  targetResource?: string | undefined;
 }
 export interface RemoveNetworkCustomersPoliciesNetworksRequest extends GoogleChromePolicyVersionsV1RemoveNetworkRequest {
   /** Required. The customer whose network will be removed. */
@@ -601,12 +601,12 @@ export interface RemoveNetworkCustomersPoliciesNetworksRequest extends GoogleChr
 export interface GoogleChromePolicyVersionsV1RemoveNetworkResponse {}
 /** Request message for getting the resolved policy value for a specific target. */
 export interface GoogleChromePolicyVersionsV1ResolveRequest {
-  /** The page token used to retrieve a specific page of the request. */
-  pageToken?: string | undefined;
-  /** Required. The schema filter to apply to the resolve request. Specify a schema name to view a particular schema, for example: chrome.users.ShowLogoutButton Wildcards are supported, but only in the leaf portion of the schema name. Wildcards cannot be used in namespace directly. Please read https://developers.google.com/chrome/policy/guides/policy-schemas for details on schema namespaces. For example: Valid: "chrome.users.*", "chrome.users.apps.*", "chrome.printers.*" Invalid: "*", "*.users", "chrome.*", "chrome.*.apps.*" */
-  policySchemaFilter?: string | undefined;
   /** Required. The key of the target resource on which the policies should be resolved. */
   policyTargetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
+  /** Required. The schema filter to apply to the resolve request. Specify a schema name to view a particular schema, for example: chrome.users.ShowLogoutButton Wildcards are supported, but only in the leaf portion of the schema name. Wildcards cannot be used in namespace directly. Please read https://developers.google.com/chrome/policy/guides/policy-schemas for details on schema namespaces. For example: Valid: "chrome.users.*", "chrome.users.apps.*", "chrome.printers.*" Invalid: "*", "*.users", "chrome.*", "chrome.*.apps.*" */
+  policySchemaFilter?: string | undefined;
+  /** The page token used to retrieve a specific page of the request. */
+  pageToken?: string | undefined;
   /** The maximum number of policies to return, defaults to 100 and has a maximum of 1000. */
   pageSize?: number | undefined;
 }
@@ -618,21 +618,21 @@ export interface ResolveCustomersPoliciesRequest extends GoogleChromePolicyVersi
 export interface GoogleChromePolicyVersionsV1ResolvedPolicy {
   /** Output only. The source resource from which this policy value is obtained. May be the same as `targetKey` if the policy is directly modified on the target, otherwise it would be another resource from which the policy gets its value (if applicable). If not present, the source is the default value for the customer. */
   sourceKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
+  /** Output only. The resolved value of the policy. */
+  value?: GoogleChromePolicyVersionsV1PolicyValue | undefined;
   /** Output only. The added source key establishes at which level an entity was explicitly added for management. This is useful for certain type of policies that are only applied if they are explicitly added for management. For example: apps and networks. An entity can only be deleted from management in an Organizational Unit that it was explicitly added to. If this is not present it means that the policy is managed without the need to explicitly add an entity, for example: standard user or device policies. */
   addedSourceKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
   /** Output only. The target resource for which the resolved policy value applies. */
   targetKey?: GoogleChromePolicyVersionsV1PolicyTargetKey | undefined;
-  /** Output only. The resolved value of the policy. */
-  value?: GoogleChromePolicyVersionsV1PolicyValue | undefined;
 }
 export type GoogleChromePolicyVersionsV1ResolvedPolicyList =
   Array<GoogleChromePolicyVersionsV1ResolvedPolicy>;
 /** Response message for getting the resolved policy value for a specific target. */
 export interface GoogleChromePolicyVersionsV1ResolveResponse {
-  /** The list of resolved policies found by the resolve request. */
-  resolvedPolicies?: GoogleChromePolicyVersionsV1ResolvedPolicyList | undefined;
   /** The page token used to get the next set of resolved policies found by the request. */
   nextPageToken?: string | undefined;
+  /** The list of resolved policies found by the resolve request. */
+  resolvedPolicies?: GoogleChromePolicyVersionsV1ResolvedPolicyList | undefined;
 }
 /** Request message for updating the group priority ordering of an app. */
 export interface GoogleChromePolicyVersionsV1UpdateGroupPriorityOrderingRequest {
@@ -676,8 +676,8 @@ export const batchDeleteCustomersPoliciesGroups: API.OperationMethod<
   BatchDeleteCustomersPoliciesGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(355, __c11, 3) as any as S.Schema<BatchDeleteCustomersPoliciesGroupsRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(352, __c11, 0) as any as S.Schema<BatchDeleteCustomersPoliciesGroupsRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -699,8 +699,8 @@ export const batchInheritCustomersPoliciesOrgunits: API.OperationMethod<
   BatchInheritCustomersPoliciesOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(451, __c14, 3) as any as S.Schema<BatchInheritCustomersPoliciesOrgunitsRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(480, __c15, 0) as any as S.Schema<BatchInheritCustomersPoliciesOrgunitsRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -722,8 +722,8 @@ export const batchModifyCustomersPoliciesGroups: API.OperationMethod<
   BatchModifyCustomersPoliciesGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<BatchModifyCustomersPoliciesGroupsRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(515, __c16, 3) as any as S.Schema<BatchModifyCustomersPoliciesGroupsRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -745,8 +745,8 @@ export const batchModifyCustomersPoliciesOrgunits: API.OperationMethod<
   BatchModifyCustomersPoliciesOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<BatchModifyCustomersPoliciesOrgunitsRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(611, __c19, 3) as any as S.Schema<BatchModifyCustomersPoliciesOrgunitsRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -893,8 +893,8 @@ export const removeCertificateCustomersPoliciesNetworks: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<RemoveCertificateCustomersPoliciesNetworksRequest>,
   output: __S(
-    416,
-    __c13,
+    448,
+    __c14,
     0,
   ) as any as S.Schema<GoogleChromePolicyVersionsV1RemoveCertificateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -919,7 +919,7 @@ export const removeNetworkCustomersPoliciesNetworks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<RemoveNetworkCustomersPoliciesNetworksRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleChromePolicyVersionsV1RemoveNetworkResponse>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleChromePolicyVersionsV1RemoveNetworkResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -969,7 +969,7 @@ export const updateGroupPriorityOrderingCustomersPoliciesGroups: API.OperationMe
     __c9,
     1,
   ) as any as S.Schema<UpdateGroupPriorityOrderingCustomersPoliciesGroupsRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(448, __c14, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1020,172 +1020,8 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          keyDescription: S.optional(S.String),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1AdditionalTargetKeyName" });
-    case 1:
-      return S.Array(__S(32, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          number: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Proto2EnumValueDescriptorProto" });
-    case 3:
-      return S.Array(__S(34, __c1, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(35, __c1, 3)),
-          name: S.optional(S.String),
-          visibility: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Proto2EnumDescriptorProto" });
-    case 5:
-      return S.Array(__S(36, __c1, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          number: S.optional(S.Number),
-          type: S.optional(S.String),
-          proto3Optional: S.optional(S.Boolean),
-          oneofIndex: S.optional(S.Number),
-          jsonName: S.optional(S.String),
-          name: S.optional(S.String),
-          label: S.optional(S.String),
-          defaultValue: S.optional(S.String),
-          typeName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Proto2FieldDescriptorProto" });
-    case 7:
-      return S.Array(__S(38, __c1, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Proto2OneofDescriptorProto" });
-    case 9:
-      return S.Array(__S(40, __c1, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          nestedType: S.optional(S.suspend(() => __S(43, __c1, 11))),
-          enumType: S.optional(__S(37, __c1, 5)),
-          field: S.optional(__S(39, __c1, 7)),
-          oneofDecl: S.optional(__S(41, __c1, 9)),
-          name: S.optional(S.String),
-          visibility: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Proto2DescriptorProto" });
-    case 11:
-      return S.Array(__S(42, __c1, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          enumType: S.optional(__S(37, __c1, 5)),
-          syntax: S.optional(S.String),
-          editionDeprecated: S.optional(S.String),
-          messageType: S.optional(__S(43, __c1, 11)),
-          package: S.optional(S.String),
-          name: S.optional(S.String),
-          optionDependency: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "Proto2FileDescriptorProto" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleTypeDate" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          deprecatedInFavorOf: S.optional(__S(64, __c2, 0)),
-          policyApiLifecycleStage: S.optional(S.String),
-          endSupport: S.optional(__S(45, __c1, 13)),
-          scheduledToDeprecatePolicies: S.optional(__S(64, __c2, 0)),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicyApiLifecycle" });
-    case 15:
       return S.Array(S.String);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          sizeLimitBytes: S.optional(S.String),
-          supportedContentTypes: S.optional(__S(47, __c1, 15)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1UploadedFileConstraints" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          minimum: S.optional(S.String),
-          maximum: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1NumericRangeConstraint" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          uploadedFileConstraints: S.optional(__S(48, __c1, 16)),
-          numericRangeConstraint: S.optional(__S(49, __c1, 17)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1FieldConstraints" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          fieldConditions: S.optional(__S(64, __c2, 0)),
-          requiredFields: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaRequiredItems" });
-    case 20:
-      return S.Array(__S(51, __c1, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          sourceField: S.optional(S.String),
-          sourceFieldValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies" });
-    case 22:
-      return S.Array(__S(53, __c1, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          description: S.optional(S.String),
-          fieldDependencies: S.optional(__S(54, __c1, 22)),
-        }),
-      ).annotate({
-        identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription",
-      });
-    case 24:
-      return S.Array(__S(55, __c1, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          inputConstraint: S.optional(S.String),
-          fieldConstraints: S.optional(__S(50, __c1, 18)),
-          requiredItems: S.optional(__S(52, __c1, 20)),
-          fieldDependencies: S.optional(__S(54, __c1, 22)),
-          defaultValue: S.optional(S.Unknown),
-          fieldDescription: S.optional(S.String),
-          nestedFieldDescriptions: S.optional(S.suspend(() => __S(58, __c1, 26))),
-          description: S.optional(S.String),
-          knownValueDescriptions: S.optional(__S(56, __c1, 24)),
-          name: S.optional(S.String),
-          field: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldDescription" });
-    case 26:
-      return S.Array(__S(57, __c1, 25));
-    case 27:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           noticeValue: S.optional(S.String),
@@ -1194,23 +1030,187 @@ function __c1(j: number): any {
           noticeMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFieldValue: S.optional(S.String),
+          sourceField: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies" });
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          value: S.optional(S.String),
+          fieldDependencies: S.optional(__S(36, __c1, 4)),
+        }),
+      ).annotate({
+        identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription",
+      });
+    case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fieldConditions: S.optional(__S(64, __c2, 0)),
+          requiredFields: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaRequiredItems" });
+    case 8:
+      return S.Array(__S(39, __c1, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          supportedContentTypes: S.optional(__S(32, __c1, 0)),
+          sizeLimitBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1UploadedFileConstraints" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          minimum: S.optional(S.String),
+          maximum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1NumericRangeConstraint" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          uploadedFileConstraints: S.optional(__S(41, __c1, 9)),
+          numericRangeConstraint: S.optional(__S(42, __c1, 10)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1FieldConstraints" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          nestedFieldDescriptions: S.optional(S.suspend(() => __S(45, __c1, 13))),
+          inputConstraint: S.optional(S.String),
+          fieldDependencies: S.optional(__S(36, __c1, 4)),
+          knownValueDescriptions: S.optional(__S(38, __c1, 6)),
+          requiredItems: S.optional(__S(40, __c1, 8)),
+          description: S.optional(S.String),
+          fieldDescription: S.optional(S.String),
+          fieldConstraints: S.optional(__S(43, __c1, 11)),
+          name: S.optional(S.String),
+          field: S.optional(S.String),
+          defaultValue: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchemaFieldDescription" });
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          keyDescription: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1AdditionalTargetKeyName" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleTypeDate" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          scheduledToDeprecatePolicies: S.optional(__S(64, __c2, 0)),
+          policyApiLifecycleStage: S.optional(S.String),
+          endSupport: S.optional(__S(48, __c1, 16)),
+          deprecatedInFavorOf: S.optional(__S(64, __c2, 0)),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicyApiLifecycle" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          number: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Proto2EnumValueDescriptorProto" });
+    case 19:
+      return S.Array(__S(50, __c1, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(51, __c1, 19)),
+          visibility: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Proto2EnumDescriptorProto" });
+    case 21:
+      return S.Array(__S(52, __c1, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Proto2OneofDescriptorProto" });
+    case 23:
+      return S.Array(__S(54, __c1, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          label: S.optional(S.String),
+          jsonName: S.optional(S.String),
+          defaultValue: S.optional(S.String),
+          proto3Optional: S.optional(S.Boolean),
+          number: S.optional(S.Number),
+          typeName: S.optional(S.String),
+          oneofIndex: S.optional(S.Number),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Proto2FieldDescriptorProto" });
+    case 25:
+      return S.Array(__S(56, __c1, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          enumType: S.optional(__S(53, __c1, 21)),
+          visibility: S.optional(S.String),
+          oneofDecl: S.optional(__S(55, __c1, 23)),
+          field: S.optional(__S(57, __c1, 25)),
+          nestedType: S.optional(S.suspend(() => __S(59, __c1, 27))),
+        }),
+      ).annotate({ identifier: "Proto2DescriptorProto" });
+    case 27:
+      return S.Array(__S(58, __c1, 26));
     case 28:
-      return S.Array(__S(59, __c1, 27));
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          optionDependency: S.optional(__S(64, __c2, 0)),
+          messageType: S.optional(__S(59, __c1, 27)),
+          syntax: S.optional(S.String),
+          enumType: S.optional(__S(53, __c1, 21)),
+          package: S.optional(S.String),
+          editionDeprecated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Proto2FileDescriptorProto" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          additionalTargetKeyNames: S.optional(__S(33, __c1, 1)),
-          definition: S.optional(__S(44, __c1, 12)),
-          policyApiLifecycle: S.optional(__S(46, __c1, 14)),
-          accessRestrictions: S.optional(__S(64, __c2, 0)),
-          validTargetResources: S.optional(__S(47, __c1, 15)),
-          supportedPlatforms: S.optional(__S(47, __c1, 15)),
           name: S.optional(S.String),
-          supportUri: S.optional(S.String),
+          validTargetResources: S.optional(__S(32, __c1, 0)),
+          notices: S.optional(__S(34, __c1, 2)),
           schemaName: S.optional(S.String),
-          fieldDescriptions: S.optional(__S(58, __c1, 26)),
-          notices: S.optional(__S(60, __c1, 28)),
           policyDescription: S.optional(S.String),
+          supportUri: S.optional(S.String),
+          fieldDescriptions: S.optional(__S(45, __c1, 13)),
+          supportedPlatforms: S.optional(__S(32, __c1, 0)),
+          additionalTargetKeyNames: S.optional(__S(47, __c1, 15)),
+          policyApiLifecycle: S.optional(__S(49, __c1, 17)),
+          accessRestrictions: S.optional(__S(64, __c2, 0)),
+          definition: S.optional(__S(60, __c1, 28)),
           categoryTitle: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicySchema" });
@@ -1227,10 +1227,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1255,9 +1255,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
-          policySchema: S.optional(S.String),
           policyNamespace: S.optional(S.String),
+          policySchema: S.optional(S.String),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest" });
     case 1:
@@ -1278,10 +1278,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policyNamespace: S.optional(S.String),
-          policySchema: S.optional(S.String),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
           groupIds: S.optional(__S(64, __c2, 0)),
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
+          policySchema: S.optional(S.String),
+          policyNamespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1ListGroupPriorityOrderingResponse" });
   }
@@ -1310,8 +1310,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetResource: S.optional(S.String),
           networkId: S.optional(S.String),
+          targetResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1RemoveCertificateRequest" });
   }
@@ -1340,9 +1340,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
           policySchemaFilter: S.optional(S.String),
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
+          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1ResolveRequest" });
@@ -1364,10 +1364,10 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceKey: S.optional(__S(385, __c12, 1)),
-          addedSourceKey: S.optional(__S(385, __c12, 1)),
-          targetKey: S.optional(__S(385, __c12, 1)),
+          sourceKey: S.optional(__S(417, __c13, 1)),
           value: S.optional(__S(544, __c17, 0)),
+          addedSourceKey: S.optional(__S(417, __c13, 1)),
+          targetKey: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1ResolvedPolicy" });
     case 3:
@@ -1375,8 +1375,8 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resolvedPolicies: S.optional(__S(259, __c8, 3)),
           nextPageToken: S.optional(S.String),
+          resolvedPolicies: S.optional(__S(259, __c8, 3)),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1ResolveResponse" });
   }
@@ -1387,7 +1387,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policySchema: S.optional(S.String),
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
           policyNamespace: S.optional(S.String),
           groupIds: S.optional(__S(64, __c2, 0)),
         }),
@@ -1444,23 +1444,8 @@ function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          policySchema: S.optional(S.String),
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1DeleteGroupPolicyRequest" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(353, __c11, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchDeleteGroupPoliciesRequest" });
-    case 3:
-      return S.suspend(() =>
         S.Extend(
-          __S(354, __c11, 2),
+          __S(386, __c12, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -1477,43 +1462,47 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          additionalTargetKeys: S.optional(__S(384, __c12, 0)),
-          targetResource: S.optional(S.String),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
+          policySchema: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicyTargetKey" });
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1DeleteGroupPolicyRequest" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(385, __c12, 1)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchDeleteGroupPoliciesRequest" });
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleProtobufEmpty" });
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additionalTargetKeys: S.optional(__S(416, __c13, 0)),
+          targetResource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1PolicyTargetKey" });
   }
 }
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
-          policySchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1InheritOrgUnitPolicyRequest" });
-    case 1:
-      return S.Array(__S(448, __c14, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(449, __c14, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchInheritOrgUnitPoliciesRequest" });
-    case 3:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleProtobufEmpty" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(450, __c14, 2),
+          __S(386, __c12, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -1527,9 +1516,25 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BatchInheritCustomersPoliciesOrgunitsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyValue: S.optional(__S(544, __c17, 0)),
+          updateMask: S.optional(S.String),
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1ModifyGroupPolicyRequest" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(513, __c16, 1)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchModifyGroupPoliciesRequest" });
+    case 3:
       return S.suspend(() =>
         S.Extend(
           __S(514, __c16, 2),
@@ -1544,26 +1549,6 @@ function __c15(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchModifyCustomersPoliciesGroupsRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          policyValue: S.optional(__S(544, __c17, 0)),
-          policyTargetKey: S.optional(__S(385, __c12, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1ModifyGroupPolicyRequest" });
-    case 1:
-      return S.Array(__S(512, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(513, __c16, 1)),
-        }),
-      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchModifyGroupPoliciesRequest" });
   }
 }
 function __c17(j: number): any {
@@ -1587,8 +1572,24 @@ function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          policyTargetKey: S.optional(__S(417, __c13, 1)),
+          policyValue: S.optional(__S(544, __c17, 0)),
+          updateMask: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequest" });
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(609, __c19, 1)),
+        }),
+      ).annotate({ identifier: "GoogleChromePolicyVersionsV1BatchModifyOrgUnitPoliciesRequest" });
+    case 3:
+      return S.suspend(() =>
         S.Extend(
-          __S(514, __c16, 2),
+          __S(610, __c19, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -1607,10 +1608,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ceritificateName: S.optional(S.String),
+          settings: S.optional(__S(673, __c21, 1)),
           targetResource: S.optional(S.String),
           certificate: S.optional(S.String),
-          settings: S.optional(__S(673, __c21, 1)),
+          ceritificateName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1DefineCertificateRequest" });
     case 1:
@@ -1656,9 +1657,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           settings: S.optional(__S(673, __c21, 1)),
           targetResource: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1DefineNetworkRequest" });
     case 1:
@@ -1679,9 +1680,9 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          targetResource: S.optional(S.String),
           settings: S.optional(__S(673, __c21, 1)),
           networkId: S.optional(S.String),
-          targetResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromePolicyVersionsV1DefineNetworkResponse" });
   }
