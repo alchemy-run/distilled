@@ -134,6 +134,8 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
@@ -142,71 +144,12 @@ export interface Operation {
   error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type StringList = Array<string>;
-export type AutonomousDatabasePropertiesDataSafeStateEnum =
-  | "DATA_SAFE_STATE_UNSPECIFIED"
-  | "REGISTERING"
-  | "REGISTERED"
-  | "DEREGISTERING"
-  | "NOT_REGISTERED"
-  | "FAILED";
-export type AutonomousDatabasePropertiesLocalDisasterRecoveryTypeEnum =
-  | "LOCAL_DISASTER_RECOVERY_TYPE_UNSPECIFIED"
-  | "ADG"
-  | "BACKUP_BASED"
-  | "NOT_AVAILABLE";
-export type AutonomousDatabaseStandbySummaryStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "STOPPING"
-  | "STOPPED"
-  | "STARTING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "UNAVAILABLE"
-  | "RESTORE_IN_PROGRESS"
-  | "RESTORE_FAILED"
-  | "BACKUP_IN_PROGRESS"
-  | "SCALE_IN_PROGRESS"
-  | "AVAILABLE_NEEDS_ATTENTION"
-  | "UPDATING"
-  | "MAINTENANCE_IN_PROGRESS"
-  | "RESTARTING"
-  | "RECREATING"
-  | "ROLE_CHANGE_IN_PROGRESS"
-  | "UPGRADING"
-  | "INACCESSIBLE"
-  | "STANDBY";
-/** Autonomous Data Guard standby database details. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseStandbySummary */
-export interface AutonomousDatabaseStandbySummary {
-  /** Output only. The additional details about the current lifecycle state of the Autonomous Database. */
-  lifecycleDetails?: string | undefined;
-  /** Output only. The amount of time, in seconds, that the data of the standby database lags in comparison to the data of the primary database. */
-  lagTimeDuration?: string | undefined;
-  /** Output only. The current lifecycle state of the Autonomous Database. */
-  state?: AutonomousDatabaseStandbySummaryStateEnum | (string & {}) | undefined;
-  /** Output only. The date and time the Disaster Recovery role was switched for the standby Autonomous Database. */
-  disasterRecoveryRoleChangedTime?: string | undefined;
-  /** Output only. The date and time the Autonomous Data Guard role was switched for the standby Autonomous Database. */
-  dataGuardRoleChangedTime?: string | undefined;
-}
-export type AutonomousDatabasePropertiesOpenModeEnum =
-  | "OPEN_MODE_UNSPECIFIED"
-  | "READ_ONLY"
-  | "READ_WRITE";
-export type AutonomousDatabasePropertiesOperationsInsightsStateEnum =
-  | "OPERATIONS_INSIGHTS_STATE_UNSPECIFIED"
-  | "ENABLING"
-  | "ENABLED"
-  | "DISABLING"
-  | "NOT_ENABLED"
-  | "FAILED_ENABLING"
-  | "FAILED_DISABLING";
+export type DatabaseConnectionStringProfileTlsAuthenticationEnum =
+  | "TLS_AUTHENTICATION_UNSPECIFIED"
+  | "SERVER"
+  | "MUTUAL";
 export type DatabaseConnectionStringProfileConsumerGroupEnum =
   | "CONSUMER_GROUP_UNSPECIFIED"
   | "HIGH"
@@ -214,6 +157,11 @@ export type DatabaseConnectionStringProfileConsumerGroupEnum =
   | "LOW"
   | "TP"
   | "TPURGENT";
+export type DatabaseConnectionStringProfileSyntaxFormatEnum =
+  | "SYNTAX_FORMAT_UNSPECIFIED"
+  | "LONG"
+  | "EZCONNECT"
+  | "EZCONNECTPLUS";
 export type DatabaseConnectionStringProfileSessionModeEnum =
   | "SESSION_MODE_UNSPECIFIED"
   | "DIRECT"
@@ -223,64 +171,100 @@ export type DatabaseConnectionStringProfileHostFormatEnum =
   | "FQDN"
   | "IP";
 export type DatabaseConnectionStringProfileProtocolEnum = "PROTOCOL_UNSPECIFIED" | "TCP" | "TCPS";
-export type DatabaseConnectionStringProfileTlsAuthenticationEnum =
-  | "TLS_AUTHENTICATION_UNSPECIFIED"
-  | "SERVER"
-  | "MUTUAL";
-export type DatabaseConnectionStringProfileSyntaxFormatEnum =
-  | "SYNTAX_FORMAT_UNSPECIFIED"
-  | "LONG"
-  | "EZCONNECT"
-  | "EZCONNECTPLUS";
 /** The connection string profile to allow clients to group. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/DatabaseConnectionStringProfile */
 export interface DatabaseConnectionStringProfile {
-  /** Output only. The value of the connection string. */
-  value?: string | undefined;
-  /** Output only. The current consumer group being used by the connection. */
-  consumerGroup?: DatabaseConnectionStringProfileConsumerGroupEnum | (string & {}) | undefined;
-  /** Output only. The current session mode of the connection. */
-  sessionMode?: DatabaseConnectionStringProfileSessionModeEnum | (string & {}) | undefined;
-  /** Output only. The display name for the database connection. */
-  displayName?: string | undefined;
-  /** Output only. The host name format being currently used in connection string. */
-  hostFormat?: DatabaseConnectionStringProfileHostFormatEnum | (string & {}) | undefined;
-  /** Output only. The protocol being used by the connection. */
-  protocol?: DatabaseConnectionStringProfileProtocolEnum | (string & {}) | undefined;
-  /** Output only. This field indicates if the connection string is regional and is only applicable for cross-region Data Guard. */
-  isRegional?: boolean | undefined;
   /** Output only. This field indicates the TLS authentication type of the connection. */
   tlsAuthentication?:
     | DatabaseConnectionStringProfileTlsAuthenticationEnum
     | (string & {})
     | undefined;
+  /** Output only. The current consumer group being used by the connection. */
+  consumerGroup?: DatabaseConnectionStringProfileConsumerGroupEnum | (string & {}) | undefined;
   /** Output only. The syntax of the connection string. */
   syntaxFormat?: DatabaseConnectionStringProfileSyntaxFormatEnum | (string & {}) | undefined;
+  /** Output only. The value of the connection string. */
+  value?: string | undefined;
+  /** Output only. This field indicates if the connection string is regional and is only applicable for cross-region Data Guard. */
+  isRegional?: boolean | undefined;
+  /** Output only. The current session mode of the connection. */
+  sessionMode?: DatabaseConnectionStringProfileSessionModeEnum | (string & {}) | undefined;
+  /** Output only. The host name format being currently used in connection string. */
+  hostFormat?: DatabaseConnectionStringProfileHostFormatEnum | (string & {}) | undefined;
+  /** Output only. The protocol being used by the connection. */
+  protocol?: DatabaseConnectionStringProfileProtocolEnum | (string & {}) | undefined;
+  /** Output only. The display name for the database connection. */
+  displayName?: string | undefined;
 }
 export type DatabaseConnectionStringProfileList = Array<DatabaseConnectionStringProfile>;
 /** A list of all connection strings that can be used to connect to the Autonomous Database. */
 export interface AllConnectionStrings {
   /** Output only. The database service provides the highest level of resources to each SQL statement. */
   high?: string | undefined;
-  /** Output only. The database service provides the least level of resources to each SQL statement. */
-  low?: string | undefined;
   /** Output only. The database service provides a lower level of resources to each SQL statement. */
   medium?: string | undefined;
+  /** Output only. The database service provides the least level of resources to each SQL statement. */
+  low?: string | undefined;
 }
 /** The connection string used to connect to the Autonomous Database. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseConnectionStrings */
 export interface AutonomousDatabaseConnectionStrings {
-  /** Output only. A list of connection string profiles to allow clients to group, filter, and select values based on the structured metadata. */
-  profiles?: DatabaseConnectionStringProfileList | undefined;
-  /** Output only. Returns all connection strings that can be used to connect to the Autonomous Database. */
-  allConnectionStrings?: AllConnectionStrings | undefined;
-  /** Output only. The database service provides the least level of resources to each SQL statement, but supports the most number of concurrent SQL statements. */
-  dedicated?: string | undefined;
   /** Output only. The database service provides the least level of resources to each SQL statement. */
   low?: string | undefined;
+  /** Output only. The database service provides the least level of resources to each SQL statement, but supports the most number of concurrent SQL statements. */
+  dedicated?: string | undefined;
   /** Output only. The database service provides a lower level of resources to each SQL statement. */
   medium?: string | undefined;
   /** Output only. The database service provides the highest level of resources to each SQL statement. */
   high?: string | undefined;
+  /** Output only. A list of connection string profiles to allow clients to group, filter, and select values based on the structured metadata. */
+  profiles?: DatabaseConnectionStringProfileList | undefined;
+  /** Output only. Returns all connection strings that can be used to connect to the Autonomous Database. */
+  allConnectionStrings?: AllConnectionStrings | undefined;
 }
+export type AutonomousDatabasePropertiesOperationsInsightsStateEnum =
+  | "OPERATIONS_INSIGHTS_STATE_UNSPECIFIED"
+  | "ENABLING"
+  | "ENABLED"
+  | "DISABLING"
+  | "NOT_ENABLED"
+  | "FAILED_ENABLING"
+  | "FAILED_DISABLING";
+export type StringList = Array<string>;
+export type AutonomousDatabasePropertiesDataSafeStateEnum =
+  | "DATA_SAFE_STATE_UNSPECIFIED"
+  | "REGISTERING"
+  | "REGISTERED"
+  | "DEREGISTERING"
+  | "NOT_REGISTERED"
+  | "FAILED";
+export type AutonomousDatabasePropertiesDbEditionEnum =
+  | "DATABASE_EDITION_UNSPECIFIED"
+  | "STANDARD_EDITION"
+  | "ENTERPRISE_EDITION";
+/** The URLs for accessing Oracle Application Express (APEX) and SQL Developer Web with a browser from a Compute instance. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseConnectionUrls */
+export interface AutonomousDatabaseConnectionUrls {
+  /** Output only. The Oracle REST Data Services (ORDS) URL of the Web Access for the Autonomous Database. */
+  ordsUri?: string | undefined;
+  /** Output only. The URL of Machine Learning user management the Autonomous Database. */
+  machineLearningUserManagementUri?: string | undefined;
+  /** Output only. The URL of the Oracle Machine Learning (OML) Notebook for the Autonomous Database. */
+  machineLearningNotebookUri?: string | undefined;
+  /** Output only. Oracle Application Express (APEX) URL. */
+  apexUri?: string | undefined;
+  /** Output only. The URL of the Oracle SQL Developer Web for the Autonomous Database. */
+  sqlDevWebUri?: string | undefined;
+  /** Output only. The URL of the Database Transforms for the Autonomous Database. */
+  databaseTransformsUri?: string | undefined;
+  /** Output only. The URL of the MongoDB API for the Autonomous Database. */
+  mongoDbUri?: string | undefined;
+  /** Output only. The URL of the Graph Studio for the Autonomous Database. */
+  graphStudioUri?: string | undefined;
+}
+/** The CustomerContact reference as defined by Oracle. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/CustomerContact */
+export interface CustomerContact {
+  /** Required. The email address used by Oracle to send notifications regarding databases and infrastructure. */
+  email?: string | undefined;
+}
+export type CustomerContactList = Array<CustomerContact>;
 /** Oracle APEX Application Development. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseApex */
 export interface AutonomousDatabaseApex {
   /** Output only. The Oracle APEX Application Development version. */
@@ -288,103 +272,25 @@ export interface AutonomousDatabaseApex {
   /** Output only. The Oracle REST Data Services (ORDS) version. */
   ordsVersion?: string | undefined;
 }
-export type AutonomousDatabasePropertiesRoleEnum =
-  | "ROLE_UNSPECIFIED"
-  | "PRIMARY"
-  | "STANDBY"
-  | "DISABLED_STANDBY"
-  | "BACKUP_COPY"
-  | "SNAPSHOT_STANDBY";
-export type AutonomousDatabasePropertiesLicenseTypeEnum =
-  | "LICENSE_TYPE_UNSPECIFIED"
-  | "LICENSE_INCLUDED"
-  | "BRING_YOUR_OWN_LICENSE";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-}
-export type ScheduledOperationDetailsDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Details of scheduled operation. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/ScheduledOperationDetails */
-export interface ScheduledOperationDetails {
-  /** Output only. Auto start time. */
-  startTime?: TimeOfDay | undefined;
-  /** Output only. Auto stop time. */
-  stopTime?: TimeOfDay | undefined;
-  /** Output only. Day of week. */
-  dayOfWeek?: ScheduledOperationDetailsDayOfWeekEnum | (string & {}) | undefined;
-}
-export type ScheduledOperationDetailsList = Array<ScheduledOperationDetails>;
-export type AutonomousDatabasePropertiesRefreshableStateEnum =
-  | "REFRESHABLE_STATE_UNSPECIFIED"
-  | "REFRESHING"
-  | "NOT_REFRESHING";
-export type AutonomousDatabasePropertiesMaintenanceScheduleTypeEnum =
-  | "MAINTENANCE_SCHEDULE_TYPE_UNSPECIFIED"
-  | "EARLY"
-  | "REGULAR";
-/** The CustomerContact reference as defined by Oracle. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/CustomerContact */
-export interface CustomerContact {
-  /** Required. The email address used by Oracle to send notifications regarding databases and infrastructure. */
-  email?: string | undefined;
-}
-export type CustomerContactList = Array<CustomerContact>;
-/** The URLs for accessing Oracle Application Express (APEX) and SQL Developer Web with a browser from a Compute instance. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseConnectionUrls */
-export interface AutonomousDatabaseConnectionUrls {
-  /** Output only. The URL of the Oracle SQL Developer Web for the Autonomous Database. */
-  sqlDevWebUri?: string | undefined;
-  /** Output only. The URL of Machine Learning user management the Autonomous Database. */
-  machineLearningUserManagementUri?: string | undefined;
-  /** Output only. The Oracle REST Data Services (ORDS) URL of the Web Access for the Autonomous Database. */
-  ordsUri?: string | undefined;
-  /** Output only. The URL of the Graph Studio for the Autonomous Database. */
-  graphStudioUri?: string | undefined;
-  /** Output only. The URL of the MongoDB API for the Autonomous Database. */
-  mongoDbUri?: string | undefined;
-  /** Output only. Oracle Application Express (APEX) URL. */
-  apexUri?: string | undefined;
-  /** Output only. The URL of the Database Transforms for the Autonomous Database. */
-  databaseTransformsUri?: string | undefined;
-  /** Output only. The URL of the Oracle Machine Learning (OML) Notebook for the Autonomous Database. */
-  machineLearningNotebookUri?: string | undefined;
-}
 export type EncryptionKeyProviderEnum =
   | "PROVIDER_UNSPECIFIED"
   | "GOOGLE_MANAGED"
   | "ORACLE_MANAGED";
 /** The encryption key used to encrypt the Autonomous Database. */
 export interface EncryptionKey {
-  /** Optional. The provider of the encryption key. */
-  provider?: EncryptionKeyProviderEnum | (string & {}) | undefined;
   /** Optional. The KMS key used to encrypt the Autonomous Database. This field is required if the provider is GOOGLE_MANAGED. The name of the KMS key resource in the following format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`. */
   kmsKey?: string | undefined;
+  /** Optional. The provider of the encryption key. */
+  provider?: EncryptionKeyProviderEnum | (string & {}) | undefined;
 }
 /** The history of the encryption keys used to encrypt the Autonomous Database. */
 export interface EncryptionKeyHistoryEntry {
-  /** Output only. The date and time when the encryption key was activated on the Autonomous Database.. */
-  activationTime?: string | undefined;
   /** Output only. The encryption key used to encrypt the Autonomous Database. */
   encryptionKey?: EncryptionKey | undefined;
+  /** Output only. The date and time when the encryption key was activated on the Autonomous Database.. */
+  activationTime?: string | undefined;
 }
 export type EncryptionKeyHistoryEntryList = Array<EncryptionKeyHistoryEntry>;
-export type AutonomousDatabasePropertiesDbEditionEnum =
-  | "DATABASE_EDITION_UNSPECIFIED"
-  | "STANDARD_EDITION"
-  | "ENTERPRISE_EDITION";
 export type AutonomousDatabasePropertiesStateEnum =
   | "STATE_UNSPECIFIED"
   | "PROVISIONING"
@@ -412,10 +318,6 @@ export type AutonomousDatabasePropertiesRefreshableModeEnum =
   | "REFRESHABLE_MODE_UNSPECIFIED"
   | "AUTOMATIC"
   | "MANUAL";
-export type AutonomousDatabasePropertiesPermissionLevelEnum =
-  | "PERMISSION_LEVEL_UNSPECIFIED"
-  | "RESTRICTED"
-  | "UNRESTRICTED";
 export type AutonomousDatabasePropertiesDbWorkloadEnum =
   | "DB_WORKLOAD_UNSPECIFIED"
   | "OLTP"
@@ -423,6 +325,55 @@ export type AutonomousDatabasePropertiesDbWorkloadEnum =
   | "AJD"
   | "APEX"
   | "LH";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+export type ScheduledOperationDetailsDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Details of scheduled operation. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/ScheduledOperationDetails */
+export interface ScheduledOperationDetails {
+  /** Output only. Auto start time. */
+  startTime?: TimeOfDay | undefined;
+  /** Output only. Day of week. */
+  dayOfWeek?: ScheduledOperationDetailsDayOfWeekEnum | (string & {}) | undefined;
+  /** Output only. Auto stop time. */
+  stopTime?: TimeOfDay | undefined;
+}
+export type ScheduledOperationDetailsList = Array<ScheduledOperationDetails>;
+export type AutonomousDatabasePropertiesRefreshableStateEnum =
+  | "REFRESHABLE_STATE_UNSPECIFIED"
+  | "REFRESHING"
+  | "NOT_REFRESHING";
+export type AutonomousDatabasePropertiesRoleEnum =
+  | "ROLE_UNSPECIFIED"
+  | "PRIMARY"
+  | "STANDBY"
+  | "DISABLED_STANDBY"
+  | "BACKUP_COPY"
+  | "SNAPSHOT_STANDBY";
+export type AutonomousDatabasePropertiesOpenModeEnum =
+  | "OPEN_MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE";
+export type AutonomousDatabasePropertiesLicenseTypeEnum =
+  | "LICENSE_TYPE_UNSPECIFIED"
+  | "LICENSE_INCLUDED"
+  | "BRING_YOUR_OWN_LICENSE";
 export type AutonomousDatabasePropertiesDatabaseManagementStateEnum =
   | "DATABASE_MANAGEMENT_STATE_UNSPECIFIED"
   | "ENABLING"
@@ -431,157 +382,203 @@ export type AutonomousDatabasePropertiesDatabaseManagementStateEnum =
   | "NOT_ENABLED"
   | "FAILED_ENABLING"
   | "FAILED_DISABLING";
+export type AutonomousDatabasePropertiesMaintenanceScheduleTypeEnum =
+  | "MAINTENANCE_SCHEDULE_TYPE_UNSPECIFIED"
+  | "EARLY"
+  | "REGULAR";
+export type AutonomousDatabaseStandbySummaryStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "STOPPING"
+  | "STOPPED"
+  | "STARTING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "UNAVAILABLE"
+  | "RESTORE_IN_PROGRESS"
+  | "RESTORE_FAILED"
+  | "BACKUP_IN_PROGRESS"
+  | "SCALE_IN_PROGRESS"
+  | "AVAILABLE_NEEDS_ATTENTION"
+  | "UPDATING"
+  | "MAINTENANCE_IN_PROGRESS"
+  | "RESTARTING"
+  | "RECREATING"
+  | "ROLE_CHANGE_IN_PROGRESS"
+  | "UPGRADING"
+  | "INACCESSIBLE"
+  | "STANDBY";
+/** Autonomous Data Guard standby database details. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/AutonomousDatabaseStandbySummary */
+export interface AutonomousDatabaseStandbySummary {
+  /** Output only. The date and time the Autonomous Data Guard role was switched for the standby Autonomous Database. */
+  dataGuardRoleChangedTime?: string | undefined;
+  /** Output only. The current lifecycle state of the Autonomous Database. */
+  state?: AutonomousDatabaseStandbySummaryStateEnum | (string & {}) | undefined;
+  /** Output only. The additional details about the current lifecycle state of the Autonomous Database. */
+  lifecycleDetails?: string | undefined;
+  /** Output only. The amount of time, in seconds, that the data of the standby database lags in comparison to the data of the primary database. */
+  lagTimeDuration?: string | undefined;
+  /** Output only. The date and time the Disaster Recovery role was switched for the standby Autonomous Database. */
+  disasterRecoveryRoleChangedTime?: string | undefined;
+}
+export type AutonomousDatabasePropertiesPermissionLevelEnum =
+  | "PERMISSION_LEVEL_UNSPECIFIED"
+  | "RESTRICTED"
+  | "UNRESTRICTED";
+export type AutonomousDatabasePropertiesLocalDisasterRecoveryTypeEnum =
+  | "LOCAL_DISASTER_RECOVERY_TYPE_UNSPECIFIED"
+  | "ADG"
+  | "BACKUP_BASED"
+  | "NOT_AVAILABLE";
 /** The properties of an Autonomous Database. */
 export interface AutonomousDatabaseProperties {
-  /** Optional. Immutable. The list of allowlisted IP addresses for the Autonomous Database. */
-  allowlistedIps?: StringList | undefined;
-  /** Optional. Immutable. The ID of the Oracle Cloud Infrastructure vault. */
-  vaultId?: string | undefined;
-  /** Output only. Deprecated: Please use `local_adg_auto_failover_max_data_loss_limit_duration` instead. This field indicates the maximum data loss limit for an Autonomous Database, in seconds. */
-  localAdgAutoFailoverMaxDataLossLimit?: number | undefined;
-  /** Optional. Immutable. The private endpoint IP address for the Autonomous Database. */
-  privateEndpointIp?: string | undefined;
-  /** Optional. Immutable. The ID of the Oracle Cloud Infrastructure vault secret. */
-  secretId?: string | undefined;
-  /** Output only. The current state of the Data Safe registration for the Autonomous Database. */
-  dataSafeState?: AutonomousDatabasePropertiesDataSafeStateEnum | (string & {}) | undefined;
-  /** Output only. The list of available regions that can be used to create a clone for the Autonomous Database. */
-  supportedCloneRegions?: StringList | undefined;
-  /** Optional. Immutable. This field indicates if auto scaling is enabled for the Autonomous Database storage. */
-  isStorageAutoScalingEnabled?: boolean | undefined;
-  /** Optional. Immutable. The size of the data stored in the database, in terabytes. */
-  dataStorageSizeTb?: number | undefined;
-  /** Output only. This field indicates the local disaster recovery (DR) type of an Autonomous Database. */
-  localDisasterRecoveryType?:
-    | AutonomousDatabasePropertiesLocalDisasterRecoveryTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Immutable. This field specifies if the Autonomous Database requires mTLS connections. */
-  mtlsConnectionRequired?: boolean | undefined;
-  /** Output only. This field indicates the status of Data Guard and Access control for the Autonomous Database. The field's value is null if Data Guard is disabled or Access Control is disabled. The field's value is TRUE if both Data Guard and Access Control are enabled, and the Autonomous Database is using primary IP access control list (ACL) for standby. The field's value is FALSE if both Data Guard and Access Control are enabled, and the Autonomous Database is using a different IP access control list (ACL) for standby compared to primary. */
-  arePrimaryAllowlistedIpsUsed?: boolean | undefined;
-  /** Output only. The SQL Web Developer URL for the Autonomous Database. */
-  sqlWebDeveloperUrl?: string | undefined;
-  /** Optional. Indicates whether the Autonomous Database has a local (in-region) standby database. Not applicable to cross-region Data Guard or dedicated Exadata infrastructure. */
-  localDataGuardEnabled?: boolean | undefined;
-  /** Output only. The details of the Autonomous Data Guard standby database. */
-  localStandbyDb?: AutonomousDatabaseStandbySummary | undefined;
-  /** Output only. The details of the current lifestyle state of the Autonomous Database. */
-  lifecycleDetails?: string | undefined;
-  /** Output only. Deprecated: Please use `local_data_guard_enabled` instead. This field indicates whether the Autonomous Database has local (in-region) Data Guard enabled. */
-  isLocalDataGuardEnabled?: boolean | undefined;
-  /** Output only. This field indicates the current mode of the Autonomous Database. */
-  openMode?: AutonomousDatabasePropertiesOpenModeEnum | (string & {}) | undefined;
-  /** Output only. The date and time when maintenance will begin. */
-  maintenanceBeginTime?: string | undefined;
-  /** Optional. Immutable. The private endpoint label for the Autonomous Database. */
-  privateEndpointLabel?: string | undefined;
+  /** Output only. The connection strings used to connect to an Autonomous Database. */
+  connectionStrings?: AutonomousDatabaseConnectionStrings | undefined;
+  /** Output only. The date and time the Disaster Recovery role was changed for the standby Autonomous Database. */
+  disasterRecoveryRoleChangedTime?: string | undefined;
+  /** Optional. Immutable. The character set for the Autonomous Database. The default is AL32UTF8. */
+  characterSet?: string | undefined;
   /** Output only. This field indicates the state of Operations Insights for the Autonomous Database. */
   operationsInsightsState?:
     | AutonomousDatabasePropertiesOperationsInsightsStateEnum
     | (string & {})
     | undefined;
-  /** Output only. The amount of storage currently allocated for the database tables and billed for, rounded up in terabytes. */
-  allocatedStorageSizeTb?: number | undefined;
-  /** Output only. The amount of storage currently being used for user and system data, in terabytes. */
-  actualUsedDataStorageSizeTb?: number | undefined;
-  /** Optional. Immutable. The number of CPU cores to be made available to the database. */
-  cpuCoreCount?: number | undefined;
-  /** Optional. Immutable. The character set for the Autonomous Database. The default is AL32UTF8. */
-  characterSet?: string | undefined;
-  /** Output only. The connection strings used to connect to an Autonomous Database. */
-  connectionStrings?: AutonomousDatabaseConnectionStrings | undefined;
+  /** Output only. The list of OCIDs of standby databases located in Autonomous Data Guard remote regions that are associated with the source database. */
+  peerDbIds?: StringList | undefined;
+  /** Output only. The details of the current lifestyle state of the Autonomous Database. */
+  lifecycleDetails?: string | undefined;
+  /** Optional. Immutable. The ID of the Oracle Cloud Infrastructure vault secret. */
+  secretId?: string | undefined;
   /** Optional. Immutable. This field indicates if auto scaling is enabled for the Autonomous Database CPU core count. */
   isAutoScalingEnabled?: boolean | undefined;
-  /** Output only. The date and time the Disaster Recovery role was changed for the standby Autonomous Database. */
-  disasterRecoveryRoleChangedTime?: string | undefined;
-  /** Output only. The details for the Oracle APEX Application Development. */
-  apexDetails?: AutonomousDatabaseApex | undefined;
-  /** Output only. The Data Guard role of the Autonomous Database. */
-  role?: AutonomousDatabasePropertiesRoleEnum | (string & {}) | undefined;
-  /** Output only. The storage space used by automatic backups of Autonomous Database, in gigabytes. */
-  totalAutoBackupStorageSizeGbs?: number | undefined;
-  /** Required. Immutable. The license type used for the Autonomous Database. */
-  licenseType?: AutonomousDatabasePropertiesLicenseTypeEnum | (string & {}) | undefined;
-  /** Output only. The long term backup schedule of the Autonomous Database. */
-  nextLongTermBackupTime?: string | undefined;
-  /** Output only. The list and details of the scheduled operations of the Autonomous Database. */
-  scheduledOperationDetails?: ScheduledOperationDetailsList | undefined;
-  /** Output only. The private endpoint for the Autonomous Database. */
-  privateEndpoint?: string | undefined;
-  /** Output only. OCID of the Autonomous Database. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
-  ocid?: string | undefined;
-  /** Output only. The refresh State of the clone. */
-  refreshableState?: AutonomousDatabasePropertiesRefreshableStateEnum | (string & {}) | undefined;
-  /** Optional. Immutable. The national character set for the Autonomous Database. The default is AL16UTF16. */
-  nCharacterSet?: string | undefined;
-  /** Optional. Immutable. The maintenance schedule of the Autonomous Database. */
-  maintenanceScheduleType?:
-    | AutonomousDatabasePropertiesMaintenanceScheduleTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Immutable. The number of compute servers for the Autonomous Database. */
-  computeCount?: number | undefined;
-  /** Output only. An Oracle-managed Google Cloud service account on which customers can grant roles to access resources in the customer project. */
-  serviceAgentEmail?: string | undefined;
-  /** Output only. The memory assigned to in-memory tables in an Autonomous Database. */
-  memoryTableGbs?: number | undefined;
+  /** Optional. Immutable. The Oracle Database version for the Autonomous Database. */
+  dbVersion?: string | undefined;
+  /** Optional. Immutable. This field indicates if auto scaling is enabled for the Autonomous Database storage. */
+  isStorageAutoScalingEnabled?: boolean | undefined;
+  /** Optional. Immutable. The number of CPU cores to be made available to the database. */
+  cpuCoreCount?: number | undefined;
+  /** Output only. The current state of the Data Safe registration for the Autonomous Database. */
+  dataSafeState?: AutonomousDatabasePropertiesDataSafeStateEnum | (string & {}) | undefined;
+  /** Optional. Immutable. The edition of the Autonomous Databases. */
+  dbEdition?: AutonomousDatabasePropertiesDbEditionEnum | (string & {}) | undefined;
+  /** Output only. The Oracle Connection URLs for an Autonomous Database. */
+  connectionUrls?: AutonomousDatabaseConnectionUrls | undefined;
   /** Optional. Immutable. The size of the data stored in the database, in gigabytes. */
   dataStorageSizeGb?: number | undefined;
   /** Optional. Immutable. The list of customer contacts. */
   customerContacts?: CustomerContactList | undefined;
-  /** Output only. The Autonomous Container Database OCID. */
-  autonomousContainerDatabaseId?: string | undefined;
-  /** Optional. Immutable. The Oracle Database version for the Autonomous Database. */
-  dbVersion?: string | undefined;
-  /** Output only. The Oracle Connection URLs for an Autonomous Database. */
-  connectionUrls?: AutonomousDatabaseConnectionUrls | undefined;
+  /** Optional. Indicates whether the Autonomous Database has a local (in-region) standby database. Not applicable to cross-region Data Guard or dedicated Exadata infrastructure. */
+  localDataGuardEnabled?: boolean | undefined;
+  /** Output only. The details for the Oracle APEX Application Development. */
+  apexDetails?: AutonomousDatabaseApex | undefined;
+  /** Optional. Immutable. The number of compute servers for the Autonomous Database. */
+  computeCount?: number | undefined;
+  /** Output only. The amount of storage currently being used for user and system data, in terabytes. */
+  actualUsedDataStorageSizeTb?: number | undefined;
+  /** Output only. An Oracle-managed Google Cloud service account on which customers can grant roles to access resources in the customer project. */
+  serviceAgentEmail?: string | undefined;
   /** Output only. The history of the encryption keys used to encrypt the Autonomous Database. */
   encryptionKeyHistoryEntries?: EncryptionKeyHistoryEntryList | undefined;
-  /** Output only. The list of OCIDs of standby databases located in Autonomous Data Guard remote regions that are associated with the source database. */
-  peerDbIds?: StringList | undefined;
-  /** Output only. The date and time the Autonomous Data Guard role was changed for the standby Autonomous Database. */
-  dataGuardRoleChangedTime?: string | undefined;
-  /** Optional. Immutable. The edition of the Autonomous Databases. */
-  dbEdition?: AutonomousDatabasePropertiesDbEditionEnum | (string & {}) | undefined;
   /** Output only. The list of available Oracle Database upgrade versions for an Autonomous Database. */
   availableUpgradeVersions?: StringList | undefined;
-  /** Output only. The current lifecycle state of the Autonomous Database. */
-  state?: AutonomousDatabasePropertiesStateEnum | (string & {}) | undefined;
-  /** Optional. The encryption key used to encrypt the Autonomous Database. Updating this field will add a new entry in the `encryption_key_history_entries` field with the former version. */
-  encryptionKey?: EncryptionKey | undefined;
   /** Output only. This field indicates the number of seconds of data loss during a Data Guard failover. */
   failedDataRecoveryDuration?: string | undefined;
-  /** Output only. The amount of memory enabled per ECPU, in gigabytes. */
-  memoryPerOracleComputeUnitGbs?: number | undefined;
-  /** Output only. The refresh mode of the cloned Autonomous Database. */
-  refreshableMode?: AutonomousDatabasePropertiesRefreshableModeEnum | (string & {}) | undefined;
-  /** Output only. The Oracle Cloud Infrastructure link for the Autonomous Database. */
-  ociUrl?: string | undefined;
-  /** Output only. The storage space used by Autonomous Database, in gigabytes. */
-  usedDataStorageSizeTbs?: number | undefined;
-  /** Output only. The permission level of the Autonomous Database. */
-  permissionLevel?: AutonomousDatabasePropertiesPermissionLevelEnum | (string & {}) | undefined;
-  /** Required. Immutable. The workload type of the Autonomous Database. */
-  dbWorkload?: AutonomousDatabasePropertiesDbWorkloadEnum | (string & {}) | undefined;
+  /** Output only. The date and time when maintenance will begin. */
+  maintenanceBeginTime?: string | undefined;
   /** Optional. This field indicates the maximum data loss limit for an Autonomous Database, in seconds. */
   localAdgAutoFailoverMaxDataLossLimitDuration?: number | undefined;
+  /** Output only. Deprecated: Please use `local_adg_auto_failover_max_data_loss_limit_duration` instead. This field indicates the maximum data loss limit for an Autonomous Database, in seconds. */
+  localAdgAutoFailoverMaxDataLossLimit?: number | undefined;
   /** Optional. Immutable. The retention period for the Autonomous Database. This field is specified in days, can range from 1 day to 60 days, and has a default value of 60 days. */
   backupRetentionPeriodDays?: number | undefined;
-  /** Output only. The date and time when maintenance will end. */
-  maintenanceEndTime?: string | undefined;
+  /** Optional. Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database. */
+  refreshableClone?: boolean | undefined;
+  /** Output only. The amount of memory enabled per ECPU, in gigabytes. */
+  memoryPerOracleComputeUnitGbs?: number | undefined;
+  /** Optional. Immutable. The private endpoint label for the Autonomous Database. */
+  privateEndpointLabel?: string | undefined;
+  /** Output only. The current lifecycle state of the Autonomous Database. */
+  state?: AutonomousDatabasePropertiesStateEnum | (string & {}) | undefined;
+  /** Optional. Immutable. The national character set for the Autonomous Database. The default is AL16UTF16. */
+  nCharacterSet?: string | undefined;
+  /** Output only. The Autonomous Container Database OCID. */
+  autonomousContainerDatabaseId?: string | undefined;
+  /** Output only. The memory assigned to in-memory tables in an Autonomous Database. */
+  memoryTableGbs?: number | undefined;
+  /** Output only. The SQL Web Developer URL for the Autonomous Database. */
+  sqlWebDeveloperUrl?: string | undefined;
+  /** Output only. The refresh mode of the cloned Autonomous Database. */
+  refreshableMode?: AutonomousDatabasePropertiesRefreshableModeEnum | (string & {}) | undefined;
+  /** Optional. Immutable. This field specifies if the Autonomous Database requires mTLS connections. */
+  mtlsConnectionRequired?: boolean | undefined;
+  /** Optional. Immutable. The list of allowlisted IP addresses for the Autonomous Database. */
+  allowlistedIps?: StringList | undefined;
+  /** Required. Immutable. The workload type of the Autonomous Database. */
+  dbWorkload?: AutonomousDatabasePropertiesDbWorkloadEnum | (string & {}) | undefined;
+  /** Output only. The storage space used by automatic backups of Autonomous Database, in gigabytes. */
+  totalAutoBackupStorageSizeGbs?: number | undefined;
+  /** Output only. The list and details of the scheduled operations of the Autonomous Database. */
+  scheduledOperationDetails?: ScheduledOperationDetailsList | undefined;
+  /** Output only. The refresh State of the clone. */
+  refreshableState?: AutonomousDatabasePropertiesRefreshableStateEnum | (string & {}) | undefined;
+  /** Output only. The Data Guard role of the Autonomous Database. */
+  role?: AutonomousDatabasePropertiesRoleEnum | (string & {}) | undefined;
+  /** Output only. The amount of storage currently allocated for the database tables and billed for, rounded up in terabytes. */
+  allocatedStorageSizeTb?: number | undefined;
+  /** Output only. OCID of the Autonomous Database. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
+  ocid?: string | undefined;
+  /** Output only. This field indicates the current mode of the Autonomous Database. */
+  openMode?: AutonomousDatabasePropertiesOpenModeEnum | (string & {}) | undefined;
+  /** Optional. The encryption key used to encrypt the Autonomous Database. Updating this field will add a new entry in the `encryption_key_history_entries` field with the former version. */
+  encryptionKey?: EncryptionKey | undefined;
+  /** Required. Immutable. The license type used for the Autonomous Database. */
+  licenseType?: AutonomousDatabasePropertiesLicenseTypeEnum | (string & {}) | undefined;
+  /** Output only. The long term backup schedule of the Autonomous Database. */
+  nextLongTermBackupTime?: string | undefined;
   /** Output only. The current state of database management for the Autonomous Database. */
   databaseManagementState?:
     | AutonomousDatabasePropertiesDatabaseManagementStateEnum
     | (string & {})
     | undefined;
-  /** Optional. Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database. */
-  refreshableClone?: boolean | undefined;
+  /** Output only. The list of available regions that can be used to create a clone for the Autonomous Database. */
+  supportedCloneRegions?: StringList | undefined;
+  /** Optional. Immutable. The maintenance schedule of the Autonomous Database. */
+  maintenanceScheduleType?:
+    | AutonomousDatabasePropertiesMaintenanceScheduleTypeEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The date and time the Autonomous Data Guard role was changed for the standby Autonomous Database. */
+  dataGuardRoleChangedTime?: string | undefined;
+  /** Output only. The details of the Autonomous Data Guard standby database. */
+  localStandbyDb?: AutonomousDatabaseStandbySummary | undefined;
+  /** Optional. Immutable. The ID of the Oracle Cloud Infrastructure vault. */
+  vaultId?: string | undefined;
+  /** Output only. The date and time when maintenance will end. */
+  maintenanceEndTime?: string | undefined;
+  /** Output only. This field indicates the status of Data Guard and Access control for the Autonomous Database. The field's value is null if Data Guard is disabled or Access Control is disabled. The field's value is TRUE if both Data Guard and Access Control are enabled, and the Autonomous Database is using primary IP access control list (ACL) for standby. The field's value is FALSE if both Data Guard and Access Control are enabled, and the Autonomous Database is using a different IP access control list (ACL) for standby compared to primary. */
+  arePrimaryAllowlistedIpsUsed?: boolean | undefined;
+  /** Output only. The storage space used by Autonomous Database, in gigabytes. */
+  usedDataStorageSizeTbs?: number | undefined;
+  /** Output only. The permission level of the Autonomous Database. */
+  permissionLevel?: AutonomousDatabasePropertiesPermissionLevelEnum | (string & {}) | undefined;
+  /** Output only. This field indicates the local disaster recovery (DR) type of an Autonomous Database. */
+  localDisasterRecoveryType?:
+    | AutonomousDatabasePropertiesLocalDisasterRecoveryTypeEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The Oracle Cloud Infrastructure link for the Autonomous Database. */
+  ociUrl?: string | undefined;
+  /** Optional. Immutable. The private endpoint IP address for the Autonomous Database. */
+  privateEndpointIp?: string | undefined;
+  /** Output only. Deprecated: Please use `local_data_guard_enabled` instead. This field indicates whether the Autonomous Database has local (in-region) Data Guard enabled. */
+  isLocalDataGuardEnabled?: boolean | undefined;
+  /** Output only. The private endpoint for the Autonomous Database. */
+  privateEndpoint?: string | undefined;
+  /** Optional. Immutable. The size of the data stored in the database, in terabytes. */
+  dataStorageSizeTb?: number | undefined;
 }
-export type SourceConfigRefreshableModeEnum =
-  | "REFRESHABLE_MODE_UNSPECIFIED"
-  | "AUTOMATIC"
-  | "MANUAL";
+export type SourceConfigCloneTypeEnum = "CLONE_TYPE_UNSPECIFIED" | "FULL" | "METADATA";
 export type SourceConfigSourceTypeEnum =
   | "SOURCE_TYPE_UNSPECIFIED"
   | "CLONE_DATABASE"
@@ -589,79 +586,78 @@ export type SourceConfigSourceTypeEnum =
   | "CLONE_TO_REFRESHABLE"
   | "BACKUP_FROM_ID"
   | "BACKUP_FROM_TIMESTAMP";
-export type SourceConfigCloneTypeEnum = "CLONE_TYPE_UNSPECIFIED" | "FULL" | "METADATA";
+export type SourceConfigRefreshableModeEnum =
+  | "REFRESHABLE_MODE_UNSPECIFIED"
+  | "AUTOMATIC"
+  | "MANUAL";
 /** The source configuration for the standby Autonomous Database. */
 export interface SourceConfig {
-  /** Optional. The refresh mode of the clone. */
-  refreshableMode?: SourceConfigRefreshableModeEnum | (string & {}) | undefined;
-  /** Optional. The source type of the Autonomous Database. */
-  sourceType?: SourceConfigSourceTypeEnum | (string & {}) | undefined;
-  /** Optional. The frequency in seconds a refreshable clone is refreshed after auto-refresh is enabled. */
-  autoRefreshFrequencySeconds?: number | undefined;
-  /** Optional. The clone type of the Autonomous Database. This field is only applicable in case of cloning */
-  cloneType?: SourceConfigCloneTypeEnum | (string & {}) | undefined;
   /** Optional. The timestamp specified for the point-in-time clone of the source Autonomous Database. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type and when use_latest_available_backup is false. */
   backupTime?: string | undefined;
-  /** Optional. The name of the Autonomous Database Backup resource with the format: projects/{project}/locations/{region}/autonomousDatabaseBackups/{autonomous_database_backup} Required when source_type is BACKUP_FROM_ID. */
-  autonomousDatabaseBackup?: string | undefined;
   /** Optional. The time, in seconds, the data of the automatic refreshable clone lags the primary database at the point of refresh. */
   autoRefreshPointLagSeconds?: number | undefined;
-  /** Optional. Clone from latest available backup timestamp. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type. */
-  useLatestAvailableBackup?: boolean | undefined;
+  /** Optional. The frequency in seconds a refreshable clone is refreshed after auto-refresh is enabled. */
+  autoRefreshFrequencySeconds?: number | undefined;
   /** Optional. This field specifies if the replication of automatic backups is enabled when creating a Data Guard. */
   automaticBackupsReplicationEnabled?: boolean | undefined;
+  /** Optional. The clone type of the Autonomous Database. This field is only applicable in case of cloning */
+  cloneType?: SourceConfigCloneTypeEnum | (string & {}) | undefined;
   /** Optional. The date and time that auto-refreshing will begin for an Autonomous Database refreshable clone. This value controls only the start time for the first refresh operation. */
   autoRefreshStartTime?: string | undefined;
+  /** Optional. Clone from latest available backup timestamp. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type. */
+  useLatestAvailableBackup?: boolean | undefined;
   /** Optional. The name of the primary Autonomous Database that is used to create a Peer Autonomous Database from a source. */
   autonomousDatabase?: string | undefined;
+  /** Optional. The name of the Autonomous Database Backup resource with the format: projects/{project}/locations/{region}/autonomousDatabaseBackups/{autonomous_database_backup} Required when source_type is BACKUP_FROM_ID. */
+  autonomousDatabaseBackup?: string | undefined;
+  /** Optional. The source type of the Autonomous Database. */
+  sourceType?: SourceConfigSourceTypeEnum | (string & {}) | undefined;
+  /** Optional. The refresh mode of the clone. */
+  refreshableMode?: SourceConfigRefreshableModeEnum | (string & {}) | undefined;
 }
 /** Details of the Autonomous Database resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/AutonomousDatabase/ */
 export interface AutonomousDatabase {
   /** Optional. The labels or tags associated with the Autonomous Database. */
   labels?: StringMap | undefined;
+  /** Optional. The properties of the Autonomous Database. */
+  properties?: AutonomousDatabaseProperties | undefined;
+  /** Optional. Input only. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
+  adminPasswordSecretVersion?: string | undefined;
+  /** Output only. List of supported GCP region to clone the Autonomous Database for disaster recovery. Format: `project/{project}/locations/{location}`. */
+  disasterRecoverySupportedLocations?: StringList | undefined;
+  /** Optional. Immutable. The name of the OdbSubnet associated with the Autonomous Database. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  odbSubnet?: string | undefined;
+  /** Identifier. The name of the Autonomous Database resource in the following format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} */
+  name?: string | undefined;
+  /** Optional. Immutable. The subnet CIDR range for the Autonomous Database. */
+  cidr?: string | undefined;
   /** Optional. Immutable. The display name for the Autonomous Database. The name does not have to be unique within your project. */
   displayName?: string | undefined;
   /** Optional. Input only. Immutable. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
   adminPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Output only. The ID of the subscription entitlement associated with the Autonomous Database. */
-  entitlementId?: string | undefined;
-  /** Output only. The date and time that the Autonomous Database was created. */
-  createTime?: string | undefined;
   /** Optional. Immutable. The name of the VPC network used by the Autonomous Database in the following format: projects/{project}/global/networks/{network} */
   network?: string | undefined;
-  /** Optional. The properties of the Autonomous Database. */
-  properties?: AutonomousDatabaseProperties | undefined;
-  /** Output only. List of supported GCP region to clone the Autonomous Database for disaster recovery. Format: `project/{project}/locations/{location}`. */
-  disasterRecoverySupportedLocations?: StringList | undefined;
-  /** Output only. The peer Autonomous Database names of the given Autonomous Database. */
-  peerAutonomousDatabases?: StringList | undefined;
+  /** Output only. The date and time that the Autonomous Database was created. */
+  createTime?: string | undefined;
   /** Optional. Immutable. The name of the Autonomous Database. The database name must be unique in the project. The name must begin with a letter and can contain a maximum of 30 alphanumeric characters. */
   database?: string | undefined;
   /** Optional. Immutable. The name of the OdbNetwork associated with the Autonomous Database. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
   odbNetwork?: string | undefined;
-  /** Optional. Immutable. The subnet CIDR range for the Autonomous Database. */
-  cidr?: string | undefined;
-  /** Optional. Input only. Immutable. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
-  adminPasswordSecretVersion?: string | undefined;
-  /** Identifier. The name of the Autonomous Database resource in the following format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} */
-  name?: string | undefined;
-  /** Optional. Immutable. The name of the OdbSubnet associated with the Autonomous Database. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  odbSubnet?: string | undefined;
+  /** Output only. The peer Autonomous Database names of the given Autonomous Database. */
+  peerAutonomousDatabases?: StringList | undefined;
+  /** Output only. The ID of the subscription entitlement associated with the Autonomous Database. */
+  entitlementId?: string | undefined;
   /** Optional. Immutable. The source Autonomous Database configuration for the standby Autonomous Database. The source Autonomous Database is configured while creating the Peer Autonomous Database and can't be updated after creation. */
   sourceConfig?: SourceConfig | undefined;
 }
 export interface CreateProjectsLocationsAutonomousDatabasesRequest extends AutonomousDatabase {
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The ID of the Autonomous Database to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
-  autonomousDatabaseId?: string | undefined;
   /** Required. The name of the parent in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Required. The ID of the Autonomous Database to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
+  autonomousDatabaseId?: string | undefined;
 }
-export type CloudExadataInfrastructurePropertiesComputeModelEnum =
-  | "COMPUTE_MODEL_UNSPECIFIED"
-  | "COMPUTE_MODEL_ECPU"
-  | "COMPUTE_MODEL_OCPU";
 export type CloudExadataInfrastructurePropertiesStateEnum =
   | "STATE_UNSPECIFIED"
   | "PROVISIONING"
@@ -673,20 +669,19 @@ export type CloudExadataInfrastructurePropertiesStateEnum =
   | "MAINTENANCE_IN_PROGRESS";
 /** Details of the Exascale configuration for the Exadata Infrastructure. */
 export interface ExascaleConfig {
+  /** Output only. Total storage size needed for Exascale in GBs. */
+  totalStorageSizeGb?: number | undefined;
   /** Output only. Available storage size for Exascale in GBs. */
   availableStorageSizeGb?: number | undefined;
   /** Output only. Available storage size for VM storage on Exascale in GBs. */
   availableVmStorageSizeGb?: number | undefined;
   /** Output only. Storage size needed for VM storage on Exascale in GBs. */
   totalVmStorageSizeGb?: number | undefined;
-  /** Output only. Total storage size needed for Exascale in GBs. */
-  totalStorageSizeGb?: number | undefined;
 }
-export type IntegerList = Array<number>;
-export type MaintenanceWindowPreferenceEnum =
-  | "MAINTENANCE_WINDOW_PREFERENCE_UNSPECIFIED"
-  | "CUSTOM_PREFERENCE"
-  | "NO_PREFERENCE";
+export type CloudExadataInfrastructurePropertiesComputeModelEnum =
+  | "COMPUTE_MODEL_UNSPECIFIED"
+  | "COMPUTE_MODEL_ECPU"
+  | "COMPUTE_MODEL_OCPU";
 export type MaintenanceWindowMonthsItemEnum =
   | "MONTH_UNSPECIFIED"
   | "JANUARY"
@@ -704,6 +699,15 @@ export type MaintenanceWindowMonthsItemEnum =
 export type MaintenanceWindowMonthsItemEnumList = Array<
   MaintenanceWindowMonthsItemEnum | (string & {})
 >;
+export type MaintenanceWindowPatchingModeEnum =
+  | "PATCHING_MODE_UNSPECIFIED"
+  | "ROLLING"
+  | "NON_ROLLING";
+export type IntegerList = Array<number>;
+export type MaintenanceWindowPreferenceEnum =
+  | "MAINTENANCE_WINDOW_PREFERENCE_UNSPECIFIED"
+  | "CUSTOM_PREFERENCE"
+  | "NO_PREFERENCE";
 export type MaintenanceWindowDaysOfWeekItemEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -716,250 +720,116 @@ export type MaintenanceWindowDaysOfWeekItemEnum =
 export type MaintenanceWindowDaysOfWeekItemEnumList = Array<
   MaintenanceWindowDaysOfWeekItemEnum | (string & {})
 >;
-export type MaintenanceWindowPatchingModeEnum =
-  | "PATCHING_MODE_UNSPECIFIED"
-  | "ROLLING"
-  | "NON_ROLLING";
 /** Maintenance window as defined by Oracle. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/MaintenanceWindow */
 export interface MaintenanceWindow {
-  /** Optional. Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. */
-  weeksOfMonth?: IntegerList | undefined;
-  /** Optional. The maintenance window scheduling preference. */
-  preference?: MaintenanceWindowPreferenceEnum | (string & {}) | undefined;
   /** Optional. Determines the amount of time the system will wait before the start of each database server patching operation. Custom action timeout is in minutes and valid value is between 15 to 120 (inclusive). */
   customActionTimeoutMins?: number | undefined;
-  /** Optional. If true, enables the configuration of a custom action timeout (waiting period) between database server patching operations. */
-  isCustomActionTimeoutEnabled?: boolean | undefined;
-  /** Optional. The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are: 0 - represents time slot 0:00 - 3:59 UTC 4 - represents time slot 4:00 - 7:59 UTC 8 - represents time slot 8:00 - 11:59 UTC 12 - represents time slot 12:00 - 15:59 UTC 16 - represents time slot 16:00 - 19:59 UTC 20 - represents time slot 20:00 - 23:59 UTC */
-  hoursOfDay?: IntegerList | undefined;
   /** Optional. Months during the year when maintenance should be performed. */
   months?: MaintenanceWindowMonthsItemEnumList | undefined;
-  /** Optional. Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4. */
-  leadTimeWeek?: number | undefined;
-  /** Optional. Days during the week when maintenance should be performed. */
-  daysOfWeek?: MaintenanceWindowDaysOfWeekItemEnumList | undefined;
   /** Optional. Cloud CloudExadataInfrastructure node patching method, either "ROLLING" or "NONROLLING". Default value is ROLLING. */
   patchingMode?: MaintenanceWindowPatchingModeEnum | (string & {}) | undefined;
+  /** Optional. If true, enables the configuration of a custom action timeout (waiting period) between database server patching operations. */
+  isCustomActionTimeoutEnabled?: boolean | undefined;
+  /** Optional. Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. */
+  weeksOfMonth?: IntegerList | undefined;
+  /** Optional. Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4. */
+  leadTimeWeek?: number | undefined;
+  /** Optional. The maintenance window scheduling preference. */
+  preference?: MaintenanceWindowPreferenceEnum | (string & {}) | undefined;
+  /** Optional. The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are: 0 - represents time slot 0:00 - 3:59 UTC 4 - represents time slot 4:00 - 7:59 UTC 8 - represents time slot 8:00 - 11:59 UTC 12 - represents time slot 12:00 - 15:59 UTC 16 - represents time slot 16:00 - 19:59 UTC 20 - represents time slot 20:00 - 23:59 UTC */
+  hoursOfDay?: IntegerList | undefined;
+  /** Optional. Days during the week when maintenance should be performed. */
+  daysOfWeek?: MaintenanceWindowDaysOfWeekItemEnumList | undefined;
 }
 /** Various properties of Exadata Infrastructure. */
 export interface CloudExadataInfrastructureProperties {
-  /** Output only. OCID of created infra. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
-  ocid?: string | undefined;
-  /** Output only. The requested number of additional storage servers for the Exadata Infrastructure. */
-  additionalStorageCount?: number | undefined;
-  /** Required. The shape of the Exadata Infrastructure. The shape determines the amount of CPU, storage, and memory resources allocated to the instance. */
-  shape?: string | undefined;
-  /** Optional. The total storage allocated to the Exadata Infrastructure resource, in gigabytes (GB). */
-  totalStorageSizeGb?: number | undefined;
-  /** Output only. The requested number of additional storage servers activated for the Exadata Infrastructure. */
-  activatedStorageCount?: number | undefined;
-  /** Output only. The total available DATA disk group size. */
-  maxDataStorageTb?: number | undefined;
-  /** Output only. The time when the next security maintenance run will occur. */
-  nextSecurityMaintenanceRunTime?: string | undefined;
-  /** Output only. The number of enabled CPU cores. */
-  cpuCount?: number | undefined;
   /** Output only. The total number of CPU cores available. */
   maxCpuCount?: number | undefined;
-  /** Output only. The compute model of the Exadata Infrastructure. */
-  computeModel?: CloudExadataInfrastructurePropertiesComputeModelEnum | (string & {}) | undefined;
-  /** Output only. The software version of the storage servers (cells) in the Exadata Infrastructure. */
-  storageServerVersion?: string | undefined;
-  /** Output only. The monthly software version of the database servers (dom0) in the Exadata Infrastructure. Example: 20.1.15 */
-  monthlyDbServerVersion?: string | undefined;
-  /** Optional. The number of compute servers for the Exadata Infrastructure. */
-  computeCount?: number | undefined;
-  /** Output only. The memory allocated in GBs. */
-  memorySizeGb?: number | undefined;
-  /** Output only. The software version of the database servers (dom0) in the Exadata Infrastructure. */
-  dbServerVersion?: string | undefined;
-  /** Optional. The storage server type of the Exadata Infrastructure. */
-  storageServerType?: string | undefined;
-  /** Output only. The current lifecycle state of the Exadata Infrastructure. */
-  state?: CloudExadataInfrastructurePropertiesStateEnum | (string & {}) | undefined;
-  /** Optional. The number of Cloud Exadata storage servers for the Exadata Infrastructure. */
-  storageCount?: number | undefined;
-  /** Optional. The database server type of the Exadata Infrastructure. */
-  databaseServerType?: string | undefined;
-  /** Output only. The Exascale configuration for the Exadata Infrastructure. */
-  exascaleConfig?: ExascaleConfig | undefined;
-  /** Output only. The OCID of the next maintenance run. */
-  nextMaintenanceRunId?: string | undefined;
-  /** Optional. Maintenance window for repair. */
-  maintenanceWindow?: MaintenanceWindow | undefined;
-  /** Output only. The monthly software version of the storage servers (cells) in the Exadata Infrastructure. Example: 20.1.15 */
-  monthlyStorageServerVersion?: string | undefined;
+  /** Output only. The number of enabled CPU cores. */
+  cpuCount?: number | undefined;
+  /** Output only. The requested number of additional storage servers activated for the Exadata Infrastructure. */
+  activatedStorageCount?: number | undefined;
   /** Output only. Deep link to the OCI console to view this resource. */
   ociUrl?: string | undefined;
-  /** Output only. The total memory available in GBs. */
-  maxMemoryGb?: number | undefined;
-  /** Optional. The list of customer contacts. */
-  customerContacts?: CustomerContactList | undefined;
-  /** Output only. Size, in terabytes, of the DATA disk group. */
-  dataStorageSizeTb?: number | undefined;
-  /** Output only. The total local node storage available in GBs. */
-  maxDbNodeStorageSizeGb?: number | undefined;
-  /** Output only. The available storage can be allocated to the Exadata Infrastructure resource, in gigabytes (GB). */
-  availableStorageSizeGb?: number | undefined;
+  /** Output only. The memory allocated in GBs. */
+  memorySizeGb?: number | undefined;
+  /** Output only. The time when the next security maintenance run will occur. */
+  nextSecurityMaintenanceRunTime?: string | undefined;
+  /** Output only. The current lifecycle state of the Exadata Infrastructure. */
+  state?: CloudExadataInfrastructurePropertiesStateEnum | (string & {}) | undefined;
   /** Output only. The time when the next maintenance run will occur. */
   nextMaintenanceRunTime?: string | undefined;
+  /** Optional. The storage server type of the Exadata Infrastructure. */
+  storageServerType?: string | undefined;
+  /** Optional. The number of compute servers for the Exadata Infrastructure. */
+  computeCount?: number | undefined;
+  /** Output only. The Exascale configuration for the Exadata Infrastructure. */
+  exascaleConfig?: ExascaleConfig | undefined;
+  /** Output only. The compute model of the Exadata Infrastructure. */
+  computeModel?: CloudExadataInfrastructurePropertiesComputeModelEnum | (string & {}) | undefined;
+  /** Output only. The total memory available in GBs. */
+  maxMemoryGb?: number | undefined;
+  /** Output only. OCID of created infra. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
+  ocid?: string | undefined;
+  /** Optional. Maintenance window for repair. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Output only. The available storage can be allocated to the Exadata Infrastructure resource, in gigabytes (GB). */
+  availableStorageSizeGb?: number | undefined;
+  /** Optional. The database server type of the Exadata Infrastructure. */
+  databaseServerType?: string | undefined;
+  /** Optional. The list of customer contacts. */
+  customerContacts?: CustomerContactList | undefined;
+  /** Optional. The total storage allocated to the Exadata Infrastructure resource, in gigabytes (GB). */
+  totalStorageSizeGb?: number | undefined;
+  /** Output only. Size, in terabytes, of the DATA disk group. */
+  dataStorageSizeTb?: number | undefined;
+  /** Output only. The software version of the storage servers (cells) in the Exadata Infrastructure. */
+  storageServerVersion?: string | undefined;
+  /** Output only. The requested number of additional storage servers for the Exadata Infrastructure. */
+  additionalStorageCount?: number | undefined;
+  /** Output only. The total available DATA disk group size. */
+  maxDataStorageTb?: number | undefined;
+  /** Output only. The monthly software version of the storage servers (cells) in the Exadata Infrastructure. Example: 20.1.15 */
+  monthlyStorageServerVersion?: string | undefined;
+  /** Required. The shape of the Exadata Infrastructure. The shape determines the amount of CPU, storage, and memory resources allocated to the instance. */
+  shape?: string | undefined;
+  /** Output only. The OCID of the next maintenance run. */
+  nextMaintenanceRunId?: string | undefined;
+  /** Optional. The number of Cloud Exadata storage servers for the Exadata Infrastructure. */
+  storageCount?: number | undefined;
+  /** Output only. The software version of the database servers (dom0) in the Exadata Infrastructure. */
+  dbServerVersion?: string | undefined;
+  /** Output only. The monthly software version of the database servers (dom0) in the Exadata Infrastructure. Example: 20.1.15 */
+  monthlyDbServerVersion?: string | undefined;
+  /** Output only. The total local node storage available in GBs. */
+  maxDbNodeStorageSizeGb?: number | undefined;
   /** Output only. The local node storage allocated in GBs. */
   dbNodeStorageSizeGb?: number | undefined;
 }
 /** Represents CloudExadataInfrastructure resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/CloudExadataInfrastructure/ */
 export interface CloudExadataInfrastructure {
-  /** Optional. Immutable. Various properties of the infra. */
-  properties?: CloudExadataInfrastructureProperties | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where Oracle Exadata Infrastructure is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
   /** Identifier. The name of the Exadata Infrastructure resource with the format: projects/{project}/locations/{region}/cloudExadataInfrastructures/{cloud_exadata_infrastructure} */
   name?: string | undefined;
   /** Optional. Labels or tags associated with the resource. */
   labels?: StringMap | undefined;
-  /** Optional. Immutable. User friendly name for this resource. */
-  displayName?: string | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where Oracle Exadata Infrastructure is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
   /** Output only. The date and time that the Exadata Infrastructure was created. */
   createTime?: string | undefined;
   /** Output only. Entitlement ID of the private offer against which this infrastructure resource is provisioned. */
   entitlementId?: string | undefined;
+  /** Optional. Immutable. Various properties of the infra. */
+  properties?: CloudExadataInfrastructureProperties | undefined;
+  /** Optional. Immutable. User friendly name for this resource. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsCloudExadataInfrastructuresRequest extends CloudExadataInfrastructure {
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The parent value for CloudExadataInfrastructure in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Required. The ID of the Exadata Infrastructure to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   cloudExadataInfrastructureId?: string | undefined;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
-export type CloudVmClusterPropertiesStorageManagementTypeEnum =
-  | "STORAGE_MANAGEMENT_TYPE_UNSPECIFIED"
-  | "ASM"
-  | "EXASCALE";
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface TimeZone {
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
-}
-export type CloudVmClusterPropertiesLicenseTypeEnum =
-  | "LICENSE_TYPE_UNSPECIFIED"
-  | "LICENSE_INCLUDED"
-  | "BRING_YOUR_OWN_LICENSE";
-export type CloudVmClusterPropertiesComputeModelEnum =
-  | "COMPUTE_MODEL_UNSPECIFIED"
-  | "COMPUTE_MODEL_ECPU"
-  | "COMPUTE_MODEL_OCPU";
-/** Data collection options for diagnostics. */
-export interface DataCollectionOptions {
-  /** Optional. Indicates whether incident logs and trace collection are enabled for the VM cluster */
-  incidentLogsEnabled?: boolean | undefined;
-  /** Optional. Indicates whether diagnostic collection is enabled for the VM cluster */
-  diagnosticsEventsEnabled?: boolean | undefined;
-  /** Optional. Indicates whether health monitoring is enabled for the VM cluster */
-  healthMonitoringEnabled?: boolean | undefined;
-}
-export type CloudVmClusterPropertiesStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "UPDATING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "FAILED"
-  | "MAINTENANCE_IN_PROGRESS";
-export type CloudVmClusterPropertiesVmFileSystemStorageTypeEnum =
-  | "VM_FILE_SYSTEM_STORAGE_TYPE_UNSPECIFIED"
-  | "VM_FILE_SYSTEM_STORAGE_TYPE_LOCAL"
-  | "VM_FILE_SYSTEM_STORAGE_TYPE_EXASCALE";
-export type CloudVmClusterPropertiesVmBackupStorageTypeEnum =
-  | "VM_BACKUP_STORAGE_TYPE_UNSPECIFIED"
-  | "VM_BACKUP_STORAGE_TYPE_LOCAL"
-  | "VM_BACKUP_STORAGE_TYPE_EXASCALE";
-export type CloudVmClusterPropertiesDiskRedundancyEnum =
-  | "DISK_REDUNDANCY_UNSPECIFIED"
-  | "HIGH"
-  | "NORMAL";
-/** Various properties and settings associated with Exadata VM cluster. */
-export interface CloudVmClusterProperties {
-  /** Output only. OCIDs of scan IPs. */
-  scanIpIds?: StringList | undefined;
-  /** Output only. The storage management type of the VM Cluster. */
-  storageManagementType?:
-    | CloudVmClusterPropertiesStorageManagementTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Time zone of VM Cluster to set. Defaults to UTC if not specified. */
-  timeZone?: TimeZone | undefined;
-  /** Required. License type of VM Cluster. */
-  licenseType?: CloudVmClusterPropertiesLicenseTypeEnum | (string & {}) | undefined;
-  /** Output only. Parent DNS domain where SCAN DNS and hosts names are qualified. ex: ocispdelegated.ocisp10jvnet.oraclevcn.com */
-  domain?: string | undefined;
-  /** Output only. The compute model of the VM Cluster. */
-  computeModel?: CloudVmClusterPropertiesComputeModelEnum | (string & {}) | undefined;
-  /** Optional. SCAN listener port - TLS */
-  scanListenerPortTcpSsl?: number | undefined;
-  /** Output only. Compartment ID of cluster. */
-  compartmentId?: string | undefined;
-  /** Optional. OCID of database servers. */
-  dbServerOcids?: StringList | undefined;
-  /** Optional. Grid Infrastructure Version. */
-  giVersion?: string | undefined;
-  /** Optional. Data collection options for diagnostics. */
-  diagnosticsDataCollectionOptions?: DataCollectionOptions | undefined;
-  /** Optional. Memory allocated in GBs. */
-  memorySizeGb?: number | undefined;
-  /** Output only. DNS listener IP. */
-  dnsListenerIp?: string | undefined;
-  /** Optional. Use local backup. */
-  localBackupEnabled?: boolean | undefined;
-  /** Optional. Operating system version of the image. */
-  systemVersion?: string | undefined;
-  /** Optional. SCAN listener port - TCP */
-  scanListenerPortTcp?: number | undefined;
-  /** Optional. Prefix for VM cluster host names. */
-  hostnamePrefix?: string | undefined;
-  /** Optional. Number of database servers. */
-  nodeCount?: number | undefined;
-  /** Output only. The storage allocation for the disk group, in gigabytes (GB). */
-  storageSizeGb?: number | undefined;
-  /** Optional. SSH public keys to be stored with cluster. */
-  sshPublicKeys?: StringList | undefined;
-  /** Output only. State of the cluster. */
-  state?: CloudVmClusterPropertiesStateEnum | (string & {}) | undefined;
-  /** Optional. Local storage per VM. */
-  dbNodeStorageSizeGb?: number | undefined;
-  /** Optional. OCI Cluster name. */
-  clusterName?: string | undefined;
-  /** Optional. OCPU count per VM. Minimum is 0.1. */
-  ocpuCount?: number | undefined;
-  /** Optional. Specifies whether VM file system storage / VM images are stored on local DB server storage or Exascale storage. */
-  vmFileSystemStorageType?:
-    | CloudVmClusterPropertiesVmFileSystemStorageTypeEnum
-    | (string & {})
-    | undefined;
-  /** Output only. host name without domain. format: "-" with some suffix. ex: sp2-yi0xq where "sp2" is the hostname_prefix. */
-  hostname?: string | undefined;
-  /** Optional. Specifies whether VM backups are stored on local DB server storage or Exascale storage. */
-  vmBackupStorageType?: CloudVmClusterPropertiesVmBackupStorageTypeEnum | (string & {}) | undefined;
-  /** Output only. Shape of VM Cluster. */
-  shape?: string | undefined;
-  /** Optional. Use exadata sparse snapshots. */
-  sparseDiskgroupEnabled?: boolean | undefined;
-  /** Optional. The data disk group size to be allocated in TBs. */
-  dataStorageSizeTb?: number | undefined;
-  /** Optional. The type of redundancy. */
-  diskRedundancy?: CloudVmClusterPropertiesDiskRedundancyEnum | (string & {}) | undefined;
-  /** Required. Number of enabled CPU cores. */
-  cpuCoreCount?: number | undefined;
-  /** Output only. OCID of scan DNS record. */
-  scanDnsRecordId?: string | undefined;
-  /** Output only. Deep link to the OCI console to view this resource. */
-  ociUrl?: string | undefined;
-  /** Output only. SCAN DNS name. ex: sp2-yi0xq-scan.ocispdelegated.ocisp10jvnet.oraclevcn.com */
-  scanDns?: string | undefined;
-  /** Output only. Oracle Cloud Infrastructure ID of VM Cluster. */
-  ocid?: string | undefined;
 }
 export type IdentityConnectorConnectionStateEnum =
   | "CONNECTION_STATE_UNSPECIFIED"
@@ -969,61 +839,191 @@ export type IdentityConnectorConnectionStateEnum =
   | "UNKNOWN";
 /** The identity connector details which will allow OCI to securely access the resources in the customer project. */
 export interface IdentityConnector {
+  /** Output only. The unique partner identifier for the Identity Connector, used to establish secure cross-cloud access between Google Cloud and OCI. This corresponds directly to the ID of the OracleDbGcpIdentityConnector resource in Oracle Cloud Infrastructure (OCI). */
+  identityConnectorId?: string | undefined;
   /** Output only. The resource name of the Workload Identity Pool configured for identity federation with OCI. This exact pool name can be used to configure VPC Service Controls (VPC-SC) egress rules. Format: `projects/{project}/locations/global/workloadIdentityPools/{workload_identity_pool}` */
   workloadIdentityPool?: string | undefined;
+  /** Output only. A google managed service account on which customers can grant roles to access resources in the customer project. Example: `p176944527254-55-75119d87fd8f@gcp-sa-oci.iam.gserviceaccount.com` */
+  serviceAgentEmail?: string | undefined;
   /** Output only. Additional information about the current lifecycle state. */
   lifecycleStateDetails?: string | undefined;
   /** Output only. The connection state of the identity connector. */
   connectionState?: IdentityConnectorConnectionStateEnum | (string & {}) | undefined;
-  /** Output only. A google managed service account on which customers can grant roles to access resources in the customer project. Example: `p176944527254-55-75119d87fd8f@gcp-sa-oci.iam.gserviceaccount.com` */
-  serviceAgentEmail?: string | undefined;
-  /** Output only. The unique partner identifier for the Identity Connector, used to establish secure cross-cloud access between Google Cloud and OCI. This corresponds directly to the ID of the OracleDbGcpIdentityConnector resource in Oracle Cloud Infrastructure (OCI). */
-  identityConnectorId?: string | undefined;
+}
+export type CloudVmClusterPropertiesLicenseTypeEnum =
+  | "LICENSE_TYPE_UNSPECIFIED"
+  | "LICENSE_INCLUDED"
+  | "BRING_YOUR_OWN_LICENSE";
+export type CloudVmClusterPropertiesVmFileSystemStorageTypeEnum =
+  | "VM_FILE_SYSTEM_STORAGE_TYPE_UNSPECIFIED"
+  | "VM_FILE_SYSTEM_STORAGE_TYPE_LOCAL"
+  | "VM_FILE_SYSTEM_STORAGE_TYPE_EXASCALE";
+export type CloudVmClusterPropertiesStorageManagementTypeEnum =
+  | "STORAGE_MANAGEMENT_TYPE_UNSPECIFIED"
+  | "ASM"
+  | "EXASCALE";
+/** Data collection options for diagnostics. */
+export interface DataCollectionOptions {
+  /** Optional. Indicates whether health monitoring is enabled for the VM cluster */
+  healthMonitoringEnabled?: boolean | undefined;
+  /** Optional. Indicates whether diagnostic collection is enabled for the VM cluster */
+  diagnosticsEventsEnabled?: boolean | undefined;
+  /** Optional. Indicates whether incident logs and trace collection are enabled for the VM cluster */
+  incidentLogsEnabled?: boolean | undefined;
+}
+export type CloudVmClusterPropertiesVmBackupStorageTypeEnum =
+  | "VM_BACKUP_STORAGE_TYPE_UNSPECIFIED"
+  | "VM_BACKUP_STORAGE_TYPE_LOCAL"
+  | "VM_BACKUP_STORAGE_TYPE_EXASCALE";
+export type CloudVmClusterPropertiesStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "UPDATING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "FAILED"
+  | "MAINTENANCE_IN_PROGRESS";
+export type CloudVmClusterPropertiesDiskRedundancyEnum =
+  | "DISK_REDUNDANCY_UNSPECIFIED"
+  | "HIGH"
+  | "NORMAL";
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface TimeZone {
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+}
+export type CloudVmClusterPropertiesComputeModelEnum =
+  | "COMPUTE_MODEL_UNSPECIFIED"
+  | "COMPUTE_MODEL_ECPU"
+  | "COMPUTE_MODEL_OCPU";
+/** Various properties and settings associated with Exadata VM cluster. */
+export interface CloudVmClusterProperties {
+  /** Required. Number of enabled CPU cores. */
+  cpuCoreCount?: number | undefined;
+  /** Required. License type of VM Cluster. */
+  licenseType?: CloudVmClusterPropertiesLicenseTypeEnum | (string & {}) | undefined;
+  /** Optional. Specifies whether VM file system storage / VM images are stored on local DB server storage or Exascale storage. */
+  vmFileSystemStorageType?:
+    | CloudVmClusterPropertiesVmFileSystemStorageTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Number of database servers. */
+  nodeCount?: number | undefined;
+  /** Output only. Deep link to the OCI console to view this resource. */
+  ociUrl?: string | undefined;
+  /** Optional. Operating system version of the image. */
+  systemVersion?: string | undefined;
+  /** Output only. DNS listener IP. */
+  dnsListenerIp?: string | undefined;
+  /** Output only. The storage management type of the VM Cluster. */
+  storageManagementType?:
+    | CloudVmClusterPropertiesStorageManagementTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Data collection options for diagnostics. */
+  diagnosticsDataCollectionOptions?: DataCollectionOptions | undefined;
+  /** Output only. OCID of scan DNS record. */
+  scanDnsRecordId?: string | undefined;
+  /** Output only. Oracle Cloud Infrastructure ID of VM Cluster. */
+  ocid?: string | undefined;
+  /** Optional. Prefix for VM cluster host names. */
+  hostnamePrefix?: string | undefined;
+  /** Optional. SSH public keys to be stored with cluster. */
+  sshPublicKeys?: StringList | undefined;
+  /** Output only. OCIDs of scan IPs. */
+  scanIpIds?: StringList | undefined;
+  /** Optional. OCI Cluster name. */
+  clusterName?: string | undefined;
+  /** Optional. Specifies whether VM backups are stored on local DB server storage or Exascale storage. */
+  vmBackupStorageType?: CloudVmClusterPropertiesVmBackupStorageTypeEnum | (string & {}) | undefined;
+  /** Optional. SCAN listener port - TLS */
+  scanListenerPortTcpSsl?: number | undefined;
+  /** Output only. Shape of VM Cluster. */
+  shape?: string | undefined;
+  /** Optional. OCID of database servers. */
+  dbServerOcids?: StringList | undefined;
+  /** Output only. Parent DNS domain where SCAN DNS and hosts names are qualified. ex: ocispdelegated.ocisp10jvnet.oraclevcn.com */
+  domain?: string | undefined;
+  /** Output only. State of the cluster. */
+  state?: CloudVmClusterPropertiesStateEnum | (string & {}) | undefined;
+  /** Optional. Use exadata sparse snapshots. */
+  sparseDiskgroupEnabled?: boolean | undefined;
+  /** Optional. SCAN listener port - TCP */
+  scanListenerPortTcp?: number | undefined;
+  /** Optional. Local storage per VM. */
+  dbNodeStorageSizeGb?: number | undefined;
+  /** Optional. Memory allocated in GBs. */
+  memorySizeGb?: number | undefined;
+  /** Output only. SCAN DNS name. ex: sp2-yi0xq-scan.ocispdelegated.ocisp10jvnet.oraclevcn.com */
+  scanDns?: string | undefined;
+  /** Output only. host name without domain. format: "-" with some suffix. ex: sp2-yi0xq where "sp2" is the hostname_prefix. */
+  hostname?: string | undefined;
+  /** Optional. The type of redundancy. */
+  diskRedundancy?: CloudVmClusterPropertiesDiskRedundancyEnum | (string & {}) | undefined;
+  /** Optional. Time zone of VM Cluster to set. Defaults to UTC if not specified. */
+  timeZone?: TimeZone | undefined;
+  /** Optional. OCPU count per VM. Minimum is 0.1. */
+  ocpuCount?: number | undefined;
+  /** Optional. The data disk group size to be allocated in TBs. */
+  dataStorageSizeTb?: number | undefined;
+  /** Output only. Compartment ID of cluster. */
+  compartmentId?: string | undefined;
+  /** Optional. Use local backup. */
+  localBackupEnabled?: boolean | undefined;
+  /** Output only. The storage allocation for the disk group, in gigabytes (GB). */
+  storageSizeGb?: number | undefined;
+  /** Optional. Grid Infrastructure Version. */
+  giVersion?: string | undefined;
+  /** Output only. The compute model of the VM Cluster. */
+  computeModel?: CloudVmClusterPropertiesComputeModelEnum | (string & {}) | undefined;
 }
 /** Details of the Cloud VM Cluster resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/CloudVmCluster/ */
 export interface CloudVmCluster {
-  /** Optional. Immutable. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
-  exascaleDbStorageVault?: string | undefined;
-  /** Output only. The GCP Oracle zone where Oracle CloudVmCluster is hosted. This will be the same as the gcp_oracle_zone of the CloudExadataInfrastructure. Example: us-east4-b-r2. */
-  gcpOracleZone?: string | undefined;
-  /** Optional. Immutable. User friendly name for this resource. */
-  displayName?: string | undefined;
   /** Optional. Immutable. The name of the backup OdbSubnet associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
   backupOdbSubnet?: string | undefined;
-  /** Optional. Immutable. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  odbSubnet?: string | undefined;
-  /** Optional. Immutable. The name of the OdbDnsZone for using custom domain name for the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone} */
-  odbDnsZone?: string | undefined;
-  /** Optional. Immutable. The name of the OdbNetwork associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet. */
-  odbNetwork?: string | undefined;
-  /** Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK. */
-  identityConnectorDisabled?: boolean | undefined;
-  /** Required. Immutable. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure} */
-  exadataInfrastructure?: string | undefined;
   /** Optional. Labels or tags associated with the VM Cluster. */
   labels?: StringMap | undefined;
-  /** Optional. Immutable. Various properties of the VM Cluster. */
-  properties?: CloudVmClusterProperties | undefined;
-  /** Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. */
-  identityConnector?: IdentityConnector | undefined;
   /** Optional. Immutable. Network settings. CIDR to use for cluster IP allocation. */
   cidr?: string | undefined;
   /** Output only. The date and time that the VM cluster was created. */
   createTime?: string | undefined;
   /** Identifier. The name of the VM Cluster resource with the format: projects/{project}/locations/{region}/cloudVmClusters/{cloud_vm_cluster} */
   name?: string | undefined;
+  /** Optional. Immutable. The name of the OdbNetwork associated with the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the odb_subnet and backup_odb_subnet. */
+  odbNetwork?: string | undefined;
+  /** Optional. Immutable. User friendly name for this resource. */
+  displayName?: string | undefined;
+  /** Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. */
+  identityConnector?: IdentityConnector | undefined;
+  /** Required. Immutable. The name of the Exadata Infrastructure resource on which VM cluster resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure} */
+  exadataInfrastructure?: string | undefined;
   /** Optional. Immutable. The name of the VPC network. Format: projects/{project}/global/networks/{network} */
   network?: string | undefined;
   /** Optional. Immutable. CIDR range of the backup subnet. */
   backupSubnetCidr?: string | undefined;
+  /** Optional. Immutable. The name of the OdbSubnet associated with the VM Cluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  odbSubnet?: string | undefined;
+  /** Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK. */
+  identityConnectorDisabled?: boolean | undefined;
+  /** Optional. Immutable. The name of ExascaleDbStorageVault associated with the VM Cluster. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
+  exascaleDbStorageVault?: string | undefined;
+  /** Output only. The GCP Oracle zone where Oracle CloudVmCluster is hosted. This will be the same as the gcp_oracle_zone of the CloudExadataInfrastructure. Example: us-east4-b-r2. */
+  gcpOracleZone?: string | undefined;
+  /** Optional. Immutable. The name of the OdbDnsZone for using custom domain name for the VM Cluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone} */
+  odbDnsZone?: string | undefined;
+  /** Optional. Immutable. Various properties of the VM Cluster. */
+  properties?: CloudVmClusterProperties | undefined;
 }
 export interface CreateProjectsLocationsCloudVmClustersRequest extends CloudVmCluster {
+  /** Required. The name of the parent in the following format: projects/{project}/locations/{location}. */
+  parent: string;
   /** Required. The ID of the VM Cluster to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   cloudVmClusterId?: string | undefined;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The name of the parent in the following format: projects/{project}/locations/{location}. */
-  parent: string;
 }
 export type DatabaseConnectionStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1033,68 +1033,43 @@ export type DatabaseConnectionStateEnum =
   | "DELETING";
 /** Represents DatabaseConnection resource. */
 export interface DatabaseConnection {
-  /** Optional. Immutable. For Oracle Database@Google cloud resources. Format: projects/{project}/locations/{location}/odbNetworks/{odbNetwork} */
-  odbNetwork?: string | undefined;
-  /** Output only. The update time of the resource. */
-  updateTime?: string | undefined;
   /** Optional. Immutable. The default database username to use for connections. */
   username?: string | undefined;
+  /** Output only. The current state of the connection. */
+  state?: DatabaseConnectionStateEnum | (string & {}) | undefined;
+  /** Optional. The resource name of the GCP Secret Manager secret version containing the password for the specified username. Format: projects/{project}/secrets/{secret_id}/versions/{version_id} The service's Per-Product Per-Project Service Account (P4SA) must have the 'secretmanager.secretAccessor' permission on this secret. */
+  passwordSecretVersion?: string | undefined;
+  /** Output only. The update time of the resource. */
+  updateTime?: string | undefined;
+  /** Output only. Additional information about the current state of the connection. */
+  lifecycleDetails?: string | undefined;
+  /** Optional. Immutable. For Oracle Database@Google cloud resources. Format: projects/{project}/locations/{location}/odbNetworks/{odbNetwork} */
+  odbNetwork?: string | undefined;
   /** Output only. The create time of the resource. */
   createTime?: string | undefined;
   /** Identifier. The resource name of the DatabaseConnection. Format: projects/{project}/locations/{location}/databaseConnections/{database_connection} */
   name?: string | undefined;
-  /** Required. Immutable. Oracle Easy Connect or TNS connection string. Example: "your-db-host.example.com:1521/YOUR_SERVICE_NAME" */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
-  /** Output only. Additional information about the current state of the connection. */
-  lifecycleDetails?: string | undefined;
   /** Optional. Immutable. User-friendly display name for the connection. */
   displayName?: string | undefined;
+  /** Required. Immutable. Oracle Easy Connect or TNS connection string. Example: "your-db-host.example.com:1521/YOUR_SERVICE_NAME" */
+  connectionString?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Optional: The resource name of the GCP Secret Manager secret version containing base64 encoded content of the Oracle Wallet ZIP file required for mTLS/TLS connections. Format: projects/{project}/secrets/{secret_id}/versions/{version_id} The service's Per-Product Per-Project Service Account (P4SA) must have the 'secretmanager.secretAccessor' permission on this secret. */
   walletSecretVersion?: string | undefined;
   /** Optional. Optional: Labels as key-value pairs to organize the resource. */
   labels?: StringMap | undefined;
-  /** Optional. The resource name of the GCP Secret Manager secret version containing the password for the specified username. Format: projects/{project}/secrets/{secret_id}/versions/{version_id} The service's Per-Product Per-Project Service Account (P4SA) must have the 'secretmanager.secretAccessor' permission on this secret. */
-  passwordSecretVersion?: string | undefined;
-  /** Output only. The current state of the connection. */
-  state?: DatabaseConnectionStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsDatabaseConnectionsRequest extends DatabaseConnection {
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The ID of the DatabaseConnection to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
-  databaseConnectionId?: string | undefined;
   /** Required. The parent value for the DatabaseConnection in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Required. The ID of the DatabaseConnection to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
+  databaseConnectionId?: string | undefined;
 }
 export type DbSystemPropertiesLicenseModelEnum =
   | "LICENSE_MODEL_UNSPECIFIED"
   | "LICENSE_INCLUDED"
   | "BRING_YOUR_OWN_LICENSE";
-/** Data collection options for DbSystem. */
-export interface DataCollectionOptionsDbSystem {
-  /** Optional. Indicates whether to enable incident logs and trace collection. */
-  isIncidentLogsEnabled?: boolean | undefined;
-  /** Optional. Indicates whether to enable data collection for diagnostics. */
-  isDiagnosticsEventsEnabled?: boolean | undefined;
-}
-export type DbSystemPropertiesLifecycleStateEnum =
-  | "DB_SYSTEM_LIFECYCLE_STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "UPDATING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "FAILED"
-  | "MIGRATED"
-  | "MAINTENANCE_IN_PROGRESS"
-  | "NEEDS_ATTENTION"
-  | "UPGRADING";
-export type DbSystemPropertiesComputeModelEnum = "COMPUTE_MODEL_UNSPECIFIED" | "ECPU" | "OCPU";
-export type DbSystemPropertiesDatabaseEditionEnum =
-  | "DB_SYSTEM_DATABASE_EDITION_UNSPECIFIED"
-  | "STANDARD_EDITION"
-  | "ENTERPRISE_EDITION"
-  | "ENTERPRISE_EDITION_HIGH_PERFORMANCE";
 export type DatabaseOpsInsightsStatusEnum =
   | "OPERATIONS_INSIGHTS_STATUS_UNSPECIFIED"
   | "ENABLING"
@@ -1103,10 +1078,6 @@ export type DatabaseOpsInsightsStatusEnum =
   | "NOT_ENABLED"
   | "FAILED_ENABLING"
   | "FAILED_DISABLING";
-export type DatabaseManagementConfigManagementTypeEnum =
-  | "MANAGEMENT_TYPE_UNSPECIFIED"
-  | "BASIC"
-  | "ADVANCED";
 export type DatabaseManagementConfigManagementStateEnum =
   | "MANAGEMENT_STATE_UNSPECIFIED"
   | "ENABLING"
@@ -1117,39 +1088,17 @@ export type DatabaseManagementConfigManagementStateEnum =
   | "FAILED_ENABLING"
   | "FAILED_DISABLING"
   | "FAILED_UPDATING";
+export type DatabaseManagementConfigManagementTypeEnum =
+  | "MANAGEMENT_TYPE_UNSPECIFIED"
+  | "BASIC"
+  | "ADVANCED";
 /** The configuration of the Database Management service. */
 export interface DatabaseManagementConfig {
-  /** Output only. The Database Management type. */
-  managementType?: DatabaseManagementConfigManagementTypeEnum | (string & {}) | undefined;
   /** Output only. The status of the Database Management service. */
   managementState?: DatabaseManagementConfigManagementStateEnum | (string & {}) | undefined;
+  /** Output only. The Database Management type. */
+  managementType?: DatabaseManagementConfigManagementTypeEnum | (string & {}) | undefined;
 }
-export type DatabasePropertiesStateEnum =
-  | "DATABASE_LIFECYCLE_STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "UPDATING"
-  | "BACKUP_IN_PROGRESS"
-  | "UPGRADING"
-  | "CONVERTING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "RESTORE_FAILED"
-  | "FAILED";
-export type DbBackupConfigAutoFullBackupWindowEnum =
-  | "BACKUP_WINDOW_UNSPECIFIED"
-  | "SLOT_ONE"
-  | "SLOT_TWO"
-  | "SLOT_THREE"
-  | "SLOT_FOUR"
-  | "SLOT_FIVE"
-  | "SLOT_SIX"
-  | "SLOT_SEVEN"
-  | "SLOT_EIGHT"
-  | "SLOT_NINE"
-  | "SLOT_TEN"
-  | "SLOT_ELEVEN"
-  | "SLOT_TWELVE";
 export type DbBackupConfigAutoIncrementalBackupWindowEnum =
   | "BACKUP_WINDOW_UNSPECIFIED"
   | "SLOT_ONE"
@@ -1164,19 +1113,6 @@ export type DbBackupConfigAutoIncrementalBackupWindowEnum =
   | "SLOT_TEN"
   | "SLOT_ELEVEN"
   | "SLOT_TWELVE";
-export type DbBackupConfigBackupDeletionPolicyEnum =
-  | "BACKUP_DELETION_POLICY_UNSPECIFIED"
-  | "DELETE_IMMEDIATELY"
-  | "DELETE_AFTER_RETENTION_PERIOD";
-export type DbBackupConfigAutoFullBackupDayEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
 export type BackupDestinationDetailsTypeEnum =
   | "BACKUP_DESTINATION_TYPE_UNSPECIFIED"
   | "NFS"
@@ -1190,86 +1126,132 @@ export interface BackupDestinationDetails {
   type?: BackupDestinationDetailsTypeEnum | (string & {}) | undefined;
 }
 export type BackupDestinationDetailsList = Array<BackupDestinationDetails>;
+export type DbBackupConfigBackupDeletionPolicyEnum =
+  | "BACKUP_DELETION_POLICY_UNSPECIFIED"
+  | "DELETE_IMMEDIATELY"
+  | "DELETE_AFTER_RETENTION_PERIOD";
+export type DbBackupConfigAutoFullBackupDayEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+export type DbBackupConfigAutoFullBackupWindowEnum =
+  | "BACKUP_WINDOW_UNSPECIFIED"
+  | "SLOT_ONE"
+  | "SLOT_TWO"
+  | "SLOT_THREE"
+  | "SLOT_FOUR"
+  | "SLOT_FIVE"
+  | "SLOT_SIX"
+  | "SLOT_SEVEN"
+  | "SLOT_EIGHT"
+  | "SLOT_NINE"
+  | "SLOT_TEN"
+  | "SLOT_ELEVEN"
+  | "SLOT_TWELVE";
 /** Backup Options for the Database. */
 export interface DbBackupConfig {
-  /** Optional. The window in which the full backup should be performed on the database. If no value is provided, the default is anytime. */
-  autoFullBackupWindow?: DbBackupConfigAutoFullBackupWindowEnum | (string & {}) | undefined;
   /** Optional. The window in which the incremental backup should be performed on the database. If no value is provided, the default is anytime except the auto full backup day. */
   autoIncrementalBackupWindow?:
     | DbBackupConfigAutoIncrementalBackupWindowEnum
     | (string & {})
     | undefined;
-  /** Optional. This defines when the backups will be deleted after Database termination. */
-  backupDeletionPolicy?: DbBackupConfigBackupDeletionPolicyEnum | (string & {}) | undefined;
-  /** Optional. The day of the week on which the full backup should be performed on the database. If no value is provided, it will default to Sunday. */
-  autoFullBackupDay?: DbBackupConfigAutoFullBackupDayEnum | (string & {}) | undefined;
-  /** Optional. If set to true, enables automatic backups on the database. */
-  autoBackupEnabled?: boolean | undefined;
   /** Optional. The number of days an automatic backup is retained before being automatically deleted. This value determines the earliest point in time to which a database can be restored. Min: 1, Max: 60. */
   retentionPeriodDays?: number | undefined;
   /** Optional. Details of the database backup destinations. */
   backupDestinationDetails?: BackupDestinationDetailsList | undefined;
+  /** Optional. If set to true, enables automatic backups on the database. */
+  autoBackupEnabled?: boolean | undefined;
+  /** Optional. This defines when the backups will be deleted after Database termination. */
+  backupDeletionPolicy?: DbBackupConfigBackupDeletionPolicyEnum | (string & {}) | undefined;
+  /** Optional. The day of the week on which the full backup should be performed on the database. If no value is provided, it will default to Sunday. */
+  autoFullBackupDay?: DbBackupConfigAutoFullBackupDayEnum | (string & {}) | undefined;
+  /** Optional. The window in which the full backup should be performed on the database. If no value is provided, the default is anytime. */
+  autoFullBackupWindow?: DbBackupConfigAutoFullBackupWindowEnum | (string & {}) | undefined;
 }
+export type DatabasePropertiesStateEnum =
+  | "DATABASE_LIFECYCLE_STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "UPDATING"
+  | "BACKUP_IN_PROGRESS"
+  | "UPGRADING"
+  | "CONVERTING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "RESTORE_FAILED"
+  | "FAILED";
 /** The properties of a Database. */
 export interface DatabaseProperties {
   /** Required. The Oracle Database version. */
   dbVersion?: string | undefined;
   /** Output only. The Database Management config. */
   databaseManagementConfig?: DatabaseManagementConfig | undefined;
-  /** Output only. State of the Database. */
-  state?: DatabasePropertiesStateEnum | (string & {}) | undefined;
   /** Optional. Backup options for the Database. */
   dbBackupConfig?: DbBackupConfig | undefined;
+  /** Output only. State of the Database. */
+  state?: DatabasePropertiesStateEnum | (string & {}) | undefined;
 }
 /** Details of the Database resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/Database/ */
 export interface Database {
-  /** Optional. The database name. The name must begin with an alphabetic character and can contain a maximum of eight alphanumeric characters. Special characters are not permitted. */
-  dbName?: string | undefined;
-  /** Optional. The pluggable database associated with the Database. The name must begin with an alphabetic character and can contain a maximum of thirty alphanumeric characters. */
-  pluggableDatabaseName?: string | undefined;
-  /** Optional. Input only. The TDE wallet password for the database. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated. */
-  tdeWalletPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The DB_UNIQUE_NAME of the Oracle Database being backed up. */
-  dbUniqueName?: string | undefined;
-  /** Optional. The ID of the pluggable database associated with the Database. The ID must be unique within the project and location. */
-  pluggableDatabaseId?: string | undefined;
-  /** Optional. Input only. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The national character set for the database. The default is AL16UTF16. */
   ncharacterSet?: string | undefined;
-  /** Identifier. The name of the Database resource in the following format: projects/{project}/locations/{region}/databases/{database} */
-  name?: string | undefined;
-  /** Optional. The database ID of the Database. */
-  databaseId?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
-  adminPasswordSecretVersion?: string | undefined;
-  /** Optional. The name of the DbHome resource associated with the Database. */
-  dbHomeName?: string | undefined;
-  /** Output only. The GCP Oracle zone where the Database is created. */
-  gcpOracleZone?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TDE wallet password for the database. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated. */
-  tdeWalletPasswordSecretVersion?: string | undefined;
   /** Output only. The Status of Operations Insights for this Database. */
   opsInsightsStatus?: DatabaseOpsInsightsStatusEnum | (string & {}) | undefined;
   /** Output only. The date and time that the Database was created. */
   createTime?: string | undefined;
-  /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
-  ociUrl?: string | undefined;
+  /** Optional. The DB_UNIQUE_NAME of the Oracle Database being backed up. */
+  dbUniqueName?: string | undefined;
+  /** Optional. The database ID of the Database. */
+  databaseId?: string | undefined;
+  /** Identifier. The name of the Database resource in the following format: projects/{project}/locations/{region}/databases/{database} */
+  name?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TDE wallet password for the database. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated. */
+  tdeWalletPasswordSecretVersion?: string | undefined;
+  /** Optional. The database name. The name must begin with an alphabetic character and can contain a maximum of eight alphanumeric characters. Special characters are not permitted. */
+  dbName?: string | undefined;
   /** Optional. The properties of the Database. */
   properties?: DatabaseProperties | undefined;
+  /** Optional. The pluggable database associated with the Database. The name must begin with an alphabetic character and can contain a maximum of thirty alphanumeric characters. */
+  pluggableDatabaseName?: string | undefined;
   /** Optional. The character set for the database. The default is AL32UTF8. */
   characterSet?: string | undefined;
+  /** Optional. Input only. The password for the default ADMIN user. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
+  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
+  ociUrl?: string | undefined;
+  /** Optional. The ID of the pluggable database associated with the Database. The ID must be unique within the project and location. */
+  pluggableDatabaseId?: string | undefined;
+  /** Optional. The name of the DbHome resource associated with the Database. */
+  dbHomeName?: string | undefined;
+  /** Optional. Input only. The TDE wallet password for the database. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated. */
+  tdeWalletPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated. */
+  adminPasswordSecretVersion?: string | undefined;
+  /** Output only. The GCP Oracle zone where the Database is created. */
+  gcpOracleZone?: string | undefined;
 }
 /** Details of the Database Home resource. */
 export interface DbHome {
-  /** Optional. Whether unified auditing is enabled for the Database Home. */
-  isUnifiedAuditingEnabled?: boolean | undefined;
-  /** Optional. The display name for the Database Home. The name does not have to be unique within your project. */
-  displayName?: string | undefined;
-  /** Required. A valid Oracle Database version. For a list of supported versions, use the ListDbVersions operation. */
-  dbVersion?: string | undefined;
   /** Required. The Database resource. */
   database?: Database | undefined;
+  /** Optional. The display name for the Database Home. The name does not have to be unique within your project. */
+  displayName?: string | undefined;
+  /** Optional. Whether unified auditing is enabled for the Database Home. */
+  isUnifiedAuditingEnabled?: boolean | undefined;
+  /** Required. A valid Oracle Database version. For a list of supported versions, use the ListDbVersions operation. */
+  dbVersion?: string | undefined;
+}
+/** Data collection options for DbSystem. */
+export interface DataCollectionOptionsDbSystem {
+  /** Optional. Indicates whether to enable incident logs and trace collection. */
+  isIncidentLogsEnabled?: boolean | undefined;
+  /** Optional. Indicates whether to enable data collection for diagnostics. */
+  isDiagnosticsEventsEnabled?: boolean | undefined;
 }
 export type DbSystemOptionsStorageManagementEnum = "STORAGE_MANAGEMENT_UNSPECIFIED" | "ASM" | "LVM";
 /** Details of the DbSystem Options. */
@@ -1277,73 +1259,91 @@ export interface DbSystemOptions {
   /** Optional. The storage option used in DB system. */
   storageManagement?: DbSystemOptionsStorageManagementEnum | (string & {}) | undefined;
 }
+export type DbSystemPropertiesDatabaseEditionEnum =
+  | "DB_SYSTEM_DATABASE_EDITION_UNSPECIFIED"
+  | "STANDARD_EDITION"
+  | "ENTERPRISE_EDITION"
+  | "ENTERPRISE_EDITION_HIGH_PERFORMANCE";
+export type DbSystemPropertiesComputeModelEnum = "COMPUTE_MODEL_UNSPECIFIED" | "ECPU" | "OCPU";
+export type DbSystemPropertiesLifecycleStateEnum =
+  | "DB_SYSTEM_LIFECYCLE_STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "UPDATING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "FAILED"
+  | "MIGRATED"
+  | "MAINTENANCE_IN_PROGRESS"
+  | "NEEDS_ATTENTION"
+  | "UPGRADING";
 /** The properties of a DbSystem. */
 export interface DbSystemProperties {
-  /** Required. The license model of the DbSystem. */
-  licenseModel?: DbSystemPropertiesLicenseModelEnum | (string & {}) | undefined;
-  /** Optional. The host domain name of the DbSystem. */
-  domain?: string | undefined;
-  /** Required. SSH public keys to be stored with the DbSystem. */
-  sshPublicKeys?: StringList | undefined;
   /** Optional. The data storage size in GB that is currently available to DbSystems. The value is same as initial_data_storage_size_gb. This can be modified from OCI console. */
   dataStorageSizeGb?: number | undefined;
-  /** Required. The number of CPU cores to enable for the DbSystem. */
-  computeCount?: number | undefined;
-  /** Optional. The memory size in GB. This value can not be set and is automatically calculated based on the number of ECPUs allocated to the DbSystem. */
-  memorySizeGb?: number | undefined;
-  /** Optional. Prefix for DB System host names. */
-  hostnamePrefix?: string | undefined;
+  /** Required. The license model of the DbSystem. */
+  licenseModel?: DbSystemPropertiesLicenseModelEnum | (string & {}) | undefined;
   /** Required. Shape of DB System. */
   shape?: string | undefined;
-  /** Output only. The hostname of the DbSystem. */
-  hostname?: string | undefined;
-  /** Optional. The reco/redo storage size in GB. The value for recovery storage size is based on the available data storage size. */
-  recoStorageSizeGb?: number | undefined;
-  /** Optional. Data collection options for diagnostics. */
-  dataCollectionOptions?: DataCollectionOptionsDbSystem | undefined;
-  /** Optional. The number of nodes to launch for a virtual machine DbSystem. By default this will be set to 1. */
-  nodeCount?: number | undefined;
-  /** Output only. State of the DbSystem. */
-  lifecycleState?: DbSystemPropertiesLifecycleStateEnum | (string & {}) | undefined;
-  /** Required. The initial data storage size in GB. */
-  initialDataStorageSizeGb?: number | undefined;
-  /** Optional. The compute model of the DbSystem. */
-  computeModel?: DbSystemPropertiesComputeModelEnum | (string & {}) | undefined;
-  /** Required. The database edition of the DbSystem. */
-  databaseEdition?: DbSystemPropertiesDatabaseEditionEnum | (string & {}) | undefined;
-  /** Optional. Time zone of the DbSystem. */
-  timeZone?: TimeZone | undefined;
-  /** Optional. The private IP address of the DbSystem. */
-  privateIp?: string | undefined;
-  /** Output only. OCID of the DbSystem. */
-  ocid?: string | undefined;
+  /** Optional. Prefix for DB System host names. */
+  hostnamePrefix?: string | undefined;
   /** Optional. Details for creating a Database Home. */
   dbHome?: DbHome | undefined;
+  /** Optional. Data collection options for diagnostics. */
+  dataCollectionOptions?: DataCollectionOptionsDbSystem | undefined;
+  /** Output only. OCID of the DbSystem. */
+  ocid?: string | undefined;
+  /** Optional. The number of nodes to launch for a virtual machine DbSystem. By default this will be set to 1. */
+  nodeCount?: number | undefined;
+  /** Optional. The memory size in GB. This value can not be set and is automatically calculated based on the number of ECPUs allocated to the DbSystem. */
+  memorySizeGb?: number | undefined;
+  /** Required. The number of CPU cores to enable for the DbSystem. */
+  computeCount?: number | undefined;
+  /** Optional. The reco/redo storage size in GB. The value for recovery storage size is based on the available data storage size. */
+  recoStorageSizeGb?: number | undefined;
+  /** Required. SSH public keys to be stored with the DbSystem. */
+  sshPublicKeys?: StringList | undefined;
+  /** Optional. The host domain name of the DbSystem. */
+  domain?: string | undefined;
   /** Optional. The options for the DbSystem. */
   dbSystemOptions?: DbSystemOptions | undefined;
+  /** Required. The database edition of the DbSystem. */
+  databaseEdition?: DbSystemPropertiesDatabaseEditionEnum | (string & {}) | undefined;
+  /** Optional. The compute model of the DbSystem. */
+  computeModel?: DbSystemPropertiesComputeModelEnum | (string & {}) | undefined;
+  /** Required. The initial data storage size in GB. */
+  initialDataStorageSizeGb?: number | undefined;
+  /** Optional. The private IP address of the DbSystem. */
+  privateIp?: string | undefined;
+  /** Output only. State of the DbSystem. */
+  lifecycleState?: DbSystemPropertiesLifecycleStateEnum | (string & {}) | undefined;
+  /** Output only. The hostname of the DbSystem. */
+  hostname?: string | undefined;
+  /** Optional. Time zone of the DbSystem. */
+  timeZone?: TimeZone | undefined;
 }
 /** Details of the DbSystem (BaseDB) resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/DbSystem/ */
 export interface DbSystem {
-  /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
-  ociUrl?: string | undefined;
-  /** Output only. The date and time that the DbSystem was created. */
-  createTime?: string | undefined;
   /** Required. Immutable. The display name for the System db. The name does not have to be unique within your project. */
   displayName?: string | undefined;
-  /** Optional. Immutable. The name of the OdbNetwork associated with the DbSystem. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
-  odbNetwork?: string | undefined;
+  /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
+  ociUrl?: string | undefined;
   /** Required. Immutable. The name of the OdbSubnet associated with the DbSystem for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
   odbSubnet?: string | undefined;
-  /** Optional. The labels or tags associated with the DbSystem. */
-  labels?: StringMap | undefined;
-  /** Identifier. The name of the DbSystem resource in the following format: projects/{project}/locations/{region}/dbSystems/{db_system} */
-  name?: string | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where Oracle DbSystem is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
-  /** Output only. The ID of the subscription entitlement associated with the DbSystem */
-  entitlementId?: string | undefined;
   /** Optional. Immutable. The properties of the DbSystem. */
   properties?: DbSystemProperties | undefined;
+  /** Optional. The labels or tags associated with the DbSystem. */
+  labels?: StringMap | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where Oracle DbSystem is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
+  /** Identifier. The name of the DbSystem resource in the following format: projects/{project}/locations/{region}/dbSystems/{db_system} */
+  name?: string | undefined;
+  /** Optional. Immutable. The name of the OdbNetwork associated with the DbSystem. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
+  odbNetwork?: string | undefined;
+  /** Output only. The ID of the subscription entitlement associated with the DbSystem */
+  entitlementId?: string | undefined;
+  /** Output only. The date and time that the DbSystem was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDbSystemsRequest extends DbSystem {
   /** Required. The value for parent of the DbSystem in the following format: projects/{project}/locations/{location}. */
@@ -1353,6 +1353,19 @@ export interface CreateProjectsLocationsDbSystemsRequest extends DbSystem {
   /** Required. The ID of the DbSystem to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   dbSystemId?: string | undefined;
 }
+export type ExadbVmClusterPropertiesLicenseModelEnum =
+  | "LICENSE_MODEL_UNSPECIFIED"
+  | "LICENSE_INCLUDED"
+  | "BRING_YOUR_OWN_LICENSE";
+export type ExadbVmClusterPropertiesLifecycleStateEnum =
+  | "EXADB_VM_CLUSTER_LIFECYCLE_STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "UPDATING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "FAILED"
+  | "MAINTENANCE_IN_PROGRESS";
 export type ExadbVmClusterPropertiesShapeAttributeEnum =
   | "SHAPE_ATTRIBUTE_UNSPECIFIED"
   | "SMART_STORAGE"
@@ -1364,93 +1377,80 @@ export interface ExadbVmClusterStorageDetails {
 }
 /** Data collection options for diagnostics. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/datatypes/DataCollectionOptions */
 export interface DataCollectionOptionsCommon {
-  /** Optional. Indicates whether to enable health monitoring. */
-  isHealthMonitoringEnabled?: boolean | undefined;
   /** Optional. Indicates whether to enable data collection for diagnostics. */
   isDiagnosticsEventsEnabled?: boolean | undefined;
   /** Optional. Indicates whether to enable incident logs and trace collection. */
   isIncidentLogsEnabled?: boolean | undefined;
+  /** Optional. Indicates whether to enable health monitoring. */
+  isHealthMonitoringEnabled?: boolean | undefined;
 }
-export type ExadbVmClusterPropertiesLifecycleStateEnum =
-  | "EXADB_VM_CLUSTER_LIFECYCLE_STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "UPDATING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "FAILED"
-  | "MAINTENANCE_IN_PROGRESS";
-export type ExadbVmClusterPropertiesLicenseModelEnum =
-  | "LICENSE_MODEL_UNSPECIFIED"
-  | "LICENSE_INCLUDED"
-  | "BRING_YOUR_OWN_LICENSE";
 /** The properties of an ExadbVmCluster. */
 export interface ExadbVmClusterProperties {
-  /** Required. Immutable. The shape attribute of the VM cluster. The type of Exascale storage used for Exadata VM cluster. The default is SMART_STORAGE which supports Oracle Database 23ai and later */
-  shapeAttribute?: ExadbVmClusterPropertiesShapeAttributeEnum | (string & {}) | undefined;
+  /** Output only. Deep link to the OCI console to view this resource. */
+  ociUri?: string | undefined;
+  /** Optional. Immutable. The time zone of the ExadbVmCluster. */
+  timeZone?: TimeZone | undefined;
+  /** Optional. Immutable. The cluster name for Exascale vm cluster. The cluster name must begin with an alphabetic character and may contain hyphens(-) but can not contain underscores(_). It should be not more than 11 characters and is not case sensitive. OCI Cluster name. */
+  clusterName?: string | undefined;
+  /** Optional. Immutable. SCAN listener port - TCP */
+  scanListenerPortTcp?: number | undefined;
+  /** Required. Immutable. The number of ECPUs enabled per node for an exadata vm cluster on exascale infrastructure. */
+  enabledEcpuCountPerNode?: number | undefined;
+  /** Output only. The hostname of the ExadbVmCluster. */
+  hostname?: string | undefined;
+  /** Required. Immutable. Prefix for VM cluster host names. */
+  hostnamePrefix?: string | undefined;
+  /** Optional. Immutable. The license type of the ExadbVmCluster. */
+  licenseModel?: ExadbVmClusterPropertiesLicenseModelEnum | (string & {}) | undefined;
+  /** Output only. Memory per VM (GB) (Read-only): Shows the amount of memory allocated to each VM. Memory is calculated based on 2.75 GB per Total ECPUs. */
+  memorySizeGb?: number | undefined;
+  /** Required. The number of nodes/VMs in the ExadbVmCluster. */
+  nodeCount?: number | undefined;
+  /** Required. Immutable. The SSH public keys for the ExadbVmCluster. */
+  sshPublicKeys?: StringList | undefined;
+  /** Output only. The Oracle Grid Infrastructure (GI) software version. */
+  giVersion?: string | undefined;
+  /** Required. Immutable. The name of ExascaleDbStorageVault associated with the ExadbVmCluster. It can refer to an existing ExascaleDbStorageVault. Or a new one can be created during the ExadbVmCluster creation (requires storage_vault_properties to be set). Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
+  exascaleDbStorageVault?: string | undefined;
   /** Required. Immutable. Grid Infrastructure Version. */
   gridImageId?: string | undefined;
   /** Optional. Immutable. The number of additional ECPUs per node for an Exadata VM cluster on exascale infrastructure. */
   additionalEcpuCountPerNode?: number | undefined;
-  /** Optional. Immutable. SCAN listener port - TCP */
-  scanListenerPortTcp?: number | undefined;
-  /** Optional. Immutable. The cluster name for Exascale vm cluster. The cluster name must begin with an alphabetic character and may contain hyphens(-) but can not contain underscores(_). It should be not more than 11 characters and is not case sensitive. OCI Cluster name. */
-  clusterName?: string | undefined;
-  /** Output only. The hostname of the ExadbVmCluster. */
-  hostname?: string | undefined;
-  /** Output only. The Oracle Grid Infrastructure (GI) software version. */
-  giVersion?: string | undefined;
-  /** Required. Immutable. Prefix for VM cluster host names. */
-  hostnamePrefix?: string | undefined;
+  /** Output only. State of the cluster. */
+  lifecycleState?: ExadbVmClusterPropertiesLifecycleStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. The shape attribute of the VM cluster. The type of Exascale storage used for Exadata VM cluster. The default is SMART_STORAGE which supports Oracle Database 23ai and later */
+  shapeAttribute?: ExadbVmClusterPropertiesShapeAttributeEnum | (string & {}) | undefined;
   /** Required. Immutable. Total storage details for the ExadbVmCluster. */
   vmFileSystemStorage?: ExadbVmClusterStorageDetails | undefined;
   /** Optional. Immutable. Indicates user preference for data collection options. */
   dataCollectionOptions?: DataCollectionOptionsCommon | undefined;
-  /** Optional. Immutable. The time zone of the ExadbVmCluster. */
-  timeZone?: TimeZone | undefined;
-  /** Required. Immutable. The number of ECPUs enabled per node for an exadata vm cluster on exascale infrastructure. */
-  enabledEcpuCountPerNode?: number | undefined;
-  /** Output only. State of the cluster. */
-  lifecycleState?: ExadbVmClusterPropertiesLifecycleStateEnum | (string & {}) | undefined;
-  /** Output only. Deep link to the OCI console to view this resource. */
-  ociUri?: string | undefined;
-  /** Required. Immutable. The SSH public keys for the ExadbVmCluster. */
-  sshPublicKeys?: StringList | undefined;
-  /** Output only. Memory per VM (GB) (Read-only): Shows the amount of memory allocated to each VM. Memory is calculated based on 2.75 GB per Total ECPUs. */
-  memorySizeGb?: number | undefined;
-  /** Required. Immutable. The name of ExascaleDbStorageVault associated with the ExadbVmCluster. It can refer to an existing ExascaleDbStorageVault. Or a new one can be created during the ExadbVmCluster creation (requires storage_vault_properties to be set). Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
-  exascaleDbStorageVault?: string | undefined;
-  /** Required. The number of nodes/VMs in the ExadbVmCluster. */
-  nodeCount?: number | undefined;
-  /** Optional. Immutable. The license type of the ExadbVmCluster. */
-  licenseModel?: ExadbVmClusterPropertiesLicenseModelEnum | (string & {}) | undefined;
 }
 /** ExadbVmCluster represents a cluster of VMs that are used to run Exadata workloads. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/ExadbVmCluster/ */
 export interface ExadbVmCluster {
-  /** Output only. Immutable. The GCP Oracle zone where Oracle ExadbVmCluster is hosted. Example: us-east4-b-r2. During creation, the system will pick the zone assigned to the ExascaleDbStorageVault. */
-  gcpOracleZone?: string | undefined;
-  /** Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. */
-  identityConnector?: IdentityConnector | undefined;
-  /** Required. Immutable. The name of the OdbSubnet associated with the ExadbVmCluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  odbSubnet?: string | undefined;
-  /** Identifier. The name of the ExadbVmCluster resource in the following format: projects/{project}/locations/{region}/exadbVmClusters/{exadb_vm_cluster} */
-  name?: string | undefined;
-  /** Output only. The ID of the subscription entitlement associated with the ExadbVmCluster. */
-  entitlementId?: string | undefined;
+  /** Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK. */
+  identityConnectorDisabled?: boolean | undefined;
   /** Required. The properties of the ExadbVmCluster. */
   properties?: ExadbVmClusterProperties | undefined;
   /** Required. Immutable. The display name for the ExadbVmCluster. The name does not have to be unique within your project. The name must be 1-255 characters long and can only contain alphanumeric characters. */
   displayName?: string | undefined;
-  /** Output only. The date and time that the ExadbVmCluster was created. */
-  createTime?: string | undefined;
-  /** Required. Immutable. The name of the backup OdbSubnet associated with the ExadbVmCluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  backupOdbSubnet?: string | undefined;
-  /** Optional. Immutable. The name of the OdbNetwork associated with the ExadbVmCluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
-  odbNetwork?: string | undefined;
+  /** Output only. The ID of the subscription entitlement associated with the ExadbVmCluster. */
+  entitlementId?: string | undefined;
   /** Optional. The labels or tags associated with the ExadbVmCluster. */
   labels?: StringMap | undefined;
-  /** Optional. Input only. Immutable. If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK. */
-  identityConnectorDisabled?: boolean | undefined;
+  /** Output only. The identity connector details which will allow OCI to securely access the resources in the customer project. */
+  identityConnector?: IdentityConnector | undefined;
+  /** Output only. Immutable. The GCP Oracle zone where Oracle ExadbVmCluster is hosted. Example: us-east4-b-r2. During creation, the system will pick the zone assigned to the ExascaleDbStorageVault. */
+  gcpOracleZone?: string | undefined;
+  /** Optional. Immutable. The name of the OdbNetwork associated with the ExadbVmCluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network} It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
+  odbNetwork?: string | undefined;
+  /** Output only. The date and time that the ExadbVmCluster was created. */
+  createTime?: string | undefined;
+  /** Identifier. The name of the ExadbVmCluster resource in the following format: projects/{project}/locations/{region}/exadbVmClusters/{exadb_vm_cluster} */
+  name?: string | undefined;
+  /** Required. Immutable. The name of the backup OdbSubnet associated with the ExadbVmCluster. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  backupOdbSubnet?: string | undefined;
+  /** Required. Immutable. The name of the OdbSubnet associated with the ExadbVmCluster for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  odbSubnet?: string | undefined;
 }
 export interface CreateProjectsLocationsExadbVmClustersRequest extends ExadbVmCluster {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -1460,6 +1460,21 @@ export interface CreateProjectsLocationsExadbVmClustersRequest extends ExadbVmCl
   /** Required. The ID of the ExadbVmCluster to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   exadbVmClusterId?: string | undefined;
 }
+export type ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnum =
+  | "SHAPE_ATTRIBUTE_UNSPECIFIED"
+  | "SMART_STORAGE"
+  | "BLOCK_STORAGE";
+export type ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnumList = Array<
+  ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnum | (string & {})
+>;
+export type ExascaleDbStorageVaultPropertiesStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "AVAILABLE"
+  | "UPDATING"
+  | "TERMINATING"
+  | "TERMINATED"
+  | "FAILED";
 /** The storage details of the ExascaleDbStorageVault. */
 export interface ExascaleDbStorageDetails {
   /** Output only. The available storage capacity for the ExascaleDbStorageVault, in gigabytes (GB). */
@@ -1474,74 +1489,59 @@ export type ExascaleDbStorageVaultPropertiesAttachedShapeAttributesItemEnum =
 export type ExascaleDbStorageVaultPropertiesAttachedShapeAttributesItemEnumList = Array<
   ExascaleDbStorageVaultPropertiesAttachedShapeAttributesItemEnum | (string & {})
 >;
-export type ExascaleDbStorageVaultPropertiesStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "AVAILABLE"
-  | "UPDATING"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "FAILED";
-export type ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnum =
-  | "SHAPE_ATTRIBUTE_UNSPECIFIED"
-  | "SMART_STORAGE"
-  | "BLOCK_STORAGE";
-export type ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnumList = Array<
-  ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnum | (string & {})
->;
 /** The properties of the ExascaleDbStorageVault. next ID: 12 */
 export interface ExascaleDbStorageVaultProperties {
-  /** Required. The storage details of the ExascaleDbStorageVault. */
-  exascaleDbStorageDetails?: ExascaleDbStorageDetails | undefined;
-  /** Optional. The description of the ExascaleDbStorageVault. */
-  description?: string | undefined;
-  /** Output only. The OCID for the ExascaleDbStorageVault. */
-  ocid?: string | undefined;
-  /** Output only. The time zone of the ExascaleDbStorageVault. */
-  timeZone?: TimeZone | undefined;
-  /** Output only. The list of VM cluster OCIDs associated with the ExascaleDbStorageVault. */
-  vmClusterIds?: StringList | undefined;
-  /** Output only. The shape attributes of the VM clusters attached to the ExascaleDbStorageVault. */
-  attachedShapeAttributes?:
-    | ExascaleDbStorageVaultPropertiesAttachedShapeAttributesItemEnumList
-    | undefined;
-  /** Output only. Deep link to the OCI console to view this resource. */
-  ociUri?: string | undefined;
   /** Optional. The size of additional flash cache in percentage of high capacity database storage. */
   additionalFlashCachePercent?: number | undefined;
-  /** Output only. The state of the ExascaleDbStorageVault. */
-  state?: ExascaleDbStorageVaultPropertiesStateEnum | (string & {}) | undefined;
   /** Output only. The shape attributes available for the VM clusters to be attached to the ExascaleDbStorageVault. */
   availableShapeAttributes?:
     | ExascaleDbStorageVaultPropertiesAvailableShapeAttributesItemEnumList
     | undefined;
+  /** Output only. The OCID for the ExascaleDbStorageVault. */
+  ocid?: string | undefined;
+  /** Output only. The list of VM cluster OCIDs associated with the ExascaleDbStorageVault. */
+  vmClusterIds?: StringList | undefined;
+  /** Optional. The description of the ExascaleDbStorageVault. */
+  description?: string | undefined;
+  /** Output only. The state of the ExascaleDbStorageVault. */
+  state?: ExascaleDbStorageVaultPropertiesStateEnum | (string & {}) | undefined;
   /** Output only. The number of VM clusters associated with the ExascaleDbStorageVault. */
   vmClusterCount?: number | undefined;
+  /** Required. The storage details of the ExascaleDbStorageVault. */
+  exascaleDbStorageDetails?: ExascaleDbStorageDetails | undefined;
+  /** Output only. Deep link to the OCI console to view this resource. */
+  ociUri?: string | undefined;
+  /** Output only. The shape attributes of the VM clusters attached to the ExascaleDbStorageVault. */
+  attachedShapeAttributes?:
+    | ExascaleDbStorageVaultPropertiesAttachedShapeAttributesItemEnumList
+    | undefined;
+  /** Output only. The time zone of the ExascaleDbStorageVault. */
+  timeZone?: TimeZone | undefined;
 }
 /** ExascaleDbStorageVault represents a storage vault exadb vm cluster resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/ExascaleDbStorageVault/ */
 export interface ExascaleDbStorageVault {
-  /** Optional. Immutable. The Exadata Infrastructure resource on which ExascaleDbStorageVault resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure} */
-  exadataInfrastructure?: string | undefined;
-  /** Required. Immutable. The display name for the ExascaleDbStorageVault. The name does not have to be unique within your project. The name must be 1-255 characters long and can only contain alphanumeric characters. */
-  displayName?: string | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where Oracle ExascaleDbStorageVault is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
   /** Output only. The ID of the subscription entitlement associated with the ExascaleDbStorageVault. */
   entitlementId?: string | undefined;
   /** Required. Immutable. The properties of the ExascaleDbStorageVault. */
   properties?: ExascaleDbStorageVaultProperties | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where Oracle ExascaleDbStorageVault is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
-  /** Optional. The labels or tags associated with the ExascaleDbStorageVault. */
-  labels?: StringMap | undefined;
+  /** Optional. Immutable. The Exadata Infrastructure resource on which ExascaleDbStorageVault resource is created, in the following format: projects/{project}/locations/{region}/cloudExadataInfrastuctures/{cloud_extradata_infrastructure} */
+  exadataInfrastructure?: string | undefined;
   /** Output only. The date and time when the ExascaleDbStorageVault was created. */
   createTime?: string | undefined;
   /** Identifier. The resource name of the ExascaleDbStorageVault. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
   name?: string | undefined;
+  /** Required. Immutable. The display name for the ExascaleDbStorageVault. The name does not have to be unique within your project. The name must be 1-255 characters long and can only contain alphanumeric characters. */
+  displayName?: string | undefined;
+  /** Optional. The labels or tags associated with the ExascaleDbStorageVault. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsExascaleDbStorageVaultsRequest extends ExascaleDbStorageVault {
-  /** Required. The ID of the ExascaleDbStorageVault to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
-  exascaleDbStorageVaultId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The ID of the ExascaleDbStorageVault to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
+  exascaleDbStorageVaultId?: string | undefined;
   /** Required. The value for parent of the ExascaleDbStorageVault in the following format: projects/{project}/locations/{location}. */
   parent: string;
 }
@@ -1554,31 +1554,31 @@ export type GoldengateConnectionAssignmentPropertiesStateEnum =
   | "DELETING";
 /** The properties of a GoldengateConnectionAssignment. */
 export interface GoldengateConnectionAssignmentProperties {
-  /** Output only. The lifecycle state of the connection assignment. */
-  state?: GoldengateConnectionAssignmentPropertiesStateEnum | (string & {}) | undefined;
-  /** Required. The GoldengateConnection resource to be assigned. Format: projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection} */
-  goldengateConnection?: string | undefined;
-  /** Output only. Credential store alias. */
-  alias?: string | undefined;
-  /** Required. The GoldenGateDeployment to assign the connection to. Format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment} */
-  goldengateDeployment?: string | undefined;
   /** Output only. The [OCID](https://docs.cloud.oracle.com/Content/General/Concepts/identifiers.htm) of the connection assignment being referenced. */
   ocid?: string | undefined;
+  /** Output only. The lifecycle state of the connection assignment. */
+  state?: GoldengateConnectionAssignmentPropertiesStateEnum | (string & {}) | undefined;
+  /** Required. The GoldenGateDeployment to assign the connection to. Format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment} */
+  goldengateDeployment?: string | undefined;
+  /** Output only. Credential store alias. */
+  alias?: string | undefined;
+  /** Required. The GoldengateConnection resource to be assigned. Format: projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection} */
+  goldengateConnection?: string | undefined;
 }
 /** Represents the metadata of a Goldengate Connection Assignment. */
 export interface GoldengateConnectionAssignment {
-  /** Optional. The labels or tags associated with the GoldengateConnectionAssignment. */
-  labels?: StringMap | undefined;
   /** Output only. The time when the connection assignment was created. */
   createTime?: string | undefined;
-  /** Optional. Immutable. The display name for the GoldengateConnectionAssignment. */
-  displayName?: string | undefined;
+  /** Required. Immutable. The properties of the GoldengateConnectionAssignment. */
+  properties?: GoldengateConnectionAssignmentProperties | undefined;
   /** Output only. The OCID of the entitlement linked to this resource. */
   entitlementId?: string | undefined;
   /** Identifier. The name of the GoldengateConnectionAssignment resource in the following format: projects/{project}/locations/{region}/goldengateConnectionAssignments/{goldengate_connection_assignment} */
   name?: string | undefined;
-  /** Required. Immutable. The properties of the GoldengateConnectionAssignment. */
-  properties?: GoldengateConnectionAssignmentProperties | undefined;
+  /** Optional. Immutable. The display name for the GoldengateConnectionAssignment. */
+  displayName?: string | undefined;
+  /** Optional. The labels or tags associated with the GoldengateConnectionAssignment. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsGoldengateConnectionAssignmentsRequest extends GoldengateConnectionAssignment {
   /** Required. The parent resource where this GoldengateConnectionAssignment will be created. Format: projects/{project}/locations/{location} */
@@ -1588,211 +1588,6 @@ export interface CreateProjectsLocationsGoldengateConnectionAssignmentsRequest e
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
-/** The properties of GoldengateOracleNosqlConnection. */
-export interface GoldengateOracleNosqlConnectionProperties {
-  /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of OracleNosqlConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
-  useResourcePrincipal?: boolean | undefined;
-  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
-  privateKeyFile?: string | undefined;
-  /** Optional. The fingerprint of the API Key of the user specified by the userId. */
-  publicKeyFingerprint?: string | undefined;
-  /** Optional. The OCID of the OCI user who will access the Oracle NoSQL database. */
-  userId?: string | undefined;
-  /** Optional. The OCID of the OCI tenancy. */
-  tenancyId?: string | undefined;
-  /** Optional. The name of the region. e.g.: us-ashburn-1 */
-  region?: string | undefined;
-}
-/** The properties of GoldengateHdfsConnection. */
-export interface GoldengateHdfsConnectionProperties {
-  /** Optional. The technology type of HdfsConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The content of the Hadoop Distributed File System configuration file (core-site.xml). */
-  coreSiteXml?: string | undefined;
-}
-/** The properties of GoldengateMicrosoftFabricConnection. */
-export interface GoldengateMicrosoftFabricConnectionProperties {
-  /** Optional. The technology type of MicrosoftFabricConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Optional Microsoft Fabric service endpoint. Default value: https://onelake.dfs.fabric.microsoft.com */
-  endpoint?: string | undefined;
-  /** Optional. Client secret associated with the client id. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Azure tenant ID of the application. */
-  tenantId?: string | undefined;
-  /** Optional. Azure client ID of the application. */
-  clientId?: string | undefined;
-}
-export type GoldengateRedisConnectionPropertiesAuthenticationTypeEnum =
-  | "REDIS_AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "NONE"
-  | "BASIC";
-export type GoldengateRedisConnectionPropertiesSecurityProtocolEnum =
-  | "REDIS_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "PLAIN"
-  | "TLS"
-  | "MTLS";
-/** The properties of GoldengateRedisConnection. */
-export interface GoldengateRedisConnectionProperties {
-  /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  trustStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Authentication type for Redis. */
-  authenticationType?:
-    | GoldengateRedisConnectionPropertiesAuthenticationTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for Redis connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The OCID of the Redis cluster. */
-  redisClusterId?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Redis connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  keyStorePasswordSecretVersion?: string | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
-  /** Optional. The technology type of RedisConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The base64 encoded content of the KeyStore file. */
-  keyStoreFile?: string | undefined;
-  /** Optional. Security protocol for Redis. */
-  securityProtocol?:
-    | GoldengateRedisConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Comma separated list of Redis server addresses, specified as host:port entries, where :port is optional. If port is not specified, it defaults to 6379. Example: "server1.example.com:6379,server2.example.com:6379" */
-  servers?: string | undefined;
-  /** Optional. The base64 encoded content of the TrustStore file. */
-  trustStoreFile?: string | undefined;
-}
-/** The properties of GoldengateAmazonS3Connection. */
-export interface GoldengateAmazonS3ConnectionProperties {
-  /** Optional. Access key ID to access the Amazon S3 bucket. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of AmazonS3Connection. */
-  technologyType?: string | undefined;
-  /** Optional. The Amazon Endpoint for S3. */
-  endpoint?: string | undefined;
-  /** Optional. The name of the AWS region where the bucket is created. */
-  region?: string | undefined;
-  /** Optional. Secret access key to access the Amazon S3 bucket. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type GoldengateMongodbConnectionPropertiesSecurityProtocolEnum =
-  | "MONGODB_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "PLAIN"
-  | "TLS"
-  | "MTLS";
-/** The properties of GoldengateMongodbConnection. */
-export interface GoldengateMongodbConnectionProperties {
-  /** Optional. Security Type for MongoDB. */
-  securityProtocol?:
-    | GoldengateMongodbConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. MongoDB connection string. e.g.: 'mongodb://mongodb0.example.com:27017/recordsrecords' */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the Mongodb connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the Client Certificate key file password in Secret Manager. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  tlsCertificateKeyFilePasswordSecretVersion?: string | undefined;
-  /** Optional. Input only. The Client Certificate key file password in plain text. */
-  tlsCertificateKeyFilePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect to the database. */
-  username?: string | undefined;
-  /** Optional. Database Certificate - The base64 encoded content of a .pem file, containing the server public key (for 1 and 2-way SSL). */
-  tlsCaFile?: string | undefined;
-  /** Optional. Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL). */
-  tlsCertificateKeyFile?: string | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses to connect the Mongodb connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The OCID of the Oracle Autonomous Json Database. */
-  databaseId?: string | undefined;
-  /** Optional. The technology type of MongodbConnection. */
-  technologyType?: string | undefined;
-}
-/** The properties of GoldengateGoogleCloudStorageConnectionProperties. */
-export interface GoldengateGoogleCloudStorageConnectionProperties {
-  /** Optional. The technology type. */
-  technologyType?: string | undefined;
-  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google Cloud Storage. */
-  serviceAccountKeyFile?: string | undefined;
-}
-/** The properties of GoldengateGenericConnectionProperties. */
-export interface GoldengateGenericConnectionProperties {
-  /** Optional. The host of the GenericConnection. */
-  host?: string | undefined;
-  /** Optional. The technology type. */
-  technologyType?: string | undefined;
-}
-/** The properties of GoldengateAzureSynapseAnalyticsConnection. */
-export interface GoldengateAzureSynapseAnalyticsConnectionProperties {
-  /** Optional. The technology type of AzureSynapseAnalyticsConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Azure Synapse Analytics connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. JDBC connection string. e.g.: 'jdbc:sqlserver://.sql.azuresynapse.net:1433;database=;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.sql.azuresynapse.net;loginTimeout=300;' */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for Azure Synapse Analytics connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-}
-export type GoldengateKafkaSchemaRegistryConnectionPropertiesAuthenticationTypeEnum =
-  | "AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "NONE"
-  | "BASIC"
-  | "MUTUAL";
-/** The properties of GoldengateKafkaSchemaRegistryConnection. */
-export interface GoldengateKafkaSchemaRegistryConnectionProperties {
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  keyStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Kafka Schema Registry URL. e.g.: 'https://server1.us.oracle.com:8081' */
-  url?: string | undefined;
-  /** Optional. The username to access Schema Registry using basic authentication. This value is injected into 'schema.registry.basic.auth.user.info=user:password' configuration property. */
-  username?: string | undefined;
-  /** Optional. Input only. The password for the cert inside the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Used authentication mechanism to access Schema Registry. */
-  authenticationType?:
-    | GoldengateKafkaSchemaRegistryConnectionPropertiesAuthenticationTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password to access Schema Registry using basic authentication. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  trustStorePasswordSecretVersion?: string | undefined;
-  /** Optional. The base64 encoded content of the TrustStore file. */
-  trustStoreFile?: string | undefined;
-  /** Optional. The base64 encoded content of the KeyStore file. */
-  keyStoreFile?: string | undefined;
-  /** Optional. Input only. The password to access Schema Registry in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  sslKeyPasswordSecretVersion?: string | undefined;
-  /** Optional. The technology type of KafkaSchemaRegistryConnection. */
-  technologyType?: string | undefined;
-}
-/** A name-value pair representing an attribute entry usable in a list of attributes. */
-export interface NameValuePair {
-  /** Required. The name of the property entry. */
-  key?: string | undefined;
-  /** Required. The value of the property entry. */
-  value?: string | undefined;
-}
-export type NameValuePairList = Array<NameValuePair>;
 export type GoldengatePostgresqlConnectionPropertiesSecurityProtocolEnum =
   | "POSTGRESQL_SECURITY_PROTOCOL_UNSPECIFIED"
   | "PLAIN"
@@ -1804,111 +1599,230 @@ export type GoldengatePostgresqlConnectionPropertiesSslModeEnum =
   | "REQUIRE"
   | "VERIFY_CA"
   | "VERIFY_FULL";
+/** A name-value pair representing an attribute entry usable in a list of attributes. */
+export interface NameValuePair {
+  /** Required. The name of the property entry. */
+  key?: string | undefined;
+  /** Required. The value of the property entry. */
+  value?: string | undefined;
+}
+export type NameValuePairList = Array<NameValuePair>;
 /** The properties of GoldengatePostgresqlConnection. */
 export interface GoldengatePostgresqlConnectionProperties {
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for PostgreSQL connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. The port of an endpoint usually specified for a connection. */
-  port?: number | undefined;
-  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
-  additionalAttributes?: NameValuePairList | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for PostgreSQL connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The base64 encoded certificate of the PostgreSQL server. */
-  sslCertFile?: string | undefined;
-  /** Optional. The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). */
-  sslCrlFile?: string | undefined;
+  /** Optional. The name or address of a host. */
+  host?: string | undefined;
   /** Optional. Security protocol for PostgreSQL. */
   securityProtocol?:
     | GoldengatePostgresqlConnectionPropertiesSecurityProtocolEnum
     | (string & {})
     | undefined;
-  /** Optional. The name or address of a host. */
-  host?: string | undefined;
-  /** Optional. The base64 encoded certificate of the trusted certificate authorities (Trusted CA) for PostgreSQL. */
-  sslCaFile?: string | undefined;
   /** Optional. SSL modes for PostgreSQL. */
   sslMode?: GoldengatePostgresqlConnectionPropertiesSslModeEnum | (string & {}) | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
-  /** Optional. The technology type of PostgresqlConnection. */
-  technologyType?: string | undefined;
+  /** Optional. The base64 encoded certificate of the PostgreSQL server. */
+  sslCertFile?: string | undefined;
   /** Optional. The base64 encoded private key of the PostgreSQL server. */
   sslKeyFile?: string | undefined;
-  /** Optional. The OCID of the database system being referenced. */
-  dbSystemId?: string | undefined;
-  /** Optional. The name of the database. */
-  database?: string | undefined;
-}
-export type GoldengateMicrosoftSqlserverConnectionPropertiesSecurityProtocolEnum =
-  | "MICROSOFT_SQLSERVER_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "PLAIN"
-  | "TLS";
-/** The properties of GoldengateMicrosoftSqlserverConnection. */
-export interface GoldengateMicrosoftSqlserverConnectionProperties {
-  /** Optional. Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1-way SSL). */
+  /** Optional. The base64 encoded certificate of the trusted certificate authorities (Trusted CA) for PostgreSQL. */
   sslCaFile?: string | undefined;
-  /** Optional. Security Type for Microsoft SQL Server. */
-  securityProtocol?:
-    | GoldengateMicrosoftSqlserverConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect to the Microsoft SQL Server. */
-  username?: string | undefined;
   /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
   additionalAttributes?: NameValuePairList | undefined;
   /** Optional. The name of the database. */
   database?: string | undefined;
-  /** Optional. The name or address of a host. */
-  host?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Microsoft SQL Server connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. The technology type of MicrosoftSqlserverConnection. */
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. The technology type of PostgresqlConnection. */
   technologyType?: string | undefined;
+  /** Optional. The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). */
+  sslCrlFile?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for PostgreSQL connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for PostgreSQL connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
   /** Optional. The port of an endpoint usually specified for a connection. */
   port?: number | undefined;
-  /** Optional. If set to true, the driver validates the certificate that is sent by the database server. */
-  serverCertificateValidationRequired?: boolean | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for Microsoft SQL Server connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The OCID of the database system being referenced. */
+  dbSystemId?: string | undefined;
 }
-/** The properties of GoldengateGoogleBigQueryConnectionProperties. */
-export interface GoldengateGoogleBigQueryConnectionProperties {
-  /** Optional. The technology type. */
+/** The properties of GoldengateGooglePubsubConnection. */
+export interface GoldengateGooglePubsubConnectionProperties {
+  /** Optional. The technology type of GooglePubsubConnection. */
   technologyType?: string | undefined;
-  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google BigQuery. */
+  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google Pub/Sub. */
   serviceAccountKeyFile?: string | undefined;
 }
-export type GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum =
-  | "AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "SHARED_KEY"
-  | "SHARED_ACCESS_SIGNATURE"
-  | "AZURE_ACTIVE_DIRECTORY";
-/** The properties of GoldengateAzureDataLakeStorageConnection. */
-export interface GoldengateAzureDataLakeStorageConnectionProperties {
-  /** Optional. Sets the Azure storage account name. */
-  account?: string | undefined;
-  /** Optional. Azure client ID of the application. This property is required when 'authentication_type' is set to 'AZURE_ACTIVE_DIRECTORY'. */
+/** The Google Cloud Storage Iceberg storage. */
+export interface GoogleCloudStorageIcebergStorage {
+  /** Optional. The base64 encoded content of the service account key file of Google Cloud Storage. */
+  serviceAccountKeyFile?: string | undefined;
+  /** Required. The bucket of Google Cloud Storage. */
+  bucket?: string | undefined;
+  /** Required. The project ID of Google Cloud Storage. */
+  projectId?: string | undefined;
+}
+export type AmazonS3IcebergStorageSchemeTypeEnum = "SCHEME_TYPE_UNSPECIFIED" | "S3" | "S3A";
+/** The Amazon S3 Iceberg storage. */
+export interface AmazonS3IcebergStorage {
+  /** Optional. The endpoint of Amazon S3. */
+  endpoint?: string | undefined;
+  /** Required. The region of Amazon S3. */
+  region?: string | undefined;
+  /** Optional. The secret access key of Amazon S3. */
+  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  /** Required. The scheme type of Amazon S3. */
+  schemeType?: AmazonS3IcebergStorageSchemeTypeEnum | (string & {}) | undefined;
+  /** Required. The access key ID of Amazon S3. */
+  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  /** Required. The bucket of Amazon S3. */
+  bucket?: string | undefined;
+}
+export type IcebergStorageStorageTypeEnum =
+  | "STORAGE_TYPE_UNSPECIFIED"
+  | "AMAZON_S3"
+  | "GOOGLE_CLOUD_STORAGE"
+  | "AZURE_DATA_LAKE_STORAGE";
+/** The Azure Data Lake Storage Iceberg storage. */
+export interface AzureDataLakeStorageIcebergStorage {
+  /** Required. The container of Azure Data Lake Storage. */
+  container?: string | undefined;
+  /** Required. The account of Azure Data Lake Storage. */
+  azureAccount?: string | undefined;
+  /** Optional. The endpoint of Azure Data Lake Storage. */
+  endpoint?: string | undefined;
+  /** Optional. The account key of Azure Data Lake Storage. */
+  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
+}
+/** The Iceberg storage details. */
+export interface IcebergStorage {
+  /** The Google Cloud Storage Iceberg storage. */
+  googleCloudStorageIcebergStorage?: GoogleCloudStorageIcebergStorage | undefined;
+  /** The Amazon S3 Iceberg storage. */
+  amazonS3IcebergStorage?: AmazonS3IcebergStorage | undefined;
+  /** Required. The type of Iceberg storage. */
+  storageType?: IcebergStorageStorageTypeEnum | (string & {}) | undefined;
+  /** The Azure Data Lake Storage Iceberg storage. */
+  azureDataLakeStorageIcebergStorage?: AzureDataLakeStorageIcebergStorage | undefined;
+}
+/** The Polaris Iceberg catalog. */
+export interface PolarisIcebergCatalog {
+  /** Required. The Polaris client ID. */
   clientId?: string | undefined;
-  /** Optional. The endpoint used for authentication with Microsoft Entra ID (formerly Azure Active Directory). Default value: https://login.microsoftonline.com */
-  azureAuthorityHost?: string | undefined;
-  /** Optional. Authentication mechanism to access Azure Data Lake Storage. */
-  authenticationType?:
-    | GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum
+  /** Required. The catalog name within Polaris. */
+  polarisCatalog?: string | undefined;
+  /** Optional. The Polaris client secret. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Required. The Polaris uri. */
+  uri?: string | undefined;
+  /** Required. The Polaris principal role. */
+  principalRole?: string | undefined;
+}
+export type IcebergCatalogCatalogTypeEnum =
+  | "CATALOG_TYPE_UNSPECIFIED"
+  | "GLUE"
+  | "HADOOP"
+  | "NESSIE"
+  | "POLARIS"
+  | "REST";
+/** The Nessie Iceberg catalog. */
+export interface NessieIcebergCatalog {
+  /** Required. The Nessie branch. */
+  branch?: string | undefined;
+  /** Required. The Nessie uri. */
+  uri?: string | undefined;
+}
+/** The REST Iceberg catalog. */
+export interface RestIcebergCatalog {
+  /** Required. The REST uri. */
+  uri?: string | undefined;
+  /** Optional. The base64 encoded content of the configuration file containing additional properties for the REST catalog. */
+  properties?: string | undefined;
+}
+/** The Glue Iceberg catalog. */
+export interface GlueIcebergCatalog {
+  /** Required. The catalog ID of Glue. */
+  glueId?: string | undefined;
+}
+/** The Iceberg catalog details. */
+export interface IcebergCatalog {
+  /** The Polaris Iceberg catalog. */
+  polarisIcebergCatalog?: PolarisIcebergCatalog | undefined;
+  /** Required. The type of Iceberg catalog. */
+  catalogType?: IcebergCatalogCatalogTypeEnum | (string & {}) | undefined;
+  /** The Nessie Iceberg catalog. */
+  nessieIcebergCatalog?: NessieIcebergCatalog | undefined;
+  /** The REST Iceberg catalog. */
+  restIcebergCatalog?: RestIcebergCatalog | undefined;
+  /** The Glue Iceberg catalog. */
+  glueIcebergCatalog?: GlueIcebergCatalog | undefined;
+}
+/** The properties of GoldengateIcebergConnection. */
+export interface GoldengateIcebergConnectionProperties {
+  /** Required. The technology type of Iceberg connection. */
+  technologyType?: string | undefined;
+  /** Required. The Iceberg storage. */
+  storage?: IcebergStorage | undefined;
+  /** Required. The Iceberg catalog. */
+  catalog?: IcebergCatalog | undefined;
+}
+/** The properties of GoldengateAmazonS3Connection. */
+export interface GoldengateAmazonS3ConnectionProperties {
+  /** Optional. Secret access key to access the Amazon S3 bucket. */
+  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The name of the AWS region where the bucket is created. */
+  region?: string | undefined;
+  /** Optional. The technology type of AmazonS3Connection. */
+  technologyType?: string | undefined;
+  /** Optional. Access key ID to access the Amazon S3 bucket. */
+  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The Amazon Endpoint for S3. */
+  endpoint?: string | undefined;
+}
+export type GoldengateMysqlConnectionPropertiesSecurityProtocolEnum =
+  | "MYSQL_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "PLAIN"
+  | "TLS"
+  | "MTLS";
+export type GoldengateMysqlConnectionPropertiesSslModeEnum =
+  | "SSL_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "PREFERRED"
+  | "REQUIRED"
+  | "VERIFY_CA"
+  | "VERIFY_IDENTITY";
+/** Properties of GoldengateMysqlConnection. */
+export interface GoldengateMysqlConnectionProperties {
+  /** Optional. The technology type of MysqlConnection. */
+  technologyType?: string | undefined;
+  /** Optional. The name or address of a host. */
+  host?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses to connect to MySQL in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Client Key - The base64 encoded content of a .pem or .crt file containing the client private key (for 2-way SSL). */
+  sslKeyFile?: string | undefined;
+  /** Optional. Security Type for MySQL. */
+  securityProtocol?:
+    | GoldengateMysqlConnectionPropertiesSecurityProtocolEnum
     | (string & {})
     | undefined;
-  /** Optional. Azure storage account key. This property is required when 'authentication_type' is set to 'SHARED_KEY'. */
-  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Credential that uses a shared access signature (SAS) to authenticate to an Azure Service. */
-  sasTokenSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Azure Storage service endpoint. e.g: https://test.blob.core.windows.net */
-  endpoint?: string | undefined;
-  /** Optional. The technology type of AzureDataLakeStorageConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Azure tenant ID of the application. This property is required when 'authentication_type' is set to 'AZURE_ACTIVE_DIRECTORY'. */
-  azureTenantId?: string | undefined;
-  /** Optional. Azure client secret (aka application password) for authentication. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to MySQL. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. The OCID of the database system being referenced. */
+  dbSystemId?: string | undefined;
+  /** Optional. Client Certificate - The base64 encoded content of a .pem or .crt file containing the client public key (for 2-way SSL). */
+  sslCertFile?: string | undefined;
+  /** Optional. Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1 and 2-way SSL). */
+  sslCaFile?: string | undefined;
+  /** Optional. The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). */
+  sslCrlFile?: string | undefined;
+  /** Optional. The port of an endpoint usually specified for a connection. */
+  port?: number | undefined;
+  /** Optional. SSL modes for MySQL. */
+  sslMode?: GoldengateMysqlConnectionPropertiesSslModeEnum | (string & {}) | undefined;
+  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
+  additionalAttributes?: NameValuePairList | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. The name of the database. */
+  database?: string | undefined;
 }
 export type GoldengateElasticsearchConnectionPropertiesSecurityProtocolEnum =
   | "ELASTICSEARCH_SECURITY_PROTOCOL_UNSPECIFIED"
@@ -1922,17 +1836,17 @@ export type GoldengateElasticsearchConnectionPropertiesAuthenticationTypeEnum =
 export interface GoldengateElasticsearchConnectionProperties {
   /** Optional. The technology type of ElasticsearchConnection. */
   technologyType?: string | undefined;
-  /** Optional. Fingerprint required by TLS security protocol. Eg.: '6152b2dfbff200f973c5074a5b91d06ab3b472c07c09a1ea57bb7fd406cdce9c' */
-  fingerprint?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Elastic Search connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
   /** Optional. Security protocol for Elasticsearch. */
   securityProtocol?:
     | GoldengateElasticsearchConnectionPropertiesSecurityProtocolEnum
     | (string & {})
     | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
+  /** Optional. Fingerprint required by TLS security protocol. Eg.: '6152b2dfbff200f973c5074a5b91d06ab3b472c07c09a1ea57bb7fd406cdce9c' */
+  fingerprint?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Elastic Search connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Comma separated list of Elasticsearch server addresses, specified as host:port entries, where :port is optional. If port is not specified, it defaults to 9200. Example: "server1.example.com:4000,server2.example.com:4000" */
   servers?: string | undefined;
   /** Optional. Authentication type for Elasticsearch. */
@@ -1940,122 +1854,8 @@ export interface GoldengateElasticsearchConnectionProperties {
     | GoldengateElasticsearchConnectionPropertiesAuthenticationTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for Elastic Search connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-}
-export type GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum =
-  | "JMS_AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "NONE"
-  | "BASIC";
-export type GoldengateJavaMessageServiceConnectionPropertiesSecurityProtocolEnum =
-  | "JMS_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "PLAIN"
-  | "TLS"
-  | "MTLS";
-/** The properties of GoldengateJavaMessageServiceConnection. */
-export interface GoldengateJavaMessageServiceConnectionProperties {
-  /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The Java class implementing javax.jms.ConnectionFactory interface supplied by the JMS provider. */
-  connectionFactory?: string | undefined;
-  /** Optional. The base64 encoded content of the TrustStore file. */
-  trustStoreFile?: string | undefined;
-  /** Optional. The URL that Java Message Service will use to contact the JNDI provider. e.g.: 'tcp://myjms.host.domain:61616?jms.prefetchPolicy.all=1000' */
-  jndiProviderUrl?: string | undefined;
-  /** Optional. The password associated to the principal. */
-  jndiSecurityCredentialsSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses to connect the Java Message Service in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of JavaMessageServiceConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Specifies the identity of the principal (user) to be authenticated. */
-  jndiSecurityPrincipal?: string | undefined;
-  /** Optional. Connection URL of the Java Message Service, specifying the protocol, host, and port. e.g.: 'mq://myjms.host.domain:7676' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Authentication type for Java Message Service. */
-  authenticationType?:
-    | GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  trustStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The base64 encoded content of the KeyStore file. */
-  keyStoreFile?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  sslKeyPasswordSecretVersion?: string | undefined;
-  /** Optional. Security protocol for Java Message Service. */
-  securityProtocol?:
-    | GoldengateJavaMessageServiceConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The implementation of javax.naming.spi.InitialContextFactory interface used to obtain initial naming context. */
-  jndiInitialContextFactory?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the associated Java Message Service. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Elastic Search connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
-  /** Optional. If set to true, Java Naming and Directory Interface (JNDI) properties should be provided. */
-  useJndi?: boolean | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect to the Java Message Service. */
-  username?: string | undefined;
-  /** Optional. The Connection Factory can be looked up using this name. e.g.: 'ConnectionFactory' */
-  jndiConnectionFactory?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  keyStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
-}
-/** The properties of GoldengateGooglePubsubConnection. */
-export interface GoldengateGooglePubsubConnectionProperties {
-  /** Optional. The technology type of GooglePubsubConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google Pub/Sub. */
-  serviceAccountKeyFile?: string | undefined;
-}
-export type GoldengateOracleConnectionPropertiesSessionModeEnum =
-  | "SESSION_MODE_UNSPECIFIED"
-  | "DIRECT"
-  | "REDIRECT";
-export type GoldengateOracleConnectionPropertiesAuthenticationModeEnum =
-  | "ORACLE_AUTHENTICATION_MODE_UNSPECIFIED"
-  | "TLS"
-  | "MTLS";
-/** The properties of Goldengate Oracle Database Connection. */
-export interface GoldengateOracleConnectionProperties {
-  /** Optional. Autonomous AI Database instance id of database in Oracle Database @ Google Cloud. If gcp_oracle_database_id is provided, connection_string must be empty. Format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database} */
-  gcpOracleDatabaseId?: string | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The wallet contents Oracle Goldengate uses to make connections to a database. This attribute is expected to be base64 encoded. */
-  walletFile?: string | undefined;
-  /** Optional. The mode of the database connection session to be established by the data client. */
-  sessionMode?: GoldengateOracleConnectionPropertiesSessionModeEnum | (string & {}) | undefined;
-  /** Optional. The technology type. */
-  technologyType?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect. */
-  username?: string | undefined;
-  /** Optional. Connect descriptor or Easy Connect Naming method used to connect to a database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Authentication mode. */
-  authenticationMode?:
-    | GoldengateOracleConnectionPropertiesAuthenticationModeEnum
-    | (string & {})
-    | undefined;
-}
-/** The properties of GoldengateAmazonKinesisConnection. */
-export interface GoldengateAmazonKinesisConnectionProperties {
-  /** Optional. Access key ID to access the Amazon Kinesis. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The name of the AWS region. If not provided, Goldengate will default to 'us-west-1'. */
-  awsRegion?: string | undefined;
-  /** Optional. The endpoint URL of the Amazon Kinesis service. e.g.: 'https://kinesis.us-east-1.amazonaws.com' If not provided, Goldengate will default to 'https://kinesis..amazonaws.com'. */
-  endpoint?: string | undefined;
-  /** Optional. Secret access key to access the Amazon Kinesis. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of AmazonKinesisConnection. */
-  technologyType?: string | undefined;
 }
 export type GoldengateConnectionPropertiesConnectionTypeEnum =
   | "GOLDENGATE_CONNECTION_TYPE_UNSPECIFIED"
@@ -2088,52 +1888,535 @@ export type GoldengateConnectionPropertiesConnectionTypeEnum =
   | "GOOGLE_PUBSUB"
   | "MICROSOFT_FABRIC"
   | "ICEBERG";
-/** The properties of GoldengateGoldengateConnectionProperties. */
-export interface GoldengateGoldengateConnectionProperties {
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password used to connect to the Oracle Goldengate. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. The name of the GoldengateDeployment associated with the GoldengateConnection. Format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment} */
-  goldengateDeploymentId?: string | undefined;
-  /** Optional. The port of the GoldengateConnection. */
-  port?: number | undefined;
-  /** Optional. The username credential. */
-  username?: string | undefined;
-  /** Optional. The technology type. */
+/** The properties of GoldengateMicrosoftFabricConnection. */
+export interface GoldengateMicrosoftFabricConnectionProperties {
+  /** Optional. Optional Microsoft Fabric service endpoint. Default value: https://onelake.dfs.fabric.microsoft.com */
+  endpoint?: string | undefined;
+  /** Optional. The technology type of MicrosoftFabricConnection. */
   technologyType?: string | undefined;
-  /** Optional. The host of the GoldengateConnection. */
-  host?: string | undefined;
-  /** Optional. Input only. The password used to connect to the Oracle Goldengate in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Client secret associated with the client id. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Azure client ID of the application. */
+  clientId?: string | undefined;
+  /** Optional. Azure tenant ID of the application. */
+  tenantId?: string | undefined;
 }
-export type GoldengateConnectionPropertiesRoutingMethodEnum =
-  | "GOLDENGATE_CONNECTION_ROUTING_METHOD_UNSPECIFIED"
-  | "SHARED_DEPLOYMENT_ENDPOINT"
-  | "DEDICATED_ENDPOINT";
 export type GoldengateSnowflakeConnectionPropertiesAuthenticationTypeEnum =
   | "AUTHENTICATION_TYPE_UNSPECIFIED"
   | "BASIC"
   | "KEY_PAIR";
 /** The properties of GoldengateSnowflakeConnection. */
 export interface GoldengateSnowflakeConnectionProperties {
-  /** Optional. Password if the private key file is encrypted. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses to connect to Snowflake platform in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The username Oracle Goldengate uses to connect to Snowflake. */
   username?: string | undefined;
+  /** Optional. The content of private key file in PEM format. */
+  privateKeyFile?: string | undefined;
   /** Optional. JDBC connection URL. e.g.: 'jdbc:snowflake://.snowflakecomputing.com/?warehouse=&db=' */
   connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The technology type of SnowflakeConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to Snowflake platform. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Password if the private key file is encrypted. */
+  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Used authentication mechanism to access Snowflake. */
   authenticationType?:
     | GoldengateSnowflakeConnectionPropertiesAuthenticationTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses to connect to Snowflake platform in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of SnowflakeConnection. */
+}
+/** The properties of GoldengateGoogleCloudStorageConnectionProperties. */
+export interface GoldengateGoogleCloudStorageConnectionProperties {
+  /** Optional. The technology type. */
   technologyType?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to Snowflake platform. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google Cloud Storage. */
+  serviceAccountKeyFile?: string | undefined;
+}
+export type GoldengateConnectionPropertiesRoutingMethodEnum =
+  | "GOLDENGATE_CONNECTION_ROUTING_METHOD_UNSPECIFIED"
+  | "SHARED_DEPLOYMENT_ENDPOINT"
+  | "DEDICATED_ENDPOINT";
+/** Represents a Kafka bootstrap server with host name, optional port defaults to 9092, and an optional private ip. */
+export interface KafkaBootstrapServer {
+  /** Required. The name or address of a host. */
+  host?: string | undefined;
+  /** Optional. The private IP address of the connection's endpoint in the customer's VCN, typically a database endpoint or a big data endpoint (e.g. Kafka bootstrap server). In case the privateIp is provided, the subnetId must also be provided. In case the privateIp (and the subnetId) is not provided it is assumed the datasource is publicly accessible. In case the connection is accessible only privately, the lack of privateIp will result in not being able to access the connection. */
+  privateIpAddress?: string | undefined;
+  /** Optional. The port of an endpoint usually specified for a connection. */
+  port?: number | undefined;
+}
+export type KafkaBootstrapServerList = Array<KafkaBootstrapServer>;
+export type GoldengateKafkaConnectionPropertiesSecurityProtocolEnum =
+  | "KAFKA_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "SSL"
+  | "SASL_SSL"
+  | "PLAINTEXT"
+  | "SASL_PLAINTEXT";
+/** The properties of GoldengateKafkaConnection. */
+export interface GoldengateKafkaConnectionProperties {
+  /** Optional. Input only. The password for Kafka basic/SASL auth in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for Kafka basic/SASL auth. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
-  /** Optional. The content of private key file in PEM format. */
+  /** Optional. The base64 encoded content of the TrustStore file. */
+  trustStoreFile?: string | undefined;
+  /** Optional. Kafka bootstrap. Equivalent of bootstrap.servers configuration property in Kafka: list of KafkaBootstrapServer objects specified by host/port. Used for establishing the initial connection to the Kafka cluster. Example: "server1.example.com:9092,server2.example.com:9092" */
+  bootstrapServers?: KafkaBootstrapServerList | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  keyStorePasswordSecretVersion?: string | undefined;
+  /** Optional. The base64 encoded content of the producer.properties file. */
+  producerPropertiesFile?: string | undefined;
+  /** Optional. The OCID of the stream pool being referenced. */
+  streamPoolId?: string | undefined;
+  /** Optional. Input only. The TrustStore password in plain text. */
+  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  trustStorePasswordSecretVersion?: string | undefined;
+  /** Optional. The base64 encoded content of the KeyStore file. */
+  keyStoreFile?: string | undefined;
+  /** Optional. The OCID of the Kafka cluster being referenced from OCI Streaming with Apache Kafka. */
+  clusterId?: string | undefined;
+  /** Optional. The base64 encoded content of the consumer.properties file. */
+  consumerPropertiesFile?: string | undefined;
+  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. Applicable only for OCI Streaming connections. */
+  useResourcePrincipal?: boolean | undefined;
+  /** Optional. Input only. The KeyStore password in plain text. */
+  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
+  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. Security Type for Kafka. */
+  securityProtocol?:
+    | GoldengateKafkaConnectionPropertiesSecurityProtocolEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  sslKeyPasswordSecretVersion?: string | undefined;
+  /** Optional. The technology type of KafkaConnection. */
+  technologyType?: string | undefined;
+}
+/** The properties of GoldengateGoogleBigQueryConnectionProperties. */
+export interface GoldengateGoogleBigQueryConnectionProperties {
+  /** Optional. The base64 encoded content of the service account key file containing the credentials required to use Google BigQuery. */
+  serviceAccountKeyFile?: string | undefined;
+  /** Optional. The technology type. */
+  technologyType?: string | undefined;
+}
+export type GoldengateMongodbConnectionPropertiesSecurityProtocolEnum =
+  | "MONGODB_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "PLAIN"
+  | "TLS"
+  | "MTLS";
+/** The properties of GoldengateMongodbConnection. */
+export interface GoldengateMongodbConnectionProperties {
+  /** Optional. The technology type of MongodbConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the Mongodb connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Security Type for MongoDB. */
+  securityProtocol?:
+    | GoldengateMongodbConnectionPropertiesSecurityProtocolEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL). */
+  tlsCertificateKeyFile?: string | undefined;
+  /** Optional. MongoDB connection string. e.g.: 'mongodb://mongodb0.example.com:27017/recordsrecords' */
+  connectionString?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect to the database. */
+  username?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the Client Certificate key file password in Secret Manager. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  tlsCertificateKeyFilePasswordSecretVersion?: string | undefined;
+  /** Optional. Input only. The Client Certificate key file password in plain text. */
+  tlsCertificateKeyFilePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The OCID of the Oracle Autonomous Json Database. */
+  databaseId?: string | undefined;
+  /** Optional. Database Certificate - The base64 encoded content of a .pem file, containing the server public key (for 1 and 2-way SSL). */
+  tlsCaFile?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses to connect the Mongodb connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+}
+/** The properties of GoldengateOracleNosqlConnection. */
+export interface GoldengateOracleNosqlConnectionProperties {
+  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
   privateKeyFile?: string | undefined;
+  /** Optional. The name of the region. e.g.: us-ashburn-1 */
+  region?: string | undefined;
+  /** Optional. The OCID of the OCI user who will access the Oracle NoSQL database. */
+  userId?: string | undefined;
+  /** Optional. The passphrase of the private key. */
+  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
+  useResourcePrincipal?: boolean | undefined;
+  /** Optional. The technology type of OracleNosqlConnection. */
+  technologyType?: string | undefined;
+  /** Optional. The fingerprint of the API Key of the user specified by the userId. */
+  publicKeyFingerprint?: string | undefined;
+  /** Optional. The OCID of the OCI tenancy. */
+  tenancyId?: string | undefined;
+}
+/** The properties of GoldengateHdfsConnection. */
+export interface GoldengateHdfsConnectionProperties {
+  /** Optional. The content of the Hadoop Distributed File System configuration file (core-site.xml). */
+  coreSiteXml?: string | undefined;
+  /** Optional. The technology type of HdfsConnection. */
+  technologyType?: string | undefined;
+}
+export type GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum =
+  | "AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "SHARED_KEY"
+  | "SHARED_ACCESS_SIGNATURE"
+  | "AZURE_ACTIVE_DIRECTORY";
+/** The properties of GoldengateAzureDataLakeStorageConnection. */
+export interface GoldengateAzureDataLakeStorageConnectionProperties {
+  /** Optional. Azure Storage service endpoint. e.g: https://test.blob.core.windows.net */
+  endpoint?: string | undefined;
+  /** Optional. Azure client secret (aka application password) for authentication. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Azure storage account key. This property is required when 'authentication_type' is set to 'SHARED_KEY'. */
+  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Credential that uses a shared access signature (SAS) to authenticate to an Azure Service. */
+  sasTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Sets the Azure storage account name. */
+  account?: string | undefined;
+  /** Optional. Azure client ID of the application. This property is required when 'authentication_type' is set to 'AZURE_ACTIVE_DIRECTORY'. */
+  clientId?: string | undefined;
+  /** Optional. Azure tenant ID of the application. This property is required when 'authentication_type' is set to 'AZURE_ACTIVE_DIRECTORY'. */
+  azureTenantId?: string | undefined;
+  /** Optional. The technology type of AzureDataLakeStorageConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Authentication mechanism to access Azure Data Lake Storage. */
+  authenticationType?:
+    | GoldengateAzureDataLakeStorageConnectionPropertiesAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The endpoint used for authentication with Microsoft Entra ID (formerly Azure Active Directory). Default value: https://login.microsoftonline.com */
+  azureAuthorityHost?: string | undefined;
+}
+/** The properties of GoldengateAmazonRedshiftConnection. */
+export interface GoldengateAmazonRedshiftConnectionProperties {
+  /** Optional. Connection URL. e.g.: 'jdbc:redshift://aws-redshift-instance.aaaaaaaaaaaa.us-east-2.redshift.amazonaws.com:5439/mydb' */
+  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Amazon Redshift connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Amazon Redshift connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. The technology type of AmazonRedshiftConnection. */
+  technologyType?: string | undefined;
+}
+/** The properties of GoldengateOciObjectStorageConnection. */
+export interface GoldengateOciObjectStorageConnectionProperties {
+  /** Optional. The passphrase of the private key. */
+  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The name of the region of OCI Object Storage. e.g.: us-ashburn-1 If the region is not provided, backend will default to the default region. */
+  region?: string | undefined;
+  /** Optional. The OCID of the OCI user who will access the Object Storage. The user must have write access to the bucket they want to connect to. */
+  userId?: string | undefined;
+  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
+  privateKeyFile?: string | undefined;
+  /** Optional. The fingerprint of the API Key of the user specified by the userId. */
+  publicKeyFingerprint?: string | undefined;
+  /** Optional. The OCID of the related OCI tenancy. */
+  tenancyId?: string | undefined;
+  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
+  useResourcePrincipal?: boolean | undefined;
+  /** Optional. The technology type of OciObjectStorageConnection. */
+  technologyType?: string | undefined;
+}
+/** The properties of GoldengateAmazonKinesisConnection. */
+export interface GoldengateAmazonKinesisConnectionProperties {
+  /** Optional. Secret access key to access the Amazon Kinesis. */
+  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Access key ID to access the Amazon Kinesis. */
+  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The technology type of AmazonKinesisConnection. */
+  technologyType?: string | undefined;
+  /** Optional. The endpoint URL of the Amazon Kinesis service. e.g.: 'https://kinesis.us-east-1.amazonaws.com' If not provided, Goldengate will default to 'https://kinesis..amazonaws.com'. */
+  endpoint?: string | undefined;
+  /** Optional. The name of the AWS region. If not provided, Goldengate will default to 'us-west-1'. */
+  awsRegion?: string | undefined;
+}
+export type GoldengateKafkaSchemaRegistryConnectionPropertiesAuthenticationTypeEnum =
+  | "AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "NONE"
+  | "BASIC"
+  | "MUTUAL";
+/** The properties of GoldengateKafkaSchemaRegistryConnection. */
+export interface GoldengateKafkaSchemaRegistryConnectionProperties {
+  /** Optional. The base64 encoded content of the KeyStore file. */
+  keyStoreFile?: string | undefined;
+  /** Optional. Input only. The password for the cert inside the KeyStore in plain text. */
+  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The KeyStore password in plain text. */
+  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The TrustStore password in plain text. */
+  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The username to access Schema Registry using basic authentication. This value is injected into 'schema.registry.basic.auth.user.info=user:password' configuration property. */
+  username?: string | undefined;
+  /** Optional. The technology type of KafkaSchemaRegistryConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  keyStorePasswordSecretVersion?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  sslKeyPasswordSecretVersion?: string | undefined;
+  /** Optional. The base64 encoded content of the TrustStore file. */
+  trustStoreFile?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password to access Schema Registry using basic authentication. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Kafka Schema Registry URL. e.g.: 'https://server1.us.oracle.com:8081' */
+  url?: string | undefined;
+  /** Optional. Input only. The password to access Schema Registry in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  trustStorePasswordSecretVersion?: string | undefined;
+  /** Optional. Used authentication mechanism to access Schema Registry. */
+  authenticationType?:
+    | GoldengateKafkaSchemaRegistryConnectionPropertiesAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+}
+/** The properties of GoldengateGenericConnectionProperties. */
+export interface GoldengateGenericConnectionProperties {
+  /** Optional. The host of the GenericConnection. */
+  host?: string | undefined;
+  /** Optional. The technology type. */
+  technologyType?: string | undefined;
+}
+export type GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum =
+  | "DATABRICKS_AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "PERSONAL_ACCESS_TOKEN"
+  | "OAUTH_M2M";
+/** The properties of GoldengateDatabricksConnection. */
+export interface GoldengateDatabricksConnectionProperties {
+  /** Optional. Connection URL. e.g.: 'jdbc:databricks://adb-33934.4.azuredatabricks.net:443/default;transportMode=http;ssl=1;httpPath=sql/protocolv1/o/3393########44/0##3-7-hlrb' */
+  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. OAuth client id, only applicable for authentication_type == OAUTH_M2M */
+  clientId?: string | undefined;
+  /** Optional. Authentication type for Databricks. */
+  authenticationType?:
+    | GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. External storage credential name to access files on object storage such as ADLS Gen2, S3 or Cloud Storage. */
+  storageCredential?: string | undefined;
+  /** Optional. Input only. The password used to connect to Databricks in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The technology type of DatabricksConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password used to connect to Databricks. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. OAuth client secret, only applicable for authentication_type == OAUTH_M2M */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+}
+/** The properties of GoldengateOracleAIDataPlatformConnection. */
+export interface GoldengateOracleAIDataPlatformConnectionProperties {
+  /** Optional. The name of the region. e.g.: us-ashburn-1 */
+  region?: string | undefined;
+  /** Optional. The technology type of OracleAiDataPlatformConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Connection URL. It must start with 'jdbc:spark://' */
+  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The fingerprint of the API Key of the user specified by the user_id. */
+  publicKeyFingerprint?: string | undefined;
+  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
+  privateKeyFile?: string | undefined;
+  /** Optional. The passphrase of the private key. */
+  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The OCID of the OCI user who will access. */
+  userId?: string | undefined;
+  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
+  useResourcePrincipal?: boolean | undefined;
+  /** Optional. The OCID of the related OCI tenancy. */
+  tenancyId?: string | undefined;
+}
+/** The properties of GoldengateAzureSynapseAnalyticsConnection. */
+export interface GoldengateAzureSynapseAnalyticsConnectionProperties {
+  /** Optional. JDBC connection string. e.g.: 'jdbc:sqlserver://.sql.azuresynapse.net:1433;database=;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.sql.azuresynapse.net;loginTimeout=300;' */
+  connectionString?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Azure Synapse Analytics connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Azure Synapse Analytics connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. The technology type of AzureSynapseAnalyticsConnection. */
+  technologyType?: string | undefined;
+}
+export type GoldengateRedisConnectionPropertiesSecurityProtocolEnum =
+  | "REDIS_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "PLAIN"
+  | "TLS"
+  | "MTLS";
+export type GoldengateRedisConnectionPropertiesAuthenticationTypeEnum =
+  | "REDIS_AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "NONE"
+  | "BASIC";
+/** The properties of GoldengateRedisConnection. */
+export interface GoldengateRedisConnectionProperties {
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Redis connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Input only. The TrustStore password in plain text. */
+  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  keyStorePasswordSecretVersion?: string | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  username?: string | undefined;
+  /** Optional. The base64 encoded content of the TrustStore file. */
+  trustStoreFile?: string | undefined;
+  /** Optional. The technology type of RedisConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The KeyStore password in plain text. */
+  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Comma separated list of Redis server addresses, specified as host:port entries, where :port is optional. If port is not specified, it defaults to 6379. Example: "server1.example.com:6379,server2.example.com:6379" */
+  servers?: string | undefined;
+  /** Optional. The OCID of the Redis cluster. */
+  redisClusterId?: string | undefined;
+  /** Optional. The base64 encoded content of the KeyStore file. */
+  keyStoreFile?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Redis connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  trustStorePasswordSecretVersion?: string | undefined;
+  /** Optional. Security protocol for Redis. */
+  securityProtocol?:
+    | GoldengateRedisConnectionPropertiesSecurityProtocolEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Authentication type for Redis. */
+  authenticationType?:
+    | GoldengateRedisConnectionPropertiesAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+}
+export type GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum =
+  | "JMS_AUTHENTICATION_TYPE_UNSPECIFIED"
+  | "NONE"
+  | "BASIC";
+export type GoldengateJavaMessageServiceConnectionPropertiesSecurityProtocolEnum =
+  | "JMS_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "PLAIN"
+  | "TLS"
+  | "MTLS";
+/** The properties of GoldengateJavaMessageServiceConnection. */
+export interface GoldengateJavaMessageServiceConnectionProperties {
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  trustStorePasswordSecretVersion?: string | undefined;
+  /** Optional. Specifies the identity of the principal (user) to be authenticated. */
+  jndiSecurityPrincipal?: string | undefined;
+  /** Optional. The technology type of JavaMessageServiceConnection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  sslKeyPasswordSecretVersion?: string | undefined;
+  /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
+  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The password associated to the principal. */
+  jndiSecurityCredentialsSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The base64 encoded content of the KeyStore file. */
+  keyStoreFile?: string | undefined;
+  /** Optional. Input only. The TrustStore password in plain text. */
+  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The Connection Factory can be looked up using this name. e.g.: 'ConnectionFactory' */
+  jndiConnectionFactory?: string | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect to the Java Message Service. */
+  username?: string | undefined;
+  /** Optional. The URL that Java Message Service will use to contact the JNDI provider. e.g.: 'tcp://myjms.host.domain:61616?jms.prefetchPolicy.all=1000' */
+  jndiProviderUrl?: string | undefined;
+  /** Optional. If set to true, Java Naming and Directory Interface (JNDI) properties should be provided. */
+  useJndi?: boolean | undefined;
+  /** Optional. Input only. The KeyStore password in plain text. */
+  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  keyStorePasswordSecretVersion?: string | undefined;
+  /** Optional. Connection URL of the Java Message Service, specifying the protocol, host, and port. e.g.: 'mq://myjms.host.domain:7676' */
+  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The implementation of javax.naming.spi.InitialContextFactory interface used to obtain initial naming context. */
+  jndiInitialContextFactory?: string | undefined;
+  /** Optional. The Java class implementing javax.jms.ConnectionFactory interface supplied by the JMS provider. */
+  connectionFactory?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses to connect the Java Message Service in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Authentication type for Java Message Service. */
+  authenticationType?:
+    | GoldengateJavaMessageServiceConnectionPropertiesAuthenticationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The base64 encoded content of the TrustStore file. */
+  trustStoreFile?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the associated Java Message Service. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Security protocol for Java Message Service. */
+  securityProtocol?:
+    | GoldengateJavaMessageServiceConnectionPropertiesSecurityProtocolEnum
+    | (string & {})
+    | undefined;
+}
+export type GoldengateMicrosoftSqlserverConnectionPropertiesSecurityProtocolEnum =
+  | "MICROSOFT_SQLSERVER_SECURITY_PROTOCOL_UNSPECIFIED"
+  | "PLAIN"
+  | "TLS";
+/** The properties of GoldengateMicrosoftSqlserverConnection. */
+export interface GoldengateMicrosoftSqlserverConnectionProperties {
+  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
+  additionalAttributes?: NameValuePairList | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Microsoft SQL Server connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. The port of an endpoint usually specified for a connection. */
+  port?: number | undefined;
+  /** Optional. The technology type of MicrosoftSqlserverConnection. */
+  technologyType?: string | undefined;
+  /** Optional. If set to true, the driver validates the certificate that is sent by the database server. */
+  serverCertificateValidationRequired?: boolean | undefined;
+  /** Optional. Security Type for Microsoft SQL Server. */
+  securityProtocol?:
+    | GoldengateMicrosoftSqlserverConnectionPropertiesSecurityProtocolEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Microsoft SQL Server connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1-way SSL). */
+  sslCaFile?: string | undefined;
+  /** Optional. The name of the database. */
+  database?: string | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect to the Microsoft SQL Server. */
+  username?: string | undefined;
+  /** Optional. The name or address of a host. */
+  host?: string | undefined;
+}
+export type GoldengateOracleConnectionPropertiesAuthenticationModeEnum =
+  | "ORACLE_AUTHENTICATION_MODE_UNSPECIFIED"
+  | "TLS"
+  | "MTLS";
+export type GoldengateOracleConnectionPropertiesSessionModeEnum =
+  | "SESSION_MODE_UNSPECIFIED"
+  | "DIRECT"
+  | "REDIRECT";
+/** The properties of Goldengate Oracle Database Connection. */
+export interface GoldengateOracleConnectionProperties {
+  /** Optional. Autonomous AI Database instance id of database in Oracle Database @ Google Cloud. If gcp_oracle_database_id is provided, connection_string must be empty. Format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database} */
+  gcpOracleDatabaseId?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Authentication mode. */
+  authenticationMode?:
+    | GoldengateOracleConnectionPropertiesAuthenticationModeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The mode of the database connection session to be established by the data client. */
+  sessionMode?: GoldengateOracleConnectionPropertiesSessionModeEnum | (string & {}) | undefined;
+  /** Optional. The username Oracle Goldengate uses to connect. */
+  username?: string | undefined;
+  /** Optional. Connect descriptor or Easy Connect Naming method used to connect to a database. */
+  connectionString?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The technology type. */
+  technologyType?: string | undefined;
+  /** Optional. The wallet contents Oracle Goldengate uses to make connections to a database. This attribute is expected to be base64 encoded. */
+  walletFile?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
 }
 export type GoldengateConnectionPropertiesLifecycleStateEnum =
   | "GOLDENGATE_CONNECTION_LIFECYCLE_STATE_UNSPECIFIED"
@@ -2143,245 +2426,22 @@ export type GoldengateConnectionPropertiesLifecycleStateEnum =
   | "DELETING"
   | "DELETED"
   | "FAILED";
-/** The REST Iceberg catalog. */
-export interface RestIcebergCatalog {
-  /** Required. The REST uri. */
-  uri?: string | undefined;
-  /** Optional. The base64 encoded content of the configuration file containing additional properties for the REST catalog. */
-  properties?: string | undefined;
-}
-/** The Nessie Iceberg catalog. */
-export interface NessieIcebergCatalog {
-  /** Required. The Nessie branch. */
-  branch?: string | undefined;
-  /** Required. The Nessie uri. */
-  uri?: string | undefined;
-}
-export type IcebergCatalogCatalogTypeEnum =
-  | "CATALOG_TYPE_UNSPECIFIED"
-  | "GLUE"
-  | "HADOOP"
-  | "NESSIE"
-  | "POLARIS"
-  | "REST";
-/** The Glue Iceberg catalog. */
-export interface GlueIcebergCatalog {
-  /** Required. The catalog ID of Glue. */
-  glueId?: string | undefined;
-}
-/** The Polaris Iceberg catalog. */
-export interface PolarisIcebergCatalog {
-  /** Required. The Polaris principal role. */
-  principalRole?: string | undefined;
-  /** Required. The Polaris uri. */
-  uri?: string | undefined;
-  /** Required. The catalog name within Polaris. */
-  polarisCatalog?: string | undefined;
-  /** Optional. The Polaris client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The Polaris client ID. */
-  clientId?: string | undefined;
-}
-/** The Iceberg catalog details. */
-export interface IcebergCatalog {
-  /** The REST Iceberg catalog. */
-  restIcebergCatalog?: RestIcebergCatalog | undefined;
-  /** The Nessie Iceberg catalog. */
-  nessieIcebergCatalog?: NessieIcebergCatalog | undefined;
-  /** Required. The type of Iceberg catalog. */
-  catalogType?: IcebergCatalogCatalogTypeEnum | (string & {}) | undefined;
-  /** The Glue Iceberg catalog. */
-  glueIcebergCatalog?: GlueIcebergCatalog | undefined;
-  /** The Polaris Iceberg catalog. */
-  polarisIcebergCatalog?: PolarisIcebergCatalog | undefined;
-}
-export type AmazonS3IcebergStorageSchemeTypeEnum = "SCHEME_TYPE_UNSPECIFIED" | "S3" | "S3A";
-/** The Amazon S3 Iceberg storage. */
-export interface AmazonS3IcebergStorage {
-  /** Required. The scheme type of Amazon S3. */
-  schemeType?: AmazonS3IcebergStorageSchemeTypeEnum | (string & {}) | undefined;
-  /** Required. The bucket of Amazon S3. */
-  bucket?: string | undefined;
-  /** Required. The region of Amazon S3. */
-  region?: string | undefined;
-  /** Optional. The endpoint of Amazon S3. */
-  endpoint?: string | undefined;
-  /** Required. The access key ID of Amazon S3. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The secret access key of Amazon S3. */
-  secretAccessKeySecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type IcebergStorageStorageTypeEnum =
-  | "STORAGE_TYPE_UNSPECIFIED"
-  | "AMAZON_S3"
-  | "GOOGLE_CLOUD_STORAGE"
-  | "AZURE_DATA_LAKE_STORAGE";
-/** The Google Cloud Storage Iceberg storage. */
-export interface GoogleCloudStorageIcebergStorage {
-  /** Required. The bucket of Google Cloud Storage. */
-  bucket?: string | undefined;
-  /** Required. The project ID of Google Cloud Storage. */
-  projectId?: string | undefined;
-  /** Optional. The base64 encoded content of the service account key file of Google Cloud Storage. */
-  serviceAccountKeyFile?: string | undefined;
-}
-/** The Azure Data Lake Storage Iceberg storage. */
-export interface AzureDataLakeStorageIcebergStorage {
-  /** Optional. The endpoint of Azure Data Lake Storage. */
-  endpoint?: string | undefined;
-  /** Required. The container of Azure Data Lake Storage. */
-  container?: string | undefined;
-  /** Optional. The account key of Azure Data Lake Storage. */
-  accountKeySecret?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The account of Azure Data Lake Storage. */
-  azureAccount?: string | undefined;
-}
-/** The Iceberg storage details. */
-export interface IcebergStorage {
-  /** The Amazon S3 Iceberg storage. */
-  amazonS3IcebergStorage?: AmazonS3IcebergStorage | undefined;
-  /** Required. The type of Iceberg storage. */
-  storageType?: IcebergStorageStorageTypeEnum | (string & {}) | undefined;
-  /** The Google Cloud Storage Iceberg storage. */
-  googleCloudStorageIcebergStorage?: GoogleCloudStorageIcebergStorage | undefined;
-  /** The Azure Data Lake Storage Iceberg storage. */
-  azureDataLakeStorageIcebergStorage?: AzureDataLakeStorageIcebergStorage | undefined;
-}
-/** The properties of GoldengateIcebergConnection. */
-export interface GoldengateIcebergConnectionProperties {
-  /** Required. The Iceberg catalog. */
-  catalog?: IcebergCatalog | undefined;
-  /** Required. The technology type of Iceberg connection. */
-  technologyType?: string | undefined;
-  /** Required. The Iceberg storage. */
-  storage?: IcebergStorage | undefined;
-}
-export type GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum =
-  | "DATABRICKS_AUTHENTICATION_TYPE_UNSPECIFIED"
-  | "PERSONAL_ACCESS_TOKEN"
-  | "OAUTH_M2M";
-/** The properties of GoldengateDatabricksConnection. */
-export interface GoldengateDatabricksConnectionProperties {
-  /** Optional. OAuth client secret, only applicable for authentication_type == OAUTH_M2M */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. OAuth client id, only applicable for authentication_type == OAUTH_M2M */
-  clientId?: string | undefined;
-  /** Optional. Connection URL. e.g.: 'jdbc:databricks://adb-33934.4.azuredatabricks.net:443/default;transportMode=http;ssl=1;httpPath=sql/protocolv1/o/3393########44/0##3-7-hlrb' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password used to connect to Databricks. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+/** The properties of GoldengateGoldengateConnectionProperties. */
+export interface GoldengateGoldengateConnectionProperties {
+  /** Optional. The name of the GoldengateDeployment associated with the GoldengateConnection. Format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment} */
+  goldengateDeploymentId?: string | undefined;
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password used to connect to the Oracle Goldengate. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
-  /** Optional. External storage credential name to access files on object storage such as ADLS Gen2, S3 or Cloud Storage. */
-  storageCredential?: string | undefined;
-  /** Optional. Input only. The password used to connect to Databricks in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of DatabricksConnection. */
+  /** Optional. The technology type. */
   technologyType?: string | undefined;
-  /** Optional. Authentication type for Databricks. */
-  authenticationType?:
-    | GoldengateDatabricksConnectionPropertiesAuthenticationTypeEnum
-    | (string & {})
-    | undefined;
-}
-/** The properties of GoldengateOracleAIDataPlatformConnection. */
-export interface GoldengateOracleAIDataPlatformConnectionProperties {
-  /** Optional. The OCID of the OCI user who will access. */
-  userId?: string | undefined;
-  /** Optional. Connection URL. It must start with 'jdbc:spark://' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of OracleAiDataPlatformConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The fingerprint of the API Key of the user specified by the user_id. */
-  publicKeyFingerprint?: string | undefined;
-  /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
-  privateKeyFile?: string | undefined;
-  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
-  useResourcePrincipal?: boolean | undefined;
-  /** Optional. The name of the region. e.g.: us-ashburn-1 */
-  region?: string | undefined;
-  /** Optional. The OCID of the related OCI tenancy. */
-  tenancyId?: string | undefined;
-}
-export type GoldengateMysqlConnectionPropertiesSecurityProtocolEnum =
-  | "MYSQL_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "PLAIN"
-  | "TLS"
-  | "MTLS";
-export type GoldengateMysqlConnectionPropertiesSslModeEnum =
-  | "SSL_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "PREFERRED"
-  | "REQUIRED"
-  | "VERIFY_CA"
-  | "VERIFY_IDENTITY";
-/** Properties of GoldengateMysqlConnection. */
-export interface GoldengateMysqlConnectionProperties {
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
-  /** Optional. The name of the database. */
-  database?: string | undefined;
-  /** Optional. The technology type of MysqlConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Security Type for MySQL. */
-  securityProtocol?:
-    | GoldengateMysqlConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to MySQL. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-  /** Optional. Client Key - The base64 encoded content of a .pem or .crt file containing the client private key (for 2-way SSL). */
-  sslKeyFile?: string | undefined;
-  /** Optional. The OCID of the database system being referenced. */
-  dbSystemId?: string | undefined;
-  /** Optional. Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1 and 2-way SSL). */
-  sslCaFile?: string | undefined;
-  /** Optional. SSL modes for MySQL. */
-  sslMode?: GoldengateMysqlConnectionPropertiesSslModeEnum | (string & {}) | undefined;
-  /** Optional. The port of an endpoint usually specified for a connection. */
+  /** Optional. The port of the GoldengateConnection. */
   port?: number | undefined;
-  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
-  additionalAttributes?: NameValuePairList | undefined;
-  /** Optional. Client Certificate - The base64 encoded content of a .pem or .crt file containing the client public key (for 2-way SSL). */
-  sslCertFile?: string | undefined;
-  /** Optional. The name or address of a host. */
+  /** Optional. Input only. The password used to connect to the Oracle Goldengate in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The host of the GoldengateConnection. */
   host?: string | undefined;
-  /** Optional. The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). */
-  sslCrlFile?: string | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses to connect to MySQL in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-}
-/** The properties of GoldengateAmazonRedshiftConnection. */
-export interface GoldengateAmazonRedshiftConnectionProperties {
-  /** Optional. Connection URL. e.g.: 'jdbc:redshift://aws-redshift-instance.aaaaaaaaaaaa.us-east-2.redshift.amazonaws.com:5439/mydb' */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The password Oracle Goldengate uses for Amazon Redshift connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of AmazonRedshiftConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
+  /** Optional. The username credential. */
   username?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Amazon Redshift connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
-}
-/** The properties of GoldengateOciObjectStorageConnection. */
-export interface GoldengateOciObjectStorageConnectionProperties {
-  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. */
-  useResourcePrincipal?: boolean | undefined;
-  /** Optional. The content of the private key file (PEM file) corresponding to the API key of the fingerprint. */
-  privateKeyFile?: string | undefined;
-  /** Optional. The OCID of the related OCI tenancy. */
-  tenancyId?: string | undefined;
-  /** Optional. The OCID of the OCI user who will access the Object Storage. The user must have write access to the bucket they want to connect to. */
-  userId?: string | undefined;
-  /** Optional. The fingerprint of the API Key of the user specified by the userId. */
-  publicKeyFingerprint?: string | undefined;
-  /** Optional. The passphrase of the private key. */
-  privateKeyPassphraseSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The technology type of OciObjectStorageConnection. */
-  technologyType?: string | undefined;
-  /** Optional. The name of the region of OCI Object Storage. e.g.: us-ashburn-1 If the region is not provided, backend will default to the default region. */
-  region?: string | undefined;
 }
 export type GoldengateDb2ConnectionPropertiesSecurityProtocolEnum =
   | "DB2_SECURITY_PROTOCOL_UNSPECIFIED"
@@ -2389,201 +2449,141 @@ export type GoldengateDb2ConnectionPropertiesSecurityProtocolEnum =
   | "TLS";
 /** The properties of GoldengateDb2Connection. */
 export interface GoldengateDb2ConnectionProperties {
-  /** Optional. Input only. The password Oracle Goldengate uses for Db2 connection in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Security protocol for the DB2 database. */
   securityProtocol?:
     | GoldengateDb2ConnectionPropertiesSecurityProtocolEnum
     | (string & {})
     | undefined;
-  /** Optional. The name or address of a host. */
-  host?: string | undefined;
+  /** Optional. The technology type of Db2Connection. */
+  technologyType?: string | undefined;
+  /** Optional. Input only. The password Oracle Goldengate uses for Db2 connection in plain text. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. The port of an endpoint usually specified for a connection. */
+  port?: number | undefined;
+  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
+  additionalAttributes?: NameValuePairList | undefined;
+  /** Optional. The file which contains the self-signed server certificate / Certificate Authority (CA) certificate. */
+  sslServerCertificateFile?: string | undefined;
   /** Optional. The keystash file which contains the encrypted password to the key database file. Not supported for IBM Db2 for i. */
   sslClientKeystashFile?: string | undefined;
   /** Optional. The keystore file created at the client containing the server certificate / CA root certificate. Not supported for IBM Db2 for i. */
   sslClientKeystoredbFile?: string | undefined;
-  /** Optional. The technology type of Db2Connection. */
-  technologyType?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Db2 connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  passwordSecretVersion?: string | undefined;
   /** Optional. The name of the database. */
   database?: string | undefined;
-  /** Optional. The port of an endpoint usually specified for a connection. */
-  port?: number | undefined;
-  /** Optional. The file which contains the self-signed server certificate / Certificate Authority (CA) certificate. */
-  sslServerCertificateFile?: string | undefined;
   /** Optional. The username Oracle Goldengate uses to connect to the DB2 database. */
   username?: string | undefined;
-  /** Optional. An array of name-value pair attribute entries. Used as additional parameters in connection string. */
-  additionalAttributes?: NameValuePairList | undefined;
-}
-export type GoldengateKafkaConnectionPropertiesSecurityProtocolEnum =
-  | "KAFKA_SECURITY_PROTOCOL_UNSPECIFIED"
-  | "SSL"
-  | "SASL_SSL"
-  | "PLAINTEXT"
-  | "SASL_PLAINTEXT";
-/** Represents a Kafka bootstrap server with host name, optional port defaults to 9092, and an optional private ip. */
-export interface KafkaBootstrapServer {
-  /** Optional. The port of an endpoint usually specified for a connection. */
-  port?: number | undefined;
-  /** Optional. The private IP address of the connection's endpoint in the customer's VCN, typically a database endpoint or a big data endpoint (e.g. Kafka bootstrap server). In case the privateIp is provided, the subnetId must also be provided. In case the privateIp (and the subnetId) is not provided it is assumed the datasource is publicly accessible. In case the connection is accessible only privately, the lack of privateIp will result in not being able to access the connection. */
-  privateIpAddress?: string | undefined;
-  /** Required. The name or address of a host. */
-  host?: string | undefined;
-}
-export type KafkaBootstrapServerList = Array<KafkaBootstrapServer>;
-/** The properties of GoldengateKafkaConnection. */
-export interface GoldengateKafkaConnectionProperties {
-  /** Optional. The base64 encoded content of the producer.properties file. */
-  producerPropertiesFile?: string | undefined;
-  /** Optional. Security Type for Kafka. */
-  securityProtocol?:
-    | GoldengateKafkaConnectionPropertiesSecurityProtocolEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The username Oracle Goldengate uses to connect the associated system of the given technology. */
-  username?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  sslKeyPasswordSecretVersion?: string | undefined;
-  /** Optional. The OCID of the Kafka cluster being referenced from OCI Streaming with Apache Kafka. */
-  clusterId?: string | undefined;
-  /** Optional. Input only. The TrustStore password in plain text. */
-  trustStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The password for the cert inside of the KeyStore in plain text. */
-  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The OCID of the stream pool being referenced. */
-  streamPoolId?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  keyStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Input only. The KeyStore password in plain text. */
-  keyStorePassword?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The base64 encoded content of the TrustStore file. */
-  trustStoreFile?: string | undefined;
-  /** Optional. Kafka bootstrap. Equivalent of bootstrap.servers configuration property in Kafka: list of KafkaBootstrapServer objects specified by host/port. Used for establishing the initial connection to the Kafka cluster. Example: "server1.example.com:9092,server2.example.com:9092" */
-  bootstrapServers?: KafkaBootstrapServerList | undefined;
-  /** Optional. The technology type of KafkaConnection. */
-  technologyType?: string | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}. */
-  trustStorePasswordSecretVersion?: string | undefined;
-  /** Optional. Specifies that the user intends to authenticate to the instance using a resource principal. Applicable only for OCI Streaming connections. */
-  useResourcePrincipal?: boolean | undefined;
-  /** Optional. The base64 encoded content of the KeyStore file. */
-  keyStoreFile?: string | undefined;
-  /** Optional. The base64 encoded content of the consumer.properties file. */
-  consumerPropertiesFile?: string | undefined;
-  /** Optional. Input only. The password for Kafka basic/SASL auth in plain text. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password for Kafka basic/SASL auth. Format: projects/{project}/secrets/{secret}/versions/{version}. */
+  /** Optional. Input only. The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Db2 connection. Format: projects/{project}/secrets/{secret}/versions/{version}. */
   passwordSecretVersion?: string | undefined;
+  /** Optional. The name or address of a host. */
+  host?: string | undefined;
 }
 /** The properties of a GoldengateConnection. */
 export interface GoldengateConnectionProperties {
-  /** Properties for an Oracle NoSQL connection. */
-  oracleNosqlConnectionProperties?: GoldengateOracleNosqlConnectionProperties | undefined;
-  /** Properties for an HDFS connection. */
-  hdfsConnectionProperties?: GoldengateHdfsConnectionProperties | undefined;
-  /** Optional. Metadata about this specific object. */
-  description?: string | undefined;
-  /** Output only. The Ingress IPs of the GoldengateConnection. */
-  ingressIpAddresses?: StringList | undefined;
-  /** Properties for a Microsoft Fabric connection. */
-  microsoftFabricConnectionProperties?: GoldengateMicrosoftFabricConnectionProperties | undefined;
-  /** Properties for a Redis connection. */
-  redisConnectionProperties?: GoldengateRedisConnectionProperties | undefined;
+  /** Properties for a PostgreSQL connection. */
+  postgresqlConnectionProperties?: GoldengatePostgresqlConnectionProperties | undefined;
+  /** Properties for a Google Pub/Sub connection. */
+  googlePubsubConnectionProperties?: GoldengateGooglePubsubConnectionProperties | undefined;
+  /** Output only. The [OCID] of the connection being referenced. */
+  ocid?: string | undefined;
+  /** Properties for an Iceberg connection. */
+  icebergConnectionProperties?: GoldengateIcebergConnectionProperties | undefined;
   /** Properties for an Amazon S3 connection. */
   amazonS3ConnectionProperties?: GoldengateAmazonS3ConnectionProperties | undefined;
+  /** Required. An object's Display Name. */
+  displayName?: string | undefined;
+  /** Properties for a Mysql Connection. */
+  mysqlConnectionProperties?: GoldengateMysqlConnectionProperties | undefined;
+  /** Optional. Metadata about this specific object. */
+  description?: string | undefined;
+  /** Output only. Describes the object's current state in detail. For example, it can be used to provide actionable information for a resource in a Failed state. */
+  lifecycleDetails?: string | undefined;
+  /** Properties for an Elasticsearch connection. */
+  elasticsearchConnectionProperties?: GoldengateElasticsearchConnectionProperties | undefined;
+  /** Required. The connection type. */
+  connectionType?: GoldengateConnectionPropertiesConnectionTypeEnum | (string & {}) | undefined;
   /** Output only. The time the resource was last updated. */
   updateTime?: string | undefined;
-  /** Properties for a MongoDB connection. */
-  mongodbConnectionProperties?: GoldengateMongodbConnectionProperties | undefined;
+  /** Properties for a Microsoft Fabric connection. */
+  microsoftFabricConnectionProperties?: GoldengateMicrosoftFabricConnectionProperties | undefined;
+  /** Properties for a Snowflake connection. */
+  snowflakeConnectionProperties?: GoldengateSnowflakeConnectionProperties | undefined;
   /** Properties for a Google Cloud Storage Connection. */
   googleCloudStorageConnectionProperties?:
     | GoldengateGoogleCloudStorageConnectionProperties
     | undefined;
-  /** Properties for a Generic Connection. */
-  genericConnectionProperties?: GoldengateGenericConnectionProperties | undefined;
-  /** Output only. Describes the object's current state in detail. For example, it can be used to provide actionable information for a resource in a Failed state. */
-  lifecycleDetails?: string | undefined;
-  /** Properties for an Azure Synapse Analytics connection. */
-  azureSynapseAnalyticsConnectionProperties?:
-    | GoldengateAzureSynapseAnalyticsConnectionProperties
-    | undefined;
-  /** Properties for a Kafka Schema Registry Connection. */
-  kafkaSchemaRegistryConnectionProperties?:
-    | GoldengateKafkaSchemaRegistryConnectionProperties
-    | undefined;
-  /** Properties for a PostgreSQL connection. */
-  postgresqlConnectionProperties?: GoldengatePostgresqlConnectionProperties | undefined;
-  /** Properties for a Microsoft SQL Server connection. */
-  microsoftSqlserverConnectionProperties?:
-    | GoldengateMicrosoftSqlserverConnectionProperties
-    | undefined;
+  /** Output only. The Ingress IPs of the GoldengateConnection. */
+  ingressIpAddresses?: StringList | undefined;
+  /** Optional. The routing method for the GoldengateConnection. */
+  routingMethod?: GoldengateConnectionPropertiesRoutingMethodEnum | (string & {}) | undefined;
+  /** Properties for a Kafka Connection. */
+  kafkaConnectionProperties?: GoldengateKafkaConnectionProperties | undefined;
   /** Properties for a Google BigQuery Connection. */
   googleBigQueryConnectionProperties?: GoldengateGoogleBigQueryConnectionProperties | undefined;
+  /** Properties for a MongoDB connection. */
+  mongodbConnectionProperties?: GoldengateMongodbConnectionProperties | undefined;
+  /** Properties for an Oracle NoSQL connection. */
+  oracleNosqlConnectionProperties?: GoldengateOracleNosqlConnectionProperties | undefined;
+  /** Properties for an HDFS connection. */
+  hdfsConnectionProperties?: GoldengateHdfsConnectionProperties | undefined;
   /** Properties for an Azure Data Lake Storage Connection. */
   azureDataLakeStorageConnectionProperties?:
     | GoldengateAzureDataLakeStorageConnectionProperties
     | undefined;
-  /** Properties for an Elasticsearch connection. */
-  elasticsearchConnectionProperties?: GoldengateElasticsearchConnectionProperties | undefined;
-  /** Output only. The [OCID] of the connection being referenced. */
-  ocid?: string | undefined;
-  /** Properties for a Java Message Service connection. */
-  javaMessageServiceConnectionProperties?:
-    | GoldengateJavaMessageServiceConnectionProperties
-    | undefined;
-  /** Properties for a Google Pub/Sub connection. */
-  googlePubsubConnectionProperties?: GoldengateGooglePubsubConnectionProperties | undefined;
-  /** Properties for an Oracle Database Connection. */
-  oracleConnectionProperties?: GoldengateOracleConnectionProperties | undefined;
+  /** Properties for an Amazon Redshift connection. */
+  amazonRedshiftConnectionProperties?: GoldengateAmazonRedshiftConnectionProperties | undefined;
+  /** Properties for an OCI Object Storage Connection. */
+  ociObjectStorageConnectionProperties?: GoldengateOciObjectStorageConnectionProperties | undefined;
   /** Properties for an Amazon Kinesis connection. */
   amazonKinesisConnectionProperties?: GoldengateAmazonKinesisConnectionProperties | undefined;
-  /** Required. The connection type. */
-  connectionType?: GoldengateConnectionPropertiesConnectionTypeEnum | (string & {}) | undefined;
-  /** Properties for a Goldengate Connection. */
-  goldengateConnectionProperties?: GoldengateGoldengateConnectionProperties | undefined;
-  /** Optional. The routing method for the GoldengateConnection. */
-  routingMethod?: GoldengateConnectionPropertiesRoutingMethodEnum | (string & {}) | undefined;
-  /** Properties for a Snowflake connection. */
-  snowflakeConnectionProperties?: GoldengateSnowflakeConnectionProperties | undefined;
-  /** Output only. The lifecycle state of the connection. */
-  lifecycleState?: GoldengateConnectionPropertiesLifecycleStateEnum | (string & {}) | undefined;
-  /** Required. An object's Display Name. */
-  displayName?: string | undefined;
-  /** Properties for an Iceberg connection. */
-  icebergConnectionProperties?: GoldengateIcebergConnectionProperties | undefined;
+  /** Properties for a Kafka Schema Registry Connection. */
+  kafkaSchemaRegistryConnectionProperties?:
+    | GoldengateKafkaSchemaRegistryConnectionProperties
+    | undefined;
+  /** Properties for a Generic Connection. */
+  genericConnectionProperties?: GoldengateGenericConnectionProperties | undefined;
   /** Properties for a Databricks connection. */
   databricksConnectionProperties?: GoldengateDatabricksConnectionProperties | undefined;
   /** Properties for an Oracle AI Data Platform connection. */
   oracleAiDataPlatformConnectionProperties?:
     | GoldengateOracleAIDataPlatformConnectionProperties
     | undefined;
-  /** Properties for a Mysql Connection. */
-  mysqlConnectionProperties?: GoldengateMysqlConnectionProperties | undefined;
-  /** Properties for an Amazon Redshift connection. */
-  amazonRedshiftConnectionProperties?: GoldengateAmazonRedshiftConnectionProperties | undefined;
-  /** Properties for an OCI Object Storage Connection. */
-  ociObjectStorageConnectionProperties?: GoldengateOciObjectStorageConnectionProperties | undefined;
+  /** Properties for an Azure Synapse Analytics connection. */
+  azureSynapseAnalyticsConnectionProperties?:
+    | GoldengateAzureSynapseAnalyticsConnectionProperties
+    | undefined;
+  /** Properties for a Redis connection. */
+  redisConnectionProperties?: GoldengateRedisConnectionProperties | undefined;
+  /** Properties for a Java Message Service connection. */
+  javaMessageServiceConnectionProperties?:
+    | GoldengateJavaMessageServiceConnectionProperties
+    | undefined;
+  /** Properties for a Microsoft SQL Server connection. */
+  microsoftSqlserverConnectionProperties?:
+    | GoldengateMicrosoftSqlserverConnectionProperties
+    | undefined;
+  /** Properties for an Oracle Database Connection. */
+  oracleConnectionProperties?: GoldengateOracleConnectionProperties | undefined;
+  /** Output only. The lifecycle state of the connection. */
+  lifecycleState?: GoldengateConnectionPropertiesLifecycleStateEnum | (string & {}) | undefined;
+  /** Properties for a Goldengate Connection. */
+  goldengateConnectionProperties?: GoldengateGoldengateConnectionProperties | undefined;
   /** Properties for a DB2 connection. */
   db2ConnectionProperties?: GoldengateDb2ConnectionProperties | undefined;
-  /** Properties for a Kafka Connection. */
-  kafkaConnectionProperties?: GoldengateKafkaConnectionProperties | undefined;
 }
 /** Details of the GoldengateConnection resource. */
 export interface GoldengateConnection {
   /** Required. Immutable. The properties of the GoldengateConnection. */
   properties?: GoldengateConnectionProperties | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where Oracle GoldengateConnection is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
-  /** Output only. The ID of the subscription entitlement associated with the GoldengateConnection. */
-  entitlementId?: string | undefined;
-  /** Optional. Immutable. The name of the OdbSubnet associated with the GoldengateConnection for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  odbSubnet?: string | undefined;
   /** Optional. The labels or tags associated with the GoldengateConnection. */
   labels?: StringMap | undefined;
+  /** Output only. The ID of the subscription entitlement associated with the GoldengateConnection. */
+  entitlementId?: string | undefined;
   /** Optional. Immutable. The name of the OdbNetwork associated with the GoldengateConnection. The format is projects/{project}/locations/{location}/odbNetworks/{odb_network}. It is optional but if specified, this should match the parent ODBNetwork of the OdbSubnet. */
   odbNetwork?: string | undefined;
+  /** Optional. Immutable. The name of the OdbSubnet associated with the GoldengateConnection for IP allocation. Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  odbSubnet?: string | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where Oracle GoldengateConnection is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
   /** Output only. The date and time that the GoldengateConnection was created. */
   createTime?: string | undefined;
   /** Identifier. The name of the GoldengateConnection resource in the following format: projects/{project}/locations/{region}/goldengateConnections/{goldengate_connection} */
@@ -2599,27 +2599,10 @@ export interface CreateProjectsLocationsGoldengateConnectionsRequest extends Gol
   /** Required. The ID of the GoldengateConnection to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   goldengateConnectionId?: string | undefined;
 }
-export type GoldengateDeploymentLockTypeEnum = "LOCK_TYPE_UNSPECIFIED" | "FULL" | "DELETE";
-/** The lock of the GoldengateDeployment. */
-export interface GoldengateDeploymentLock {
-  /** Output only. The compartment id. */
-  compartmentId?: string | undefined;
-  /** Output only. The message. */
-  message?: string | undefined;
-  /** Output only. The time created. */
-  createTime?: string | undefined;
-  /** Output only. The type of lock. */
-  type?: GoldengateDeploymentLockTypeEnum | (string & {}) | undefined;
-  /** Output only. The related resource id. */
-  relatedResourceId?: string | undefined;
-}
-export type GoldengateDeploymentLockList = Array<GoldengateDeploymentLock>;
-/** The ingress IPs of the GoldengateDeployment. */
-export interface IngressIp {
-  /** Output only. The ingress IP. */
-  ingressIpAddress?: string | undefined;
-}
-export type IngressIpList = Array<IngressIp>;
+export type GoldengateDeploymentPropertiesCategoryEnum =
+  | "GOLDENGATE_DEPLOYMENT_CATEGORY_UNSPECIFIED"
+  | "DATA_REPLICATION"
+  | "DATA_TRANSFORMS";
 export type GoldengateMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -2653,22 +2636,95 @@ export type GoldengateDeploymentPropertiesLifecycleStateEnum =
   | "WAITING";
 /** The placement of the GoldengateDeployment. */
 export interface GoldengatePlacement {
-  /** Output only. The fault domain. */
-  faultDomain?: string | undefined;
   /** Output only. The availability domain. */
   availabilityDomain?: string | undefined;
+  /** Output only. The fault domain. */
+  faultDomain?: string | undefined;
 }
 export type GoldengatePlacementList = Array<GoldengatePlacement>;
+export type GoldengateDeploymentPropertiesDeploymentRoleEnum =
+  | "GOLDENGATE_DEPLOYMENT_ROLE_TYPE_UNSPECIFIED"
+  | "PRIMARY"
+  | "STANDBY";
+export type GoldengateDeploymentPropertiesLicenseModelEnum =
+  | "LICENSE_MODEL_UNSPECIFIED"
+  | "LICENSE_INCLUDED"
+  | "BRING_YOUR_OWN_LICENSE";
+export type GoldengateBackupScheduleFrequencyBackupScheduledEnum =
+  | "FREQUENCY_BACKUP_SCHEDULED_UNSPECIFIED"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY";
+/** The backup schedule of the GoldengateDeployment. */
+export interface GoldengateBackupSchedule {
+  /** Output only. The timestamp of when the backup was scheduled. */
+  backupScheduledTime?: string | undefined;
+  /** Output only. The compartment id. */
+  compartmentId?: string | undefined;
+  /** Output only. The bucket name. */
+  bucket?: string | undefined;
+  /** Output only. If metadata only. */
+  metadataOnly?: boolean | undefined;
+  /** Output only. The frequency backup scheduled. */
+  frequencyBackupScheduled?:
+    | GoldengateBackupScheduleFrequencyBackupScheduledEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The namespace name. */
+  namespace?: string | undefined;
+}
+export type DeploymentDiagnosticDataDiagnosticStateEnum =
+  | "DIAGNOSTIC_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "SUCCEEDED"
+  | "FAILED";
+/** The deployment diagnostic data. */
+export interface DeploymentDiagnosticData {
+  /** Output only. The object name. */
+  object?: string | undefined;
+  /** Output only. The diagnostic state. */
+  diagnosticState?: DeploymentDiagnosticDataDiagnosticStateEnum | (string & {}) | undefined;
+  /** Output only. The time diagnostic start. */
+  diagnosticStartTime?: string | undefined;
+  /** Output only. The bucket name. */
+  bucket?: string | undefined;
+  /** Output only. The namespace name. */
+  namespace?: string | undefined;
+  /** Output only. The time diagnostic end. */
+  diagnosticEndTime?: string | undefined;
+}
+/** The maintenance configuration of the GoldengateDeployment. */
+export interface GoldengateMaintenanceConfig {
+  /** Optional. Defines auto upgrade period for releases with security fix. Manually configured period cannot be longer than service defined period for security releases. Not passing this field during create will equate to using the service default. */
+  securityPatchUpgradePeriodDays?: number | undefined;
+  /** Optional. By default auto upgrade for interim releases are not enabled. If auto-upgrade is enabled for interim release, you have to specify interim_release_upgrade_period_days too. */
+  isInterimReleaseAutoUpgradeEnabled?: boolean | undefined;
+  /** Optional. Defines auto upgrade period for major releases. Manually configured period cannot be longer than service defined period for major releases. Not passing this field during create will equate to using the service default. */
+  majorReleaseUpgradePeriodDays?: number | undefined;
+  /** Optional. Defines auto upgrade period for bundle releases. Manually configured period cannot be longer than service defined period for bundle releases. This period must be shorter or equal to major release upgrade period. Not passing this field during create will equate to using the service default. */
+  bundleReleaseUpgradePeriodDays?: number | undefined;
+  /** Optional. Defines auto upgrade period for interim releases. This period must be shorter or equal to bundle release upgrade period. */
+  interimReleaseUpgradePeriodDays?: number | undefined;
+}
+export type GoldengateDeploymentPropertiesNextMaintenanceActionTypeEnum =
+  | "NEXT_MAINTENANCE_ACTION_TYPE_UNSPECIFIED"
+  | "UPGRADE";
+/** The ingress IPs of the GoldengateDeployment. */
+export interface IngressIp {
+  /** Output only. The ingress IP. */
+  ingressIpAddress?: string | undefined;
+}
+export type IngressIpList = Array<IngressIp>;
 /** The group to roles mapping of the GoldengateDeployment. */
 export interface GoldengateGroupToRolesMapping {
   /** Output only. The administrator group id. */
   administratorGroupId?: string | undefined;
+  /** Output only. The security group id. */
+  securityGroupId?: string | undefined;
   /** Output only. The operator group id. */
   operatorGroupId?: string | undefined;
   /** Output only. The user group id. */
   userGroupId?: string | undefined;
-  /** Output only. The security group id. */
-  securityGroupId?: string | undefined;
 }
 export type GoldengateOggDeploymentCredentialStoreEnum =
   | "CREDENTIAL_STORE_UNSPECIFIED"
@@ -2676,38 +2732,42 @@ export type GoldengateOggDeploymentCredentialStoreEnum =
   | "IAM";
 /** The Ogg data of the GoldengateDeployment. */
 export interface GoldengateOggDeployment {
+  /** Output only. The group to roles mapping of the GoldengateDeployment. */
+  groupRolesMapping?: GoldengateGroupToRolesMapping | undefined;
   /** Optional. Input only. The Goldengate deployment console password in plain text. */
   adminPassword?: string | Redacted.Redacted<string> | undefined;
   /** Output only. The identity domain id of the GoldengateDeployment. */
   identityDomainId?: string | undefined;
   /** Optional. Version of OGG */
   oggVersion?: string | undefined;
-  /** Required. The Goldengate deployment console username. */
-  adminUsername?: string | undefined;
-  /** Output only. The group to roles mapping of the GoldengateDeployment. */
-  groupRolesMapping?: GoldengateGroupToRolesMapping | undefined;
-  /** Required. The name given to the Goldengate service deployment. The name must be 1 to 32 characters long, must contain only alphanumeric characters and must start with a letter. */
-  deployment?: string | undefined;
   /** Output only. The certificate of the GoldengateDeployment. */
   certificate?: string | undefined;
+  /** Output only. The credential store of the GoldengateDeployment. */
+  credentialStore?: GoldengateOggDeploymentCredentialStoreEnum | (string & {}) | undefined;
   /** Optional. Input only. The Goldengate deployment console password secret version. */
   adminPasswordSecretVersion?: string | undefined;
   /** Output only. The password secret id of the GoldengateDeployment. */
   passwordSecretId?: string | undefined;
-  /** Output only. The credential store of the GoldengateDeployment. */
-  credentialStore?: GoldengateOggDeploymentCredentialStoreEnum | (string & {}) | undefined;
+  /** Required. The Goldengate deployment console username. */
+  adminUsername?: string | undefined;
+  /** Required. The name given to the Goldengate service deployment. The name must be 1 to 32 characters long, must contain only alphanumeric characters and must start with a letter. */
+  deployment?: string | undefined;
 }
-export type GoldengateDeploymentPropertiesNextMaintenanceActionTypeEnum =
-  | "NEXT_MAINTENANCE_ACTION_TYPE_UNSPECIFIED"
-  | "UPGRADE";
-export type GoldengateDeploymentPropertiesLicenseModelEnum =
-  | "LICENSE_MODEL_UNSPECIFIED"
-  | "LICENSE_INCLUDED"
-  | "BRING_YOUR_OWN_LICENSE";
-export type GoldengateDeploymentPropertiesDeploymentRoleEnum =
-  | "GOLDENGATE_DEPLOYMENT_ROLE_TYPE_UNSPECIFIED"
-  | "PRIMARY"
-  | "STANDBY";
+export type GoldengateDeploymentLockTypeEnum = "LOCK_TYPE_UNSPECIFIED" | "FULL" | "DELETE";
+/** The lock of the GoldengateDeployment. */
+export interface GoldengateDeploymentLock {
+  /** Output only. The compartment id. */
+  compartmentId?: string | undefined;
+  /** Output only. The time created. */
+  createTime?: string | undefined;
+  /** Output only. The related resource id. */
+  relatedResourceId?: string | undefined;
+  /** Output only. The type of lock. */
+  type?: GoldengateDeploymentLockTypeEnum | (string & {}) | undefined;
+  /** Output only. The message. */
+  message?: string | undefined;
+}
+export type GoldengateDeploymentLockList = Array<GoldengateDeploymentLock>;
 export type GoldengateDeploymentPropertiesLifecycleSubStateEnum =
   | "GOLDENGATE_DEPLOYMENT_LIFECYCLE_SUB_STATE_UNSPECIFIED"
   | "RECOVERING"
@@ -2718,189 +2778,129 @@ export type GoldengateDeploymentPropertiesLifecycleSubStateEnum =
   | "RESTORING"
   | "BACKING_UP"
   | "ROLLING_BACK";
-/** The maintenance configuration of the GoldengateDeployment. */
-export interface GoldengateMaintenanceConfig {
-  /** Optional. Defines auto upgrade period for interim releases. This period must be shorter or equal to bundle release upgrade period. */
-  interimReleaseUpgradePeriodDays?: number | undefined;
-  /** Optional. Defines auto upgrade period for major releases. Manually configured period cannot be longer than service defined period for major releases. Not passing this field during create will equate to using the service default. */
-  majorReleaseUpgradePeriodDays?: number | undefined;
-  /** Optional. By default auto upgrade for interim releases are not enabled. If auto-upgrade is enabled for interim release, you have to specify interim_release_upgrade_period_days too. */
-  isInterimReleaseAutoUpgradeEnabled?: boolean | undefined;
-  /** Optional. Defines auto upgrade period for releases with security fix. Manually configured period cannot be longer than service defined period for security releases. Not passing this field during create will equate to using the service default. */
-  securityPatchUpgradePeriodDays?: number | undefined;
-  /** Optional. Defines auto upgrade period for bundle releases. Manually configured period cannot be longer than service defined period for bundle releases. This period must be shorter or equal to major release upgrade period. Not passing this field during create will equate to using the service default. */
-  bundleReleaseUpgradePeriodDays?: number | undefined;
-}
-export type DeploymentDiagnosticDataDiagnosticStateEnum =
-  | "DIAGNOSTIC_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "SUCCEEDED"
-  | "FAILED";
-/** The deployment diagnostic data. */
-export interface DeploymentDiagnosticData {
-  /** Output only. The bucket name. */
-  bucket?: string | undefined;
-  /** Output only. The object name. */
-  object?: string | undefined;
-  /** Output only. The diagnostic state. */
-  diagnosticState?: DeploymentDiagnosticDataDiagnosticStateEnum | (string & {}) | undefined;
-  /** Output only. The time diagnostic end. */
-  diagnosticEndTime?: string | undefined;
-  /** Output only. The namespace name. */
-  namespace?: string | undefined;
-  /** Output only. The time diagnostic start. */
-  diagnosticStartTime?: string | undefined;
-}
-export type GoldengateBackupScheduleFrequencyBackupScheduledEnum =
-  | "FREQUENCY_BACKUP_SCHEDULED_UNSPECIFIED"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY";
-/** The backup schedule of the GoldengateDeployment. */
-export interface GoldengateBackupSchedule {
-  /** Output only. If metadata only. */
-  metadataOnly?: boolean | undefined;
-  /** Output only. The namespace name. */
-  namespace?: string | undefined;
-  /** Output only. The timestamp of when the backup was scheduled. */
-  backupScheduledTime?: string | undefined;
-  /** Output only. The compartment id. */
-  compartmentId?: string | undefined;
-  /** Output only. The bucket name. */
-  bucket?: string | undefined;
-  /** Output only. The frequency backup scheduled. */
-  frequencyBackupScheduled?:
-    | GoldengateBackupScheduleFrequencyBackupScheduledEnum
-    | (string & {})
-    | undefined;
-}
-export type GoldengateDeploymentPropertiesCategoryEnum =
-  | "GOLDENGATE_DEPLOYMENT_CATEGORY_UNSPECIFIED"
-  | "DATA_REPLICATION"
-  | "DATA_TRANSFORMS";
 /** Properties of GoldengateDeployment. */
 export interface GoldengateDeploymentProperties {
-  /** Output only. The time last backup scheduled of the GoldengateDeployment. */
-  lastBackupScheduleTime?: string | undefined;
-  /** Output only. The time of next maintenance of the GoldengateDeployment. */
-  nextMaintenanceTime?: string | undefined;
-  /** Output only. The locks of the GoldengateDeployment. */
-  locks?: GoldengateDeploymentLockList | undefined;
-  /** Output only. The ingress ips of the GoldengateDeployment. */
-  ingressIps?: IngressIpList | undefined;
-  /** Output only. The public ip address of the GoldengateDeployment. */
-  publicIpAddress?: string | undefined;
+  /** Output only. The category of the GoldengateDeployment. */
+  category?: GoldengateDeploymentPropertiesCategoryEnum | (string & {}) | undefined;
   /** Optional. The maintenance window of the GoldengateDeployment. */
   maintenanceWindow?: GoldengateMaintenanceWindow | undefined;
   /** Output only. State of the GoldengateDeployment. */
   lifecycleState?: GoldengateDeploymentPropertiesLifecycleStateEnum | (string & {}) | undefined;
-  /** Output only. Whether storage utilization limit is exceeded of the GoldengateDeployment. */
-  isStorageUtilizationLimitExceeded?: boolean | undefined;
-  /** Output only. OCID of the GoldengateDeployment. */
-  ocid?: string | undefined;
+  /** Output only. The time when the role of the GoldengateDeployment was changed. */
+  roleChangeTime?: string | undefined;
+  /** Output only. The deployment backup id of the GoldengateDeployment. */
+  deploymentBackupId?: string | undefined;
+  /** Output only. The public ip address of the GoldengateDeployment. */
+  publicIpAddress?: string | undefined;
+  /** Required. A valid Goldengate Deployment type. For a list of supported types, use the `ListGoldengateDeploymentTypes` operation. */
+  deploymentType?: string | undefined;
   /** Output only. The placements of the GoldengateDeployment. */
   placements?: GoldengatePlacementList | undefined;
-  /** Required. The ogg data of the GoldengateDeployment. */
-  oggData?: GoldengateOggDeployment | undefined;
-  /** Output only. The storage utilization in bytes of the GoldengateDeployment. */
-  storageUtilizationBytes?: string | undefined;
-  /** Output only. The next maintenance description of the GoldengateDeployment. */
-  nextMaintenanceDescription?: string | undefined;
+  /** Output only. The Fully Qualified Domain Name of the GoldengateDeployment. */
+  fqdn?: string | undefined;
+  /** Output only. The load balancer subnet id of the GoldengateDeployment. */
+  loadBalancerSubnetId?: string | undefined;
+  /** Output only. The deployment role of the GoldengateDeployment. */
+  deploymentRole?: GoldengateDeploymentPropertiesDeploymentRoleEnum | (string & {}) | undefined;
+  /** Output only. Whether the GoldengateDeployment is of the latest version. */
+  isLatestVersion?: boolean | undefined;
+  /** Optional. The Oracle license model that applies to a Deployment. */
+  licenseModel?: GoldengateDeploymentPropertiesLicenseModelEnum | (string & {}) | undefined;
+  /** Optional. Indicates if auto scaling is enabled for the Deployment's CPU core count. */
+  isAutoScalingEnabled?: boolean | undefined;
+  /** Output only. The time upgrade required of the GoldengateDeployment. */
+  upgradeRequiredTime?: string | undefined;
+  /** Optional. The description of the GoldengateDeployment. */
+  description?: string | undefined;
+  /** Output only. The backup schedule of the GoldengateDeployment. */
+  backupSchedule?: GoldengateBackupSchedule | undefined;
+  /** Output only. The nsg ids of the GoldengateDeployment. */
+  nsgIds?: StringList | undefined;
+  /** Output only. The deployment diagnostic data of the GoldengateDeployment. */
+  deploymentDiagnosticData?: DeploymentDiagnosticData | undefined;
+  /** Output only. The deployment url of the GoldengateDeployment. */
+  deploymentUrl?: string | undefined;
+  /** Optional. The maintenance configuration of the GoldengateDeployment. */
+  maintenanceConfig?: GoldengateMaintenanceConfig | undefined;
+  /** Output only. Whether the GoldengateDeployment is public. */
+  isPublic?: boolean | undefined;
+  /** Output only. The load balancer id of the GoldengateDeployment. */
+  loadBalancerId?: string | undefined;
+  /** Output only. OCID of the GoldengateDeployment. */
+  ocid?: string | undefined;
   /** Output only. The next maintenance action type of the GoldengateDeployment. */
   nextMaintenanceActionType?:
     | GoldengateDeploymentPropertiesNextMaintenanceActionTypeEnum
     | (string & {})
     | undefined;
-  /** Output only. The deployment url of the GoldengateDeployment. */
-  deploymentUrl?: string | undefined;
-  /** Output only. The nsg ids of the GoldengateDeployment. */
-  nsgIds?: StringList | undefined;
-  /** Optional. The description of the GoldengateDeployment. */
-  description?: string | undefined;
-  /** Optional. The Oracle license model that applies to a Deployment. */
-  licenseModel?: GoldengateDeploymentPropertiesLicenseModelEnum | (string & {}) | undefined;
-  /** Output only. The deployment role of the GoldengateDeployment. */
-  deploymentRole?: GoldengateDeploymentPropertiesDeploymentRoleEnum | (string & {}) | undefined;
+  /** Output only. The time ogg version supported until of the GoldengateDeployment. */
+  oggVersionSupportEndTime?: string | undefined;
+  /** Output only. The private ip address of the GoldengateDeployment. */
+  privateIpAddress?: string | undefined;
+  /** Optional. The environment type of the GoldengateDeployment. */
+  environmentType?: string | undefined;
+  /** Output only. The storage utilization in bytes of the GoldengateDeployment. */
+  storageUtilizationBytes?: string | undefined;
+  /** Output only. The ingress ips of the GoldengateDeployment. */
+  ingressIps?: IngressIpList | undefined;
+  /** Optional. The Minimum number of OCPUs to be made available for this Deployment. */
+  cpuCoreCount?: number | undefined;
+  /** Output only. Whether storage utilization limit is exceeded of the GoldengateDeployment. */
+  isStorageUtilizationLimitExceeded?: boolean | undefined;
+  /** Output only. The next maintenance description of the GoldengateDeployment. */
+  nextMaintenanceDescription?: string | undefined;
+  /** Output only. The time of next maintenance of the GoldengateDeployment. */
+  nextMaintenanceTime?: string | undefined;
+  /** Required. The ogg data of the GoldengateDeployment. */
+  oggData?: GoldengateOggDeployment | undefined;
+  /** Output only. The time the GoldengateDeployment was updated. */
+  updateTime?: string | undefined;
+  /** Output only. The lifecycle details of the GoldengateDeployment. */
+  lifecycleDetails?: string | undefined;
+  /** Output only. The locks of the GoldengateDeployment. */
+  locks?: GoldengateDeploymentLockList | undefined;
+  /** Output only. The time next backup scheduled of the GoldengateDeployment. */
+  nextBackupScheduleTime?: string | undefined;
   /** Output only. The lifecycle sub-state of the GoldengateDeployment. */
   lifecycleSubState?:
     | GoldengateDeploymentPropertiesLifecycleSubStateEnum
     | (string & {})
     | undefined;
-  /** Optional. The maintenance configuration of the GoldengateDeployment. */
-  maintenanceConfig?: GoldengateMaintenanceConfig | undefined;
-  /** Optional. The environment type of the GoldengateDeployment. */
-  environmentType?: string | undefined;
   /** Output only. Whether the GoldengateDeployment is healthy. */
   healthy?: boolean | undefined;
-  /** Output only. The deployment diagnostic data of the GoldengateDeployment. */
-  deploymentDiagnosticData?: DeploymentDiagnosticData | undefined;
-  /** Output only. Whether the GoldengateDeployment is of the latest version. */
-  isLatestVersion?: boolean | undefined;
-  /** Output only. The time when the role of the GoldengateDeployment was changed. */
-  roleChangeTime?: string | undefined;
-  /** Output only. The Fully Qualified Domain Name of the GoldengateDeployment. */
-  fqdn?: string | undefined;
-  /** Output only. The time the GoldengateDeployment was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Indicates if auto scaling is enabled for the Deployment's CPU core count. */
-  isAutoScalingEnabled?: boolean | undefined;
-  /** Required. A valid Goldengate Deployment type. For a list of supported types, use the `ListGoldengateDeploymentTypes` operation. */
-  deploymentType?: string | undefined;
-  /** Output only. The load balancer id of the GoldengateDeployment. */
-  loadBalancerId?: string | undefined;
-  /** Output only. The backup schedule of the GoldengateDeployment. */
-  backupSchedule?: GoldengateBackupSchedule | undefined;
-  /** Output only. The time upgrade required of the GoldengateDeployment. */
-  upgradeRequiredTime?: string | undefined;
-  /** Output only. The lifecycle details of the GoldengateDeployment. */
-  lifecycleDetails?: string | undefined;
-  /** Output only. The deployment backup id of the GoldengateDeployment. */
-  deploymentBackupId?: string | undefined;
-  /** Output only. The category of the GoldengateDeployment. */
-  category?: GoldengateDeploymentPropertiesCategoryEnum | (string & {}) | undefined;
-  /** Output only. The load balancer subnet id of the GoldengateDeployment. */
-  loadBalancerSubnetId?: string | undefined;
-  /** Output only. The private ip address of the GoldengateDeployment. */
-  privateIpAddress?: string | undefined;
-  /** Optional. The Minimum number of OCPUs to be made available for this Deployment. */
-  cpuCoreCount?: number | undefined;
-  /** Output only. The time next backup scheduled of the GoldengateDeployment. */
-  nextBackupScheduleTime?: string | undefined;
-  /** Output only. The time ogg version supported until of the GoldengateDeployment. */
-  oggVersionSupportEndTime?: string | undefined;
-  /** Output only. Whether the GoldengateDeployment is public. */
-  isPublic?: boolean | undefined;
+  /** Output only. The time last backup scheduled of the GoldengateDeployment. */
+  lastBackupScheduleTime?: string | undefined;
 }
 /** GoldengateDeployment Goldengate Deployment resource model. */
 export interface GoldengateDeployment {
   /** Required. Immutable. The display name for the GoldengateDeployment. */
   displayName?: string | undefined;
-  /** Identifier. The name of the GoldengateDeployment resource in the following format: projects/{project}/locations/{region}/goldengateDeployments/{goldengate_deployment} */
-  name?: string | undefined;
-  /** Required. Immutable. The name of the OdbSubnet associated with the GoldengateDeployment for IP allocation. */
-  odbSubnet?: string | undefined;
-  /** Optional. The labels or tags associated with the GoldengateDeployment. */
-  labels?: StringMap | undefined;
-  /** Optional. Immutable. The name of the OdbNetwork associated with the GoldengateDeployment. */
-  odbNetwork?: string | undefined;
-  /** Output only. The date and time that the GoldengateDeployment was created. */
-  createTime?: string | undefined;
   /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
   ociUrl?: string | undefined;
-  /** Required. Immutable. The properties of the GoldengateDeployment. */
-  properties?: GoldengateDeploymentProperties | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where Oracle GoldengateDeployment is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
+  /** Optional. Immutable. The name of the OdbNetwork associated with the GoldengateDeployment. */
+  odbNetwork?: string | undefined;
   /** Output only. The ID of the subscription entitlement associated with the GoldengateDeployment */
   entitlementId?: string | undefined;
+  /** Output only. The date and time that the GoldengateDeployment was created. */
+  createTime?: string | undefined;
+  /** Required. Immutable. The name of the OdbSubnet associated with the GoldengateDeployment for IP allocation. */
+  odbSubnet?: string | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where Oracle GoldengateDeployment is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
+  /** Optional. The labels or tags associated with the GoldengateDeployment. */
+  labels?: StringMap | undefined;
+  /** Required. Immutable. The properties of the GoldengateDeployment. */
+  properties?: GoldengateDeploymentProperties | undefined;
+  /** Identifier. The name of the GoldengateDeployment resource in the following format: projects/{project}/locations/{region}/goldengateDeployments/{goldengate_deployment} */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsGoldengateDeploymentsRequest extends GoldengateDeployment {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. The ID of the GoldengateDeployment to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
-  goldengateDeploymentId?: string | undefined;
   /** Required. The value for parent of the GoldengateDeployment in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Required. The ID of the GoldengateDeployment to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
+  goldengateDeploymentId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type OdbNetworkStateEnum =
   | "STATE_UNSPECIFIED"
@@ -2920,30 +2920,30 @@ export interface ServiceConnectivityConfig {
 }
 /** Represents OdbNetwork resource. */
 export interface OdbNetwork {
-  /** Output only. The ID of the subscription entitlement associated with the OdbNetwork. */
-  entitlementId?: string | undefined;
-  /** Optional. Labels or tags associated with the resource. */
-  labels?: StringMap | undefined;
-  /** Optional. Immutable. The GCP Oracle zone where OdbNetwork is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
-  gcpOracleZone?: string | undefined;
-  /** Output only. Indicates whether the OdbNetwork is currently reconciling changes. */
-  reconciling?: boolean | undefined;
   /** Identifier. The name of the OdbNetwork resource in the following format: projects/{project}/locations/{region}/odbNetworks/{odb_network} */
   name?: string | undefined;
-  /** Output only. State of the ODB Network. */
-  state?: OdbNetworkStateEnum | (string & {}) | undefined;
+  /** Optional. Immutable. The GCP Oracle zone where OdbNetwork is hosted. Example: us-east4-b-r2. If not specified, the system will pick a zone based on availability. */
+  gcpOracleZone?: string | undefined;
   /** Required. Immutable. The name of the VPC network in the following format: projects/{project}/global/networks/{network} */
   network?: string | undefined;
-  /** Output only. The date and time that the OdbNetwork was created. */
-  createTime?: string | undefined;
+  /** Output only. State of the ODB Network. */
+  state?: OdbNetworkStateEnum | (string & {}) | undefined;
   /** Optional. Configuration to enable the service (Oracledatabase@Google Cloud) to establish connectivity to the database. This should be specified if you intend to associate this OdbNetwork with a DatabaseConnection resource to `ExecuteSQL` on the database, or to create a ServiceIntegration with the Database. Please don't specify it otherwise to avoid complicating the network setup. */
   serviceConnectivityConfig?: ServiceConnectivityConfig | undefined;
+  /** Output only. The ID of the subscription entitlement associated with the OdbNetwork. */
+  entitlementId?: string | undefined;
+  /** Output only. The date and time that the OdbNetwork was created. */
+  createTime?: string | undefined;
+  /** Output only. Indicates whether the OdbNetwork is currently reconciling changes. */
+  reconciling?: boolean | undefined;
+  /** Optional. Labels or tags associated with the resource. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsOdbNetworksRequest extends OdbNetwork {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The parent value for the OdbNetwork in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The ID of the OdbNetwork to create. This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number. */
   odbNetworkId?: string | undefined;
 }
@@ -2958,12 +2958,12 @@ export type OdbDnsZoneStateEnum =
 export interface OdbDnsZone {
   /** Output only. State of the OdbDnsZone. */
   state?: OdbDnsZoneStateEnum | (string & {}) | undefined;
+  /** Output only. The date and time that the OdbDnsZone was created. */
+  createTime?: string | undefined;
   /** Required. Immutable. The DNS suffix for the zone. Ex: abc.example.com. */
   domain?: string | undefined;
   /** Optional. Labels or tags associated with the resource. */
   labels?: StringMap | undefined;
-  /** Output only. The date and time that the OdbDnsZone was created. */
-  createTime?: string | undefined;
   /** Identifier. The name of the OdbDnsZone resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone} */
   name?: string | undefined;
 }
@@ -2984,18 +2984,18 @@ export type OdbSubnetStateEnum =
 export type OdbSubnetPurposeEnum = "PURPOSE_UNSPECIFIED" | "CLIENT_SUBNET" | "BACKUP_SUBNET";
 /** Represents OdbSubnet resource. */
 export interface OdbSubnet {
-  /** Optional. Labels or tags associated with the resource. */
-  labels?: StringMap | undefined;
   /** Required. Immutable. The CIDR range of the subnet. */
   cidrRange?: string | undefined;
   /** Output only. State of the ODB Subnet. */
   state?: OdbSubnetStateEnum | (string & {}) | undefined;
-  /** Identifier. The name of the OdbSubnet resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  name?: string | undefined;
-  /** Required. Immutable. Purpose of the subnet. */
-  purpose?: OdbSubnetPurposeEnum | (string & {}) | undefined;
+  /** Optional. Labels or tags associated with the resource. */
+  labels?: StringMap | undefined;
   /** Output only. The date and time that the OdbNetwork was created. */
   createTime?: string | undefined;
+  /** Required. Immutable. Purpose of the subnet. */
+  purpose?: OdbSubnetPurposeEnum | (string & {}) | undefined;
+  /** Identifier. The name of the OdbSubnet resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsOdbNetworksOdbSubnetsRequest extends OdbSubnet {
   /** Required. The parent value for the OdbSubnet in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}. */
@@ -3006,18 +3006,18 @@ export interface CreateProjectsLocationsOdbNetworksOdbSubnetsRequest extends Odb
   odbSubnetId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAutonomousDatabasesRequest {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the resource in the following format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}. */
   name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCloudExadataInfrastructuresRequest {
+  /** Optional. If set to true, all VM clusters for this Exadata Infrastructure will be deleted. An Exadata Infrastructure can only be deleted once all its VM clusters have been deleted. */
+  force?: boolean | undefined;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The name of the Cloud Exadata Infrastructure in the following format: projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}. */
   name: string;
-  /** Optional. If set to true, all VM clusters for this Exadata Infrastructure will be deleted. An Exadata Infrastructure can only be deleted once all its VM clusters have been deleted. */
-  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsCloudVmClustersRequest {
   /** Required. The name of the Cloud VM Cluster in the following format: projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}. */
@@ -3028,22 +3028,22 @@ export interface DeleteProjectsLocationsCloudVmClustersRequest {
   force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsDatabaseConnectionsRequest {
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The name of the resource in the following format: projects/{project}/locations/{location}/databaseConnections/{database_connection}. */
   name: string;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsDbSystemsRequest {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the DbSystem in the following format: projects/{project}/locations/{location}/dbSystems/{db_system}. */
   name: string;
-}
-export interface DeleteProjectsLocationsExadbVmClustersRequest {
-  /** Required. The name of the ExadbVmCluster in the following format: projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}. */
-  name: string;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+}
+export interface DeleteProjectsLocationsExadbVmClustersRequest {
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The name of the ExadbVmCluster in the following format: projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}. */
+  name: string;
 }
 export interface DeleteProjectsLocationsExascaleDbStorageVaultsRequest {
   /** Required. The name of the ExascaleDbStorageVault in the following format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault}. */
@@ -3052,22 +3052,22 @@ export interface DeleteProjectsLocationsExascaleDbStorageVaultsRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsGoldengateConnectionAssignmentsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the GoldengateConnectionAssignment to delete. Format: projects/{project}/locations/{location}/goldengateConnectionAssignments/{goldengate_connection_assignment} */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsGoldengateConnectionsRequest {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the GoldengateConnection in the following format: projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection}. */
   name: string;
-}
-export interface DeleteProjectsLocationsGoldengateDeploymentsRequest {
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+}
+export interface DeleteProjectsLocationsGoldengateDeploymentsRequest {
   /** Required. The name of the GoldengateDeployment in the following format: projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}. */
   name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOdbNetworksRequest {
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -3076,10 +3076,10 @@ export interface DeleteProjectsLocationsOdbNetworksRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsOdbNetworksOdbDnsZonesRequest {
-  /** Required. The name of the resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}. */
-  name: string;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}. */
+  name: string;
 }
 export interface DeleteProjectsLocationsOdbNetworksOdbSubnetsRequest {
   /** Required. The name of the resource in the following format: projects/{project}/locations/{region}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}. */
@@ -3125,25 +3125,33 @@ export interface EnableIdentityConnectorProjectsLocationsExadbVmClustersRequest 
 }
 /** Represents a bind variable (parameter) for SQL execution. */
 export interface SqlParameter {
-  /** Optional. The name of the SQL bind parameter (excluding the leading colon, e.g. "id"). If omitted, parameters bind positionally based on their order in the list. */
-  name?: string | undefined;
-  /** Optional. Optional: Datatype hint for the parameter (e.g., "VARCHAR2", "NUMBER", "DATE", "TIMESTAMP"). If omitted, the Oracle driver will infer the type from the value string. */
-  typeName?: string | undefined;
   /** Required. Use protobuf.Value so clients can pass ints, bools, and strings natively. */
   value?: unknown | undefined;
+  /** Optional. Optional: Datatype hint for the parameter (e.g., "VARCHAR2", "NUMBER", "DATE", "TIMESTAMP"). If omitted, the Oracle driver will infer the type from the value string. */
+  typeName?: string | undefined;
+  /** Optional. The name of the SQL bind parameter (excluding the leading colon, e.g. "id"). If omitted, parameters bind positionally based on their order in the list. */
+  name?: string | undefined;
 }
 export type SqlParameterList = Array<SqlParameter>;
 /** The request for `DatabaseConnection.ExecuteSql`. */
 export interface ExecuteSqlRequest {
-  /** Optional. Optional: Bind variables (parameters) to be used with the SQL statement. Supports named bind variables (e.g., :dept_id, :status in Oracle SQL) or positional parameters (:1, :2). */
-  params?: SqlParameterList | undefined;
   /** Required. The SQL statement to execute. */
   sqlStatement?: string | undefined;
+  /** Optional. Optional: Bind variables (parameters) to be used with the SQL statement. Supports named bind variables (e.g., :dept_id, :status in Oracle SQL) or positional parameters (:1, :2). */
+  params?: SqlParameterList | undefined;
 }
 export interface ExecuteSqlProjectsLocationsDatabaseConnectionsRequest extends ExecuteSqlRequest {
   /** Required. The name of the DatabaseConnection in the following format: projects/{project}/locations/{location}/databaseConnections/{database_connection}. */
   name: string;
 }
+/** Contains the name and datatype of a column in a SQL Result. */
+export interface Column {
+  /** Required. Name of the column. */
+  name?: string | undefined;
+  /** Required. Database-specific type name (e.g., "VARCHAR2(255)", "NUMBER", "DATE", "CLOB") */
+  type?: string | undefined;
+}
+export type ColumnList = Array<Column>;
 /** A single value in a row from a sql result. */
 export interface Value {
   /** The cell value represented in string format. Timestamps should be converted using RFC3339Nano format. */
@@ -3158,20 +3166,12 @@ export interface Row {
   values?: ValueList | undefined;
 }
 export type RowList = Array<Row>;
-/** Contains the name and datatype of a column in a SQL Result. */
-export interface Column {
-  /** Required. Database-specific type name (e.g., "VARCHAR2(255)", "NUMBER", "DATE", "CLOB") */
-  type?: string | undefined;
-  /** Required. Name of the column. */
-  name?: string | undefined;
-}
-export type ColumnList = Array<Column>;
 /** SqlResult represents the result for the execution of a sql statement. */
 export interface SqlResult {
-  /** Rows returned by the SQL statement. */
-  rows?: RowList | undefined;
   /** List of columns included in the result, including data type. */
   columns?: ColumnList | undefined;
+  /** Rows returned by the SQL statement. */
+  rows?: RowList | undefined;
 }
 export type SqlResultList = Array<SqlResult>;
 export type ExecuteSqlMetadataStatusEnum = "STATUS_UNSPECIFIED" | "OK" | "PARTIAL" | "ERROR";
@@ -3181,10 +3181,10 @@ export interface ExecuteSqlMetadata {
   message?: string | undefined;
   /** Output only. Status of SQL execution. */
   status?: ExecuteSqlMetadataStatusEnum | undefined;
-  /** Set to true if SQL returned a result set larger than the acceptable response size limits and the result was truncated. */
-  partialResult?: boolean | undefined;
   /** The time duration taken to execute the sql statement. */
   executionDuration?: string | undefined;
+  /** Set to true if SQL returned a result set larger than the acceptable response size limits and the result was truncated. */
+  partialResult?: boolean | undefined;
 }
 /** Execute a SQL statement response. */
 export interface ExecuteSqlResponse {
@@ -3208,10 +3208,10 @@ export type GenerateAutonomousDatabaseWalletRequestTypeEnum =
   | "SINGLE";
 /** The request for `AutonomousDatabase.GenerateWallet`. */
 export interface GenerateAutonomousDatabaseWalletRequest {
-  /** Required. The password used to encrypt the keys inside the wallet. The password must be a minimum of 8 characters. */
-  password?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The type of wallet generation for the Autonomous Database. The default value is SINGLE. */
   type?: GenerateAutonomousDatabaseWalletRequestTypeEnum | (string & {}) | undefined;
+  /** Required. The password used to encrypt the keys inside the wallet. The password must be a minimum of 8 characters. */
+  password?: string | Redacted.Redacted<string> | undefined;
   /** Optional. True when requesting regional connection strings in PDB connect info, applicable to cross-region Data Guard only. */
   isRegional?: boolean | undefined;
 }
@@ -3230,14 +3230,14 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
 }
@@ -3305,20 +3305,30 @@ export interface GetProjectsLocationsPluggableDatabasesRequest {
   /** Required. The name of the PluggableDatabase resource in the following format: projects/{project}/locations/{region}/pluggableDatabases/{pluggable_database} */
   name: string;
 }
-/** Wrapper message for the value of a defined tag. */
-export interface DefinedTagValue {
-  /** The tags within the namespace. */
-  tags?: StringMap | undefined;
+export type PluggableDatabaseNodeLevelDetailsOpenModeEnum =
+  | "PLUGGABLE_DATABASE_OPEN_MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | "MOUNTED"
+  | "MIGRATE";
+/** The Pluggable Database Node Level Details. */
+export interface PluggableDatabaseNodeLevelDetails {
+  /** Required. The OCID of the Pluggable Database. */
+  pluggableDatabaseId?: string | undefined;
+  /** Required. The Node name of the Database home. */
+  nodeName?: string | undefined;
+  /** Required. The mode that the pluggable database is in to open it. */
+  openMode?: PluggableDatabaseNodeLevelDetailsOpenModeEnum | undefined;
 }
-export type DefinedTagValueMap = { [key: string]: DefinedTagValue | undefined };
+export type PluggableDatabaseNodeLevelDetailsList = Array<PluggableDatabaseNodeLevelDetails>;
 /** The connection strings used to connect to the Oracle Database. */
 export interface PluggableDatabaseConnectionStrings {
   /** Optional. The default connection string to use to connect to the pluggable database using IP. */
   pdbIpDefault?: string | undefined;
-  /** Optional. All connection strings to use to connect to the pluggable database. */
-  allConnectionStrings?: StringMap | undefined;
   /** Optional. The default connection string to use to connect to the pluggable database. */
   pdbDefault?: string | undefined;
+  /** Optional. All connection strings to use to connect to the pluggable database. */
+  allConnectionStrings?: StringMap | undefined;
 }
 export type PluggableDatabasePropertiesOperationsInsightsStateEnum =
   | "OPERATIONS_INSIGHTS_STATE_UNSPECIFIED"
@@ -3328,22 +3338,12 @@ export type PluggableDatabasePropertiesOperationsInsightsStateEnum =
   | "NOT_ENABLED"
   | "FAILED_ENABLING"
   | "FAILED_DISABLING";
-export type PluggableDatabaseNodeLevelDetailsOpenModeEnum =
-  | "PLUGGABLE_DATABASE_OPEN_MODE_UNSPECIFIED"
-  | "READ_ONLY"
-  | "READ_WRITE"
-  | "MOUNTED"
-  | "MIGRATE";
-/** The Pluggable Database Node Level Details. */
-export interface PluggableDatabaseNodeLevelDetails {
-  /** Required. The mode that the pluggable database is in to open it. */
-  openMode?: PluggableDatabaseNodeLevelDetailsOpenModeEnum | undefined;
-  /** Required. The OCID of the Pluggable Database. */
-  pluggableDatabaseId?: string | undefined;
-  /** Required. The Node name of the Database home. */
-  nodeName?: string | undefined;
+/** Wrapper message for the value of a defined tag. */
+export interface DefinedTagValue {
+  /** The tags within the namespace. */
+  tags?: StringMap | undefined;
 }
-export type PluggableDatabaseNodeLevelDetailsList = Array<PluggableDatabaseNodeLevelDetails>;
+export type DefinedTagValueMap = { [key: string]: DefinedTagValue | undefined };
 export type PluggableDatabasePropertiesLifecycleStateEnum =
   | "PLUGGABLE_DATABASE_LIFECYCLE_STATE_UNSPECIFIED"
   | "PROVISIONING"
@@ -3363,41 +3363,41 @@ export type PluggableDatabasePropertiesLifecycleStateEnum =
 export interface PluggableDatabaseProperties {
   /** Output only. Additional information about the current lifecycle state. */
   lifecycleDetails?: string | undefined;
+  /** Required. The OCID of the CDB. */
+  containerDatabaseOcid?: string | undefined;
+  /** Required. The database name. */
+  pdbName?: string | undefined;
+  /** Optional. Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. */
+  freeformTags?: StringMap | undefined;
+  /** Optional. Pluggable Database Node Level Details */
+  pdbNodeLevelDetails?: PluggableDatabaseNodeLevelDetailsList | undefined;
+  /** Optional. The Connection strings used to connect to the Oracle Database. */
+  connectionStrings?: PluggableDatabaseConnectionStrings | undefined;
   /** Output only. The OCID of the pluggable database. */
   ocid?: string | undefined;
+  /** Required. The OCID of the compartment. */
+  compartmentId?: string | undefined;
+  /** Output only. The status of Operations Insights for this Database. */
+  operationsInsightsState?: PluggableDatabasePropertiesOperationsInsightsStateEnum | undefined;
+  /** Output only. The configuration of the Database Management service. */
+  databaseManagementConfig?: DatabaseManagementConfig | undefined;
   /** Optional. Defined tags for this resource. Each key is predefined and scoped to a namespace. */
   definedTags?: DefinedTagValueMap | undefined;
   /** Optional. The restricted mode of the pluggable database. If a pluggable database is opened in restricted mode, the user needs both create a session and have restricted session privileges to connect to it. */
   isRestricted?: boolean | undefined;
-  /** Optional. The Connection strings used to connect to the Oracle Database. */
-  connectionStrings?: PluggableDatabaseConnectionStrings | undefined;
-  /** Output only. The status of Operations Insights for this Database. */
-  operationsInsightsState?: PluggableDatabasePropertiesOperationsInsightsStateEnum | undefined;
-  /** Optional. Pluggable Database Node Level Details */
-  pdbNodeLevelDetails?: PluggableDatabaseNodeLevelDetailsList | undefined;
-  /** Optional. Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. */
-  freeformTags?: StringMap | undefined;
-  /** Required. The OCID of the CDB. */
-  containerDatabaseOcid?: string | undefined;
-  /** Required. The OCID of the compartment. */
-  compartmentId?: string | undefined;
   /** Output only. The current state of the pluggable database. */
   lifecycleState?: PluggableDatabasePropertiesLifecycleStateEnum | undefined;
-  /** Output only. The configuration of the Database Management service. */
-  databaseManagementConfig?: DatabaseManagementConfig | undefined;
-  /** Required. The database name. */
-  pdbName?: string | undefined;
 }
 /** The PluggableDatabase resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/PluggableDatabase/ */
 export interface PluggableDatabase {
-  /** Optional. The properties of the PluggableDatabase. */
-  properties?: PluggableDatabaseProperties | undefined;
-  /** Output only. The date and time that the PluggableDatabase was created. */
-  createTime?: string | undefined;
   /** Output only. HTTPS link to OCI resources exposed to Customer via UI Interface. */
   ociUrl?: string | undefined;
   /** Identifier. The name of the PluggableDatabase resource in the following format: projects/{project}/locations/{region}/pluggableDatabases/{pluggable_database} */
   name?: string | undefined;
+  /** Optional. The properties of the PluggableDatabase. */
+  properties?: PluggableDatabaseProperties | undefined;
+  /** Output only. The date and time that the PluggableDatabase was created. */
+  createTime?: string | undefined;
 }
 export interface GetRefreshableClonesProjectsLocationsAutonomousDatabasesRequest {
   /** Required. The Autonomous Database resource whose refreshable clones are to be listed. Format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database} */
@@ -3405,10 +3405,10 @@ export interface GetRefreshableClonesProjectsLocationsAutonomousDatabasesRequest
 }
 /** An Autonomous Database refreshable clone */
 export interface AutonomousDatabaseRefreshableClone {
-  /** Output only. The Google Cloud region where the refreshable clone exists. */
-  region?: string | undefined;
   /** Output only. The GCP resource name of the Autonomous Database. */
   name?: string | undefined;
+  /** Output only. The Google Cloud region where the refreshable clone exists. */
+  region?: string | undefined;
 }
 export type AutonomousDatabaseRefreshableCloneList = Array<AutonomousDatabaseRefreshableClone>;
 /** Response message for getting the Autonomous Database refreshable clones. */
@@ -3417,40 +3417,35 @@ export interface AutonomousDatabaseRefreshableClones {
   autonomousDatabaseRefreshableClones?: AutonomousDatabaseRefreshableCloneList | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAutonomousDatabaseBackupsRequest {
-  /** Required. The parent value for ListAutonomousDatabaseBackups in the following format: projects/{project}/locations/{location}. */
-  parent: string;
   /** Optional. An expression for filtering the results of the request. Only the **autonomous_database_id** field is supported in the following format: `autonomous_database_id="{autonomous_database_id}"`. The accepted values must be a valid Autonomous Database ID, limited to the naming restrictions of the ID: ^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). The ID must start with a letter, end with a letter or a number, and be a maximum of 63 characters. */
   filter?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous DB Backups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Required. The parent value for ListAutonomousDatabaseBackups in the following format: projects/{project}/locations/{location}. */
+  parent: string;
 }
-export type AutonomousDatabaseBackupPropertiesTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "INCREMENTAL"
-  | "FULL"
-  | "LONG_TERM";
 export type AutonomousDatabaseBackupPropertiesLifecycleStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -3459,61 +3454,66 @@ export type AutonomousDatabaseBackupPropertiesLifecycleStateEnum =
   | "DELETED"
   | "FAILED"
   | "UPDATING";
+export type AutonomousDatabaseBackupPropertiesTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "INCREMENTAL"
+  | "FULL"
+  | "LONG_TERM";
 /** Properties of the Autonomous Database Backup resource. */
 export interface AutonomousDatabaseBackupProperties {
-  /** Optional. The OCID of the vault. */
-  vaultId?: string | undefined;
-  /** Optional. The OCID of the key store of Oracle Vault. */
-  keyStoreId?: string | undefined;
-  /** Output only. OCID of the Autonomous Database backup. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
-  ocid?: string | undefined;
-  /** Output only. A valid Oracle Database version for Autonomous Database. */
-  dbVersion?: string | undefined;
-  /** Output only. The backup size in terabytes. */
-  sizeTb?: number | undefined;
-  /** Output only. The type of the backup. */
-  type?: AutonomousDatabaseBackupPropertiesTypeEnum | undefined;
-  /** Output only. The lifecycle state of the backup. */
-  lifecycleState?: AutonomousDatabaseBackupPropertiesLifecycleStateEnum | undefined;
-  /** Output only. Indicates if the backup is automatic or user initiated. */
-  isAutomaticBackup?: boolean | undefined;
-  /** Output only. The quantity of data in the database, in terabytes. */
-  databaseSizeTb?: number | undefined;
-  /** Output only. Additional information about the current lifecycle state. */
-  lifecycleDetails?: string | undefined;
-  /** Output only. Indicates if the backup is long term backup. */
-  isLongTermBackup?: boolean | undefined;
-  /** Optional. The wallet name for Oracle Key Vault. */
-  keyStoreWallet?: string | undefined;
   /** Optional. The OCID of the key container that is used as the master encryption key in database transparent data encryption (TDE) operations. */
   kmsKeyId?: string | undefined;
-  /** Output only. Indicates if the backup can be used to restore the Autonomous Database. */
-  isRestorable?: boolean | undefined;
-  /** Output only. Timestamp until when the backup will be available. */
-  availableTillTime?: string | undefined;
-  /** Optional. Retention period in days for the backup. */
-  retentionPeriodDays?: number | undefined;
-  /** Optional. The OCID of the key container version that is used in database transparent data encryption (TDE) operations KMS Key can have multiple key versions. If none is specified, the current key version (latest) of the Key Id is used for the operation. Autonomous Database Serverless does not use key versions, hence is not applicable for Autonomous Database Serverless instances. */
-  kmsKeyVersionId?: string | undefined;
-  /** Output only. The date and time the backup completed. */
-  endTime?: string | undefined;
+  /** Output only. A valid Oracle Database version for Autonomous Database. */
+  dbVersion?: string | undefined;
   /** Output only. The date and time the backup started. */
   startTime?: string | undefined;
+  /** Optional. The wallet name for Oracle Key Vault. */
+  keyStoreWallet?: string | undefined;
+  /** Output only. Timestamp until when the backup will be available. */
+  availableTillTime?: string | undefined;
+  /** Output only. The backup size in terabytes. */
+  sizeTb?: number | undefined;
+  /** Output only. The lifecycle state of the backup. */
+  lifecycleState?: AutonomousDatabaseBackupPropertiesLifecycleStateEnum | undefined;
+  /** Output only. Indicates if the backup can be used to restore the Autonomous Database. */
+  isRestorable?: boolean | undefined;
+  /** Output only. Indicates if the backup is long term backup. */
+  isLongTermBackup?: boolean | undefined;
+  /** Optional. The OCID of the key store of Oracle Vault. */
+  keyStoreId?: string | undefined;
+  /** Optional. Retention period in days for the backup. */
+  retentionPeriodDays?: number | undefined;
+  /** Output only. Indicates if the backup is automatic or user initiated. */
+  isAutomaticBackup?: boolean | undefined;
+  /** Output only. Additional information about the current lifecycle state. */
+  lifecycleDetails?: string | undefined;
+  /** Optional. The OCID of the vault. */
+  vaultId?: string | undefined;
+  /** Output only. The type of the backup. */
+  type?: AutonomousDatabaseBackupPropertiesTypeEnum | undefined;
   /** Output only. The OCID of the compartment. */
   compartmentId?: string | undefined;
+  /** Output only. OCID of the Autonomous Database backup. https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm#Oracle */
+  ocid?: string | undefined;
+  /** Output only. The date and time the backup completed. */
+  endTime?: string | undefined;
+  /** Optional. The OCID of the key container version that is used in database transparent data encryption (TDE) operations KMS Key can have multiple key versions. If none is specified, the current key version (latest) of the Key Id is used for the operation. Autonomous Database Serverless does not use key versions, hence is not applicable for Autonomous Database Serverless instances. */
+  kmsKeyVersionId?: string | undefined;
+  /** Output only. The quantity of data in the database, in terabytes. */
+  databaseSizeTb?: number | undefined;
 }
 /** Details of the Autonomous Database Backup resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/AutonomousDatabaseBackup/ */
 export interface AutonomousDatabaseBackup {
-  /** Optional. labels or tags associated with the resource. */
-  labels?: StringMap | undefined;
+  /** Optional. Various properties of the backup. */
+  properties?: AutonomousDatabaseBackupProperties | undefined;
   /** Identifier. The name of the Autonomous Database Backup resource with the format: projects/{project}/locations/{region}/autonomousDatabaseBackups/{autonomous_database_backup} */
   name?: string | undefined;
+  /** Optional. labels or tags associated with the resource. */
+  labels?: StringMap | undefined;
   /** Required. The name of the Autonomous Database resource for which the backup is being created. Format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} */
   autonomousDatabase?: string | undefined;
   /** Optional. User friendly name for the Backup. The name does not have to be unique. */
   displayName?: string | undefined;
-  /** Optional. Various properties of the backup. */
-  properties?: AutonomousDatabaseBackupProperties | undefined;
 }
 export type AutonomousDatabaseBackupList = Array<AutonomousDatabaseBackup>;
 /** The response for `AutonomousDatabaseBackup.List`. */
@@ -3524,14 +3524,14 @@ export interface ListAutonomousDatabaseBackupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAutonomousDatabaseCharacterSetsRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. The parent value for the Autonomous Database in the following format: projects/{project}/locations/{location}. */
   parent: string;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous DB Character Sets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Optional. An expression for filtering the results of the request. Only the **character_set_type** field is supported in the following format: `character_set_type="{characterSetType}"`. Accepted values include `DATABASE` and `NATIONAL`. */
   filter?: string | undefined;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous DB Character Sets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type AutonomousDatabaseCharacterSetCharacterSetTypeEnum =
   | "CHARACTER_SET_TYPE_UNSPECIFIED"
@@ -3541,48 +3541,48 @@ export type AutonomousDatabaseCharacterSetCharacterSetTypeEnum =
 export interface AutonomousDatabaseCharacterSet {
   /** Output only. The character set type for the Autonomous Database. */
   characterSetType?: AutonomousDatabaseCharacterSetCharacterSetTypeEnum | undefined;
-  /** Identifier. The name of the Autonomous Database Character Set resource in the following format: projects/{project}/locations/{region}/autonomousDatabaseCharacterSets/{autonomous_database_character_set} */
-  name?: string | undefined;
   /** Output only. The character set name for the Autonomous Database which is the ID in the resource name. */
   characterSet?: string | undefined;
+  /** Identifier. The name of the Autonomous Database Character Set resource in the following format: projects/{project}/locations/{region}/autonomousDatabaseCharacterSets/{autonomous_database_character_set} */
+  name?: string | undefined;
 }
 export type AutonomousDatabaseCharacterSetList = Array<AutonomousDatabaseCharacterSet>;
 /** The response for `AutonomousDatabaseCharacterSet.List`. */
 export interface ListAutonomousDatabaseCharacterSetsResponse {
-  /** The list of Autonomous Database Character Sets. */
-  autonomousDatabaseCharacterSets?: AutonomousDatabaseCharacterSetList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of Autonomous Database Character Sets. */
+  autonomousDatabaseCharacterSets?: AutonomousDatabaseCharacterSetList | undefined;
 }
 export interface ListProjectsLocationsAutonomousDatabasesRequest {
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous Database will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Required. The parent value for the Autonomous Database in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Optional. An expression for filtering the results of the request. */
   filter?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous Database will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 export type AutonomousDatabaseList = Array<AutonomousDatabase>;
 /** The response for `AutonomousDatabase.List`. */
 export interface ListAutonomousDatabasesResponse {
   /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
   unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of Autonomous Databases. */
   autonomousDatabases?: AutonomousDatabaseList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAutonomousDbVersionsRequest {
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous DB Versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent value for the Autonomous Database in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 Autonomous DB Versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type AutonomousDbVersionDbWorkloadEnum =
   | "DB_WORKLOAD_UNSPECIFIED"
@@ -3593,34 +3593,34 @@ export type AutonomousDbVersionDbWorkloadEnum =
   | "LH";
 /** Details of the Autonomous Database version. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/AutonomousDbVersionSummary/ */
 export interface AutonomousDbVersion {
-  /** Output only. A URL that points to a detailed description of the Autonomous Database version. */
-  workloadUri?: string | undefined;
-  /** Identifier. The name of the Autonomous Database Version resource with the format: projects/{project}/locations/{region}/autonomousDbVersions/{autonomous_db_version} */
-  name?: string | undefined;
-  /** Output only. An Oracle Database version for Autonomous Database. */
-  version?: string | undefined;
   /** Output only. The Autonomous Database workload type. */
   dbWorkload?: AutonomousDbVersionDbWorkloadEnum | undefined;
+  /** Output only. A URL that points to a detailed description of the Autonomous Database version. */
+  workloadUri?: string | undefined;
+  /** Output only. An Oracle Database version for Autonomous Database. */
+  version?: string | undefined;
+  /** Identifier. The name of the Autonomous Database Version resource with the format: projects/{project}/locations/{region}/autonomousDbVersions/{autonomous_db_version} */
+  name?: string | undefined;
 }
 export type AutonomousDbVersionList = Array<AutonomousDbVersion>;
 /** The response for `AutonomousDbVersion.List`. */
 export interface ListAutonomousDbVersionsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of Autonomous Database versions. */
   autonomousDbVersions?: AutonomousDbVersionList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCloudExadataInfrastructuresRequest {
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 Exadata infrastructures will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The parent value for CloudExadataInfrastructure in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
 }
 export type CloudExadataInfrastructureList = Array<CloudExadataInfrastructure>;
 /** The response for `CloudExadataInfrastructures.list`. */
@@ -3633,12 +3633,12 @@ export interface ListCloudExadataInfrastructuresResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCloudExadataInfrastructuresDbServersRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 db servers will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
   pageSize?: number | undefined;
   /** Required. The parent value for database server in the following format: projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloudExadataInfrastructure}. */
   parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type DbServerPropertiesStateEnum =
   | "STATE_UNSPECIFIED"
@@ -3649,35 +3649,35 @@ export type DbServerPropertiesStateEnum =
   | "DELETED";
 /** Various properties and settings associated with Exadata database server. */
 export interface DbServerProperties {
-  /** Optional. OCPU count per database. */
-  ocpuCount?: number | undefined;
   /** Optional. Memory allocated in GBs. */
   memorySizeGb?: number | undefined;
-  /** Output only. OCID of database nodes associated with the database server. */
-  dbNodeIds?: StringList | undefined;
   /** Output only. OCID of database server. */
   ocid?: string | undefined;
   /** Optional. Maximum OCPU count per database. */
   maxOcpuCount?: number | undefined;
   /** Output only. State of the database server. */
   state?: DbServerPropertiesStateEnum | undefined;
-  /** Optional. Maximum memory allocated in GBs. */
-  maxMemorySizeGb?: number | undefined;
-  /** Optional. Vm count per database. */
-  vmCount?: number | undefined;
   /** Optional. Local storage per VM. */
   dbNodeStorageSizeGb?: number | undefined;
   /** Optional. Maximum local storage per VM. */
   maxDbNodeStorageSizeGb?: number | undefined;
+  /** Optional. Vm count per database. */
+  vmCount?: number | undefined;
+  /** Optional. Maximum memory allocated in GBs. */
+  maxMemorySizeGb?: number | undefined;
+  /** Optional. OCPU count per database. */
+  ocpuCount?: number | undefined;
+  /** Output only. OCID of database nodes associated with the database server. */
+  dbNodeIds?: StringList | undefined;
 }
 /** Details of the database server resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/DbServer/ */
 export interface DbServer {
-  /** Optional. User friendly name for this resource. */
-  displayName?: string | undefined;
-  /** Optional. Various properties of the database server. */
-  properties?: DbServerProperties | undefined;
   /** Identifier. The name of the database server resource with the format: projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}/dbServers/{db_server} */
   name?: string | undefined;
+  /** Optional. Various properties of the database server. */
+  properties?: DbServerProperties | undefined;
+  /** Optional. User friendly name for this resource. */
+  displayName?: string | undefined;
 }
 export type DbServerList = Array<DbServer>;
 /** The response for `DbServer.List`. */
@@ -3688,30 +3688,30 @@ export interface ListDbServersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCloudVmClustersRequest {
-  /** Optional. A token identifying the page of results the server returns. */
-  pageToken?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
   /** Optional. The number of VM clusters to return. If unspecified, at most 50 VM clusters will be returned. The maximum value is 1,000. */
   pageSize?: number | undefined;
   /** Required. The name of the parent in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
+  /** Optional. A token identifying the page of results the server returns. */
+  pageToken?: string | undefined;
 }
 export type CloudVmClusterList = Array<CloudVmCluster>;
 /** The response for `CloudVmCluster.List`. */
 export interface ListCloudVmClustersResponse {
-  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
-  unreachable?: StringList | undefined;
   /** The list of VM Clusters. */
   cloudVmClusters?: CloudVmClusterList | undefined;
   /** A token to fetch the next page of results. */
   nextPageToken?: string | undefined;
+  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsCloudVmClustersDbNodesRequest {
-  /** Required. The parent value for database node in the following format: projects/{project}/locations/{location}/cloudVmClusters/{cloudVmCluster}. . */
-  parent: string;
   /** Optional. A token identifying a page of results the node should return. */
   pageToken?: string | undefined;
+  /** Required. The parent value for database node in the following format: projects/{project}/locations/{location}/cloudVmClusters/{cloudVmCluster}. . */
+  parent: string;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 db nodes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
 }
@@ -3728,24 +3728,24 @@ export type DbNodePropertiesStateEnum =
   | "FAILED";
 /** Various properties and settings associated with Db node. */
 export interface DbNodeProperties {
+  /** Output only. OCID of database node. */
+  ocid?: string | undefined;
+  /** Output only. State of the database node. */
+  state?: DbNodePropertiesStateEnum | undefined;
+  /** Optional. Local storage per database node. */
+  dbNodeStorageSizeGb?: number | undefined;
+  /** Memory allocated in GBs. */
+  memorySizeGb?: number | undefined;
   /** Optional. DNS */
   hostname?: string | undefined;
   /** Output only. The date and time that the database node was created. */
   createTime?: string | undefined;
-  /** Optional. Local storage per database node. */
-  dbNodeStorageSizeGb?: number | undefined;
-  /** Total CPU core count of the database node. */
-  totalCpuCoreCount?: number | undefined;
-  /** Output only. OCID of database node. */
-  ocid?: string | undefined;
   /** Optional. Database server OCID. */
   dbServerOcid?: string | undefined;
-  /** Output only. State of the database node. */
-  state?: DbNodePropertiesStateEnum | undefined;
+  /** Total CPU core count of the database node. */
+  totalCpuCoreCount?: number | undefined;
   /** Optional. OCPU count per database node. */
   ocpuCount?: number | undefined;
-  /** Memory allocated in GBs. */
-  memorySizeGb?: number | undefined;
 }
 /** Details of the database node resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/DbNode/ */
 export interface DbNode {
@@ -3763,14 +3763,14 @@ export interface ListDbNodesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatabaseCharacterSetsRequest {
-  /** Required. The parent value for DatabaseCharacterSets in the following format: projects/{project}/locations/{location}. */
-  parent: string;
-  /** Optional. The maximum number of DatabaseCharacterSets to return. The service may return fewer than this value. If unspecified, at most 50 DatabaseCharacterSets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. An expression for filtering the results of the request. Only the **character_set_type** field is supported in the following format: `character_set_type="{characterSetType}"`. Accepted values include `DATABASE` and `NATIONAL`. */
-  filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListDatabaseCharacterSets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDatabaseCharacterSets` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent value for DatabaseCharacterSets in the following format: projects/{project}/locations/{location}. */
+  parent: string;
+  /** Optional. An expression for filtering the results of the request. Only the **character_set_type** field is supported in the following format: `character_set_type="{characterSetType}"`. Accepted values include `DATABASE` and `NATIONAL`. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of DatabaseCharacterSets to return. The service may return fewer than this value. If unspecified, at most 50 DatabaseCharacterSets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type DatabaseCharacterSetCharacterSetTypeEnum =
   | "CHARACTER_SET_TYPE_UNSPECIFIED"
@@ -3778,12 +3778,12 @@ export type DatabaseCharacterSetCharacterSetTypeEnum =
   | "NATIONAL";
 /** Details of the Database character set resource. */
 export interface DatabaseCharacterSet {
-  /** Output only. The character set name for the Database which is the ID in the resource name. */
-  characterSet?: string | undefined;
-  /** Output only. The character set type for the Database. */
-  characterSetType?: DatabaseCharacterSetCharacterSetTypeEnum | undefined;
   /** Identifier. The name of the Database Character Set resource in the following format: projects/{project}/locations/{region}/databaseCharacterSets/{database_character_set} */
   name?: string | undefined;
+  /** Output only. The character set type for the Database. */
+  characterSetType?: DatabaseCharacterSetCharacterSetTypeEnum | undefined;
+  /** Output only. The character set name for the Database which is the ID in the resource name. */
+  characterSet?: string | undefined;
 }
 export type DatabaseCharacterSetList = Array<DatabaseCharacterSet>;
 /** The response for `DatabaseCharacterSet.List`. */
@@ -3794,54 +3794,54 @@ export interface ListDatabaseCharacterSetsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatabaseConnectionsRequest {
-  /** Required. The parent value for the DatabaseConnection in the following format: projects/{project}/locations/{location}. */
-  parent: string;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 DatabaseConnections will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
+  /** Required. The parent value for the DatabaseConnection in the following format: projects/{project}/locations/{location}. */
+  parent: string;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
 }
 export type DatabaseConnectionList = Array<DatabaseConnection>;
 /** The response for `DatabaseConnection.List`. */
 export interface ListDatabaseConnectionsResponse {
-  /** The list of DatabaseConnections. */
-  databaseConnections?: DatabaseConnectionList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
   unreachable?: StringList | undefined;
+  /** The list of DatabaseConnections. */
+  databaseConnections?: DatabaseConnectionList | undefined;
 }
 export interface ListProjectsLocationsDatabasesRequest {
   /** Optional. An expression for filtering the results of the request. list for container databases is supported only with a valid dbSystem (full resource name) filter in this format: `dbSystem="projects/{project}/locations/{location}/dbSystems/{dbSystemId}"` */
   filter?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 Databases will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
   pageSize?: number | undefined;
-  /** Required. The parent resource name in the following format: projects/{project}/locations/{region} */
-  parent: string;
   /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
   pageToken?: string | undefined;
+  /** Required. The parent resource name in the following format: projects/{project}/locations/{region} */
+  parent: string;
 }
 export type DatabaseList = Array<Database>;
 /** The response for `Database.List`. */
 export interface ListDatabasesResponse {
-  /** The list of Databases. */
-  databases?: DatabaseList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of Databases. */
+  databases?: DatabaseList | undefined;
 }
 export interface ListProjectsLocationsDbSystemComputePerformancesRequest {
-  /** Optional. An expression for filtering the results of the request. Only the `db_system_shape` field is supported in the following format: `db_system_shape="{db_system_shape}"`. */
-  filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Required. Parent value for ListDbSystemComputePerformancesRequest Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. An expression for filtering the results of the request. Only the `db_system_shape` field is supported in the following format: `db_system_shape="{db_system_shape}"`. */
+  filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type ComputePerformanceComputeModelEnum =
   | "COMPUTE_MODEL_UNSPECIFIED"
@@ -3849,24 +3849,24 @@ export type ComputePerformanceComputeModelEnum =
   | "COMPUTE_MODEL_OCPU";
 /** Parameters detailing the compute performance for a specified DB system shape. */
 export interface ComputePerformance {
-  /** Output only. The compute model for Base Database Service. */
-  computeModel?: ComputePerformanceComputeModelEnum | undefined;
+  /** Output only. The amount of memory allocated for the VMDB System in GBs. */
+  memoryInGbs?: number | undefined;
   /** Output only. The number of CPU cores available. */
   cpuCoreCount?: number | undefined;
   /** Output only. The number of compute servers for the DB system. */
   computeCount?: number | undefined;
-  /** Output only. The amount of memory allocated for the VMDB System in GBs. */
-  memoryInGbs?: number | undefined;
+  /** Output only. The compute model for Base Database Service. */
+  computeModel?: ComputePerformanceComputeModelEnum | undefined;
 }
 export type ComputePerformanceList = Array<ComputePerformance>;
 /** Details of the DbSystem compute performance resource. */
 export interface DbSystemComputePerformance {
-  /** Identifier. The name of the DbSystemComputePerformance resource with the format: projects/{project}/locations/{location}/dbSystemComputePerformances/{db_system_compute_performance} */
-  name?: string | undefined;
   /** Output only. List of Compute performance details for the specified DB system shape. */
   computePerformances?: ComputePerformanceList | undefined;
   /** Output only. The shape of the DB system. */
   shape?: string | undefined;
+  /** Identifier. The name of the DbSystemComputePerformance resource with the format: projects/{project}/locations/{location}/dbSystemComputePerformances/{db_system_compute_performance} */
+  name?: string | undefined;
 }
 export type DbSystemComputePerformanceList = Array<DbSystemComputePerformance>;
 /** Message for response to listing DbSystemComputePerformances */
@@ -3879,12 +3879,12 @@ export interface ListDbSystemComputePerformancesResponse {
   dbSystemComputePerformances?: DbSystemComputePerformanceList | undefined;
 }
 export interface ListProjectsLocationsDbSystemInitialStorageSizesRequest {
-  /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 DbSystemInitialStorageSizes will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
   pageToken?: string | undefined;
   /** Required. The parent value for the DbSystemInitialStorageSize resource with the format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 DbSystemInitialStorageSizes will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
+  pageSize?: number | undefined;
 }
 /** The initial storage size, in gigabytes, that is applicable for virtual machine DBSystem. */
 export interface StorageSizeDetails {
@@ -3903,49 +3903,49 @@ export type DbSystemInitialStorageSizePropertiesShapeTypeEnum =
   | "STANDARD_X86";
 /** The properties of a DbSystem initial storage size summary. */
 export interface DbSystemInitialStorageSizeProperties {
-  /** Output only. List of storage disk details available for launches from backup. */
-  launchFromBackupStorageSizeDetails?: StorageSizeDetailsList | undefined;
-  /** Output only. The storage option used in DB system. */
-  storageManagement?: DbSystemInitialStorageSizePropertiesStorageManagementEnum | undefined;
   /** Output only. List of storage disk details. */
   storageSizeDetails?: StorageSizeDetailsList | undefined;
+  /** Output only. The storage option used in DB system. */
+  storageManagement?: DbSystemInitialStorageSizePropertiesStorageManagementEnum | undefined;
   /** Output only. VM shape platform type */
   shapeType?: DbSystemInitialStorageSizePropertiesShapeTypeEnum | undefined;
+  /** Output only. List of storage disk details available for launches from backup. */
+  launchFromBackupStorageSizeDetails?: StorageSizeDetailsList | undefined;
 }
 /** Summary of the DbSystem initial storage size. */
 export interface DbSystemInitialStorageSize {
-  /** Output only. The properties of the DbSystem initial storage size summary. */
-  properties?: DbSystemInitialStorageSizeProperties | undefined;
   /** Output only. The name of the resource. */
   name?: string | undefined;
+  /** Output only. The properties of the DbSystem initial storage size summary. */
+  properties?: DbSystemInitialStorageSizeProperties | undefined;
 }
 export type DbSystemInitialStorageSizeList = Array<DbSystemInitialStorageSize>;
 /** The response for `DbSystemInitialStorageSizes.List`. */
 export interface ListDbSystemInitialStorageSizesResponse {
-  /** The list of DbSystemInitialStorageSizes. */
-  dbSystemInitialStorageSizes?: DbSystemInitialStorageSizeList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of DbSystemInitialStorageSizes. */
+  dbSystemInitialStorageSizes?: DbSystemInitialStorageSizeList | undefined;
 }
 export interface ListProjectsLocationsDbSystemsRequest {
-  /** Required. The parent value for DbSystems in the following format: projects/{project}/locations/{location}. */
-  parent: string;
-  /** Optional. An expression for ordering the results of the request. */
-  orderBy?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 DbSystems will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. An expression for filtering the results of the request. */
   filter?: string | undefined;
+  /** Optional. An expression for ordering the results of the request. */
+  orderBy?: string | undefined;
+  /** Required. The parent value for DbSystems in the following format: projects/{project}/locations/{location}. */
+  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
 }
 export type DbSystemList = Array<DbSystem>;
 /** The response for `DbSystem.List`. */
 export interface ListDbSystemsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of DbSystems. */
   dbSystems?: DbSystemList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
   unreachable?: StringList | undefined;
 }
@@ -3961,36 +3961,36 @@ export interface ListProjectsLocationsDbSystemShapesRequest {
 }
 /** Details of the Database System Shapes resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/DbSystemShapeSummary/ */
 export interface DbSystemShape {
+  /** Optional. shape */
+  shape?: string | undefined;
+  /** Optional. Minimum number of storage servers. */
+  minStorageCount?: number | undefined;
+  /** Optional. Maximum number of database servers. */
+  maxNodeCount?: number | undefined;
+  /** Optional. Memory per database server node in gigabytes. */
+  availableMemoryPerNodeGb?: number | undefined;
+  /** Optional. Minimum memory per node in gigabytes. */
+  minMemoryPerNodeGb?: number | undefined;
+  /** Optional. Minimum core count per node. */
+  minimumCoreCount?: number | undefined;
+  /** Optional. Core count increment. */
+  coreCountIncrement?: number | undefined;
+  /** Optional. Storage per storage server in terabytes. */
+  availableDataStorageTb?: number | undefined;
+  /** Optional. Maximum number of storage servers. */
+  maxStorageCount?: number | undefined;
   /** Identifier. The name of the Database System Shape resource with the format: projects/{project}/locations/{region}/dbSystemShapes/{db_system_shape} */
   name?: string | undefined;
+  /** Optional. Number of cores per node. */
+  availableCoreCountPerNode?: number | undefined;
+  /** Optional. Minimum core count per node. */
+  minCoreCountPerNode?: number | undefined;
+  /** Optional. Minimum number of database servers. */
+  minNodeCount?: number | undefined;
   /** Optional. Available core count. */
   availableCoreCount?: number | undefined;
   /** Optional. Minimum node storage per database server in gigabytes. */
   minDbNodeStoragePerNodeGb?: number | undefined;
-  /** Optional. Minimum number of storage servers. */
-  minStorageCount?: number | undefined;
-  /** Optional. Number of cores per node. */
-  availableCoreCountPerNode?: number | undefined;
-  /** Optional. Memory per database server node in gigabytes. */
-  availableMemoryPerNodeGb?: number | undefined;
-  /** Optional. Minimum core count per node. */
-  minCoreCountPerNode?: number | undefined;
-  /** Optional. Minimum memory per node in gigabytes. */
-  minMemoryPerNodeGb?: number | undefined;
-  /** Optional. Core count increment. */
-  coreCountIncrement?: number | undefined;
-  /** Optional. Maximum number of database servers. */
-  maxNodeCount?: number | undefined;
-  /** Optional. shape */
-  shape?: string | undefined;
-  /** Optional. Minimum core count per node. */
-  minimumCoreCount?: number | undefined;
-  /** Optional. Storage per storage server in terabytes. */
-  availableDataStorageTb?: number | undefined;
-  /** Optional. Minimum number of database servers. */
-  minNodeCount?: number | undefined;
-  /** Optional. Maximum number of storage servers. */
-  maxStorageCount?: number | undefined;
 }
 export type DbSystemShapeList = Array<DbSystemShape>;
 /** The response for `DbSystemShape.List`. */
@@ -4001,19 +4001,17 @@ export interface ListDbSystemShapesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDbVersionsRequest {
-  /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 DbVersions will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. Filter expression that matches a subset of the DbVersions to show. The supported filter for dbSystem creation is `db_system_shape = {db_system_shape} AND storage_management = {storage_management}`. If no filter is provided, all DbVersions will be returned. */
-  filter?: string | undefined;
   /** Required. The parent value for the DbVersion resource with the format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 DbVersions will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
+  pageToken?: string | undefined;
+  /** Optional. Filter expression that matches a subset of the DbVersions to show. The supported filter for dbSystem creation is `db_system_shape = {db_system_shape} AND storage_management = {storage_management}`. If no filter is provided, all DbVersions will be returned. */
+  filter?: string | undefined;
 }
 /** The properties of a DbVersion. */
 export interface DbVersionProperties {
-  /** Output only. True if this version of the Oracle Database software is supported for Upgrade. */
-  isUpgradeSupported?: boolean | undefined;
   /** Output only. A valid Oracle Database version. */
   version?: string | undefined;
   /** Output only. True if this version of the Oracle Database software is the preview version. */
@@ -4022,6 +4020,8 @@ export interface DbVersionProperties {
   isLatestForMajorVersion?: boolean | undefined;
   /** Output only. True if this version of the Oracle Database software supports pluggable databases. */
   supportsPdb?: boolean | undefined;
+  /** Output only. True if this version of the Oracle Database software is supported for Upgrade. */
+  isUpgradeSupported?: boolean | undefined;
 }
 /** A valid Oracle Database version. */
 export interface DbVersion {
@@ -4039,12 +4039,23 @@ export interface ListDbVersionsResponse {
   dbVersions?: DbVersionList | undefined;
 }
 export interface ListProjectsLocationsEntitlementsRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. The parent value for the entitlement in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 entitlements will be returned. The maximum value is 1000. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+}
+/** Details of the OCI Cloud Account. */
+export interface CloudAccountDetails {
+  /** Output only. OCI account home region. */
+  cloudAccountHomeRegion?: string | undefined;
+  /** Output only. URL to link an existing account. */
+  linkExistingAccountUri?: string | undefined;
+  /** Output only. OCI account name. */
+  cloudAccount?: string | undefined;
+  /** Output only. URL to create a new account and link. */
+  accountCreationUri?: string | undefined;
 }
 export type EntitlementStateEnum =
   | "STATE_UNSPECIFIED"
@@ -4053,27 +4064,16 @@ export type EntitlementStateEnum =
   | "ACTIVE"
   | "ACCOUNT_SUSPENDED"
   | "NOT_APPROVED_IN_PRIVATE_MARKETPLACE";
-/** Details of the OCI Cloud Account. */
-export interface CloudAccountDetails {
-  /** Output only. URL to create a new account and link. */
-  accountCreationUri?: string | undefined;
-  /** Output only. OCI account home region. */
-  cloudAccountHomeRegion?: string | undefined;
-  /** Output only. OCI account name. */
-  cloudAccount?: string | undefined;
-  /** Output only. URL to link an existing account. */
-  linkExistingAccountUri?: string | undefined;
-}
 /** Details of the Entitlement resource. */
 export interface Entitlement {
-  /** Output only. Google Cloud Marketplace order ID (aka entitlement ID) */
-  entitlementId?: string | undefined;
+  /** Details of the OCI Cloud Account. */
+  cloudAccountDetails?: CloudAccountDetails | undefined;
   /** Output only. Entitlement State. */
   state?: EntitlementStateEnum | undefined;
   /** Identifier. The name of the Entitlement resource with the format: projects/{project}/locations/{region}/entitlements/{entitlement} */
   name?: string | undefined;
-  /** Details of the OCI Cloud Account. */
-  cloudAccountDetails?: CloudAccountDetails | undefined;
+  /** Output only. Google Cloud Marketplace order ID (aka entitlement ID) */
+  entitlementId?: string | undefined;
 }
 export type EntitlementList = Array<Entitlement>;
 /** The response for `Entitlement.List`. */
@@ -4084,24 +4084,24 @@ export interface ListEntitlementsResponse {
   entitlements?: EntitlementList | undefined;
 }
 export interface ListProjectsLocationsExadbVmClustersRequest {
-  /** Required. The parent value for ExadbVmClusters in the following format: projects/{project}/locations/{location}. */
-  parent: string;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 ExadbVmClusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. An expression for filtering the results of the request. */
   filter?: string | undefined;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 ExadbVmClusters will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. The parent value for ExadbVmClusters in the following format: projects/{project}/locations/{location}. */
+  parent: string;
 }
 export type ExadbVmClusterList = Array<ExadbVmCluster>;
 /** The response for `ExadbVmCluster.List`. */
 export interface ListExadbVmClustersResponse {
-  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
+  unreachable?: StringList | undefined;
   /** The list of ExadbVmClusters. */
   exadbVmClusters?: ExadbVmClusterList | undefined;
 }
@@ -4114,69 +4114,69 @@ export interface ListProjectsLocationsExadbVmClustersDbNodesRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsExascaleDbStorageVaultsRequest {
-  /** Optional. An expression for ordering the results of the request. Order results as specified in https://google.aip.dev/132. */
-  orderBy?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. Filter the list as specified in https://google.aip.dev/160. */
-  filter?: string | undefined;
   /** Required. The parent value for ExascaleDbStorageVault in the following format: projects/{project}/locations/{location}. */
   parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 ExascaleDbStorageVaults will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. An expression for ordering the results of the request. Order results as specified in https://google.aip.dev/132. */
+  orderBy?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. Filter the list as specified in https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type ExascaleDbStorageVaultList = Array<ExascaleDbStorageVault>;
 /** The response for `ExascaleDbStorageVault.List`. */
 export interface ListExascaleDbStorageVaultsResponse {
-  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
-  unreachable?: StringList | undefined;
   /** The ExascaleDbStorageVaults. */
   exascaleDbStorageVaults?: ExascaleDbStorageVaultList | undefined;
   /** A token identifying a page of results the server should return. If present, the next page token can be provided to a subsequent ListExascaleDbStorageVaults call to list the next page. If empty, there are no more pages. */
   nextPageToken?: string | undefined;
+  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsFlexComponentsRequest {
-  /** Optional. An expression for filtering the results of the request. Only the `shape` field is supported in the following format: `shape="{shape}"`. */
-  filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Parent value for ListFlexComponentsRequest Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. Only the `shape` field is supported in the following format: `shape="{shape}"`. */
+  filter?: string | undefined;
 }
-export type FlexComponentPropertiesHardwareTypeEnum =
-  | "HARDWARE_TYPE_UNSPECIFIED"
-  | "COMPUTE"
-  | "CELL";
 export type FlexComponentPropertiesComputeModelEnum =
   | "COMPUTE_MODEL_UNSPECIFIED"
   | "COMPUTE_MODEL_ECPU"
   | "COMPUTE_MODEL_OCPU";
+export type FlexComponentPropertiesHardwareTypeEnum =
+  | "HARDWARE_TYPE_UNSPECIFIED"
+  | "COMPUTE"
+  | "CELL";
 /** The properties of the Flex Component. */
 export interface FlexComponentProperties {
-  /** Output only. The runtime minimum number of CPU cores that can be enabled for this Flex Component. */
-  runtimeMinimumCoreCount?: number | undefined;
-  /** Output only. The name of the DB system shape for this Flex Component. */
-  shape?: string | undefined;
-  /** Output only. The name of the Flex Component used for the DB system. */
-  name?: string | undefined;
-  /** Output only. The maximum local storage that can be enabled on the DB Server for this Flex Component. */
-  availableLocalStorageGb?: number | undefined;
-  /** Output only. The minimum number of CPU cores that can be enabled on the DB Server for this Flex Component. */
-  minimumCoreCount?: number | undefined;
-  /** Output only. The maximum storage that can be enabled on the Storage Server for this Flex Component. */
-  availableDbNodeStoragePerNodeGb?: number | undefined;
-  /** Output only. The description summary for this Flex Component. */
-  descriptionSummary?: string | undefined;
-  /** Output only. The hardware type of the DB (Compute) or Storage (Cell) Server for this Flex Component. */
-  hardwareType?: FlexComponentPropertiesHardwareTypeEnum | undefined;
   /** Output only. The compute model of the DB Server for this Flex Component. */
   computeModel?: FlexComponentPropertiesComputeModelEnum | undefined;
+  /** Output only. The maximum storage that can be enabled on the Storage Server for this Flex Component. */
+  availableDbNodeStoragePerNodeGb?: number | undefined;
+  /** Output only. The maximum local storage that can be enabled on the DB Server for this Flex Component. */
+  availableLocalStorageGb?: number | undefined;
+  /** Output only. The name of the Flex Component used for the DB system. */
+  name?: string | undefined;
+  /** Output only. The hardware type of the DB (Compute) or Storage (Cell) Server for this Flex Component. */
+  hardwareType?: FlexComponentPropertiesHardwareTypeEnum | undefined;
+  /** Output only. The name of the DB system shape for this Flex Component. */
+  shape?: string | undefined;
+  /** Output only. The runtime minimum number of CPU cores that can be enabled for this Flex Component. */
+  runtimeMinimumCoreCount?: number | undefined;
   /** Output only. The maximum number of CPU cores that can be enabled on the DB system for this shape. */
   availableCoreCount?: number | undefined;
   /** Output only. The maximum memory size that can be enabled on the DB Server for this Flex Component. */
   availableMemoryGb?: number | undefined;
+  /** Output only. The description summary for this Flex Component. */
+  descriptionSummary?: string | undefined;
+  /** Output only. The minimum number of CPU cores that can be enabled on the DB Server for this Flex Component. */
+  minimumCoreCount?: number | undefined;
 }
 /** Details of the Flex Component resource. */
 export interface FlexComponent {
@@ -4196,14 +4196,14 @@ export interface ListFlexComponentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGiVersionsRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. The parent value for Grid Infrastructure Version in the following format: Format: projects/{project}/locations/{location}. */
-  parent: string;
-  /** Optional. An expression for filtering the results of the request. Only the `shape` and `gcp_oracle_zone_id` fields are supported in the following format: `shape="{shape}" AND gcp_oracle_zone_id="{gcp_oracle_zone_id}"`. */
-  filter?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 Oracle Grid Infrastructure (GI) versions will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
   pageSize?: number | undefined;
+  /** Optional. An expression for filtering the results of the request. Only the `shape` and `gcp_oracle_zone_id` fields are supported in the following format: `shape="{shape}" AND gcp_oracle_zone_id="{gcp_oracle_zone_id}"`. */
+  filter?: string | undefined;
+  /** Required. The parent value for Grid Infrastructure Version in the following format: Format: projects/{project}/locations/{location}. */
+  parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 /** Details of the Oracle Grid Infrastructure (GI) version resource. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/GiVersionSummary/ */
 export interface GiVersion {
@@ -4215,29 +4215,29 @@ export interface GiVersion {
 export type GiVersionList = Array<GiVersion>;
 /** The response for `GiVersion.List`. */
 export interface ListGiVersionsResponse {
-  /** The list of Oracle Grid Infrastructure (GI) versions. */
-  giVersions?: GiVersionList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of Oracle Grid Infrastructure (GI) versions. */
+  giVersions?: GiVersionList | undefined;
 }
 export interface ListProjectsLocationsGiVersionsMinorVersionsRequest {
-  /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
-  pageToken?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. Only the `shape_family` and `gcp_oracle_zone_id` fields are supported in the following format: `shape_family="{shape_family}" AND gcp_oracle_zone_id="{gcp_oracle_zone_id}"`. */
-  filter?: string | undefined;
   /** Required. The parent value for the MinorVersion resource with the format: projects/{project}/locations/{location}/giVersions/{gi_version} */
   parent: string;
   /** Optional. The maximum number of items to return. If unspecified, a maximum of 50 System Versions will be returned. The maximum value is 1000; values above 1000 will be reset to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying the requested page of results to return. All fields except the filter should remain the same as in the request that provided this page token. */
+  pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. Only the `shape_family` and `gcp_oracle_zone_id` fields are supported in the following format: `shape_family="{shape_family}" AND gcp_oracle_zone_id="{gcp_oracle_zone_id}"`. */
+  filter?: string | undefined;
 }
 /** MinorVersion represents a minor version of a GI. https://docs.oracle.com/en-us/iaas/api/#/en/database/20160918/GiMinorVersionSummary/ */
 export interface MinorVersion {
-  /** Identifier. The name of the MinorVersion resource with the format: projects/{project}/locations/{region}/giVersions/{gi_version}/minorVersions/{minor_version} */
-  name?: string | undefined;
   /** Optional. The valid Oracle grid infrastructure software version. */
   version?: string | undefined;
   /** Optional. The ID of the Grid Image. */
   gridImageId?: string | undefined;
+  /** Identifier. The name of the MinorVersion resource with the format: projects/{project}/locations/{region}/giVersions/{gi_version}/minorVersions/{minor_version} */
+  name?: string | undefined;
 }
 export type MinorVersionList = Array<MinorVersion>;
 /** The response for `MinorVersion.List`. */
@@ -4254,50 +4254,50 @@ export interface ListProjectsLocationsGoldengateConnectionAssignmentsRequest {
   parent: string;
   /** Optional. The maximum number of GoldengateConnectionAssignments to return. The service may return fewer than this value. If unspecified, at most 50 GoldengateConnectionAssignments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListGoldengateConnectionAssignments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGoldengateConnectionAssignments` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. A filter expression that filters GoldengateConnectionAssignments listed in the response. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListGoldengateConnectionAssignments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGoldengateConnectionAssignments` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoldengateConnectionAssignmentList = Array<GoldengateConnectionAssignment>;
 /** Response message for listing GoldengateConnectionAssignments. */
 export interface ListGoldengateConnectionAssignmentsResponse {
-  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
-  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** The list of GoldengateConnectionAssignments. */
   goldengateConnectionAssignments?: GoldengateConnectionAssignmentList | undefined;
+  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsGoldengateConnectionsRequest {
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 GoldengateConnections will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
   /** Required. The parent value for GoldengateConnections in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 GoldengateConnections will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous ListGoldengateConnections call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
 }
 export type GoldengateConnectionList = Array<GoldengateConnection>;
 /** The response for `GoldengateConnection.List`. */
 export interface ListGoldengateConnectionsResponse {
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** Optional. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of GoldengateConnections. */
   goldengateConnections?: GoldengateConnectionList | undefined;
+  /** Optional. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsGoldengateConnectionTypesRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Parent value for ListGoldengateConnectionTypesRequest Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. An expression for filtering the results of the request. The connection_type field must be specified in the format: `connection_type="ORACLE"`. */
   filter?: string | undefined;
 }
@@ -4334,28 +4334,28 @@ export type GoldengateConnectionTypeConnectionTypeEnum =
   | "ICEBERG";
 /** Details of the Goldengate Connection Type resource. */
 export interface GoldengateConnectionType {
+  /** Output only. The technology type of the Goldengate Connection Type resource. */
+  technologyTypes?: StringList | undefined;
   /** Identifier. The name of the Goldengate Connection Type resource with the format: projects/{project}/locations/{region}/goldengateConnectionTypes/{goldengate_connection_type} */
   name?: string | undefined;
   /** Output only. The connection type of the Goldengate Connection Type resource. */
   connectionType?: GoldengateConnectionTypeConnectionTypeEnum | undefined;
-  /** Output only. The technology type of the Goldengate Connection Type resource. */
-  technologyTypes?: StringList | undefined;
 }
 export type GoldengateConnectionTypeList = Array<GoldengateConnectionType>;
 /** Message for response to listing GoldengateConnectionTypes */
 export interface ListGoldengateConnectionTypesResponse {
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of GoldengateConnectionType */
   goldengateConnectionTypes?: GoldengateConnectionTypeList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGoldengateDeploymentEnvironmentsRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 deployment environments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of GoldengateDeploymentEnvironments. Format: projects/{project}/locations/{location} */
   parent: string;
 }
@@ -4369,73 +4369,77 @@ export type GoldengateDeploymentEnvironmentEnvironmentTypeEnum =
   | "DEVELOPMENT_OR_TESTING";
 /** Details of the Goldengate Deployment Environment resource. */
 export interface GoldengateDeploymentEnvironment {
+  /** Output only. The category of the Goldengate Deployment Environment resource. */
+  category?: GoldengateDeploymentEnvironmentCategoryEnum | undefined;
+  /** Output only. The storage usage limit per CPU core in GBs of the Goldengate Deployment Environment resource. */
+  storageUsageLimitGbPerCpuCore?: number | undefined;
+  /** Output only. The min CPU core count of the Goldengate Deployment Environment resource. */
+  minCpuCoreCount?: number | undefined;
+  /** Output only. Whether auto scaling is enabled by default for the Goldengate Deployment Environment resource. */
+  autoScalingEnabled?: boolean | undefined;
+  /** Output only. The default CPU core count of the Goldengate Deployment Environment resource. */
+  defaultCpuCoreCount?: number | undefined;
   /** Output only. The max CPU core count of the Goldengate Deployment Environment resource. */
   maxCpuCoreCount?: number | undefined;
   /** Output only. The memory per CPU core in GBs of the Goldengate Deployment Environment resource. */
   memoryGbPerCpuCore?: number | undefined;
-  /** Output only. The default CPU core count of the Goldengate Deployment Environment resource. */
-  defaultCpuCoreCount?: number | undefined;
-  /** Output only. The category of the Goldengate Deployment Environment resource. */
-  category?: GoldengateDeploymentEnvironmentCategoryEnum | undefined;
   /** Output only. The environment type of the Goldengate Deployment Environment resource. */
   environmentType?: GoldengateDeploymentEnvironmentEnvironmentTypeEnum | undefined;
-  /** Output only. The storage usage limit per CPU core in GBs of the Goldengate Deployment Environment resource. */
-  storageUsageLimitGbPerCpuCore?: number | undefined;
-  /** Output only. The network bandwidth per CPU core in Gbps of the Goldengate Deployment Environment resource. */
-  networkBandwidthGbpsPerCpuCore?: number | undefined;
   /** The display name of the Goldengate Deployment Environment resource. */
   displayName?: string | undefined;
-  /** Output only. Whether auto scaling is enabled by default for the Goldengate Deployment Environment resource. */
-  autoScalingEnabled?: boolean | undefined;
-  /** Output only. The min CPU core count of the Goldengate Deployment Environment resource. */
-  minCpuCoreCount?: number | undefined;
+  /** Output only. The network bandwidth per CPU core in Gbps of the Goldengate Deployment Environment resource. */
+  networkBandwidthGbpsPerCpuCore?: number | undefined;
   /** Identifier. The name of the Goldengate Deployment Environment resource with the format: projects/{project}/locations/{location}/goldengateDeploymentEnvironments/{goldengate_deployment_environment} */
   name?: string | undefined;
 }
 export type GoldengateDeploymentEnvironmentList = Array<GoldengateDeploymentEnvironment>;
 /** Message for response to listing GoldengateDeploymentEnvironments */
 export interface ListGoldengateDeploymentEnvironmentsResponse {
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of GoldengateDeploymentEnvironment */
   goldengateDeploymentEnvironments?: GoldengateDeploymentEnvironmentList | undefined;
   /** A token identifying a page of results the server should return. If this field is empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsGoldengateDeploymentsRequest {
   /** Optional. A page token, received from a previous ListGoldengateDeployments call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 GoldengateDeployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent value for GoldengateDeployments in the following format: projects/{project}/locations/{location}. */
-  parent: string;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
+  /** Required. The parent value for GoldengateDeployments in the following format: projects/{project}/locations/{location}. */
+  parent: string;
   /** Optional. An expression for filtering the results of the request. */
   filter?: string | undefined;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 GoldengateDeployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoldengateDeploymentList = Array<GoldengateDeployment>;
 /** The response for `GoldengateDeployment.List`. */
 export interface ListGoldengateDeploymentsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of GoldengateDeployments. */
   goldengateDeployments?: GoldengateDeploymentList | undefined;
   /** Optional. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGoldengateDeploymentTypesRequest {
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. Either the deployment_type and ogg_version fields must be specified in the format: `deployment_type="DATABASE_ORACLE"` or `ogg_version="version"`. Allowed values for deployment_type are: `DATABASE_ORACLE`, `BIGDATA`, `DATABASE_MICROSOFT_SQLSERVER`, `DATABASE_MYSQL`, `DATABASE_POSTGRESQL`, `DATABASE_DB2ZOS`, `DATABASE_DB2I`, `GGSA`, `DATA_TRANSFORMS`. */
-  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Required. The parent resource. Format: projects/{project}/locations/{location} */
-  parent: string;
+  /** Optional. An expression for filtering the results of the request. Either the deployment_type and ogg_version fields must be specified in the format: `deployment_type="DATABASE_ORACLE"` or `ogg_version="version"`. Allowed values for deployment_type are: `DATABASE_ORACLE`, `BIGDATA`, `DATABASE_MICROSOFT_SQLSERVER`, `DATABASE_MYSQL`, `DATABASE_POSTGRESQL`, `DATABASE_DB2ZOS`, `DATABASE_DB2I`, `GGSA`, `DATA_TRANSFORMS`. */
+  filter?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource. Format: projects/{project}/locations/{location} */
+  parent: string;
 }
+export type GoldengateDeploymentTypeCategoryEnum =
+  | "DEPLOYMENT_CATEGORY_UNSPECIFIED"
+  | "DATA_REPLICATION_CATEGORY"
+  | "DATA_TRANSFORMS_CATEGORY";
 export type GoldengateDeploymentTypeDeploymentTypeEnum =
   | "DEPLOYMENT_TYPE_UNSPECIFIED"
   | "OGG"
@@ -4448,60 +4452,51 @@ export type GoldengateDeploymentTypeDeploymentTypeEnum =
   | "DATABASE_DB2I"
   | "GGSA"
   | "DATA_TRANSFORMS";
-export type GoldengateDeploymentTypeCategoryEnum =
-  | "DEPLOYMENT_CATEGORY_UNSPECIFIED"
-  | "DATA_REPLICATION_CATEGORY"
-  | "DATA_TRANSFORMS_CATEGORY";
 /** Details of the Goldengate Deployment Type resource. */
 export interface GoldengateDeploymentType {
+  /** Output only. The supported technologies URL of the Goldengate Deployment Type resource. */
+  supportedTechnologiesUrl?: string | undefined;
+  /** Output only. The target technologies of the Goldengate Deployment Type resource. */
+  targetTechnologies?: StringList | undefined;
+  /** Output only. The connection types of the Goldengate Deployment Type resource. */
+  connectionTypes?: StringList | undefined;
+  /** Output only. The default username of the Goldengate Deployment Type resource. */
+  defaultUsername?: string | undefined;
+  /** Output only. The display name of the Goldengate Deployment Type resource. */
+  displayName?: string | undefined;
+  /** Output only. The category of the Goldengate Deployment Type resource. */
+  category?: GoldengateDeploymentTypeCategoryEnum | undefined;
+  /** Identifier. The name of the Goldengate Deployment Type resource with the format: projects/{project}/locations/{region}/goldengateDeploymentTypes/{goldengate_deployment_type} */
+  name?: string | undefined;
   /** Output only. The deployment type of the Goldengate Deployment Type resource. */
   deploymentType?: GoldengateDeploymentTypeDeploymentTypeEnum | undefined;
   /** Output only. The source technologies of the Goldengate Deployment Type resource. */
   sourceTechnologies?: StringList | undefined;
   /** Output only. The Ogg version of the Goldengate Deployment Type resource. */
   oggVersion?: string | undefined;
-  /** Output only. The category of the Goldengate Deployment Type resource. */
-  category?: GoldengateDeploymentTypeCategoryEnum | undefined;
   /** Output only. The supported capabilities of the Goldengate Deployment Type resource. */
   supportedCapabilities?: StringList | undefined;
-  /** Output only. The supported technologies URL of the Goldengate Deployment Type resource. */
-  supportedTechnologiesUrl?: string | undefined;
-  /** Output only. The default username of the Goldengate Deployment Type resource. */
-  defaultUsername?: string | undefined;
-  /** Output only. The target technologies of the Goldengate Deployment Type resource. */
-  targetTechnologies?: StringList | undefined;
-  /** Identifier. The name of the Goldengate Deployment Type resource with the format: projects/{project}/locations/{region}/goldengateDeploymentTypes/{goldengate_deployment_type} */
-  name?: string | undefined;
-  /** Output only. The display name of the Goldengate Deployment Type resource. */
-  displayName?: string | undefined;
-  /** Output only. The connection types of the Goldengate Deployment Type resource. */
-  connectionTypes?: StringList | undefined;
 }
 export type GoldengateDeploymentTypeList = Array<GoldengateDeploymentType>;
 /** Message for response to listing GoldengateDeploymentTypes */
 export interface ListGoldengateDeploymentTypesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Unordered list. The resource names of locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of GoldengateDeploymentType */
   goldengateDeploymentTypes?: GoldengateDeploymentTypeList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGoldengateDeploymentVersionsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. Parent value for ListGoldengateDeploymentVersionsRequest Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. An expression for filtering the results of the request. Either the deployment_id and deployment_type fields must be specified in the format: `deployment_id="id"` or `deployment_type="DATABASE_ORACLE"`. */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. Parent value for ListGoldengateDeploymentVersionsRequest Format: projects/{project}/locations/{location} */
+  parent: string;
 }
-export type GoldengateDeploymentVersionPropertiesReleaseTypeEnum =
-  | "DEPLOYMENT_RELEASE_TYPE_UNSPECIFIED"
-  | "MAJOR"
-  | "BUNDLE"
-  | "MINOR";
 export type GoldengateDeploymentVersionPropertiesDeploymentTypeEnum =
   | "DEPLOYMENT_TYPE_UNSPECIFIED"
   | "OGG"
@@ -4514,29 +4509,34 @@ export type GoldengateDeploymentVersionPropertiesDeploymentTypeEnum =
   | "DATABASE_DB2I"
   | "GGSA"
   | "DATA_TRANSFORMS";
+export type GoldengateDeploymentVersionPropertiesReleaseTypeEnum =
+  | "DEPLOYMENT_RELEASE_TYPE_UNSPECIFIED"
+  | "MAJOR"
+  | "BUNDLE"
+  | "MINOR";
 /** Properties of GoldengateDeploymentVersion. */
 export interface GoldengateDeploymentVersionProperties {
+  /** Output only. The OGG version of the Goldengate Deployment Version resource. */
+  oggVersion?: string | undefined;
+  /** Output only. The deployment type of the Goldengate Deployment Version resource. */
+  deploymentType?: GoldengateDeploymentVersionPropertiesDeploymentTypeEnum | undefined;
+  /** Optional. Whether the Goldengate Deployment Version resource is a security fix. */
+  securityFix?: boolean | undefined;
+  /** Output only. The release type of the Goldengate Deployment Version resource. */
+  releaseType?: GoldengateDeploymentVersionPropertiesReleaseTypeEnum | undefined;
   /** Output only. The support end time of the Goldengate Deployment Version resource. */
   supportEndTime?: string | undefined;
   /** Output only. The release time of the Goldengate Deployment Version resource. */
   releaseTime?: string | undefined;
-  /** Output only. The OGG version of the Goldengate Deployment Version resource. */
-  oggVersion?: string | undefined;
-  /** Output only. The release type of the Goldengate Deployment Version resource. */
-  releaseType?: GoldengateDeploymentVersionPropertiesReleaseTypeEnum | undefined;
-  /** Optional. Whether the Goldengate Deployment Version resource is a security fix. */
-  securityFix?: boolean | undefined;
-  /** Output only. The deployment type of the Goldengate Deployment Version resource. */
-  deploymentType?: GoldengateDeploymentVersionPropertiesDeploymentTypeEnum | undefined;
 }
 /** Details of the Goldengate Deployment Version resource. */
 export interface GoldengateDeploymentVersion {
-  /** Identifier. The name of the Goldengate Deployment Version resource with the format: projects/{project}/locations/{location}/goldengateDeploymentVersions/{goldengate_deployment_version} */
-  name?: string | undefined;
-  /** Output only. The deployment version ocid of the Goldengate Deployment Version resource. */
-  ocid?: string | undefined;
   /** Output only. The technology type of the Goldengate Deployment Version resource. */
   properties?: GoldengateDeploymentVersionProperties | undefined;
+  /** Output only. The deployment version ocid of the Goldengate Deployment Version resource. */
+  ocid?: string | undefined;
+  /** Identifier. The name of the Goldengate Deployment Version resource with the format: projects/{project}/locations/{location}/goldengateDeploymentVersions/{goldengate_deployment_version} */
+  name?: string | undefined;
 }
 export type GoldengateDeploymentVersionList = Array<GoldengateDeploymentVersion>;
 /** Message for response to listing GoldengateDeploymentVersions */
@@ -4549,121 +4549,121 @@ export interface ListGoldengateDeploymentVersionsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOdbNetworksRequest {
-  /** Optional. An expression for ordering the results of the request. */
-  orderBy?: string | undefined;
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
   /** Required. The parent value for the ODB Network in the following format: projects/{project}/locations/{location}. */
   parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If unspecified, at most 50 ODB Networks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-}
-export type OdbNetworkList = Array<OdbNetwork>;
-/** The response for `OdbNetwork.List`. */
-export interface ListOdbNetworksResponse {
-  /** The list of ODB Networks. */
-  odbNetworks?: OdbNetworkList | undefined;
-  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
-  unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
-}
-export interface ListProjectsLocationsOdbNetworksOdbDnsZonesRequest {
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
   /** Optional. An expression for filtering the results of the request. */
   filter?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 OdbDnsZones will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+}
+export type OdbNetworkList = Array<OdbNetwork>;
+/** The response for `OdbNetwork.List`. */
+export interface ListOdbNetworksResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
+  /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
+  unreachable?: StringList | undefined;
+  /** The list of ODB Networks. */
+  odbNetworks?: OdbNetworkList | undefined;
+}
+export interface ListProjectsLocationsOdbNetworksOdbDnsZonesRequest {
   /** Required. The parent value for the OdbDnsZone in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}. */
   parent: string;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 OdbDnsZones will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
+  /** Optional. An expression for ordering the results of the request. */
+  orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
 }
 export type OdbDnsZoneList = Array<OdbDnsZone>;
 /** The response for `OdbDnsZone.List`. */
 export interface ListOdbDnsZonesResponse {
-  /** The list of OdbDnsZones. */
-  odbDnsZones?: OdbDnsZoneList | undefined;
   /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of OdbDnsZones. */
+  odbDnsZones?: OdbDnsZoneList | undefined;
 }
 export interface ListProjectsLocationsOdbNetworksOdbSubnetsRequest {
-  /** Optional. An expression for filtering the results of the request. */
-  filter?: string | undefined;
-  /** Optional. The maximum number of items to return. If unspecified, at most 50 ODB Networks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent value for the OdbSubnet in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}. */
   parent: string;
+  /** Optional. The maximum number of items to return. If unspecified, at most 50 ODB Networks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. An expression for ordering the results of the request. */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. */
+  filter?: string | undefined;
 }
 export type OdbSubnetList = Array<OdbSubnet>;
 /** The response for `OdbSubnet.List`. */
 export interface ListOdbSubnetsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of ODB Subnets. */
   odbSubnets?: OdbSubnetList | undefined;
   /** Unreachable locations when listing resources across all locations using wildcard location '-'. */
   unreachable?: StringList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPluggableDatabasesRequest {
-  /** Optional. An expression for filtering the results of the request. List for pluggable databases is supported only with a valid container database (full resource name) filter in this format: `database="projects/{project}/locations/{location}/databases/{database}"` */
-  filter?: string | undefined;
-  /** Required. The parent, which owns this collection of PluggableDatabases. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. The maximum number of PluggableDatabases to return. The service may return fewer than this value. */
   pageSize?: number | undefined;
+  /** Required. The parent, which owns this collection of PluggableDatabases. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Optional. An expression for filtering the results of the request. List for pluggable databases is supported only with a valid container database (full resource name) filter in this format: `database="projects/{project}/locations/{location}/databases/{database}"` */
+  filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListPluggableDatabases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPluggableDatabases` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export type PluggableDatabaseList = Array<PluggableDatabase>;
 /** The response for `PluggableDatabase.List`. */
 export interface ListPluggableDatabasesResponse {
-  /** The list of PluggableDatabases. */
-  pluggableDatabases?: PluggableDatabaseList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of PluggableDatabases. */
+  pluggableDatabases?: PluggableDatabaseList | undefined;
 }
 export interface PatchProjectsLocationsAutonomousDatabasesRequest extends Omit<
   AutonomousDatabase,
   "name"
 > {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Identifier. The name of the Autonomous Database resource in the following format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} */
-  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Exadata resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
+  /** Identifier. The name of the Autonomous Database resource in the following format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} */
+  name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsCloudExadataInfrastructuresRequest extends Omit<
   CloudExadataInfrastructure,
@@ -4671,67 +4671,67 @@ export interface PatchProjectsLocationsCloudExadataInfrastructuresRequest extend
 > {
   /** Identifier. The name of the Exadata Infrastructure resource with the format: projects/{project}/locations/{region}/cloudExadataInfrastructures/{cloud_exadata_infrastructure} */
   name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Exadata resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsCloudVmClustersRequest extends Omit<CloudVmCluster, "name"> {
-  /** Identifier. The name of the VM Cluster resource with the format: projects/{project}/locations/{region}/cloudVmClusters/{cloud_vm_cluster} */
-  name: string;
-  /** Optional. A mask specifying which fields in the VM Cluster should be updated. A field specified in the mask is overwritten. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
-  updateMask?: string | undefined;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. A mask specifying which fields in the VM Cluster should be updated. A field specified in the mask is overwritten. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
+  updateMask?: string | undefined;
+  /** Identifier. The name of the VM Cluster resource with the format: projects/{project}/locations/{region}/cloudVmClusters/{cloud_vm_cluster} */
+  name: string;
 }
 export interface PatchProjectsLocationsDatabaseConnectionsRequest extends Omit<
   DatabaseConnection,
   "name"
 > {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. A mask specifying which fields in the DatabaseConnection should be updated. A field specified in the mask is overwritten. If a mask isn't provided then all the fields in the DatabaseConnection are overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the DatabaseConnection. Format: projects/{project}/locations/{location}/databaseConnections/{database_connection} */
   name: string;
-}
-export interface PatchProjectsLocationsDbSystemsRequest extends Omit<DbSystem, "name"> {
-  /** Identifier. The name of the DbSystem resource in the following format: projects/{project}/locations/{region}/dbSystems/{db_system} */
-  name: string;
-  /** Optional. A mask specifying which fields in the DbSystem should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). */
+  /** Optional. A mask specifying which fields in the DatabaseConnection should be updated. A field specified in the mask is overwritten. If a mask isn't provided then all the fields in the DatabaseConnection are overwritten. */
   updateMask?: string | undefined;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
+export interface PatchProjectsLocationsDbSystemsRequest extends Omit<DbSystem, "name"> {
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. A mask specifying which fields in the DbSystem should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). */
+  updateMask?: string | undefined;
+  /** Identifier. The name of the DbSystem resource in the following format: projects/{project}/locations/{region}/dbSystems/{db_system} */
+  name: string;
+}
 export interface PatchProjectsLocationsExadbVmClustersRequest extends Omit<ExadbVmCluster, "name"> {
+  /** Optional. A mask specifying which fields in th VM Cluster should be updated. A field specified in the mask is overwritten. If a mask isn't provided then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
+  updateMask?: string | undefined;
   /** Identifier. The name of the ExadbVmCluster resource in the following format: projects/{project}/locations/{region}/exadbVmClusters/{exadb_vm_cluster} */
   name: string;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. A mask specifying which fields in th VM Cluster should be updated. A field specified in the mask is overwritten. If a mask isn't provided then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsExascaleDbStorageVaultsRequest extends Omit<
   ExascaleDbStorageVault,
   "name"
 > {
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. A mask specifying which fields in the ExascaleDbStorageVault should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the ExascaleDbStorageVault. Format: projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault} */
   name: string;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsGoldengateConnectionAssignmentsRequest extends Omit<
   GoldengateConnectionAssignment,
   "name"
 > {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The name of the GoldengateConnectionAssignment resource in the following format: projects/{project}/locations/{region}/goldengateConnectionAssignments/{goldengate_connection_assignment} */
   name: string;
   /** Optional. A mask specifying which fields in the GoldengateConnectionAssignment should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsGoldengateConnectionsRequest extends Omit<
   GoldengateConnection,
@@ -4739,27 +4739,27 @@ export interface PatchProjectsLocationsGoldengateConnectionsRequest extends Omit
 > {
   /** Optional. A mask specifying which fields in the GoldengateConnection should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The name of the GoldengateConnection resource in the following format: projects/{project}/locations/{region}/goldengateConnections/{goldengate_connection} */
   name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsGoldengateDeploymentsRequest extends Omit<
   GoldengateDeployment,
   "name"
 > {
-  /** Identifier. The name of the GoldengateDeployment resource in the following format: projects/{project}/locations/{region}/goldengateDeployments/{goldengate_deployment} */
-  name: string;
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. A mask specifying which fields in the GoldengateDeployment should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
-}
-export interface PatchProjectsLocationsOdbNetworksRequest extends Omit<OdbNetwork, "name"> {
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. The name of the GoldengateDeployment resource in the following format: projects/{project}/locations/{region}/goldengateDeployments/{goldengate_deployment} */
+  name: string;
+}
+export interface PatchProjectsLocationsOdbNetworksRequest extends Omit<OdbNetwork, "name"> {
   /** Optional. A mask specifying which fields in the OdbNetwork should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Identifier. The name of the OdbNetwork resource in the following format: projects/{project}/locations/{region}/odbNetworks/{odb_network} */
   name: string;
 }
@@ -4767,23 +4767,23 @@ export interface PatchProjectsLocationsOdbNetworksOdbDnsZonesRequest extends Omi
   OdbDnsZone,
   "name"
 > {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. A mask specifying which fields in the OdbDnsZone should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
   /** Identifier. The name of the OdbDnsZone resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone} */
   name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsOdbNetworksOdbSubnetsRequest extends Omit<
   OdbSubnet,
   "name"
 > {
-  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Identifier. The name of the OdbSubnet resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
-  name: string;
   /** Optional. A mask specifying which fields in the OdbSubnet should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. */
   updateMask?: string | undefined;
+  /** Identifier. The name of the OdbSubnet resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet} */
+  name: string;
+  /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 /** Request message for RefreshAutonomousDatabase method. */
 export interface RefreshAutonomousDatabaseRequest {
@@ -4796,10 +4796,10 @@ export interface RefreshProjectsLocationsAutonomousDatabasesRequest extends Refr
 }
 /** The request for `ExadbVmCluster.RemoveVirtualMachine`. */
 export interface RemoveVirtualMachineExadbVmClusterRequest {
-  /** Required. The list of host names of db nodes to be removed from the ExadbVmCluster. */
-  hostnames?: StringList | undefined;
   /** Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The list of host names of db nodes to be removed from the ExadbVmCluster. */
+  hostnames?: StringList | undefined;
 }
 export interface RemoveVirtualMachineProjectsLocationsExadbVmClustersRequest extends RemoveVirtualMachineExadbVmClusterRequest {
   /** Required. The name of the ExadbVmCluster in the following format: projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}. */
@@ -4873,10 +4873,10 @@ export interface TestProjectsLocationsDatabaseConnectionsRequest {
 }
 /** Response message for `DatabaseConnection.TestDatabaseConnection`. */
 export interface TestDatabaseConnectionResponse {
-  /** Error message if the test connection failed. */
-  errorMessage?: string | undefined;
   /** Whether the test connection was successful. */
   success?: boolean | undefined;
+  /** Error message if the test connection failed. */
+  errorMessage?: string | undefined;
 }
 export type TestGoldengateConnectionAssignmentRequestTypeEnum = "TEST_TYPE_UNSPECIFIED" | "DEFAULT";
 /** Request message for TestGoldengateConnectionAssignment. */
@@ -4890,29 +4890,29 @@ export interface TestProjectsLocationsGoldengateConnectionAssignmentsRequest ext
 }
 /** Error details for TestGoldengateConnectionAssignment. */
 export interface TestConnectionAssignmentError {
-  /** The text describing the root cause of the reported issue. */
-  issue?: string | undefined;
-  /** The text describing the action required to fix the issue. */
-  action?: string | undefined;
   /** A short error code that defines the error, meant for programmatic parsing. */
   code?: string | undefined;
+  /** The text describing the root cause of the reported issue. */
+  issue?: string | undefined;
   /** A human-readable error message. */
   message?: string | undefined;
+  /** The text describing the action required to fix the issue. */
+  action?: string | undefined;
 }
+export type TestConnectionAssignmentErrorList = Array<TestConnectionAssignmentError>;
 export type TestGoldengateConnectionAssignmentResponseResultTypeEnum =
   | "RESULT_TYPE_UNSPECIFIED"
   | "SUCCEEDED"
   | "FAILED"
   | "TIMED_OUT";
-export type TestConnectionAssignmentErrorList = Array<TestConnectionAssignmentError>;
 /** The result of the connectivity test performed between the Goldengate deployment and the associated database / service. */
 export interface TestGoldengateConnectionAssignmentResponse {
-  /** Error details if test connection failed. */
-  error?: TestConnectionAssignmentError | undefined;
-  /** Type of the result i.e. Success, Failure or Timeout. */
-  resultType?: TestGoldengateConnectionAssignmentResponseResultTypeEnum | undefined;
   /** List of test connection assignment error objects. */
   errors?: TestConnectionAssignmentErrorList | undefined;
+  /** Type of the result i.e. Success, Failure or Timeout. */
+  resultType?: TestGoldengateConnectionAssignmentResponseResultTypeEnum | undefined;
+  /** Error details if test connection failed. */
+  error?: TestConnectionAssignmentError | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -6124,7 +6124,7 @@ export const getProjectsLocationsGoldengateConnections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<GetProjectsLocationsGoldengateConnectionsRequest>,
-  output: __S(1097, __c34, 9) as any as S.Schema<GoldengateConnection>,
+  output: __S(1098, __c34, 10) as any as S.Schema<GoldengateConnection>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7811,8 +7811,8 @@ function __c0(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
-            databaseConnectionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            databaseConnectionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7829,18 +7829,18 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          odbNetwork: S.optional(S.String),
-          updateTime: S.optional(S.String),
           username: S.optional(S.String),
+          state: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          lifecycleDetails: S.optional(S.String),
+          odbNetwork: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          lifecycleDetails: S.optional(S.String),
           displayName: S.optional(S.String),
+          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           walletSecretVersion: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
-          passwordSecretVersion: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseConnection" });
   }
@@ -7852,9 +7852,9 @@ function __c2(j: number): any {
         S.Extend(
           __S(867, __c27, 3),
           S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7873,9 +7873,9 @@ function __c3(j: number): any {
         S.Extend(
           __S(930, __c29, 2),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7894,9 +7894,9 @@ function __c4(j: number): any {
         S.Extend(
           __S(993, __c31, 1),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7913,11 +7913,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1097, __c34, 9),
+          __S(1098, __c34, 10),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7936,9 +7936,9 @@ function __c6(j: number): any {
         S.Extend(
           __S(1165, __c36, 13),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7957,8 +7957,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(1218, __c38, 2),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -7978,9 +7978,9 @@ function __c8(j: number): any {
         S.Extend(
           __S(1280, __c40, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7999,9 +7999,9 @@ function __c9(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8043,8 +8043,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hostnames: S.optional(__S(3392, __c106, 0)),
           requestId: S.optional(S.String),
+          hostnames: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "RemoveVirtualMachineExadbVmClusterRequest" });
     case 1:
@@ -8090,8 +8090,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          managementType: S.optional(S.String),
           managementState: S.optional(S.String),
+          managementType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseManagementConfig" });
   }
@@ -8103,13 +8103,13 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          autoFullBackupWindow: S.optional(S.String),
           autoIncrementalBackupWindow: S.optional(S.String),
-          backupDeletionPolicy: S.optional(S.String),
-          autoFullBackupDay: S.optional(S.String),
-          autoBackupEnabled: S.optional(S.Boolean),
           retentionPeriodDays: S.optional(S.Number),
           backupDestinationDetails: S.optional(__S(448, __c14, 0)),
+          autoBackupEnabled: S.optional(S.Boolean),
+          backupDeletionPolicy: S.optional(S.String),
+          autoFullBackupDay: S.optional(S.String),
+          autoFullBackupWindow: S.optional(S.String),
         }),
       ).annotate({ identifier: "DbBackupConfig" });
     case 2:
@@ -8117,31 +8117,31 @@ function __c14(j: number): any {
         S.Struct({
           dbVersion: S.optional(S.String),
           databaseManagementConfig: S.optional(__S(416, __c13, 0)),
-          state: S.optional(S.String),
           dbBackupConfig: S.optional(__S(449, __c14, 1)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseProperties" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dbName: S.optional(S.String),
-          pluggableDatabaseName: S.optional(S.String),
-          tdeWalletPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dbUniqueName: S.optional(S.String),
-          pluggableDatabaseId: S.optional(S.String),
-          adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ncharacterSet: S.optional(S.String),
-          name: S.optional(S.String),
-          databaseId: S.optional(S.String),
-          adminPasswordSecretVersion: S.optional(S.String),
-          dbHomeName: S.optional(S.String),
-          gcpOracleZone: S.optional(S.String),
-          tdeWalletPasswordSecretVersion: S.optional(S.String),
           opsInsightsStatus: S.optional(S.String),
           createTime: S.optional(S.String),
-          ociUrl: S.optional(S.String),
+          dbUniqueName: S.optional(S.String),
+          databaseId: S.optional(S.String),
+          name: S.optional(S.String),
+          tdeWalletPasswordSecretVersion: S.optional(S.String),
+          dbName: S.optional(S.String),
           properties: S.optional(__S(450, __c14, 2)),
+          pluggableDatabaseName: S.optional(S.String),
           characterSet: S.optional(S.String),
+          adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ociUrl: S.optional(S.String),
+          pluggableDatabaseId: S.optional(S.String),
+          dbHomeName: S.optional(S.String),
+          tdeWalletPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          adminPasswordSecretVersion: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "Database" });
   }
@@ -8161,19 +8161,19 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          database: S.optional(__S(451, __c14, 3)),
+          displayName: S.optional(S.String),
+          isUnifiedAuditingEnabled: S.optional(S.Boolean),
+          dbVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DbHome" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           isIncidentLogsEnabled: S.optional(S.Boolean),
           isDiagnosticsEventsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataCollectionOptionsDbSystem" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          isUnifiedAuditingEnabled: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          dbVersion: S.optional(S.String),
-          database: S.optional(__S(451, __c14, 3)),
-        }),
-      ).annotate({ identifier: "DbHome" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8183,42 +8183,42 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          licenseModel: S.optional(S.String),
-          domain: S.optional(S.String),
-          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
           dataStorageSizeGb: S.optional(S.Number),
-          computeCount: S.optional(S.Number),
-          memorySizeGb: S.optional(S.Number),
-          hostnamePrefix: S.optional(S.String),
+          licenseModel: S.optional(S.String),
           shape: S.optional(S.String),
-          hostname: S.optional(S.String),
-          recoStorageSizeGb: S.optional(S.Number),
-          dataCollectionOptions: S.optional(__S(512, __c16, 0)),
-          nodeCount: S.optional(S.Number),
-          lifecycleState: S.optional(S.String),
-          initialDataStorageSizeGb: S.optional(S.Number),
-          computeModel: S.optional(S.String),
-          databaseEdition: S.optional(S.String),
-          timeZone: S.optional(__S(4192, __c131, 0)),
-          privateIp: S.optional(S.String),
+          hostnamePrefix: S.optional(S.String),
+          dbHome: S.optional(__S(512, __c16, 0)),
+          dataCollectionOptions: S.optional(__S(513, __c16, 1)),
           ocid: S.optional(S.String),
-          dbHome: S.optional(__S(513, __c16, 1)),
+          nodeCount: S.optional(S.Number),
+          memorySizeGb: S.optional(S.Number),
+          computeCount: S.optional(S.Number),
+          recoStorageSizeGb: S.optional(S.Number),
+          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
+          domain: S.optional(S.String),
           dbSystemOptions: S.optional(__S(514, __c16, 2)),
+          databaseEdition: S.optional(S.String),
+          computeModel: S.optional(S.String),
+          initialDataStorageSizeGb: S.optional(S.Number),
+          privateIp: S.optional(S.String),
+          lifecycleState: S.optional(S.String),
+          hostname: S.optional(S.String),
+          timeZone: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "DbSystemProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ociUrl: S.optional(S.String),
-          createTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          odbNetwork: S.optional(S.String),
+          ociUrl: S.optional(S.String),
           odbSubnet: S.optional(S.String),
-          labels: S.optional(__S(3360, __c105, 0)),
-          name: S.optional(S.String),
-          gcpOracleZone: S.optional(S.String),
-          entitlementId: S.optional(S.String),
           properties: S.optional(__S(515, __c16, 3)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          gcpOracleZone: S.optional(S.String),
+          name: S.optional(S.String),
+          odbNetwork: S.optional(S.String),
+          entitlementId: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DbSystem" });
   }
@@ -8370,8 +8370,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
           success: S.optional(S.Boolean),
+          errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestDatabaseConnectionResponse" });
   }
@@ -8396,10 +8396,10 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          issue: S.optional(S.String),
-          action: S.optional(S.String),
           code: S.optional(S.String),
+          issue: S.optional(S.String),
           message: S.optional(S.String),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestConnectionAssignmentError" });
     case 2:
@@ -8407,9 +8407,9 @@ function __c25(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(801, __c25, 1)),
-          resultType: S.optional(S.String),
           errors: S.optional(__S(802, __c25, 2)),
+          resultType: S.optional(S.String),
+          error: S.optional(__S(801, __c25, 1)),
         }),
       ).annotate({ identifier: "TestGoldengateConnectionAssignmentResponse" });
   }
@@ -8446,50 +8446,50 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          isHealthMonitoringEnabled: S.optional(S.Boolean),
           isDiagnosticsEventsEnabled: S.optional(S.Boolean),
           isIncidentLogsEnabled: S.optional(S.Boolean),
+          isHealthMonitoringEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataCollectionOptionsCommon" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shapeAttribute: S.optional(S.String),
+          ociUri: S.optional(S.String),
+          timeZone: S.optional(__S(4192, __c131, 0)),
+          clusterName: S.optional(S.String),
+          scanListenerPortTcp: S.optional(S.Number),
+          enabledEcpuCountPerNode: S.optional(S.Number),
+          hostname: S.optional(S.String),
+          hostnamePrefix: S.optional(S.String),
+          licenseModel: S.optional(S.String),
+          memorySizeGb: S.optional(S.Number),
+          nodeCount: S.optional(S.Number),
+          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
+          giVersion: S.optional(S.String),
+          exascaleDbStorageVault: S.optional(S.String),
           gridImageId: S.optional(S.String),
           additionalEcpuCountPerNode: S.optional(S.Number),
-          scanListenerPortTcp: S.optional(S.Number),
-          clusterName: S.optional(S.String),
-          hostname: S.optional(S.String),
-          giVersion: S.optional(S.String),
-          hostnamePrefix: S.optional(S.String),
+          lifecycleState: S.optional(S.String),
+          shapeAttribute: S.optional(S.String),
           vmFileSystemStorage: S.optional(__S(864, __c27, 0)),
           dataCollectionOptions: S.optional(__S(865, __c27, 1)),
-          timeZone: S.optional(__S(4192, __c131, 0)),
-          enabledEcpuCountPerNode: S.optional(S.Number),
-          lifecycleState: S.optional(S.String),
-          ociUri: S.optional(S.String),
-          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
-          memorySizeGb: S.optional(S.Number),
-          exascaleDbStorageVault: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
-          licenseModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExadbVmClusterProperties" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          gcpOracleZone: S.optional(S.String),
-          identityConnector: S.optional(__S(4224, __c132, 0)),
-          odbSubnet: S.optional(S.String),
-          name: S.optional(S.String),
-          entitlementId: S.optional(S.String),
+          identityConnectorDisabled: S.optional(S.Boolean),
           properties: S.optional(__S(866, __c27, 2)),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          backupOdbSubnet: S.optional(S.String),
-          odbNetwork: S.optional(S.String),
+          entitlementId: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
-          identityConnectorDisabled: S.optional(S.Boolean),
+          identityConnector: S.optional(__S(4224, __c132, 0)),
+          gcpOracleZone: S.optional(S.String),
+          odbNetwork: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          backupOdbSubnet: S.optional(S.String),
+          odbSubnet: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExadbVmCluster" });
   }
@@ -8501,8 +8501,8 @@ function __c28(j: number): any {
         S.Extend(
           __S(930, __c29, 2),
           S.Struct({
-            exascaleDbStorageVaultId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            exascaleDbStorageVaultId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8527,30 +8527,30 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          exascaleDbStorageDetails: S.optional(__S(928, __c29, 0)),
-          description: S.optional(S.String),
-          ocid: S.optional(S.String),
-          timeZone: S.optional(__S(4192, __c131, 0)),
-          vmClusterIds: S.optional(__S(3392, __c106, 0)),
-          attachedShapeAttributes: S.optional(__S(3776, __c118, 0)),
-          ociUri: S.optional(S.String),
           additionalFlashCachePercent: S.optional(S.Number),
-          state: S.optional(S.String),
           availableShapeAttributes: S.optional(__S(3776, __c118, 0)),
+          ocid: S.optional(S.String),
+          vmClusterIds: S.optional(__S(3392, __c106, 0)),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
           vmClusterCount: S.optional(S.Number),
+          exascaleDbStorageDetails: S.optional(__S(928, __c29, 0)),
+          ociUri: S.optional(S.String),
+          attachedShapeAttributes: S.optional(__S(3776, __c118, 0)),
+          timeZone: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "ExascaleDbStorageVaultProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exadataInfrastructure: S.optional(S.String),
-          displayName: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
           entitlementId: S.optional(S.String),
           properties: S.optional(__S(929, __c29, 1)),
-          gcpOracleZone: S.optional(S.String),
-          labels: S.optional(__S(3360, __c105, 0)),
+          exadataInfrastructure: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "ExascaleDbStorageVault" });
   }
@@ -8581,22 +8581,22 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          goldengateConnection: S.optional(S.String),
-          alias: S.optional(S.String),
-          goldengateDeployment: S.optional(S.String),
           ocid: S.optional(S.String),
+          state: S.optional(S.String),
+          goldengateDeployment: S.optional(S.String),
+          alias: S.optional(S.String),
+          goldengateConnection: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateConnectionAssignmentProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3360, __c105, 0)),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
+          properties: S.optional(__S(992, __c31, 0)),
           entitlementId: S.optional(S.String),
           name: S.optional(S.String),
-          properties: S.optional(__S(992, __c31, 0)),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "GoldengateConnectionAssignment" });
   }
@@ -8606,7 +8606,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1097, __c34, 9),
+          __S(1098, __c34, 10),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -8627,368 +8627,341 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
-          useResourcePrincipal: S.optional(S.Boolean),
-          privateKeyFile: S.optional(S.String),
-          publicKeyFingerprint: S.optional(S.String),
-          userId: S.optional(S.String),
-          tenancyId: S.optional(S.String),
-          region: S.optional(S.String),
+          key: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateOracleNosqlConnectionProperties" });
+      ).annotate({ identifier: "NameValuePair" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          technologyType: S.optional(S.String),
-          coreSiteXml: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateHdfsConnectionProperties" });
+      return S.Array(__S(1056, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          host: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          sslMode: S.optional(S.String),
+          sslCertFile: S.optional(S.String),
+          sslKeyFile: S.optional(S.String),
+          sslCaFile: S.optional(S.String),
+          additionalAttributes: S.optional(__S(1057, __c33, 1)),
+          database: S.optional(S.String),
+          username: S.optional(S.String),
           technologyType: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          tenantId: S.optional(S.String),
-          clientId: S.optional(S.String),
+          sslCrlFile: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
+          port: S.optional(S.Number),
+          dbSystemId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateMicrosoftFabricConnectionProperties" });
+      ).annotate({ identifier: "GoldengatePostgresqlConnectionProperties" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          trustStorePasswordSecretVersion: S.optional(S.String),
-          authenticationType: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          redisClusterId: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          keyStorePasswordSecretVersion: S.optional(S.String),
-          username: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          keyStoreFile: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          servers: S.optional(S.String),
-          trustStoreFile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateRedisConnectionProperties" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          region: S.optional(S.String),
-          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateAmazonS3ConnectionProperties" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          securityProtocol: S.optional(S.String),
-          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordSecretVersion: S.optional(S.String),
-          tlsCertificateKeyFilePasswordSecretVersion: S.optional(S.String),
-          tlsCertificateKeyFilePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          username: S.optional(S.String),
-          tlsCaFile: S.optional(S.String),
-          tlsCertificateKeyFile: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          databaseId: S.optional(S.String),
-          technologyType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateMongodbConnectionProperties" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           technologyType: S.optional(S.String),
           serviceAccountKeyFile: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateGoogleCloudStorageConnectionProperties" });
+      ).annotate({ identifier: "GoldengateGooglePubsubConnectionProperties" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountKeyFile: S.optional(S.String),
+          bucket: S.optional(S.String),
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudStorageIcebergStorage" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(S.String),
+          region: S.optional(S.String),
+          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          schemeType: S.optional(S.String),
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bucket: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AmazonS3IcebergStorage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.optional(S.String),
+          azureAccount: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          accountKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "AzureDataLakeStorageIcebergStorage" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          technologyType: S.optional(S.String),
+          googleCloudStorageIcebergStorage: S.optional(__S(1060, __c33, 4)),
+          amazonS3IcebergStorage: S.optional(__S(1061, __c33, 5)),
+          storageType: S.optional(S.String),
+          azureDataLakeStorageIcebergStorage: S.optional(__S(1062, __c33, 6)),
         }),
-      ).annotate({ identifier: "GoldengateGenericConnectionProperties" });
+      ).annotate({ identifier: "IcebergStorage" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          technologyType: S.optional(S.String),
-          username: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateAzureSynapseAnalyticsConnectionProperties" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          keyStorePasswordSecretVersion: S.optional(S.String),
-          url: S.optional(S.String),
-          username: S.optional(S.String),
-          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authenticationType: S.optional(S.String),
-          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordSecretVersion: S.optional(S.String),
-          trustStorePasswordSecretVersion: S.optional(S.String),
-          trustStoreFile: S.optional(S.String),
-          keyStoreFile: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sslKeyPasswordSecretVersion: S.optional(S.String),
-          technologyType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateKafkaSchemaRegistryConnectionProperties" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NameValuePair" });
-    case 11:
-      return S.Array(__S(1066, __c33, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          passwordSecretVersion: S.optional(S.String),
-          port: S.optional(S.Number),
-          additionalAttributes: S.optional(__S(1067, __c33, 11)),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sslCertFile: S.optional(S.String),
-          sslCrlFile: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          host: S.optional(S.String),
-          sslCaFile: S.optional(S.String),
-          sslMode: S.optional(S.String),
-          username: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          sslKeyFile: S.optional(S.String),
-          dbSystemId: S.optional(S.String),
-          database: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengatePostgresqlConnectionProperties" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          sslCaFile: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          username: S.optional(S.String),
-          additionalAttributes: S.optional(__S(1067, __c33, 11)),
-          database: S.optional(S.String),
-          host: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          port: S.optional(S.Number),
-          serverCertificateValidationRequired: S.optional(S.Boolean),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateMicrosoftSqlserverConnectionProperties" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.String),
           clientId: S.optional(S.String),
-          azureAuthorityHost: S.optional(S.String),
-          authenticationType: S.optional(S.String),
-          accountKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sasTokenSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          endpoint: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          azureTenantId: S.optional(S.String),
+          polarisCatalog: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateAzureDataLakeStorageConnectionProperties" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          technologyType: S.optional(S.String),
-          fingerprint: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          username: S.optional(S.String),
-          servers: S.optional(S.String),
-          authenticationType: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateElasticsearchConnectionProperties" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          connectionFactory: S.optional(S.String),
-          trustStoreFile: S.optional(S.String),
-          jndiProviderUrl: S.optional(S.String),
-          jndiSecurityCredentialsSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
-          jndiSecurityPrincipal: S.optional(S.String),
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authenticationType: S.optional(S.String),
-          trustStorePasswordSecretVersion: S.optional(S.String),
-          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          keyStoreFile: S.optional(S.String),
-          sslKeyPasswordSecretVersion: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          jndiInitialContextFactory: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          useJndi: S.optional(S.Boolean),
-          username: S.optional(S.String),
-          jndiConnectionFactory: S.optional(S.String),
-          keyStorePasswordSecretVersion: S.optional(S.String),
-          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateJavaMessageServiceConnectionProperties" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          gcpOracleDatabaseId: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          walletFile: S.optional(S.String),
-          sessionMode: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          username: S.optional(S.String),
-          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authenticationMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateOracleConnectionProperties" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          awsRegion: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateAmazonKinesisConnectionProperties" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          passwordSecretVersion: S.optional(S.String),
-          goldengateDeploymentId: S.optional(S.String),
-          port: S.optional(S.Number),
-          username: S.optional(S.String),
-          technologyType: S.optional(S.String),
-          host: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GoldengateGoldengateConnectionProperties" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          username: S.optional(S.String),
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authenticationType: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          privateKeyFile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateSnowflakeConnectionProperties" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
           uri: S.optional(S.String),
-          properties: S.optional(S.String),
+          principalRole: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RestIcebergCatalog" });
-    case 22:
+      ).annotate({ identifier: "PolarisIcebergCatalog" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           branch: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "NessieIcebergCatalog" });
-    case 23:
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          properties: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestIcebergCatalog" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           glueId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GlueIcebergCatalog" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          polarisIcebergCatalog: S.optional(__S(1064, __c33, 8)),
+          catalogType: S.optional(S.String),
+          nessieIcebergCatalog: S.optional(__S(1065, __c33, 9)),
+          restIcebergCatalog: S.optional(__S(1066, __c33, 10)),
+          glueIcebergCatalog: S.optional(__S(1067, __c33, 11)),
+        }),
+      ).annotate({ identifier: "IcebergCatalog" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          technologyType: S.optional(S.String),
+          storage: S.optional(__S(1063, __c33, 7)),
+          catalog: S.optional(__S(1068, __c33, 12)),
+        }),
+      ).annotate({ identifier: "GoldengateIcebergConnectionProperties" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          region: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          endpoint: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateAmazonS3ConnectionProperties" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          technologyType: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslKeyFile: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          dbSystemId: S.optional(S.String),
+          sslCertFile: S.optional(S.String),
+          sslCaFile: S.optional(S.String),
+          sslCrlFile: S.optional(S.String),
+          port: S.optional(S.Number),
+          sslMode: S.optional(S.String),
+          additionalAttributes: S.optional(__S(1057, __c33, 1)),
+          username: S.optional(S.String),
+          database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateMysqlConnectionProperties" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          technologyType: S.optional(S.String),
+          username: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          servers: S.optional(S.String),
+          authenticationType: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateElasticsearchConnectionProperties" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientId: S.optional(S.String),
+          tenantId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateMicrosoftFabricConnectionProperties" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          privateKeyFile: S.optional(S.String),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          technologyType: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authenticationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateSnowflakeConnectionProperties" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.String),
+          privateIpAddress: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "KafkaBootstrapServer" });
+    case 20:
+      return S.Array(__S(1075, __c33, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
+          trustStoreFile: S.optional(S.String),
+          bootstrapServers: S.optional(__S(1076, __c33, 20)),
+          keyStorePasswordSecretVersion: S.optional(S.String),
+          producerPropertiesFile: S.optional(S.String),
+          streamPoolId: S.optional(S.String),
+          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          trustStorePasswordSecretVersion: S.optional(S.String),
+          keyStoreFile: S.optional(S.String),
+          clusterId: S.optional(S.String),
+          consumerPropertiesFile: S.optional(S.String),
+          useResourcePrincipal: S.optional(S.Boolean),
+          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          sslKeyPasswordSecretVersion: S.optional(S.String),
+          technologyType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateKafkaConnectionProperties" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountKeyFile: S.optional(S.String),
+          technologyType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateGoogleBigQueryConnectionProperties" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          technologyType: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          tlsCertificateKeyFile: S.optional(S.String),
+          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          tlsCertificateKeyFilePasswordSecretVersion: S.optional(S.String),
+          tlsCertificateKeyFilePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          databaseId: S.optional(S.String),
+          tlsCaFile: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GoldengateMongodbConnectionProperties" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          principalRole: S.optional(S.String),
-          uri: S.optional(S.String),
-          polarisCatalog: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          clientId: S.optional(S.String),
+          privateKeyFile: S.optional(S.String),
+          region: S.optional(S.String),
+          userId: S.optional(S.String),
+          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          useResourcePrincipal: S.optional(S.Boolean),
+          technologyType: S.optional(S.String),
+          publicKeyFingerprint: S.optional(S.String),
+          tenancyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolarisIcebergCatalog" });
+      ).annotate({ identifier: "GoldengateOracleNosqlConnectionProperties" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          restIcebergCatalog: S.optional(__S(1077, __c33, 21)),
-          nessieIcebergCatalog: S.optional(__S(1078, __c33, 22)),
-          catalogType: S.optional(S.String),
-          glueIcebergCatalog: S.optional(__S(1079, __c33, 23)),
-          polarisIcebergCatalog: S.optional(__S(1080, __c33, 24)),
+          coreSiteXml: S.optional(S.String),
+          technologyType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IcebergCatalog" });
+      ).annotate({ identifier: "GoldengateHdfsConnectionProperties" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          schemeType: S.optional(S.String),
-          bucket: S.optional(S.String),
-          region: S.optional(S.String),
           endpoint: S.optional(S.String),
-          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accountKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sasTokenSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          account: S.optional(S.String),
+          clientId: S.optional(S.String),
+          azureTenantId: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          authenticationType: S.optional(S.String),
+          azureAuthorityHost: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AmazonS3IcebergStorage" });
+      ).annotate({ identifier: "GoldengateAzureDataLakeStorageConnectionProperties" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
-          projectId: S.optional(S.String),
-          serviceAccountKeyFile: S.optional(S.String),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          technologyType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudStorageIcebergStorage" });
+      ).annotate({ identifier: "GoldengateAmazonRedshiftConnectionProperties" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          endpoint: S.optional(S.String),
-          container: S.optional(S.String),
-          accountKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          azureAccount: S.optional(S.String),
+          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          region: S.optional(S.String),
+          userId: S.optional(S.String),
+          privateKeyFile: S.optional(S.String),
+          publicKeyFingerprint: S.optional(S.String),
+          tenancyId: S.optional(S.String),
+          useResourcePrincipal: S.optional(S.Boolean),
+          technologyType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AzureDataLakeStorageIcebergStorage" });
+      ).annotate({ identifier: "GoldengateOciObjectStorageConnectionProperties" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          amazonS3IcebergStorage: S.optional(__S(1082, __c33, 26)),
-          storageType: S.optional(S.String),
-          googleCloudStorageIcebergStorage: S.optional(__S(1083, __c33, 27)),
-          azureDataLakeStorageIcebergStorage: S.optional(__S(1084, __c33, 28)),
+          secretAccessKeySecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          technologyType: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          awsRegion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IcebergStorage" });
+      ).annotate({ identifier: "GoldengateAmazonKinesisConnectionProperties" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          catalog: S.optional(__S(1081, __c33, 25)),
+          keyStoreFile: S.optional(S.String),
+          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
           technologyType: S.optional(S.String),
-          storage: S.optional(__S(1085, __c33, 29)),
+          keyStorePasswordSecretVersion: S.optional(S.String),
+          sslKeyPasswordSecretVersion: S.optional(S.String),
+          trustStoreFile: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          url: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          trustStorePasswordSecretVersion: S.optional(S.String),
+          authenticationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateIcebergConnectionProperties" });
+      ).annotate({ identifier: "GoldengateKafkaSchemaRegistryConnectionProperties" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          clientId: S.optional(S.String),
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordSecretVersion: S.optional(S.String),
-          storageCredential: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          host: S.optional(S.String),
           technologyType: S.optional(S.String),
-          authenticationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateDatabricksConnectionProperties" });
+      ).annotate({ identifier: "GoldengateGenericConnectionProperties" });
   }
 }
 function __c34(j: number): any {
@@ -8996,163 +8969,197 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.optional(S.String),
           connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientId: S.optional(S.String),
+          authenticationType: S.optional(S.String),
+          storageCredential: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           technologyType: S.optional(S.String),
-          publicKeyFingerprint: S.optional(S.String),
-          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          privateKeyFile: S.optional(S.String),
-          useResourcePrincipal: S.optional(S.Boolean),
-          region: S.optional(S.String),
-          tenancyId: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "GoldengateOracleAIDataPlatformConnectionProperties" });
+      ).annotate({ identifier: "GoldengateDatabricksConnectionProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
-          database: S.optional(S.String),
+          region: S.optional(S.String),
           technologyType: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          sslKeyFile: S.optional(S.String),
-          dbSystemId: S.optional(S.String),
-          sslCaFile: S.optional(S.String),
-          sslMode: S.optional(S.String),
-          port: S.optional(S.Number),
-          additionalAttributes: S.optional(__S(1067, __c33, 11)),
-          sslCertFile: S.optional(S.String),
-          host: S.optional(S.String),
-          sslCrlFile: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          publicKeyFingerprint: S.optional(S.String),
+          privateKeyFile: S.optional(S.String),
+          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          userId: S.optional(S.String),
+          useResourcePrincipal: S.optional(S.Boolean),
+          tenancyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateMysqlConnectionProperties" });
+      ).annotate({ identifier: "GoldengateOracleAIDataPlatformConnectionProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          technologyType: S.optional(S.String),
           username: S.optional(S.String),
           passwordSecretVersion: S.optional(S.String),
+          technologyType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateAmazonRedshiftConnectionProperties" });
+      ).annotate({ identifier: "GoldengateAzureSynapseAnalyticsConnectionProperties" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          useResourcePrincipal: S.optional(S.Boolean),
-          privateKeyFile: S.optional(S.String),
-          tenancyId: S.optional(S.String),
-          userId: S.optional(S.String),
-          publicKeyFingerprint: S.optional(S.String),
-          privateKeyPassphraseSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretVersion: S.optional(S.String),
+          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          keyStorePasswordSecretVersion: S.optional(S.String),
+          username: S.optional(S.String),
+          trustStoreFile: S.optional(S.String),
           technologyType: S.optional(S.String),
-          region: S.optional(S.String),
+          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          servers: S.optional(S.String),
+          redisClusterId: S.optional(S.String),
+          keyStoreFile: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          trustStorePasswordSecretVersion: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
+          authenticationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateOciObjectStorageConnectionProperties" });
+      ).annotate({ identifier: "GoldengateRedisConnectionProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          securityProtocol: S.optional(S.String),
-          host: S.optional(S.String),
-          sslClientKeystashFile: S.optional(S.String),
-          sslClientKeystoredbFile: S.optional(S.String),
+          trustStorePasswordSecretVersion: S.optional(S.String),
+          jndiSecurityPrincipal: S.optional(S.String),
           technologyType: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
-          database: S.optional(S.String),
-          port: S.optional(S.Number),
-          sslServerCertificateFile: S.optional(S.String),
+          sslKeyPasswordSecretVersion: S.optional(S.String),
+          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          jndiSecurityCredentialsSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          keyStoreFile: S.optional(S.String),
+          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          jndiConnectionFactory: S.optional(S.String),
           username: S.optional(S.String),
-          additionalAttributes: S.optional(__S(1067, __c33, 11)),
+          jndiProviderUrl: S.optional(S.String),
+          useJndi: S.optional(S.Boolean),
+          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          keyStorePasswordSecretVersion: S.optional(S.String),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          jndiInitialContextFactory: S.optional(S.String),
+          connectionFactory: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authenticationType: S.optional(S.String),
+          trustStoreFile: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          securityProtocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateDb2ConnectionProperties" });
+      ).annotate({ identifier: "GoldengateJavaMessageServiceConnectionProperties" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          additionalAttributes: S.optional(__S(1057, __c33, 1)),
+          passwordSecretVersion: S.optional(S.String),
           port: S.optional(S.Number),
-          privateIpAddress: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          serverCertificateValidationRequired: S.optional(S.Boolean),
+          securityProtocol: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslCaFile: S.optional(S.String),
+          database: S.optional(S.String),
+          username: S.optional(S.String),
           host: S.optional(S.String),
         }),
-      ).annotate({ identifier: "KafkaBootstrapServer" });
+      ).annotate({ identifier: "GoldengateMicrosoftSqlserverConnectionProperties" });
     case 6:
-      return S.Array(__S(1093, __c34, 5));
+      return S.suspend(() =>
+        S.Struct({
+          gcpOracleDatabaseId: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          authenticationMode: S.optional(S.String),
+          sessionMode: S.optional(S.String),
+          username: S.optional(S.String),
+          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          technologyType: S.optional(S.String),
+          walletFile: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GoldengateOracleConnectionProperties" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          producerPropertiesFile: S.optional(S.String),
-          securityProtocol: S.optional(S.String),
-          username: S.optional(S.String),
-          sslKeyPasswordSecretVersion: S.optional(S.String),
-          clusterId: S.optional(S.String),
-          trustStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          streamPoolId: S.optional(S.String),
-          keyStorePasswordSecretVersion: S.optional(S.String),
-          keyStorePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          trustStoreFile: S.optional(S.String),
-          bootstrapServers: S.optional(__S(1094, __c34, 6)),
-          technologyType: S.optional(S.String),
-          trustStorePasswordSecretVersion: S.optional(S.String),
-          useResourcePrincipal: S.optional(S.Boolean),
-          keyStoreFile: S.optional(S.String),
-          consumerPropertiesFile: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          goldengateDeploymentId: S.optional(S.String),
           passwordSecretVersion: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          port: S.optional(S.Number),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          host: S.optional(S.String),
+          username: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateKafkaConnectionProperties" });
+      ).annotate({ identifier: "GoldengateGoldengateConnectionProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          oracleNosqlConnectionProperties: S.optional(__S(1056, __c33, 0)),
-          hdfsConnectionProperties: S.optional(__S(1057, __c33, 1)),
-          description: S.optional(S.String),
-          ingressIpAddresses: S.optional(__S(3392, __c106, 0)),
-          microsoftFabricConnectionProperties: S.optional(__S(1058, __c33, 2)),
-          redisConnectionProperties: S.optional(__S(1059, __c33, 3)),
-          amazonS3ConnectionProperties: S.optional(__S(1060, __c33, 4)),
-          updateTime: S.optional(S.String),
-          mongodbConnectionProperties: S.optional(__S(1061, __c33, 5)),
-          googleCloudStorageConnectionProperties: S.optional(__S(1062, __c33, 6)),
-          genericConnectionProperties: S.optional(__S(1063, __c33, 7)),
-          lifecycleDetails: S.optional(S.String),
-          azureSynapseAnalyticsConnectionProperties: S.optional(__S(1064, __c33, 8)),
-          kafkaSchemaRegistryConnectionProperties: S.optional(__S(1065, __c33, 9)),
-          postgresqlConnectionProperties: S.optional(__S(1068, __c33, 12)),
-          microsoftSqlserverConnectionProperties: S.optional(__S(1069, __c33, 13)),
-          googleBigQueryConnectionProperties: S.optional(__S(1062, __c33, 6)),
-          azureDataLakeStorageConnectionProperties: S.optional(__S(1070, __c33, 14)),
-          elasticsearchConnectionProperties: S.optional(__S(1071, __c33, 15)),
-          ocid: S.optional(S.String),
-          javaMessageServiceConnectionProperties: S.optional(__S(1072, __c33, 16)),
-          googlePubsubConnectionProperties: S.optional(__S(1062, __c33, 6)),
-          oracleConnectionProperties: S.optional(__S(1073, __c33, 17)),
-          amazonKinesisConnectionProperties: S.optional(__S(1074, __c33, 18)),
-          connectionType: S.optional(S.String),
-          goldengateConnectionProperties: S.optional(__S(1075, __c33, 19)),
-          routingMethod: S.optional(S.String),
-          snowflakeConnectionProperties: S.optional(__S(1076, __c33, 20)),
-          lifecycleState: S.optional(S.String),
-          displayName: S.optional(S.String),
-          icebergConnectionProperties: S.optional(__S(1086, __c33, 30)),
-          databricksConnectionProperties: S.optional(__S(1087, __c33, 31)),
-          oracleAiDataPlatformConnectionProperties: S.optional(__S(1088, __c34, 0)),
-          mysqlConnectionProperties: S.optional(__S(1089, __c34, 1)),
-          amazonRedshiftConnectionProperties: S.optional(__S(1090, __c34, 2)),
-          ociObjectStorageConnectionProperties: S.optional(__S(1091, __c34, 3)),
-          db2ConnectionProperties: S.optional(__S(1092, __c34, 4)),
-          kafkaConnectionProperties: S.optional(__S(1095, __c34, 7)),
+          securityProtocol: S.optional(S.String),
+          technologyType: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          port: S.optional(S.Number),
+          additionalAttributes: S.optional(__S(1057, __c33, 1)),
+          sslServerCertificateFile: S.optional(S.String),
+          sslClientKeystashFile: S.optional(S.String),
+          sslClientKeystoredbFile: S.optional(S.String),
+          database: S.optional(S.String),
+          username: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          host: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateConnectionProperties" });
+      ).annotate({ identifier: "GoldengateDb2ConnectionProperties" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(1096, __c34, 8)),
-          gcpOracleZone: S.optional(S.String),
-          entitlementId: S.optional(S.String),
-          odbSubnet: S.optional(S.String),
+          postgresqlConnectionProperties: S.optional(__S(1058, __c33, 2)),
+          googlePubsubConnectionProperties: S.optional(__S(1059, __c33, 3)),
+          ocid: S.optional(S.String),
+          icebergConnectionProperties: S.optional(__S(1069, __c33, 13)),
+          amazonS3ConnectionProperties: S.optional(__S(1070, __c33, 14)),
+          displayName: S.optional(S.String),
+          mysqlConnectionProperties: S.optional(__S(1071, __c33, 15)),
+          description: S.optional(S.String),
+          lifecycleDetails: S.optional(S.String),
+          elasticsearchConnectionProperties: S.optional(__S(1072, __c33, 16)),
+          connectionType: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          microsoftFabricConnectionProperties: S.optional(__S(1073, __c33, 17)),
+          snowflakeConnectionProperties: S.optional(__S(1074, __c33, 18)),
+          googleCloudStorageConnectionProperties: S.optional(__S(1059, __c33, 3)),
+          ingressIpAddresses: S.optional(__S(3392, __c106, 0)),
+          routingMethod: S.optional(S.String),
+          kafkaConnectionProperties: S.optional(__S(1077, __c33, 21)),
+          googleBigQueryConnectionProperties: S.optional(__S(1078, __c33, 22)),
+          mongodbConnectionProperties: S.optional(__S(1079, __c33, 23)),
+          oracleNosqlConnectionProperties: S.optional(__S(1080, __c33, 24)),
+          hdfsConnectionProperties: S.optional(__S(1081, __c33, 25)),
+          azureDataLakeStorageConnectionProperties: S.optional(__S(1082, __c33, 26)),
+          amazonRedshiftConnectionProperties: S.optional(__S(1083, __c33, 27)),
+          ociObjectStorageConnectionProperties: S.optional(__S(1084, __c33, 28)),
+          amazonKinesisConnectionProperties: S.optional(__S(1085, __c33, 29)),
+          kafkaSchemaRegistryConnectionProperties: S.optional(__S(1086, __c33, 30)),
+          genericConnectionProperties: S.optional(__S(1087, __c33, 31)),
+          databricksConnectionProperties: S.optional(__S(1088, __c34, 0)),
+          oracleAiDataPlatformConnectionProperties: S.optional(__S(1089, __c34, 1)),
+          azureSynapseAnalyticsConnectionProperties: S.optional(__S(1090, __c34, 2)),
+          redisConnectionProperties: S.optional(__S(1091, __c34, 3)),
+          javaMessageServiceConnectionProperties: S.optional(__S(1092, __c34, 4)),
+          microsoftSqlserverConnectionProperties: S.optional(__S(1093, __c34, 5)),
+          oracleConnectionProperties: S.optional(__S(1094, __c34, 6)),
+          lifecycleState: S.optional(S.String),
+          goldengateConnectionProperties: S.optional(__S(1095, __c34, 7)),
+          db2ConnectionProperties: S.optional(__S(1096, __c34, 8)),
+        }),
+      ).annotate({ identifier: "GoldengateConnectionProperties" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(1097, __c34, 9)),
           labels: S.optional(__S(3360, __c105, 0)),
+          entitlementId: S.optional(S.String),
           odbNetwork: S.optional(S.String),
+          odbSubnet: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           ociUrl: S.optional(S.String),
@@ -9167,9 +9174,9 @@ function __c35(j: number): any {
         S.Extend(
           __S(1165, __c36, 13),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            goldengateDeploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            goldengateDeploymentId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9186,155 +9193,155 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compartmentId: S.optional(S.String),
-          message: S.optional(S.String),
-          createTime: S.optional(S.String),
-          type: S.optional(S.String),
-          relatedResourceId: S.optional(S.String),
+          startHour: S.optional(S.Number),
+          day: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateDeploymentLock" });
+      ).annotate({ identifier: "GoldengateMaintenanceWindow" });
     case 1:
-      return S.Array(__S(1152, __c36, 0));
+      return S.suspend(() =>
+        S.Struct({
+          availabilityDomain: S.optional(S.String),
+          faultDomain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengatePlacement" });
     case 2:
+      return S.Array(__S(1153, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          backupScheduledTime: S.optional(S.String),
+          compartmentId: S.optional(S.String),
+          bucket: S.optional(S.String),
+          metadataOnly: S.optional(S.Boolean),
+          frequencyBackupScheduled: S.optional(S.String),
+          namespace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoldengateBackupSchedule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.optional(S.String),
+          diagnosticState: S.optional(S.String),
+          diagnosticStartTime: S.optional(S.String),
+          bucket: S.optional(S.String),
+          namespace: S.optional(S.String),
+          diagnosticEndTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeploymentDiagnosticData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          securityPatchUpgradePeriodDays: S.optional(S.Number),
+          isInterimReleaseAutoUpgradeEnabled: S.optional(S.Boolean),
+          majorReleaseUpgradePeriodDays: S.optional(S.Number),
+          bundleReleaseUpgradePeriodDays: S.optional(S.Number),
+          interimReleaseUpgradePeriodDays: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoldengateMaintenanceConfig" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           ingressIpAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngressIp" });
-    case 3:
-      return S.Array(__S(1154, __c36, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          startHour: S.optional(S.Number),
-          day: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateMaintenanceWindow" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          faultDomain: S.optional(S.String),
-          availabilityDomain: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengatePlacement" });
-    case 6:
-      return S.Array(__S(1157, __c36, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          administratorGroupId: S.optional(S.String),
-          operatorGroupId: S.optional(S.String),
-          userGroupId: S.optional(S.String),
-          securityGroupId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoldengateGroupToRolesMapping" });
+      return S.Array(__S(1158, __c36, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          identityDomainId: S.optional(S.String),
-          oggVersion: S.optional(S.String),
-          adminUsername: S.optional(S.String),
-          groupRolesMapping: S.optional(__S(1159, __c36, 7)),
-          deployment: S.optional(S.String),
-          certificate: S.optional(S.String),
-          adminPasswordSecretVersion: S.optional(S.String),
-          passwordSecretId: S.optional(S.String),
-          credentialStore: S.optional(S.String),
+          administratorGroupId: S.optional(S.String),
+          securityGroupId: S.optional(S.String),
+          operatorGroupId: S.optional(S.String),
+          userGroupId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateOggDeployment" });
+      ).annotate({ identifier: "GoldengateGroupToRolesMapping" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          interimReleaseUpgradePeriodDays: S.optional(S.Number),
-          majorReleaseUpgradePeriodDays: S.optional(S.Number),
-          isInterimReleaseAutoUpgradeEnabled: S.optional(S.Boolean),
-          securityPatchUpgradePeriodDays: S.optional(S.Number),
-          bundleReleaseUpgradePeriodDays: S.optional(S.Number),
+          groupRolesMapping: S.optional(__S(1160, __c36, 8)),
+          adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          identityDomainId: S.optional(S.String),
+          oggVersion: S.optional(S.String),
+          certificate: S.optional(S.String),
+          credentialStore: S.optional(S.String),
+          adminPasswordSecretVersion: S.optional(S.String),
+          passwordSecretId: S.optional(S.String),
+          adminUsername: S.optional(S.String),
+          deployment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateMaintenanceConfig" });
+      ).annotate({ identifier: "GoldengateOggDeployment" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
-          object: S.optional(S.String),
-          diagnosticState: S.optional(S.String),
-          diagnosticEndTime: S.optional(S.String),
-          namespace: S.optional(S.String),
-          diagnosticStartTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeploymentDiagnosticData" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          metadataOnly: S.optional(S.Boolean),
-          namespace: S.optional(S.String),
-          backupScheduledTime: S.optional(S.String),
           compartmentId: S.optional(S.String),
-          bucket: S.optional(S.String),
-          frequencyBackupScheduled: S.optional(S.String),
+          createTime: S.optional(S.String),
+          relatedResourceId: S.optional(S.String),
+          type: S.optional(S.String),
+          message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoldengateBackupSchedule" });
+      ).annotate({ identifier: "GoldengateDeploymentLock" });
+    case 11:
+      return S.Array(__S(1162, __c36, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          lastBackupScheduleTime: S.optional(S.String),
-          nextMaintenanceTime: S.optional(S.String),
-          locks: S.optional(__S(1153, __c36, 1)),
-          ingressIps: S.optional(__S(1155, __c36, 3)),
-          publicIpAddress: S.optional(S.String),
-          maintenanceWindow: S.optional(__S(1156, __c36, 4)),
-          lifecycleState: S.optional(S.String),
-          isStorageUtilizationLimitExceeded: S.optional(S.Boolean),
-          ocid: S.optional(S.String),
-          placements: S.optional(__S(1158, __c36, 6)),
-          oggData: S.optional(__S(1160, __c36, 8)),
-          storageUtilizationBytes: S.optional(S.String),
-          nextMaintenanceDescription: S.optional(S.String),
-          nextMaintenanceActionType: S.optional(S.String),
-          deploymentUrl: S.optional(S.String),
-          nsgIds: S.optional(__S(3392, __c106, 0)),
-          description: S.optional(S.String),
-          licenseModel: S.optional(S.String),
-          deploymentRole: S.optional(S.String),
-          lifecycleSubState: S.optional(S.String),
-          maintenanceConfig: S.optional(__S(1161, __c36, 9)),
-          environmentType: S.optional(S.String),
-          healthy: S.optional(S.Boolean),
-          deploymentDiagnosticData: S.optional(__S(1162, __c36, 10)),
-          isLatestVersion: S.optional(S.Boolean),
-          roleChangeTime: S.optional(S.String),
-          fqdn: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          isAutoScalingEnabled: S.optional(S.Boolean),
-          deploymentType: S.optional(S.String),
-          loadBalancerId: S.optional(S.String),
-          backupSchedule: S.optional(__S(1163, __c36, 11)),
-          upgradeRequiredTime: S.optional(S.String),
-          lifecycleDetails: S.optional(S.String),
-          deploymentBackupId: S.optional(S.String),
           category: S.optional(S.String),
+          maintenanceWindow: S.optional(__S(1152, __c36, 0)),
+          lifecycleState: S.optional(S.String),
+          roleChangeTime: S.optional(S.String),
+          deploymentBackupId: S.optional(S.String),
+          publicIpAddress: S.optional(S.String),
+          deploymentType: S.optional(S.String),
+          placements: S.optional(__S(1154, __c36, 2)),
+          fqdn: S.optional(S.String),
           loadBalancerSubnetId: S.optional(S.String),
-          privateIpAddress: S.optional(S.String),
-          cpuCoreCount: S.optional(S.Number),
-          nextBackupScheduleTime: S.optional(S.String),
-          oggVersionSupportEndTime: S.optional(S.String),
+          deploymentRole: S.optional(S.String),
+          isLatestVersion: S.optional(S.Boolean),
+          licenseModel: S.optional(S.String),
+          isAutoScalingEnabled: S.optional(S.Boolean),
+          upgradeRequiredTime: S.optional(S.String),
+          description: S.optional(S.String),
+          backupSchedule: S.optional(__S(1155, __c36, 3)),
+          nsgIds: S.optional(__S(3392, __c106, 0)),
+          deploymentDiagnosticData: S.optional(__S(1156, __c36, 4)),
+          deploymentUrl: S.optional(S.String),
+          maintenanceConfig: S.optional(__S(1157, __c36, 5)),
           isPublic: S.optional(S.Boolean),
+          loadBalancerId: S.optional(S.String),
+          ocid: S.optional(S.String),
+          nextMaintenanceActionType: S.optional(S.String),
+          oggVersionSupportEndTime: S.optional(S.String),
+          privateIpAddress: S.optional(S.String),
+          environmentType: S.optional(S.String),
+          storageUtilizationBytes: S.optional(S.String),
+          ingressIps: S.optional(__S(1159, __c36, 7)),
+          cpuCoreCount: S.optional(S.Number),
+          isStorageUtilizationLimitExceeded: S.optional(S.Boolean),
+          nextMaintenanceDescription: S.optional(S.String),
+          nextMaintenanceTime: S.optional(S.String),
+          oggData: S.optional(__S(1161, __c36, 9)),
+          updateTime: S.optional(S.String),
+          lifecycleDetails: S.optional(S.String),
+          locks: S.optional(__S(1163, __c36, 11)),
+          nextBackupScheduleTime: S.optional(S.String),
+          lifecycleSubState: S.optional(S.String),
+          healthy: S.optional(S.Boolean),
+          lastBackupScheduleTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateDeploymentProperties" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          odbSubnet: S.optional(S.String),
-          labels: S.optional(__S(3360, __c105, 0)),
-          odbNetwork: S.optional(S.String),
-          createTime: S.optional(S.String),
           ociUrl: S.optional(S.String),
-          properties: S.optional(__S(1164, __c36, 12)),
-          gcpOracleZone: S.optional(S.String),
+          odbNetwork: S.optional(S.String),
           entitlementId: S.optional(S.String),
+          createTime: S.optional(S.String),
+          odbSubnet: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          properties: S.optional(__S(1164, __c36, 12)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateDeployment" });
   }
@@ -9346,8 +9353,8 @@ function __c37(j: number): any {
         S.Extend(
           __S(1218, __c38, 2),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             odbNetworkId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -9377,15 +9384,15 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entitlementId: S.optional(S.String),
-          labels: S.optional(__S(3360, __c105, 0)),
-          gcpOracleZone: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
           name: S.optional(S.String),
-          state: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
           network: S.optional(S.String),
-          createTime: S.optional(S.String),
+          state: S.optional(S.String),
           serviceConnectivityConfig: S.optional(__S(1217, __c38, 1)),
+          entitlementId: S.optional(S.String),
+          createTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "OdbNetwork" });
   }
@@ -9417,9 +9424,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
+          createTime: S.optional(S.String),
           domain: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OdbDnsZone" });
@@ -9451,12 +9458,12 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3360, __c105, 0)),
           cidrRange: S.optional(S.String),
           state: S.optional(S.String),
-          name: S.optional(S.String),
-          purpose: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           createTime: S.optional(S.String),
+          purpose: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OdbSubnet" });
   }
@@ -9466,8 +9473,8 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9483,9 +9490,9 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          force: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9519,8 +9526,8 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9536,8 +9543,8 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9553,8 +9560,8 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9587,8 +9594,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9604,8 +9611,8 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9621,8 +9628,8 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9655,8 +9662,8 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -9773,9 +9780,9 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          typeName: S.optional(S.String),
           value: S.optional(S.Unknown),
+          typeName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlParameter" });
     case 1:
@@ -9783,8 +9790,8 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(1953, __c61, 1)),
           sqlStatement: S.optional(S.String),
+          params: S.optional(__S(1953, __c61, 1)),
         }),
       ).annotate({ identifier: "ExecuteSqlRequest" });
     case 3:
@@ -9805,34 +9812,34 @@ function __c61(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          nullValue: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Value" });
+      ).annotate({ identifier: "Column" });
     case 5:
       return S.Array(__S(1956, __c61, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(1957, __c61, 5)),
+          value: S.optional(S.String),
+          nullValue: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Row" });
+      ).annotate({ identifier: "Value" });
     case 7:
       return S.Array(__S(1958, __c61, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
+          values: S.optional(__S(1959, __c61, 7)),
         }),
-      ).annotate({ identifier: "Column" });
+      ).annotate({ identifier: "Row" });
     case 9:
       return S.Array(__S(1960, __c61, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(1959, __c61, 7)),
-          columns: S.optional(__S(1961, __c61, 9)),
+          columns: S.optional(__S(1957, __c61, 5)),
+          rows: S.optional(__S(1961, __c61, 9)),
         }),
       ).annotate({ identifier: "SqlResult" });
     case 11:
@@ -9842,8 +9849,8 @@ function __c61(j: number): any {
         S.Struct({
           message: S.optional(S.String),
           status: S.optional(S.String),
-          partialResult: S.optional(S.Boolean),
           executionDuration: S.optional(S.String),
+          partialResult: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExecuteSqlMetadata" });
     case 13:
@@ -9889,8 +9896,8 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           type: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isRegional: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GenerateAutonomousDatabaseWalletRequest" });
@@ -9938,10 +9945,10 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
           name: S.optional(S.String),
           locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "Location" });
@@ -10231,54 +10238,54 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(3360, __c105, 0)),
+          pluggableDatabaseId: S.optional(S.String),
+          nodeName: S.optional(S.String),
+          openMode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DefinedTagValue" });
+      ).annotate({ identifier: "PluggableDatabaseNodeLevelDetails" });
     case 1:
-      return S.Record(S.String, __S(2720, __c85, 0));
+      return S.Array(__S(2720, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           pdbIpDefault: S.optional(S.String),
-          allConnectionStrings: S.optional(__S(3360, __c105, 0)),
           pdbDefault: S.optional(S.String),
+          allConnectionStrings: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "PluggableDatabaseConnectionStrings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          openMode: S.optional(S.String),
-          pluggableDatabaseId: S.optional(S.String),
-          nodeName: S.optional(S.String),
+          tags: S.optional(__S(3360, __c105, 0)),
         }),
-      ).annotate({ identifier: "PluggableDatabaseNodeLevelDetails" });
+      ).annotate({ identifier: "DefinedTagValue" });
     case 4:
-      return S.Array(__S(2723, __c85, 3));
+      return S.Record(S.String, __S(2723, __c85, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           lifecycleDetails: S.optional(S.String),
-          ocid: S.optional(S.String),
-          definedTags: S.optional(__S(2721, __c85, 1)),
-          isRestricted: S.optional(S.Boolean),
-          connectionStrings: S.optional(__S(2722, __c85, 2)),
-          operationsInsightsState: S.optional(S.String),
-          pdbNodeLevelDetails: S.optional(__S(2724, __c85, 4)),
-          freeformTags: S.optional(__S(3360, __c105, 0)),
           containerDatabaseOcid: S.optional(S.String),
-          compartmentId: S.optional(S.String),
-          lifecycleState: S.optional(S.String),
-          databaseManagementConfig: S.optional(__S(416, __c13, 0)),
           pdbName: S.optional(S.String),
+          freeformTags: S.optional(__S(3360, __c105, 0)),
+          pdbNodeLevelDetails: S.optional(__S(2721, __c85, 1)),
+          connectionStrings: S.optional(__S(2722, __c85, 2)),
+          ocid: S.optional(S.String),
+          compartmentId: S.optional(S.String),
+          operationsInsightsState: S.optional(S.String),
+          databaseManagementConfig: S.optional(__S(416, __c13, 0)),
+          definedTags: S.optional(__S(2724, __c85, 4)),
+          isRestricted: S.optional(S.Boolean),
+          lifecycleState: S.optional(S.String),
         }),
       ).annotate({ identifier: "PluggableDatabaseProperties" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(2725, __c85, 5)),
-          createTime: S.optional(S.String),
           ociUrl: S.optional(S.String),
           name: S.optional(S.String),
+          properties: S.optional(__S(2725, __c85, 5)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PluggableDatabase" });
   }
@@ -10300,8 +10307,8 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          region: S.optional(S.String),
           name: S.optional(S.String),
+          region: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutonomousDatabaseRefreshableClone" });
     case 2:
@@ -10319,11 +10326,11 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(3392, __c106, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10337,8 +10344,8 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(2785, __c87, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(2785, __c87, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -10393,11 +10400,11 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(2848, __c89, 0)),
           response: S.optional(__S(2848, __c89, 0)),
           done: S.optional(S.Boolean),
           error: S.optional(__S(2881, __c90, 1)),
           name: S.optional(S.String),
-          metadata: S.optional(__S(2848, __c89, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -10407,10 +10414,10 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10422,36 +10429,36 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vaultId: S.optional(S.String),
-          keyStoreId: S.optional(S.String),
-          ocid: S.optional(S.String),
-          dbVersion: S.optional(S.String),
-          sizeTb: S.optional(S.Number),
-          type: S.optional(S.String),
-          lifecycleState: S.optional(S.String),
-          isAutomaticBackup: S.optional(S.Boolean),
-          databaseSizeTb: S.optional(S.Number),
-          lifecycleDetails: S.optional(S.String),
-          isLongTermBackup: S.optional(S.Boolean),
-          keyStoreWallet: S.optional(S.String),
           kmsKeyId: S.optional(S.String),
-          isRestorable: S.optional(S.Boolean),
-          availableTillTime: S.optional(S.String),
-          retentionPeriodDays: S.optional(S.Number),
-          kmsKeyVersionId: S.optional(S.String),
-          endTime: S.optional(S.String),
+          dbVersion: S.optional(S.String),
           startTime: S.optional(S.String),
+          keyStoreWallet: S.optional(S.String),
+          availableTillTime: S.optional(S.String),
+          sizeTb: S.optional(S.Number),
+          lifecycleState: S.optional(S.String),
+          isRestorable: S.optional(S.Boolean),
+          isLongTermBackup: S.optional(S.Boolean),
+          keyStoreId: S.optional(S.String),
+          retentionPeriodDays: S.optional(S.Number),
+          isAutomaticBackup: S.optional(S.Boolean),
+          lifecycleDetails: S.optional(S.String),
+          vaultId: S.optional(S.String),
+          type: S.optional(S.String),
           compartmentId: S.optional(S.String),
+          ocid: S.optional(S.String),
+          endTime: S.optional(S.String),
+          kmsKeyVersionId: S.optional(S.String),
+          databaseSizeTb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutonomousDatabaseBackupProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3360, __c105, 0)),
+          properties: S.optional(__S(2913, __c91, 1)),
           name: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           autonomousDatabase: S.optional(S.String),
           displayName: S.optional(S.String),
-          properties: S.optional(__S(2913, __c91, 1)),
         }),
       ).annotate({ identifier: "AutonomousDatabaseBackup" });
     case 3:
@@ -10470,10 +10477,10 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10486,8 +10493,8 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           characterSetType: S.optional(S.String),
-          name: S.optional(S.String),
           characterSet: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutonomousDatabaseCharacterSet" });
     case 2:
@@ -10495,8 +10502,8 @@ function __c92(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          autonomousDatabaseCharacterSets: S.optional(__S(2946, __c92, 2)),
           nextPageToken: S.optional(S.String),
+          autonomousDatabaseCharacterSets: S.optional(__S(2946, __c92, 2)),
         }),
       ).annotate({ identifier: "ListAutonomousDatabaseCharacterSetsResponse" });
   }
@@ -10507,10 +10514,10 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10525,8 +10532,8 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(3392, __c106, 0)),
-          nextPageToken: S.optional(S.String),
           autonomousDatabases: S.optional(__S(2977, __c93, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutonomousDatabasesResponse" });
   }
@@ -10537,8 +10544,8 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10550,10 +10557,10 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workloadUri: S.optional(S.String),
-          name: S.optional(S.String),
-          version: S.optional(S.String),
           dbWorkload: S.optional(S.String),
+          workloadUri: S.optional(S.String),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutonomousDbVersion" });
     case 2:
@@ -10561,8 +10568,8 @@ function __c94(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           autonomousDbVersions: S.optional(__S(3010, __c94, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutonomousDbVersionsResponse" });
   }
@@ -10573,10 +10580,10 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10602,9 +10609,9 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10618,24 +10625,24 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ocpuCount: S.optional(S.Number),
           memorySizeGb: S.optional(S.Number),
-          dbNodeIds: S.optional(__S(3392, __c106, 0)),
           ocid: S.optional(S.String),
           maxOcpuCount: S.optional(S.Number),
           state: S.optional(S.String),
-          maxMemorySizeGb: S.optional(S.Number),
-          vmCount: S.optional(S.Number),
           dbNodeStorageSizeGb: S.optional(S.Number),
           maxDbNodeStorageSizeGb: S.optional(S.Number),
+          vmCount: S.optional(S.Number),
+          maxMemorySizeGb: S.optional(S.Number),
+          ocpuCount: S.optional(S.Number),
+          dbNodeIds: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "DbServerProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          properties: S.optional(__S(3073, __c96, 1)),
           name: S.optional(S.String),
+          properties: S.optional(__S(3073, __c96, 1)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DbServer" });
     case 3:
@@ -10654,10 +10661,10 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10671,9 +10678,9 @@ function __c97(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3392, __c106, 0)),
           cloudVmClusters: S.optional(__S(3105, __c97, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListCloudVmClustersResponse" });
   }
@@ -10683,8 +10690,8 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -10701,15 +10708,15 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ocid: S.optional(S.String),
+          state: S.optional(S.String),
+          dbNodeStorageSizeGb: S.optional(S.Number),
+          memorySizeGb: S.optional(S.Number),
           hostname: S.optional(S.String),
           createTime: S.optional(S.String),
-          dbNodeStorageSizeGb: S.optional(S.Number),
-          totalCpuCoreCount: S.optional(S.Number),
-          ocid: S.optional(S.String),
           dbServerOcid: S.optional(S.String),
-          state: S.optional(S.String),
+          totalCpuCoreCount: S.optional(S.Number),
           ocpuCount: S.optional(S.Number),
-          memorySizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DbNodeProperties" });
     case 1:
@@ -10735,10 +10742,10 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10750,9 +10757,9 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          characterSet: S.optional(S.String),
-          characterSetType: S.optional(S.String),
           name: S.optional(S.String),
+          characterSetType: S.optional(S.String),
+          characterSet: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseCharacterSet" });
     case 2:
@@ -10771,11 +10778,11 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10789,9 +10796,9 @@ function __c101(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          databaseConnections: S.optional(__S(3233, __c101, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3392, __c106, 0)),
+          databaseConnections: S.optional(__S(3233, __c101, 1)),
         }),
       ).annotate({ identifier: "ListDatabaseConnectionsResponse" });
   }
@@ -10804,8 +10811,8 @@ function __c102(j: number): any {
           __S(3311, __c103, 15),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
-            autonomousDatabaseId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            autonomousDatabaseId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10822,48 +10829,51 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lifecycleDetails: S.optional(S.String),
-          lagTimeDuration: S.optional(S.String),
-          state: S.optional(S.String),
-          disasterRecoveryRoleChangedTime: S.optional(S.String),
-          dataGuardRoleChangedTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AutonomousDatabaseStandbySummary" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
+          tlsAuthentication: S.optional(S.String),
           consumerGroup: S.optional(S.String),
+          syntaxFormat: S.optional(S.String),
+          value: S.optional(S.String),
+          isRegional: S.optional(S.Boolean),
           sessionMode: S.optional(S.String),
-          displayName: S.optional(S.String),
           hostFormat: S.optional(S.String),
           protocol: S.optional(S.String),
-          isRegional: S.optional(S.Boolean),
-          tlsAuthentication: S.optional(S.String),
-          syntaxFormat: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseConnectionStringProfile" });
+    case 1:
+      return S.Array(__S(3296, __c103, 0));
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.suspend(() =>
+        S.Struct({
+          high: S.optional(S.String),
+          medium: S.optional(S.String),
+          low: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AllConnectionStrings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          high: S.optional(S.String),
           low: S.optional(S.String),
+          dedicated: S.optional(S.String),
           medium: S.optional(S.String),
+          high: S.optional(S.String),
+          profiles: S.optional(__S(3297, __c103, 1)),
+          allConnectionStrings: S.optional(__S(3298, __c103, 2)),
         }),
-      ).annotate({ identifier: "AllConnectionStrings" });
+      ).annotate({ identifier: "AutonomousDatabaseConnectionStrings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          profiles: S.optional(__S(3298, __c103, 2)),
-          allConnectionStrings: S.optional(__S(3299, __c103, 3)),
-          dedicated: S.optional(S.String),
-          low: S.optional(S.String),
-          medium: S.optional(S.String),
-          high: S.optional(S.String),
+          ordsUri: S.optional(S.String),
+          machineLearningUserManagementUri: S.optional(S.String),
+          machineLearningNotebookUri: S.optional(S.String),
+          apexUri: S.optional(S.String),
+          sqlDevWebUri: S.optional(S.String),
+          databaseTransformsUri: S.optional(S.String),
+          mongoDbUri: S.optional(S.String),
+          graphStudioUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutonomousDatabaseConnectionStrings" });
+      ).annotate({ identifier: "AutonomousDatabaseConnectionUrls" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -10874,156 +10884,153 @@ function __c103(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          kmsKey: S.optional(S.String),
+          provider: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeOfDay" });
+      ).annotate({ identifier: "EncryptionKey" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(__S(3302, __c103, 6)),
-          stopTime: S.optional(__S(3302, __c103, 6)),
-          dayOfWeek: S.optional(S.String),
+          encryptionKey: S.optional(__S(3302, __c103, 6)),
+          activationTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScheduledOperationDetails" });
+      ).annotate({ identifier: "EncryptionKeyHistoryEntry" });
     case 8:
       return S.Array(__S(3303, __c103, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          sqlDevWebUri: S.optional(S.String),
-          machineLearningUserManagementUri: S.optional(S.String),
-          ordsUri: S.optional(S.String),
-          graphStudioUri: S.optional(S.String),
-          mongoDbUri: S.optional(S.String),
-          apexUri: S.optional(S.String),
-          databaseTransformsUri: S.optional(S.String),
-          machineLearningNotebookUri: S.optional(S.String),
+          minutes: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AutonomousDatabaseConnectionUrls" });
+      ).annotate({ identifier: "TimeOfDay" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          provider: S.optional(S.String),
-          kmsKey: S.optional(S.String),
+          startTime: S.optional(__S(3305, __c103, 9)),
+          dayOfWeek: S.optional(S.String),
+          stopTime: S.optional(__S(3305, __c103, 9)),
         }),
-      ).annotate({ identifier: "EncryptionKey" });
+      ).annotate({ identifier: "ScheduledOperationDetails" });
     case 11:
+      return S.Array(__S(3306, __c103, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          activationTime: S.optional(S.String),
-          encryptionKey: S.optional(__S(3306, __c103, 10)),
+          dataGuardRoleChangedTime: S.optional(S.String),
+          state: S.optional(S.String),
+          lifecycleDetails: S.optional(S.String),
+          lagTimeDuration: S.optional(S.String),
+          disasterRecoveryRoleChangedTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EncryptionKeyHistoryEntry" });
-    case 12:
-      return S.Array(__S(3307, __c103, 11));
+      ).annotate({ identifier: "AutonomousDatabaseStandbySummary" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          allowlistedIps: S.optional(__S(3392, __c106, 0)),
-          vaultId: S.optional(S.String),
-          localAdgAutoFailoverMaxDataLossLimit: S.optional(S.Number),
-          privateEndpointIp: S.optional(S.String),
-          secretId: S.optional(S.String),
-          dataSafeState: S.optional(S.String),
-          supportedCloneRegions: S.optional(__S(3392, __c106, 0)),
-          isStorageAutoScalingEnabled: S.optional(S.Boolean),
-          dataStorageSizeTb: S.optional(S.Number),
-          localDisasterRecoveryType: S.optional(S.String),
-          mtlsConnectionRequired: S.optional(S.Boolean),
-          arePrimaryAllowlistedIpsUsed: S.optional(S.Boolean),
-          sqlWebDeveloperUrl: S.optional(S.String),
-          localDataGuardEnabled: S.optional(S.Boolean),
-          localStandbyDb: S.optional(__S(3296, __c103, 0)),
-          lifecycleDetails: S.optional(S.String),
-          isLocalDataGuardEnabled: S.optional(S.Boolean),
-          openMode: S.optional(S.String),
-          maintenanceBeginTime: S.optional(S.String),
-          privateEndpointLabel: S.optional(S.String),
-          operationsInsightsState: S.optional(S.String),
-          allocatedStorageSizeTb: S.optional(S.Number),
-          actualUsedDataStorageSizeTb: S.optional(S.Number),
-          cpuCoreCount: S.optional(S.Number),
-          characterSet: S.optional(S.String),
-          connectionStrings: S.optional(__S(3300, __c103, 4)),
-          isAutoScalingEnabled: S.optional(S.Boolean),
+          connectionStrings: S.optional(__S(3299, __c103, 3)),
           disasterRecoveryRoleChangedTime: S.optional(S.String),
-          apexDetails: S.optional(__S(3301, __c103, 5)),
-          role: S.optional(S.String),
-          totalAutoBackupStorageSizeGbs: S.optional(S.Number),
-          licenseType: S.optional(S.String),
-          nextLongTermBackupTime: S.optional(S.String),
-          scheduledOperationDetails: S.optional(__S(3304, __c103, 8)),
-          privateEndpoint: S.optional(S.String),
-          ocid: S.optional(S.String),
-          refreshableState: S.optional(S.String),
-          nCharacterSet: S.optional(S.String),
-          maintenanceScheduleType: S.optional(S.String),
-          computeCount: S.optional(S.Number),
-          serviceAgentEmail: S.optional(S.String),
-          memoryTableGbs: S.optional(S.Number),
+          characterSet: S.optional(S.String),
+          operationsInsightsState: S.optional(S.String),
+          peerDbIds: S.optional(__S(3392, __c106, 0)),
+          lifecycleDetails: S.optional(S.String),
+          secretId: S.optional(S.String),
+          isAutoScalingEnabled: S.optional(S.Boolean),
+          dbVersion: S.optional(S.String),
+          isStorageAutoScalingEnabled: S.optional(S.Boolean),
+          cpuCoreCount: S.optional(S.Number),
+          dataSafeState: S.optional(S.String),
+          dbEdition: S.optional(S.String),
+          connectionUrls: S.optional(__S(3300, __c103, 4)),
           dataStorageSizeGb: S.optional(S.Number),
           customerContacts: S.optional(__S(3329, __c104, 1)),
-          autonomousContainerDatabaseId: S.optional(S.String),
-          dbVersion: S.optional(S.String),
-          connectionUrls: S.optional(__S(3305, __c103, 9)),
-          encryptionKeyHistoryEntries: S.optional(__S(3308, __c103, 12)),
-          peerDbIds: S.optional(__S(3392, __c106, 0)),
-          dataGuardRoleChangedTime: S.optional(S.String),
-          dbEdition: S.optional(S.String),
+          localDataGuardEnabled: S.optional(S.Boolean),
+          apexDetails: S.optional(__S(3301, __c103, 5)),
+          computeCount: S.optional(S.Number),
+          actualUsedDataStorageSizeTb: S.optional(S.Number),
+          serviceAgentEmail: S.optional(S.String),
+          encryptionKeyHistoryEntries: S.optional(__S(3304, __c103, 8)),
           availableUpgradeVersions: S.optional(__S(3392, __c106, 0)),
-          state: S.optional(S.String),
-          encryptionKey: S.optional(__S(3306, __c103, 10)),
           failedDataRecoveryDuration: S.optional(S.String),
+          maintenanceBeginTime: S.optional(S.String),
+          localAdgAutoFailoverMaxDataLossLimitDuration: S.optional(S.Number),
+          localAdgAutoFailoverMaxDataLossLimit: S.optional(S.Number),
+          backupRetentionPeriodDays: S.optional(S.Number),
+          refreshableClone: S.optional(S.Boolean),
           memoryPerOracleComputeUnitGbs: S.optional(S.Number),
+          privateEndpointLabel: S.optional(S.String),
+          state: S.optional(S.String),
+          nCharacterSet: S.optional(S.String),
+          autonomousContainerDatabaseId: S.optional(S.String),
+          memoryTableGbs: S.optional(S.Number),
+          sqlWebDeveloperUrl: S.optional(S.String),
           refreshableMode: S.optional(S.String),
-          ociUrl: S.optional(S.String),
+          mtlsConnectionRequired: S.optional(S.Boolean),
+          allowlistedIps: S.optional(__S(3392, __c106, 0)),
+          dbWorkload: S.optional(S.String),
+          totalAutoBackupStorageSizeGbs: S.optional(S.Number),
+          scheduledOperationDetails: S.optional(__S(3307, __c103, 11)),
+          refreshableState: S.optional(S.String),
+          role: S.optional(S.String),
+          allocatedStorageSizeTb: S.optional(S.Number),
+          ocid: S.optional(S.String),
+          openMode: S.optional(S.String),
+          encryptionKey: S.optional(__S(3302, __c103, 6)),
+          licenseType: S.optional(S.String),
+          nextLongTermBackupTime: S.optional(S.String),
+          databaseManagementState: S.optional(S.String),
+          supportedCloneRegions: S.optional(__S(3392, __c106, 0)),
+          maintenanceScheduleType: S.optional(S.String),
+          dataGuardRoleChangedTime: S.optional(S.String),
+          localStandbyDb: S.optional(__S(3308, __c103, 12)),
+          vaultId: S.optional(S.String),
+          maintenanceEndTime: S.optional(S.String),
+          arePrimaryAllowlistedIpsUsed: S.optional(S.Boolean),
           usedDataStorageSizeTbs: S.optional(S.Number),
           permissionLevel: S.optional(S.String),
-          dbWorkload: S.optional(S.String),
-          localAdgAutoFailoverMaxDataLossLimitDuration: S.optional(S.Number),
-          backupRetentionPeriodDays: S.optional(S.Number),
-          maintenanceEndTime: S.optional(S.String),
-          databaseManagementState: S.optional(S.String),
-          refreshableClone: S.optional(S.Boolean),
+          localDisasterRecoveryType: S.optional(S.String),
+          ociUrl: S.optional(S.String),
+          privateEndpointIp: S.optional(S.String),
+          isLocalDataGuardEnabled: S.optional(S.Boolean),
+          privateEndpoint: S.optional(S.String),
+          dataStorageSizeTb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutonomousDatabaseProperties" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          refreshableMode: S.optional(S.String),
-          sourceType: S.optional(S.String),
-          autoRefreshFrequencySeconds: S.optional(S.Number),
-          cloneType: S.optional(S.String),
           backupTime: S.optional(S.String),
-          autonomousDatabaseBackup: S.optional(S.String),
           autoRefreshPointLagSeconds: S.optional(S.Number),
-          useLatestAvailableBackup: S.optional(S.Boolean),
+          autoRefreshFrequencySeconds: S.optional(S.Number),
           automaticBackupsReplicationEnabled: S.optional(S.Boolean),
+          cloneType: S.optional(S.String),
           autoRefreshStartTime: S.optional(S.String),
+          useLatestAvailableBackup: S.optional(S.Boolean),
           autonomousDatabase: S.optional(S.String),
+          autonomousDatabaseBackup: S.optional(S.String),
+          sourceType: S.optional(S.String),
+          refreshableMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(3360, __c105, 0)),
+          properties: S.optional(__S(3309, __c103, 13)),
+          adminPasswordSecretVersion: S.optional(S.String),
+          disasterRecoverySupportedLocations: S.optional(__S(3392, __c106, 0)),
+          odbSubnet: S.optional(S.String),
+          name: S.optional(S.String),
+          cidr: S.optional(S.String),
           displayName: S.optional(S.String),
           adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          entitlementId: S.optional(S.String),
-          createTime: S.optional(S.String),
           network: S.optional(S.String),
-          properties: S.optional(__S(3309, __c103, 13)),
-          disasterRecoverySupportedLocations: S.optional(__S(3392, __c106, 0)),
-          peerAutonomousDatabases: S.optional(__S(3392, __c106, 0)),
+          createTime: S.optional(S.String),
           database: S.optional(S.String),
           odbNetwork: S.optional(S.String),
-          cidr: S.optional(S.String),
-          adminPasswordSecretVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          odbSubnet: S.optional(S.String),
+          peerAutonomousDatabases: S.optional(__S(3392, __c106, 0)),
+          entitlementId: S.optional(S.String),
           sourceConfig: S.optional(__S(3310, __c103, 14)),
         }),
       ).annotate({ identifier: "AutonomousDatabase" });
@@ -11060,8 +11067,8 @@ function __c107(j: number): any {
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11075,8 +11082,8 @@ function __c107(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          databases: S.optional(__S(3425, __c107, 1)),
           nextPageToken: S.optional(S.String),
+          databases: S.optional(__S(3425, __c107, 1)),
         }),
       ).annotate({ identifier: "ListDatabasesResponse" });
   }
@@ -11086,10 +11093,10 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11101,10 +11108,10 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          computeModel: S.optional(S.String),
+          memoryInGbs: S.optional(S.Number),
           cpuCoreCount: S.optional(S.Number),
           computeCount: S.optional(S.Number),
-          memoryInGbs: S.optional(S.Number),
+          computeModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputePerformance" });
     case 2:
@@ -11112,9 +11119,9 @@ function __c108(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           computePerformances: S.optional(__S(3458, __c108, 2)),
           shape: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DbSystemComputePerformance" });
     case 4:
@@ -11134,9 +11141,9 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11157,17 +11164,17 @@ function __c109(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          launchFromBackupStorageSizeDetails: S.optional(__S(3490, __c109, 2)),
-          storageManagement: S.optional(S.String),
           storageSizeDetails: S.optional(__S(3490, __c109, 2)),
+          storageManagement: S.optional(S.String),
           shapeType: S.optional(S.String),
+          launchFromBackupStorageSizeDetails: S.optional(__S(3490, __c109, 2)),
         }),
       ).annotate({ identifier: "DbSystemInitialStorageSizeProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3491, __c109, 3)),
           name: S.optional(S.String),
+          properties: S.optional(__S(3491, __c109, 3)),
         }),
       ).annotate({ identifier: "DbSystemInitialStorageSize" });
     case 5:
@@ -11175,8 +11182,8 @@ function __c109(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dbSystemInitialStorageSizes: S.optional(__S(3493, __c109, 5)),
           nextPageToken: S.optional(S.String),
+          dbSystemInitialStorageSizes: S.optional(__S(3493, __c109, 5)),
         }),
       ).annotate({ identifier: "ListDbSystemInitialStorageSizesResponse" });
   }
@@ -11186,10 +11193,10 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -11204,8 +11211,8 @@ function __c110(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dbSystems: S.optional(__S(3521, __c110, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListDbSystemsResponse" });
@@ -11231,21 +11238,21 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          shape: S.optional(S.String),
+          minStorageCount: S.optional(S.Number),
+          maxNodeCount: S.optional(S.Number),
+          availableMemoryPerNodeGb: S.optional(S.Number),
+          minMemoryPerNodeGb: S.optional(S.Number),
+          minimumCoreCount: S.optional(S.Number),
+          coreCountIncrement: S.optional(S.Number),
+          availableDataStorageTb: S.optional(S.Number),
+          maxStorageCount: S.optional(S.Number),
           name: S.optional(S.String),
+          availableCoreCountPerNode: S.optional(S.Number),
+          minCoreCountPerNode: S.optional(S.Number),
+          minNodeCount: S.optional(S.Number),
           availableCoreCount: S.optional(S.Number),
           minDbNodeStoragePerNodeGb: S.optional(S.Number),
-          minStorageCount: S.optional(S.Number),
-          availableCoreCountPerNode: S.optional(S.Number),
-          availableMemoryPerNodeGb: S.optional(S.Number),
-          minCoreCountPerNode: S.optional(S.Number),
-          minMemoryPerNodeGb: S.optional(S.Number),
-          coreCountIncrement: S.optional(S.Number),
-          maxNodeCount: S.optional(S.Number),
-          shape: S.optional(S.String),
-          minimumCoreCount: S.optional(S.Number),
-          availableDataStorageTb: S.optional(S.Number),
-          minNodeCount: S.optional(S.Number),
-          maxStorageCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DbSystemShape" });
     case 2:
@@ -11264,10 +11271,10 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11279,11 +11286,11 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          isUpgradeSupported: S.optional(S.Boolean),
           version: S.optional(S.String),
           isPreviewDbVersion: S.optional(S.Boolean),
           isLatestForMajorVersion: S.optional(S.Boolean),
           supportsPdb: S.optional(S.Boolean),
+          isUpgradeSupported: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DbVersionProperties" });
     case 2:
@@ -11309,9 +11316,9 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11323,19 +11330,19 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accountCreationUri: S.optional(S.String),
           cloudAccountHomeRegion: S.optional(S.String),
-          cloudAccount: S.optional(S.String),
           linkExistingAccountUri: S.optional(S.String),
+          cloudAccount: S.optional(S.String),
+          accountCreationUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudAccountDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entitlementId: S.optional(S.String),
+          cloudAccountDetails: S.optional(__S(3617, __c113, 1)),
           state: S.optional(S.String),
           name: S.optional(S.String),
-          cloudAccountDetails: S.optional(__S(3617, __c113, 1)),
+          entitlementId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Entitlement" });
     case 3:
@@ -11354,11 +11361,11 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11372,8 +11379,8 @@ function __c114(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           exadbVmClusters: S.optional(__S(3649, __c114, 1)),
         }),
       ).annotate({ identifier: "ListExadbVmClustersResponse" });
@@ -11402,11 +11409,11 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11420,9 +11427,9 @@ function __c116(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3392, __c106, 0)),
           exascaleDbStorageVaults: S.optional(__S(3713, __c116, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListExascaleDbStorageVaultsResponse" });
   }
@@ -11434,9 +11441,9 @@ function __c117(j: number): any {
         S.Extend(
           __S(3812, __c119, 4),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             cloudExadataInfrastructureId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -11459,10 +11466,10 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          totalStorageSizeGb: S.optional(S.Number),
           availableStorageSizeGb: S.optional(S.Number),
           availableVmStorageSizeGb: S.optional(S.Number),
           totalVmStorageSizeGb: S.optional(S.Number),
-          totalStorageSizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExascaleConfig" });
     case 1:
@@ -11470,63 +11477,63 @@ function __c119(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          weeksOfMonth: S.optional(__S(3809, __c119, 1)),
-          preference: S.optional(S.String),
           customActionTimeoutMins: S.optional(S.Number),
-          isCustomActionTimeoutEnabled: S.optional(S.Boolean),
-          hoursOfDay: S.optional(__S(3809, __c119, 1)),
           months: S.optional(__S(3776, __c118, 0)),
-          leadTimeWeek: S.optional(S.Number),
-          daysOfWeek: S.optional(__S(3776, __c118, 0)),
           patchingMode: S.optional(S.String),
+          isCustomActionTimeoutEnabled: S.optional(S.Boolean),
+          weeksOfMonth: S.optional(__S(3809, __c119, 1)),
+          leadTimeWeek: S.optional(S.Number),
+          preference: S.optional(S.String),
+          hoursOfDay: S.optional(__S(3809, __c119, 1)),
+          daysOfWeek: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "MaintenanceWindow" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ocid: S.optional(S.String),
-          additionalStorageCount: S.optional(S.Number),
-          shape: S.optional(S.String),
-          totalStorageSizeGb: S.optional(S.Number),
-          activatedStorageCount: S.optional(S.Number),
-          maxDataStorageTb: S.optional(S.Number),
-          nextSecurityMaintenanceRunTime: S.optional(S.String),
-          cpuCount: S.optional(S.Number),
           maxCpuCount: S.optional(S.Number),
-          computeModel: S.optional(S.String),
-          storageServerVersion: S.optional(S.String),
-          monthlyDbServerVersion: S.optional(S.String),
-          computeCount: S.optional(S.Number),
-          memorySizeGb: S.optional(S.Number),
-          dbServerVersion: S.optional(S.String),
-          storageServerType: S.optional(S.String),
-          state: S.optional(S.String),
-          storageCount: S.optional(S.Number),
-          databaseServerType: S.optional(S.String),
-          exascaleConfig: S.optional(__S(3808, __c119, 0)),
-          nextMaintenanceRunId: S.optional(S.String),
-          maintenanceWindow: S.optional(__S(3810, __c119, 2)),
-          monthlyStorageServerVersion: S.optional(S.String),
+          cpuCount: S.optional(S.Number),
+          activatedStorageCount: S.optional(S.Number),
           ociUrl: S.optional(S.String),
-          maxMemoryGb: S.optional(S.Number),
-          customerContacts: S.optional(__S(3329, __c104, 1)),
-          dataStorageSizeTb: S.optional(S.Number),
-          maxDbNodeStorageSizeGb: S.optional(S.Number),
-          availableStorageSizeGb: S.optional(S.Number),
+          memorySizeGb: S.optional(S.Number),
+          nextSecurityMaintenanceRunTime: S.optional(S.String),
+          state: S.optional(S.String),
           nextMaintenanceRunTime: S.optional(S.String),
+          storageServerType: S.optional(S.String),
+          computeCount: S.optional(S.Number),
+          exascaleConfig: S.optional(__S(3808, __c119, 0)),
+          computeModel: S.optional(S.String),
+          maxMemoryGb: S.optional(S.Number),
+          ocid: S.optional(S.String),
+          maintenanceWindow: S.optional(__S(3810, __c119, 2)),
+          availableStorageSizeGb: S.optional(S.Number),
+          databaseServerType: S.optional(S.String),
+          customerContacts: S.optional(__S(3329, __c104, 1)),
+          totalStorageSizeGb: S.optional(S.Number),
+          dataStorageSizeTb: S.optional(S.Number),
+          storageServerVersion: S.optional(S.String),
+          additionalStorageCount: S.optional(S.Number),
+          maxDataStorageTb: S.optional(S.Number),
+          monthlyStorageServerVersion: S.optional(S.String),
+          shape: S.optional(S.String),
+          nextMaintenanceRunId: S.optional(S.String),
+          storageCount: S.optional(S.Number),
+          dbServerVersion: S.optional(S.String),
+          monthlyDbServerVersion: S.optional(S.String),
+          maxDbNodeStorageSizeGb: S.optional(S.Number),
           dbNodeStorageSizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CloudExadataInfrastructureProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(3811, __c119, 3)),
-          gcpOracleZone: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
-          displayName: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
           createTime: S.optional(S.String),
           entitlementId: S.optional(S.String),
+          properties: S.optional(__S(3811, __c119, 3)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudExadataInfrastructure" });
   }
@@ -11536,10 +11543,10 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11551,17 +11558,17 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runtimeMinimumCoreCount: S.optional(S.Number),
-          shape: S.optional(S.String),
-          name: S.optional(S.String),
-          availableLocalStorageGb: S.optional(S.Number),
-          minimumCoreCount: S.optional(S.Number),
-          availableDbNodeStoragePerNodeGb: S.optional(S.Number),
-          descriptionSummary: S.optional(S.String),
-          hardwareType: S.optional(S.String),
           computeModel: S.optional(S.String),
+          availableDbNodeStoragePerNodeGb: S.optional(S.Number),
+          availableLocalStorageGb: S.optional(S.Number),
+          name: S.optional(S.String),
+          hardwareType: S.optional(S.String),
+          shape: S.optional(S.String),
+          runtimeMinimumCoreCount: S.optional(S.Number),
           availableCoreCount: S.optional(S.Number),
           availableMemoryGb: S.optional(S.Number),
+          descriptionSummary: S.optional(S.String),
+          minimumCoreCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FlexComponentProperties" });
     case 2:
@@ -11588,10 +11595,10 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11612,8 +11619,8 @@ function __c121(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          giVersions: S.optional(__S(3874, __c121, 2)),
           nextPageToken: S.optional(S.String),
+          giVersions: S.optional(__S(3874, __c121, 2)),
         }),
       ).annotate({ identifier: "ListGiVersionsResponse" });
   }
@@ -11623,10 +11630,10 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11638,9 +11645,9 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           version: S.optional(S.String),
           gridImageId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MinorVersion" });
     case 2:
@@ -11662,8 +11669,8 @@ function __c123(j: number): any {
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11677,9 +11684,9 @@ function __c123(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
           goldengateConnectionAssignments: S.optional(__S(3937, __c123, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListGoldengateConnectionAssignmentsResponse" });
   }
@@ -11689,11 +11696,11 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11703,13 +11710,13 @@ function __c124(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsGoldengateConnectionsRequest" });
     case 1:
-      return S.Array(__S(1097, __c34, 9));
+      return S.Array(__S(1098, __c34, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3392, __c106, 0)),
           goldengateConnections: S.optional(__S(3969, __c124, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListGoldengateConnectionsResponse" });
   }
@@ -11719,9 +11726,9 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -11734,9 +11741,9 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          technologyTypes: S.optional(__S(3392, __c106, 0)),
           name: S.optional(S.String),
           connectionType: S.optional(S.String),
-          technologyTypes: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "GoldengateConnectionType" });
     case 2:
@@ -11745,8 +11752,8 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(3392, __c106, 0)),
-          nextPageToken: S.optional(S.String),
           goldengateConnectionTypes: S.optional(__S(4002, __c125, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGoldengateConnectionTypesResponse" });
   }
@@ -11756,8 +11763,8 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11770,16 +11777,16 @@ function __c126(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          category: S.optional(S.String),
+          storageUsageLimitGbPerCpuCore: S.optional(S.Number),
+          minCpuCoreCount: S.optional(S.Number),
+          autoScalingEnabled: S.optional(S.Boolean),
+          defaultCpuCoreCount: S.optional(S.Number),
           maxCpuCoreCount: S.optional(S.Number),
           memoryGbPerCpuCore: S.optional(S.Number),
-          defaultCpuCoreCount: S.optional(S.Number),
-          category: S.optional(S.String),
           environmentType: S.optional(S.String),
-          storageUsageLimitGbPerCpuCore: S.optional(S.Number),
-          networkBandwidthGbpsPerCpuCore: S.optional(S.Number),
           displayName: S.optional(S.String),
-          autoScalingEnabled: S.optional(S.Boolean),
-          minCpuCoreCount: S.optional(S.Number),
+          networkBandwidthGbpsPerCpuCore: S.optional(S.Number),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateDeploymentEnvironment" });
@@ -11788,9 +11795,9 @@ function __c126(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
           goldengateDeploymentEnvironments: S.optional(__S(4034, __c126, 2)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListGoldengateDeploymentEnvironmentsResponse" });
   }
@@ -11801,10 +11808,10 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11818,9 +11825,9 @@ function __c127(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           goldengateDeployments: S.optional(__S(4065, __c127, 1)),
           unreachable: S.optional(__S(3392, __c106, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGoldengateDeploymentsResponse" });
   }
@@ -11830,11 +11837,11 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11846,17 +11853,17 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          supportedTechnologiesUrl: S.optional(S.String),
+          targetTechnologies: S.optional(__S(3392, __c106, 0)),
+          connectionTypes: S.optional(__S(3392, __c106, 0)),
+          defaultUsername: S.optional(S.String),
+          displayName: S.optional(S.String),
+          category: S.optional(S.String),
+          name: S.optional(S.String),
           deploymentType: S.optional(S.String),
           sourceTechnologies: S.optional(__S(3392, __c106, 0)),
           oggVersion: S.optional(S.String),
-          category: S.optional(S.String),
           supportedCapabilities: S.optional(__S(3392, __c106, 0)),
-          supportedTechnologiesUrl: S.optional(S.String),
-          defaultUsername: S.optional(S.String),
-          targetTechnologies: S.optional(__S(3392, __c106, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          connectionTypes: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "GoldengateDeploymentType" });
     case 2:
@@ -11864,9 +11871,9 @@ function __c128(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3392, __c106, 0)),
           goldengateDeploymentTypes: S.optional(__S(4098, __c128, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGoldengateDeploymentTypesResponse" });
   }
@@ -11876,10 +11883,10 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11891,20 +11898,20 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          oggVersion: S.optional(S.String),
+          deploymentType: S.optional(S.String),
+          securityFix: S.optional(S.Boolean),
+          releaseType: S.optional(S.String),
           supportEndTime: S.optional(S.String),
           releaseTime: S.optional(S.String),
-          oggVersion: S.optional(S.String),
-          releaseType: S.optional(S.String),
-          securityFix: S.optional(S.Boolean),
-          deploymentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateDeploymentVersionProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          ocid: S.optional(S.String),
           properties: S.optional(__S(4129, __c129, 1)),
+          ocid: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoldengateDeploymentVersion" });
     case 3:
@@ -11926,9 +11933,9 @@ function __c130(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
+            parent: S.String.pipe(T.Label()),
             cloudVmClusterId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -11945,8 +11952,8 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           version: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeZone" });
   }
@@ -11956,11 +11963,11 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identityConnectorId: S.optional(S.String),
           workloadIdentityPool: S.optional(S.String),
+          serviceAgentEmail: S.optional(S.String),
           lifecycleStateDetails: S.optional(S.String),
           connectionState: S.optional(S.String),
-          serviceAgentEmail: S.optional(S.String),
-          identityConnectorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityConnector" });
   }
@@ -11970,72 +11977,72 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          incidentLogsEnabled: S.optional(S.Boolean),
-          diagnosticsEventsEnabled: S.optional(S.Boolean),
           healthMonitoringEnabled: S.optional(S.Boolean),
+          diagnosticsEventsEnabled: S.optional(S.Boolean),
+          incidentLogsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataCollectionOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scanIpIds: S.optional(__S(3392, __c106, 0)),
-          storageManagementType: S.optional(S.String),
-          timeZone: S.optional(__S(4192, __c131, 0)),
-          licenseType: S.optional(S.String),
-          domain: S.optional(S.String),
-          computeModel: S.optional(S.String),
-          scanListenerPortTcpSsl: S.optional(S.Number),
-          compartmentId: S.optional(S.String),
-          dbServerOcids: S.optional(__S(3392, __c106, 0)),
-          giVersion: S.optional(S.String),
-          diagnosticsDataCollectionOptions: S.optional(__S(4256, __c133, 0)),
-          memorySizeGb: S.optional(S.Number),
-          dnsListenerIp: S.optional(S.String),
-          localBackupEnabled: S.optional(S.Boolean),
-          systemVersion: S.optional(S.String),
-          scanListenerPortTcp: S.optional(S.Number),
-          hostnamePrefix: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
-          storageSizeGb: S.optional(S.Number),
-          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
-          state: S.optional(S.String),
-          dbNodeStorageSizeGb: S.optional(S.Number),
-          clusterName: S.optional(S.String),
-          ocpuCount: S.optional(S.Number),
-          vmFileSystemStorageType: S.optional(S.String),
-          hostname: S.optional(S.String),
-          vmBackupStorageType: S.optional(S.String),
-          shape: S.optional(S.String),
-          sparseDiskgroupEnabled: S.optional(S.Boolean),
-          dataStorageSizeTb: S.optional(S.Number),
-          diskRedundancy: S.optional(S.String),
           cpuCoreCount: S.optional(S.Number),
-          scanDnsRecordId: S.optional(S.String),
+          licenseType: S.optional(S.String),
+          vmFileSystemStorageType: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
           ociUrl: S.optional(S.String),
-          scanDns: S.optional(S.String),
+          systemVersion: S.optional(S.String),
+          dnsListenerIp: S.optional(S.String),
+          storageManagementType: S.optional(S.String),
+          diagnosticsDataCollectionOptions: S.optional(__S(4256, __c133, 0)),
+          scanDnsRecordId: S.optional(S.String),
           ocid: S.optional(S.String),
+          hostnamePrefix: S.optional(S.String),
+          sshPublicKeys: S.optional(__S(3392, __c106, 0)),
+          scanIpIds: S.optional(__S(3392, __c106, 0)),
+          clusterName: S.optional(S.String),
+          vmBackupStorageType: S.optional(S.String),
+          scanListenerPortTcpSsl: S.optional(S.Number),
+          shape: S.optional(S.String),
+          dbServerOcids: S.optional(__S(3392, __c106, 0)),
+          domain: S.optional(S.String),
+          state: S.optional(S.String),
+          sparseDiskgroupEnabled: S.optional(S.Boolean),
+          scanListenerPortTcp: S.optional(S.Number),
+          dbNodeStorageSizeGb: S.optional(S.Number),
+          memorySizeGb: S.optional(S.Number),
+          scanDns: S.optional(S.String),
+          hostname: S.optional(S.String),
+          diskRedundancy: S.optional(S.String),
+          timeZone: S.optional(__S(4192, __c131, 0)),
+          ocpuCount: S.optional(S.Number),
+          dataStorageSizeTb: S.optional(S.Number),
+          compartmentId: S.optional(S.String),
+          localBackupEnabled: S.optional(S.Boolean),
+          storageSizeGb: S.optional(S.Number),
+          giVersion: S.optional(S.String),
+          computeModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudVmClusterProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exascaleDbStorageVault: S.optional(S.String),
-          gcpOracleZone: S.optional(S.String),
-          displayName: S.optional(S.String),
           backupOdbSubnet: S.optional(S.String),
-          odbSubnet: S.optional(S.String),
-          odbDnsZone: S.optional(S.String),
-          odbNetwork: S.optional(S.String),
-          identityConnectorDisabled: S.optional(S.Boolean),
-          exadataInfrastructure: S.optional(S.String),
           labels: S.optional(__S(3360, __c105, 0)),
-          properties: S.optional(__S(4257, __c133, 1)),
-          identityConnector: S.optional(__S(4224, __c132, 0)),
           cidr: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
+          odbNetwork: S.optional(S.String),
+          displayName: S.optional(S.String),
+          identityConnector: S.optional(__S(4224, __c132, 0)),
+          exadataInfrastructure: S.optional(S.String),
           network: S.optional(S.String),
           backupSubnetCidr: S.optional(S.String),
+          odbSubnet: S.optional(S.String),
+          identityConnectorDisabled: S.optional(S.Boolean),
+          exascaleDbStorageVault: S.optional(S.String),
+          gcpOracleZone: S.optional(S.String),
+          odbDnsZone: S.optional(S.String),
+          properties: S.optional(__S(4257, __c133, 1)),
         }),
       ).annotate({ identifier: "CloudVmCluster" });
   }
@@ -12045,11 +12052,11 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12063,9 +12070,9 @@ function __c134(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          odbNetworks: S.optional(__S(4289, __c134, 1)),
-          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          odbNetworks: S.optional(__S(4289, __c134, 1)),
         }),
       ).annotate({ identifier: "ListOdbNetworksResponse" });
   }
@@ -12075,10 +12082,10 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12093,9 +12100,9 @@ function __c135(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          odbDnsZones: S.optional(__S(4321, __c135, 1)),
           unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
+          odbDnsZones: S.optional(__S(4321, __c135, 1)),
         }),
       ).annotate({ identifier: "ListOdbDnsZonesResponse" });
   }
@@ -12105,11 +12112,11 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12123,9 +12130,9 @@ function __c136(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           odbSubnets: S.optional(__S(4353, __c136, 1)),
           unreachable: S.optional(__S(3392, __c106, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOdbSubnetsResponse" });
   }
@@ -12135,11 +12142,11 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12153,9 +12160,9 @@ function __c137(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3392, __c106, 0)),
           operations: S.optional(__S(4385, __c137, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -12165,9 +12172,9 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12182,8 +12189,8 @@ function __c138(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pluggableDatabases: S.optional(__S(4417, __c138, 1)),
           nextPageToken: S.optional(S.String),
+          pluggableDatabases: S.optional(__S(4417, __c138, 1)),
         }),
       ).annotate({ identifier: "ListPluggableDatabasesResponse" });
   }
@@ -12195,9 +12202,9 @@ function __c139(j: number): any {
         S.Extend(
           __S(3311, __c103, 15),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12217,8 +12224,8 @@ function __c140(j: number): any {
           __S(3812, __c119, 4),
           S.Struct({
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12237,9 +12244,9 @@ function __c141(j: number): any {
         S.Extend(
           __S(4258, __c133, 2),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12258,9 +12265,9 @@ function __c142(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -12279,9 +12286,9 @@ function __c143(j: number): any {
         S.Extend(
           __S(516, __c16, 4),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
