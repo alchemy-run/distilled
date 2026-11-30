@@ -167,6 +167,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "discord",
       "telegram",
       "twitch",
+      "x",
       "resend",
       "whatsapp",
       "intercom",
@@ -214,6 +215,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
   telegram: "bot api messaging chat groups channels forum topics",
   twitch: "helix live streaming chat eventsub clips moderation",
+  x: "twitter tweets posts social media direct messages",
   whatsapp: "meta messaging cloud api business templates chat",
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
