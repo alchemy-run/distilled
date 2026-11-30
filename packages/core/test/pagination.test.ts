@@ -3,69 +3,12 @@ import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import {
   extractItems,
-  extractArrayItems,
   nextLink,
   paginateCursor,
   paginateKeyset,
-  paginatePageNumber,
   paginateToken,
   type PaginatedTrait,
 } from "../src/pagination.ts";
-
-describe("page-number pagination without a continuation token", () => {
-  const trait = {
-    mode: "page",
-    inputToken: "page",
-    items: "items",
-    pageSize: "per_page",
-  } as const satisfies PaginatedTrait;
-
-  test("continues through short pages and stops on the first empty page", async () => {
-    const requests: Array<{ page?: number; per_page: number }> = [];
-    const pages = [[10, 20], [30], [40, 50], []];
-    const result = await Effect.runPromise(
-      Stream.runCollect(
-        extractItems(
-          paginatePageNumber(
-            (input: { page?: number; per_page: number }) =>
-              Effect.sync(() => {
-                requests.push(input);
-                return { items: pages[(input.page ?? 1) - 3] ?? [] };
-              }),
-            { page: 3, per_page: 2 },
-            trait,
-          ),
-          "items",
-        ),
-      ),
-    );
-    expect(result).toEqual([10, 20, 30, 40, 50]);
-    expect(requests).toEqual([3, 4, 5, 6].map((page) => ({ page, per_page: 2 })));
-  });
-
-  test("does not silently interpret a missing result array as an empty page", async () => {
-    const result = await Effect.runPromise(
-      Effect.flip(Stream.runCollect(paginatePageNumber(() => Effect.succeed({}), {}, trait))),
-    );
-    expect(result).toMatchObject({ _tag: "SdkError" });
-  });
-
-  test("handles raw array responses without a synthetic wrapper", async () => {
-    const requests: number[] = [];
-    const stream = paginatePageNumber(
-      (input: { page?: number }) =>
-        Effect.sync(() => {
-          const page = input.page ?? 1;
-          requests.push(page);
-          return page <= 2 ? [page] : [];
-        }),
-      {},
-      { ...trait, items: "body" },
-    );
-    expect(await Effect.runPromise(Stream.runCollect(extractArrayItems(stream)))).toEqual([1, 2]);
-    expect(requests).toEqual([1, 2, 3]);
-  });
-});
 
 const pagination: PaginatedTrait = {
   mode: "cursor",

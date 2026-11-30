@@ -536,6 +536,8 @@
     {
       "path": "./packages/technitium/tsconfig.scripts.json"
     },
+    { "path": "./packages/telegram/tsconfig.json" },
+    { "path": "./packages/telegram/tsconfig.scripts.json" },
     {
       "path": "./packages/temporal/tsconfig.json"
     },
