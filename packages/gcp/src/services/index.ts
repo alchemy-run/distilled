@@ -226,6 +226,7 @@ export * as migrationcenter_v1 from "./migrationcenter_v1.ts";
 export * as ml_v1 from "./ml_v1.ts";
 export * as monitoring_v1 from "./monitoring_v1.ts";
 export * as monitoring_v3 from "./monitoring_v3.ts";
+export * as mybusiness_v4 from "./mybusiness_v4.ts";
 export * as mybusinessaccountmanagement_v1 from "./mybusinessaccountmanagement_v1.ts";
 export * as mybusinessbusinessinformation_v1 from "./mybusinessbusinessinformation_v1.ts";
 export * as mybusinesslodging_v1 from "./mybusinesslodging_v1.ts";
