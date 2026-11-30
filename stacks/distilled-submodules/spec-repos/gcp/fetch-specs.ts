@@ -64,6 +64,18 @@ interface DirectoryResponse {
  */
 const EXTRAS: DirectoryItem[] = [
   {
+    // Google Ads keeps about four versions live and sunsets each one about a
+    // year after release: move this to the newest version when Google ships it.
+    kind: "discovery#directoryItem",
+    id: "googleads:v26",
+    name: "googleads",
+    version: "v26",
+    title: "Google Ads API",
+    description: "Manage your Google Ads accounts, campaigns, and reports with this API.",
+    discoveryRestUrl: "https://googleads.googleapis.com/$discovery/rest?version=v26",
+    preferred: true,
+  },
+  {
     kind: "discovery#directoryItem",
     id: "lustre:v1",
     name: "lustre",
