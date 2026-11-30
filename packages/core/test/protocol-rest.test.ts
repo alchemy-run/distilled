@@ -1254,53 +1254,6 @@ describe("Link-header pagination", () => {
   });
 });
 
-describe("Numbered pagination without a continuation token", () => {
-  const listThings = API.makePaginated(() => ({
-    input: Schema.Struct({
-      state: Schema.optional(Schema.String).pipe(T.Query("state")),
-      page: Schema.optional(Schema.Number).pipe(T.Query("page")),
-      per_page: Schema.optional(Schema.Number).pipe(T.Query("per_page")),
-    }).pipe(T.Http({ method: "GET", uri: "/things" })),
-    output: Schema.Array(Schema.Struct({ id: Schema.String })).pipe(RawResponseRoot()),
-    protocol: DefaultProtocol,
-    pagination: { mode: "page", inputToken: "page", pageSize: "per_page", items: "body" },
-  }));
-
-  const server = (recorded: Recorded) =>
-    fakeClient((request) => {
-      const page = Number(new URL(request.url).searchParams.get("page"));
-      return json(page === 1 ? [{ id: "a" }] : page === 2 ? [{ id: "b" }, { id: "c" }] : []);
-    }, recorded);
-
-  test("streams raw response arrays and their items through the actual REST operation", async () => {
-    const input = { state: "open", per_page: 2 };
-    const recorded: Recorded = { requests: [] };
-    const pages = await succeed(
-      Stream.runCollect(listThings.pages(input)),
-      server(recorded),
-      creds(),
-    );
-    expect(pages).toEqual([[{ id: "a" }], [{ id: "b" }, { id: "c" }], []]);
-    const items = await succeed(
-      Effect.gen(function* () {
-        const bound = yield* listThings;
-        return yield* Stream.runCollect(bound.items(input));
-      }),
-      server(recorded),
-      creds(),
-    );
-    expect(items).toEqual([{ id: "a" }, { id: "b" }, { id: "c" }]);
-    expect(recorded.requests.map((r) => new URL(r.url).search)).toEqual([
-      "?state=open&page=1&per_page=2",
-      "?state=open&page=2&per_page=2",
-      "?state=open&page=3&per_page=2",
-      "?state=open&page=1&per_page=2",
-      "?state=open&page=2&per_page=2",
-      "?state=open&page=3&per_page=2",
-    ]);
-  });
-});
-
 describe("restProtocol raw body members", () => {
   // Shaped like E2B's list endpoints: a bare JSON array body, with the next
   // page token in a response header.

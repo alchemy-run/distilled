@@ -7,8 +7,6 @@
  * can't work). Both behaviors live here.
  */
 import type { PaginatedTrait } from "@distilled.cloud/core/pagination";
-import * as Option from "effect/Option";
-import * as Rec from "effect/Record";
 
 /**
  * Merge an operation-level paginated trait over service-level defaults
@@ -55,9 +53,7 @@ export type PaginationField = "inputToken" | "outputToken" | "items";
 
 /**
  * The trait fields each core strategy reads (`core/src/pagination.ts`).
- * A strategy given a trait without its required fields fails on the first
- * page. Page-number traversal may require items instead of an output token;
- * use `strategyFields` when resolving a concrete trait.
+ * A strategy given a trait without them dies on the first page.
  */
 export const CORE_STRATEGY_FIELDS: Readonly<Record<string, readonly PaginationField[]>> = {
   paginateToken: ["inputToken", "outputToken"],
@@ -79,25 +75,22 @@ const MODE_STRATEGY: Readonly<Record<string, string>> = {
   single: "paginateSingle",
 };
 
-/** The fields a named core strategy reads for the given trait. */
+/** The fields a named strategy requires for a concrete pagination trait. */
 export const strategyFields = (
   strategy: string,
   trait: Partial<PaginatedTrait>,
 ): readonly PaginationField[] | undefined =>
   strategy === "paginatePageNumber" && !trait.outputToken
     ? ["inputToken", "items"]
-    : Option.getOrUndefined(Rec.get(CORE_STRATEGY_FIELDS, strategy));
+    : CORE_STRATEGY_FIELDS[strategy];
 
 /** The fields core's `paginateWithDefaults` reads for the trait's mode (default `token`). */
 export const defaultStrategyFields = (trait: Partial<PaginatedTrait>): readonly PaginationField[] =>
-  strategyFields(
-    Option.getOrElse(Rec.get(MODE_STRATEGY, trait.mode ?? "token"), () => "paginateToken"),
-    trait,
-  )!;
+  strategyFields(MODE_STRATEGY[trait.mode ?? "token"] ?? "paginateToken", trait)!;
 
 /**
  * Throws when a paginated op's trait lacks a field its strategy reads: the
- * op would otherwise ship and fail on its first `.pages()` call.
+ * op would otherwise ship and die on its first `.pages()` call.
  */
 export const assertPaginationFields = (
   operation: string,

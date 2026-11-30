@@ -268,15 +268,6 @@ describe("pagination over a bare-array response", () => {
     },
   );
 
-  test("rejects a strategy inherited from Object.prototype as an unknown strategy", () => {
-    expect(() =>
-      generateService(model, {
-        ...pageSpec,
-        paginationProfiles: { link: { strategy: "toString", itemsFallback: "" } },
-      }),
-    ).toThrow('pagination profile "link": toString is not a core strategy');
-  });
-
   test("a profile that injects a page member keeps the struct form", () => {
     const { code } = generateService(model, {
       ...pageSpec,

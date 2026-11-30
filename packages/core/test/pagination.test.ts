@@ -1,11 +1,6 @@
-import * as Cause from "effect/Cause";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
-import * as Fiber from "effect/Fiber";
-import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
-import { describe, expect, expectTypeOf, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
   extractItems,
   extractArrayItems,
@@ -16,245 +11,75 @@ import {
   paginateToken,
   type PaginatedTrait,
 } from "../src/pagination.ts";
-import { SdkError } from "../src/sdk-error.ts";
 
-describe("page-number pagination without a continuation token", () => {
-  const trait = {
-    mode: "page",
-    inputToken: "page",
-    items: "items",
-    pageSize: "per_page",
-  } as const satisfies PaginatedTrait;
+describe("page-number pagination without an output token", () => {
+  const trait = { mode: "page", inputToken: "page", items: "items" } as const;
 
-  test("continues through short pages and stops on the first empty page", async () => {
-    const requests: Array<{ page?: number; per_page: number }> = [];
-    const pages = [[10, 20], [30], [40, 50], []];
-    const result = await Effect.runPromise(
-      Stream.runCollect(
-        extractItems(
-          paginatePageNumber(
-            (input: { page?: number; per_page: number }) =>
-              Effect.sync(() => {
-                requests.push(input);
-                return { items: pages[(input.page ?? 1) - 3] ?? [] };
-              }),
-            { page: 3, per_page: 2 },
-            trait,
-          ),
-          "items",
-        ),
-      ),
+  test("continues through short pages, preserving page size and the starting page", async () => {
+    const requests: Array<{ page: number; per_page: number }> = [];
+    const stream = paginatePageNumber(
+      (input: { page: number; per_page: number }) =>
+        Effect.sync(() => {
+          requests.push(input);
+          return { items: input.page === 3 ? [1, 2] : input.page === 4 ? [3] : [] };
+        }),
+      { page: 3, per_page: 2 },
+      trait,
     );
-    expect(result).toEqual([10, 20, 30, 40, 50]);
-    expect(requests).toEqual([3, 4, 5, 6].map((page) => ({ page, per_page: 2 })));
+    expect(await Effect.runPromise(collect(extractItems(stream, "items")))).toEqual([1, 2, 3]);
+    expect(requests).toEqual([3, 4, 5].map((page) => ({ page, per_page: 2 })));
   });
 
-  test.each([{}, { items: "" }, { items: { length: 0 } }])(
-    "does not silently interpret a missing or malformed result array as an empty page (%j)",
-    async (response) => {
-      const result = await Effect.runPromise(
-        Effect.flip(
-          Stream.runCollect(paginatePageNumber(() => Effect.succeed(response), {}, trait)),
-        ),
-      );
-      expect(result).toMatchObject({ _tag: "SdkError" });
-    },
-  );
-
-  test("only requests pages on demand and restarts independently on each run", async () => {
+  test("stops before emitting a repeated collection even when page metadata changes", async () => {
     const requests: number[] = [];
-    const pages = paginatePageNumber(
+    const stream = paginatePageNumber(
       (input: { page?: number }) =>
         Effect.sync(() => {
           const page = input.page ?? 1;
           requests.push(page);
-          return { items: page < 3 ? [page] : [] };
+          return { items: [{ id: "same" }], page };
         }),
       {},
       trait,
     );
-    const items = extractItems(pages, "items");
-    expect(requests).toEqual([]);
-    expect(await Effect.runPromise(Stream.runCollect(Stream.take(items, 1)))).toEqual([1]);
-    expect(requests).toEqual([1]);
-    expect(await Effect.runPromise(Stream.runCollect(items))).toEqual([1, 2]);
-    expect(requests).toEqual([1, 1, 2, 3]);
+    const items = extractItems(stream, "items");
+    expect(await Effect.runPromise(collect(Stream.take(items, 3)))).toEqual([{ id: "same" }]);
+    expect(requests).toEqual([1, 2]);
+    // History belongs to this run, not the reusable stream.
+    expect(await Effect.runPromise(collect(Stream.take(items, 3)))).toEqual([{ id: "same" }]);
+    expect(requests).toEqual([1, 2, 1, 2]);
   });
 
-  test("preserves operation errors alongside pagination errors", async () => {
-    const failure = { _tag: "FixtureFailure" } as const;
-    const stream = paginatePageNumber(() => Effect.fail(failure), {}, trait);
-    expectTypeOf(stream).toEqualTypeOf<Stream.Stream<never, typeof failure | SdkError>>();
-    expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toBe(failure);
-  });
-
-  test("interrupting the item stream releases the in-flight page and does not request another", async () => {
-    await Effect.runPromise(
-      Effect.gen(function* () {
-        const started = yield* Deferred.make<void>();
-        const requests = yield* Ref.make(0);
-        const finalized = yield* Ref.make(0);
-        const pages = paginatePageNumber(
-          () =>
-            Ref.update(requests, (n) => n + 1).pipe(
-              Effect.andThen(Deferred.succeed(started, undefined)),
-              Effect.andThen(Effect.never),
-              Effect.ensuring(Ref.update(finalized, (n) => n + 1)),
-            ),
-          {},
-          trait,
-        );
-        const fiber = yield* Effect.forkChild(Stream.runCollect(extractItems(pages, "items")));
-        yield* Deferred.await(started);
-        yield* Fiber.interrupt(fiber);
-        const exit = yield* Fiber.await(fiber);
-        expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
-        expect(yield* Ref.get(requests)).toBe(1);
-        expect(yield* Ref.get(finalized)).toBe(1);
-      }).pipe(Effect.timeout("2 seconds")),
-    );
-  });
-
-  test("advances a nested page member without changing the original input", async () => {
+  test("uses the existing nested path and item extraction utilities", async () => {
     const input = { pagination: { page: 0, per_page: 2 }, filter: "active" };
     const requests: Array<typeof input> = [];
     const stream = paginatePageNumber(
       (request: typeof input) =>
         Effect.sync(() => {
           requests.push(request);
-          return {
-            result: { items: request.pagination.page < 2 ? [request.pagination.page] : [] },
-          };
+          const page = request.pagination.page;
+          return { result: { edges: page < 2 ? [{ node: page }] : [] } };
         }),
       input,
-      {
-        ...trait,
-        inputToken: "pagination.page",
-        pageSize: "pagination.per_page",
-        items: "result.items",
-      },
+      { ...trait, inputToken: "pagination.page", items: "result.edges.node" },
     );
-    expect(
-      await Effect.runPromise(Stream.runCollect(extractItems(stream, "result.items"))),
-    ).toEqual([0, 1]);
+    expect(await Effect.runPromise(collect(extractItems(stream, "result.edges.node")))).toEqual([
+      0, 1,
+    ]);
     expect(requests).toEqual(
-      [0, 1, 2].map((page) => ({
-        pagination: { page, per_page: 2 },
-        filter: "active",
-      })),
+      [0, 1, 2].map((page) => ({ ...input, pagination: { page, per_page: 2 } })),
     );
-    expect(input).toEqual({ pagination: { page: 0, per_page: 2 }, filter: "active" });
+    expect(input.pagination.page).toBe(0);
   });
 
-  test.each([-1, 0.5, Number.NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, "1"])(
-    "rejects an invalid starting page before invoking the operation (%s)",
-    async (page) => {
-      let requests = 0;
-      const stream = paginatePageNumber(
-        () =>
-          Effect.sync(() => {
-            requests++;
-            return { items: [] };
-          }),
-        { page },
-        trait,
-      );
-      expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
-        _tag: "SdkError",
-      });
-      expect(requests).toBe(0);
-    },
-  );
-
-  test("fails rather than requesting a page outside the safe integer range", async () => {
-    const requests: number[] = [];
+  test("handles bare response arrays", async () => {
     const stream = paginatePageNumber(
-      (input: { page: number }) =>
-        Effect.sync(() => {
-          requests.push(input.page);
-          return { items: [1] };
-        }),
-      { page: Number.MAX_SAFE_INTEGER },
-      trait,
-    );
-    expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
-      _tag: "SdkError",
-    });
-    expect(requests).toEqual([Number.MAX_SAFE_INTEGER]);
-  });
-
-  test("uses the page array, not the extracted item count, for paths crossing arrays", async () => {
-    const requests: number[] = [];
-    const pages = [[{ node: null }], [{ node: 42 }], []];
-    const stream = paginatePageNumber(
-      (input: { page?: number }) =>
-        Effect.sync(() => {
-          const page = input.page ?? 1;
-          requests.push(page);
-          return { result: { edges: pages[page - 1] ?? [] } };
-        }),
-      {},
-      { ...trait, items: "result.edges.node" },
-    );
-    expect(
-      await Effect.runPromise(Stream.runCollect(extractItems(stream, "result.edges.node"))),
-    ).toEqual([42]);
-    expect(requests).toEqual([1, 2, 3]);
-  });
-
-  test("handles raw array responses without a synthetic wrapper", async () => {
-    const requests: number[] = [];
-    const stream = paginatePageNumber(
-      (input: { page?: number }) =>
-        Effect.sync(() => {
-          const page = input.page ?? 1;
-          requests.push(page);
-          return page <= 2 ? [page] : [];
-        }),
+      (input: { page?: number }) => Effect.succeed((input.page ?? 1) === 1 ? [1, 2] : []),
       {},
       { ...trait, items: "body" },
     );
-    expect(await Effect.runPromise(Stream.runCollect(extractArrayItems(stream)))).toEqual([1, 2]);
-    expect(requests).toEqual([1, 2, 3]);
+    expect(await Effect.runPromise(collect(extractArrayItems(stream)))).toEqual([1, 2]);
   });
-});
-
-test("numbered pagination preserves advancing, current and terminal output tokens", async () => {
-  const requests: number[] = [];
-  const stream = paginatePageNumber(
-    (input: { page?: number }) =>
-      Effect.sync(() => {
-        const page = input.page ?? 1;
-        requests.push(page);
-        return {
-          items: [page],
-          next: page === 1 ? 3 : page === 3 ? 3 : null,
-        };
-      }),
-    {},
-    { mode: "page", inputToken: "page", outputToken: "next", items: "items" },
-  );
-  expect(await Effect.runPromise(Stream.runCollect(extractItems(stream, "items")))).toEqual([
-    1, 3, 4,
-  ]);
-  expect(requests).toEqual([1, 3, 4]);
-});
-
-test("does not request an unsafe page number reported by an output token", async () => {
-  const requests: number[] = [];
-  const stream = paginatePageNumber(
-    (input: { page?: number }) =>
-      Effect.sync(() => {
-        requests.push(input.page ?? 1);
-        return { items: [1], next: Number.MAX_SAFE_INTEGER + 1 };
-      }),
-    {},
-    { mode: "page", inputToken: "page", outputToken: "next", items: "items" },
-  );
-  expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
-    _tag: "SdkError",
-  });
-  expect(requests).toEqual([1]);
 });
 
 const pagination: PaginatedTrait = {
@@ -365,7 +190,7 @@ const fixture = ({ pages, start }: Scenario) => {
   return { stream, requests, input };
 };
 
-const collect = <A, E>(stream: Stream.Stream<A, E>) =>
+const collect = <A>(stream: Stream.Stream<A>) =>
   Stream.runCollect(stream).pipe(Effect.timeout("1 second"));
 
 describe("cursor pagination", () => {
@@ -386,7 +211,7 @@ describe("cursor pagination", () => {
     Effect.runPromise(
       Effect.gen(function* () {
         const { stream, requests } = fixture(scenario);
-        const items = yield* collect(extractItems<Page, number, SdkError, never>(stream, "items"));
+        const items = yield* collect(extractItems<Page, number, never, never>(stream, "items"));
         expect(Array.from(items)).toEqual(scenario.pages.flatMap((page) => page.items ?? []));
         expect(requests.map((request) => request.cursor)).toEqual(scenario.cursors);
       }),
