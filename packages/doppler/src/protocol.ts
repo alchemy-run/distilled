@@ -21,29 +21,26 @@ import {
  *             then the shared HTTP-status classes, then
  *             {@link UnknownDopplerError}.
  */
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_API_BASE_URL } from "./credentials.ts";
 import { UnknownDopplerError, DopplerParseError, type DopplerServiceError } from "./errors.ts";
 
-// Doppler's error body is `{ messages?: string[], message?: string,
-// success?: boolean }`. The factory's default envelope covers `message`;
-// `messages[0]` is the form most endpoints actually send.
+// Doppler sends a `messages` array in addition to the shared REST error
+// envelope. Preserve its code and message/error fallbacks in both protocols.
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
-  if (body === null || typeof body !== "object") return undefined;
-  const rec = body as Record<string, unknown>;
-  const code =
-    typeof rec.code === "string" ? rec.code : typeof rec.error === "string" ? rec.error : undefined;
-  const fromMessages = Array.isArray(rec.messages)
-    ? rec.messages.find((m) => typeof m === "string")
-    : undefined;
+  if (!Predicate.isObject(body)) return undefined;
+  const stringMember = (value: unknown) => (Predicate.isString(value) ? value : undefined);
+  const code = Predicate.isNumber(body.code)
+    ? body.code
+    : (stringMember(body.code) ?? stringMember(body.error));
   const message =
-    typeof rec.message === "string"
-      ? rec.message
-      : typeof fromMessages === "string"
-        ? fromMessages
-        : undefined;
+    stringMember(body.message) ??
+    (Arr.isArray(body.messages) ? body.messages.find(Predicate.isString) : undefined) ??
+    stringMember(body.error);
   if (code === undefined && message === undefined) return undefined;
   return { code, message };
 };

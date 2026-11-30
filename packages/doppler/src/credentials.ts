@@ -31,12 +31,30 @@ export class Credentials
     "DopplerCredentials",
   ) {}
 
-const invalidOrigin = () =>
-  new ConfigError({ message: "Doppler apiBaseUrl must be an HTTP(S) host or origin" });
+const validateToken = /*@__PURE__*/ Filter.compose(
+  /*@__PURE__*/ Filter.mapFail(
+    /*@__PURE__*/ Filter.compose(
+      Filter.string,
+      /*@__PURE__*/ Filter.fromPredicate((token: string) => Str.isNonEmpty(Str.trim(token))),
+    ),
+    () => new ConfigError({ message: "Doppler API token must not be empty" }),
+  ),
+  // Validate the actual HTTP header at setup, without imposing an ASCII-only
+  // token format or exposing the token in a transport error.
+  /*@__PURE__*/ Filter.mapFail(
+    /*@__PURE__*/ Filter.try((token: string) => new Headers({ Authorization: `Bearer ${token}` })),
+    () =>
+      new ConfigError({ message: "Doppler API token is not a valid Authorization header value" }),
+  ),
+);
 
-const nonEmptyToken = /*@__PURE__*/ Filter.compose(
-  Filter.string,
-  /*@__PURE__*/ Filter.fromPredicate((token: string) => Str.isNonEmpty(Str.trim(token))),
+const normalizeOrigin = /*@__PURE__*/ Filter.mapFail(
+  /*@__PURE__*/ Filter.compose(Filter.string, (value) => {
+    const origin = originFromConfig("Doppler apiBaseUrl", value);
+    return typeof origin === "string" ? Result.succeed(origin) : Result.fail(origin);
+  }),
+  // Do not expose an invalid configured value, which may contain credentials.
+  () => new ConfigError({ message: "Doppler apiBaseUrl must be an HTTP(S) host or origin" }),
 );
 
 /**
@@ -50,20 +68,9 @@ export const check = /*@__PURE__*/ Effect.fnUntraced(function* (
     try: () => Redacted.value(config.apiKey),
     catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
   });
-  yield* Effect.fromResult(
-    Result.mapError(
-      nonEmptyToken(token),
-      () => new ConfigError({ message: "Doppler API token must not be empty" }),
-    ),
-  );
-  const apiBaseUrl = yield* Effect.fromResult(
-    Result.mapError(Filter.string(config.apiBaseUrl), invalidOrigin),
-  );
-  const origin = originFromConfig("Doppler apiBaseUrl", apiBaseUrl);
-  if (typeof origin !== "string") {
-    return yield* invalidOrigin();
-  }
-  return { ...config, apiBaseUrl: origin } as Checked<Config>;
+  yield* Effect.fromResult(validateToken(token));
+  const apiBaseUrl = yield* Effect.fromResult(normalizeOrigin(config.apiBaseUrl));
+  return { ...config, apiBaseUrl } as Checked<Config>;
 });
 
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
