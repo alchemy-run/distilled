@@ -112,40 +112,40 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type NfsExportOptionsAccessModeEnum = "ACCESS_MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
 export type NfsExportOptionsSquashModeEnum =
   | "SQUASH_MODE_UNSPECIFIED"
   | "NO_ROOT_SQUASH"
   | "ROOT_SQUASH";
 export type StringList = Array<string>;
-export type NfsExportOptionsAccessModeEnum = "ACCESS_MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
 /** NFS export options specifications. */
 export interface NfsExportOptions {
-  /** Either NO_ROOT_SQUASH, for allowing root access on the exported directory, or ROOT_SQUASH, for not allowing root access. The default is NO_ROOT_SQUASH. */
-  squashMode?: NfsExportOptionsSquashModeEnum | (string & {}) | undefined;
-  /** An integer representing the anonymous user id with a default value of 65534. Anon_uid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings. */
-  anonUid?: string | undefined;
-  /** List of either an IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or CIDR ranges in the format `{octet1}.{octet2}.{octet3}.{octet4}/{mask size}` which may mount the file share. Overlapping IP ranges are not allowed, both within and across NfsExportOptions. An error will be returned. The limit is 64 IP ranges/addresses for each FileShareConfig among all NfsExportOptions. */
-  ipRanges?: StringList | undefined;
-  /** Optional. The source VPC network for ip_ranges. Required for instances using Private Service Connect, optional otherwise. If provided, must be the same network specified in the `NetworkConfig.network` field. */
-  network?: string | undefined;
   /** Either READ_ONLY, for allowing only read requests on the exported directory, or READ_WRITE, for allowing both read and write requests. The default is READ_WRITE. */
   accessMode?: NfsExportOptionsAccessModeEnum | (string & {}) | undefined;
   /** An integer representing the anonymous group id with a default value of 65534. Anon_gid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings. */
   anonGid?: string | undefined;
+  /** An integer representing the anonymous user id with a default value of 65534. Anon_uid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings. */
+  anonUid?: string | undefined;
+  /** Optional. The source VPC network for ip_ranges. Required for instances using Private Service Connect, optional otherwise. If provided, must be the same network specified in the `NetworkConfig.network` field. */
+  network?: string | undefined;
+  /** Either NO_ROOT_SQUASH, for allowing root access on the exported directory, or ROOT_SQUASH, for not allowing root access. The default is NO_ROOT_SQUASH. */
+  squashMode?: NfsExportOptionsSquashModeEnum | (string & {}) | undefined;
+  /** List of either an IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or CIDR ranges in the format `{octet1}.{octet2}.{octet3}.{octet4}/{mask size}` which may mount the file share. Overlapping IP ranges are not allowed, both within and across NfsExportOptions. An error will be returned. The limit is 64 IP ranges/addresses for each FileShareConfig among all NfsExportOptions. */
+  ipRanges?: StringList | undefined;
 }
 export type NfsExportOptionsList = Array<NfsExportOptions>;
 /** Request for creating a volume from an existing data source (such as a backup). */
 export interface CreateFromSourceRequest {
-  /** Required. Unique identifier for the volume which also appears in the volumes resource name. */
-  volumeId?: string | undefined;
+  /** The resource name of the backup to create from. Format: projects/{project}/locations/{location}/backups/{backup} */
+  backup?: string | undefined;
   /** Optional. IP ACLs defining permissions/ACLs to apply to the newly created volume. */
   ipAcls?: NfsExportOptionsList | undefined;
   /** Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. */
   requestId?: string | undefined;
-  /** The resource name of the backup to create from. Format: projects/{project}/locations/{location}/backups/{backup} */
-  backup?: string | undefined;
   /** Optional. The limit for how much data can be written to this volume, in MiB. */
   quota?: string | undefined;
+  /** Required. Unique identifier for the volume which also appears in the volumes resource name. */
+  volumeId?: string | undefined;
 }
 export interface CreateFromSourceProjectsLocationsVolumePoolsVolumesRequest extends CreateFromSourceRequest {
   /** Required. The parent resource where this volume will be created. Format: projects/{project}/locations/{location}/volumePools/{volume_pool} */
@@ -155,10 +155,10 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
@@ -166,15 +166,22 @@ export interface Status {
 export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
 }
+export type BackupStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "FINALIZING"
+  | "READY"
+  | "DELETING"
+  | "INVALID";
 export type BackupSourceInstanceTierEnum =
   | "TIER_UNSPECIFIED"
   | "STANDARD"
@@ -187,47 +194,40 @@ export type BackupSourceInstanceTierEnum =
   | "REGIONAL";
 export type StringMap = { [key: string]: string | undefined };
 export type BackupFileSystemProtocolEnum = "FILE_PROTOCOL_UNSPECIFIED" | "NFS_V3" | "NFS_V4_1";
-export type BackupStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "FINALIZING"
-  | "READY"
-  | "DELETING"
-  | "INVALID";
 /** A Filestore backup. */
 export interface Backup {
-  /** Output only. The service tier of the source Filestore instance that this backup is created from. */
-  sourceInstanceTier?: BackupSourceInstanceTierEnum | (string & {}) | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected. */
-  description?: string | undefined;
-  /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
-  tags?: StringMap | undefined;
-  /** Output only. Amount of bytes that will be downloaded if the backup is restored. This may be different than storage bytes, since sequential backups of the same disk will share storage. */
-  downloadBytes?: string | undefined;
   /** The resource name of the source Filestore instance, in the format `projects/{project_number}/locations/{location_id}/instances/{instance_id}`, used to create this backup. */
   sourceInstance?: string | undefined;
+  /** Output only. The backup state. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Name of the file share in the source Filestore instance that the backup is created from. */
+  sourceFileShare?: string | undefined;
+  /** Output only. Amount of bytes that will be downloaded if the backup is restored. This may be different than storage bytes, since sequential backups of the same disk will share storage. */
+  downloadBytes?: string | undefined;
+  /** Output only. The time when the backup was created. */
+  createTime?: string | undefined;
+  /** Immutable. KMS key name used for data encryption. */
+  kmsKey?: string | undefined;
+  /** A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected. */
+  description?: string | undefined;
+  /** Output only. The service tier of the source Filestore instance that this backup is created from. */
+  sourceInstanceTier?: BackupSourceInstanceTierEnum | (string & {}) | undefined;
+  /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
+  tags?: StringMap | undefined;
+  /** Output only. Capacity of the source file share when the backup was created. */
+  capacityGb?: string | undefined;
+  /** Output only. The file system protocol of the source Filestore instance that this backup is created from. */
+  fileSystemProtocol?: BackupFileSystemProtocolEnum | (string & {}) | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
   /** Output only. The resource name of the backup, in the format `projects/{project_number}/locations/{location_id}/backups/{backup_id}`. */
   name?: string | undefined;
   /** Output only. The size of the storage used by the backup. As backups share storage, this number is expected to change with backup creation/deletion. */
   storageBytes?: string | undefined;
-  /** Immutable. KMS key name used for data encryption. */
-  kmsKey?: string | undefined;
-  /** Output only. The file system protocol of the source Filestore instance that this backup is created from. */
-  fileSystemProtocol?: BackupFileSystemProtocolEnum | (string & {}) | undefined;
-  /** Output only. Capacity of the source file share when the backup was created. */
-  capacityGb?: string | undefined;
   /** Resource labels to represent user provided metadata. */
   labels?: StringMap | undefined;
-  /** Name of the file share in the source Filestore instance that the backup is created from. */
-  sourceFileShare?: string | undefined;
-  /** Output only. The time when the backup was created. */
-  createTime?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
-  /** Output only. The backup state. */
-  state?: BackupStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsBackupsRequest extends Backup {
   /** Required. The backup's project and location, in the format `projects/{project_number}/locations/{location}`. In Filestore, backup locations map to Google Cloud regions, for example **us-west1**. */
@@ -235,6 +235,69 @@ export interface CreateProjectsLocationsBackupsRequest extends Backup {
   /** Required. The ID to use for the backup. The ID must be unique within the specified project and location. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. Values that do not match this pattern will trigger an INVALID_ARGUMENT error. */
   backupId?: string | undefined;
 }
+export type InstanceSuspensionReasonsItemEnum = "SUSPENSION_REASON_UNSPECIFIED" | "KMS_KEY_ISSUE";
+export type InstanceSuspensionReasonsItemEnumList = Array<
+  InstanceSuspensionReasonsItemEnum | (string & {})
+>;
+/** LdapConfig contains all the parameters for connecting to LDAP servers. */
+export interface LdapConfig {
+  /** Optional. The users Organizational Unit (OU) is optional. This parameter is a hint to allow faster lookup in the LDAP namespace. In case that this parameter is not provided, Filestore instance will query the whole LDAP namespace. */
+  usersOu?: string | undefined;
+  /** Required. The LDAP domain name in the format of `my-domain.com`. */
+  domain?: string | undefined;
+  /** Optional. The groups Organizational Unit (OU) is optional. This parameter is a hint to allow faster lookup in the LDAP namespace. In case that this parameter is not provided, Filestore instance will query the whole LDAP namespace. */
+  groupsOu?: string | undefined;
+  /** Required. The servers names are used for specifying the LDAP servers names. The LDAP servers names can come with two formats: 1. DNS name, for example: `ldap.example1.com`, `ldap.example2.com`. 2. IP address, for example: `10.0.0.1`, `10.0.0.2`, `10.0.0.3`. All servers names must be in the same format: either all DNS names or all IP addresses. */
+  servers?: StringList | undefined;
+}
+/** Directory Services configuration for Kerberos-based authentication. */
+export interface DirectoryServicesConfig {
+  /** Configuration for LDAP servers. */
+  ldap?: LdapConfig | undefined;
+}
+export type InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "REPAIRING"
+  | "DELETING"
+  | "ERROR"
+  | "RESTORING"
+  | "SUSPENDED"
+  | "SUSPENDING"
+  | "RESUMING"
+  | "REVERTING"
+  | "PROMOTING";
+/** Private Service Connect configuration. */
+export interface PscConfig {
+  /** Optional. Immutable. Optional: The desired IP address for the instance. If not specified, an IP will be automatically allocated. The IP must be from the subnetwork range configured in the Service Connection Policy. This effective ip address is set in the ip_addresses field. use 3 instead of 2 to avoid conflict with the reserved_ip_range field. */
+  requestedIpAddress?: string | undefined;
+  /** Optional. Consumer service project in which the Private Service Connect endpoint would be set up. This is optional, and only relevant in case the network is a shared VPC. If this is not specified, the endpoint would be setup in the VPC host project. */
+  endpointProject?: string | undefined;
+}
+export type NetworkConfigConnectModeEnum =
+  | "CONNECT_MODE_UNSPECIFIED"
+  | "DIRECT_PEERING"
+  | "PRIVATE_SERVICE_ACCESS"
+  | "PRIVATE_SERVICE_CONNECT";
+export type NetworkConfigModesItemEnum = "ADDRESS_MODE_UNSPECIFIED" | "MODE_IPV4" | "MODE_IPV6";
+export type NetworkConfigModesItemEnumList = Array<NetworkConfigModesItemEnum | (string & {})>;
+/** Network configuration for the instance. */
+export interface NetworkConfig {
+  /** Output only. IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or IPv6 addresses in the format `{block1}:{block2}:{block3}:{block4}:{block5}:{block6}:{block7}:{block8}`. */
+  ipAddresses?: StringList | undefined;
+  /** Optional. Private Service Connect configuration. Should only be set when connect_mode is PRIVATE_SERVICE_CONNECT. */
+  pscConfig?: PscConfig | undefined;
+  /** The network connect mode of the Filestore instance. If not provided, the connect mode defaults to DIRECT_PEERING. */
+  connectMode?: NetworkConfigConnectModeEnum | (string & {}) | undefined;
+  /** Optional, reserved_ip_range can have one of the following two types of values. * CIDR range value when using DIRECT_PEERING connect mode. * [Allocated IP address range](https://cloud.google.com/compute/docs/ip-addresses/reserve-static-internal-ip-address) when using PRIVATE_SERVICE_ACCESS connect mode. When the name of an allocated IP address range is specified, it must be one of the ranges associated with the private service access connection. When specified as a direct CIDR value, it must be a /29 CIDR block for Basic tier, a /24 CIDR block for High Scale tier, or a /26 CIDR block for Enterprise tier in one of the [internal IP address ranges](https://www.arin.net/reference/research/statistics/address_filters/) that identifies the range of IP addresses reserved for this instance. For example, 10.0.0.0/29, 192.168.0.0/24 or 192.168.0.0/26, respectively. The range you specify can't overlap with either existing subnets or assigned IP address ranges for other Filestore instances in the selected VPC network. */
+  reservedIpRange?: string | undefined;
+  /** The name of the Google Compute Engine [VPC network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. */
+  network?: string | undefined;
+  /** Internet protocol versions for which the instance has IP addresses assigned. */
+  modes?: NetworkConfigModesItemEnumList | undefined;
+}
+export type NetworkConfigList = Array<NetworkConfig>;
 export type InstanceTierEnum =
   | "TIER_UNSPECIFIED"
   | "STANDARD"
@@ -245,33 +308,7 @@ export type InstanceTierEnum =
   | "ENTERPRISE"
   | "ZONAL"
   | "REGIONAL";
-/** File share configuration for the instance. */
-export interface FileShareConfig {
-  /** The resource name of the backup, in the format `projects/{project_number}/locations/{location_id}/backups/{backup_id}`, that this file share has been restored from. */
-  sourceBackup?: string | undefined;
-  /** File share capacity in gigabytes (GB). Filestore defines 1 GB as 1024^3 bytes. */
-  capacityGb?: string | undefined;
-  /** Nfs Export Options. There is a limit of 10 export options per file share. */
-  nfsExportOptions?: NfsExportOptionsList | undefined;
-  /** Required. The name of the file share. Must use 1-16 characters for the basic service tier and 1-63 characters for all other service tiers. Must use lowercase letters, numbers, or underscores `[a-z0-9_]`. Must start with a letter. Immutable. */
-  name?: string | undefined;
-  /** The resource name of the BackupDR backup, in the format `projects/{project_id}/locations/{location_id}/backupVaults/{backupvault_id}/dataSources/{datasource_id}/backups/{backup_id}`, */
-  sourceBackupdrBackup?: string | undefined;
-}
-export type FileShareConfigList = Array<FileShareConfig>;
-/** The enforced performance limits, calculated from the instance's performance configuration. */
-export interface PerformanceLimits {
-  /** Output only. The maximum read IOPS. */
-  maxReadIops?: string | undefined;
-  /** Output only. The maximum read throughput in bytes per second. */
-  maxReadThroughputBps?: string | undefined;
-  /** Output only. The maximum write throughput in bytes per second. */
-  maxWriteThroughputBps?: string | undefined;
-  /** Output only. The maximum IOPS. */
-  maxIops?: string | undefined;
-  /** Output only. The maximum write IOPS. */
-  maxWriteIops?: string | undefined;
-}
+export type InstanceProtocolEnum = "FILE_PROTOCOL_UNSPECIFIED" | "NFS_V3" | "NFS_V4_1";
 export type ReplicationRoleEnum = "ROLE_UNSPECIFIED" | "ACTIVE" | "STANDBY";
 export type ReplicaConfigStateEnum =
   | "STATE_UNSPECIFIED"
@@ -294,16 +331,16 @@ export type ReplicaConfigStateReasonsItemEnumList = Array<
 >;
 /** Replica configuration for the instance. */
 export interface ReplicaConfig {
+  /** Output only. The time when the replica state was updated. */
+  stateUpdateTime?: string | undefined;
   /** Output only. The replica state. */
   state?: ReplicaConfigStateEnum | (string & {}) | undefined;
+  /** Output only. Additional information about the replication state, if available. */
+  stateReasons?: ReplicaConfigStateReasonsItemEnumList | undefined;
   /** Optional. The name of the source instance for the replica, in the format `projects/{project}/locations/{location}/instances/{instance}`. This field is required when creating a replica. */
   peerInstance?: string | undefined;
   /** Output only. The timestamp of the latest replication snapshot taken on the active instance and is already replicated safely. */
   lastActiveSyncTime?: string | undefined;
-  /** Output only. Additional information about the replication state, if available. */
-  stateReasons?: ReplicaConfigStateReasonsItemEnumList | undefined;
-  /** Output only. The time when the replica state was updated. */
-  stateUpdateTime?: string | undefined;
 }
 export type ReplicaConfigList = Array<ReplicaConfig>;
 /** Optional. The configuration used to replicate an instance. */
@@ -313,141 +350,104 @@ export interface Replication {
   /** Optional. Replication configuration for the replica instance associated with this instance. Only a single replica is supported. */
   replicas?: ReplicaConfigList | undefined;
 }
-export type InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "REPAIRING"
-  | "DELETING"
-  | "ERROR"
-  | "RESTORING"
-  | "SUSPENDED"
-  | "SUSPENDING"
-  | "RESUMING"
-  | "REVERTING"
-  | "PROMOTING";
-export type InstanceSuspensionReasonsItemEnum = "SUSPENSION_REASON_UNSPECIFIED" | "KMS_KEY_ISSUE";
-export type InstanceSuspensionReasonsItemEnumList = Array<
-  InstanceSuspensionReasonsItemEnum | (string & {})
->;
-/** Private Service Connect configuration. */
-export interface PscConfig {
-  /** Optional. Consumer service project in which the Private Service Connect endpoint would be set up. This is optional, and only relevant in case the network is a shared VPC. If this is not specified, the endpoint would be setup in the VPC host project. */
-  endpointProject?: string | undefined;
-  /** Optional. Immutable. Optional: The desired IP address for the instance. If not specified, an IP will be automatically allocated. The IP must be from the subnetwork range configured in the Service Connection Policy. This effective ip address is set in the ip_addresses field. use 3 instead of 2 to avoid conflict with the reserved_ip_range field. */
-  requestedIpAddress?: string | undefined;
+/** File share configuration for the instance. */
+export interface FileShareConfig {
+  /** Required. The name of the file share. Must use 1-16 characters for the basic service tier and 1-63 characters for all other service tiers. Must use lowercase letters, numbers, or underscores `[a-z0-9_]`. Must start with a letter. Immutable. */
+  name?: string | undefined;
+  /** File share capacity in gigabytes (GB). Filestore defines 1 GB as 1024^3 bytes. */
+  capacityGb?: string | undefined;
+  /** Nfs Export Options. There is a limit of 10 export options per file share. */
+  nfsExportOptions?: NfsExportOptionsList | undefined;
+  /** The resource name of the backup, in the format `projects/{project_number}/locations/{location_id}/backups/{backup_id}`, that this file share has been restored from. */
+  sourceBackup?: string | undefined;
+  /** The resource name of the BackupDR backup, in the format `projects/{project_id}/locations/{location_id}/backupVaults/{backupvault_id}/dataSources/{datasource_id}/backups/{backup_id}`, */
+  sourceBackupdrBackup?: string | undefined;
 }
-export type NetworkConfigConnectModeEnum =
-  | "CONNECT_MODE_UNSPECIFIED"
-  | "DIRECT_PEERING"
-  | "PRIVATE_SERVICE_ACCESS"
-  | "PRIVATE_SERVICE_CONNECT";
-export type NetworkConfigModesItemEnum = "ADDRESS_MODE_UNSPECIFIED" | "MODE_IPV4" | "MODE_IPV6";
-export type NetworkConfigModesItemEnumList = Array<NetworkConfigModesItemEnum | (string & {})>;
-/** Network configuration for the instance. */
-export interface NetworkConfig {
-  /** Optional, reserved_ip_range can have one of the following two types of values. * CIDR range value when using DIRECT_PEERING connect mode. * [Allocated IP address range](https://cloud.google.com/compute/docs/ip-addresses/reserve-static-internal-ip-address) when using PRIVATE_SERVICE_ACCESS connect mode. When the name of an allocated IP address range is specified, it must be one of the ranges associated with the private service access connection. When specified as a direct CIDR value, it must be a /29 CIDR block for Basic tier, a /24 CIDR block for High Scale tier, or a /26 CIDR block for Enterprise tier in one of the [internal IP address ranges](https://www.arin.net/reference/research/statistics/address_filters/) that identifies the range of IP addresses reserved for this instance. For example, 10.0.0.0/29, 192.168.0.0/24 or 192.168.0.0/26, respectively. The range you specify can't overlap with either existing subnets or assigned IP address ranges for other Filestore instances in the selected VPC network. */
-  reservedIpRange?: string | undefined;
-  /** Output only. IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or IPv6 addresses in the format `{block1}:{block2}:{block3}:{block4}:{block5}:{block6}:{block7}:{block8}`. */
-  ipAddresses?: StringList | undefined;
-  /** Optional. Private Service Connect configuration. Should only be set when connect_mode is PRIVATE_SERVICE_CONNECT. */
-  pscConfig?: PscConfig | undefined;
-  /** The name of the Google Compute Engine [VPC network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. */
-  network?: string | undefined;
-  /** The network connect mode of the Filestore instance. If not provided, the connect mode defaults to DIRECT_PEERING. */
-  connectMode?: NetworkConfigConnectModeEnum | (string & {}) | undefined;
-  /** Internet protocol versions for which the instance has IP addresses assigned. */
-  modes?: NetworkConfigModesItemEnumList | undefined;
-}
-export type NetworkConfigList = Array<NetworkConfig>;
-/** LdapConfig contains all the parameters for connecting to LDAP servers. */
-export interface LdapConfig {
-  /** Optional. The groups Organizational Unit (OU) is optional. This parameter is a hint to allow faster lookup in the LDAP namespace. In case that this parameter is not provided, Filestore instance will query the whole LDAP namespace. */
-  groupsOu?: string | undefined;
-  /** Optional. The users Organizational Unit (OU) is optional. This parameter is a hint to allow faster lookup in the LDAP namespace. In case that this parameter is not provided, Filestore instance will query the whole LDAP namespace. */
-  usersOu?: string | undefined;
-  /** Required. The LDAP domain name in the format of `my-domain.com`. */
-  domain?: string | undefined;
-  /** Required. The servers names are used for specifying the LDAP servers names. The LDAP servers names can come with two formats: 1. DNS name, for example: `ldap.example1.com`, `ldap.example2.com`. 2. IP address, for example: `10.0.0.1`, `10.0.0.2`, `10.0.0.3`. All servers names must be in the same format: either all DNS names or all IP addresses. */
-  servers?: StringList | undefined;
-}
-/** Directory Services configuration for Kerberos-based authentication. */
-export interface DirectoryServicesConfig {
-  /** Configuration for LDAP servers. */
-  ldap?: LdapConfig | undefined;
+export type FileShareConfigList = Array<FileShareConfig>;
+/** IOPS per TB. Filestore defines TB as 1024^4 bytes (TiB). */
+export interface IOPSPerTB {
+  /** Required. Maximum IOPS per TiB. */
+  maxIopsPerTb?: string | undefined;
 }
 /** Fixed IOPS (input/output operations per second) parameters. */
 export interface FixedIOPS {
   /** Required. Maximum IOPS. */
   maxIops?: string | undefined;
 }
-/** IOPS per TB. Filestore defines TB as 1024^4 bytes (TiB). */
-export interface IOPSPerTB {
-  /** Required. Maximum IOPS per TiB. */
-  maxIopsPerTb?: string | undefined;
-}
 /** Used for setting the performance configuration. If the user doesn't specify PerformanceConfig, automatically provision the default performance settings as described in https://cloud.google.com/filestore/docs/performance. Larger instances will be linearly set to more IOPS. If the instance's capacity is increased or decreased, its performance will be automatically adjusted upwards or downwards accordingly (respectively). */
 export interface PerformanceConfig {
-  /** Choose a fixed provisioned IOPS value for the instance, which will remain constant regardless of instance capacity. Value must be a multiple of 1000. If the chosen value is outside the supported range for the instance's capacity during instance creation, instance creation will fail with an `InvalidArgument` error. Similarly, if an instance capacity update would result in a value outside the supported range, the update will fail with an `InvalidArgument` error. */
-  fixedIops?: FixedIOPS | undefined;
   /** Provision IOPS dynamically based on the capacity of the instance. Provisioned IOPS will be calculated by multiplying the capacity of the instance in TiB by the `iops_per_tb` value. For example, for a 2 TiB instance with an `iops_per_tb` value of 17000 the provisioned IOPS will be 34000. If the calculated value is outside the supported range for the instance's capacity during instance creation, instance creation will fail with an `InvalidArgument` error. Similarly, if an instance capacity update would result in a value outside the supported range, the update will fail with an `InvalidArgument` error. */
   iopsPerTb?: IOPSPerTB | undefined;
+  /** Choose a fixed provisioned IOPS value for the instance, which will remain constant regardless of instance capacity. Value must be a multiple of 1000. If the chosen value is outside the supported range for the instance's capacity during instance creation, instance creation will fail with an `InvalidArgument` error. Similarly, if an instance capacity update would result in a value outside the supported range, the update will fail with an `InvalidArgument` error. */
+  fixedIops?: FixedIOPS | undefined;
 }
-export type InstanceProtocolEnum = "FILE_PROTOCOL_UNSPECIFIED" | "NFS_V3" | "NFS_V4_1";
+/** The enforced performance limits, calculated from the instance's performance configuration. */
+export interface PerformanceLimits {
+  /** Output only. The maximum IOPS. */
+  maxIops?: string | undefined;
+  /** Output only. The maximum read throughput in bytes per second. */
+  maxReadThroughputBps?: string | undefined;
+  /** Output only. The maximum read IOPS. */
+  maxReadIops?: string | undefined;
+  /** Output only. The maximum write throughput in bytes per second. */
+  maxWriteThroughputBps?: string | undefined;
+  /** Output only. The maximum write IOPS. */
+  maxWriteIops?: string | undefined;
+}
 /** A Filestore instance. */
 export interface Instance {
-  /** The service tier of the instance. */
-  tier?: InstanceTierEnum | (string & {}) | undefined;
-  /** Output only. Indicates whether this instance supports configuring its performance. If true, the user can configure the instance's performance by using the 'performance_config' field. */
-  customPerformanceSupported?: boolean | undefined;
-  /** Optional. Indicates whether the instance is protected against deletion. */
-  deletionProtectionEnabled?: boolean | undefined;
-  /** File system shares on the instance. For this version, only a single file share is supported. */
-  fileShares?: FileShareConfigList | undefined;
-  /** Optional. The reason for enabling deletion protection. */
-  deletionProtectionReason?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The maximum capacity of the instance in GB. */
-  maxCapacityGb?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Used for getting performance limits. */
-  performanceLimits?: PerformanceLimits | undefined;
-  /** Optional. Replication configuration. */
-  replication?: Replication | undefined;
-  /** Output only. The resource name of the instance, in the format `projects/{project}/locations/{location}/instances/{instance}`. */
-  name?: string | undefined;
-  /** Output only. The instance state. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
-  tags?: StringMap | undefined;
-  /** Output only. The incremental increase or decrease in capacity, designated in some number of GB. */
-  capacityStepSizeGb?: string | undefined;
-  /** Output only. Field indicates all the reasons the instance is in "SUSPENDED" state. */
-  suspensionReasons?: InstanceSuspensionReasonsItemEnumList | undefined;
-  /** VPC networks to which the instance is connected. For this version, only a single network is supported. */
-  networks?: NetworkConfigList | undefined;
-  /** The description of the instance (2048 characters or less). */
-  description?: string | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Output only. Additional information about the instance state, if available. */
-  statusMessage?: string | undefined;
-  /** KMS key name used for data encryption. */
-  kmsKeyName?: string | undefined;
-  /** Optional. Directory Services configuration for Kerberos-based authentication. Should only be set if protocol is "NFS_V4_1". */
-  directoryServices?: DirectoryServicesConfig | undefined;
-  /** Output only. The time when the instance was created. */
-  createTime?: string | undefined;
-  /** Optional. Used to configure performance. */
-  performanceConfig?: PerformanceConfig | undefined;
-  /** Immutable. The protocol indicates the access protocol for all shares in the instance. This field is immutable and it cannot be changed after the instance has been created. Default value: `NFS_V3`. */
-  protocol?: InstanceProtocolEnum | (string & {}) | undefined;
   /** Server-specified ETag for the instance resource to prevent simultaneous updates from overwriting each other. */
   etag?: string | undefined;
+  /** Output only. Field indicates all the reasons the instance is in "SUSPENDED" state. */
+  suspensionReasons?: InstanceSuspensionReasonsItemEnumList | undefined;
+  /** Optional. Directory Services configuration for Kerberos-based authentication. Should only be set if protocol is "NFS_V4_1". */
+  directoryServices?: DirectoryServicesConfig | undefined;
+  /** Output only. The instance state. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** The description of the instance (2048 characters or less). */
+  description?: string | undefined;
+  /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
+  tags?: StringMap | undefined;
+  /** VPC networks to which the instance is connected. For this version, only a single network is supported. */
+  networks?: NetworkConfigList | undefined;
+  /** Output only. The incremental increase or decrease in capacity, designated in some number of GB. */
+  capacityStepSizeGb?: string | undefined;
+  /** Optional. Indicates whether the instance is protected against deletion. */
+  deletionProtectionEnabled?: boolean | undefined;
+  /** The service tier of the instance. */
+  tier?: InstanceTierEnum | (string & {}) | undefined;
+  /** Output only. The time when the instance was created. */
+  createTime?: string | undefined;
+  /** Immutable. The protocol indicates the access protocol for all shares in the instance. This field is immutable and it cannot be changed after the instance has been created. Default value: `NFS_V3`. */
+  protocol?: InstanceProtocolEnum | (string & {}) | undefined;
+  /** Output only. The maximum capacity of the instance in GB. */
+  maxCapacityGb?: string | undefined;
+  /** Optional. Replication configuration. */
+  replication?: Replication | undefined;
+  /** Output only. Indicates whether this instance supports configuring its performance. If true, the user can configure the instance's performance by using the 'performance_config' field. */
+  customPerformanceSupported?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Additional information about the instance state, if available. */
+  statusMessage?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Output only. The resource name of the instance, in the format `projects/{project}/locations/{location}/instances/{instance}`. */
+  name?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** File system shares on the instance. For this version, only a single file share is supported. */
+  fileShares?: FileShareConfigList | undefined;
+  /** KMS key name used for data encryption. */
+  kmsKeyName?: string | undefined;
+  /** Optional. Used to configure performance. */
+  performanceConfig?: PerformanceConfig | undefined;
+  /** Output only. Used for getting performance limits. */
+  performanceLimits?: PerformanceLimits | undefined;
   /** Output only. The minimum capacity of the instance in GB. */
   minCapacityGb?: string | undefined;
+  /** Optional. The reason for enabling deletion protection. */
+  deletionProtectionReason?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
   /** Required. The instance's project and location, in the format `projects/{project_id}/locations/{location}`. In Filestore, locations map to Google Cloud zones, for example **us-west1-b**. */
@@ -458,20 +458,20 @@ export interface CreateProjectsLocationsInstancesRequest extends Instance {
 export type SnapshotStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY" | "DELETING";
 /** A Filestore snapshot. */
 export interface Snapshot {
-  /** A description of the snapshot with 2048 characters or less. Requests with longer descriptions will be rejected. */
-  description?: string | undefined;
-  /** Output only. The snapshot state. */
-  state?: SnapshotStateEnum | (string & {}) | undefined;
-  /** Output only. The time when the snapshot was created. */
-  createTime?: string | undefined;
   /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
   tags?: StringMap | undefined;
-  /** Output only. The resource name of the snapshot, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/snapshots/{snapshot_id}`. */
-  name?: string | undefined;
-  /** Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
+  /** Output only. The snapshot state. */
+  state?: SnapshotStateEnum | (string & {}) | undefined;
   /** Output only. The amount of bytes needed to allocate a full copy of the snapshot content */
   filesystemUsedBytes?: string | undefined;
+  /** Output only. The resource name of the snapshot, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/snapshots/{snapshot_id}`. */
+  name?: string | undefined;
+  /** A description of the snapshot with 2048 characters or less. Requests with longer descriptions will be rejected. */
+  description?: string | undefined;
+  /** Output only. The time when the snapshot was created. */
+  createTime?: string | undefined;
+  /** Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsInstancesSnapshotsRequest extends Snapshot {
   /** Required. The Filestore Instance to create the snapshots of, in the format `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -482,61 +482,61 @@ export interface CreateProjectsLocationsInstancesSnapshotsRequest extends Snapsh
 export type VolumePoolStateEnum = "STATE_UNSPECIFIED" | "READY" | "DELETING" | "INVALID";
 /** VolumePool representation of a Cloud Filestore volume pool. */
 export interface VolumePool {
-  /** Optional. The number of active volumes. Default: 100. */
-  activeVolumeCount?: number | undefined;
-  /** Output only. The state of the volume pool. */
-  state?: VolumePoolStateEnum | (string & {}) | undefined;
-  /** Output only. The time when the volume pool was created. */
-  createTime?: string | undefined;
+  /** Optional. How long a volume stays `WARM` after it is deactivated before it is automatically frozen (moved to `COLD`). Must be positive if set. Default: 7 days. */
+  autoFreezeDelay?: string | undefined;
   /** Optional. The number of IOPs provisioned per active volume. */
   activeVolumeIops?: number | undefined;
+  /** Optional. A description of the volume pool with 2048 characters or less. */
+  description?: string | undefined;
+  /** Output only. The time when the volume pool was created. */
+  createTime?: string | undefined;
+  /** Output only. The state of the volume pool. */
+  state?: VolumePoolStateEnum | (string & {}) | undefined;
+  /** Optional. The number of active volumes. Default: 100. */
+  activeVolumeCount?: number | undefined;
   /** Optional. The default quota per volume in MiB. Must be between 100 MiB and 102400 MiB (100 GiB). Default: 1024 MiB. */
   defaultVolumeQuotaMib?: number | undefined;
   /** Output only. System-assigned unique identifier for the volume pool. */
   uid?: string | undefined;
   /** Optional. Resource labels to represent user provided metadata. */
   labels?: StringMap | undefined;
-  /** Identifier. The resource name of the volume pool, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
-  name?: string | undefined;
-  /** Optional. A description of the volume pool with 2048 characters or less. */
-  description?: string | undefined;
   /** Required. The VPC network to which the VolumePool should be attached. Only Private Service Connect (PSC) is supported. */
   network?: string | undefined;
-  /** Optional. How long a volume stays `WARM` after it is deactivated before it is automatically frozen (moved to `COLD`). Must be positive if set. Default: 7 days. */
-  autoFreezeDelay?: string | undefined;
+  /** Identifier. The resource name of the volume pool, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumePoolsRequest extends VolumePool {
-  /** Required. The project and location for which to create the volume pool, in the format `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Required. The ID to use for the volume pool, which will become the final component of the volume pool's resource name. */
   volumePoolId?: string | undefined;
-}
-/** Mount details for a volume. */
-export interface MountPoint {
-  /** Output only. The mount name of the volume. Must be 63 characters or less and consist of uppercase or lowercase letters, numbers, and underscores. */
-  mountName?: string | undefined;
-  /** Output only. The IP address of the physical Filestore instance hosting the volume. */
-  ipAddress?: string | undefined;
+  /** Required. The project and location for which to create the volume pool, in the format `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type VolumeStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "HOT" | "WARM" | "COLD";
+/** Mount details for a volume. */
+export interface MountPoint {
+  /** Output only. The IP address of the physical Filestore instance hosting the volume. */
+  ipAddress?: string | undefined;
+  /** Output only. The mount name of the volume. Must be 63 characters or less and consist of uppercase or lowercase letters, numbers, and underscores. */
+  mountName?: string | undefined;
+}
 /** Volume representation of a Cloud Filestore volume. */
 export interface Volume {
-  /** Optional. The maximum size of the volume in mebibytes (MiB). */
-  quotaMib?: string | undefined;
-  /** Output only. The mount point of the volume. */
-  mountPoint?: MountPoint | undefined;
-  /** Optional. The state of the volume. This field is caller-settable via `UpdateVolume` to transition a volume from `HOT` to `COLD` (freezing the volume). In `CreateVolume`, this field is output-only: the volume is created as `HOT` when `ip_acls` is non-empty. When `ip_acls` is empty, the volume may be created `WARM` with no `mount_point` until `ip_acls` are set with `UpdateVolume`. */
-  state?: VolumeStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the volume, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`. */
   name?: string | undefined;
-  /** Output only. The time when the volume was created. */
-  createTime?: string | undefined;
-  /** Optional. Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Optional. User-defined permissions protecting mount points. */
-  ipAcls?: NfsExportOptionsList | undefined;
+  /** Optional. The state of the volume. This field is caller-settable via `UpdateVolume` to transition a volume from `HOT` to `COLD` (freezing the volume). In `CreateVolume`, this field is output-only: the volume is created as `HOT` when `ip_acls` is non-empty. When `ip_acls` is empty, the volume may be created `WARM` with no `mount_point` until `ip_acls` are set with `UpdateVolume`. */
+  state?: VolumeStateEnum | (string & {}) | undefined;
   /** Optional. A description of the volume with 2048 characters or less. Requests with longer descriptions will be rejected. */
   description?: string | undefined;
+  /** Output only. The mount point of the volume. */
+  mountPoint?: MountPoint | undefined;
+  /** Output only. The time when the volume was created. */
+  createTime?: string | undefined;
+  /** Optional. User-defined permissions protecting mount points. */
+  ipAcls?: NfsExportOptionsList | undefined;
+  /** Optional. Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
+  /** Optional. The maximum size of the volume in mebibytes (MiB). */
+  quotaMib?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumePoolsVolumesRequest extends Volume {
   /** Required. The parent volume pool path, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
@@ -578,16 +578,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsBackupsRequest {
   /** Required. The backup resource name, in the format `projects/{project_number}/locations/{location}/backups/{backup_id}`. */
@@ -614,16 +614,16 @@ export interface GetProjectsLocationsVolumePoolsVolumesRequest {
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -636,12 +636,12 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsBackupsRequest {
   /** Required. The project and location for which to retrieve backup information, in the format `projects/{project_number}/locations/{location}`. In Filestore, backup locations map to Google Cloud regions, for example **us-west1**. To retrieve backup information for all locations, use "-" for the `{location}` value. */
   parent: string;
-  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
-  orderBy?: string | undefined;
   /** List filter. */
   filter?: string | undefined;
   /** The next_page_token value to use if there are additional results to retrieve for this list request. */
   pageToken?: string | undefined;
+  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
+  orderBy?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
 }
@@ -656,116 +656,116 @@ export interface ListBackupsResponse {
   backups?: BackupList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
-  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
-  orderBy?: string | undefined;
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
   /** List filter. */
   filter?: string | undefined;
   /** Required. The project and location for which to retrieve instance information, in the format `projects/{project_id}/locations/{location}`. In Cloud Filestore, locations map to Google Cloud zones, for example **us-west1-b**. To retrieve instance information for all locations, use "-" for the `{location}` value. */
   parent: string;
-}
-export type InstanceList = Array<Instance>;
-/** ListInstancesResponse is the result of ListInstancesRequest. */
-export interface ListInstancesResponse {
-  /** A list of instances in the project for the specified location. If the `{location}` value in the request is "-", the response contains a list of instances from all locations. If any location is unreachable, the response will only return instances in reachable locations and the "unreachable" field will be populated with a list of unreachable locations. */
-  instances?: InstanceList | undefined;
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-}
-export interface ListProjectsLocationsInstancesSnapshotsRequest {
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** The next_page_token value to use if there are additional results to retrieve for this list request. */
   pageToken?: string | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
+}
+export type InstanceList = Array<Instance>;
+/** ListInstancesResponse is the result of ListInstancesRequest. */
+export interface ListInstancesResponse {
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
+  nextPageToken?: string | undefined;
+  /** A list of instances in the project for the specified location. If the `{location}` value in the request is "-", the response contains a list of instances from all locations. If any location is unreachable, the response will only return instances in reachable locations and the "unreachable" field will be populated with a list of unreachable locations. */
+  instances?: InstanceList | undefined;
+}
+export interface ListProjectsLocationsInstancesSnapshotsRequest {
   /** List filter. */
   filter?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
+  orderBy?: string | undefined;
   /** Required. The instance for which to retrieve snapshot information, in the format `projects/{project_id}/locations/{location}/instances/{instance_id}`. */
   parent: string;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type SnapshotList = Array<Snapshot>;
 /** ListSnapshotsResponse is the result of ListSnapshotsRequest. */
 export interface ListSnapshotsResponse {
-  /** A list of snapshots in the project for the specified instance. */
-  snapshots?: SnapshotList | undefined;
-  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
+  nextPageToken?: string | undefined;
+  /** A list of snapshots in the project for the specified instance. */
+  snapshots?: SnapshotList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsVolumePoolsRequest {
-  /** Optional. List filter. */
-  filter?: string | undefined;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
-  /** Required. The project and location for which to retrieve volume pool information, in the format `projects/{project}/locations/{location}`. To retrieve volume pool information for all locations, use "-" as the value of `{location}`. */
-  parent: string;
   /** Optional. The next_page_token value to use if there are additional results to retrieve for this list request. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. */
   pageSize?: number | undefined;
+  /** Optional. List filter. */
+  filter?: string | undefined;
+  /** Required. The project and location for which to retrieve volume pool information, in the format `projects/{project}/locations/{location}`. To retrieve volume pool information for all locations, use "-" as the value of `{location}`. */
+  parent: string;
 }
 export type VolumePoolList = Array<VolumePool>;
 /** ListVolumePoolsResponse is the result of ListVolumePoolsRequest. */
 export interface ListVolumePoolsResponse {
-  /** Optional. The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** Unordered list. A list of volume pools in the project for the specified location. */
   volumePools?: VolumePoolList | undefined;
+  /** Optional. The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
+  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVolumePoolsVolumesRequest {
-  /** Required. The volume pool for which to retrieve volume information, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
-  parent: string;
   /** Optional. List filter. */
   filter?: string | undefined;
   /** Optional. The next_page_token value to use if there are additional results to retrieve for this list request. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. */
-  pageSize?: number | undefined;
+  /** Required. The volume pool for which to retrieve volume information, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
+  parent: string;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
+  /** Optional. The maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type VolumeList = Array<Volume>;
 /** ListVolumesResponse is the result of ListVolumesRequest. */
 export interface ListVolumesResponse {
   /** Optional. The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  /** Unordered list. A list of volumes in the project for the specified volume pool. */
-  volumes?: VolumeList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Unordered list. A list of volumes in the project for the specified volume pool. */
+  volumes?: VolumeList | undefined;
 }
 export interface PatchProjectsLocationsBackupsRequest extends Omit<Backup, "name"> {
   /** Output only. The resource name of the backup, in the format `projects/{project_number}/locations/{location_id}/backups/{backup_id}`. */
@@ -774,16 +774,16 @@ export interface PatchProjectsLocationsBackupsRequest extends Omit<Backup, "name
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
-  /** Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields: * "description" * "file_shares" * "labels" * "performance_config" * "deletion_protection_enabled" * "deletion_protection_reason" */
-  updateMask?: string | undefined;
   /** Output only. The resource name of the instance, in the format `projects/{project}/locations/{location}/instances/{instance}`. */
   name: string;
+  /** Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields: * "description" * "file_shares" * "labels" * "performance_config" * "deletion_protection_enabled" * "deletion_protection_reason" */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsInstancesSnapshotsRequest extends Omit<Snapshot, "name"> {
-  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
-  updateMask?: string | undefined;
   /** Output only. The resource name of the snapshot, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/snapshots/{snapshot_id}`. */
   name: string;
+  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumePoolsRequest extends Omit<VolumePool, "name"> {
   /** Identifier. The resource name of the volume pool, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}`. */
@@ -792,10 +792,10 @@ export interface PatchProjectsLocationsVolumePoolsRequest extends Omit<VolumePoo
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsVolumePoolsVolumesRequest extends Omit<Volume, "name"> {
-  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the volume, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`. */
   name: string;
+  /** Required. Mask of fields to update. At least one path must be supplied in this field. */
+  updateMask?: string | undefined;
 }
 /** PauseReplicaRequest pauses a Filestore standby instance (replica). */
 export type PauseReplicaRequest = CancelOperationRequest;
@@ -846,10 +846,10 @@ export interface RevertProjectsLocationsInstancesRequest extends RevertInstanceR
 export interface UnfreezeVolumeRequest {
   /** Optional. IP ACLs defining permissions/ACLs to apply to the unfrozen volume */
   ipAcls?: NfsExportOptionsList | undefined;
-  /** Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. */
-  requestId?: string | undefined;
   /** Optional. The limit for how much data can be written to this volume, in MiB. */
   quota?: string | undefined;
+  /** Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. */
+  requestId?: string | undefined;
 }
 export interface UnfreezeProjectsLocationsVolumePoolsVolumesRequest extends UnfreezeVolumeRequest {
   /** Required. The name of the volume to unfreeze. Format: `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`. */
@@ -1697,8 +1697,8 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             volumePoolId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1715,17 +1715,17 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          activeVolumeCount: S.optional(S.Number),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
+          autoFreezeDelay: S.optional(S.String),
           activeVolumeIops: S.optional(S.Number),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          state: S.optional(S.String),
+          activeVolumeCount: S.optional(S.Number),
           defaultVolumeQuotaMib: S.optional(S.Number),
           uid: S.optional(S.String),
           labels: S.optional(__S(720, __c45, 0)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
           network: S.optional(S.String),
-          autoFreezeDelay: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumePool" });
   }
@@ -1755,21 +1755,21 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mountName: S.optional(S.String),
           ipAddress: S.optional(S.String),
+          mountName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MountPoint" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          quotaMib: S.optional(S.String),
-          mountPoint: S.optional(__S(48, __c3, 0)),
-          state: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(720, __c45, 0)),
-          ipAcls: S.optional(__S(673, __c42, 1)),
+          state: S.optional(S.String),
           description: S.optional(S.String),
+          mountPoint: S.optional(__S(48, __c3, 0)),
+          createTime: S.optional(S.String),
+          ipAcls: S.optional(__S(673, __c42, 1)),
+          labels: S.optional(__S(720, __c45, 0)),
+          quotaMib: S.optional(S.String),
         }),
       ).annotate({ identifier: "Volume" });
   }
@@ -1865,11 +1865,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(624, __c39, 0)),
-          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          labels: S.optional(__S(720, __c45, 0)),
+          displayName: S.optional(S.String),
+          metadata: S.optional(__S(624, __c39, 0)),
           name: S.optional(S.String),
+          labels: S.optional(__S(720, __c45, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1951,11 +1951,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(656, __c41, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1981,9 +1981,9 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2010,11 +2010,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2028,9 +2028,9 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(321, __c20, 1)),
           unreachable: S.optional(__S(656, __c41, 0)),
           nextPageToken: S.optional(S.String),
+          instances: S.optional(__S(321, __c20, 1)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -2040,12 +2040,12 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2059,9 +2059,9 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: S.optional(__S(337, __c21, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(656, __c41, 0)),
+          nextPageToken: S.optional(S.String),
+          snapshots: S.optional(__S(337, __c21, 1)),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
@@ -2071,11 +2071,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2089,9 +2089,9 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(353, __c22, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(656, __c41, 0)),
+          nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(353, __c22, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2101,11 +2101,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2119,8 +2119,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           volumePools: S.optional(__S(369, __c23, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(656, __c41, 0)),
         }),
       ).annotate({ identifier: "ListVolumePoolsResponse" });
@@ -2131,11 +2131,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2150,8 +2150,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          volumes: S.optional(__S(385, __c24, 1)),
           unreachable: S.optional(__S(656, __c41, 0)),
+          volumes: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "ListVolumesResponse" });
   }
@@ -2179,8 +2179,8 @@ function __c26(j: number): any {
         S.Extend(
           __S(767, __c47, 15),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://file.googleapis.com/" }),
@@ -2195,8 +2195,8 @@ function __c27(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://file.googleapis.com/" }),
@@ -2227,8 +2227,8 @@ function __c29(j: number): any {
         S.Extend(
           __S(49, __c3, 1),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://file.googleapis.com/" }),
@@ -2352,8 +2352,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ipAcls: S.optional(__S(673, __c42, 1)),
-          requestId: S.optional(S.String),
           quota: S.optional(S.String),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnfreezeVolumeRequest" });
     case 1:
@@ -2401,11 +2401,11 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          volumeId: S.optional(S.String),
+          backup: S.optional(S.String),
           ipAcls: S.optional(__S(673, __c42, 1)),
           requestId: S.optional(S.String),
-          backup: S.optional(S.String),
           quota: S.optional(S.String),
+          volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateFromSourceRequest" });
     case 1:
@@ -2438,8 +2438,8 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(640, __c40, 0)),
+          code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
@@ -2447,9 +2447,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(624, __c39, 0)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(624, __c39, 0)),
           error: S.optional(__S(641, __c40, 1)),
+          response: S.optional(__S(624, __c39, 0)),
+          done: S.optional(S.Boolean),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
@@ -2466,12 +2466,12 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          squashMode: S.optional(S.String),
-          anonUid: S.optional(S.String),
-          ipRanges: S.optional(__S(656, __c41, 0)),
-          network: S.optional(S.String),
           accessMode: S.optional(S.String),
           anonGid: S.optional(S.String),
+          anonUid: S.optional(S.String),
+          network: S.optional(S.String),
+          squashMode: S.optional(S.String),
+          ipRanges: S.optional(__S(656, __c41, 0)),
         }),
       ).annotate({ identifier: "NfsExportOptions" });
     case 1:
@@ -2503,22 +2503,22 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceInstanceTier: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          tags: S.optional(__S(720, __c45, 0)),
-          downloadBytes: S.optional(S.String),
           sourceInstance: S.optional(S.String),
+          state: S.optional(S.String),
+          sourceFileShare: S.optional(S.String),
+          downloadBytes: S.optional(S.String),
+          createTime: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          description: S.optional(S.String),
+          sourceInstanceTier: S.optional(S.String),
+          tags: S.optional(__S(720, __c45, 0)),
+          capacityGb: S.optional(S.String),
+          fileSystemProtocol: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
           name: S.optional(S.String),
           storageBytes: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          fileSystemProtocol: S.optional(S.String),
-          capacityGb: S.optional(S.String),
           labels: S.optional(__S(720, __c45, 0)),
-          sourceFileShare: S.optional(S.String),
-          createTime: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -2552,83 +2552,79 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          sourceBackup: S.optional(S.String),
-          capacityGb: S.optional(S.String),
-          nfsExportOptions: S.optional(__S(673, __c42, 1)),
-          name: S.optional(S.String),
-          sourceBackupdrBackup: S.optional(S.String),
+          usersOu: S.optional(S.String),
+          domain: S.optional(S.String),
+          groupsOu: S.optional(S.String),
+          servers: S.optional(__S(656, __c41, 0)),
         }),
-      ).annotate({ identifier: "FileShareConfig" });
-    case 1:
-      return S.Array(__S(752, __c47, 0));
+      ).annotate({ identifier: "LdapConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxReadIops: S.optional(S.String),
-          maxReadThroughputBps: S.optional(S.String),
-          maxWriteThroughputBps: S.optional(S.String),
-          maxIops: S.optional(S.String),
-          maxWriteIops: S.optional(S.String),
+          ldap: S.optional(__S(753, __c47, 1)),
         }),
-      ).annotate({ identifier: "PerformanceLimits" });
+      ).annotate({ identifier: "DirectoryServicesConfig" });
     case 3:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          requestedIpAddress: S.optional(S.String),
+          endpointProject: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          peerInstance: S.optional(S.String),
-          lastActiveSyncTime: S.optional(S.String),
-          stateReasons: S.optional(__S(755, __c47, 3)),
-          stateUpdateTime: S.optional(S.String),
+          ipAddresses: S.optional(__S(656, __c41, 0)),
+          pscConfig: S.optional(__S(755, __c47, 3)),
+          connectMode: S.optional(S.String),
+          reservedIpRange: S.optional(S.String),
+          network: S.optional(S.String),
+          modes: S.optional(__S(752, __c47, 0)),
         }),
-      ).annotate({ identifier: "ReplicaConfig" });
+      ).annotate({ identifier: "NetworkConfig" });
     case 5:
       return S.Array(__S(756, __c47, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
-          replicas: S.optional(__S(757, __c47, 5)),
+          stateUpdateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          stateReasons: S.optional(__S(752, __c47, 0)),
+          peerInstance: S.optional(S.String),
+          lastActiveSyncTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Replication" });
+      ).annotate({ identifier: "ReplicaConfig" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          endpointProject: S.optional(S.String),
-          requestedIpAddress: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PscConfig" });
+      return S.Array(__S(758, __c47, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          reservedIpRange: S.optional(S.String),
-          ipAddresses: S.optional(__S(656, __c41, 0)),
-          pscConfig: S.optional(__S(759, __c47, 7)),
-          network: S.optional(S.String),
-          connectMode: S.optional(S.String),
-          modes: S.optional(__S(755, __c47, 3)),
+          role: S.optional(S.String),
+          replicas: S.optional(__S(759, __c47, 7)),
         }),
-      ).annotate({ identifier: "NetworkConfig" });
+      ).annotate({ identifier: "Replication" });
     case 9:
-      return S.Array(__S(760, __c47, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          groupsOu: S.optional(S.String),
-          usersOu: S.optional(S.String),
-          domain: S.optional(S.String),
-          servers: S.optional(__S(656, __c41, 0)),
+          name: S.optional(S.String),
+          capacityGb: S.optional(S.String),
+          nfsExportOptions: S.optional(__S(673, __c42, 1)),
+          sourceBackup: S.optional(S.String),
+          sourceBackupdrBackup: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LdapConfig" });
+      ).annotate({ identifier: "FileShareConfig" });
+    case 10:
+      return S.Array(__S(761, __c47, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          ldap: S.optional(__S(762, __c47, 10)),
+          maxIopsPerTb: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DirectoryServicesConfig" });
+      ).annotate({ identifier: "IOPSPerTB" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -2638,45 +2634,49 @@ function __c47(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          maxIopsPerTb: S.optional(S.String),
+          iopsPerTb: S.optional(__S(763, __c47, 11)),
+          fixedIops: S.optional(__S(764, __c47, 12)),
         }),
-      ).annotate({ identifier: "IOPSPerTB" });
+      ).annotate({ identifier: "PerformanceConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          fixedIops: S.optional(__S(764, __c47, 12)),
-          iopsPerTb: S.optional(__S(765, __c47, 13)),
+          maxIops: S.optional(S.String),
+          maxReadThroughputBps: S.optional(S.String),
+          maxReadIops: S.optional(S.String),
+          maxWriteThroughputBps: S.optional(S.String),
+          maxWriteIops: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PerformanceConfig" });
+      ).annotate({ identifier: "PerformanceLimits" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          tier: S.optional(S.String),
-          customPerformanceSupported: S.optional(S.Boolean),
-          deletionProtectionEnabled: S.optional(S.Boolean),
-          fileShares: S.optional(__S(753, __c47, 1)),
-          deletionProtectionReason: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          maxCapacityGb: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          performanceLimits: S.optional(__S(754, __c47, 2)),
-          replication: S.optional(__S(758, __c47, 6)),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          tags: S.optional(__S(720, __c45, 0)),
-          capacityStepSizeGb: S.optional(S.String),
-          suspensionReasons: S.optional(__S(755, __c47, 3)),
-          networks: S.optional(__S(761, __c47, 9)),
-          description: S.optional(S.String),
-          labels: S.optional(__S(720, __c45, 0)),
-          statusMessage: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          directoryServices: S.optional(__S(763, __c47, 11)),
-          createTime: S.optional(S.String),
-          performanceConfig: S.optional(__S(766, __c47, 14)),
-          protocol: S.optional(S.String),
           etag: S.optional(S.String),
+          suspensionReasons: S.optional(__S(752, __c47, 0)),
+          directoryServices: S.optional(__S(754, __c47, 2)),
+          state: S.optional(S.String),
+          description: S.optional(S.String),
+          tags: S.optional(__S(720, __c45, 0)),
+          networks: S.optional(__S(757, __c47, 5)),
+          capacityStepSizeGb: S.optional(S.String),
+          deletionProtectionEnabled: S.optional(S.Boolean),
+          tier: S.optional(S.String),
+          createTime: S.optional(S.String),
+          protocol: S.optional(S.String),
+          maxCapacityGb: S.optional(S.String),
+          replication: S.optional(__S(760, __c47, 8)),
+          customPerformanceSupported: S.optional(S.Boolean),
+          satisfiesPzs: S.optional(S.Boolean),
+          statusMessage: S.optional(S.String),
+          labels: S.optional(__S(720, __c45, 0)),
+          name: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          fileShares: S.optional(__S(762, __c47, 10)),
+          kmsKeyName: S.optional(S.String),
+          performanceConfig: S.optional(__S(765, __c47, 13)),
+          performanceLimits: S.optional(__S(766, __c47, 14)),
           minCapacityGb: S.optional(S.String),
+          deletionProtectionReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -2706,13 +2706,13 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
           tags: S.optional(__S(720, __c45, 0)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(720, __c45, 0)),
+          state: S.optional(S.String),
           filesystemUsedBytes: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(720, __c45, 0)),
         }),
       ).annotate({ identifier: "Snapshot" });
   }

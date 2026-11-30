@@ -97,14 +97,14 @@ export type LoyaltyCustomerLoyaltyTierEnum =
 export interface AddressInfo {
   /** Optional. The family name of the customer. */
   familyName?: string | undefined;
-  /** Optional. The Unicode country/region code (CLDR) of the customer, such as "US" or "CH". This field is case-insensitive. For more information, see https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/latest/supplemental/territory_containment_un_m_49.html. */
-  regionCode?: string | undefined;
-  /** Optional. The state or province of the customer. */
-  state?: string | undefined;
   /** Optional. The city of the customer. */
   city?: string | undefined;
   /** Optional. The given name of the customer. */
   givenName?: string | undefined;
+  /** Optional. The state or province of the customer. */
+  state?: string | undefined;
+  /** Optional. The Unicode country/region code (CLDR) of the customer, such as "US" or "CH". This field is case-insensitive. For more information, see https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/latest/supplemental/territory_containment_un_m_49.html. */
+  regionCode?: string | undefined;
   /** Optional. The postal code (zip code) of the customer. **Format Rules:** * **United States:** 5-digit zip codes (e.g., "94108"). */
   postalCode?: string | undefined;
 }
@@ -112,19 +112,19 @@ export interface AddressInfo {
 export interface UserIdentifier {
   /** Optional. The customer's email address. */
   emailAddress?: string | undefined;
-  /** Optional. The customer's physical address. */
-  address?: AddressInfo | undefined;
   /** Optional. The customer's phone number, in [E.164 format](https://support.google.com/google-ads/answer/16355235) (e.g., "+16502530000"). */
   phoneNumber?: string | undefined;
+  /** Optional. The customer's physical address. */
+  address?: AddressInfo | undefined;
 }
 /** Represents a customer's loyalty information. Represents loyalty customer data in `ManageLoyaltyCustomerMatch` API, but is not a resource that can be retrieved or listed by other methods. */
 export interface LoyaltyCustomer {
   /** Required. The tier label of the loyalty tier the customer belongs to. */
   loyaltyTier?: LoyaltyCustomerLoyaltyTierEnum | (string & {}) | undefined;
-  /** Required. The identifiers for the customer. */
-  userIdentifier?: UserIdentifier | undefined;
   /** Optional. The point balance of the loyalty customer. */
   pointBalance?: string | undefined;
+  /** Required. The identifiers for the customer. */
+  userIdentifier?: UserIdentifier | undefined;
 }
 /** Request message for the ManageLoyaltyCustomerMatch method. */
 export interface ManageLoyaltyCustomerMatchRequest {
@@ -170,10 +170,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           familyName: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          state: S.optional(S.String),
           city: S.optional(S.String),
           givenName: S.optional(S.String),
+          state: S.optional(S.String),
+          regionCode: S.optional(S.String),
           postalCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddressInfo" });
@@ -181,16 +181,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           emailAddress: S.optional(S.String),
-          address: S.optional(__S(0, __c0, 0)),
           phoneNumber: S.optional(S.String),
+          address: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "UserIdentifier" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           loyaltyTier: S.optional(S.String),
-          userIdentifier: S.optional(__S(1, __c0, 1)),
           pointBalance: S.optional(S.String),
+          userIdentifier: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "LoyaltyCustomer" });
     case 3:
