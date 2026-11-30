@@ -658,3 +658,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-yandex-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/bluesky/specs/spec-mirror-bluesky"]
+	path = packages/bluesky/specs/spec-mirror-bluesky
+	url = https://github.com/distilled-mirror/spec-mirror-bluesky.git
+	ignore = dirty
+	shallow = true
