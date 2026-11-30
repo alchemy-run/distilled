@@ -103,6 +103,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "mailchimp" },
   { package: "meilisearch" },
   { package: "mercury" },
+  { package: "meta-business" },
   { package: "metabase" },
   { package: "microsoft-graph" },
   { package: "mongodb-atlas" },

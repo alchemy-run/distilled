@@ -197,7 +197,15 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
   ],
   [
     "Business & analytics",
-    ["google-workspace", "notion", "squarespace", "porkbun", "metabase", "apache-superset"],
+    [
+      "google-workspace",
+      "notion",
+      "squarespace",
+      "porkbun",
+      "metabase",
+      "apache-superset",
+      "meta-business",
+    ],
   ],
 ];
 
@@ -207,6 +215,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   telegram: "bot api messaging chat groups channels forum topics",
   twitch: "helix live streaming chat eventsub clips moderation",
   whatsapp: "meta messaging cloud api business templates chat",
+  "meta-business":
+    "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",
