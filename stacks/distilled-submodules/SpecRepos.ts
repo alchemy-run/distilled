@@ -53,6 +53,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "axiom" },
   { package: "azure" },
   { package: "bitbucket" },
+  // Lexicon files from bluesky-social/atproto and bluesky-social/bsky.
+  { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
   { package: "browserbase" },

@@ -166,6 +166,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "slack",
       "discord",
       "telegram",
+      "bluesky",
       "twitch",
       "resend",
       "whatsapp",
@@ -205,6 +206,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
 export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
   telegram: "bot api messaging chat groups channels forum topics",
+  bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
   whatsapp: "meta messaging cloud api business templates chat",
   neon: "postgres serverless",
