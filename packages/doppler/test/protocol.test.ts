@@ -1,10 +1,54 @@
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Ref from "effect/Ref";
 import { describe, expect, test } from "vitest";
-import { authOidc, fromApiKey, listProjects, Retry } from "../src/index.ts";
+import { authOidc, check, Credentials, fromApiKey, listProjects, Retry } from "../src/index.ts";
 
 describe("Doppler protocol", () => {
+  test("a custom layer checks configuration once and shares it across requests", async () => {
+    const requests: Request[] = [];
+    const reads = await Effect.runPromise(
+      Effect.gen(function* () {
+        const count = yield* Ref.make(0);
+        const custom = Layer.effect(
+          Credentials,
+          Ref.update(count, (n) => n + 1).pipe(
+            Effect.andThen(
+              check({
+                apiKey: Redacted.make("fixture"),
+                apiBaseUrl: "https://doppler.invalid/custom/",
+              }),
+            ),
+            Effect.map(Effect.succeed),
+          ),
+        );
+        yield* Effect.gen(function* () {
+          yield* listProjects({});
+          yield* listProjects({});
+        }).pipe(
+          Retry.none,
+          Effect.provide(custom),
+          Effect.provide(FetchHttpClient.layer),
+          Effect.provideService(FetchHttpClient.Fetch, (input, init) => {
+            requests.push(new Request(input, init));
+            return Promise.resolve(Response.json({ projects: [] }));
+          }),
+        );
+        return yield* Ref.get(count);
+      }),
+    );
+    expect(reads).toBe(1);
+    expect(requests.map((request) => request.url)).toEqual([
+      "https://doppler.invalid/custom/v3/projects",
+      "https://doppler.invalid/custom/v3/projects",
+    ]);
+    expect(
+      requests.every((request) => request.headers.get("authorization") === "Bearer fixture"),
+    ).toBe(true);
+  });
+
   test("uses the checked endpoint and decodes an authenticated error", async () => {
     const requests: Request[] = [];
     const error = await Effect.runPromise(

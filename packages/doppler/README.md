@@ -41,3 +41,20 @@ at setup and can fail with `ConfigError`. Custom `Credentials` layers must
 call `Doppler.check` before supplying the configuration. An endpoint must be
 an explicit absolute HTTP(S) URL without credentials, a query or a fragment.
 Trailing slashes are normalized without removing a path prefix.
+
+For a custom configuration source, compose the source with `Doppler.check`
+when building the layer, rather than validating again on each request:
+
+```ts
+const customCredentials = <E, R>(
+  loadConfig: Effect.Effect<Doppler.Config, E, R>,
+) =>
+  Layer.effect(
+    Doppler.Credentials,
+    loadConfig.pipe(Effect.flatMap(Doppler.check), Effect.map(Effect.succeed)),
+  );
+```
+
+The layer retains its configuration source's errors and requirements, and
+adds `ConfigError` for invalid Doppler configuration. Once provided, the
+operations use the checked configuration without repeating setup validation.

@@ -12,10 +12,12 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Filter from "effect/Filter";
+import { pipe } from "effect/Function";
 import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Match from "effect/Match";
 import * as Redacted from "effect/Redacted";
+import * as Result from "effect/Result";
 import * as Str from "effect/String";
 
 export const DEFAULT_API_BASE_URL = "https://api.doppler.com";
@@ -31,25 +33,39 @@ export class Credentials
   ) {}
 
 /** The credential string is checked without retaining or reporting its value. */
-const isApiToken = /*@__PURE__*/ Filter.toPredicate(
-  /*@__PURE__*/ Filter.compose(
-    Filter.string,
-    /*@__PURE__*/ Filter.fromPredicate((token: string) => /^[!-~]+$/.test(token)),
-  ),
+const validateApiToken = /*@__PURE__*/ Filter.compose(
+  Filter.string,
+  /*@__PURE__*/ Filter.fromPredicate((token: string) => /^[!-~]+$/.test(token)),
 );
 
 // WHATWG URL parsing also accepts shorthand such as "https:host" and
 // silently removes tabs/newlines and empty userinfo. Require an explicit
 // HTTP(S) authority without userinfo before normalizing the URL.
-const isEndpointText = /*@__PURE__*/ Filter.toPredicate(
+const parseEndpoint = /*@__PURE__*/ pipe(
+  Filter.string,
   /*@__PURE__*/ Filter.compose(
-    Filter.string,
     /*@__PURE__*/ Filter.fromPredicate(
       (url: string) =>
         /^https?:\/\/[^/?#\\\s@]+(?:[/?#]|$)/i.test(url) && !/[\\\s\p{Cc}]/u.test(url),
     ),
   ),
+  /*@__PURE__*/ Filter.compose(Url.fromString),
+  /*@__PURE__*/ Filter.compose(
+    /*@__PURE__*/ Filter.fromPredicate(
+      (url: URL) =>
+        (url.protocol === "http:" || url.protocol === "https:") &&
+        Str.isEmpty(url.username) &&
+        Str.isEmpty(url.password) &&
+        !Str.includes("?")(url.href) &&
+        !Str.includes("#")(url.href),
+    ),
+  ),
 );
+
+const invalidToken = () =>
+  new ConfigError({
+    message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
+  });
 
 const invalidUrl = () =>
   new ConfigError({
@@ -68,32 +84,23 @@ const invalidUrl = () =>
  *
  * Custom credentials layers must use this check as well.
  */
-export const check = /*@__PURE__*/ Effect.fnUntraced(function* (config: Config) {
+export const check = /*@__PURE__*/ Effect.fnUntraced(function* (
+  config: Config,
+): Effect.fn.Return<Checked<Config>, ConfigError> {
   const token = yield* Effect.try({
     try: () => Redacted.value(config.apiKey),
     catch: () => new ConfigError({ message: "Doppler API token is unavailable" }),
   });
-  if (!isApiToken(token)) {
-    return yield* new ConfigError({
-      message: "Doppler API token must contain only non-empty printable ASCII without whitespace",
-    });
-  }
-  if (!isEndpointText(config.apiBaseUrl)) {
-    return yield* invalidUrl();
-  }
-  const url = yield* Effect.fromResult(Url.fromString(config.apiBaseUrl)).pipe(
-    Effect.mapError(invalidUrl),
+  // Map filter failures before lifting them into Effect, so neither a raw
+  // credential nor a URL parser diagnostic becomes an observable error.
+  yield* Effect.fromResult(Result.mapError(validateApiToken(token), invalidToken));
+  const apiBaseUrl = yield* Effect.fromResult(
+    Result.mapBoth(parseEndpoint(config.apiBaseUrl), {
+      onFailure: invalidUrl,
+      onSuccess: (url) => Str.replace(/\/+$/, "")(url.href),
+    }),
   );
-  if (
-    (url.protocol !== "http:" && url.protocol !== "https:") ||
-    Str.isNonEmpty(url.username) ||
-    Str.isNonEmpty(url.password) ||
-    Str.includes("?")(url.href) ||
-    Str.includes("#")(url.href)
-  ) {
-    return yield* invalidUrl();
-  }
-  return { ...config, apiBaseUrl: Str.replace(/\/+$/, "")(url.href) } as Checked<Config>;
+  return { ...config, apiBaseUrl } as Checked<Config>;
 });
 
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
