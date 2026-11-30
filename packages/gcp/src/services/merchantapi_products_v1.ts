@@ -84,16 +84,113 @@ export class NotFound
   ) {}
 
 export interface DeleteAccountsProductInputsRequest {
-  /** Required. The name of the product input to delete. Format: `accounts/{account}/productInputs/{productInput}` The {productInput} segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the {productInput} segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{productInput}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{productInput}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{productInput}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{productInput}` segment is used to differentiate between the two formats. */
-  name: string;
   /** Required. The primary or supplemental data source from which the product input should be deleted. Format: `accounts/{account}/dataSources/{datasource}`. For example, `accounts/123456/dataSources/104628`. */
   dataSource?: string | undefined;
+  /** Required. The name of the product input to delete. Format: `accounts/{account}/productInputs/{productInput}` The {productInput} segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the {productInput} segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{productInput}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{productInput}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{productInput}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{productInput}` segment is used to differentiate between the two formats. */
+  name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetAccountsProductsRequest {
   /** Required. The name of the product. Format: `accounts/{account}/products/{product}` The `{product}` segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the `{product}` segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{product}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{product}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/products/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{product}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{product}` segment is used to differentiate between the two formats. Note: For calls to the v1beta version, the plain format is `channel~content_language~feed_label~offer_id`, for example: `accounts/123/products/online~en~US~sku123`. */
   name: string;
+}
+export type StringList = Array<string>;
+export type DestinationStatusReportingContextEnum =
+  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
+  | "SHOPPING_ADS"
+  | "DISCOVERY_ADS"
+  | "DEMAND_GEN_ADS"
+  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
+  | "VIDEO_ADS"
+  | "DISPLAY_ADS"
+  | "LOCAL_INVENTORY_ADS"
+  | "VEHICLE_INVENTORY_ADS"
+  | "FREE_LISTINGS"
+  | "FREE_LISTINGS_UCP_CHECKOUT"
+  | "FREE_LOCAL_LISTINGS"
+  | "FREE_LOCAL_VEHICLE_LISTINGS"
+  | "YOUTUBE_AFFILIATE"
+  | "YOUTUBE_SHOPPING"
+  | "CLOUD_RETAIL"
+  | "LOCAL_CLOUD_RETAIL"
+  | "PRODUCT_REVIEWS"
+  | "MERCHANT_REVIEWS"
+  | "YOUTUBE_CHECKOUT"
+  | "RENTAL_ADS";
+/** The destination status of the product status. Equivalent to `StatusPerReportingContext` in Reports API. */
+export interface DestinationStatus {
+  /** List of country codes (ISO 3166-1 alpha-2) where the offer is pending approval. */
+  pendingCountries?: StringList | undefined;
+  /** List of country codes (ISO 3166-1 alpha-2) where the offer is disapproved. */
+  disapprovedCountries?: StringList | undefined;
+  /** List of country codes (ISO 3166-1 alpha-2) where the offer is approved. */
+  approvedCountries?: StringList | undefined;
+  /** The name of the reporting context. */
+  reportingContext?: DestinationStatusReportingContextEnum | undefined;
+}
+export type DestinationStatusList = Array<DestinationStatus>;
+export type ItemLevelIssueSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "NOT_IMPACTED"
+  | "DEMOTED"
+  | "DISAPPROVED";
+export type ItemLevelIssueReportingContextEnum =
+  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
+  | "SHOPPING_ADS"
+  | "DISCOVERY_ADS"
+  | "DEMAND_GEN_ADS"
+  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
+  | "VIDEO_ADS"
+  | "DISPLAY_ADS"
+  | "LOCAL_INVENTORY_ADS"
+  | "VEHICLE_INVENTORY_ADS"
+  | "FREE_LISTINGS"
+  | "FREE_LISTINGS_UCP_CHECKOUT"
+  | "FREE_LOCAL_LISTINGS"
+  | "FREE_LOCAL_VEHICLE_LISTINGS"
+  | "YOUTUBE_AFFILIATE"
+  | "YOUTUBE_SHOPPING"
+  | "CLOUD_RETAIL"
+  | "LOCAL_CLOUD_RETAIL"
+  | "PRODUCT_REVIEWS"
+  | "MERCHANT_REVIEWS"
+  | "YOUTUBE_CHECKOUT"
+  | "RENTAL_ADS";
+/** The ItemLevelIssue of the product status. */
+export interface ItemLevelIssue {
+  /** How this issue affects serving of the offer. */
+  severity?: ItemLevelIssueSeverityEnum | undefined;
+  /** The error code of the issue. */
+  code?: string | undefined;
+  /** The attribute's name, if the issue is caused by a single attribute. */
+  attribute?: string | undefined;
+  /** List of country codes (ISO 3166-1 alpha-2) where issue applies to the offer. */
+  applicableCountries?: StringList | undefined;
+  /** A short issue description in English. */
+  description?: string | undefined;
+  /** The reporting context the issue applies to. */
+  reportingContext?: ItemLevelIssueReportingContextEnum | undefined;
+  /** A detailed issue description in English. */
+  detail?: string | undefined;
+  /** Whether the issue can be resolved by the business. */
+  resolution?: string | undefined;
+  /** The URL of a web page to help with resolving this issue. */
+  documentation?: string | undefined;
+}
+export type ItemLevelIssueList = Array<ItemLevelIssue>;
+/** The status of a product, data validation issues, that is, information about a product computed asynchronously. */
+export interface ProductStatus {
+  /** Date on which the item expires, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  googleExpirationDate?: string | undefined;
+  /** Date on which the item has been last updated, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  lastUpdateDate?: string | undefined;
+  /** The intended destinations for the product. */
+  destinationStatuses?: DestinationStatusList | undefined;
+  /** Date on which the item has been created, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  creationDate?: string | undefined;
+  /** A list of all issues associated with the product. */
+  itemLevelIssues?: ItemLevelIssueList | undefined;
 }
 /** The price represented as a number and currency. */
 export interface Price {
@@ -111,14 +208,72 @@ export interface AutomatedDiscounts {
   /** The current sale price for products with a price optimized using Google Automated Discounts (GAD). Absent if the information about the GAD_price of the product is not available. */
   gadPrice?: Price | undefined;
 }
-/** A message that represents loyalty points. */
-export interface LoyaltyPoints {
-  /** The ratio of a point when converted to currency. Google assumes currency based on Merchant Center settings. If ratio is left out, it defaults to 1.0. */
-  ratio?: number | undefined;
-  /** The retailer's loyalty points in absolute value. */
-  pointsValue?: string | undefined;
-  /** Name of loyalty points program. It is recommended to limit the name to 12 full-width characters or 24 Roman characters. */
-  name?: string | undefined;
+export type FuelConsumptionUnitEnum = "UNIT_UNSPECIFIED" | "LPER100KM" | "KGPER100KM";
+/** The fuel consumption of the vehicle. */
+export interface FuelConsumption {
+  /** The fuel consumption value. */
+  value?: number | undefined;
+  /** The unit of the fuel consumption. */
+  unit?: FuelConsumptionUnitEnum | (string & {}) | undefined;
+}
+export type ProductCertificationCertificationNameEnum =
+  | "CERTIFICATION_NAME_UNSPECIFIED"
+  | "ENERGY_STAR"
+  | "ENERGY_STAR_MOST_EFFICIENT"
+  | "EPREL"
+  | "EU_ECOLABEL"
+  | "VEHICLE_ENERGY_EFFICIENCY"
+  | "VEHICLE_ENERGY_EFFICIENCY_DISCHARGED_BATTERY"
+  | "GB_ENERGY_INFO";
+export type ProductCertificationCertificationAuthorityEnum =
+  | "CERTIFICATION_AUTHORITY_UNSPECIFIED"
+  | "ADEME"
+  | "BMWK"
+  | "EPA"
+  | "EC"
+  | "DESNZ";
+/** Product [certification](https://support.google.com/merchants/answer/13528839), initially introduced for EU energy efficiency labeling compliance using the EU EPREL database. */
+export interface ProductCertification {
+  /** The name of the certification. */
+  certificationName?: ProductCertificationCertificationNameEnum | (string & {}) | undefined;
+  /** Optional. URL to the certification document (eg. `https://www.example.com/document`), for example, the product data sheet or fiche required by UK's DESNZ or EU's EPREL. Maximum length is 2000 characters. For more information, see [Certification](https://support.google.com/merchants/answer/13528839). */
+  certificationDocumentLink?: string | undefined;
+  /** The certification code. Maximum length is 2000 characters. */
+  certificationCode?: string | undefined;
+  /** The certification value (also known as class, level or grade), for example "A+", "C", "gold". Maximum length is 2000 characters. */
+  certificationValue?: string | undefined;
+  /** The certification authority. */
+  certificationAuthority?:
+    | ProductCertificationCertificationAuthorityEnum
+    | (string & {})
+    | undefined;
+  /** Optional. URL to the certification label (eg. `https://www.example.com/label`), for example, the energy efficiency label required by UK's DESNZ or EU's EPREL. Maximum length is 2000 characters. For more information, see [Certification](https://support.google.com/merchants/answer/13528839). */
+  certificationLabelLink?: string | undefined;
+}
+export type ProductCertificationList = Array<ProductCertification>;
+export type ProductAttributesVehiclePriceTypeEnum =
+  | "VEHICLE_PRICE_TYPE_UNSPECIFIED"
+  | "ALL_IN_PRICE"
+  | "DRIVE_AWAY_PRICE"
+  | "ESTIMATED_DRIVE_AWAY_PRICE"
+  | "EXCLUDING_GOVERNMENT_CHARGES_PRICE"
+  | "VEHICLE_BASE_PRICE";
+/** The product details. */
+export interface ProductDetail {
+  /** The value of the product detail. */
+  attributeValue?: string | undefined;
+  /** The name of the product detail. */
+  attributeName?: string | undefined;
+  /** The section header used to group a set of product details. */
+  sectionName?: string | undefined;
+}
+export type ProductDetailList = Array<ProductDetail>;
+/** The ShippingDimension of the product. */
+export interface ShippingDimension {
+  /** The dimension of the product used to calculate the shipping cost of the item. */
+  value?: number | undefined;
+  /** The unit of value. */
+  unit?: string | undefined;
 }
 export type MileageUnitEnum = "UNIT_UNSPECIFIED" | "MILES" | "KM";
 /** The mileage of the vehicle. */
@@ -128,97 +283,64 @@ export interface Mileage {
   /** The unit of the mileage. */
   unit?: MileageUnitEnum | (string & {}) | undefined;
 }
-/** The business days during which orders are on their path to fulfillment. If not provided, Monday to Friday business days will be assumed. */
-export interface ShippingBusinessDaysConfig {
-  /** Effective days of the week considered for the delivery time calculation. May not be empty. The more business days included the faster the delivery. Can be set through individual days (e.g. `MTWRF`), or day ranges (e.g. `Mon-Fri`). For more information about accepted formats, see [Shipping handling business days](https://support.google.com/merchants/answer/16072859). */
-  businessDays?: string | undefined;
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
+export type PetPolicyPetTypesItemEnum =
+  | "PET_TYPE_UNSPECIFIED"
+  | "CATS"
+  | "LARGE_DOGS"
+  | "SMALL_DOGS";
+export type PetPolicyPetTypesItemEnumList = Array<PetPolicyPetTypesItemEnum | (string & {})>;
+/** The pet policy of the property. */
+export interface PetPolicy {
+  /** The pet types allowed. */
+  petTypes?: PetPolicyPetTypesItemEnumList | undefined;
+  /** Whether pets are allowed. */
+  petsAllowed?: boolean | undefined;
+}
+export type EnergyConsumptionUnitEnum = "UNIT_UNSPECIFIED" | "KWHPER100KM";
+/** The energy consumption of the vehicle. */
+export interface EnergyConsumption {
+  /** The energy consumption value. */
+  value?: number | undefined;
+  /** The unit of the energy consumption. */
+  unit?: EnergyConsumptionUnitEnum | (string & {}) | undefined;
+}
+/** The UnitPricingMeasure of the product. */
+export interface UnitPricingMeasure {
+  /** The measure of an item. */
+  value?: number | undefined;
+  /** The unit of the measure. */
+  unit?: string | undefined;
+}
+export type ProductMinimumOrderValueSurfaceEnum =
+  | "SURFACE_UNSPECIFIED"
+  | "ONLINE"
+  | "LOCAL"
+  | "ONLINE_LOCAL";
+/** [Minimum order value](https://support.google.com/merchants/answer/16989009) in the cart before the checkout is permitted. */
+export interface ProductMinimumOrderValue {
+  /** Required. The minimum cart or basket value before the checkout is permitted. */
+  price?: Price | undefined;
+  /** Required. The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
   country?: string | undefined;
+  /** A free-form description of the service class or delivery speed. This should match the service value set for the Shipping attribute. See service. */
+  service?: string | undefined;
+  /** The surface to which the minimum order value applies. Defaults to `ONLINE_LOCAL` if not configured. */
+  surface?: ProductMinimumOrderValueSurfaceEnum | (string & {}) | undefined;
 }
-export type ShippingBusinessDaysConfigList = Array<ShippingBusinessDaysConfig>;
-export type RelatedProductRelationshipTypeEnum =
-  | "RELATIONSHIP_TYPE_UNSPECIFIED"
-  | "PART_OF_SET"
-  | "REQUIRED_PART"
-  | "OFTEN_BOUGHT_WITH"
-  | "SUBSTITUTE"
-  | "DIFFERENT_BRAND"
-  | "ACCESSORY";
-export type RelatedProductIdTypeEnum = "ID_TYPE_UNSPECIFIED" | "GTIN" | "ID";
-/** Specifies how other products are related to this product. */
-export interface RelatedProduct {
-  /** Required. The type of the relationship between this product and the related product. */
-  relationshipType?: RelatedProductRelationshipTypeEnum | (string & {}) | undefined;
-  /** Required. The type of the identifier of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405). */
-  idType?: RelatedProductIdTypeEnum | (string & {}) | undefined;
-  /** Required. The identifier of the related product. */
-  id?: string | undefined;
+export type ProductMinimumOrderValueList = Array<ProductMinimumOrderValue>;
+/** Configuration for offer or offer-country level shipping handling cutoff time. */
+export interface HandlingCutoffTime {
+  /** [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example 'Europe/Zurich'. If not set, the shipping destination timezone will be used. */
+  cutoffTimezone?: string | undefined;
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which the handling cutoff time applies. */
+  country?: string | undefined;
+  /** This field only applies to same-day delivery. If true, prevents next-day delivery from being shown for this offer after the cutoff time. This field only applies to same-day delivery offers, for merchants who want to explicitly disable it. */
+  disableDeliveryAfterCutoff?: boolean | undefined;
+  /** The handling cutoff time until which an order has to be placed to be processed in the same day. This is a string in format of HHMM (e.g. `1530`) for 3:30 PM. If not configured, the cutoff time will be defaulted to 8AM PST. */
+  cutoffTime?: string | undefined;
 }
-export type RelatedProductList = Array<RelatedProduct>;
-export type StructuredDescriptionDigitalSourceTypeEnum =
-  | "DIGITAL_SOURCE_TYPE_UNSPECIFIED"
-  | "TRAINED_ALGORITHMIC_MEDIA"
-  | "DEFAULT";
-/** Structured description, for algorithmically (AI)-generated descriptions. */
-export interface StructuredDescription {
-  /** The description text Maximum length is 5000 characters */
-  content?: string | undefined;
-  /** The digital source type. Following [IPTC](https://cv.iptc.org/newscodes/digitalsourcetype). */
-  digitalSourceType?: StructuredDescriptionDigitalSourceTypeEnum | (string & {}) | undefined;
-}
-export type ProductAttributesSizeSystemEnum =
-  | "SIZE_SYSTEM_UNSPECIFIED"
-  | "AU"
-  | "BR"
-  | "CN"
-  | "DE"
-  | "EU"
-  | "FR"
-  | "IT"
-  | "JP"
-  | "MEX"
-  | "UK"
-  | "US";
-export type ProductAttributesPickupMethodEnum =
-  | "PICKUP_METHOD_UNSPECIFIED"
-  | "NOT_SUPPORTED"
-  | "BUY"
-  | "RESERVE"
-  | "SHIP_TO_STORE";
-export type ProductAttributesBodyStyleEnum =
-  | "VEHICLE_BODY_STYLE_UNSPECIFIED"
-  | "ATV_SPORT"
-  | "ATV_TOURING"
-  | "ATV_UTILITY"
-  | "ATV_YOUTH"
-  | "CITY_CAR"
-  | "CLASS_A_MOTORHOME"
-  | "CLASS_B_MOTORHOME"
-  | "CLASS_C_MOTORHOME"
-  | "COMPACT_SUV"
-  | "CONVERTIBLE"
-  | "COUPE"
-  | "CROSSOVER"
-  | "FIFTH_WHEEL"
-  | "FULL_SIZE_VAN"
-  | "HATCHBACK"
-  | "LIMOUSINE"
-  | "MINIVAN"
-  | "NOTCHBACK"
-  | "POP_UP_CAMPER"
-  | "SEDAN"
-  | "SIDE_BY_SIDE"
-  | "STATION_WAGON"
-  | "SUV"
-  | "TRAVEL_TRAILER"
-  | "TRUCK"
-  | "TRUCK_CAMPER"
-  | "UTE"
-  | "UTV_RECREATIONAL_UTILITY"
-  | "UTV_SPORT"
-  | "UTV_UTILITY"
-  | "UTV_YOUTH";
-export type ProductAttributesEnergyEfficiencyClassEnum =
+export type HandlingCutoffTimeList = Array<HandlingCutoffTime>;
+export type ProductAttributesMaxEnergyEfficiencyClassEnum =
   | "ENERGY_EFFICIENCY_CLASS_UNSPECIFIED"
   | "APPP"
   | "APP"
@@ -230,8 +352,24 @@ export type ProductAttributesEnergyEfficiencyClassEnum =
   | "E"
   | "F"
   | "G";
-export type StringList = Array<string>;
-export type ProductAttributesPauseEnum = "PAUSE_UNSPECIFIED" | "ADS" | "ALL";
+export type ProductInstallmentCreditTypeEnum = "CREDIT_TYPE_UNSPECIFIED" | "FINANCE" | "LEASE";
+/** A message that represents installment. */
+export interface ProductInstallment {
+  /** The up-front down payment amount the buyer has to pay. */
+  downpayment?: Price | undefined;
+  /** Optional. Annual percentage rate for `credit_type` finance */
+  annualPercentageRate?: number | undefined;
+  /** Type of installment payments. */
+  creditType?: ProductInstallmentCreditTypeEnum | (string & {}) | undefined;
+  /** The number of installments the buyer has to pay. */
+  months?: string | undefined;
+  /** Optional. Total amount the buyer has to pay, including interest. */
+  totalAmount?: Price | undefined;
+  /** Optional. The mileage allowance for the lease of the vehicle. Only applicable to vehicle products. */
+  mileageAllowance?: Mileage | undefined;
+  /** The amount the buyer has to pay per month. */
+  amount?: Price | undefined;
+}
 export type ProductAttributesExcludedDestinationsItemEnum =
   | "DESTINATION_ENUM_UNSPECIFIED"
   | "SHOPPING_ADS"
@@ -250,6 +388,13 @@ export type ProductAttributesExcludedDestinationsItemEnum =
 export type ProductAttributesExcludedDestinationsItemEnumList = Array<
   ProductAttributesExcludedDestinationsItemEnum | (string & {})
 >;
+/** The dimension of the product. */
+export interface ProductDimension {
+  /** Required. The dimension value represented as a number. The value can have a maximum precision of four decimal places. */
+  value?: number | undefined;
+  /** Required. The dimension units. Acceptable values are: * "`in`" * "`cm`" */
+  unit?: string | undefined;
+}
 export type ProductAttributesMinEnergyEfficiencyClassEnum =
   | "ENERGY_EFFICIENCY_CLASS_UNSPECIFIED"
   | "APPP"
@@ -262,93 +407,226 @@ export type ProductAttributesMinEnergyEfficiencyClassEnum =
   | "E"
   | "F"
   | "G";
-export type ProductAttributesVehiclePriceTypeEnum =
-  | "VEHICLE_PRICE_TYPE_UNSPECIFIED"
-  | "ALL_IN_PRICE"
-  | "DRIVE_AWAY_PRICE"
-  | "ESTIMATED_DRIVE_AWAY_PRICE"
-  | "EXCLUDING_GOVERNMENT_CHARGES_PRICE"
-  | "VEHICLE_BASE_PRICE";
-/** The Shipping of the product. */
-export interface Shipping {
-  /** The postal code range that the shipping rate applies to, represented by a postal code, a postal code prefix followed by a * wildcard, a range between two postal codes or two postal code prefixes of equal length. */
-  postalCode?: string | undefined;
-  /** A free-form description of the service class or delivery speed. */
-  service?: string | undefined;
-  /** Optional. The label of the [loyalty tier](https://support.google.com/merchants/answer/6324484) within the loyalty program. Must match one of the tiers set in the loyalty_programs. When set (in combination with [loyalty_program_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
-  loyaltyTierLabel?: string | undefined;
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
-  country?: string | undefined;
-  /** The handling cutoff time until which an order has to be placed to be processed in the same day. This is a string in format of HHMM (e.g. `1530`) for 3:30 PM. If not configured, the cutoff time will be defaulted to 8AM PST and `handling_cutoff_timezone` will be ignored. */
-  handlingCutoffTime?: string | undefined;
-  /** The geographic region to which a shipping rate applies. See [region](https://support.google.com/merchants/answer/6324484) for more information. */
-  region?: string | undefined;
-  /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be present together with maxHandlingTime; but it is not required if maxHandlingTime is present. */
-  minHandlingTime?: string | undefined;
-  /** The numeric ID of a location that the shipping rate applies to as defined in the [AdWords API](https://developers.google.com/adwords/api/docs/appendix/geotargeting). */
-  locationId?: string | undefined;
-  /** Optional. The label of the [loyalty program](https://support.google.com/merchants/answer/6324484). Must match one of the program labels set in loyalty_programs. When set (in combination with [loyalty_tier_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
-  loyaltyProgramLabel?: string | undefined;
-  /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minHandlingTime is optional if maxHandlingTime is present. */
-  maxHandlingTime?: string | undefined;
-  /** [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example `Europe/Zurich`. This field only applies if `handling_cutoff_time` is set. If `handling_cutoff_time` is set but this field is not set, the shipping destination timezone will be used. If both fields are not set, the handling cutoff time will default to 8AM PST. */
-  handlingCutoffTimezone?: string | undefined;
-  /** Fixed shipping price, represented as a number. */
-  price?: Price | undefined;
-  /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. minTransitTime can only be present together with maxTransitTime; but it is not required if maxTransitTime is present. */
-  minTransitTime?: string | undefined;
-  /** Maximum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minTransitTime is optional if maxTransitTime is present. */
-  maxTransitTime?: string | undefined;
-  /** The location where the shipping is applicable, represented by a location group name. */
-  locationGroupName?: string | undefined;
-}
-export type ShippingList = Array<Shipping>;
-export type ProductAttributesGenderEnum = "GENDER_UNSPECIFIED" | "MALE" | "FEMALE" | "UNISEX";
+export type ProductAttributesPickupMethodEnum =
+  | "PICKUP_METHOD_UNSPECIFIED"
+  | "NOT_SUPPORTED"
+  | "BUY"
+  | "RESERVE"
+  | "SHIP_TO_STORE";
+export type ProductAttributesSizeTypesItemEnum =
+  | "SIZE_TYPE_UNSPECIFIED"
+  | "REGULAR"
+  | "PETITE"
+  | "MATERNITY"
+  | "BIG"
+  | "TALL"
+  | "PLUS";
+export type ProductAttributesSizeTypesItemEnumList = Array<
+  ProductAttributesSizeTypesItemEnum | (string & {})
+>;
+export type ProductAttributesAgeGroupEnum =
+  | "AGE_GROUP_UNSPECIFIED"
+  | "ADULT"
+  | "KIDS"
+  | "TODDLER"
+  | "INFANT"
+  | "NEWBORN";
+export type ProductAttributesSpecialtyHousingTypeEnum =
+  | "SPECIALTY_HOUSING_TYPE_UNSPECIFIED"
+  | "CORPORATE"
+  | "LOW_INCOME"
+  | "MILITARY"
+  | "SENIOR"
+  | "SHORT_TERM"
+  | "STUDENT";
 export type DoubleList = Array<number>;
 /** Product property for the Cloud Retail API. For example, properties for a TV product could be "Screen-Resolution" or "Screen-Size". */
 export interface CloudExportAdditionalProperties {
-  /** Float values of the given property. For example for a TV product 1.2345. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
-  floatValue?: DoubleList | undefined;
+  /** Name of the given property. For example, "Screen-Resolution" for a TV product. Maximum string size is 256 characters. */
+  propertyName?: string | undefined;
   /** Minimum float value of the given property. For example for a TV product 1.00. */
   minValue?: number | undefined;
+  /** Integer values of the given property. For example, 1080 for a TV product's Screen Resolution. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
+  intValue?: StringList | undefined;
+  /** Unit of the given property. For example, "Pixels" for a TV product. Maximum string size is 256B. */
+  unitCode?: string | undefined;
   /** Text value of the given property. For example, "8K(UHD)" could be a text value for a TV product. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. Maximum string size is 256 characters. */
   textValue?: StringList | undefined;
   /** Boolean value of the given property. For example for a TV product, "True" or "False" if the screen is UHD. */
   boolValue?: boolean | undefined;
-  /** Integer values of the given property. For example, 1080 for a TV product's Screen Resolution. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
-  intValue?: StringList | undefined;
   /** Maximum float value of the given property. For example for a TV product 100.00. */
   maxValue?: number | undefined;
-  /** Unit of the given property. For example, "Pixels" for a TV product. Maximum string size is 256B. */
-  unitCode?: string | undefined;
-  /** Name of the given property. For example, "Screen-Resolution" for a TV product. Maximum string size is 256 characters. */
-  propertyName?: string | undefined;
+  /** Float values of the given property. For example for a TV product 1.2345. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
+  floatValue?: DoubleList | undefined;
 }
 export type CloudExportAdditionalPropertiesList = Array<CloudExportAdditionalProperties>;
-export type LeaseTermDurationUnitEnum = "DURATION_UNIT_UNSPECIFIED" | "MONTHS" | "WEEKS";
+export type ProductAttributesPropertyTypeEnum =
+  | "PROPERTY_TYPE_UNSPECIFIED"
+  | "APARTMENT"
+  | "CONDO"
+  | "LOFT"
+  | "MULTI_FAMILY_HOME"
+  | "PENTHOUSE"
+  | "ROOM"
+  | "SINGLE_FAMILY_HOME"
+  | "STUDIO"
+  | "TOWNHOUSE";
+export type ProductAttributesAmenityFeatureItemEnum =
+  | "AMENITY_FEATURE_UNSPECIFIED"
+  | "BALCONY"
+  | "BASEMENT"
+  | "BASKETBALL_COURT"
+  | "BIKE_STORAGE"
+  | "CENTRAL_AC"
+  | "DISHWASHER"
+  | "DOG_PARK"
+  | "ELEVATOR"
+  | "EV_CHARGING"
+  | "FENCED_LOT"
+  | "FIREPLACE"
+  | "FITNESS_CENTER"
+  | "FORCED_AIR_HEATING"
+  | "FULLY_FURNISHED"
+  | "GARAGE"
+  | "GATED_COMMUNITY"
+  | "HARDWOOD_FLOORS"
+  | "HIGH_SPEED_INTERNET"
+  | "INTERCOM"
+  | "IN_UNIT_WASHER_DRYER"
+  | "KITCHEN"
+  | "LARGE_CLOSETS"
+  | "MULTISPORT_COURT"
+  | "ONSITE_LAUNDRY"
+  | "OUTDOOR_LOUNGE"
+  | "PARKING"
+  | "PATIO"
+  | "PICKLEBALL_COURT"
+  | "POOL"
+  | "REFRIGERATOR"
+  | "SOCCER_FIELD"
+  | "TENNIS_COURT"
+  | "WALK_IN_CLOSETS"
+  | "WHEELCHAIR_ACCESS";
+export type ProductAttributesAmenityFeatureItemEnumList = Array<
+  ProductAttributesAmenityFeatureItemEnum | (string & {})
+>;
+/** Conditions to be met for a product to have free shipping. */
+export interface FreeShippingThreshold {
+  /** The minimum product price for the shipping cost to become free. Represented as a number. */
+  priceThreshold?: Price | undefined;
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
+  country?: string | undefined;
+}
+export type FreeShippingThresholdList = Array<FreeShippingThreshold>;
+export type RelatedProductRelationshipTypeEnum =
+  | "RELATIONSHIP_TYPE_UNSPECIFIED"
+  | "PART_OF_SET"
+  | "REQUIRED_PART"
+  | "OFTEN_BOUGHT_WITH"
+  | "SUBSTITUTE"
+  | "DIFFERENT_BRAND"
+  | "ACCESSORY";
+export type RelatedProductIdTypeEnum = "ID_TYPE_UNSPECIFIED" | "GTIN" | "ID";
+/** Specifies how other products are related to this product. */
+export interface RelatedProduct {
+  /** Required. The type of the relationship between this product and the related product. */
+  relationshipType?: RelatedProductRelationshipTypeEnum | (string & {}) | undefined;
+  /** Required. The identifier of the related product. */
+  id?: string | undefined;
+  /** Required. The type of the identifier of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405). */
+  idType?: RelatedProductIdTypeEnum | (string & {}) | undefined;
+}
+export type RelatedProductList = Array<RelatedProduct>;
+export type StructuredTitleDigitalSourceTypeEnum =
+  | "DIGITAL_SOURCE_TYPE_UNSPECIFIED"
+  | "TRAINED_ALGORITHMIC_MEDIA"
+  | "DEFAULT";
+/** Structured title, for algorithmically (AI)-generated titles. */
+export interface StructuredTitle {
+  /** The digital source type. Following [IPTC](https://cv.iptc.org/newscodes/digitalsourcetype). */
+  digitalSourceType?: StructuredTitleDigitalSourceTypeEnum | (string & {}) | undefined;
+  /** The title text Maximum length is 150 characters */
+  content?: string | undefined;
+}
+export type ProductAttributesConditionEnum =
+  | "CONDITION_UNSPECIFIED"
+  | "NEW"
+  | "USED"
+  | "REFURBISHED";
+/** The pickup cost of the item. */
+export interface PickupCost {
+  /** Required. The flat rate pickup cost of the item. */
+  flatRate?: Price | undefined;
+  /** Optional. The price threshold above which pickup is free of charge. */
+  freeThreshold?: Price | undefined;
+}
+export type ProductAttributesPickupSlaEnum =
+  | "PICKUP_SLA_UNSPECIFIED"
+  | "SAME_DAY"
+  | "NEXT_DAY"
+  | "TWO_DAY"
+  | "THREE_DAY"
+  | "FOUR_DAY"
+  | "FIVE_DAY"
+  | "SIX_DAY"
+  | "MULTI_WEEK";
+export type ProductAttributesEngineEnum =
+  | "ENGINE_TYPE_UNSPECIFIED"
+  | "GASOLINE"
+  | "DIESEL"
+  | "ELECTRIC"
+  | "HYBRID"
+  | "PLUG_IN_HYBRID"
+  | "NATURAL_GAS"
+  | "LPG"
+  | "METHANE"
+  | "OTHER";
 export type LeaseTermTypeEnum = "LEASE_TERM_TYPE_UNSPECIFIED" | "FIXED_TERM";
+export type LeaseTermDurationUnitEnum = "DURATION_UNIT_UNSPECIFIED" | "MONTHS" | "WEEKS";
 /** The lease term of the property. */
 export interface LeaseTerm {
-  /** The duration value of the lease term. */
-  durationValue?: string | undefined;
-  /** The duration unit of the lease term. */
-  durationUnit?: LeaseTermDurationUnitEnum | (string & {}) | undefined;
   /** The type of lease term. */
   type?: LeaseTermTypeEnum | (string & {}) | undefined;
+  /** The duration unit of the lease term. */
+  durationUnit?: LeaseTermDurationUnitEnum | (string & {}) | undefined;
+  /** The duration value of the lease term. */
+  durationValue?: string | undefined;
 }
-export type ProductFeeTypeEnum =
-  | "FEE_TYPE_UNSPECIFIED"
-  | "ADMIN_FEE"
-  | "APPLICATION_FEE"
-  | "SECURITY_DEPOSIT";
-/** The product fee attribute containing type and amount. */
-export interface ProductFee {
-  /** The amount of product fee. */
-  amount?: Price | undefined;
-  /** The type of product fee. */
-  type?: ProductFeeTypeEnum | (string & {}) | undefined;
+/** The Shipping of the product. */
+export interface Shipping {
+  /** Optional. The label of the [loyalty tier](https://support.google.com/merchants/answer/6324484) within the loyalty program. Must match one of the tiers set in the loyalty_programs. When set (in combination with [loyalty_program_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
+  loyaltyTierLabel?: string | undefined;
+  /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minHandlingTime is optional if maxHandlingTime is present. */
+  maxHandlingTime?: string | undefined;
+  /** The location where the shipping is applicable, represented by a location group name. */
+  locationGroupName?: string | undefined;
+  /** [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example `Europe/Zurich`. This field only applies if `handling_cutoff_time` is set. If `handling_cutoff_time` is set but this field is not set, the shipping destination timezone will be used. If both fields are not set, the handling cutoff time will default to 8AM PST. */
+  handlingCutoffTimezone?: string | undefined;
+  /** Maximum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minTransitTime is optional if maxTransitTime is present. */
+  maxTransitTime?: string | undefined;
+  /** The postal code range that the shipping rate applies to, represented by a postal code, a postal code prefix followed by a * wildcard, a range between two postal codes or two postal code prefixes of equal length. */
+  postalCode?: string | undefined;
+  /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be present together with maxHandlingTime; but it is not required if maxHandlingTime is present. */
+  minHandlingTime?: string | undefined;
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
+  country?: string | undefined;
+  /** The handling cutoff time until which an order has to be placed to be processed in the same day. This is a string in format of HHMM (e.g. `1530`) for 3:30 PM. If not configured, the cutoff time will be defaulted to 8AM PST and `handling_cutoff_timezone` will be ignored. */
+  handlingCutoffTime?: string | undefined;
+  /** The numeric ID of a location that the shipping rate applies to as defined in the [AdWords API](https://developers.google.com/adwords/api/docs/appendix/geotargeting). */
+  locationId?: string | undefined;
+  /** The geographic region to which a shipping rate applies. See [region](https://support.google.com/merchants/answer/6324484) for more information. */
+  region?: string | undefined;
+  /** A free-form description of the service class or delivery speed. */
+  service?: string | undefined;
+  /** Optional. The label of the [loyalty program](https://support.google.com/merchants/answer/6324484). Must match one of the program labels set in loyalty_programs. When set (in combination with [loyalty_tier_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
+  loyaltyProgramLabel?: string | undefined;
+  /** Fixed shipping price, represented as a number. */
+  price?: Price | undefined;
+  /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. minTransitTime can only be present together with maxTransitTime; but it is not required if maxTransitTime is present. */
+  minTransitTime?: string | undefined;
 }
-export type ProductFeeList = Array<ProductFee>;
+export type ShippingList = Array<Shipping>;
+export type ProductAttributesGenderEnum = "GENDER_UNSPECIFIED" | "MALE" | "FEMALE" | "UNISEX";
 export type CarrierShippingCarrierTransitTimeEnum =
   | "CARRIER_TRANSIT_TIME_OPTION_UNSPECIFIED"
   | "DHL_PAKET"
@@ -455,60 +733,49 @@ export type CarrierShippingCarrierPriceEnum =
   | "USPS_GROUND_ADVANTAGE_COMMERCIAL";
 /** Carrier-based shipping configuration. Allows for setting shipping speed or shipping cost based on a carrier's provided info. */
 export interface CarrierShipping {
-  /** The postal code range that the shipping rate applies to, represented by a postal code (eg. `94043`), a postal code prefix followed by a * wildcard (eg. `94*`), a range between two postal codes (eg. `94043-98033`) or two postal code prefixes of equal length (eg. `94*-98*`). */
-  postalCode?: string | undefined;
-  /** A percentual adjustment on the carrier price. Can be either positive or negative. Cannot be zero. Requires `carrier_price` to be present. Cannot be set together with flatPrice and carrierPriceFlatAdjustment. */
-  carrierPricePercentageAdjustment?: number | undefined;
-  /** Selected carrier to calculate the shipping speed from. Select a carrier from the [available carriers list](https://support.google.com/merchants/answer/15449142#Supported), for example `AUSTRALIA_POST_REGULAR`. Speed will be calculated by this selected carrier, the location expressed in originPostalCode, along with the user location to determine the accurate delivery speed. Carrier is represented by a carrier service name or a carrier service ID. Cannot be set together with fixedMaxTransitTime or fixedMinTransitTime. */
-  carrierTransitTime?: CarrierShippingCarrierTransitTimeEnum | (string & {}) | undefined;
-  /** Selected carrier to calculate the shipping price from. Select a carrier from the [available carriers list](https://support.google.com/merchants/answer/15449142#Supported), for example `AUSTRALIA_POST_REGULAR`. Price will be calculated by this selected carrier, the location expressed in originPostalCode, along with the user location to determine the accurate shipping price. Carrier is represented by a carrier service name or a carrier service ID. Cannot be set together with flatPrice. */
-  carrierPrice?: CarrierShippingCarrierPriceEnum | (string & {}) | undefined;
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
-  country?: string | undefined;
+  /** The geographic region to which a shipping rate applies. See [region](https://support.google.com/merchants/answer/6324484) for more information. */
+  region?: string | undefined;
   /** Maximum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. Needs to be provided together with maxHandlingTime. Cannot be set if carrierTransitTime is present. */
   fixedMaxTransitTime?: string | undefined;
-  /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. fixedMinTransitTime can only be set if fixedMaxTransitTime is set. Cannot be set if carrierTransitTime is present. */
-  fixedMinTransitTime?: string | undefined;
-  /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be set if maxHandlingTime is also set. */
-  minHandlingTime?: string | undefined;
-  /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and fixedMaxTransitTime or carrierTransitTime are required if providing shipping speeds. */
-  maxHandlingTime?: string | undefined;
+  /** A flat adjustment on the carrier price. Can be either positive or negative. Cannot be zero. Requires `carrier_price` to be present. Cannot be set together with flatPrice and carrierPricePercentageAdjustment. */
+  carrierPriceFlatAdjustment?: Price | undefined;
+  /** The postal code range that the shipping rate applies to, represented by a postal code (eg. `94043`), a postal code prefix followed by a * wildcard (eg. `94*`), a range between two postal codes (eg. `94043-98033`) or two postal code prefixes of equal length (eg. `94*-98*`). */
+  postalCode?: string | undefined;
   /** The source location postal code from which this offer ships. Represented only by a full-length postal code. */
   originPostalCode?: string | undefined;
   /** Fixed shipping price, represented as a number with currency. Cannot be set together with carrierPrice or its adjustments (carrierPriceFlatAdjustment, carrierPricePercentageAdjustment). */
   flatPrice?: Price | undefined;
-  /** A flat adjustment on the carrier price. Can be either positive or negative. Cannot be zero. Requires `carrier_price` to be present. Cannot be set together with flatPrice and carrierPricePercentageAdjustment. */
-  carrierPriceFlatAdjustment?: Price | undefined;
-  /** The geographic region to which a shipping rate applies. See [region](https://support.google.com/merchants/answer/6324484) for more information. */
-  region?: string | undefined;
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
+  country?: string | undefined;
+  /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and fixedMaxTransitTime or carrierTransitTime are required if providing shipping speeds. */
+  maxHandlingTime?: string | undefined;
+  /** Selected carrier to calculate the shipping speed from. Select a carrier from the [available carriers list](https://support.google.com/merchants/answer/15449142#Supported), for example `AUSTRALIA_POST_REGULAR`. Speed will be calculated by this selected carrier, the location expressed in originPostalCode, along with the user location to determine the accurate delivery speed. Carrier is represented by a carrier service name or a carrier service ID. Cannot be set together with fixedMaxTransitTime or fixedMinTransitTime. */
+  carrierTransitTime?: CarrierShippingCarrierTransitTimeEnum | (string & {}) | undefined;
+  /** Selected carrier to calculate the shipping price from. Select a carrier from the [available carriers list](https://support.google.com/merchants/answer/15449142#Supported), for example `AUSTRALIA_POST_REGULAR`. Price will be calculated by this selected carrier, the location expressed in originPostalCode, along with the user location to determine the accurate shipping price. Carrier is represented by a carrier service name or a carrier service ID. Cannot be set together with flatPrice. */
+  carrierPrice?: CarrierShippingCarrierPriceEnum | (string & {}) | undefined;
+  /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be set if maxHandlingTime is also set. */
+  minHandlingTime?: string | undefined;
+  /** A percentual adjustment on the carrier price. Can be either positive or negative. Cannot be zero. Requires `carrier_price` to be present. Cannot be set together with flatPrice and carrierPriceFlatAdjustment. */
+  carrierPricePercentageAdjustment?: number | undefined;
+  /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. fixedMinTransitTime can only be set if fixedMaxTransitTime is set. Cannot be set if carrierTransitTime is present. */
+  fixedMinTransitTime?: string | undefined;
 }
 export type CarrierShippingList = Array<CarrierShipping>;
-/** The dimension of the product. */
-export interface ProductDimension {
-  /** Required. The dimension units. Acceptable values are: * "`in`" * "`cm`" */
-  unit?: string | undefined;
-  /** Required. The dimension value represented as a number. The value can have a maximum precision of four decimal places. */
-  value?: number | undefined;
+export type SubscriptionCostPeriodEnum =
+  | "SUBSCRIPTION_PERIOD_UNSPECIFIED"
+  | "MONTH"
+  | "YEAR"
+  | "WEEK";
+/** The SubscriptionCost of the product. */
+export interface SubscriptionCost {
+  /** The type of subscription period. Supported values are: * "`month`" * "`year`" * "`week`" */
+  period?: SubscriptionCostPeriodEnum | (string & {}) | undefined;
+  /** The amount the buyer has to pay per subscription period. */
+  amount?: Price | undefined;
+  /** The number of subscription periods the buyer has to pay. */
+  periodLength?: string | undefined;
 }
-/** Configuration for offer or offer-country level shipping handling cutoff time. */
-export interface HandlingCutoffTime {
-  /** The handling cutoff time until which an order has to be placed to be processed in the same day. This is a string in format of HHMM (e.g. `1530`) for 3:30 PM. If not configured, the cutoff time will be defaulted to 8AM PST. */
-  cutoffTime?: string | undefined;
-  /** [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example 'Europe/Zurich'. If not set, the shipping destination timezone will be used. */
-  cutoffTimezone?: string | undefined;
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which the handling cutoff time applies. */
-  country?: string | undefined;
-  /** This field only applies to same-day delivery. If true, prevents next-day delivery from being shown for this offer after the cutoff time. This field only applies to same-day delivery offers, for merchants who want to explicitly disable it. */
-  disableDeliveryAfterCutoff?: boolean | undefined;
-}
-export type HandlingCutoffTimeList = Array<HandlingCutoffTime>;
-/** The ShippingDimension of the product. */
-export interface ShippingDimension {
-  /** The dimension of the product used to calculate the shipping cost of the item. */
-  value?: number | undefined;
-  /** The unit of value. */
-  unit?: string | undefined;
-}
+export type ProductAttributesPauseEnum = "PAUSE_UNSPECIFIED" | "ADS" | "ALL";
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
   /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
@@ -520,390 +787,20 @@ export interface Interval {
 export interface LoyaltyProgram {
   /** A date range during which the item is eligible for member price. If not specified, the member price is always applicable. The date range is represented by a pair of ISO 8601 dates separated by a space, comma, or slash. */
   memberPriceEffectiveDate?: Interval | undefined;
-  /** The amount of loyalty points earned on a purchase. */
-  loyaltyPoints?: string | undefined;
   /** The label of the shipping benefit. If the field has value, this offer has loyalty shipping benefit. If the field value isn't provided, the item is not eligible for loyalty shipping for the given loyalty tier. */
   shippingLabel?: string | undefined;
-  /** The label of the tier within the loyalty program. Must match one of the labels within the program. */
-  tierLabel?: string | undefined;
-  /** The price for members of the given tier, that is, the instant discount price. Must be smaller or equal to the regular price. */
-  price?: Price | undefined;
+  /** The amount of loyalty points earned on a purchase. */
+  loyaltyPoints?: string | undefined;
   /** The cashback that can be used for future purchases. */
   cashbackForFutureUse?: Price | undefined;
   /** The label of the loyalty program. This is an internal label that uniquely identifies the relationship between a business entity and a loyalty program entity. The label must be provided so that the system can associate the assets below (for example, price and points) with a business. The corresponding program must be linked to the Merchant Center account. */
   programLabel?: string | undefined;
+  /** The price for members of the given tier, that is, the instant discount price. Must be smaller or equal to the regular price. */
+  price?: Price | undefined;
+  /** The label of the tier within the loyalty program. Must match one of the labels within the program. */
+  tierLabel?: string | undefined;
 }
 export type LoyaltyProgramList = Array<LoyaltyProgram>;
-/** The question and answer for the product. */
-export interface QuestionAndAnswer {
-  /** Required. The question text. */
-  question?: string | undefined;
-  /** Required. The answer text. */
-  answer?: string | undefined;
-}
-export type QuestionAndAnswerList = Array<QuestionAndAnswer>;
-export type ProductAttributesUtilitiesIncludedItemEnum =
-  | "UTILITIES_INCLUDED_UNSPECIFIED"
-  | "ELECTRICITY"
-  | "GAS"
-  | "INTERNET"
-  | "TRASH"
-  | "WATER";
-export type ProductAttributesUtilitiesIncludedItemEnumList = Array<
-  ProductAttributesUtilitiesIncludedItemEnum | (string & {})
->;
-/** The UnitPricingBaseMeasure of the product. */
-export interface UnitPricingBaseMeasure {
-  /** The unit of the denominator. */
-  unit?: string | undefined;
-  /** The denominator of the unit price. */
-  value?: string | undefined;
-}
-export type ProductAttributesEngineEnum =
-  | "ENGINE_TYPE_UNSPECIFIED"
-  | "GASOLINE"
-  | "DIESEL"
-  | "ELECTRIC"
-  | "HYBRID"
-  | "PLUG_IN_HYBRID"
-  | "NATURAL_GAS"
-  | "LPG"
-  | "METHANE"
-  | "OTHER";
-export type ProductAttributesAvailabilityEnum =
-  | "AVAILABILITY_UNSPECIFIED"
-  | "IN_STOCK"
-  | "OUT_OF_STOCK"
-  | "PREORDER"
-  | "LIMITED_AVAILABILITY"
-  | "BACKORDER";
-export type ProductAttributesAmenityFeatureItemEnum =
-  | "AMENITY_FEATURE_UNSPECIFIED"
-  | "BALCONY"
-  | "BASEMENT"
-  | "BASKETBALL_COURT"
-  | "BIKE_STORAGE"
-  | "CENTRAL_AC"
-  | "DISHWASHER"
-  | "DOG_PARK"
-  | "ELEVATOR"
-  | "EV_CHARGING"
-  | "FENCED_LOT"
-  | "FIREPLACE"
-  | "FITNESS_CENTER"
-  | "FORCED_AIR_HEATING"
-  | "FULLY_FURNISHED"
-  | "GARAGE"
-  | "GATED_COMMUNITY"
-  | "HARDWOOD_FLOORS"
-  | "HIGH_SPEED_INTERNET"
-  | "INTERCOM"
-  | "IN_UNIT_WASHER_DRYER"
-  | "KITCHEN"
-  | "LARGE_CLOSETS"
-  | "MULTISPORT_COURT"
-  | "ONSITE_LAUNDRY"
-  | "OUTDOOR_LOUNGE"
-  | "PARKING"
-  | "PATIO"
-  | "PICKLEBALL_COURT"
-  | "POOL"
-  | "REFRIGERATOR"
-  | "SOCCER_FIELD"
-  | "TENNIS_COURT"
-  | "WALK_IN_CLOSETS"
-  | "WHEELCHAIR_ACCESS";
-export type ProductAttributesAmenityFeatureItemEnumList = Array<
-  ProductAttributesAmenityFeatureItemEnum | (string & {})
->;
-/** The ShippingWeight of the product. */
-export interface ShippingWeight {
-  /** The weight of the product used to calculate the shipping cost of the item. */
-  value?: number | undefined;
-  /** The unit of value. */
-  unit?: string | undefined;
-}
-/** The product details. */
-export interface ProductDetail {
-  /** The name of the product detail. */
-  attributeName?: string | undefined;
-  /** The value of the product detail. */
-  attributeValue?: string | undefined;
-  /** The section header used to group a set of product details. */
-  sectionName?: string | undefined;
-}
-export type ProductDetailList = Array<ProductDetail>;
-export type ProductAttributesPropertyTypeEnum =
-  | "PROPERTY_TYPE_UNSPECIFIED"
-  | "APARTMENT"
-  | "CONDO"
-  | "LOFT"
-  | "MULTI_FAMILY_HOME"
-  | "PENTHOUSE"
-  | "ROOM"
-  | "SINGLE_FAMILY_HOME"
-  | "STUDIO"
-  | "TOWNHOUSE";
-/** The display address of the property. */
-export interface DisplayAddress {
-  /** The street name. */
-  streetName?: string | undefined;
-  /** The city such as Seattle, New York, etc. */
-  city?: string | undefined;
-  /** The street number. */
-  streetNumber?: string | undefined;
-  /** The postal code, such as 94043. */
-  postalCode?: string | undefined;
-  /** The region(state), such as WA, OH, etc. */
-  region?: string | undefined;
-}
-export type ProductInstallmentCreditTypeEnum = "CREDIT_TYPE_UNSPECIFIED" | "FINANCE" | "LEASE";
-/** A message that represents installment. */
-export interface ProductInstallment {
-  /** Optional. Annual percentage rate for `credit_type` finance */
-  annualPercentageRate?: number | undefined;
-  /** Type of installment payments. */
-  creditType?: ProductInstallmentCreditTypeEnum | (string & {}) | undefined;
-  /** Optional. The mileage allowance for the lease of the vehicle. Only applicable to vehicle products. */
-  mileageAllowance?: Mileage | undefined;
-  /** The number of installments the buyer has to pay. */
-  months?: string | undefined;
-  /** Optional. Total amount the buyer has to pay, including interest. */
-  totalAmount?: Price | undefined;
-  /** The up-front down payment amount the buyer has to pay. */
-  downpayment?: Price | undefined;
-  /** The amount the buyer has to pay per month. */
-  amount?: Price | undefined;
-}
-export type ProductAttributesEmissionsStandardEnum =
-  | "EMISSIONS_STANDARD_UNSPECIFIED"
-  | "ZERO_EMISSIONS"
-  | "EURO1"
-  | "EURO2"
-  | "EURO3"
-  | "EURO4"
-  | "EURO5"
-  | "EURO5B"
-  | "EURO6"
-  | "EURO6C"
-  | "EURO6D"
-  | "EURO6D_TEMP"
-  | "EURO6E";
-export type ProductAttributesPickupSlaEnum =
-  | "PICKUP_SLA_UNSPECIFIED"
-  | "SAME_DAY"
-  | "NEXT_DAY"
-  | "TWO_DAY"
-  | "THREE_DAY"
-  | "FOUR_DAY"
-  | "FIVE_DAY"
-  | "SIX_DAY"
-  | "MULTI_WEEK";
-export type FuelConsumptionUnitEnum = "UNIT_UNSPECIFIED" | "LPER100KM" | "KGPER100KM";
-/** The fuel consumption of the vehicle. */
-export interface FuelConsumption {
-  /** The unit of the fuel consumption. */
-  unit?: FuelConsumptionUnitEnum | (string & {}) | undefined;
-  /** The fuel consumption value. */
-  value?: number | undefined;
-}
-export type ProductCertificationCertificationNameEnum =
-  | "CERTIFICATION_NAME_UNSPECIFIED"
-  | "ENERGY_STAR"
-  | "ENERGY_STAR_MOST_EFFICIENT"
-  | "EPREL"
-  | "EU_ECOLABEL"
-  | "VEHICLE_ENERGY_EFFICIENCY"
-  | "VEHICLE_ENERGY_EFFICIENCY_DISCHARGED_BATTERY"
-  | "GB_ENERGY_INFO";
-export type ProductCertificationCertificationAuthorityEnum =
-  | "CERTIFICATION_AUTHORITY_UNSPECIFIED"
-  | "ADEME"
-  | "BMWK"
-  | "EPA"
-  | "EC"
-  | "DESNZ";
-/** Product [certification](https://support.google.com/merchants/answer/13528839), initially introduced for EU energy efficiency labeling compliance using the EU EPREL database. */
-export interface ProductCertification {
-  /** Optional. URL to the certification document (eg. `https://www.example.com/document`), for example, the product data sheet or fiche required by UK's DESNZ or EU's EPREL. Maximum length is 2000 characters. For more information, see [Certification](https://support.google.com/merchants/answer/13528839). */
-  certificationDocumentLink?: string | undefined;
-  /** Optional. URL to the certification label (eg. `https://www.example.com/label`), for example, the energy efficiency label required by UK's DESNZ or EU's EPREL. Maximum length is 2000 characters. For more information, see [Certification](https://support.google.com/merchants/answer/13528839). */
-  certificationLabelLink?: string | undefined;
-  /** The certification value (also known as class, level or grade), for example "A+", "C", "gold". Maximum length is 2000 characters. */
-  certificationValue?: string | undefined;
-  /** The name of the certification. */
-  certificationName?: ProductCertificationCertificationNameEnum | (string & {}) | undefined;
-  /** The certification authority. */
-  certificationAuthority?:
-    | ProductCertificationCertificationAuthorityEnum
-    | (string & {})
-    | undefined;
-  /** The certification code. Maximum length is 2000 characters. */
-  certificationCode?: string | undefined;
-}
-export type ProductCertificationList = Array<ProductCertification>;
-export type ReturnsShippingFeeTypeEnum =
-  | "RETURN_SHIPPING_FEE_TYPE_UNSPECIFIED"
-  | "CUSTOMER_RESPONSIBILITY"
-  | "DEDUCTED_FROM_REFUND";
-export type ReturnsOutcomesItemEnum =
-  | "RETURN_OUTCOME_UNSPECIFIED"
-  | "REFUND"
-  | "EXCHANGE"
-  | "STORE_CREDIT";
-export type ReturnsOutcomesItemEnumList = Array<ReturnsOutcomesItemEnum | (string & {})>;
-export type ReturnsMethodsItemEnum =
-  | "RETURN_METHOD_UNSPECIFIED"
-  | "BY_MAIL"
-  | "IN_STORE"
-  | "AT_A_KIOSK"
-  | "DROP_OFF_LOCATION";
-export type ReturnsMethodsItemEnumList = Array<ReturnsMethodsItemEnum | (string & {})>;
-export type ReturnsWindowTypeEnum =
-  | "RETURN_WINDOW_TYPE_UNSPECIFIED"
-  | "FINITE_RETURN_WINDOW"
-  | "NO_RETURNS"
-  | "LIFETIME";
-export type ReturnsItemConditionsItemEnum =
-  | "ITEM_CONDITION_UNSPECIFIED"
-  | "NEW"
-  | "LIKE_NEW"
-  | "USED"
-  | "DEFECTIVE_ONLY";
-export type ReturnsItemConditionsItemEnumList = Array<
-  ReturnsItemConditionsItemEnum | (string & {})
->;
-/** The returns of the product. */
-export interface Returns {
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the countries to which an item can be returned. */
-  countries?: StringList | undefined;
-  /** The duration of the return window in days. */
-  windowDays?: string | undefined;
-  /** The URL of the return policy. */
-  policyUrl?: string | undefined;
-  /** A flat restocking fee penalty. */
-  restockingFee?: Price | undefined;
-  /** The type of return shipping fee. */
-  shippingFeeType?: ReturnsShippingFeeTypeEnum | (string & {}) | undefined;
-  /** The financial outcomes available for a return. */
-  outcomes?: ReturnsOutcomesItemEnumList | undefined;
-  /** The physical methods by which the item can be returned. */
-  methods?: ReturnsMethodsItemEnumList | undefined;
-  /** A percentage restocking fee penalty. */
-  restockingPercentageFee?: number | undefined;
-  /** Special return window behavior. */
-  windowType?: ReturnsWindowTypeEnum | (string & {}) | undefined;
-  /** The fixed cost out-of-pocket for a customer to return an item. */
-  shippingFee?: Price | undefined;
-  /** The condition the item must be in to be accepted. */
-  itemConditions?: ReturnsItemConditionsItemEnumList | undefined;
-}
-export type ReturnsList = Array<Returns>;
-/** Conditions to be met for a product to have free shipping. */
-export interface FreeShippingThreshold {
-  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
-  country?: string | undefined;
-  /** The minimum product price for the shipping cost to become free. Represented as a number. */
-  priceThreshold?: Price | undefined;
-}
-export type FreeShippingThresholdList = Array<FreeShippingThreshold>;
-export type ProductAttributesMaxEnergyEfficiencyClassEnum =
-  | "ENERGY_EFFICIENCY_CLASS_UNSPECIFIED"
-  | "APPP"
-  | "APP"
-  | "AP"
-  | "A"
-  | "B"
-  | "C"
-  | "D"
-  | "E"
-  | "F"
-  | "G";
-export type ProductSustainabilityIncentiveTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "EV_TAX_CREDIT"
-  | "EV_PRICE_DISCOUNT";
-/** Information regarding sustainability-related incentive programs such as rebates or tax relief. */
-export interface ProductSustainabilityIncentive {
-  /** The fixed amount of the incentive. */
-  amount?: Price | undefined;
-  /** Sustainability incentive program. */
-  type?: ProductSustainabilityIncentiveTypeEnum | (string & {}) | undefined;
-  /** The percentage of the sale price that the incentive is applied to. */
-  percentage?: number | undefined;
-}
-export type ProductSustainabilityIncentiveList = Array<ProductSustainabilityIncentive>;
-export type UnitAreaUnitEnum = "UNIT_UNSPECIFIED" | "SQM" | "SQFT";
-/** The unit area of the property. */
-export interface UnitArea {
-  /** The area value. */
-  value?: number | undefined;
-  /** The unit of area. */
-  unit?: UnitAreaUnitEnum | (string & {}) | undefined;
-}
-export type PetPolicyPetTypesItemEnum =
-  | "PET_TYPE_UNSPECIFIED"
-  | "CATS"
-  | "LARGE_DOGS"
-  | "SMALL_DOGS";
-export type PetPolicyPetTypesItemEnumList = Array<PetPolicyPetTypesItemEnum | (string & {})>;
-/** The pet policy of the property. */
-export interface PetPolicy {
-  /** The pet types allowed. */
-  petTypes?: PetPolicyPetTypesItemEnumList | undefined;
-  /** Whether pets are allowed. */
-  petsAllowed?: boolean | undefined;
-}
-/** The pickup cost of the item. */
-export interface PickupCost {
-  /** Optional. The price threshold above which pickup is free of charge. */
-  freeThreshold?: Price | undefined;
-  /** Required. The flat rate pickup cost of the item. */
-  flatRate?: Price | undefined;
-}
-export type StructuredTitleDigitalSourceTypeEnum =
-  | "DIGITAL_SOURCE_TYPE_UNSPECIFIED"
-  | "TRAINED_ALGORITHMIC_MEDIA"
-  | "DEFAULT";
-/** Structured title, for algorithmically (AI)-generated titles. */
-export interface StructuredTitle {
-  /** The digital source type. Following [IPTC](https://cv.iptc.org/newscodes/digitalsourcetype). */
-  digitalSourceType?: StructuredTitleDigitalSourceTypeEnum | (string & {}) | undefined;
-  /** The title text Maximum length is 150 characters */
-  content?: string | undefined;
-}
-export type ProductMinimumOrderValueSurfaceEnum =
-  | "SURFACE_UNSPECIFIED"
-  | "ONLINE"
-  | "LOCAL"
-  | "ONLINE_LOCAL";
-/** [Minimum order value](https://support.google.com/merchants/answer/16989009) in the cart before the checkout is permitted. */
-export interface ProductMinimumOrderValue {
-  /** Required. The minimum cart or basket value before the checkout is permitted. */
-  price?: Price | undefined;
-  /** Required. The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
-  country?: string | undefined;
-  /** The surface to which the minimum order value applies. Defaults to `ONLINE_LOCAL` if not configured. */
-  surface?: ProductMinimumOrderValueSurfaceEnum | (string & {}) | undefined;
-  /** A free-form description of the service class or delivery speed. This should match the service value set for the Shipping attribute. See service. */
-  service?: string | undefined;
-}
-export type ProductMinimumOrderValueList = Array<ProductMinimumOrderValue>;
-/** Additional product variants for the product. */
-export interface VariantOption {
-  /** Required. The name of the variant. For example, "Color", "Memory", "Size", "Length" */
-  name?: string | undefined;
-  /** Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm" */
-  value?: string | undefined;
-}
-export type VariantOptionList = Array<VariantOption>;
-/** The weight of the product. */
-export interface ProductWeight {
-  /** Required. The weight represented as a number. The weight can have a maximum precision of four decimal places. */
-  value?: number | undefined;
-  /** Required. The weight unit. Acceptable values are: * "`g`" * "`kg`" * "`oz`" * "`lb`" */
-  unit?: string | undefined;
-}
 export type ProductAttributesIncludedDestinationsItemEnum =
   | "DESTINATION_ENUM_UNSPECIFIED"
   | "SHOPPING_ADS"
@@ -922,478 +819,581 @@ export type ProductAttributesIncludedDestinationsItemEnum =
 export type ProductAttributesIncludedDestinationsItemEnumList = Array<
   ProductAttributesIncludedDestinationsItemEnum | (string & {})
 >;
-export type EnergyConsumptionUnitEnum = "UNIT_UNSPECIFIED" | "KWHPER100KM";
-/** The energy consumption of the vehicle. */
-export interface EnergyConsumption {
-  /** The energy consumption value. */
-  value?: number | undefined;
-  /** The unit of the energy consumption. */
-  unit?: EnergyConsumptionUnitEnum | (string & {}) | undefined;
-}
-export type SubscriptionCostPeriodEnum =
-  | "SUBSCRIPTION_PERIOD_UNSPECIFIED"
-  | "MONTH"
-  | "YEAR"
-  | "WEEK";
-/** The SubscriptionCost of the product. */
-export interface SubscriptionCost {
-  /** The amount the buyer has to pay per subscription period. */
+export type ProductAttributesEnergyEfficiencyClassEnum =
+  | "ENERGY_EFFICIENCY_CLASS_UNSPECIFIED"
+  | "APPP"
+  | "APP"
+  | "AP"
+  | "A"
+  | "B"
+  | "C"
+  | "D"
+  | "E"
+  | "F"
+  | "G";
+export type ProductFeeTypeEnum =
+  | "FEE_TYPE_UNSPECIFIED"
+  | "ADMIN_FEE"
+  | "APPLICATION_FEE"
+  | "SECURITY_DEPOSIT";
+/** The product fee attribute containing type and amount. */
+export interface ProductFee {
+  /** The type of product fee. */
+  type?: ProductFeeTypeEnum | (string & {}) | undefined;
+  /** The amount of product fee. */
   amount?: Price | undefined;
-  /** The number of subscription periods the buyer has to pay. */
-  periodLength?: string | undefined;
-  /** The type of subscription period. Supported values are: * "`month`" * "`year`" * "`week`" */
-  period?: SubscriptionCostPeriodEnum | (string & {}) | undefined;
 }
-export type ProductAttributesAgeGroupEnum =
-  | "AGE_GROUP_UNSPECIFIED"
-  | "ADULT"
-  | "KIDS"
-  | "TODDLER"
-  | "INFANT"
-  | "NEWBORN";
-export type ProductAttributesConditionEnum =
-  | "CONDITION_UNSPECIFIED"
-  | "NEW"
-  | "USED"
-  | "REFURBISHED";
-export type ProductAttributesSizeTypesItemEnum =
-  | "SIZE_TYPE_UNSPECIFIED"
-  | "REGULAR"
-  | "PETITE"
-  | "MATERNITY"
-  | "BIG"
-  | "TALL"
-  | "PLUS";
-export type ProductAttributesSizeTypesItemEnumList = Array<
-  ProductAttributesSizeTypesItemEnum | (string & {})
->;
-export type ProductAttributesSpecialtyHousingTypeEnum =
-  | "SPECIALTY_HOUSING_TYPE_UNSPECIFIED"
-  | "CORPORATE"
-  | "LOW_INCOME"
-  | "MILITARY"
-  | "SENIOR"
-  | "SHORT_TERM"
-  | "STUDENT";
+export type ProductFeeList = Array<ProductFee>;
+export type ProductAttributesEmissionsStandardEnum =
+  | "EMISSIONS_STANDARD_UNSPECIFIED"
+  | "ZERO_EMISSIONS"
+  | "EURO1"
+  | "EURO2"
+  | "EURO3"
+  | "EURO4"
+  | "EURO5"
+  | "EURO5B"
+  | "EURO6"
+  | "EURO6C"
+  | "EURO6D"
+  | "EURO6D_TEMP"
+  | "EURO6E";
+export type StructuredDescriptionDigitalSourceTypeEnum =
+  | "DIGITAL_SOURCE_TYPE_UNSPECIFIED"
+  | "TRAINED_ALGORITHMIC_MEDIA"
+  | "DEFAULT";
+/** Structured description, for algorithmically (AI)-generated descriptions. */
+export interface StructuredDescription {
+  /** The digital source type. Following [IPTC](https://cv.iptc.org/newscodes/digitalsourcetype). */
+  digitalSourceType?: StructuredDescriptionDigitalSourceTypeEnum | (string & {}) | undefined;
+  /** The description text Maximum length is 5000 characters */
+  content?: string | undefined;
+}
+/** The business days during which orders are on their path to fulfillment. If not provided, Monday to Friday business days will be assumed. */
+export interface ShippingBusinessDaysConfig {
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
+  country?: string | undefined;
+  /** Effective days of the week considered for the delivery time calculation. May not be empty. The more business days included the faster the delivery. Can be set through individual days (e.g. `MTWRF`), or day ranges (e.g. `Mon-Fri`). For more information about accepted formats, see [Shipping handling business days](https://support.google.com/merchants/answer/16072859). */
+  businessDays?: string | undefined;
+}
+export type ShippingBusinessDaysConfigList = Array<ShippingBusinessDaysConfig>;
+export type ProductAttributesSizeSystemEnum =
+  | "SIZE_SYSTEM_UNSPECIFIED"
+  | "AU"
+  | "BR"
+  | "CN"
+  | "DE"
+  | "EU"
+  | "FR"
+  | "IT"
+  | "JP"
+  | "MEX"
+  | "UK"
+  | "US";
+/** Additional product variants for the product. */
+export interface VariantOption {
+  /** Required. The name of the variant. For example, "Color", "Memory", "Size", "Length" */
+  name?: string | undefined;
+  /** Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm" */
+  value?: string | undefined;
+}
+export type VariantOptionList = Array<VariantOption>;
+/** The display address of the property. */
+export interface DisplayAddress {
+  /** The street name. */
+  streetName?: string | undefined;
+  /** The city such as Seattle, New York, etc. */
+  city?: string | undefined;
+  /** The postal code, such as 94043. */
+  postalCode?: string | undefined;
+  /** The street number. */
+  streetNumber?: string | undefined;
+  /** The region(state), such as WA, OH, etc. */
+  region?: string | undefined;
+}
+export type UnitAreaUnitEnum = "UNIT_UNSPECIFIED" | "SQM" | "SQFT";
+/** The unit area of the property. */
+export interface UnitArea {
+  /** The unit of area. */
+  unit?: UnitAreaUnitEnum | (string & {}) | undefined;
+  /** The area value. */
+  value?: number | undefined;
+}
 export type WarrantyDurationUnitEnum = "WARRANTY_DURATION_UNIT_UNSPECIFIED" | "MONTH" | "YEAR";
 /** The warranty of the product. */
 export interface Warranty {
-  /** The warranty duration in units. Default is in months, can be overridden by the `duration_unit` field. */
-  duration?: string | undefined;
   /** The unit for the warranty duration. Assumed to be `MONTH` if equal to `WARRANTY_DURATION_UNIT_UNSPECIFIED`. */
   durationUnit?: WarrantyDurationUnitEnum | (string & {}) | undefined;
   /** The warranty mileage (only applies to vehicles). */
   mileage?: Mileage | undefined;
+  /** The warranty duration in units. Default is in months, can be overridden by the `duration_unit` field. */
+  duration?: string | undefined;
 }
+/** The ShippingWeight of the product. */
+export interface ShippingWeight {
+  /** The weight of the product used to calculate the shipping cost of the item. */
+  value?: number | undefined;
+  /** The unit of value. */
+  unit?: string | undefined;
+}
+export type ProductAttributesUtilitiesIncludedItemEnum =
+  | "UTILITIES_INCLUDED_UNSPECIFIED"
+  | "ELECTRICITY"
+  | "GAS"
+  | "INTERNET"
+  | "TRASH"
+  | "WATER";
+export type ProductAttributesUtilitiesIncludedItemEnumList = Array<
+  ProductAttributesUtilitiesIncludedItemEnum | (string & {})
+>;
+export type ProductSustainabilityIncentiveTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "EV_TAX_CREDIT"
+  | "EV_PRICE_DISCOUNT";
+/** Information regarding sustainability-related incentive programs such as rebates or tax relief. */
+export interface ProductSustainabilityIncentive {
+  /** The percentage of the sale price that the incentive is applied to. */
+  percentage?: number | undefined;
+  /** The fixed amount of the incentive. */
+  amount?: Price | undefined;
+  /** Sustainability incentive program. */
+  type?: ProductSustainabilityIncentiveTypeEnum | (string & {}) | undefined;
+}
+export type ProductSustainabilityIncentiveList = Array<ProductSustainabilityIncentive>;
 export type Co2EmissionsUnitEnum = "UNIT_UNSPECIFIED" | "GPERKM";
 /** The co2 emission of the vehicle. */
 export interface Co2Emissions {
-  /** The co2 emission value. */
-  value?: string | undefined;
   /** The unit of the co2 emission. */
   unit?: Co2EmissionsUnitEnum | (string & {}) | undefined;
+  /** The co2 emission value. */
+  value?: string | undefined;
 }
-/** The UnitPricingMeasure of the product. */
-export interface UnitPricingMeasure {
-  /** The unit of the measure. */
+/** A message that represents loyalty points. */
+export interface LoyaltyPoints {
+  /** The ratio of a point when converted to currency. Google assumes currency based on Merchant Center settings. If ratio is left out, it defaults to 1.0. */
+  ratio?: number | undefined;
+  /** Name of loyalty points program. It is recommended to limit the name to 12 full-width characters or 24 Roman characters. */
+  name?: string | undefined;
+  /** The retailer's loyalty points in absolute value. */
+  pointsValue?: string | undefined;
+}
+export type ProductAttributesBodyStyleEnum =
+  | "VEHICLE_BODY_STYLE_UNSPECIFIED"
+  | "ATV_SPORT"
+  | "ATV_TOURING"
+  | "ATV_UTILITY"
+  | "ATV_YOUTH"
+  | "CITY_CAR"
+  | "CLASS_A_MOTORHOME"
+  | "CLASS_B_MOTORHOME"
+  | "CLASS_C_MOTORHOME"
+  | "COMPACT_SUV"
+  | "CONVERTIBLE"
+  | "COUPE"
+  | "CROSSOVER"
+  | "FIFTH_WHEEL"
+  | "FULL_SIZE_VAN"
+  | "HATCHBACK"
+  | "LIMOUSINE"
+  | "MINIVAN"
+  | "NOTCHBACK"
+  | "POP_UP_CAMPER"
+  | "SEDAN"
+  | "SIDE_BY_SIDE"
+  | "STATION_WAGON"
+  | "SUV"
+  | "TRAVEL_TRAILER"
+  | "TRUCK"
+  | "TRUCK_CAMPER"
+  | "UTE"
+  | "UTV_RECREATIONAL_UTILITY"
+  | "UTV_SPORT"
+  | "UTV_UTILITY"
+  | "UTV_YOUTH";
+/** The UnitPricingBaseMeasure of the product. */
+export interface UnitPricingBaseMeasure {
+  /** The unit of the denominator. */
   unit?: string | undefined;
-  /** The measure of an item. */
-  value?: number | undefined;
+  /** The denominator of the unit price. */
+  value?: string | undefined;
 }
+/** The weight of the product. */
+export interface ProductWeight {
+  /** Required. The weight represented as a number. The weight can have a maximum precision of four decimal places. */
+  value?: number | undefined;
+  /** Required. The weight unit. Acceptable values are: * "`g`" * "`kg`" * "`oz`" * "`lb`" */
+  unit?: string | undefined;
+}
+export type ReturnsShippingFeeTypeEnum =
+  | "RETURN_SHIPPING_FEE_TYPE_UNSPECIFIED"
+  | "CUSTOMER_RESPONSIBILITY"
+  | "DEDUCTED_FROM_REFUND";
+export type ReturnsOutcomesItemEnum =
+  | "RETURN_OUTCOME_UNSPECIFIED"
+  | "REFUND"
+  | "EXCHANGE"
+  | "STORE_CREDIT";
+export type ReturnsOutcomesItemEnumList = Array<ReturnsOutcomesItemEnum | (string & {})>;
+export type ReturnsItemConditionsItemEnum =
+  | "ITEM_CONDITION_UNSPECIFIED"
+  | "NEW"
+  | "LIKE_NEW"
+  | "USED"
+  | "DEFECTIVE_ONLY";
+export type ReturnsItemConditionsItemEnumList = Array<
+  ReturnsItemConditionsItemEnum | (string & {})
+>;
+export type ReturnsWindowTypeEnum =
+  | "RETURN_WINDOW_TYPE_UNSPECIFIED"
+  | "FINITE_RETURN_WINDOW"
+  | "NO_RETURNS"
+  | "LIFETIME";
+export type ReturnsMethodsItemEnum =
+  | "RETURN_METHOD_UNSPECIFIED"
+  | "BY_MAIL"
+  | "IN_STORE"
+  | "AT_A_KIOSK"
+  | "DROP_OFF_LOCATION";
+export type ReturnsMethodsItemEnumList = Array<ReturnsMethodsItemEnum | (string & {})>;
+/** The returns of the product. */
+export interface Returns {
+  /** The type of return shipping fee. */
+  shippingFeeType?: ReturnsShippingFeeTypeEnum | (string & {}) | undefined;
+  /** The financial outcomes available for a return. */
+  outcomes?: ReturnsOutcomesItemEnumList | undefined;
+  /** The URL of the return policy. */
+  policyUrl?: string | undefined;
+  /** A flat restocking fee penalty. */
+  restockingFee?: Price | undefined;
+  /** The condition the item must be in to be accepted. */
+  itemConditions?: ReturnsItemConditionsItemEnumList | undefined;
+  /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the countries to which an item can be returned. */
+  countries?: StringList | undefined;
+  /** Special return window behavior. */
+  windowType?: ReturnsWindowTypeEnum | (string & {}) | undefined;
+  /** The physical methods by which the item can be returned. */
+  methods?: ReturnsMethodsItemEnumList | undefined;
+  /** The duration of the return window in days. */
+  windowDays?: string | undefined;
+  /** A percentage restocking fee penalty. */
+  restockingPercentageFee?: number | undefined;
+  /** The fixed cost out-of-pocket for a customer to return an item. */
+  shippingFee?: Price | undefined;
+}
+export type ReturnsList = Array<Returns>;
+/** The question and answer for the product. */
+export interface QuestionAndAnswer {
+  /** Required. The answer text. */
+  answer?: string | undefined;
+  /** Required. The question text. */
+  question?: string | undefined;
+}
+export type QuestionAndAnswerList = Array<QuestionAndAnswer>;
+export type ProductAttributesAvailabilityEnum =
+  | "AVAILABILITY_UNSPECIFIED"
+  | "IN_STOCK"
+  | "OUT_OF_STOCK"
+  | "PREORDER"
+  | "LIMITED_AVAILABILITY"
+  | "BACKORDER";
 /** Product attributes. */
 export interface ProductAttributes {
-  /** Loyalty points that users receive after purchasing the item. Japan only. */
-  loyaltyPoints?: LoyaltyPoints | undefined;
-  /** [Link template](https://support.google.com/merchants/answer/13870216) for business hosted local storefront optimized for mobile devices. */
-  mobileLinkTemplate?: string | undefined;
-  /** The [electric range](https://support.google.com/google-ads/answer/15162232) of the vehicle in miles/kms. */
-  electricRange?: Mileage | undefined;
-  /** The business days during which orders are in transit. If not provided, Monday to Friday business days will be assumed. */
-  shippingTransitBusinessDays?: ShippingBusinessDaysConfigList | undefined;
-  /** Optional. Specifies how other [products are related](https://support.google.com/merchants/answer/17085213) to this product. */
-  relatedProducts?: RelatedProductList | undefined;
-  /** Structured description, for algorithmically (AI)-generated descriptions. */
-  structuredDescription?: StructuredDescription | undefined;
-  /** System in which the size is specified. Recommended for apparel items. For more information, see [Size system](https://support.google.com/merchants/answer/6324502). */
-  sizeSystem?: ProductAttributesSizeSystemEnum | (string & {}) | undefined;
-  /** The [pickup](https://support.google.com/merchants/answer/14634021) option for the item. */
-  pickupMethod?: ProductAttributesPickupMethodEnum | (string & {}) | undefined;
-  /** The [body style](https://support.google.com/google-ads/answer/14157085) of the vehicle. */
-  bodyStyle?: ProductAttributesBodyStyleEnum | (string & {}) | undefined;
-  /** The [energy efficiency class](https://support.google.com/merchants/answer/7562785) as defined in EU directive 2010/30/EU. */
-  energyEfficiencyClass?: ProductAttributesEnergyEfficiencyClassEnum | (string & {}) | undefined;
-  /** URL for the mobile-optimized version of your item's landing page. */
-  mobileLink?: string | undefined;
-  /** Set this value to false when the item does not have unique product identifiers appropriate to its category, such as GTIN, MPN, and brand. Defaults to true, if not provided. */
-  identifierExists?: boolean | undefined;
-  /** Optional. A list of video URLs for the item. Use this attribute to provide more visuals for your product beyond your image attributes. See the [Help Center article](https://support.google.com/merchants/answer/15216925) for more information. */
-  videoLinks?: StringList | undefined;
-  /** [Brand](https://support.google.com/merchants/answer/6324351) of the item. For example, "Google". */
-  brand?: string | undefined;
-  /** Publication of this item will be temporarily [paused](https://support.google.com/merchants/answer/11909930). */
-  pause?: ProductAttributesPauseEnum | (string & {}) | undefined;
-  /** Optional. Represents the [title of the product group](https://support.google.com/merchants/answer/17085146) to which this variant product belongs. This can be used along with the [item group id](https://support.google.com/merchants/answer/6324507) attribute. It lets you perform better grouping of variant products, and helps identifying common product characteristics more efficiently. */
-  itemGroupTitle?: string | undefined;
-  /** Size of the item. Only one value is allowed. For variants with different sizes, insert a separate product for each size with the same `itemGroupId` value, see [Size](https://support.google.com/merchants/answer/6324492). */
-  size?: string | undefined;
-  /** The list of destinations to exclude for this target (corresponds to unchecked check boxes in Merchant Center). For more information, see [Excluded destination](https://support.google.com/merchants/answer/6324486). Note: We recommend setting destinations on datasources level for most use cases. Use this field within products to only setup exceptions. */
-  excludedDestinations?: ProductAttributesExcludedDestinationsItemEnumList | undefined;
-  /** The number of units available for a specific floor plan of the property. The value must be greater than 0. */
-  numberOfUnits?: string | undefined;
-  /** The [energy efficiency class](https://support.google.com/merchants/answer/7562785) as defined in EU directive 2010/30/EU. */
-  minEnergyEfficiencyClass?:
-    | ProductAttributesMinEnergyEfficiencyClassEnum
-    | (string & {})
-    | undefined;
-  /** The [price type](https://support.google.com/google-ads/answer/14592783) of the vehicle. */
-  vehiclePriceType?: ProductAttributesVehiclePriceTypeEnum | (string & {}) | undefined;
-  /** Shipping rules. */
-  shipping?: ShippingList | undefined;
-  /** Target [gender](https://support.google.com/merchants/answer/6324479) of the item. */
-  gender?: ProductAttributesGenderEnum | (string & {}) | undefined;
-  /** Extra fields to export to the Cloud Retail program. */
-  cloudExportAdditionalProperties?: CloudExportAdditionalPropertiesList | undefined;
-  /** The unique ID of a promotion. */
-  promotionIds?: StringList | undefined;
-  /** Additional URLs of lifestyle images of the item, used to explicitly identify images that showcase your item in a real-world context. See the [Help Center article](https://support.google.com/merchants/answer/9103186) for more information. */
-  lifestyleImageLinks?: StringList | undefined;
-  /** The lease term of the property. */
-  leaseTerm?: LeaseTerm | undefined;
-  /** The shipping label of the product, used to group products in account-level shipping rules. Max. 100 characters. For more information, see [Shipping label](https://support.google.com/merchants/answer/6324504). */
-  shippingLabel?: string | undefined;
-  /** The product fee for the property. */
-  productFee?: ProductFeeList | undefined;
-  /** Rules for carrier-based shipping. */
-  carrierShipping?: CarrierShippingList | undefined;
-  /** The [material](https://support.google.com/merchants/answer/6324410) of which the item is made. For example, "Leather" or "Cotton". */
-  material?: string | undefined;
-  /** List of country codes [(ISO 3166-1 alpha-2)](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) to exclude the offer from Shopping Ads destination. Countries from this list are removed from countries configured in data source settings. */
-  shoppingAdsExcludedCountries?: StringList | undefined;
-  /** The miscellaneous expenses like insurance and registration fees of the vehicle. See the [Vehicle expenses](https://support.google.com/google-ads/answer/15957154) for more information. */
-  vehicleExpenses?: Price | undefined;
-  /** The length of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productLength?: ProductDimension | undefined;
-  /** Cost of goods sold. Used for gross profit reporting. */
-  costOfGoodsSold?: Price | undefined;
-  /** The [Year](https://support.google.com/google-ads/answer/14152816) of the vehicle model. */
-  year?: string | undefined;
-  /** The business days during which orders can be handled. If not provided, Monday to Friday business days will be assumed. */
-  shippingHandlingBusinessDays?: ShippingBusinessDaysConfigList | undefined;
-  /** The handling cutoff times for shipping. */
-  handlingCutoffTimes?: HandlingCutoffTimeList | undefined;
-  /** The number of miles/kms on the vehicle. See the [Mileage](https://support.google.com/google-ads/answer/14156166) for more information. */
-  mileage?: Mileage | undefined;
-  /** URL for the canonical version of your item's landing page. */
-  canonicalLink?: string | undefined;
-  /** Height of the item for shipping. */
-  shippingHeight?: ShippingDimension | undefined;
-  /** A list of loyalty program information that is used to surface loyalty benefits (for example, better pricing, points, etc) to the user of this item. */
-  loyaltyPrograms?: LoyaltyProgramList | undefined;
-  /** Whether the vehicle is OEM [certified pre-owned](https://support.google.com/google-ads/answer/14156475). */
-  certifiedPreOwned?: boolean | undefined;
-  /** Optional. Contains user-, merchant-, and manufacturer-authored [questions and answers](https://support.google.com/merchants/answer/17085211) about the product. Max 30 question and answer pairs. Max 10000 characters total. Each question can have max 1000 characters. Each answer can have max 1000 characters. */
-  questionsAndAnswers?: QuestionAndAnswerList | undefined;
-  /** The utilities included for the property. */
-  utilitiesIncluded?: ProductAttributesUtilitiesIncludedItemEnumList | undefined;
-  /** The name of the property. */
-  propertyName?: string | undefined;
-  /** The MSRP (Manufacturer Suggested Retail Price) for the vehicle in its current configuration. See the [Vehicle MSRP](https://support.google.com/google-ads/answer/14154171) for more information. */
-  vehicleMsrp?: Price | undefined;
-  /** Description of the item. */
-  description?: string | undefined;
-  /** The preference of the denominator of the unit price. */
-  unitPricingBaseMeasure?: UnitPricingBaseMeasure | undefined;
-  /** Length of the item for shipping. */
-  shippingLength?: ShippingDimension | undefined;
-  /** The longitude of the property. The value must be between -180 (inclusive) and 180 (inclusive), up to 6 decimal places. */
-  longitude?: number | undefined;
-  /** The item's [pattern](https://support.google.com/merchants/answer/6324483). For example, polka dots. */
-  pattern?: string | undefined;
-  /** The [engine](https://support.google.com/google-ads/answer/14156068) type of the vehicle. */
-  engine?: ProductAttributesEngineEnum | (string & {}) | undefined;
-  /** The number of bedrooms in the property. The value must be greater than or equal to 0 and a multiple of 1.0. */
-  numberOfBedrooms?: number | undefined;
-  /** Used to group items in an arbitrary way. Only for CPA%, discouraged otherwise. For more information, see [Display ads attribute](https://support.google.com/merchants/answer/6069387). */
-  adsGrouping?: string | undefined;
-  /** Title of an item for dynamic remarketing campaigns. */
-  displayAdsTitle?: string | undefined;
-  /** Shared identifier for all variants of the same product. */
-  itemGroupId?: string | undefined;
-  /** Advertised sale price of the item. */
-  salePrice?: Price | undefined;
-  /** [Availability](https://support.google.com/merchants/answer/6324448) status of the item. */
-  availability?: ProductAttributesAvailabilityEnum | (string & {}) | undefined;
-  /** The date time when an offer becomes visible in search results across Google's YouTube surfaces, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. See [Disclosure date](https://support.google.com/merchants/answer/13034208) for more information. */
-  disclosureDate?: string | undefined;
-  /** The amenity features for the property. */
-  amenityFeature?: ProductAttributesAmenityFeatureItemEnumList | undefined;
-  /** Weight of the item for shipping. */
-  shippingWeight?: ShippingWeight | undefined;
-  /** Technical specification or additional product details. */
-  productDetails?: ProductDetailList | undefined;
-  /** The number of identical products in a business-defined multipack. */
-  multipack?: string | undefined;
-  /** The height of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productHeight?: ProductDimension | undefined;
-  /** The type of property. */
-  propertyType?: ProductAttributesPropertyTypeEnum | (string & {}) | undefined;
-  /** URL directly linking to your item's page on your online store. */
-  link?: string | undefined;
-  /** The display address of the property. */
-  displayAddress?: DisplayAddress | undefined;
-  /** The [Model](https://support.google.com/google-ads/answer/14154511) of the vehicle, such as `LX`, `EX`, and others. */
-  model?: string | undefined;
-  /** Google's category of the item (see [Google product taxonomy](https://support.google.com/merchants/answer/1705911)). When querying products, this field will contain the user provided value. There is currently no way to get back the auto assigned google product categories through the API. */
-  googleProductCategory?: string | undefined;
-  /** Date on which the item should expire, as specified upon insertion, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. The actual expiration date is exposed in `productstatuses` as [googleExpirationDate](https://support.google.com/merchants/answer/6324499) and might be earlier if `expirationDate` is too far in the future. */
-  expirationDate?: string | undefined;
-  /** Number and amount of installments to pay for an item. */
-  installment?: ProductInstallment | undefined;
-  /** The [emission standard](https://support.google.com/google-ads/answer/14869021) of the vehicle. */
-  emissionsStandard?: ProductAttributesEmissionsStandardEnum | (string & {}) | undefined;
-  /** [Custom label 3](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
-  customLabel3?: string | undefined;
-  /** A safeguard in the [automated discounts] (https://support.google.com/merchants/answer/10295759) and "Dynamic Promotions" (https://support.google.com/merchants/answer/13949249) projects, ensuring that discounts on business offers do not fall below this value, thereby preserving the offer's value and profitability. */
-  autoPricingMinPrice?: Price | undefined;
-  /** Bullet points describing the most relevant [product highlights](https://support.google.com/merchants/answer/9216100). */
-  productHighlights?: StringList | undefined;
-  /** Item store pickup timeline. For more information, see [Pickup SLA](https://support.google.com/merchants/answer/14635400). */
-  pickupSla?: ProductAttributesPickupSlaEnum | (string & {}) | undefined;
   /** The fuel consumption of the vehicle when the hybrid battery is discharged. See the [Help Center article](https://support.google.com/google-ads/answer/15162033) for more information. */
   fuelConsumptionDischargedBattery?: FuelConsumption | undefined;
+  /** The [material](https://support.google.com/merchants/answer/6324410) of which the item is made. For example, "Leather" or "Cotton". */
+  material?: string | undefined;
+  /** The miscellaneous expenses like insurance and registration fees of the vehicle. See the [Vehicle expenses](https://support.google.com/google-ads/answer/15957154) for more information. */
+  vehicleExpenses?: Price | undefined;
+  /** Used to group items in an arbitrary way. Only for CPA%, discouraged otherwise. For more information, see [Display ads attribute](https://support.google.com/merchants/answer/6069387). */
+  adsGrouping?: string | undefined;
+  /** The date time when an offer becomes visible in search results across Google's YouTube surfaces, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. See [Disclosure date](https://support.google.com/merchants/answer/13034208) for more information. */
+  disclosureDate?: string | undefined;
+  /** Global Trade Item Numbers ([GTIN](https://support.google.com/merchants/answer/6324461)) of the item. You can provide up to 10 GTINs. */
+  gtins?: StringList | undefined;
+  /** Date on which the item should expire, as specified upon insertion, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. The actual expiration date is exposed in `productstatuses` as [googleExpirationDate](https://support.google.com/merchants/answer/6324499) and might be earlier if `expirationDate` is too far in the future. */
+  expirationDate?: string | undefined;
+  /** The unique ID of a promotion. */
+  promotionIds?: StringList | undefined;
   /** Product Certifications, for example for energy efficiency labeling of products recorded in the [EU EPREL](https://eprel.ec.europa.eu/screen/home) database. For more information, see [Certification](https://support.google.com/merchants/answer/13528839). */
   certifications?: ProductCertificationList | undefined;
-  /** Set to true if the item is targeted towards adults. */
-  adult?: boolean | undefined;
-  /** The [Vehicle Identification Number (VIN)](https://support.google.com/google-ads/answer/14154510) of the vehicle. */
-  vin?: string | undefined;
-  /** Required for multi-seller accounts. Use this attribute if you're a marketplace uploading products for various sellers to your multi-seller account. */
-  externalSellerId?: string | undefined;
-  /** Optional. [Return rules](https://support.google.com/merchants/answer/17081382) for the product. */
-  returns?: ReturnsList | undefined;
-  /** The width of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productWidth?: ProductDimension | undefined;
-  /** The [fuel consumption](https://support.google.com/google-ads/answer/14543580) of the vehicle. */
-  fuelConsumption?: FuelConsumption | undefined;
-  /** Conditions to be met for a product to have free shipping. */
-  freeShippingThreshold?: FreeShippingThresholdList | undefined;
+  /** The [price type](https://support.google.com/google-ads/answer/14592783) of the vehicle. */
+  vehiclePriceType?: ProductAttributesVehiclePriceTypeEnum | (string & {}) | undefined;
+  /** Maximal product handling time (in business days). */
+  maxHandlingTime?: string | undefined;
+  /** Technical specification or additional product details. */
+  productDetails?: ProductDetailList | undefined;
+  /** The [Model](https://support.google.com/google-ads/answer/14154511) of the vehicle, such as `LX`, `EX`, and others. */
+  model?: string | undefined;
+  /** Height of the item for shipping. */
+  shippingHeight?: ShippingDimension | undefined;
+  /** The name of the property. */
+  propertyName?: string | undefined;
+  /** The longitude of the property. The value must be between -180 (inclusive) and 180 (inclusive), up to 6 decimal places. */
+  longitude?: number | undefined;
+  /** The quantity of the product that is available for selling on Google. Supported only for online products. */
+  sellOnGoogleQuantity?: string | undefined;
+  /** The number of miles/kms on the vehicle. See the [Mileage](https://support.google.com/google-ads/answer/14156166) for more information. */
+  mileage?: Mileage | undefined;
+  /** URL of the 3D image of the item. See the [Help Center article](https://support.google.com/merchants/answer/13674896) for more information. */
+  virtualModelLink?: string | undefined;
+  /** The pet policy for the property. */
+  petPolicy?: PetPolicy | undefined;
+  /** URL directly to your item's landing page for dynamic remarketing campaigns. */
+  displayAdsLink?: string | undefined;
+  /** The [energy consumption](https://support.google.com/google-ads/answer/14546149) of the vehicle. */
+  energyConsumption?: EnergyConsumption | undefined;
+  /** Advertised sale price of the item. */
+  salePrice?: Price | undefined;
+  /** The measure and dimension of an item. */
+  unitPricingMeasure?: UnitPricingMeasure | undefined;
+  /** URL directly linking to your item's page on your online store. */
+  link?: string | undefined;
+  /** The [minimum value](https://support.google.com/merchants/answer/16989009) in the cart before a customer can initiate checkout. Supports multiple minimum order values. Different minimum order values can be specified per country, service and surface. Maximum entries: 100. */
+  minimumOrderValues?: ProductMinimumOrderValueList | undefined;
+  /** The handling cutoff times for shipping. */
+  handlingCutoffTimes?: HandlingCutoffTimeList | undefined;
   /** The [energy efficiency class](https://support.google.com/merchants/answer/7562785) as defined in EU directive 2010/30/EU. */
   maxEnergyEfficiencyClass?:
     | ProductAttributesMaxEnergyEfficiencyClassEnum
     | (string & {})
     | undefined;
-  /** The date the vehicle was first registered. Format: `YYYY-MM`. See the [Date first registered](https://support.google.com/google-ads/answer/14546138) for more information. */
-  dateFirstRegistered?: string | undefined;
   /** Maximum retail price (MRP) of the item. Applicable to India only. */
   maximumRetailPrice?: Price | undefined;
-  /** [Color](https://support.google.com/merchants/answer/6324487) of the item. For example, "red". */
-  color?: string | undefined;
-  /** The list of sustainability incentive programs. */
-  sustainabilityIncentives?: ProductSustainabilityIncentiveList | undefined;
-  /** URL directly to your item's landing page for dynamic remarketing campaigns. */
-  displayAdsLink?: string | undefined;
-  /** The unit area of the property, such as `1000 sqft`. */
-  unitArea?: UnitArea | undefined;
-  /** The pet policy for the property. */
-  petPolicy?: PetPolicy | undefined;
-  /** Optional. The [pickup cost](https://support.google.com/merchants/answer/16988704) for an item when a customer buys it online and picks it up at a store. */
-  pickupCost?: PickupCost | undefined;
-  /** The number of bathrooms in the property. The value must be greater than 0 and a multiple of 0.5. */
-  numberOfBathrooms?: number | undefined;
-  /** [Custom label 1](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
-  customLabel1?: string | undefined;
   /** Whether the vehicle is sold with mandatory inspection and maintenance performed before delivery. See the [Vehicle mandatory inspection included](https://support.google.com/google-ads/answer/15956630) for more information.` */
   vehicleMandatoryInspectionIncluded?: boolean | undefined;
-  /** The latitude of the property. The value must be between -90 (inclusive) and 90 (inclusive), up to 6 decimal places. */
-  latitude?: number | undefined;
-  /** URL of an image of the item. */
-  imageLink?: string | undefined;
-  /** URL of the 3D image of the item. See the [Help Center article](https://support.google.com/merchants/answer/13674896) for more information. */
-  virtualModelLink?: string | undefined;
-  /** Offer margin for dynamic remarketing campaigns. For more information, see [Display ads attribute](https://support.google.com/merchants/answer/6069387). */
-  displayAdsValue?: number | undefined;
-  /** [Link template](https://support.google.com/merchants/answer/13871172) for business hosted local storefront. */
-  linkTemplate?: string | undefined;
-  /** Structured title, for algorithmically (AI)-generated titles. */
-  structuredTitle?: StructuredTitle | undefined;
-  /** The [minimum value](https://support.google.com/merchants/answer/16989009) in the cart before a customer can initiate checkout. Supports multiple minimum order values. Different minimum order values can be specified per country, service and surface. Maximum entries: 100. */
-  minimumOrderValues?: ProductMinimumOrderValueList | undefined;
-  /** Minimal product handling time (in business days). */
-  minHandlingTime?: string | undefined;
-  /** The short title of the item. */
-  shortTitle?: string | undefined;
-  /** Optional. Contains the [list of all variant-identifying options](https://support.google.com/merchants/answer/17085214) of this product. */
-  variantOptions?: VariantOptionList | undefined;
-  /** The weight of the product in the units provided. The value must be between 0 (exclusive) and 2000 (inclusive). */
-  productWeight?: ProductWeight | undefined;
-  /** The return label of the product, used to group products in account-level return policies. Max. 100 characters. For more information, see [Return policy label](https://support.google.com/merchants/answer/9445425). */
-  returnPolicyLabel?: string | undefined;
-  /** The list of destinations to include for this target (corresponds to checked check boxes in Merchant Center). Default destinations are always included unless provided in `excludedDestinations`. For more information, see [Included destination](https://support.google.com/merchants/answer/7501026). Note: We recommend setting destinations on datasources level for most use cases. Use this field within products to only setup exceptions. */
-  includedDestinations?: ProductAttributesIncludedDestinationsItemEnumList | undefined;
-  /** [Custom label 2](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
-  customLabel2?: string | undefined;
-  /** The [Trim](https://support.google.com/google-ads/answer/14154176) of the vehicle model, such as `S`, `SV`, `SL` and others. */
-  trim?: string | undefined;
-  /** The [energy consumption](https://support.google.com/google-ads/answer/14546149) of the vehicle. */
-  energyConsumption?: EnergyConsumption | undefined;
-  /** Price of the item. */
-  price?: Price | undefined;
-  /** The all-in advertised price for a vehicle, which includes costs for the following - any accessories attached to the vehicle, environmental levies, extra warranty, fuel, freight, pre-delivery inspection (PDI), dealer fees for handling licensing, provincial regulatory fees, miscellaneous dealer charges for security etching and nitrogen tire fill, and factory-to-customer or dealer-to-customer discounts or incentives. See the [Vehicle all-in price](https://support.google.com/google-ads/answer/14156981) for more information. */
-  vehicleAllInPrice?: Price | undefined;
-  /** Date range during which the item is on sale, see [product data specification](https://support.google.com/merchants/answer/7052112#price_and_availability). */
-  salePriceEffectiveDate?: Interval | undefined;
-  /** Number of periods (weeks, months or years) and amount of payment per period for an item with an associated subscription contract. */
-  subscriptionCost?: SubscriptionCost | undefined;
-  /** Advertiser-specified recommendations. For more information, see [Display ads attribute specification](https://support.google.com/merchants/answer/6069387). */
-  displayAdsSimilarIds?: StringList | undefined;
-  /** Allows advertisers to override the item URL when the product is shown within the context of Product ads. */
-  adsRedirect?: string | undefined;
-  /** Optional. Indicates the [popularity](https://support.google.com/merchants/answer/17085297) of the product in a merchant's inventory. Using a scale of 0.0 (lowest) to 100.0 (highest). */
-  popularityRank?: number | undefined;
-  /** Target [age group](https://support.google.com/merchants/answer/6324463) of the item. */
-  ageGroup?: ProductAttributesAgeGroupEnum | (string & {}) | undefined;
-  /** [Custom label 4](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
-  customLabel4?: string | undefined;
-  /** [Condition](https://support.google.com/merchants/answer/6324469) or state of the item. */
-  condition?: ProductAttributesConditionEnum | (string & {}) | undefined;
-  /** Title of the item. */
-  title?: string | undefined;
-  /** Categories of the item (formatted as in [product data specification](https://support.google.com/merchants/answer/7052112#product_category)). */
-  productTypes?: StringList | undefined;
-  /** The cut of the item. It can be used to represent combined size types for apparel items. You can provide up to two `SizeType` values, for example, `["PETITE", "MATERNITY"]` or `["BIG", "TALL"]`. For more information, see [Size type](https://support.google.com/merchants/answer/6324497). */
-  sizeTypes?: ProductAttributesSizeTypesItemEnumList | undefined;
-  /** The specialty housing type for the property. */
-  specialtyHousingType?: ProductAttributesSpecialtyHousingTypeEnum | (string & {}) | undefined;
-  /** The [`warranty`](https://support.google.com/merchants/answer/18562485) of the product. */
-  warranty?: Warranty | undefined;
-  /** Manufacturer Part Number ([MPN](https://support.google.com/merchants/answer/6324482)) of the item. */
-  mpn?: string | undefined;
-  /** An identifier for an item for dynamic remarketing campaigns. */
-  displayAdsId?: string | undefined;
-  /** The quantity of the product that is available for selling on Google. Supported only for online products. */
-  sellOnGoogleQuantity?: string | undefined;
-  /** The day a pre-ordered product becomes available for delivery, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  availabilityDate?: string | undefined;
-  /** Similar to ads_grouping, but only works on CPC. */
-  adsLabels?: StringList | undefined;
-  /** Additional URLs of images of the item. */
-  additionalImageLinks?: StringList | undefined;
-  /** Optional. Contains a list of PDF [document URLs](https://support.google.com/merchants/answer/17084656) for the product. Examples are training manuals, user guides, assembly instructions, package inserts, etc. Must start with "http://" or "https://"), ASCII characters only, and RFC 3986 compliant. */
-  documentLinks?: StringList | undefined;
-  /** The neighborhood (locality) of the property, such as `Wallingford`, `Greenwood`, etc. */
-  neighborhood?: string | undefined;
-  /** The [co2 emission](https://support.google.com/google-ads/answer/14546146) of the vehicle. */
-  co2Emissions?: Co2Emissions | undefined;
-  /** Global Trade Item Numbers ([GTIN](https://support.google.com/merchants/answer/6324461)) of the item. You can provide up to 10 GTINs. */
-  gtins?: StringList | undefined;
-  /** Width of the item for shipping. */
-  shippingWidth?: ShippingDimension | undefined;
   /** [Custom label 0](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
   customLabel0?: string | undefined;
-  /** The measure and dimension of an item. */
-  unitPricingMeasure?: UnitPricingMeasure | undefined;
-  /** Maximal product handling time (in business days). */
-  maxHandlingTime?: string | undefined;
+  /** Number and amount of installments to pay for an item. */
+  installment?: ProductInstallment | undefined;
+  /** The list of destinations to exclude for this target (corresponds to unchecked check boxes in Merchant Center). For more information, see [Excluded destination](https://support.google.com/merchants/answer/6324486). Note: We recommend setting destinations on datasources level for most use cases. Use this field within products to only setup exceptions. */
+  excludedDestinations?: ProductAttributesExcludedDestinationsItemEnumList | undefined;
+  /** The short title of the item. */
+  shortTitle?: string | undefined;
+  /** URL for the canonical version of your item's landing page. */
+  canonicalLink?: string | undefined;
+  /** Set this value to false when the item does not have unique product identifiers appropriate to its category, such as GTIN, MPN, and brand. Defaults to true, if not provided. */
+  identifierExists?: boolean | undefined;
+  /** The [Trim](https://support.google.com/google-ads/answer/14154176) of the vehicle model, such as `S`, `SV`, `SL` and others. */
+  trim?: string | undefined;
+  /** The width of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productWidth?: ProductDimension | undefined;
+  /** [Brand](https://support.google.com/merchants/answer/6324351) of the item. For example, "Google". */
+  brand?: string | undefined;
+  /** Width of the item for shipping. */
+  shippingWidth?: ShippingDimension | undefined;
+  /** Description of the item. */
+  description?: string | undefined;
+  /** Optional. Represents the [title of the product group](https://support.google.com/merchants/answer/17085146) to which this variant product belongs. This can be used along with the [item group id](https://support.google.com/merchants/answer/6324507) attribute. It lets you perform better grouping of variant products, and helps identifying common product characteristics more efficiently. */
+  itemGroupTitle?: string | undefined;
+  /** List of country codes [(ISO 3166-1 alpha-2)](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) to exclude the offer from Shopping Ads destination. Countries from this list are removed from countries configured in data source settings. */
+  shoppingAdsExcludedCountries?: StringList | undefined;
+  /** The [energy efficiency class](https://support.google.com/merchants/answer/7562785) as defined in EU directive 2010/30/EU. */
+  minEnergyEfficiencyClass?:
+    | ProductAttributesMinEnergyEfficiencyClassEnum
+    | (string & {})
+    | undefined;
+  /** The number of identical products in a business-defined multipack. */
+  multipack?: string | undefined;
+  /** The [pickup](https://support.google.com/merchants/answer/14634021) option for the item. */
+  pickupMethod?: ProductAttributesPickupMethodEnum | (string & {}) | undefined;
+  /** Price of the item. */
+  price?: Price | undefined;
+  /** The cut of the item. It can be used to represent combined size types for apparel items. You can provide up to two `SizeType` values, for example, `["PETITE", "MATERNITY"]` or `["BIG", "TALL"]`. For more information, see [Size type](https://support.google.com/merchants/answer/6324497). */
+  sizeTypes?: ProductAttributesSizeTypesItemEnumList | undefined;
+  /** Target [age group](https://support.google.com/merchants/answer/6324463) of the item. */
+  ageGroup?: ProductAttributesAgeGroupEnum | (string & {}) | undefined;
+  /** An identifier for an item for dynamic remarketing campaigns. */
+  displayAdsId?: string | undefined;
+  /** Required for multi-seller accounts. Use this attribute if you're a marketplace uploading products for various sellers to your multi-seller account. */
+  externalSellerId?: string | undefined;
+  /** The specialty housing type for the property. */
+  specialtyHousingType?: ProductAttributesSpecialtyHousingTypeEnum | (string & {}) | undefined;
+  /** Manufacturer Part Number ([MPN](https://support.google.com/merchants/answer/6324482)) of the item. */
+  mpn?: string | undefined;
+  /** Extra fields to export to the Cloud Retail program. */
+  cloudExportAdditionalProperties?: CloudExportAdditionalPropertiesList | undefined;
+  /** The type of property. */
+  propertyType?: ProductAttributesPropertyTypeEnum | (string & {}) | undefined;
+  /** The amenity features for the property. */
+  amenityFeature?: ProductAttributesAmenityFeatureItemEnumList | undefined;
+  /** Conditions to be met for a product to have free shipping. */
+  freeShippingThreshold?: FreeShippingThresholdList | undefined;
+  /** Optional. Specifies how other [products are related](https://support.google.com/merchants/answer/17085213) to this product. */
+  relatedProducts?: RelatedProductList | undefined;
+  /** The [Vehicle Identification Number (VIN)](https://support.google.com/google-ads/answer/14154510) of the vehicle. */
+  vin?: string | undefined;
+  /** Structured title, for algorithmically (AI)-generated titles. */
+  structuredTitle?: StructuredTitle | undefined;
+  /** Offer margin for dynamic remarketing campaigns. For more information, see [Display ads attribute](https://support.google.com/merchants/answer/6069387). */
+  displayAdsValue?: number | undefined;
+  /** [Condition](https://support.google.com/merchants/answer/6324469) or state of the item. */
+  condition?: ProductAttributesConditionEnum | (string & {}) | undefined;
+  /** The number of bathrooms in the property. The value must be greater than 0 and a multiple of 0.5. */
+  numberOfBathrooms?: number | undefined;
   /** Whether the item is a business-defined sub-API. A [sub-API] (https://support.google.com/merchants/answer/6324449) is a custom grouping of different products sold by a business for a single price. */
   isBundle?: boolean | undefined;
+  /** Set to true if the item is targeted towards adults. */
+  adult?: boolean | undefined;
+  /** Title of an item for dynamic remarketing campaigns. */
+  displayAdsTitle?: string | undefined;
+  /** [Link template](https://support.google.com/merchants/answer/13870216) for business hosted local storefront optimized for mobile devices. */
+  mobileLinkTemplate?: string | undefined;
+  /** Allows advertisers to override the item URL when the product is shown within the context of Product ads. */
+  adsRedirect?: string | undefined;
+  /** Optional. The [pickup cost](https://support.google.com/merchants/answer/16988704) for an item when a customer buys it online and picks it up at a store. */
+  pickupCost?: PickupCost | undefined;
+  /** Item store pickup timeline. For more information, see [Pickup SLA](https://support.google.com/merchants/answer/14635400). */
+  pickupSla?: ProductAttributesPickupSlaEnum | (string & {}) | undefined;
+  /** The [engine](https://support.google.com/google-ads/answer/14156068) type of the vehicle. */
+  engine?: ProductAttributesEngineEnum | (string & {}) | undefined;
+  /** The length of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productLength?: ProductDimension | undefined;
+  /** The lease term of the property. */
+  leaseTerm?: LeaseTerm | undefined;
+  /** Shipping rules. */
+  shipping?: ShippingList | undefined;
+  /** [Custom label 1](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
+  customLabel1?: string | undefined;
+  /** Optional. A list of video URLs for the item. Use this attribute to provide more visuals for your product beyond your image attributes. See the [Help Center article](https://support.google.com/merchants/answer/15216925) for more information. */
+  videoLinks?: StringList | undefined;
+  /** The date the vehicle was first registered. Format: `YYYY-MM`. See the [Date first registered](https://support.google.com/google-ads/answer/14546138) for more information. */
+  dateFirstRegistered?: string | undefined;
+  /** Optional. Contains a list of PDF [document URLs](https://support.google.com/merchants/answer/17084656) for the product. Examples are training manuals, user guides, assembly instructions, package inserts, etc. Must start with "http://" or "https://"), ASCII characters only, and RFC 3986 compliant. */
+  documentLinks?: StringList | undefined;
+  /** The MSRP (Manufacturer Suggested Retail Price) for the vehicle in its current configuration. See the [Vehicle MSRP](https://support.google.com/google-ads/answer/14154171) for more information. */
+  vehicleMsrp?: Price | undefined;
+  /** Target [gender](https://support.google.com/merchants/answer/6324479) of the item. */
+  gender?: ProductAttributesGenderEnum | (string & {}) | undefined;
+  /** [Color](https://support.google.com/merchants/answer/6324487) of the item. For example, "red". */
+  color?: string | undefined;
+  /** The [Year](https://support.google.com/google-ads/answer/14152816) of the vehicle model. */
+  year?: string | undefined;
+  /** Rules for carrier-based shipping. */
+  carrierShipping?: CarrierShippingList | undefined;
+  /** Number of periods (weeks, months or years) and amount of payment per period for an item with an associated subscription contract. */
+  subscriptionCost?: SubscriptionCost | undefined;
+  /** Publication of this item will be temporarily [paused](https://support.google.com/merchants/answer/11909930). */
+  pause?: ProductAttributesPauseEnum | (string & {}) | undefined;
+  /** The return label of the product, used to group products in account-level return policies. Max. 100 characters. For more information, see [Return policy label](https://support.google.com/merchants/answer/9445425). */
+  returnPolicyLabel?: string | undefined;
+  /** Bullet points describing the most relevant [product highlights](https://support.google.com/merchants/answer/9216100). */
+  productHighlights?: StringList | undefined;
+  /** URL for the mobile-optimized version of your item's landing page. */
+  mobileLink?: string | undefined;
+  /** Categories of the item (formatted as in [product data specification](https://support.google.com/merchants/answer/7052112#product_category)). */
+  productTypes?: StringList | undefined;
+  /** Optional. Indicates the [popularity](https://support.google.com/merchants/answer/17085297) of the product in a merchant's inventory. Using a scale of 0.0 (lowest) to 100.0 (highest). */
+  popularityRank?: number | undefined;
+  /** A list of loyalty program information that is used to surface loyalty benefits (for example, better pricing, points, etc) to the user of this item. */
+  loyaltyPrograms?: LoyaltyProgramList | undefined;
+  /** The list of destinations to include for this target (corresponds to checked check boxes in Merchant Center). Default destinations are always included unless provided in `excludedDestinations`. For more information, see [Included destination](https://support.google.com/merchants/answer/7501026). Note: We recommend setting destinations on datasources level for most use cases. Use this field within products to only setup exceptions. */
+  includedDestinations?: ProductAttributesIncludedDestinationsItemEnumList | undefined;
+  /** The height of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productHeight?: ProductDimension | undefined;
+  /** The [energy efficiency class](https://support.google.com/merchants/answer/7562785) as defined in EU directive 2010/30/EU. */
+  energyEfficiencyClass?: ProductAttributesEnergyEfficiencyClassEnum | (string & {}) | undefined;
+  /** The number of units available for a specific floor plan of the property. The value must be greater than 0. */
+  numberOfUnits?: string | undefined;
+  /** The product fee for the property. */
+  productFee?: ProductFeeList | undefined;
+  /** The [emission standard](https://support.google.com/google-ads/answer/14869021) of the vehicle. */
+  emissionsStandard?: ProductAttributesEmissionsStandardEnum | (string & {}) | undefined;
+  /** Structured description, for algorithmically (AI)-generated descriptions. */
+  structuredDescription?: StructuredDescription | undefined;
+  /** The number of bedrooms in the property. The value must be greater than or equal to 0 and a multiple of 1.0. */
+  numberOfBedrooms?: number | undefined;
+  /** Whether the vehicle is OEM [certified pre-owned](https://support.google.com/google-ads/answer/14156475). */
+  certifiedPreOwned?: boolean | undefined;
+  /** Minimal product handling time (in business days). */
+  minHandlingTime?: string | undefined;
+  /** Similar to ads_grouping, but only works on CPC. */
+  adsLabels?: StringList | undefined;
+  /** The all-in advertised price for a vehicle, which includes costs for the following - any accessories attached to the vehicle, environmental levies, extra warranty, fuel, freight, pre-delivery inspection (PDI), dealer fees for handling licensing, provincial regulatory fees, miscellaneous dealer charges for security etching and nitrogen tire fill, and factory-to-customer or dealer-to-customer discounts or incentives. See the [Vehicle all-in price](https://support.google.com/google-ads/answer/14156981) for more information. */
+  vehicleAllInPrice?: Price | undefined;
+  /** Advertiser-specified recommendations. For more information, see [Display ads attribute specification](https://support.google.com/merchants/answer/6069387). */
+  displayAdsSimilarIds?: StringList | undefined;
+  /** The business days during which orders are in transit. If not provided, Monday to Friday business days will be assumed. */
+  shippingTransitBusinessDays?: ShippingBusinessDaysConfigList | undefined;
+  /** System in which the size is specified. Recommended for apparel items. For more information, see [Size system](https://support.google.com/merchants/answer/6324502). */
+  sizeSystem?: ProductAttributesSizeSystemEnum | (string & {}) | undefined;
+  /** Date range during which the item is on sale, see [product data specification](https://support.google.com/merchants/answer/7052112#price_and_availability). */
+  salePriceEffectiveDate?: Interval | undefined;
+  /** Optional. Contains the [list of all variant-identifying options](https://support.google.com/merchants/answer/17085214) of this product. */
+  variantOptions?: VariantOptionList | undefined;
+  /** [Custom label 4](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
+  customLabel4?: string | undefined;
+  /** The shipping label of the product, used to group products in account-level shipping rules. Max. 100 characters. For more information, see [Shipping label](https://support.google.com/merchants/answer/6324504). */
+  shippingLabel?: string | undefined;
+  /** Shared identifier for all variants of the same product. */
+  itemGroupId?: string | undefined;
+  /** Additional URLs of lifestyle images of the item, used to explicitly identify images that showcase your item in a real-world context. See the [Help Center article](https://support.google.com/merchants/answer/9103186) for more information. */
+  lifestyleImageLinks?: StringList | undefined;
+  /** The [electric range](https://support.google.com/google-ads/answer/15162232) of the vehicle in miles/kms. */
+  electricRange?: Mileage | undefined;
   /** The transit time label of the product, used to group product in account-level transit time tables. */
   transitTimeLabel?: string | undefined;
-}
-export type ItemLevelIssueSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "NOT_IMPACTED"
-  | "DEMOTED"
-  | "DISAPPROVED";
-export type ItemLevelIssueReportingContextEnum =
-  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
-  | "SHOPPING_ADS"
-  | "DISCOVERY_ADS"
-  | "DEMAND_GEN_ADS"
-  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
-  | "VIDEO_ADS"
-  | "DISPLAY_ADS"
-  | "LOCAL_INVENTORY_ADS"
-  | "VEHICLE_INVENTORY_ADS"
-  | "FREE_LISTINGS"
-  | "FREE_LISTINGS_UCP_CHECKOUT"
-  | "FREE_LOCAL_LISTINGS"
-  | "FREE_LOCAL_VEHICLE_LISTINGS"
-  | "YOUTUBE_AFFILIATE"
-  | "YOUTUBE_SHOPPING"
-  | "CLOUD_RETAIL"
-  | "LOCAL_CLOUD_RETAIL"
-  | "PRODUCT_REVIEWS"
-  | "MERCHANT_REVIEWS"
-  | "YOUTUBE_CHECKOUT"
-  | "RENTAL_ADS";
-/** The ItemLevelIssue of the product status. */
-export interface ItemLevelIssue {
-  /** A short issue description in English. */
-  description?: string | undefined;
-  /** How this issue affects serving of the offer. */
-  severity?: ItemLevelIssueSeverityEnum | undefined;
-  /** The error code of the issue. */
-  code?: string | undefined;
-  /** Whether the issue can be resolved by the business. */
-  resolution?: string | undefined;
-  /** List of country codes (ISO 3166-1 alpha-2) where issue applies to the offer. */
-  applicableCountries?: StringList | undefined;
-  /** The URL of a web page to help with resolving this issue. */
-  documentation?: string | undefined;
-  /** The attribute's name, if the issue is caused by a single attribute. */
-  attribute?: string | undefined;
-  /** A detailed issue description in English. */
-  detail?: string | undefined;
-  /** The reporting context the issue applies to. */
-  reportingContext?: ItemLevelIssueReportingContextEnum | undefined;
-}
-export type ItemLevelIssueList = Array<ItemLevelIssue>;
-export type DestinationStatusReportingContextEnum =
-  | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
-  | "SHOPPING_ADS"
-  | "DISCOVERY_ADS"
-  | "DEMAND_GEN_ADS"
-  | "DEMAND_GEN_ADS_DISCOVER_SURFACE"
-  | "VIDEO_ADS"
-  | "DISPLAY_ADS"
-  | "LOCAL_INVENTORY_ADS"
-  | "VEHICLE_INVENTORY_ADS"
-  | "FREE_LISTINGS"
-  | "FREE_LISTINGS_UCP_CHECKOUT"
-  | "FREE_LOCAL_LISTINGS"
-  | "FREE_LOCAL_VEHICLE_LISTINGS"
-  | "YOUTUBE_AFFILIATE"
-  | "YOUTUBE_SHOPPING"
-  | "CLOUD_RETAIL"
-  | "LOCAL_CLOUD_RETAIL"
-  | "PRODUCT_REVIEWS"
-  | "MERCHANT_REVIEWS"
-  | "YOUTUBE_CHECKOUT"
-  | "RENTAL_ADS";
-/** The destination status of the product status. Equivalent to `StatusPerReportingContext` in Reports API. */
-export interface DestinationStatus {
-  /** The name of the reporting context. */
-  reportingContext?: DestinationStatusReportingContextEnum | undefined;
-  /** List of country codes (ISO 3166-1 alpha-2) where the offer is approved. */
-  approvedCountries?: StringList | undefined;
-  /** List of country codes (ISO 3166-1 alpha-2) where the offer is pending approval. */
-  pendingCountries?: StringList | undefined;
-  /** List of country codes (ISO 3166-1 alpha-2) where the offer is disapproved. */
-  disapprovedCountries?: StringList | undefined;
-}
-export type DestinationStatusList = Array<DestinationStatus>;
-/** The status of a product, data validation issues, that is, information about a product computed asynchronously. */
-export interface ProductStatus {
-  /** Date on which the item expires, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  googleExpirationDate?: string | undefined;
-  /** A list of all issues associated with the product. */
-  itemLevelIssues?: ItemLevelIssueList | undefined;
-  /** The intended destinations for the product. */
-  destinationStatuses?: DestinationStatusList | undefined;
-  /** Date on which the item has been created, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  creationDate?: string | undefined;
-  /** Date on which the item has been last updated, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  lastUpdateDate?: string | undefined;
+  /** The display address of the property. */
+  displayAddress?: DisplayAddress | undefined;
+  /** Title of the item. */
+  title?: string | undefined;
+  /** Additional URLs of images of the item. */
+  additionalImageLinks?: StringList | undefined;
+  /** The unit area of the property, such as `1000 sqft`. */
+  unitArea?: UnitArea | undefined;
+  /** Google's category of the item (see [Google product taxonomy](https://support.google.com/merchants/answer/1705911)). When querying products, this field will contain the user provided value. There is currently no way to get back the auto assigned google product categories through the API. */
+  googleProductCategory?: string | undefined;
+  /** [Custom label 3](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
+  customLabel3?: string | undefined;
+  /** The day a pre-ordered product becomes available for delivery, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  availabilityDate?: string | undefined;
+  /** URL of an image of the item. */
+  imageLink?: string | undefined;
+  /** The business days during which orders can be handled. If not provided, Monday to Friday business days will be assumed. */
+  shippingHandlingBusinessDays?: ShippingBusinessDaysConfigList | undefined;
+  /** The [`warranty`](https://support.google.com/merchants/answer/18562485) of the product. */
+  warranty?: Warranty | undefined;
+  /** Weight of the item for shipping. */
+  shippingWeight?: ShippingWeight | undefined;
+  /** The utilities included for the property. */
+  utilitiesIncluded?: ProductAttributesUtilitiesIncludedItemEnumList | undefined;
+  /** The neighborhood (locality) of the property, such as `Wallingford`, `Greenwood`, etc. */
+  neighborhood?: string | undefined;
+  /** The latitude of the property. The value must be between -90 (inclusive) and 90 (inclusive), up to 6 decimal places. */
+  latitude?: number | undefined;
+  /** The list of sustainability incentive programs. */
+  sustainabilityIncentives?: ProductSustainabilityIncentiveList | undefined;
+  /** The [co2 emission](https://support.google.com/google-ads/answer/14546146) of the vehicle. */
+  co2Emissions?: Co2Emissions | undefined;
+  /** Loyalty points that users receive after purchasing the item. Japan only. */
+  loyaltyPoints?: LoyaltyPoints | undefined;
+  /** The [fuel consumption](https://support.google.com/google-ads/answer/14543580) of the vehicle. */
+  fuelConsumption?: FuelConsumption | undefined;
+  /** The [body style](https://support.google.com/google-ads/answer/14157085) of the vehicle. */
+  bodyStyle?: ProductAttributesBodyStyleEnum | (string & {}) | undefined;
+  /** The preference of the denominator of the unit price. */
+  unitPricingBaseMeasure?: UnitPricingBaseMeasure | undefined;
+  /** A safeguard in the [automated discounts] (https://support.google.com/merchants/answer/10295759) and "Dynamic Promotions" (https://support.google.com/merchants/answer/13949249) projects, ensuring that discounts on business offers do not fall below this value, thereby preserving the offer's value and profitability. */
+  autoPricingMinPrice?: Price | undefined;
+  /** The weight of the product in the units provided. The value must be between 0 (exclusive) and 2000 (inclusive). */
+  productWeight?: ProductWeight | undefined;
+  /** Cost of goods sold. Used for gross profit reporting. */
+  costOfGoodsSold?: Price | undefined;
+  /** Length of the item for shipping. */
+  shippingLength?: ShippingDimension | undefined;
+  /** [Link template](https://support.google.com/merchants/answer/13871172) for business hosted local storefront. */
+  linkTemplate?: string | undefined;
+  /** Optional. [Return rules](https://support.google.com/merchants/answer/17081382) for the product. */
+  returns?: ReturnsList | undefined;
+  /** [Custom label 2](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
+  customLabel2?: string | undefined;
+  /** Optional. Contains user-, merchant-, and manufacturer-authored [questions and answers](https://support.google.com/merchants/answer/17085211) about the product. Max 30 question and answer pairs. Max 10000 characters total. Each question can have max 1000 characters. Each answer can have max 1000 characters. */
+  questionsAndAnswers?: QuestionAndAnswerList | undefined;
+  /** [Availability](https://support.google.com/merchants/answer/6324448) status of the item. */
+  availability?: ProductAttributesAvailabilityEnum | (string & {}) | undefined;
+  /** The item's [pattern](https://support.google.com/merchants/answer/6324483). For example, polka dots. */
+  pattern?: string | undefined;
+  /** Size of the item. Only one value is allowed. For variants with different sizes, insert a separate product for each size with the same `itemGroupId` value, see [Size](https://support.google.com/merchants/answer/6324492). */
+  size?: string | undefined;
 }
 /** A message that represents custom attributes. Exactly one of `value` or `group_values` must not be empty. */
 export interface CustomAttribute {
@@ -1409,53 +1409,53 @@ export type CustomAttributeList = Array<CustomAttribute>;
 export interface Product {
   /** The name of the product. Format: `accounts/{account}/products/{product}` where the last section `product` consists of: `content_language~feed_label~offer_id` example for product name is `accounts/123/products/en~US~sku123`. A legacy local product name would be `accounts/123/products/local~en~US~sku123`. Note: For calls to the v1beta version, the `product` section consists of: `channel~content_language~feed_label~offer_id`, for example: `accounts/123/products/online~en~US~sku123`. */
   name?: string | undefined;
-  /** Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112). */
-  offerId?: string | undefined;
-  /** Output only. The automated discounts information for the product. */
-  automatedDiscounts?: AutomatedDiscounts | undefined;
-  /** Output only. The primary data source of the product. */
-  dataSource?: string | undefined;
-  /** Output only. The feed label lets you categorize and identify your products. The maximum allowed characters is 20 and the supported characters are`A-Z`, `0-9`, hyphen and underscore. The feed label must not include any spaces. For more information, see [Using feed labels](//support.google.com/merchants/answer/14994087) */
-  feedLabel?: string | undefined;
-  /** Output only. A list of strongly-typed product attributes. */
-  productAttributes?: ProductAttributes | undefined;
-  /** Output only. Determines whether the product is **only** targeting local destinations and whether the product name should be distinguished with a `local~` prefix. For example, `accounts/123/products/local~en~US~sku123`. */
-  legacyLocal?: boolean | undefined;
   /** Output only. The status of a product, data validation issues, that is, information about a product computed asynchronously. */
   productStatus?: ProductStatus | undefined;
+  /** Output only. Determines whether the product is **only** targeting local destinations and whether the product name should be distinguished with a `local~` prefix. For example, `accounts/123/products/local~en~US~sku123`. */
+  legacyLocal?: boolean | undefined;
+  /** Output only. The feed label lets you categorize and identify your products. The maximum allowed characters is 20 and the supported characters are`A-Z`, `0-9`, hyphen and underscore. The feed label must not include any spaces. For more information, see [Using feed labels](//support.google.com/merchants/answer/14994087) */
+  feedLabel?: string | undefined;
+  /** Output only. The automated discounts information for the product. */
+  automatedDiscounts?: AutomatedDiscounts | undefined;
+  /** Output only. A list of strongly-typed product attributes. */
+  productAttributes?: ProductAttributes | undefined;
+  /** Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112). */
+  offerId?: string | undefined;
+  /** Output only. The primary data source of the product. */
+  dataSource?: string | undefined;
   /** Output only. Represents the existing version (freshness) of the product, which can be used to preserve the right order when multiple updates are done at the same time. If set, the insertion is prevented when version number is lower than the current version number of the existing product. Re-insertion (for example, product refresh after 30 days) can be performed with the current `version_number`. Only supported for insertions into primary data sources. If the operation is prevented, the aborted exception will be thrown. */
   versionNumber?: string | undefined;
+  /** Output only. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
+  contentLanguage?: string | undefined;
   /** Output only. The **unpadded base64url encoded name** of the product. Format: `accounts/{account}/products/{product}` where the last section `product` is the unpadded base64url encoding of the `content_language~feed_label~offer_id` name. Example: `accounts/123/products/ZW5-VVN-c2t1LzEyMw` for the decoded product name `accounts/123/products/en~US~sku/123`. This field can be used directly as input to the API methods that require the product name to be encoded if it contains special characters, for example [`GetProduct`](https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.products/get). */
   base64EncodedName?: string | undefined;
   /** Output only. A list of custom (merchant-provided) attributes. It can also be used to submit any attribute of the data specification in its generic form (for example, `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API, such as additional attributes used for Buy on Google. */
   customAttributes?: CustomAttributeList | undefined;
   /** Output only. Determines whether the product is [archived](https://support.google.com/merchants/answer/11909930). To archive or restore your product, visit Merchant Center products page. Learn also more about [offer visibility](https://support.google.com/merchants/answer/12488713). */
   archived?: boolean | undefined;
-  /** Output only. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
-  contentLanguage?: string | undefined;
 }
 /** This resource represents input data you submit for a product, not the processed product that you see in Merchant Center, in Shopping ads, or across Google surfaces. Product inputs, rules and supplemental data source data are combined to create the processed Product. For more information, see [Manage products](https://developers.google.com/merchant/api/guides/products/overview), [Add and manage products](https://developers.google.com/merchant/api/guides/products/add-manage), [Make frequent updates to your products](https://developers.google.com/merchant/api/guides/products/frequent-updates), and [Manage API data sources](https://developers.google.com/merchant/api/guides/data-sources/api-sources#create-primary-data-source). Required product input attributes to pass data validation checks are primarily defined in the [Products Data Specification](https://support.google.com/merchants/answer/188494). The following attributes are required: feedLabel, contentLanguage and offerId. After inserting, updating, or deleting a product input, it may take several minutes before the processed product can be retrieved. All fields in the product input and its sub-messages match the English name of their corresponding attribute in the [Products Data Specification](https://support.google.com/merchants/answer/188494) with [some exceptions](https://support.google.com/merchants/answer/7052112). The following reference documentation lists the field names in the **camelCase** casing style while the Products Data Specification lists the names in the **snake_case** casing style. */
 export interface ProductInput {
-  /** Output only. The **unpadded base64url encoded name** of the product input. Format: `accounts/{account}/productInputs/{productinput}` where the last section `productinput` is the unpadded base64url encoding of the `content_language~feed_label~offer_id` name. Example: `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw` for the decoded product input name `accounts/123/productInputs/en~US~sku/123`. This field can be used directly as input to the API methods that require the product input name to be encoded if it contains special characters, for example [`GetProductInput`](https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.productInputs/get). */
-  base64EncodedName?: string | undefined;
-  /** Immutable. Determines whether the product is **only** targeting local destinations and whether the product name should be distinguished with a `local~` prefix. For example, `accounts/123/productInputs/local~en~US~sku123`. If a product that is not `legacy_local` is already targeting local destinations, creating a `legacy_local` product with an otherwise matching name will fail. */
-  legacyLocal?: boolean | undefined;
-  /** Optional. A list of strongly-typed product attributes. */
-  productAttributes?: ProductAttributes | undefined;
-  /** Required. Immutable. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
-  contentLanguage?: string | undefined;
-  /** Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112). */
-  offerId?: string | undefined;
   /** Identifier. The name of the product. Format: `accounts/{account}/productInputs/{productinput}` The {productinput} segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the {productinput} segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{productinput}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{productinput}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{productinput}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{productinput}` segment is used to differentiate between the two formats. */
   name?: string | undefined;
-  /** Optional. A list of custom (merchant-provided) attributes. It can also be used for submitting any attribute of the data specification in its generic form (for example, `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API. Maximum allowed number of characters for each custom attribute is 10240 (represents sum of characters for name and value). Maximum 2500 custom attributes can be set per product, with total size of 102.4kB. Underscores in custom attribute names are replaced by spaces upon insertion. */
-  customAttributes?: CustomAttributeList | undefined;
-  /** Output only. The name of the processed product. Format: `accounts/{account}/products/{product}` */
-  product?: string | undefined;
+  /** Required. Immutable. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
+  contentLanguage?: string | undefined;
+  /** Immutable. Determines whether the product is **only** targeting local destinations and whether the product name should be distinguished with a `local~` prefix. For example, `accounts/123/productInputs/local~en~US~sku123`. If a product that is not `legacy_local` is already targeting local destinations, creating a `legacy_local` product with an otherwise matching name will fail. */
+  legacyLocal?: boolean | undefined;
   /** Optional. Immutable. Represents the existing version (freshness) of the product, which can be used to preserve the right order when multiple updates are done at the same time. If set, the insertion is prevented when version number is lower than the current version number of the existing product. Re-insertion (for example, product refresh after 30 days) can be performed with the current `version_number`. Only supported for insertions into primary data sources. Do not set this field for updates. Do not set this field for insertions into supplemental data sources. If the operation is prevented, the aborted exception will be thrown. */
   versionNumber?: string | undefined;
+  /** Output only. The name of the processed product. Format: `accounts/{account}/products/{product}` */
+  product?: string | undefined;
+  /** Optional. A list of strongly-typed product attributes. */
+  productAttributes?: ProductAttributes | undefined;
+  /** Output only. The **unpadded base64url encoded name** of the product input. Format: `accounts/{account}/productInputs/{productinput}` where the last section `productinput` is the unpadded base64url encoding of the `content_language~feed_label~offer_id` name. Example: `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw` for the decoded product input name `accounts/123/productInputs/en~US~sku/123`. This field can be used directly as input to the API methods that require the product input name to be encoded if it contains special characters, for example [`GetProductInput`](https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.productInputs/get). */
+  base64EncodedName?: string | undefined;
   /** Required. Immutable. The feed label that lets you categorize and identify your products. The maximum allowed characters are 20, and the supported characters are `A-Z`, `0-9`, hyphen, and underscore. The feed label must not include any spaces. For more information, see [Using feed labels](//support.google.com/merchants/answer/14994087). */
   feedLabel?: string | undefined;
+  /** Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112). */
+  offerId?: string | undefined;
+  /** Optional. A list of custom (merchant-provided) attributes. It can also be used for submitting any attribute of the data specification in its generic form (for example, `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API. Maximum allowed number of characters for each custom attribute is 10240 (represents sum of characters for name and value). Maximum 2500 custom attributes can be set per product, with total size of 102.4kB. Underscores in custom attribute names are replaced by spaces upon insertion. */
+  customAttributes?: CustomAttributeList | undefined;
   /** Output only. The **unpadded base64url encoded name** of the processed product. Format: `accounts/{account}/products/{product}` where the last section `product` is the unpadded base64url encoding of the `content_language~feed_label~offer_id` name. Example: `accounts/123/products/ZW5-VVN-c2t1LzEyMw` for the decoded product name `accounts/123/products/en~US~sku/123`. This field can be used directly as input to the API methods that require the product name to be encoded if it contains special characters, for example [`GetProduct`](https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.products/get). */
   base64EncodedProduct?: string | undefined;
 }
@@ -1476,18 +1476,18 @@ export interface ListAccountsProductsRequest {
 export type ProductList = Array<Product>;
 /** Response message for the ListProducts method. */
 export interface ListProductsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The processed products from the specified account. These are your processed products after applying rules and supplemental data sources. */
   products?: ProductList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchAccountsProductInputsRequest extends Omit<ProductInput, "name"> {
-  /** Required. The primary or supplemental product data source where `data_source` name identifies the product input to be updated. Only API data sources are supported. Format: `accounts/{account}/dataSources/{datasource}`. For example, `accounts/123456/dataSources/104628`. */
-  dataSource?: string | undefined;
   /** Identifier. The name of the product. Format: `accounts/{account}/productInputs/{productinput}` The {productinput} segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the {productinput} segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{productinput}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{productinput}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{productinput}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{productinput}` segment is used to differentiate between the two formats. */
   name: string;
   /** Optional. The list of product attributes to be updated. If the update mask is omitted, then it is treated as implied field mask equivalent to all fields that are populated (have a non-empty value). Attributes specified in the update mask without a value specified in the body will be deleted from the product. Update mask can only be specified for top level fields in attributes and custom attributes. To specify the update mask for custom attributes you need to add the `custom_attribute.` prefix. Providing special "*" value for full product replacement is not supported. */
   updateMask?: string | undefined;
+  /** Required. The primary or supplemental product data source where `data_source` name identifies the product input to be updated. Only API data sources are supported. Format: `accounts/{account}/dataSources/{datasource}`. For example, `accounts/123456/dataSources/104628`. */
+  dataSource?: string | undefined;
 }
 export type DeleteAccountsProductInputsError =
   | NotFound
@@ -1602,8 +1602,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           dataSource: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1635,205 +1635,216 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           amountMicros: S.optional(S.String),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ratio: S.optional(S.Number),
-          pointsValue: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoyaltyPoints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.Number),
           unit: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Mileage" });
+      ).annotate({ identifier: "FuelConsumption" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          businessDays: S.optional(S.String),
-          country: S.optional(S.String),
+          certificationName: S.optional(S.String),
+          certificationDocumentLink: S.optional(S.String),
+          certificationCode: S.optional(S.String),
+          certificationValue: S.optional(S.String),
+          certificationAuthority: S.optional(S.String),
+          certificationLabelLink: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ShippingBusinessDaysConfig" });
+      ).annotate({ identifier: "ProductCertification" });
     case 4:
       return S.Array(__S(67, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          relationshipType: S.optional(S.String),
-          idType: S.optional(S.String),
-          id: S.optional(S.String),
+          attributeValue: S.optional(S.String),
+          attributeName: S.optional(S.String),
+          sectionName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RelatedProduct" });
+      ).annotate({ identifier: "ProductDetail" });
     case 6:
       return S.Array(__S(69, __c2, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          digitalSourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StructuredDescription" });
-    case 8:
-      return S.Array(S.String);
-    case 9:
-      return S.Array(S.String);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          postalCode: S.optional(S.String),
-          service: S.optional(S.String),
-          loyaltyTierLabel: S.optional(S.String),
-          country: S.optional(S.String),
-          handlingCutoffTime: S.optional(S.String),
-          region: S.optional(S.String),
-          minHandlingTime: S.optional(S.String),
-          locationId: S.optional(S.String),
-          loyaltyProgramLabel: S.optional(S.String),
-          maxHandlingTime: S.optional(S.String),
-          handlingCutoffTimezone: S.optional(S.String),
-          price: S.optional(__S(64, __c2, 0)),
-          minTransitTime: S.optional(S.String),
-          maxTransitTime: S.optional(S.String),
-          locationGroupName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Shipping" });
-    case 11:
-      return S.Array(__S(74, __c2, 10));
-    case 12:
-      return S.Array(S.Number);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          floatValue: S.optional(__S(76, __c2, 12)),
-          minValue: S.optional(S.Number),
-          textValue: S.optional(__S(72, __c2, 8)),
-          boolValue: S.optional(S.Boolean),
-          intValue: S.optional(__S(72, __c2, 8)),
-          maxValue: S.optional(S.Number),
-          unitCode: S.optional(S.String),
-          propertyName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudExportAdditionalProperties" });
-    case 14:
-      return S.Array(__S(77, __c2, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          durationValue: S.optional(S.String),
-          durationUnit: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LeaseTerm" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(__S(64, __c2, 0)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductFee" });
-    case 17:
-      return S.Array(__S(80, __c2, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          postalCode: S.optional(S.String),
-          carrierPricePercentageAdjustment: S.optional(S.Number),
-          carrierTransitTime: S.optional(S.String),
-          carrierPrice: S.optional(S.String),
-          country: S.optional(S.String),
-          fixedMaxTransitTime: S.optional(S.String),
-          fixedMinTransitTime: S.optional(S.String),
-          minHandlingTime: S.optional(S.String),
-          maxHandlingTime: S.optional(S.String),
-          originPostalCode: S.optional(S.String),
-          flatPrice: S.optional(__S(64, __c2, 0)),
-          carrierPriceFlatAdjustment: S.optional(__S(64, __c2, 0)),
-          region: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CarrierShipping" });
-    case 19:
-      return S.Array(__S(82, __c2, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          unit: S.optional(S.String),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ProductDimension" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          cutoffTime: S.optional(S.String),
-          cutoffTimezone: S.optional(S.String),
-          country: S.optional(S.String),
-          disableDeliveryAfterCutoff: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "HandlingCutoffTime" });
-    case 22:
-      return S.Array(__S(85, __c2, 21));
-    case 23:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Number),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "ShippingDimension" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Mileage" });
+    case 9:
+      return S.Array(S.String);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          petTypes: S.optional(__S(73, __c2, 9)),
+          petsAllowed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PetPolicy" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          price: S.optional(__S(65, __c2, 1)),
+          country: S.optional(S.String),
+          service: S.optional(S.String),
+          surface: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductMinimumOrderValue" });
+    case 12:
+      return S.Array(__S(75, __c2, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cutoffTimezone: S.optional(S.String),
+          country: S.optional(S.String),
+          disableDeliveryAfterCutoff: S.optional(S.Boolean),
+          cutoffTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HandlingCutoffTime" });
+    case 14:
+      return S.Array(__S(77, __c2, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          downpayment: S.optional(__S(65, __c2, 1)),
+          annualPercentageRate: S.optional(S.Number),
+          creditType: S.optional(S.String),
+          months: S.optional(S.String),
+          totalAmount: S.optional(__S(65, __c2, 1)),
+          mileageAllowance: S.optional(__S(72, __c2, 8)),
+          amount: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "ProductInstallment" });
+    case 16:
+      return S.Array(S.Number);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          propertyName: S.optional(S.String),
+          minValue: S.optional(S.Number),
+          intValue: S.optional(__S(64, __c2, 0)),
+          unitCode: S.optional(S.String),
+          textValue: S.optional(__S(64, __c2, 0)),
+          boolValue: S.optional(S.Boolean),
+          maxValue: S.optional(S.Number),
+          floatValue: S.optional(__S(80, __c2, 16)),
+        }),
+      ).annotate({ identifier: "CloudExportAdditionalProperties" });
+    case 18:
+      return S.Array(__S(81, __c2, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          priceThreshold: S.optional(__S(65, __c2, 1)),
+          country: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FreeShippingThreshold" });
+    case 20:
+      return S.Array(__S(83, __c2, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          relationshipType: S.optional(S.String),
+          id: S.optional(S.String),
+          idType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RelatedProduct" });
+    case 22:
+      return S.Array(__S(85, __c2, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          digitalSourceType: S.optional(S.String),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StructuredTitle" });
     case 24:
+      return S.suspend(() =>
+        S.Struct({
+          flatRate: S.optional(__S(65, __c2, 1)),
+          freeThreshold: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "PickupCost" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          durationUnit: S.optional(S.String),
+          durationValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LeaseTerm" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          loyaltyTierLabel: S.optional(S.String),
+          maxHandlingTime: S.optional(S.String),
+          locationGroupName: S.optional(S.String),
+          handlingCutoffTimezone: S.optional(S.String),
+          maxTransitTime: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          minHandlingTime: S.optional(S.String),
+          country: S.optional(S.String),
+          handlingCutoffTime: S.optional(S.String),
+          locationId: S.optional(S.String),
+          region: S.optional(S.String),
+          service: S.optional(S.String),
+          loyaltyProgramLabel: S.optional(S.String),
+          price: S.optional(__S(65, __c2, 1)),
+          minTransitTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Shipping" });
+    case 27:
+      return S.Array(__S(90, __c2, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          fixedMaxTransitTime: S.optional(S.String),
+          carrierPriceFlatAdjustment: S.optional(__S(65, __c2, 1)),
+          postalCode: S.optional(S.String),
+          originPostalCode: S.optional(S.String),
+          flatPrice: S.optional(__S(65, __c2, 1)),
+          country: S.optional(S.String),
+          maxHandlingTime: S.optional(S.String),
+          carrierTransitTime: S.optional(S.String),
+          carrierPrice: S.optional(S.String),
+          minHandlingTime: S.optional(S.String),
+          carrierPricePercentageAdjustment: S.optional(S.Number),
+          fixedMinTransitTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CarrierShipping" });
+    case 29:
+      return S.Array(__S(92, __c2, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          period: S.optional(S.String),
+          amount: S.optional(__S(65, __c2, 1)),
+          periodLength: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionCost" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          memberPriceEffectiveDate: S.optional(__S(88, __c2, 24)),
-          loyaltyPoints: S.optional(S.String),
-          shippingLabel: S.optional(S.String),
-          tierLabel: S.optional(S.String),
-          price: S.optional(__S(64, __c2, 0)),
-          cashbackForFutureUse: S.optional(__S(64, __c2, 0)),
-          programLabel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoyaltyProgram" });
-    case 26:
-      return S.Array(__S(89, __c2, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          question: S.optional(S.String),
-          answer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QuestionAndAnswer" });
-    case 28:
-      return S.Array(__S(91, __c2, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          unit: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UnitPricingBaseMeasure" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          attributeName: S.optional(S.String),
-          attributeValue: S.optional(S.String),
-          sectionName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductDetail" });
-    case 31:
-      return S.Array(__S(94, __c2, 30));
   }
 }
 function __c3(j: number): any {
@@ -1841,306 +1852,288 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          streetName: S.optional(S.String),
-          city: S.optional(S.String),
-          streetNumber: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          region: S.optional(S.String),
+          memberPriceEffectiveDate: S.optional(__S(95, __c2, 31)),
+          shippingLabel: S.optional(S.String),
+          loyaltyPoints: S.optional(S.String),
+          cashbackForFutureUse: S.optional(__S(65, __c2, 1)),
+          programLabel: S.optional(S.String),
+          price: S.optional(__S(65, __c2, 1)),
+          tierLabel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DisplayAddress" });
+      ).annotate({ identifier: "LoyaltyProgram" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          annualPercentageRate: S.optional(S.Number),
-          creditType: S.optional(S.String),
-          mileageAllowance: S.optional(__S(66, __c2, 2)),
-          months: S.optional(S.String),
-          totalAmount: S.optional(__S(64, __c2, 0)),
-          downpayment: S.optional(__S(64, __c2, 0)),
-          amount: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ProductInstallment" });
+      return S.Array(__S(96, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(S.String),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FuelConsumption" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          certificationDocumentLink: S.optional(S.String),
-          certificationLabelLink: S.optional(S.String),
-          certificationValue: S.optional(S.String),
-          certificationName: S.optional(S.String),
-          certificationAuthority: S.optional(S.String),
-          certificationCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductCertification" });
-    case 4:
-      return S.Array(__S(99, __c3, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          countries: S.optional(__S(72, __c2, 8)),
-          windowDays: S.optional(S.String),
-          policyUrl: S.optional(S.String),
-          restockingFee: S.optional(__S(64, __c2, 0)),
-          shippingFeeType: S.optional(S.String),
-          outcomes: S.optional(__S(73, __c2, 9)),
-          methods: S.optional(__S(73, __c2, 9)),
-          restockingPercentageFee: S.optional(S.Number),
-          windowType: S.optional(S.String),
-          shippingFee: S.optional(__S(64, __c2, 0)),
-          itemConditions: S.optional(__S(73, __c2, 9)),
-        }),
-      ).annotate({ identifier: "Returns" });
-    case 6:
-      return S.Array(__S(101, __c3, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          country: S.optional(S.String),
-          priceThreshold: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "FreeShippingThreshold" });
-    case 8:
-      return S.Array(__S(103, __c3, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(__S(64, __c2, 0)),
           type: S.optional(S.String),
-          percentage: S.optional(S.Number),
+          amount: S.optional(__S(65, __c2, 1)),
         }),
-      ).annotate({ identifier: "ProductSustainabilityIncentive" });
-    case 10:
-      return S.Array(__S(105, __c3, 9));
-    case 11:
+      ).annotate({ identifier: "ProductFee" });
+    case 3:
+      return S.Array(__S(98, __c3, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.Number),
-          unit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UnitArea" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          petTypes: S.optional(__S(73, __c2, 9)),
-          petsAllowed: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PetPolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          freeThreshold: S.optional(__S(64, __c2, 0)),
-          flatRate: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "PickupCost" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          digitalSourceType: S.optional(S.String),
-          content: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StructuredTitle" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          price: S.optional(__S(64, __c2, 0)),
           country: S.optional(S.String),
-          surface: S.optional(S.String),
-          service: S.optional(S.String),
+          businessDays: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProductMinimumOrderValue" });
-    case 16:
-      return S.Array(__S(111, __c3, 15));
-    case 17:
+      ).annotate({ identifier: "ShippingBusinessDaysConfig" });
+    case 5:
+      return S.Array(__S(100, __c3, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "VariantOption" });
-    case 18:
-      return S.Array(__S(113, __c3, 17));
-    case 19:
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(64, __c2, 0)),
-          periodLength: S.optional(S.String),
-          period: S.optional(S.String),
+          streetName: S.optional(S.String),
+          city: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          streetNumber: S.optional(S.String),
+          region: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubscriptionCost" });
+      ).annotate({ identifier: "DisplayAddress" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.String),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UnitArea" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          durationUnit: S.optional(S.String),
+          mileage: S.optional(__S(72, __c2, 8)),
+          duration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Warranty" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          percentage: S.optional(S.Number),
+          amount: S.optional(__S(65, __c2, 1)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductSustainabilityIncentive" });
+    case 12:
+      return S.Array(__S(107, __c3, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Co2Emissions" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          ratio: S.optional(S.Number),
+          name: S.optional(S.String),
+          pointsValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoyaltyPoints" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UnitPricingBaseMeasure" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          shippingFeeType: S.optional(S.String),
+          outcomes: S.optional(__S(73, __c2, 9)),
+          policyUrl: S.optional(S.String),
+          restockingFee: S.optional(__S(65, __c2, 1)),
+          itemConditions: S.optional(__S(73, __c2, 9)),
+          countries: S.optional(__S(64, __c2, 0)),
+          windowType: S.optional(S.String),
+          methods: S.optional(__S(73, __c2, 9)),
+          windowDays: S.optional(S.String),
+          restockingPercentageFee: S.optional(S.Number),
+          shippingFee: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "Returns" });
+    case 17:
+      return S.Array(__S(112, __c3, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          answer: S.optional(S.String),
+          question: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QuestionAndAnswer" });
+    case 19:
+      return S.Array(__S(114, __c3, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          durationUnit: S.optional(S.String),
-          mileage: S.optional(__S(66, __c2, 2)),
+          fuelConsumptionDischargedBattery: S.optional(__S(66, __c2, 2)),
+          material: S.optional(S.String),
+          vehicleExpenses: S.optional(__S(65, __c2, 1)),
+          adsGrouping: S.optional(S.String),
+          disclosureDate: S.optional(S.String),
+          gtins: S.optional(__S(64, __c2, 0)),
+          expirationDate: S.optional(S.String),
+          promotionIds: S.optional(__S(64, __c2, 0)),
+          certifications: S.optional(__S(68, __c2, 4)),
+          vehiclePriceType: S.optional(S.String),
+          maxHandlingTime: S.optional(S.String),
+          productDetails: S.optional(__S(70, __c2, 6)),
+          model: S.optional(S.String),
+          shippingHeight: S.optional(__S(71, __c2, 7)),
+          propertyName: S.optional(S.String),
+          longitude: S.optional(S.Number),
+          sellOnGoogleQuantity: S.optional(S.String),
+          mileage: S.optional(__S(72, __c2, 8)),
+          virtualModelLink: S.optional(S.String),
+          petPolicy: S.optional(__S(74, __c2, 10)),
+          displayAdsLink: S.optional(S.String),
+          energyConsumption: S.optional(__S(66, __c2, 2)),
+          salePrice: S.optional(__S(65, __c2, 1)),
+          unitPricingMeasure: S.optional(__S(71, __c2, 7)),
+          link: S.optional(S.String),
+          minimumOrderValues: S.optional(__S(76, __c2, 12)),
+          handlingCutoffTimes: S.optional(__S(78, __c2, 14)),
+          maxEnergyEfficiencyClass: S.optional(S.String),
+          maximumRetailPrice: S.optional(__S(65, __c2, 1)),
+          vehicleMandatoryInspectionIncluded: S.optional(S.Boolean),
+          customLabel0: S.optional(S.String),
+          installment: S.optional(__S(79, __c2, 15)),
+          excludedDestinations: S.optional(__S(73, __c2, 9)),
+          shortTitle: S.optional(S.String),
+          canonicalLink: S.optional(S.String),
+          identifierExists: S.optional(S.Boolean),
+          trim: S.optional(S.String),
+          productWidth: S.optional(__S(71, __c2, 7)),
+          brand: S.optional(S.String),
+          shippingWidth: S.optional(__S(71, __c2, 7)),
+          description: S.optional(S.String),
+          itemGroupTitle: S.optional(S.String),
+          shoppingAdsExcludedCountries: S.optional(__S(64, __c2, 0)),
+          minEnergyEfficiencyClass: S.optional(S.String),
+          multipack: S.optional(S.String),
+          pickupMethod: S.optional(S.String),
+          price: S.optional(__S(65, __c2, 1)),
+          sizeTypes: S.optional(__S(73, __c2, 9)),
+          ageGroup: S.optional(S.String),
+          displayAdsId: S.optional(S.String),
+          externalSellerId: S.optional(S.String),
+          specialtyHousingType: S.optional(S.String),
+          mpn: S.optional(S.String),
+          cloudExportAdditionalProperties: S.optional(__S(82, __c2, 18)),
+          propertyType: S.optional(S.String),
+          amenityFeature: S.optional(__S(73, __c2, 9)),
+          freeShippingThreshold: S.optional(__S(84, __c2, 20)),
+          relatedProducts: S.optional(__S(86, __c2, 22)),
+          vin: S.optional(S.String),
+          structuredTitle: S.optional(__S(87, __c2, 23)),
+          displayAdsValue: S.optional(S.Number),
+          condition: S.optional(S.String),
+          numberOfBathrooms: S.optional(S.Number),
+          isBundle: S.optional(S.Boolean),
+          adult: S.optional(S.Boolean),
+          displayAdsTitle: S.optional(S.String),
+          mobileLinkTemplate: S.optional(S.String),
+          adsRedirect: S.optional(S.String),
+          pickupCost: S.optional(__S(88, __c2, 24)),
+          pickupSla: S.optional(S.String),
+          engine: S.optional(S.String),
+          productLength: S.optional(__S(71, __c2, 7)),
+          leaseTerm: S.optional(__S(89, __c2, 25)),
+          shipping: S.optional(__S(91, __c2, 27)),
+          customLabel1: S.optional(S.String),
+          videoLinks: S.optional(__S(64, __c2, 0)),
+          dateFirstRegistered: S.optional(S.String),
+          documentLinks: S.optional(__S(64, __c2, 0)),
+          vehicleMsrp: S.optional(__S(65, __c2, 1)),
+          gender: S.optional(S.String),
+          color: S.optional(S.String),
+          year: S.optional(S.String),
+          carrierShipping: S.optional(__S(93, __c2, 29)),
+          subscriptionCost: S.optional(__S(94, __c2, 30)),
+          pause: S.optional(S.String),
+          returnPolicyLabel: S.optional(S.String),
+          productHighlights: S.optional(__S(64, __c2, 0)),
+          mobileLink: S.optional(S.String),
+          productTypes: S.optional(__S(64, __c2, 0)),
+          popularityRank: S.optional(S.Number),
+          loyaltyPrograms: S.optional(__S(97, __c3, 1)),
+          includedDestinations: S.optional(__S(73, __c2, 9)),
+          productHeight: S.optional(__S(71, __c2, 7)),
+          energyEfficiencyClass: S.optional(S.String),
+          numberOfUnits: S.optional(S.String),
+          productFee: S.optional(__S(99, __c3, 3)),
+          emissionsStandard: S.optional(S.String),
+          structuredDescription: S.optional(__S(87, __c2, 23)),
+          numberOfBedrooms: S.optional(S.Number),
+          certifiedPreOwned: S.optional(S.Boolean),
+          minHandlingTime: S.optional(S.String),
+          adsLabels: S.optional(__S(64, __c2, 0)),
+          vehicleAllInPrice: S.optional(__S(65, __c2, 1)),
+          displayAdsSimilarIds: S.optional(__S(64, __c2, 0)),
+          shippingTransitBusinessDays: S.optional(__S(101, __c3, 5)),
+          sizeSystem: S.optional(S.String),
+          salePriceEffectiveDate: S.optional(__S(95, __c2, 31)),
+          variantOptions: S.optional(__S(103, __c3, 7)),
+          customLabel4: S.optional(S.String),
+          shippingLabel: S.optional(S.String),
+          itemGroupId: S.optional(S.String),
+          lifestyleImageLinks: S.optional(__S(64, __c2, 0)),
+          electricRange: S.optional(__S(72, __c2, 8)),
+          transitTimeLabel: S.optional(S.String),
+          displayAddress: S.optional(__S(104, __c3, 8)),
+          title: S.optional(S.String),
+          additionalImageLinks: S.optional(__S(64, __c2, 0)),
+          unitArea: S.optional(__S(105, __c3, 9)),
+          googleProductCategory: S.optional(S.String),
+          customLabel3: S.optional(S.String),
+          availabilityDate: S.optional(S.String),
+          imageLink: S.optional(S.String),
+          shippingHandlingBusinessDays: S.optional(__S(101, __c3, 5)),
+          warranty: S.optional(__S(106, __c3, 10)),
+          shippingWeight: S.optional(__S(71, __c2, 7)),
+          utilitiesIncluded: S.optional(__S(73, __c2, 9)),
+          neighborhood: S.optional(S.String),
+          latitude: S.optional(S.Number),
+          sustainabilityIncentives: S.optional(__S(108, __c3, 12)),
+          co2Emissions: S.optional(__S(109, __c3, 13)),
+          loyaltyPoints: S.optional(__S(110, __c3, 14)),
+          fuelConsumption: S.optional(__S(66, __c2, 2)),
+          bodyStyle: S.optional(S.String),
+          unitPricingBaseMeasure: S.optional(__S(111, __c3, 15)),
+          autoPricingMinPrice: S.optional(__S(65, __c2, 1)),
+          productWeight: S.optional(__S(71, __c2, 7)),
+          costOfGoodsSold: S.optional(__S(65, __c2, 1)),
+          shippingLength: S.optional(__S(71, __c2, 7)),
+          linkTemplate: S.optional(S.String),
+          returns: S.optional(__S(113, __c3, 17)),
+          customLabel2: S.optional(S.String),
+          questionsAndAnswers: S.optional(__S(115, __c3, 19)),
+          availability: S.optional(S.String),
+          pattern: S.optional(S.String),
+          size: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Warranty" });
+      ).annotate({ identifier: "ProductAttributes" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          loyaltyPoints: S.optional(__S(65, __c2, 1)),
-          mobileLinkTemplate: S.optional(S.String),
-          electricRange: S.optional(__S(66, __c2, 2)),
-          shippingTransitBusinessDays: S.optional(__S(68, __c2, 4)),
-          relatedProducts: S.optional(__S(70, __c2, 6)),
-          structuredDescription: S.optional(__S(71, __c2, 7)),
-          sizeSystem: S.optional(S.String),
-          pickupMethod: S.optional(S.String),
-          bodyStyle: S.optional(S.String),
-          energyEfficiencyClass: S.optional(S.String),
-          mobileLink: S.optional(S.String),
-          identifierExists: S.optional(S.Boolean),
-          videoLinks: S.optional(__S(72, __c2, 8)),
-          brand: S.optional(S.String),
-          pause: S.optional(S.String),
-          itemGroupTitle: S.optional(S.String),
-          size: S.optional(S.String),
-          excludedDestinations: S.optional(__S(73, __c2, 9)),
-          numberOfUnits: S.optional(S.String),
-          minEnergyEfficiencyClass: S.optional(S.String),
-          vehiclePriceType: S.optional(S.String),
-          shipping: S.optional(__S(75, __c2, 11)),
-          gender: S.optional(S.String),
-          cloudExportAdditionalProperties: S.optional(__S(78, __c2, 14)),
-          promotionIds: S.optional(__S(72, __c2, 8)),
-          lifestyleImageLinks: S.optional(__S(72, __c2, 8)),
-          leaseTerm: S.optional(__S(79, __c2, 15)),
-          shippingLabel: S.optional(S.String),
-          productFee: S.optional(__S(81, __c2, 17)),
-          carrierShipping: S.optional(__S(83, __c2, 19)),
-          material: S.optional(S.String),
-          shoppingAdsExcludedCountries: S.optional(__S(72, __c2, 8)),
-          vehicleExpenses: S.optional(__S(64, __c2, 0)),
-          productLength: S.optional(__S(84, __c2, 20)),
-          costOfGoodsSold: S.optional(__S(64, __c2, 0)),
-          year: S.optional(S.String),
-          shippingHandlingBusinessDays: S.optional(__S(68, __c2, 4)),
-          handlingCutoffTimes: S.optional(__S(86, __c2, 22)),
-          mileage: S.optional(__S(66, __c2, 2)),
-          canonicalLink: S.optional(S.String),
-          shippingHeight: S.optional(__S(87, __c2, 23)),
-          loyaltyPrograms: S.optional(__S(90, __c2, 26)),
-          certifiedPreOwned: S.optional(S.Boolean),
-          questionsAndAnswers: S.optional(__S(92, __c2, 28)),
-          utilitiesIncluded: S.optional(__S(73, __c2, 9)),
-          propertyName: S.optional(S.String),
-          vehicleMsrp: S.optional(__S(64, __c2, 0)),
-          description: S.optional(S.String),
-          unitPricingBaseMeasure: S.optional(__S(93, __c2, 29)),
-          shippingLength: S.optional(__S(87, __c2, 23)),
-          longitude: S.optional(S.Number),
-          pattern: S.optional(S.String),
-          engine: S.optional(S.String),
-          numberOfBedrooms: S.optional(S.Number),
-          adsGrouping: S.optional(S.String),
-          displayAdsTitle: S.optional(S.String),
-          itemGroupId: S.optional(S.String),
-          salePrice: S.optional(__S(64, __c2, 0)),
-          availability: S.optional(S.String),
-          disclosureDate: S.optional(S.String),
-          amenityFeature: S.optional(__S(73, __c2, 9)),
-          shippingWeight: S.optional(__S(87, __c2, 23)),
-          productDetails: S.optional(__S(95, __c2, 31)),
-          multipack: S.optional(S.String),
-          productHeight: S.optional(__S(84, __c2, 20)),
-          propertyType: S.optional(S.String),
-          link: S.optional(S.String),
-          displayAddress: S.optional(__S(96, __c3, 0)),
-          model: S.optional(S.String),
-          googleProductCategory: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          installment: S.optional(__S(97, __c3, 1)),
-          emissionsStandard: S.optional(S.String),
-          customLabel3: S.optional(S.String),
-          autoPricingMinPrice: S.optional(__S(64, __c2, 0)),
-          productHighlights: S.optional(__S(72, __c2, 8)),
-          pickupSla: S.optional(S.String),
-          fuelConsumptionDischargedBattery: S.optional(__S(98, __c3, 2)),
-          certifications: S.optional(__S(100, __c3, 4)),
-          adult: S.optional(S.Boolean),
-          vin: S.optional(S.String),
-          externalSellerId: S.optional(S.String),
-          returns: S.optional(__S(102, __c3, 6)),
-          productWidth: S.optional(__S(84, __c2, 20)),
-          fuelConsumption: S.optional(__S(98, __c3, 2)),
-          freeShippingThreshold: S.optional(__S(104, __c3, 8)),
-          maxEnergyEfficiencyClass: S.optional(S.String),
-          dateFirstRegistered: S.optional(S.String),
-          maximumRetailPrice: S.optional(__S(64, __c2, 0)),
-          color: S.optional(S.String),
-          sustainabilityIncentives: S.optional(__S(106, __c3, 10)),
-          displayAdsLink: S.optional(S.String),
-          unitArea: S.optional(__S(107, __c3, 11)),
-          petPolicy: S.optional(__S(108, __c3, 12)),
-          pickupCost: S.optional(__S(109, __c3, 13)),
-          numberOfBathrooms: S.optional(S.Number),
-          customLabel1: S.optional(S.String),
-          vehicleMandatoryInspectionIncluded: S.optional(S.Boolean),
-          latitude: S.optional(S.Number),
-          imageLink: S.optional(S.String),
-          virtualModelLink: S.optional(S.String),
-          displayAdsValue: S.optional(S.Number),
-          linkTemplate: S.optional(S.String),
-          structuredTitle: S.optional(__S(110, __c3, 14)),
-          minimumOrderValues: S.optional(__S(112, __c3, 16)),
-          minHandlingTime: S.optional(S.String),
-          shortTitle: S.optional(S.String),
-          variantOptions: S.optional(__S(114, __c3, 18)),
-          productWeight: S.optional(__S(87, __c2, 23)),
-          returnPolicyLabel: S.optional(S.String),
-          includedDestinations: S.optional(__S(73, __c2, 9)),
-          customLabel2: S.optional(S.String),
-          trim: S.optional(S.String),
-          energyConsumption: S.optional(__S(107, __c3, 11)),
-          price: S.optional(__S(64, __c2, 0)),
-          vehicleAllInPrice: S.optional(__S(64, __c2, 0)),
-          salePriceEffectiveDate: S.optional(__S(88, __c2, 24)),
-          subscriptionCost: S.optional(__S(115, __c3, 19)),
-          displayAdsSimilarIds: S.optional(__S(72, __c2, 8)),
-          adsRedirect: S.optional(S.String),
-          popularityRank: S.optional(S.Number),
-          ageGroup: S.optional(S.String),
-          customLabel4: S.optional(S.String),
-          condition: S.optional(S.String),
-          title: S.optional(S.String),
-          productTypes: S.optional(__S(72, __c2, 8)),
-          sizeTypes: S.optional(__S(73, __c2, 9)),
-          specialtyHousingType: S.optional(S.String),
-          warranty: S.optional(__S(116, __c3, 20)),
-          mpn: S.optional(S.String),
-          displayAdsId: S.optional(S.String),
-          sellOnGoogleQuantity: S.optional(S.String),
-          availabilityDate: S.optional(S.String),
-          adsLabels: S.optional(__S(72, __c2, 8)),
-          additionalImageLinks: S.optional(__S(72, __c2, 8)),
-          documentLinks: S.optional(__S(72, __c2, 8)),
-          neighborhood: S.optional(S.String),
-          co2Emissions: S.optional(__S(66, __c2, 2)),
-          gtins: S.optional(__S(72, __c2, 8)),
-          shippingWidth: S.optional(__S(87, __c2, 23)),
-          customLabel0: S.optional(S.String),
-          unitPricingMeasure: S.optional(__S(84, __c2, 20)),
-          maxHandlingTime: S.optional(S.String),
-          isBundle: S.optional(S.Boolean),
-          transitTimeLabel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductAttributes" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
           value: S.optional(S.String),
-          groupValues: S.optional(S.suspend(() => __S(119, __c3, 23))),
+          groupValues: S.optional(S.suspend(() => __S(118, __c3, 22))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 23:
-      return S.Array(__S(118, __c3, 22));
+    case 22:
+      return S.Array(__S(117, __c3, 21));
   }
 }
 function __c4(j: number): any {
@@ -2148,64 +2141,64 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          priorPrice: S.optional(__S(64, __c2, 0)),
-          priorPriceProgressive: S.optional(__S(64, __c2, 0)),
-          gadPrice: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "AutomatedDiscounts" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          severity: S.optional(S.String),
-          code: S.optional(S.String),
-          resolution: S.optional(S.String),
-          applicableCountries: S.optional(__S(72, __c2, 8)),
-          documentation: S.optional(S.String),
-          attribute: S.optional(S.String),
-          detail: S.optional(S.String),
+          pendingCountries: S.optional(__S(64, __c2, 0)),
+          disapprovedCountries: S.optional(__S(64, __c2, 0)),
+          approvedCountries: S.optional(__S(64, __c2, 0)),
           reportingContext: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ItemLevelIssue" });
-    case 2:
-      return S.Array(__S(129, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reportingContext: S.optional(S.String),
-          approvedCountries: S.optional(__S(72, __c2, 8)),
-          pendingCountries: S.optional(__S(72, __c2, 8)),
-          disapprovedCountries: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "DestinationStatus" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          severity: S.optional(S.String),
+          code: S.optional(S.String),
+          attribute: S.optional(S.String),
+          applicableCountries: S.optional(__S(64, __c2, 0)),
+          description: S.optional(S.String),
+          reportingContext: S.optional(S.String),
+          detail: S.optional(S.String),
+          resolution: S.optional(S.String),
+          documentation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ItemLevelIssue" });
+    case 3:
+      return S.Array(__S(130, __c4, 2));
     case 4:
-      return S.Array(__S(131, __c4, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           googleExpirationDate: S.optional(S.String),
-          itemLevelIssues: S.optional(__S(130, __c4, 2)),
-          destinationStatuses: S.optional(__S(132, __c4, 4)),
-          creationDate: S.optional(S.String),
           lastUpdateDate: S.optional(S.String),
+          destinationStatuses: S.optional(__S(129, __c4, 1)),
+          creationDate: S.optional(S.String),
+          itemLevelIssues: S.optional(__S(131, __c4, 3)),
         }),
       ).annotate({ identifier: "ProductStatus" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          priorPrice: S.optional(__S(65, __c2, 1)),
+          priorPriceProgressive: S.optional(__S(65, __c2, 1)),
+          gadPrice: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "AutomatedDiscounts" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          offerId: S.optional(S.String),
-          automatedDiscounts: S.optional(__S(128, __c4, 0)),
-          dataSource: S.optional(S.String),
-          feedLabel: S.optional(S.String),
-          productAttributes: S.optional(__S(117, __c3, 21)),
+          productStatus: S.optional(__S(132, __c4, 4)),
           legacyLocal: S.optional(S.Boolean),
-          productStatus: S.optional(__S(133, __c4, 5)),
+          feedLabel: S.optional(S.String),
+          automatedDiscounts: S.optional(__S(133, __c4, 5)),
+          productAttributes: S.optional(__S(116, __c3, 20)),
+          offerId: S.optional(S.String),
+          dataSource: S.optional(S.String),
           versionNumber: S.optional(S.String),
-          base64EncodedName: S.optional(S.String),
-          customAttributes: S.optional(__S(119, __c3, 23)),
-          archived: S.optional(S.Boolean),
           contentLanguage: S.optional(S.String),
+          base64EncodedName: S.optional(S.String),
+          customAttributes: S.optional(__S(118, __c3, 22)),
+          archived: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Product" });
   }
@@ -2235,16 +2228,16 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          base64EncodedName: S.optional(S.String),
-          legacyLocal: S.optional(S.Boolean),
-          productAttributes: S.optional(__S(117, __c3, 21)),
-          contentLanguage: S.optional(S.String),
-          offerId: S.optional(S.String),
           name: S.optional(S.String),
-          customAttributes: S.optional(__S(119, __c3, 23)),
-          product: S.optional(S.String),
+          contentLanguage: S.optional(S.String),
+          legacyLocal: S.optional(S.Boolean),
           versionNumber: S.optional(S.String),
+          product: S.optional(S.String),
+          productAttributes: S.optional(__S(116, __c3, 20)),
+          base64EncodedName: S.optional(S.String),
           feedLabel: S.optional(S.String),
+          offerId: S.optional(S.String),
+          customAttributes: S.optional(__S(118, __c3, 22)),
           base64EncodedProduct: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductInput" });
@@ -2271,8 +2264,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           products: S.optional(__S(225, __c7, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListProductsResponse" });
   }
@@ -2284,9 +2277,9 @@ function __c8(j: number): any {
         S.Extend(
           __S(192, __c6, 0),
           S.Struct({
-            dataSource: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            dataSource: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

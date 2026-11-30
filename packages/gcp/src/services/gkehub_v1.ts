@@ -106,320 +106,26 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-}
-/** ScopeFeatureSpec contains feature specs for a fleet scope. */
-export type ScopeFeatureSpec = CancelOperationRequest;
-export type ScopeFeatureSpecMap = { [key: string]: CancelOperationRequest | undefined };
-/** **FleetObservability**: Membership-specific Feature state for fleetobservability. */
-export type FleetObservabilityMembershipState = CancelOperationRequest;
-export type StatusCodeEnum = "CODE_UNSPECIFIED" | "OK" | "FAILED" | "UNKNOWN";
-/** Status specifies state for the subcomponent. */
-export interface Status {
-  /** Code specifies AppDevExperienceFeature's subcomponent ready state. */
-  code?: StatusCodeEnum | (string & {}) | undefined;
-  /** Description is populated if Code is Failed, explaining why it has failed. */
-  description?: string | undefined;
-}
-/** State for App Dev Exp Feature. */
-export interface AppDevExperienceFeatureState {
-  /** Status of subcomponent that detects configured Service Mesh resources. */
-  networkingInstallSucceeded?: Status | undefined;
-}
-export type FeatureStateCodeEnum = "CODE_UNSPECIFIED" | "OK" | "WARNING" | "ERROR";
-/** FeatureState describes the high-level state of a Feature. It may be used to describe a Feature's state at the environ-level, or per-membershop, depending on the context. */
-export interface FeatureState {
-  /** A human-readable description of the current status. */
-  description?: string | undefined;
-  /** The high-level, machine-readable status of this Feature. */
-  code?: FeatureStateCodeEnum | (string & {}) | undefined;
-  /** The time this status and any related Feature-specific details were updated. */
-  updateTime?: string | undefined;
-}
-/** GKEUpgrade represents a GKE provided upgrade, e.g., control plane upgrade. */
-export interface ClusterUpgradeGKEUpgrade {
-  /** Name of the upgrade, e.g., "k8s_control_plane". It should be a valid upgrade name. It must not exceet 99 characters. */
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** Version of the upgrade, e.g., "1.22.1-gke.100". It should be a valid version. It must not exceet 99 characters. */
-  version?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
-export type ClusterUpgradeUpgradeStatusCodeEnum =
-  | "CODE_UNSPECIFIED"
-  | "INELIGIBLE"
-  | "PENDING"
-  | "IN_PROGRESS"
-  | "SOAKING"
-  | "FORCED_SOAKING"
-  | "COMPLETE";
-/** UpgradeStatus provides status information for each upgrade. */
-export interface ClusterUpgradeUpgradeStatus {
-  /** Reason for this status. */
-  reason?: string | undefined;
-  /** Last timestamp the status was updated. */
-  updateTime?: string | undefined;
-  /** Status code of the upgrade. */
-  code?: ClusterUpgradeUpgradeStatusCodeEnum | (string & {}) | undefined;
-}
-/** ScopeGKEUpgradeState is a GKEUpgrade and its state per-membership. */
-export interface ClusterUpgradeMembershipGKEUpgradeState {
-  /** Which upgrade to track the state. */
-  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
-  /** Status of the upgrade. */
-  status?: ClusterUpgradeUpgradeStatus | undefined;
-}
-export type ClusterUpgradeMembershipGKEUpgradeStateList =
-  Array<ClusterUpgradeMembershipGKEUpgradeState>;
-/** IgnoredMembership represents a membership ignored by the feature. A membership can be ignored because it was manually upgraded to a newer version than RC default. */
-export interface ClusterUpgradeIgnoredMembership {
-  /** Reason why the membership is ignored. */
-  reason?: string | undefined;
-  /** Time when the membership was first set to ignored. */
-  ignoredTime?: string | undefined;
-}
-/** Per-membership state for this feature. */
-export interface ClusterUpgradeMembershipState {
-  /** Actual upgrade state against desired. */
-  upgrades?: ClusterUpgradeMembershipGKEUpgradeStateList | undefined;
-  /** Whether this membership is ignored by the feature. For example, manually upgraded clusters can be ignored if they are newer than the default versions of its release channel. */
-  ignored?: ClusterUpgradeIgnoredMembership | undefined;
-}
-export type IdentityServiceMembershipStateStateEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "OK"
-  | "ERROR";
-/** Configuration for the Google Plugin Auth flow. */
-export interface IdentityServiceGoogleConfig {
-  /** Disable automatic configuration of Google Plugin on supported platforms. */
-  disable?: boolean | undefined;
-}
-/** Configuration for the AzureAD Auth flow. */
-export interface IdentityServiceAzureADConfig {
-  /** Output only. Encrypted AzureAD client secret. */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** ID for the registered client application that makes authentication requests to the Azure AD identity provider. */
-  clientId?: string | undefined;
-  /** Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant. */
-  tenant?: string | undefined;
-  /** The redirect URL that kubectl uses for authorization. */
-  kubectlRedirectUri?: string | undefined;
-  /** Optional. Claim in the AzureAD ID Token that holds the user details. */
-  userClaim?: string | undefined;
-  /** Optional. Format of the AzureAD groups that the client wants for auth. */
-  groupFormat?: string | undefined;
-  /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type StringList = Array<string>;
-export type StringMap = { [key: string]: string | undefined };
-/** Configuration for the SAML Auth flow. */
-export interface IdentityServiceSamlConfig {
-  /** Optional. Prefix to prepend to group name. */
-  groupPrefix?: string | undefined;
-  /** Optional. The SAML attribute to read username from. If unspecified, the username will be read from the NameID element of the assertion in SAML response. This value is expected to be a string and will be passed along as-is (with the option of being prefixed by the `user_prefix`). */
-  userAttribute?: string | undefined;
-  /** Optional. The SAML attribute to read groups from. This value is expected to be a string and will be passed along as-is (with the option of being prefixed by the `group_prefix`). */
-  groupsAttribute?: string | undefined;
-  /** Required. The URI where the SAML IdP exposes the SSO service. */
-  identityProviderSsoUri?: string | undefined;
-  /** Required. The list of IdP certificates to validate the SAML response against. */
-  identityProviderCertificates?: StringList | undefined;
-  /** Required. The entity ID of the SAML IdP. */
-  identityProviderId?: string | undefined;
-  /** Optional. The mapping of additional user attributes like nickname, birthday and address etc.. `key` is the name of this additional attribute. `value` is a string presenting as CEL(common expression language, go/cel) used for getting the value from the resources. Take nickname as an example, in this case, `key` is "attribute.nickname" and `value` is "assertion.nickname". */
-  attributeMapping?: StringMap | undefined;
-  /** Optional. Prefix to prepend to user name. */
-  userPrefix?: string | undefined;
-}
-/** Defines where users exist in the LDAP directory. */
-export interface IdentityServiceUserConfig {
-  /** Optional. Determines which attribute to use as the user's identity after they are authenticated. This is distinct from the loginAttribute field to allow users to login with a username, but then have their actual identifier be an email address or full Distinguished Name (DN). For example, setting loginAttribute to "sAMAccountName" and identifierAttribute to "userPrincipalName" would allow a user to login as "bsmith", but actual RBAC policies for the user would be written as "bsmith@example.com". Using "userPrincipalName" is recommended since this will be unique for each user. This defaults to "userPrincipalName". */
-  idAttribute?: string | undefined;
-  /** Required. The location of the subtree in the LDAP directory to search for user entries. */
-  baseDn?: string | undefined;
-  /** Optional. The name of the attribute which matches against the input username. This is used to find the user in the LDAP database e.g. "(=)" and is combined with the optional filter field. This defaults to "userPrincipalName". */
-  loginAttribute?: string | undefined;
-  /** Optional. Filter to apply when searching for the user. This can be used to further restrict the user accounts which are allowed to login. This defaults to "(objectClass=User)". */
-  filter?: string | undefined;
-}
-/** Server settings for the external LDAP server. */
-export interface IdentityServiceServerConfig {
-  /** Required. Defines the hostname or IP of the LDAP server. Port is optional and will default to 389, if unspecified. For example, "ldap.server.example" or "10.10.10.10:389". */
-  host?: string | undefined;
-  /** Optional. Defines the connection type to communicate with the LDAP server. If `starttls` or `ldaps` is specified, the certificate_authority_data should not be empty. */
-  connectionType?: string | undefined;
-  /** Optional. Contains a Base64 encoded, PEM formatted certificate authority certificate for the LDAP server. This must be provided for the "ldaps" and "startTLS" connections. */
-  certificateAuthorityData?: string | undefined;
-}
-/** The structure holds the LDAP simple binding credential. */
-export interface IdentityServiceSimpleBindCredentials {
-  /** Output only. The encrypted password of the service account object/user. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Required. Input only. The password of the service account object/user. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The distinguished name(DN) of the service account object/user. */
-  dn?: string | undefined;
-}
-/** Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
-export interface IdentityServiceServiceAccountConfig {
-  /** Credentials for basic auth. */
-  simpleBindCredentials?: IdentityServiceSimpleBindCredentials | undefined;
-}
-/** Contains the properties for locating and authenticating groups in the directory. */
-export interface IdentityServiceGroupConfig {
-  /** Required. The location of the subtree in the LDAP directory to search for group entries. */
-  baseDn?: string | undefined;
-  /** Optional. Optional filter to be used when searching for groups a user belongs to. This can be used to explicitly match only certain groups in order to reduce the amount of groups returned for each user. This defaults to "(objectClass=Group)". */
-  filter?: string | undefined;
-  /** Optional. The identifying name of each group a user belongs to. For example, if this is set to "distinguishedName" then RBACs and other group expectations should be written as full DNs. This defaults to "distinguishedName". */
-  idAttribute?: string | undefined;
-}
-/** Configuration for the LDAP Auth flow. */
-export interface IdentityServiceLdapConfig {
-  /** Required. Defines where users exist in the LDAP directory. */
-  user?: IdentityServiceUserConfig | undefined;
-  /** Required. Server settings for the external LDAP server. */
-  server?: IdentityServiceServerConfig | undefined;
-  /** Required. Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
-  serviceAccount?: IdentityServiceServiceAccountConfig | undefined;
-  /** Optional. Contains the properties for locating and authenticating groups in the directory. */
-  group?: IdentityServiceGroupConfig | undefined;
-}
-/** Configuration for OIDC Auth flow. */
-export interface IdentityServiceOidcConfig {
-  /** Registered redirect uri to redirect users going through OAuth flow using kubectl plugin. */
-  kubectlRedirectUri?: string | undefined;
-  /** Prefix to prepend to group name. */
-  groupPrefix?: string | undefined;
-  /** ID for OIDC client application. */
-  clientId?: string | undefined;
-  /** URI for the OIDC provider. This should point to the level below .well-known/openid-configuration. */
-  issuerUri?: string | undefined;
-  /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Comma-separated list of key-value pairs. */
-  extraParams?: string | undefined;
-  /** PEM-encoded CA for OIDC provider. */
-  certificateAuthorityData?: string | undefined;
-  /** Output only. Encrypted OIDC Client secret */
-  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Enable access token. */
-  enableAccessToken?: boolean | undefined;
-  /** Flag to denote if reverse proxy is used to connect to auth provider. This flag should be set to true when provider is not reachable by Google Cloud Console. */
-  deployCloudConsoleProxy?: boolean | undefined;
-  /** Prefix to prepend to user name. */
-  userPrefix?: string | undefined;
-  /** Comma-separated list of identifiers. */
-  scopes?: string | undefined;
-  /** Claim in OIDC ID token that holds group information. */
-  groupsClaim?: string | undefined;
-  /** Claim in OIDC ID token that holds username. */
-  userClaim?: string | undefined;
-}
-/** Configuration of an auth method for a member/cluster. Only one authentication method (e.g., OIDC and LDAP) can be set per AuthMethod. */
-export interface IdentityServiceAuthMethod {
-  /** Proxy server address to use for auth method. */
-  proxy?: string | undefined;
-  /** GoogleConfig specific configuration. */
-  googleConfig?: IdentityServiceGoogleConfig | undefined;
-  /** AzureAD specific Configuration. */
-  azureadConfig?: IdentityServiceAzureADConfig | undefined;
-  /** SAML specific configuration. */
-  samlConfig?: IdentityServiceSamlConfig | undefined;
-  /** LDAP specific configuration. */
-  ldapConfig?: IdentityServiceLdapConfig | undefined;
-  /** Identifier for auth config. */
-  name?: string | undefined;
-  /** OIDC specific configuration. */
-  oidcConfig?: IdentityServiceOidcConfig | undefined;
-}
-export type IdentityServiceAuthMethodList = Array<IdentityServiceAuthMethod>;
-/** Configuration options for the AIS diagnostic interface. */
-export interface IdentityServiceDiagnosticInterface {
-  /** Determines whether to enable the diagnostic interface. */
-  enabled?: boolean | undefined;
-  /** Determines the expiration time of the diagnostic interface enablement. When reached, requests to the interface would be automatically rejected. */
-  expirationTime?: string | undefined;
-}
-/** Holds non-protocol-related configuration options. */
-export interface IdentityServiceIdentityServiceOptions {
-  /** Determines the lifespan of STS tokens issued by Anthos Identity Service. */
-  sessionDuration?: string | undefined;
-  /** Configuration options for the AIS diagnostic interface. */
-  diagnosticInterface?: IdentityServiceDiagnosticInterface | undefined;
-}
-/** **Anthos Identity Service**: Configuration for a single Membership. */
-export interface IdentityServiceMembershipSpec {
-  /** A member may support multiple auth methods. */
-  authMethods?: IdentityServiceAuthMethodList | undefined;
-  /** Optional. non-protocol-related configuration options. */
-  identityServiceOptions?: IdentityServiceIdentityServiceOptions | undefined;
-}
-/** **Anthos Identity Service**: State for a single Membership. */
-export interface IdentityServiceMembershipState {
-  /** Deployment state on this member */
-  state?: IdentityServiceMembershipStateStateEnum | (string & {}) | undefined;
-  /** The reason of the failure. */
-  failureReason?: string | undefined;
-  /** Installed AIS version. This is the AIS version installed on this member. The values makes sense iff state is OK. */
-  installedVersion?: string | undefined;
-  /** Last reconciled membership configuration */
-  memberConfig?: IdentityServiceMembershipSpec | undefined;
-}
-/** Structured and human-readable details for a status. */
-export interface ServiceMeshStatusDetails {
-  /** A machine-readable code that further describes a broad status. */
-  code?: string | undefined;
-  /** Human-readable explanation of code. */
-  details?: string | undefined;
-}
-export type ServiceMeshStatusDetailsList = Array<ServiceMeshStatusDetails>;
-export type ServiceMeshControlPlaneManagementImplementationEnum =
-  | "IMPLEMENTATION_UNSPECIFIED"
-  | "ISTIOD"
-  | "TRAFFIC_DIRECTOR"
-  | "UPDATING";
-export type ServiceMeshControlPlaneManagementStateEnum =
-  | "LIFECYCLE_STATE_UNSPECIFIED"
-  | "DISABLED"
-  | "FAILED_PRECONDITION"
-  | "PROVISIONING"
-  | "ACTIVE"
-  | "STALLED"
-  | "NEEDS_ATTENTION"
-  | "DEGRADED"
-  | "DEPROVISIONING";
-/** Status of control plane management. */
-export interface ServiceMeshControlPlaneManagement {
-  /** Explanation of state. */
-  details?: ServiceMeshStatusDetailsList | undefined;
-  /** Output only. Implementation of managed control plane. */
-  implementation?: ServiceMeshControlPlaneManagementImplementationEnum | (string & {}) | undefined;
-  /** LifecycleState of control plane management. */
-  state?: ServiceMeshControlPlaneManagementStateEnum | (string & {}) | undefined;
-}
-export type ServiceMeshConditionSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "ERROR"
-  | "WARNING"
-  | "INFO";
 export type ServiceMeshConditionCodeEnum =
   | "CODE_UNSPECIFIED"
   | "MESH_IAM_PERMISSION_DENIED"
@@ -490,18 +196,31 @@ export type ServiceMeshConditionCodeEnum =
   | "MODERNIZATION_INCOMPATIBLE"
   | "MODERNIZATION_INCOMPATIBLE_FLEET_SCALE"
   | "MODERNIZATION_INCOMPATIBLE_FLEET_QUOTA";
+export type ServiceMeshConditionSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "ERROR"
+  | "WARNING"
+  | "INFO";
 /** Condition being reported. */
 export interface ServiceMeshCondition {
-  /** Links contains actionable information. */
-  documentationLink?: string | undefined;
-  /** Severity level of the condition. */
-  severity?: ServiceMeshConditionSeverityEnum | (string & {}) | undefined;
-  /** A short summary about the issue. */
-  details?: string | undefined;
   /** Unique identifier of the condition which describes the condition recognizable to the user. */
   code?: ServiceMeshConditionCodeEnum | (string & {}) | undefined;
+  /** Links contains actionable information. */
+  documentationLink?: string | undefined;
+  /** A short summary about the issue. */
+  details?: string | undefined;
+  /** Severity level of the condition. */
+  severity?: ServiceMeshConditionSeverityEnum | (string & {}) | undefined;
 }
 export type ServiceMeshConditionList = Array<ServiceMeshCondition>;
+/** Structured and human-readable details for a status. */
+export interface ServiceMeshStatusDetails {
+  /** Human-readable explanation of code. */
+  details?: string | undefined;
+  /** A machine-readable code that further describes a broad status. */
+  code?: string | undefined;
+}
+export type ServiceMeshStatusDetailsList = Array<ServiceMeshStatusDetails>;
 export type ServiceMeshDataPlaneManagementStateEnum =
   | "LIFECYCLE_STATE_UNSPECIFIED"
   | "DISABLED"
@@ -514,19 +233,300 @@ export type ServiceMeshDataPlaneManagementStateEnum =
   | "DEPROVISIONING";
 /** Status of data plane management. Only reported per-member. */
 export interface ServiceMeshDataPlaneManagement {
-  /** Lifecycle status of data plane management. */
-  state?: ServiceMeshDataPlaneManagementStateEnum | (string & {}) | undefined;
   /** Explanation of the status. */
   details?: ServiceMeshStatusDetailsList | undefined;
+  /** Lifecycle status of data plane management. */
+  state?: ServiceMeshDataPlaneManagementStateEnum | (string & {}) | undefined;
+}
+export type ServiceMeshControlPlaneManagementStateEnum =
+  | "LIFECYCLE_STATE_UNSPECIFIED"
+  | "DISABLED"
+  | "FAILED_PRECONDITION"
+  | "PROVISIONING"
+  | "ACTIVE"
+  | "STALLED"
+  | "NEEDS_ATTENTION"
+  | "DEGRADED"
+  | "DEPROVISIONING";
+export type ServiceMeshControlPlaneManagementImplementationEnum =
+  | "IMPLEMENTATION_UNSPECIFIED"
+  | "ISTIOD"
+  | "TRAFFIC_DIRECTOR"
+  | "UPDATING";
+/** Status of control plane management. */
+export interface ServiceMeshControlPlaneManagement {
+  /** LifecycleState of control plane management. */
+  state?: ServiceMeshControlPlaneManagementStateEnum | (string & {}) | undefined;
+  /** Explanation of state. */
+  details?: ServiceMeshStatusDetailsList | undefined;
+  /** Output only. Implementation of managed control plane. */
+  implementation?: ServiceMeshControlPlaneManagementImplementationEnum | (string & {}) | undefined;
 }
 /** **Service Mesh**: State for a single Membership, as analyzed by the Service Mesh Hub Controller. */
 export interface ServiceMeshMembershipState {
-  /** Output only. Status of control plane management */
-  controlPlaneManagement?: ServiceMeshControlPlaneManagement | undefined;
   /** Output only. List of conditions reported for this membership. */
   conditions?: ServiceMeshConditionList | undefined;
   /** Output only. Status of data plane management. */
   dataPlaneManagement?: ServiceMeshDataPlaneManagement | undefined;
+  /** Output only. Status of control plane management */
+  controlPlaneManagement?: ServiceMeshControlPlaneManagement | undefined;
+}
+/** **FleetObservability**: Membership-specific Feature state for fleetobservability. */
+export type FleetObservabilityMembershipState = CancelOperationRequest;
+export type FeatureStateCodeEnum = "CODE_UNSPECIFIED" | "OK" | "WARNING" | "ERROR";
+/** FeatureState describes the high-level state of a Feature. It may be used to describe a Feature's state at the environ-level, or per-membershop, depending on the context. */
+export interface FeatureState {
+  /** The high-level, machine-readable status of this Feature. */
+  code?: FeatureStateCodeEnum | (string & {}) | undefined;
+  /** A human-readable description of the current status. */
+  description?: string | undefined;
+  /** The time this status and any related Feature-specific details were updated. */
+  updateTime?: string | undefined;
+}
+export type StatusCodeEnum = "CODE_UNSPECIFIED" | "OK" | "FAILED" | "UNKNOWN";
+/** Status specifies state for the subcomponent. */
+export interface Status {
+  /** Code specifies AppDevExperienceFeature's subcomponent ready state. */
+  code?: StatusCodeEnum | (string & {}) | undefined;
+  /** Description is populated if Code is Failed, explaining why it has failed. */
+  description?: string | undefined;
+}
+/** State for App Dev Exp Feature. */
+export interface AppDevExperienceFeatureState {
+  /** Status of subcomponent that detects configured Service Mesh resources. */
+  networkingInstallSucceeded?: Status | undefined;
+}
+export type IdentityServiceMembershipStateStateEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "OK"
+  | "ERROR";
+/** Configuration options for the AIS diagnostic interface. */
+export interface IdentityServiceDiagnosticInterface {
+  /** Determines whether to enable the diagnostic interface. */
+  enabled?: boolean | undefined;
+  /** Determines the expiration time of the diagnostic interface enablement. When reached, requests to the interface would be automatically rejected. */
+  expirationTime?: string | undefined;
+}
+/** Holds non-protocol-related configuration options. */
+export interface IdentityServiceIdentityServiceOptions {
+  /** Configuration options for the AIS diagnostic interface. */
+  diagnosticInterface?: IdentityServiceDiagnosticInterface | undefined;
+  /** Determines the lifespan of STS tokens issued by Anthos Identity Service. */
+  sessionDuration?: string | undefined;
+}
+export type StringList = Array<string>;
+export type StringMap = { [key: string]: string | undefined };
+/** Configuration for the SAML Auth flow. */
+export interface IdentityServiceSamlConfig {
+  /** Optional. The SAML attribute to read groups from. This value is expected to be a string and will be passed along as-is (with the option of being prefixed by the `group_prefix`). */
+  groupsAttribute?: string | undefined;
+  /** Required. The URI where the SAML IdP exposes the SSO service. */
+  identityProviderSsoUri?: string | undefined;
+  /** Optional. Prefix to prepend to group name. */
+  groupPrefix?: string | undefined;
+  /** Required. The list of IdP certificates to validate the SAML response against. */
+  identityProviderCertificates?: StringList | undefined;
+  /** Optional. Prefix to prepend to user name. */
+  userPrefix?: string | undefined;
+  /** Optional. The SAML attribute to read username from. If unspecified, the username will be read from the NameID element of the assertion in SAML response. This value is expected to be a string and will be passed along as-is (with the option of being prefixed by the `user_prefix`). */
+  userAttribute?: string | undefined;
+  /** Required. The entity ID of the SAML IdP. */
+  identityProviderId?: string | undefined;
+  /** Optional. The mapping of additional user attributes like nickname, birthday and address etc.. `key` is the name of this additional attribute. `value` is a string presenting as CEL(common expression language, go/cel) used for getting the value from the resources. Take nickname as an example, in this case, `key` is "attribute.nickname" and `value` is "assertion.nickname". */
+  attributeMapping?: StringMap | undefined;
+}
+/** Server settings for the external LDAP server. */
+export interface IdentityServiceServerConfig {
+  /** Optional. Contains a Base64 encoded, PEM formatted certificate authority certificate for the LDAP server. This must be provided for the "ldaps" and "startTLS" connections. */
+  certificateAuthorityData?: string | undefined;
+  /** Optional. Defines the connection type to communicate with the LDAP server. If `starttls` or `ldaps` is specified, the certificate_authority_data should not be empty. */
+  connectionType?: string | undefined;
+  /** Required. Defines the hostname or IP of the LDAP server. Port is optional and will default to 389, if unspecified. For example, "ldap.server.example" or "10.10.10.10:389". */
+  host?: string | undefined;
+}
+/** Contains the properties for locating and authenticating groups in the directory. */
+export interface IdentityServiceGroupConfig {
+  /** Required. The location of the subtree in the LDAP directory to search for group entries. */
+  baseDn?: string | undefined;
+  /** Optional. The identifying name of each group a user belongs to. For example, if this is set to "distinguishedName" then RBACs and other group expectations should be written as full DNs. This defaults to "distinguishedName". */
+  idAttribute?: string | undefined;
+  /** Optional. Optional filter to be used when searching for groups a user belongs to. This can be used to explicitly match only certain groups in order to reduce the amount of groups returned for each user. This defaults to "(objectClass=Group)". */
+  filter?: string | undefined;
+}
+/** Defines where users exist in the LDAP directory. */
+export interface IdentityServiceUserConfig {
+  /** Required. The location of the subtree in the LDAP directory to search for user entries. */
+  baseDn?: string | undefined;
+  /** Optional. Filter to apply when searching for the user. This can be used to further restrict the user accounts which are allowed to login. This defaults to "(objectClass=User)". */
+  filter?: string | undefined;
+  /** Optional. The name of the attribute which matches against the input username. This is used to find the user in the LDAP database e.g. "(=)" and is combined with the optional filter field. This defaults to "userPrincipalName". */
+  loginAttribute?: string | undefined;
+  /** Optional. Determines which attribute to use as the user's identity after they are authenticated. This is distinct from the loginAttribute field to allow users to login with a username, but then have their actual identifier be an email address or full Distinguished Name (DN). For example, setting loginAttribute to "sAMAccountName" and identifierAttribute to "userPrincipalName" would allow a user to login as "bsmith", but actual RBAC policies for the user would be written as "bsmith@example.com". Using "userPrincipalName" is recommended since this will be unique for each user. This defaults to "userPrincipalName". */
+  idAttribute?: string | undefined;
+}
+/** The structure holds the LDAP simple binding credential. */
+export interface IdentityServiceSimpleBindCredentials {
+  /** Required. Input only. The password of the service account object/user. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Required. The distinguished name(DN) of the service account object/user. */
+  dn?: string | undefined;
+  /** Output only. The encrypted password of the service account object/user. */
+  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+}
+/** Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
+export interface IdentityServiceServiceAccountConfig {
+  /** Credentials for basic auth. */
+  simpleBindCredentials?: IdentityServiceSimpleBindCredentials | undefined;
+}
+/** Configuration for the LDAP Auth flow. */
+export interface IdentityServiceLdapConfig {
+  /** Required. Server settings for the external LDAP server. */
+  server?: IdentityServiceServerConfig | undefined;
+  /** Optional. Contains the properties for locating and authenticating groups in the directory. */
+  group?: IdentityServiceGroupConfig | undefined;
+  /** Required. Defines where users exist in the LDAP directory. */
+  user?: IdentityServiceUserConfig | undefined;
+  /** Required. Contains the credentials of the service account which is authorized to perform the LDAP search in the directory. The credentials can be supplied by the combination of the DN and password or the client certificate. */
+  serviceAccount?: IdentityServiceServiceAccountConfig | undefined;
+}
+/** Configuration for the AzureAD Auth flow. */
+export interface IdentityServiceAzureADConfig {
+  /** The redirect URL that kubectl uses for authorization. */
+  kubectlRedirectUri?: string | undefined;
+  /** Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant. */
+  tenant?: string | undefined;
+  /** Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Output only. Encrypted AzureAD client secret. */
+  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Claim in the AzureAD ID Token that holds the user details. */
+  userClaim?: string | undefined;
+  /** ID for the registered client application that makes authentication requests to the Azure AD identity provider. */
+  clientId?: string | undefined;
+  /** Optional. Format of the AzureAD groups that the client wants for auth. */
+  groupFormat?: string | undefined;
+}
+/** Configuration for the Google Plugin Auth flow. */
+export interface IdentityServiceGoogleConfig {
+  /** Disable automatic configuration of Google Plugin on supported platforms. */
+  disable?: boolean | undefined;
+}
+/** Configuration for OIDC Auth flow. */
+export interface IdentityServiceOidcConfig {
+  /** Prefix to prepend to group name. */
+  groupPrefix?: string | undefined;
+  /** PEM-encoded CA for OIDC provider. */
+  certificateAuthorityData?: string | undefined;
+  /** Prefix to prepend to user name. */
+  userPrefix?: string | undefined;
+  /** Claim in OIDC ID token that holds group information. */
+  groupsClaim?: string | undefined;
+  /** ID for OIDC client application. */
+  clientId?: string | undefined;
+  /** Comma-separated list of key-value pairs. */
+  extraParams?: string | undefined;
+  /** Output only. Encrypted OIDC Client secret */
+  encryptedClientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Comma-separated list of identifiers. */
+  scopes?: string | undefined;
+  /** Enable access token. */
+  enableAccessToken?: boolean | undefined;
+  /** Registered redirect uri to redirect users going through OAuth flow using kubectl plugin. */
+  kubectlRedirectUri?: string | undefined;
+  /** URI for the OIDC provider. This should point to the level below .well-known/openid-configuration. */
+  issuerUri?: string | undefined;
+  /** Input only. Unencrypted OIDC client secret will be passed to the GKE Hub CLH. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Flag to denote if reverse proxy is used to connect to auth provider. This flag should be set to true when provider is not reachable by Google Cloud Console. */
+  deployCloudConsoleProxy?: boolean | undefined;
+  /** Claim in OIDC ID token that holds username. */
+  userClaim?: string | undefined;
+}
+/** Configuration of an auth method for a member/cluster. Only one authentication method (e.g., OIDC and LDAP) can be set per AuthMethod. */
+export interface IdentityServiceAuthMethod {
+  /** SAML specific configuration. */
+  samlConfig?: IdentityServiceSamlConfig | undefined;
+  /** LDAP specific configuration. */
+  ldapConfig?: IdentityServiceLdapConfig | undefined;
+  /** AzureAD specific Configuration. */
+  azureadConfig?: IdentityServiceAzureADConfig | undefined;
+  /** Identifier for auth config. */
+  name?: string | undefined;
+  /** Proxy server address to use for auth method. */
+  proxy?: string | undefined;
+  /** GoogleConfig specific configuration. */
+  googleConfig?: IdentityServiceGoogleConfig | undefined;
+  /** OIDC specific configuration. */
+  oidcConfig?: IdentityServiceOidcConfig | undefined;
+}
+export type IdentityServiceAuthMethodList = Array<IdentityServiceAuthMethod>;
+/** **Anthos Identity Service**: Configuration for a single Membership. */
+export interface IdentityServiceMembershipSpec {
+  /** Optional. non-protocol-related configuration options. */
+  identityServiceOptions?: IdentityServiceIdentityServiceOptions | undefined;
+  /** A member may support multiple auth methods. */
+  authMethods?: IdentityServiceAuthMethodList | undefined;
+}
+/** **Anthos Identity Service**: State for a single Membership. */
+export interface IdentityServiceMembershipState {
+  /** Deployment state on this member */
+  state?: IdentityServiceMembershipStateStateEnum | (string & {}) | undefined;
+  /** Installed AIS version. This is the AIS version installed on this member. The values makes sense iff state is OK. */
+  installedVersion?: string | undefined;
+  /** Last reconciled membership configuration */
+  memberConfig?: IdentityServiceMembershipSpec | undefined;
+  /** The reason of the failure. */
+  failureReason?: string | undefined;
+}
+export type PolicyControllerMembershipStateStateEnum =
+  | "LIFECYCLE_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DECOMMISSIONING"
+  | "CLUSTER_ERROR"
+  | "HUB_ERROR"
+  | "SUSPENDED"
+  | "DETACHED";
+export type PolicyControllerOnClusterStateStateEnum =
+  | "LIFECYCLE_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DECOMMISSIONING"
+  | "CLUSTER_ERROR"
+  | "HUB_ERROR"
+  | "SUSPENDED"
+  | "DETACHED";
+/** OnClusterState represents the state of a sub-component of Policy Controller. */
+export interface PolicyControllerOnClusterState {
+  /** Surface potential errors or information logs. */
+  details?: string | undefined;
+  /** The lifecycle state of this component. */
+  state?: PolicyControllerOnClusterStateStateEnum | (string & {}) | undefined;
+}
+export type PolicyControllerOnClusterStateMap = {
+  [key: string]: PolicyControllerOnClusterState | undefined;
+};
+/** The state of the policy controller policy content */
+export interface PolicyControllerPolicyContentState {
+  /** The state of the any bundles included in the chosen version of the manifest */
+  bundleStates?: PolicyControllerOnClusterStateMap | undefined;
+  /** The state of the template library */
+  templateLibraryState?: PolicyControllerOnClusterState | undefined;
+  /** The state of the referential data sync configuration. This could represent the state of either the syncSet object(s) or the config object, depending on the version of PoCo configured by the user. */
+  referentialSyncConfigState?: PolicyControllerOnClusterState | undefined;
+}
+/** **Policy Controller**: State for a single cluster. */
+export interface PolicyControllerMembershipState {
+  /** The overall Policy Controller lifecycle state observed by the Hub Feature controller. */
+  state?: PolicyControllerMembershipStateStateEnum | (string & {}) | undefined;
+  /** Currently these include (also serving as map keys): 1. "admission" 2. "audit" 3. "mutation" */
+  componentStates?: PolicyControllerOnClusterStateMap | undefined;
+  /** The overall content state observed by the Hub Feature controller. */
+  policyContentState?: PolicyControllerPolicyContentState | undefined;
 }
 export type WorkloadIdentityIdentityProviderStateDetailCodeEnum =
   | "IDENTITY_PROVIDER_STATE_UNSPECIFIED"
@@ -549,46 +549,52 @@ export interface WorkloadIdentityMembershipState {
   /** The state of the Identity Providers corresponding to the membership. */
   identityProviderStateDetails?: WorkloadIdentityIdentityProviderStateDetailMap | undefined;
 }
-/** Version for Hierarchy Controller */
-export interface ConfigManagementHierarchyControllerVersion {
-  /** Version for Hierarchy Controller extension */
-  extension?: string | undefined;
-  /** Version for open source HNC */
-  hnc?: string | undefined;
+/** IgnoredMembership represents a membership ignored by the feature. A membership can be ignored because it was manually upgraded to a newer version than RC default. */
+export interface ClusterUpgradeIgnoredMembership {
+  /** Time when the membership was first set to ignored. */
+  ignoredTime?: string | undefined;
+  /** Reason why the membership is ignored. */
+  reason?: string | undefined;
 }
-export type ConfigManagementHierarchyControllerDeploymentStateExtensionEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementHierarchyControllerDeploymentStateHncEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-/** Deployment state for Hierarchy Controller */
-export interface ConfigManagementHierarchyControllerDeploymentState {
-  /** The deployment state for Hierarchy Controller extension (e.g. v0.7.0-hc.1) */
-  extension?:
-    | ConfigManagementHierarchyControllerDeploymentStateExtensionEnum
-    | (string & {})
-    | undefined;
-  /** The deployment state for open source HNC (e.g. v0.7.0-hc.0) */
-  hnc?: ConfigManagementHierarchyControllerDeploymentStateHncEnum | (string & {}) | undefined;
-}
-/** State for Hierarchy Controller */
-export interface ConfigManagementHierarchyControllerState {
-  /** The version for Hierarchy Controller */
-  version?: ConfigManagementHierarchyControllerVersion | undefined;
-  /** The deployment state for Hierarchy Controller */
-  state?: ConfigManagementHierarchyControllerDeploymentState | undefined;
-}
-/** The build version of Gatekeeper Policy Controller is using. */
-export interface ConfigManagementPolicyControllerVersion {
-  /** The gatekeeper image tag that is composed of ACM version, git tag, build number. */
+/** GKEUpgrade represents a GKE provided upgrade, e.g., control plane upgrade. */
+export interface ClusterUpgradeGKEUpgrade {
+  /** Version of the upgrade, e.g., "1.22.1-gke.100". It should be a valid version. It must not exceet 99 characters. */
   version?: string | undefined;
+  /** Name of the upgrade, e.g., "k8s_control_plane". It should be a valid upgrade name. It must not exceet 99 characters. */
+  name?: string | undefined;
+}
+export type ClusterUpgradeUpgradeStatusCodeEnum =
+  | "CODE_UNSPECIFIED"
+  | "INELIGIBLE"
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "SOAKING"
+  | "FORCED_SOAKING"
+  | "COMPLETE";
+/** UpgradeStatus provides status information for each upgrade. */
+export interface ClusterUpgradeUpgradeStatus {
+  /** Reason for this status. */
+  reason?: string | undefined;
+  /** Status code of the upgrade. */
+  code?: ClusterUpgradeUpgradeStatusCodeEnum | (string & {}) | undefined;
+  /** Last timestamp the status was updated. */
+  updateTime?: string | undefined;
+}
+/** ScopeGKEUpgradeState is a GKEUpgrade and its state per-membership. */
+export interface ClusterUpgradeMembershipGKEUpgradeState {
+  /** Which upgrade to track the state. */
+  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
+  /** Status of the upgrade. */
+  status?: ClusterUpgradeUpgradeStatus | undefined;
+}
+export type ClusterUpgradeMembershipGKEUpgradeStateList =
+  Array<ClusterUpgradeMembershipGKEUpgradeState>;
+/** Per-membership state for this feature. */
+export interface ClusterUpgradeMembershipState {
+  /** Whether this membership is ignored by the feature. For example, manually upgraded clusters can be ignored if they are newer than the default versions of its release channel. */
+  ignored?: ClusterUpgradeIgnoredMembership | undefined;
+  /** Actual upgrade state against desired. */
+  upgrades?: ClusterUpgradeMembershipGKEUpgradeStateList | undefined;
 }
 export type ConfigManagementPolicyControllerMigrationStageEnum =
   | "STAGE_UNSPECIFIED"
@@ -596,10 +602,15 @@ export type ConfigManagementPolicyControllerMigrationStageEnum =
   | "POCO_MANAGED";
 /** State for the migration of PolicyController from ACM -> PoCo Hub. */
 export interface ConfigManagementPolicyControllerMigration {
-  /** Last time this membership spec was copied to PoCo feature. */
-  copyTime?: string | undefined;
   /** Stage of the migration. */
   stage?: ConfigManagementPolicyControllerMigrationStageEnum | (string & {}) | undefined;
+  /** Last time this membership spec was copied to PoCo feature. */
+  copyTime?: string | undefined;
+}
+/** The build version of Gatekeeper Policy Controller is using. */
+export interface ConfigManagementPolicyControllerVersion {
+  /** The gatekeeper image tag that is composed of ACM version, git tag, build number. */
+  version?: string | undefined;
 }
 export type ConfigManagementGatekeeperDeploymentStateGatekeeperControllerManagerStateEnum =
   | "DEPLOYMENT_STATE_UNSPECIFIED"
@@ -639,33 +650,353 @@ export interface ConfigManagementGatekeeperDeploymentState {
 }
 /** State for PolicyControllerState. */
 export interface ConfigManagementPolicyControllerState {
-  /** The version of Gatekeeper Policy Controller deployed. */
-  version?: ConfigManagementPolicyControllerVersion | undefined;
   /** Record state of ACM -> PoCo Hub migration for this feature. */
   migration?: ConfigManagementPolicyControllerMigration | undefined;
+  /** The version of Gatekeeper Policy Controller deployed. */
+  version?: ConfigManagementPolicyControllerVersion | undefined;
   /** The state about the policy controller installation. */
   deploymentState?: ConfigManagementGatekeeperDeploymentState | undefined;
 }
-/** Errors pertaining to the installation of ACM */
-export interface ConfigManagementInstallError {
-  /** A string representing the user facing error message */
-  errorMessage?: string | undefined;
+/** Version for Hierarchy Controller */
+export interface ConfigManagementHierarchyControllerVersion {
+  /** Version for Hierarchy Controller extension */
+  extension?: string | undefined;
+  /** Version for open source HNC */
+  hnc?: string | undefined;
 }
-export type ConfigManagementInstallErrorList = Array<ConfigManagementInstallError>;
-export type ConfigManagementOperatorStateDeploymentStateEnum =
+export type ConfigManagementHierarchyControllerDeploymentStateExtensionEnum =
   | "DEPLOYMENT_STATE_UNSPECIFIED"
   | "NOT_INSTALLED"
   | "INSTALLED"
   | "ERROR"
   | "PENDING";
-/** State information for an ACM's Operator */
-export interface ConfigManagementOperatorState {
-  /** Install errors. */
-  errors?: ConfigManagementInstallErrorList | undefined;
-  /** The semenatic version number of the operator */
+export type ConfigManagementHierarchyControllerDeploymentStateHncEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+/** Deployment state for Hierarchy Controller */
+export interface ConfigManagementHierarchyControllerDeploymentState {
+  /** The deployment state for Hierarchy Controller extension (e.g. v0.7.0-hc.1) */
+  extension?:
+    | ConfigManagementHierarchyControllerDeploymentStateExtensionEnum
+    | (string & {})
+    | undefined;
+  /** The deployment state for open source HNC (e.g. v0.7.0-hc.0) */
+  hnc?: ConfigManagementHierarchyControllerDeploymentStateHncEnum | (string & {}) | undefined;
+}
+/** State for Hierarchy Controller */
+export interface ConfigManagementHierarchyControllerState {
+  /** The version for Hierarchy Controller */
+  version?: ConfigManagementHierarchyControllerVersion | undefined;
+  /** The deployment state for Hierarchy Controller */
+  state?: ConfigManagementHierarchyControllerDeploymentState | undefined;
+}
+export type ConfigManagementConfigSyncStateStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CONFIG_SYNC_NOT_INSTALLED"
+  | "CONFIG_SYNC_INSTALLED"
+  | "CONFIG_SYNC_ERROR"
+  | "CONFIG_SYNC_PENDING";
+/** Errors pertaining to the installation of Config Sync */
+export interface ConfigManagementConfigSyncError {
+  /** A string representing the user facing error message */
+  errorMessage?: string | undefined;
+}
+export type ConfigManagementConfigSyncErrorList = Array<ConfigManagementConfigSyncError>;
+export type ConfigManagementSyncStateCodeEnum =
+  | "SYNC_CODE_UNSPECIFIED"
+  | "SYNCED"
+  | "PENDING"
+  | "ERROR"
+  | "NOT_CONFIGURED"
+  | "NOT_INSTALLED"
+  | "UNAUTHORIZED"
+  | "UNREACHABLE";
+/** A Kubernetes object's GVK */
+export interface ConfigManagementGroupVersionKind {
+  /** Kubernetes Kind */
+  kind?: string | undefined;
+  /** Kubernetes Group */
+  group?: string | undefined;
+  /** Kubernetes Version */
   version?: string | undefined;
-  /** The state of the Operator's deployment */
-  deploymentState?: ConfigManagementOperatorStateDeploymentStateEnum | (string & {}) | undefined;
+}
+/** Model for a config file in the git repo with an associated Sync error */
+export interface ConfigManagementErrorResource {
+  /** Namespace of the resource that is causing an error */
+  resourceNamespace?: string | undefined;
+  /** Metadata name of the resource that is causing an error */
+  resourceName?: string | undefined;
+  /** Path in the git repo of the erroneous config */
+  sourcePath?: string | undefined;
+  /** Group/version/kind of the resource that is causing an error */
+  resourceGvk?: ConfigManagementGroupVersionKind | undefined;
+}
+export type ConfigManagementErrorResourceList = Array<ConfigManagementErrorResource>;
+/** An ACM created error representing a problem syncing configurations */
+export interface ConfigManagementSyncError {
+  /** An ACM defined error code */
+  code?: string | undefined;
+  /** A list of config(s) associated with the error, if any */
+  errorResources?: ConfigManagementErrorResourceList | undefined;
+  /** A description of the error */
+  errorMessage?: string | undefined;
+}
+export type ConfigManagementSyncErrorList = Array<ConfigManagementSyncError>;
+/** State indicating an ACM's progress syncing configurations to a cluster */
+export interface ConfigManagementSyncState {
+  /** Token indicating the state of the importer. */
+  importToken?: string | undefined;
+  /** Sync status code */
+  code?: ConfigManagementSyncStateCodeEnum | (string & {}) | undefined;
+  /** A list of errors resulting from problematic configs. This list will be truncated after 100 errors, although it is unlikely for that many errors to simultaneously exist. */
+  errors?: ConfigManagementSyncErrorList | undefined;
+  /** Token indicating the state of the syncer. */
+  syncToken?: string | undefined;
+  /** Deprecated: use last_sync_time instead. Timestamp of when ACM last successfully synced the repo The time format is specified in https://golang.org/pkg/time/#Time.String */
+  lastSync?: string | undefined;
+  /** Timestamp type of when ACM last successfully synced the repo */
+  lastSyncTime?: string | undefined;
+  /** Token indicating the state of the repo. */
+  sourceToken?: string | undefined;
+}
+export type ConfigManagementConfigSyncDeploymentStateReconcilerManagerEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateRootReconcilerEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateResourceGroupControllerManagerEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateOtelCollectorEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateMonitorEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateSyncerEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateImporterEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateAdmissionWebhookEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+export type ConfigManagementConfigSyncDeploymentStateGitSyncEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "ERROR"
+  | "PENDING";
+/** The state of ConfigSync's deployment on a cluster */
+export interface ConfigManagementConfigSyncDeploymentState {
+  /** Deployment state of reconciler-manager pod */
+  reconcilerManager?:
+    | ConfigManagementConfigSyncDeploymentStateReconcilerManagerEnum
+    | (string & {})
+    | undefined;
+  /** Deployment state of root-reconciler */
+  rootReconciler?:
+    | ConfigManagementConfigSyncDeploymentStateRootReconcilerEnum
+    | (string & {})
+    | undefined;
+  /** Deployment state of resource-group-controller-manager */
+  resourceGroupControllerManager?:
+    | ConfigManagementConfigSyncDeploymentStateResourceGroupControllerManagerEnum
+    | (string & {})
+    | undefined;
+  /** Deployment state of otel-collector */
+  otelCollector?:
+    | ConfigManagementConfigSyncDeploymentStateOtelCollectorEnum
+    | (string & {})
+    | undefined;
+  /** Deployment state of the monitor pod */
+  monitor?: ConfigManagementConfigSyncDeploymentStateMonitorEnum | (string & {}) | undefined;
+  /** Deployment state of the syncer pod */
+  syncer?: ConfigManagementConfigSyncDeploymentStateSyncerEnum | (string & {}) | undefined;
+  /** Deployment state of the importer pod */
+  importer?: ConfigManagementConfigSyncDeploymentStateImporterEnum | (string & {}) | undefined;
+  /** Deployment state of admission-webhook */
+  admissionWebhook?:
+    | ConfigManagementConfigSyncDeploymentStateAdmissionWebhookEnum
+    | (string & {})
+    | undefined;
+  /** Deployment state of the git-sync pod */
+  gitSync?: ConfigManagementConfigSyncDeploymentStateGitSyncEnum | (string & {}) | undefined;
+}
+export type ConfigManagementConfigSyncStateRootsyncCrdEnum =
+  | "CRD_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "TERMINATING"
+  | "INSTALLING";
+export type ConfigManagementConfigSyncStateClusterLevelStopSyncingStateEnum =
+  | "STOP_SYNCING_STATE_UNSPECIFIED"
+  | "NOT_STOPPED"
+  | "PENDING"
+  | "STOPPED";
+/** Specific versioning information pertaining to ConfigSync's Pods */
+export interface ConfigManagementConfigSyncVersion {
+  /** Version of the deployed importer pod */
+  importer?: string | undefined;
+  /** Version of the deployed otel-collector pod */
+  otelCollector?: string | undefined;
+  /** Version of the deployed monitor pod */
+  monitor?: string | undefined;
+  /** Version of the deployed reconciler container in root-reconciler pod */
+  rootReconciler?: string | undefined;
+  /** Version of the deployed git-sync pod */
+  gitSync?: string | undefined;
+  /** Version of the deployed resource-group-controller-manager pod */
+  resourceGroupControllerManager?: string | undefined;
+  /** Version of the deployed reconciler-manager pod */
+  reconcilerManager?: string | undefined;
+  /** Version of the deployed admission-webhook pod */
+  admissionWebhook?: string | undefined;
+  /** Version of the deployed syncer pod */
+  syncer?: string | undefined;
+}
+export type ConfigManagementConfigSyncStateReposyncCrdEnum =
+  | "CRD_STATE_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "INSTALLED"
+  | "TERMINATING"
+  | "INSTALLING";
+/** State information for ConfigSync */
+export interface ConfigManagementConfigSyncState {
+  /** Output only. The state of CS This field summarizes the other fields in this message. */
+  state?: ConfigManagementConfigSyncStateStateEnum | (string & {}) | undefined;
+  /** Output only. Errors pertaining to the installation of Config Sync. */
+  errors?: ConfigManagementConfigSyncErrorList | undefined;
+  /** Output only. The state of ConfigSync's process to sync configs to a cluster */
+  syncState?: ConfigManagementSyncState | undefined;
+  /** Output only. Information about the deployment of ConfigSync, including the version of the various Pods deployed */
+  deploymentState?: ConfigManagementConfigSyncDeploymentState | undefined;
+  /** Output only. The state of the RootSync CRD */
+  rootsyncCrd?: ConfigManagementConfigSyncStateRootsyncCrdEnum | (string & {}) | undefined;
+  /** Output only. Whether syncing resources to the cluster is stopped at the cluster level. */
+  clusterLevelStopSyncingState?:
+    | ConfigManagementConfigSyncStateClusterLevelStopSyncingStateEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The version of ConfigSync deployed */
+  version?: ConfigManagementConfigSyncVersion | undefined;
+  /** Output only. The number of RootSync and RepoSync CRs in the cluster. */
+  crCount?: number | undefined;
+  /** Output only. The state of the Reposync CRD */
+  reposyncCrd?: ConfigManagementConfigSyncStateReposyncCrdEnum | (string & {}) | undefined;
+}
+/** Configuration for Hierarchy Controller */
+export interface ConfigManagementHierarchyControllerConfig {
+  /** Whether hierarchical resource quota is enabled in this cluster. */
+  enableHierarchicalResourceQuota?: boolean | undefined;
+  /** Whether pod tree labels are enabled in this cluster. */
+  enablePodTreeLabels?: boolean | undefined;
+  /** Whether Hierarchy Controller is enabled in this cluster. */
+  enabled?: boolean | undefined;
+}
+/** OCI repo configuration for a single cluster */
+export interface ConfigManagementOciConfig {
+  /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
+  gcpServiceAccountEmail?: string | undefined;
+  /** Required. The OCI image repository URL for the package to sync from. e.g. `LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY_NAME/PACKAGE_NAME`. */
+  syncRepo?: string | undefined;
+  /** Optional. The absolute path of the directory that contains the local resources. Default: the root directory of the image. */
+  policyDir?: string | undefined;
+  /** Optional. Period in seconds between consecutive syncs. Default: 15. */
+  syncWaitSecs?: string | undefined;
+  /** Required. Type of secret configured for access to the OCI repo. Must be one of `gcenode`, `gcpserviceaccount`, `k8sserviceaccount` or `none`. The validation of this is case-sensitive. */
+  secretType?: string | undefined;
+}
+/** Git repo configuration for a single cluster. */
+export interface ConfigManagementGitConfig {
+  /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
+  gcpServiceAccountEmail?: string | undefined;
+  /** Optional. The branch of the repository to sync from. Default: master. */
+  syncBranch?: string | undefined;
+  /** Optional. Git revision (tag or hash) or branch to sync from. Default `HEAD`. If not `HEAD`, takes precedence over `sync_branch` field. When using a hash, must be a full hash, and not an abbreviated form. */
+  syncRev?: string | undefined;
+  /** Optional. Period in seconds between consecutive syncs. Default: 15. */
+  syncWaitSecs?: string | undefined;
+  /** Optional. The path within the Git repository that represents the top level of the repo to sync. Default: the root directory of the repository. */
+  policyDir?: string | undefined;
+  /** Required. The URL of the Git repository to use as the source of truth. */
+  syncRepo?: string | undefined;
+  /** Optional. URL for the HTTPS proxy to be used when communicating with the Git repo. Defines an HTTPS_PROXY environment variable and only accepts `https` or unadorned URLs. For example, `https://proxy.internal.business.co:443` or `proxy.internal.business.co:443`. If using an unadorned URL, make sure the communication between your proxy server and Git host is secure. Rejects `http://` URLs. Only specify when secret_type is `cookiefile`, `token`, or `none`. */
+  httpsProxy?: string | undefined;
+  /** Required. Type of secret configured for access to the Git repo. Must be one of `ssh`, `cookiefile`, `gcenode`, `token`, `gcpserviceaccount`, `githubapp` or `none`. The validation of this is case-sensitive. */
+  secretType?: string | undefined;
+}
+/** Configuration for a container override. */
+export interface ConfigManagementContainerOverride {
+  /** Optional. The cpu request of the container. Use the following CPU resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu. */
+  cpuRequest?: string | undefined;
+  /** Optional. The memory request of the container. Use the following memory resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory. */
+  memoryRequest?: string | undefined;
+  /** Required. The name of the container. */
+  containerName?: string | undefined;
+  /** Optional. The cpu limit of the container. Use the following CPU resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu. */
+  cpuLimit?: string | undefined;
+  /** Optional. The memory limit of the container. Use the following memory resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory. */
+  memoryLimit?: string | undefined;
+}
+export type ConfigManagementContainerOverrideList = Array<ConfigManagementContainerOverride>;
+/** Configuration for a deployment override. */
+export interface ConfigManagementDeploymentOverride {
+  /** Optional. The containers of the deployment resource to be overridden. */
+  containers?: ConfigManagementContainerOverrideList | undefined;
+  /** Required. The name of the deployment resource to be overridden. */
+  deploymentName?: string | undefined;
+  /** Required. The namespace of the deployment resource to be overridden. */
+  deploymentNamespace?: string | undefined;
+}
+export type ConfigManagementDeploymentOverrideList = Array<ConfigManagementDeploymentOverride>;
+/** Configuration for Config Sync */
+export interface ConfigManagementConfigSync {
+  /** Optional. The Email of the Google Cloud Service Account (GSA) used for exporting Config Sync metrics to Cloud Monitoring and Cloud Monarch when Workload Identity is enabled. The GSA should have the Monitoring Metric Writer (roles/monitoring.metricWriter) IAM role. The Kubernetes ServiceAccount `default` in the namespace `config-management-monitoring` should be bound to the GSA. Deprecated: If Workload Identity Federation for GKE is enabled, Google Cloud Service Account is no longer needed for exporting Config Sync metrics: https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/how-to/monitor-config-sync-cloud-monitoring#custom-monitoring. */
+  metricsGcpServiceAccountEmail?: string | undefined;
+  /** Optional. Specifies whether the Config Sync repo is in `hierarchy` or `unstructured` mode. Defaults to `hierarchy`. See https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/concepts/configs#organize-configs for an explanation. */
+  sourceFormat?: string | undefined;
+  /** Optional. OCI repo configuration for the cluster */
+  oci?: ConfigManagementOciConfig | undefined;
+  /** Optional. Git repo configuration for the cluster. */
+  git?: ConfigManagementGitConfig | undefined;
+  /** Optional. Set to true to enable the Config Sync admission webhook to prevent drifts. If set to false, disables the Config Sync admission webhook and does not prevent drifts. Defaults to false. See https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/prevent-config-drift for details. */
+  preventDrift?: boolean | undefined;
+  /** Optional. Enables the installation of Config Sync. If set to true, the Feature will manage Config Sync resources, and apply the other ConfigSync fields if they exist. If set to false, the Feature will ignore all other ConfigSync fields and delete the Config Sync resources. If omitted, ConfigSync is considered enabled if the git or oci field is present. */
+  enabled?: boolean | undefined;
+  /** Optional. Configuration for deployment overrides. Applies only to Config Sync deployments with containers that are not a root or namespace reconciler: `reconciler-manager`, `otel-collector`, `resource-group-controller-manager`, `admission-webhook`. To override a root or namespace reconciler, use the rootsync or reposync fields at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/rootsync-reposync-fields#override-resources instead. */
+  deploymentOverrides?: ConfigManagementDeploymentOverrideList | undefined;
+  /** Optional. Set to true to stop syncing configs for a single cluster. Default to false. */
+  stopSyncing?: boolean | undefined;
 }
 export type ConfigManagementPolicyControllerMonitoringBackendsItemEnum =
   | "MONITORING_BACKEND_UNSPECIFIED"
@@ -681,435 +1012,289 @@ export interface ConfigManagementPolicyControllerMonitoring {
 }
 /** Configuration for Policy Controller */
 export interface ConfigManagementPolicyController {
-  /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
-  /** Logs all denies and dry run failures. */
-  logDeniesEnabled?: boolean | undefined;
-  /** Enables the installation of Policy Controller. If false, the rest of PolicyController fields take no effect. */
-  enabled?: boolean | undefined;
-  /** Installs the default template library along with Policy Controller. */
-  templateLibraryInstalled?: boolean | undefined;
-  /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
-  referentialRulesEnabled?: boolean | undefined;
-  /** Output only. Last time this membership spec was updated. */
-  updateTime?: string | undefined;
   /** The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster. */
   exemptableNamespaces?: StringList | undefined;
-  /** Enable or disable mutation in policy controller. If true, mutation CRDs, webhook and controller deployment will be deployed to the cluster. */
-  mutationEnabled?: boolean | undefined;
   /** Monitoring specifies the configuration of monitoring. */
   monitoring?: ConfigManagementPolicyControllerMonitoring | undefined;
+  /** Enables the installation of Policy Controller. If false, the rest of PolicyController fields take no effect. */
+  enabled?: boolean | undefined;
+  /** Output only. Last time this membership spec was updated. */
+  updateTime?: string | undefined;
+  /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
+  referentialRulesEnabled?: boolean | undefined;
+  /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
+  auditIntervalSeconds?: string | undefined;
+  /** Enable or disable mutation in policy controller. If true, mutation CRDs, webhook and controller deployment will be deployed to the cluster. */
+  mutationEnabled?: boolean | undefined;
+  /** Logs all denies and dry run failures. */
+  logDeniesEnabled?: boolean | undefined;
+  /** Installs the default template library along with Policy Controller. */
+  templateLibraryInstalled?: boolean | undefined;
 }
 export type ConfigManagementMembershipSpecManagementEnum =
   | "MANAGEMENT_UNSPECIFIED"
   | "MANAGEMENT_AUTOMATIC"
   | "MANAGEMENT_MANUAL";
-/** OCI repo configuration for a single cluster */
-export interface ConfigManagementOciConfig {
-  /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
-  /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
-  gcpServiceAccountEmail?: string | undefined;
-  /** Required. Type of secret configured for access to the OCI repo. Must be one of `gcenode`, `gcpserviceaccount`, `k8sserviceaccount` or `none`. The validation of this is case-sensitive. */
-  secretType?: string | undefined;
-  /** Optional. The absolute path of the directory that contains the local resources. Default: the root directory of the image. */
-  policyDir?: string | undefined;
-  /** Required. The OCI image repository URL for the package to sync from. e.g. `LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY_NAME/PACKAGE_NAME`. */
-  syncRepo?: string | undefined;
-}
-/** Configuration for a container override. */
-export interface ConfigManagementContainerOverride {
-  /** Required. The name of the container. */
-  containerName?: string | undefined;
-  /** Optional. The memory request of the container. Use the following memory resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory. */
-  memoryRequest?: string | undefined;
-  /** Optional. The memory limit of the container. Use the following memory resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory. */
-  memoryLimit?: string | undefined;
-  /** Optional. The cpu limit of the container. Use the following CPU resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu. */
-  cpuLimit?: string | undefined;
-  /** Optional. The cpu request of the container. Use the following CPU resource units: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu. */
-  cpuRequest?: string | undefined;
-}
-export type ConfigManagementContainerOverrideList = Array<ConfigManagementContainerOverride>;
-/** Configuration for a deployment override. */
-export interface ConfigManagementDeploymentOverride {
-  /** Required. The namespace of the deployment resource to be overridden. */
-  deploymentNamespace?: string | undefined;
-  /** Optional. The containers of the deployment resource to be overridden. */
-  containers?: ConfigManagementContainerOverrideList | undefined;
-  /** Required. The name of the deployment resource to be overridden. */
-  deploymentName?: string | undefined;
-}
-export type ConfigManagementDeploymentOverrideList = Array<ConfigManagementDeploymentOverride>;
-/** Git repo configuration for a single cluster. */
-export interface ConfigManagementGitConfig {
-  /** Required. The URL of the Git repository to use as the source of truth. */
-  syncRepo?: string | undefined;
-  /** Optional. Git revision (tag or hash) or branch to sync from. Default `HEAD`. If not `HEAD`, takes precedence over `sync_branch` field. When using a hash, must be a full hash, and not an abbreviated form. */
-  syncRev?: string | undefined;
-  /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
-  gcpServiceAccountEmail?: string | undefined;
-  /** Optional. The branch of the repository to sync from. Default: master. */
-  syncBranch?: string | undefined;
-  /** Optional. URL for the HTTPS proxy to be used when communicating with the Git repo. Defines an HTTPS_PROXY environment variable and only accepts `https` or unadorned URLs. For example, `https://proxy.internal.business.co:443` or `proxy.internal.business.co:443`. If using an unadorned URL, make sure the communication between your proxy server and Git host is secure. Rejects `http://` URLs. Only specify when secret_type is `cookiefile`, `token`, or `none`. */
-  httpsProxy?: string | undefined;
-  /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
-  /** Optional. The path within the Git repository that represents the top level of the repo to sync. Default: the root directory of the repository. */
-  policyDir?: string | undefined;
-  /** Required. Type of secret configured for access to the Git repo. Must be one of `ssh`, `cookiefile`, `gcenode`, `token`, `gcpserviceaccount`, `githubapp` or `none`. The validation of this is case-sensitive. */
-  secretType?: string | undefined;
-}
-/** Configuration for Config Sync */
-export interface ConfigManagementConfigSync {
-  /** Optional. Set to true to enable the Config Sync admission webhook to prevent drifts. If set to false, disables the Config Sync admission webhook and does not prevent drifts. Defaults to false. See https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/prevent-config-drift for details. */
-  preventDrift?: boolean | undefined;
-  /** Optional. Enables the installation of Config Sync. If set to true, the Feature will manage Config Sync resources, and apply the other ConfigSync fields if they exist. If set to false, the Feature will ignore all other ConfigSync fields and delete the Config Sync resources. If omitted, ConfigSync is considered enabled if the git or oci field is present. */
-  enabled?: boolean | undefined;
-  /** Optional. OCI repo configuration for the cluster */
-  oci?: ConfigManagementOciConfig | undefined;
-  /** Optional. Specifies whether the Config Sync repo is in `hierarchy` or `unstructured` mode. Defaults to `hierarchy`. See https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/concepts/configs#organize-configs for an explanation. */
-  sourceFormat?: string | undefined;
-  /** Optional. Configuration for deployment overrides. Applies only to Config Sync deployments with containers that are not a root or namespace reconciler: `reconciler-manager`, `otel-collector`, `resource-group-controller-manager`, `admission-webhook`. To override a root or namespace reconciler, use the rootsync or reposync fields at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/rootsync-reposync-fields#override-resources instead. */
-  deploymentOverrides?: ConfigManagementDeploymentOverrideList | undefined;
-  /** Optional. Git repo configuration for the cluster. */
-  git?: ConfigManagementGitConfig | undefined;
-  /** Optional. Set to true to stop syncing configs for a single cluster. Default to false. */
-  stopSyncing?: boolean | undefined;
-  /** Optional. The Email of the Google Cloud Service Account (GSA) used for exporting Config Sync metrics to Cloud Monitoring and Cloud Monarch when Workload Identity is enabled. The GSA should have the Monitoring Metric Writer (roles/monitoring.metricWriter) IAM role. The Kubernetes ServiceAccount `default` in the namespace `config-management-monitoring` should be bound to the GSA. Deprecated: If Workload Identity Federation for GKE is enabled, Google Cloud Service Account is no longer needed for exporting Config Sync metrics: https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/how-to/monitor-config-sync-cloud-monitoring#custom-monitoring. */
-  metricsGcpServiceAccountEmail?: string | undefined;
-}
-/** Configuration for Hierarchy Controller */
-export interface ConfigManagementHierarchyControllerConfig {
-  /** Whether pod tree labels are enabled in this cluster. */
-  enablePodTreeLabels?: boolean | undefined;
-  /** Whether hierarchical resource quota is enabled in this cluster. */
-  enableHierarchicalResourceQuota?: boolean | undefined;
-  /** Whether Hierarchy Controller is enabled in this cluster. */
-  enabled?: boolean | undefined;
-}
 /** **Anthos Config Management**: Configuration for a single cluster. Intended to parallel the ConfigManagement CR. */
 export interface ConfigManagementMembershipSpec {
+  /** Optional. Hierarchy Controller configuration for the cluster. Deprecated: Configuring Hierarchy Controller through the configmanagement feature is no longer recommended. Use https://github.com/kubernetes-sigs/hierarchical-namespaces instead. */
+  hierarchyController?: ConfigManagementHierarchyControllerConfig | undefined;
+  /** Optional. Config Sync configuration for the cluster. */
+  configSync?: ConfigManagementConfigSync | undefined;
   /** Optional. Policy Controller configuration for the cluster. Deprecated: Configuring Policy Controller through the configmanagement feature is no longer recommended. Use the policycontroller feature instead. */
   policyController?: ConfigManagementPolicyController | undefined;
   /** Optional. Deprecated: Automatic Feature management is in Preview and is unavailable in version 1.21.0 and later, after which Config Sync only supports manual upgrades. If set to manual upgrades, clear this field instead, which is behaviorally equivalent but helps prevent compatibility issues with newer fields. */
   management?: ConfigManagementMembershipSpecManagementEnum | (string & {}) | undefined;
-  /** Optional. User-specified cluster name used by the Config Sync cluster-name-selector annotation or ClusterSelector object, for applying configs to only a subset of clusters. Read more about the cluster-name-selector annotation and ClusterSelector object at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/cluster-scoped-objects#limiting-configs. Only set this field if a name different from the cluster's fleet membership name is used by the Config Sync cluster-name-selector annotation or ClusterSelector. */
-  cluster?: string | undefined;
-  /** Optional. Config Sync configuration for the cluster. */
-  configSync?: ConfigManagementConfigSync | undefined;
-  /** Optional. Hierarchy Controller configuration for the cluster. Deprecated: Configuring Hierarchy Controller through the configmanagement feature is no longer recommended. Use https://github.com/kubernetes-sigs/hierarchical-namespaces instead. */
-  hierarchyController?: ConfigManagementHierarchyControllerConfig | undefined;
   /** Optional. Version of Config Sync to install. Defaults to the latest supported Config Sync version if the config_sync field is enabled. See supported versions at https://cloud.google.com/kubernetes-engine/config-sync/docs/get-support-config-sync#version_support_policy. */
   version?: string | undefined;
+  /** Optional. User-specified cluster name used by the Config Sync cluster-name-selector annotation or ClusterSelector object, for applying configs to only a subset of clusters. Read more about the cluster-name-selector annotation and ClusterSelector object at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/cluster-scoped-objects#limiting-configs. Only set this field if a name different from the cluster's fleet membership name is used by the Config Sync cluster-name-selector annotation or ClusterSelector. */
+  cluster?: string | undefined;
 }
-export type ConfigManagementConfigSyncStateRootsyncCrdEnum =
-  | "CRD_STATE_UNSPECIFIED"
+export type ConfigManagementOperatorStateDeploymentStateEnum =
+  | "DEPLOYMENT_STATE_UNSPECIFIED"
   | "NOT_INSTALLED"
   | "INSTALLED"
-  | "TERMINATING"
-  | "INSTALLING";
-export type ConfigManagementConfigSyncStateReposyncCrdEnum =
-  | "CRD_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "TERMINATING"
-  | "INSTALLING";
-export type ConfigManagementConfigSyncStateClusterLevelStopSyncingStateEnum =
-  | "STOP_SYNCING_STATE_UNSPECIFIED"
-  | "NOT_STOPPED"
-  | "PENDING"
-  | "STOPPED";
-export type ConfigManagementConfigSyncStateStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CONFIG_SYNC_NOT_INSTALLED"
-  | "CONFIG_SYNC_INSTALLED"
-  | "CONFIG_SYNC_ERROR"
-  | "CONFIG_SYNC_PENDING";
-/** Errors pertaining to the installation of Config Sync */
-export type ConfigManagementConfigSyncError = ConfigManagementInstallError;
-export type ConfigManagementConfigSyncErrorList = Array<ConfigManagementInstallError>;
-export type ConfigManagementSyncStateCodeEnum =
-  | "SYNC_CODE_UNSPECIFIED"
-  | "SYNCED"
-  | "PENDING"
   | "ERROR"
-  | "NOT_CONFIGURED"
-  | "NOT_INSTALLED"
-  | "UNAUTHORIZED"
-  | "UNREACHABLE";
-/** A Kubernetes object's GVK */
-export interface ConfigManagementGroupVersionKind {
-  /** Kubernetes Group */
-  group?: string | undefined;
-  /** Kubernetes Version */
+  | "PENDING";
+/** Errors pertaining to the installation of ACM */
+export type ConfigManagementInstallError = ConfigManagementConfigSyncError;
+export type ConfigManagementInstallErrorList = Array<ConfigManagementConfigSyncError>;
+/** State information for an ACM's Operator */
+export interface ConfigManagementOperatorState {
+  /** The semenatic version number of the operator */
   version?: string | undefined;
-  /** Kubernetes Kind */
-  kind?: string | undefined;
-}
-/** Model for a config file in the git repo with an associated Sync error */
-export interface ConfigManagementErrorResource {
-  /** Metadata name of the resource that is causing an error */
-  resourceName?: string | undefined;
-  /** Path in the git repo of the erroneous config */
-  sourcePath?: string | undefined;
-  /** Group/version/kind of the resource that is causing an error */
-  resourceGvk?: ConfigManagementGroupVersionKind | undefined;
-  /** Namespace of the resource that is causing an error */
-  resourceNamespace?: string | undefined;
-}
-export type ConfigManagementErrorResourceList = Array<ConfigManagementErrorResource>;
-/** An ACM created error representing a problem syncing configurations */
-export interface ConfigManagementSyncError {
-  /** A list of config(s) associated with the error, if any */
-  errorResources?: ConfigManagementErrorResourceList | undefined;
-  /** A description of the error */
-  errorMessage?: string | undefined;
-  /** An ACM defined error code */
-  code?: string | undefined;
-}
-export type ConfigManagementSyncErrorList = Array<ConfigManagementSyncError>;
-/** State indicating an ACM's progress syncing configurations to a cluster */
-export interface ConfigManagementSyncState {
-  /** Sync status code */
-  code?: ConfigManagementSyncStateCodeEnum | (string & {}) | undefined;
-  /** A list of errors resulting from problematic configs. This list will be truncated after 100 errors, although it is unlikely for that many errors to simultaneously exist. */
-  errors?: ConfigManagementSyncErrorList | undefined;
-  /** Timestamp type of when ACM last successfully synced the repo */
-  lastSyncTime?: string | undefined;
-  /** Token indicating the state of the syncer. */
-  syncToken?: string | undefined;
-  /** Deprecated: use last_sync_time instead. Timestamp of when ACM last successfully synced the repo The time format is specified in https://golang.org/pkg/time/#Time.String */
-  lastSync?: string | undefined;
-  /** Token indicating the state of the importer. */
-  importToken?: string | undefined;
-  /** Token indicating the state of the repo. */
-  sourceToken?: string | undefined;
-}
-/** Specific versioning information pertaining to ConfigSync's Pods */
-export interface ConfigManagementConfigSyncVersion {
-  /** Version of the deployed reconciler container in root-reconciler pod */
-  rootReconciler?: string | undefined;
-  /** Version of the deployed syncer pod */
-  syncer?: string | undefined;
-  /** Version of the deployed resource-group-controller-manager pod */
-  resourceGroupControllerManager?: string | undefined;
-  /** Version of the deployed admission-webhook pod */
-  admissionWebhook?: string | undefined;
-  /** Version of the deployed git-sync pod */
-  gitSync?: string | undefined;
-  /** Version of the deployed otel-collector pod */
-  otelCollector?: string | undefined;
-  /** Version of the deployed monitor pod */
-  monitor?: string | undefined;
-  /** Version of the deployed reconciler-manager pod */
-  reconcilerManager?: string | undefined;
-  /** Version of the deployed importer pod */
-  importer?: string | undefined;
-}
-export type ConfigManagementConfigSyncDeploymentStateSyncerEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateAdmissionWebhookEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateRootReconcilerEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateOtelCollectorEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateGitSyncEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateImporterEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateResourceGroupControllerManagerEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateMonitorEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-export type ConfigManagementConfigSyncDeploymentStateReconcilerManagerEnum =
-  | "DEPLOYMENT_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLED"
-  | "ERROR"
-  | "PENDING";
-/** The state of ConfigSync's deployment on a cluster */
-export interface ConfigManagementConfigSyncDeploymentState {
-  /** Deployment state of the syncer pod */
-  syncer?: ConfigManagementConfigSyncDeploymentStateSyncerEnum | (string & {}) | undefined;
-  /** Deployment state of admission-webhook */
-  admissionWebhook?:
-    | ConfigManagementConfigSyncDeploymentStateAdmissionWebhookEnum
-    | (string & {})
-    | undefined;
-  /** Deployment state of root-reconciler */
-  rootReconciler?:
-    | ConfigManagementConfigSyncDeploymentStateRootReconcilerEnum
-    | (string & {})
-    | undefined;
-  /** Deployment state of otel-collector */
-  otelCollector?:
-    | ConfigManagementConfigSyncDeploymentStateOtelCollectorEnum
-    | (string & {})
-    | undefined;
-  /** Deployment state of the git-sync pod */
-  gitSync?: ConfigManagementConfigSyncDeploymentStateGitSyncEnum | (string & {}) | undefined;
-  /** Deployment state of the importer pod */
-  importer?: ConfigManagementConfigSyncDeploymentStateImporterEnum | (string & {}) | undefined;
-  /** Deployment state of resource-group-controller-manager */
-  resourceGroupControllerManager?:
-    | ConfigManagementConfigSyncDeploymentStateResourceGroupControllerManagerEnum
-    | (string & {})
-    | undefined;
-  /** Deployment state of the monitor pod */
-  monitor?: ConfigManagementConfigSyncDeploymentStateMonitorEnum | (string & {}) | undefined;
-  /** Deployment state of reconciler-manager pod */
-  reconcilerManager?:
-    | ConfigManagementConfigSyncDeploymentStateReconcilerManagerEnum
-    | (string & {})
-    | undefined;
-}
-/** State information for ConfigSync */
-export interface ConfigManagementConfigSyncState {
-  /** Output only. The state of the RootSync CRD */
-  rootsyncCrd?: ConfigManagementConfigSyncStateRootsyncCrdEnum | (string & {}) | undefined;
-  /** Output only. The number of RootSync and RepoSync CRs in the cluster. */
-  crCount?: number | undefined;
-  /** Output only. The state of the Reposync CRD */
-  reposyncCrd?: ConfigManagementConfigSyncStateReposyncCrdEnum | (string & {}) | undefined;
-  /** Output only. Whether syncing resources to the cluster is stopped at the cluster level. */
-  clusterLevelStopSyncingState?:
-    | ConfigManagementConfigSyncStateClusterLevelStopSyncingStateEnum
-    | (string & {})
-    | undefined;
-  /** Output only. The state of CS This field summarizes the other fields in this message. */
-  state?: ConfigManagementConfigSyncStateStateEnum | (string & {}) | undefined;
-  /** Output only. Errors pertaining to the installation of Config Sync. */
-  errors?: ConfigManagementConfigSyncErrorList | undefined;
-  /** Output only. The state of ConfigSync's process to sync configs to a cluster */
-  syncState?: ConfigManagementSyncState | undefined;
-  /** Output only. The version of ConfigSync deployed */
-  version?: ConfigManagementConfigSyncVersion | undefined;
-  /** Output only. Information about the deployment of ConfigSync, including the version of the various Pods deployed */
-  deploymentState?: ConfigManagementConfigSyncDeploymentState | undefined;
+  /** The state of the Operator's deployment */
+  deploymentState?: ConfigManagementOperatorStateDeploymentStateEnum | (string & {}) | undefined;
+  /** Install errors. */
+  errors?: ConfigManagementInstallErrorList | undefined;
 }
 /** **Anthos Config Management**: State for a single cluster. */
 export interface ConfigManagementMembershipState {
-  /** Output only. Hierarchy Controller status */
-  hierarchyControllerState?: ConfigManagementHierarchyControllerState | undefined;
-  /** Output only. PolicyController status */
-  policyControllerState?: ConfigManagementPolicyControllerState | undefined;
   /** Output only. The Kubernetes API server version of the cluster. */
   kubernetesApiServerVersion?: string | undefined;
-  /** Output only. Current install status of ACM's Operator */
-  operatorState?: ConfigManagementOperatorState | undefined;
+  /** Output only. PolicyController status */
+  policyControllerState?: ConfigManagementPolicyControllerState | undefined;
+  /** Output only. Hierarchy Controller status */
+  hierarchyControllerState?: ConfigManagementHierarchyControllerState | undefined;
   /** Output only. This field is set to the `cluster_name` field of the Membership Spec if it is not empty. Otherwise, it is set to the cluster's fleet membership name. */
   clusterName?: string | undefined;
-  /** Output only. Membership configuration in the cluster. This represents the actual state in the cluster, while the MembershipSpec in the FeatureSpec represents the intended state */
-  membershipSpec?: ConfigManagementMembershipSpec | undefined;
   /** Output only. Current sync status */
   configSyncState?: ConfigManagementConfigSyncState | undefined;
-}
-export type PolicyControllerOnClusterStateStateEnum =
-  | "LIFECYCLE_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DECOMMISSIONING"
-  | "CLUSTER_ERROR"
-  | "HUB_ERROR"
-  | "SUSPENDED"
-  | "DETACHED";
-/** OnClusterState represents the state of a sub-component of Policy Controller. */
-export interface PolicyControllerOnClusterState {
-  /** Surface potential errors or information logs. */
-  details?: string | undefined;
-  /** The lifecycle state of this component. */
-  state?: PolicyControllerOnClusterStateStateEnum | (string & {}) | undefined;
-}
-export type PolicyControllerOnClusterStateMap = {
-  [key: string]: PolicyControllerOnClusterState | undefined;
-};
-export type PolicyControllerMembershipStateStateEnum =
-  | "LIFECYCLE_STATE_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "INSTALLING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DECOMMISSIONING"
-  | "CLUSTER_ERROR"
-  | "HUB_ERROR"
-  | "SUSPENDED"
-  | "DETACHED";
-/** The state of the policy controller policy content */
-export interface PolicyControllerPolicyContentState {
-  /** The state of the referential data sync configuration. This could represent the state of either the syncSet object(s) or the config object, depending on the version of PoCo configured by the user. */
-  referentialSyncConfigState?: PolicyControllerOnClusterState | undefined;
-  /** The state of the any bundles included in the chosen version of the manifest */
-  bundleStates?: PolicyControllerOnClusterStateMap | undefined;
-  /** The state of the template library */
-  templateLibraryState?: PolicyControllerOnClusterState | undefined;
-}
-/** **Policy Controller**: State for a single cluster. */
-export interface PolicyControllerMembershipState {
-  /** Currently these include (also serving as map keys): 1. "admission" 2. "audit" 3. "mutation" */
-  componentStates?: PolicyControllerOnClusterStateMap | undefined;
-  /** The overall Policy Controller lifecycle state observed by the Hub Feature controller. */
-  state?: PolicyControllerMembershipStateStateEnum | (string & {}) | undefined;
-  /** The overall content state observed by the Hub Feature controller. */
-  policyContentState?: PolicyControllerPolicyContentState | undefined;
+  /** Output only. Membership configuration in the cluster. This represents the actual state in the cluster, while the MembershipSpec in the FeatureSpec represents the intended state */
+  membershipSpec?: ConfigManagementMembershipSpec | undefined;
+  /** Output only. Current install status of ACM's Operator */
+  operatorState?: ConfigManagementOperatorState | undefined;
 }
 /** MembershipFeatureState contains Feature status information for a single Membership. */
 export interface MembershipFeatureState {
-  /** Fleet observability membership state. */
-  fleetobservability?: CancelOperationRequest | undefined;
-  /** Appdevexperience specific state. */
-  appdevexperience?: AppDevExperienceFeatureState | undefined;
-  /** The high-level state of this Feature for a single membership. */
-  state?: FeatureState | undefined;
-  /** ClusterUpgrade state. */
-  clusterupgrade?: ClusterUpgradeMembershipState | undefined;
-  /** Identity Service-specific state. */
-  identityservice?: IdentityServiceMembershipState | undefined;
   /** Service Mesh-specific state. */
   servicemesh?: ServiceMeshMembershipState | undefined;
-  /** Workload Identity membership specific state. */
-  workloadidentity?: WorkloadIdentityMembershipState | undefined;
-  /** Config Management-specific state. */
-  configmanagement?: ConfigManagementMembershipState | undefined;
+  /** Fleet observability membership state. */
+  fleetobservability?: CancelOperationRequest | undefined;
+  /** The high-level state of this Feature for a single membership. */
+  state?: FeatureState | undefined;
+  /** Appdevexperience specific state. */
+  appdevexperience?: AppDevExperienceFeatureState | undefined;
+  /** Identity Service-specific state. */
+  identityservice?: IdentityServiceMembershipState | undefined;
   /** Policycontroller-specific state. */
   policycontroller?: PolicyControllerMembershipState | undefined;
+  /** Workload Identity membership specific state. */
+  workloadidentity?: WorkloadIdentityMembershipState | undefined;
+  /** ClusterUpgrade state. */
+  clusterupgrade?: ClusterUpgradeMembershipState | undefined;
+  /** Config Management-specific state. */
+  configmanagement?: ConfigManagementMembershipState | undefined;
 }
 export type MembershipFeatureStateMap = { [key: string]: MembershipFeatureState | undefined };
+/** ScopeFeatureState contains Scope-wide Feature status information. */
+export interface ScopeFeatureState {
+  /** Output only. The "running state" of the Feature in this Scope. */
+  state?: FeatureState | undefined;
+}
+export type ScopeFeatureStateMap = { [key: string]: ScopeFeatureState | undefined };
+export type ServiceMeshMembershipSpecConfigApiEnum =
+  | "CONFIG_API_UNSPECIFIED"
+  | "CONFIG_API_ISTIO"
+  | "CONFIG_API_GATEWAY";
+export type ServiceMeshMembershipSpecManagementEnum =
+  | "MANAGEMENT_UNSPECIFIED"
+  | "MANAGEMENT_AUTOMATIC"
+  | "MANAGEMENT_MANUAL"
+  | "MANAGEMENT_NOT_INSTALLED";
+export type ServiceMeshMembershipSpecControlPlaneEnum =
+  | "CONTROL_PLANE_MANAGEMENT_UNSPECIFIED"
+  | "AUTOMATIC"
+  | "MANUAL";
+/** **Service Mesh**: Spec for a single Membership for the servicemesh feature */
+export interface ServiceMeshMembershipSpec {
+  /** Optional. Specifies the API that will be used for configuring the mesh workloads. */
+  configApi?: ServiceMeshMembershipSpecConfigApiEnum | (string & {}) | undefined;
+  /** Optional. Enables automatic Service Mesh management. */
+  management?: ServiceMeshMembershipSpecManagementEnum | (string & {}) | undefined;
+  /** Deprecated: use `management` instead Enables automatic control plane management. */
+  controlPlane?: ServiceMeshMembershipSpecControlPlaneEnum | (string & {}) | undefined;
+}
+export type PolicyControllerHubConfigInstallSpecEnum =
+  | "INSTALL_SPEC_UNSPECIFIED"
+  | "INSTALL_SPEC_NOT_INSTALLED"
+  | "INSTALL_SPEC_ENABLED"
+  | "INSTALL_SPEC_SUSPENDED"
+  | "INSTALL_SPEC_DETACHED";
+/** BundleInstallSpec is the specification configuration for a single managed bundle. */
+export interface PolicyControllerBundleInstallSpec {
+  /** The set of namespaces to be exempted from the bundle. */
+  exemptedNamespaces?: StringList | undefined;
+}
+export type PolicyControllerBundleInstallSpecMap = {
+  [key: string]: PolicyControllerBundleInstallSpec | undefined;
+};
+export type PolicyControllerTemplateLibraryConfigInstallationEnum =
+  | "INSTALLATION_UNSPECIFIED"
+  | "NOT_INSTALLED"
+  | "ALL";
+/** The config specifying which default library templates to install. */
+export interface PolicyControllerTemplateLibraryConfig {
+  /** Configures the manner in which the template library is installed on the cluster. */
+  installation?: PolicyControllerTemplateLibraryConfigInstallationEnum | (string & {}) | undefined;
+}
+/** PolicyContentSpec defines the user's desired content configuration on the cluster. */
+export interface PolicyControllerPolicyContentSpec {
+  /** map of bundle name to BundleInstallSpec. The bundle name maps to the `bundleName` key in the `policycontroller.gke.io/constraintData` annotation on a constraint. */
+  bundles?: PolicyControllerBundleInstallSpecMap | undefined;
+  /** Configures the installation of the Template Library. */
+  templateLibrary?: PolicyControllerTemplateLibraryConfig | undefined;
+}
+/** Toleration of a node taint. */
+export interface PolicyControllerToleration {
+  /** Matches a taint effect. */
+  effect?: string | undefined;
+  /** Matches a taint operator. */
+  operator?: string | undefined;
+  /** Matches a taint value. */
+  value?: string | undefined;
+  /** Matches a taint key (not necessarily unique). */
+  key?: string | undefined;
+}
+export type PolicyControllerTolerationList = Array<PolicyControllerToleration>;
+/** ResourceList contains container resource requirements. */
+export interface PolicyControllerResourceList {
+  /** Memory requirement expressed in Kubernetes resource units. */
+  memory?: string | undefined;
+  /** CPU requirement expressed in Kubernetes resource units. */
+  cpu?: string | undefined;
+}
+/** ResourceRequirements describes the compute resource requirements. */
+export interface PolicyControllerResourceRequirements {
+  /** Requests describes the amount of compute resources reserved for the container by the kube-scheduler. */
+  requests?: PolicyControllerResourceList | undefined;
+  /** Limits describes the maximum amount of compute resources allowed for use by the running container. */
+  limits?: PolicyControllerResourceList | undefined;
+}
+export type PolicyControllerPolicyControllerDeploymentConfigPodAffinityEnum =
+  | "AFFINITY_UNSPECIFIED"
+  | "NO_AFFINITY"
+  | "ANTI_AFFINITY";
+/** Deployment-specific configuration. */
+export interface PolicyControllerPolicyControllerDeploymentConfig {
+  /** Pod replica count. */
+  replicaCount?: string | undefined;
+  /** Pod tolerations of node taints. */
+  podTolerations?: PolicyControllerTolerationList | undefined;
+  /** Container resource requirements. */
+  containerResources?: PolicyControllerResourceRequirements | undefined;
+  /** Pod affinity configuration. */
+  podAffinity?:
+    | PolicyControllerPolicyControllerDeploymentConfigPodAffinityEnum
+    | (string & {})
+    | undefined;
+  /** Pod anti-affinity enablement. Deprecated: use `pod_affinity` instead. */
+  podAntiAffinity?: boolean | undefined;
+}
+export type PolicyControllerPolicyControllerDeploymentConfigMap = {
+  [key: string]: PolicyControllerPolicyControllerDeploymentConfig | undefined;
+};
+export type PolicyControllerMonitoringConfigBackendsItemEnum =
+  | "MONITORING_BACKEND_UNSPECIFIED"
+  | "PROMETHEUS"
+  | "CLOUD_MONITORING";
+export type PolicyControllerMonitoringConfigBackendsItemEnumList = Array<
+  PolicyControllerMonitoringConfigBackendsItemEnum | (string & {})
+>;
+/** MonitoringConfig specifies the backends Policy Controller should export metrics to. For example, to specify metrics should be exported to Cloud Monitoring and Prometheus, specify backends: ["cloudmonitoring", "prometheus"] */
+export interface PolicyControllerMonitoringConfig {
+  /** Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export. */
+  backends?: PolicyControllerMonitoringConfigBackendsItemEnumList | undefined;
+}
+/** Configuration for Policy Controller */
+export interface PolicyControllerHubConfig {
+  /** The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster. */
+  exemptableNamespaces?: StringList | undefined;
+  /** Logs all denies and dry run failures. */
+  logDeniesEnabled?: boolean | undefined;
+  /** The install_spec represents the intended state specified by the latest request that mutated install_spec in the feature spec, not the lifecycle state of the feature observed by the Hub feature controller that is reported in the feature state. */
+  installSpec?: PolicyControllerHubConfigInstallSpecEnum | (string & {}) | undefined;
+  /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
+  auditIntervalSeconds?: string | undefined;
+  /** Specifies the desired policy content on the cluster */
+  policyContent?: PolicyControllerPolicyContentSpec | undefined;
+  /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
+  referentialRulesEnabled?: boolean | undefined;
+  /** Map of deployment configs to deployments ("admission", "audit", "mutation'). */
+  deploymentConfigs?: PolicyControllerPolicyControllerDeploymentConfigMap | undefined;
+  /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
+  constraintViolationLimit?: string | undefined;
+  /** Monitoring specifies the configuration of monitoring. */
+  monitoring?: PolicyControllerMonitoringConfig | undefined;
+  /** Enables the ability to mutate resources using Policy Controller. */
+  mutationEnabled?: boolean | undefined;
+}
+/** **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR. */
+export interface PolicyControllerMembershipSpec {
+  /** Version of Policy Controller installed. */
+  version?: string | undefined;
+  /** Policy Controller configuration for the cluster. */
+  policyControllerHubConfig?: PolicyControllerHubConfig | undefined;
+}
+export type OriginTypeEnum = "TYPE_UNSPECIFIED" | "FLEET" | "FLEET_OUT_OF_SYNC" | "USER";
+/** Origin defines where this MembershipFeatureSpec originated from. */
+export interface Origin {
+  /** Type specifies which type of origin is set. */
+  type?: OriginTypeEnum | (string & {}) | undefined;
+}
+/** **FleetObservability**: The membership-specific input for FleetObservability feature. */
+export type FleetObservabilityMembershipSpec = CancelOperationRequest;
+/** MembershipFeatureSpec contains configuration information for a single Membership. */
+export interface MembershipFeatureSpec {
+  /** Anthos Service Mesh-specific spec */
+  mesh?: ServiceMeshMembershipSpec | undefined;
+  /** Config Management-specific spec. */
+  configmanagement?: ConfigManagementMembershipSpec | undefined;
+  /** Policy Controller spec. */
+  policycontroller?: PolicyControllerMembershipSpec | undefined;
+  /** Whether this per-Membership spec was inherited from a fleet-level default. This field can be updated by users by either overriding a Membership config (updated to USER implicitly) or setting to FLEET explicitly. */
+  origin?: Origin | undefined;
+  /** Fleet observability membership spec */
+  fleetobservability?: CancelOperationRequest | undefined;
+  /** Identity Service-specific spec. */
+  identityservice?: IdentityServiceMembershipSpec | undefined;
+}
+export type MembershipFeatureSpecMap = { [key: string]: MembershipFeatureSpec | undefined };
+/** ScopeFeatureSpec contains feature specs for a fleet scope. */
+export type ScopeFeatureSpec = CancelOperationRequest;
+export type ScopeFeatureSpecMap = { [key: string]: CancelOperationRequest | undefined };
+export type FeatureResourceStateStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ENABLING"
+  | "ACTIVE"
+  | "DISABLING"
+  | "UPDATING"
+  | "SERVICE_UPDATING";
+/** FeatureResourceState describes the state of a Feature *resource* in the GkeHub API. See `FeatureState` for the "running state" of the Feature in the Fleet and across Memberships. */
+export interface FeatureResourceState {
+  /** The current state of the Feature resource in the Hub API. */
+  state?: FeatureResourceStateStateEnum | (string & {}) | undefined;
+}
 export type FleetObservabilityFleetObservabilityBaseFeatureStateCodeEnum =
   | "CODE_UNSPECIFIED"
   | "OK"
@@ -1154,13 +1339,20 @@ export type WorkloadIdentityWorkloadIdentityPoolStateDetailCodeEnum =
   | "WORKLOAD_IDENTITY_POOL_STATE_ERROR";
 /** WorkloadIdentityPoolStateDetail represents the state of the Workload Identity Pools for the fleet. */
 export interface WorkloadIdentityWorkloadIdentityPoolStateDetail {
-  /** A human-readable description of the current state or returned error. */
-  description?: string | undefined;
   /** The state of the Workload Identity Pool. */
   code?: WorkloadIdentityWorkloadIdentityPoolStateDetailCodeEnum | (string & {}) | undefined;
+  /** A human-readable description of the current state or returned error. */
+  description?: string | undefined;
 }
 export type WorkloadIdentityWorkloadIdentityPoolStateDetailMap = {
   [key: string]: WorkloadIdentityWorkloadIdentityPoolStateDetail | undefined;
+};
+export type WorkloadIdentityFeatureStateNamespaceStatesValueEnum =
+  | "NAMESPACE_STATE_UNSPECIFIED"
+  | "NAMESPACE_STATE_OK"
+  | "NAMESPACE_STATE_ERROR";
+export type WorkloadIdentityFeatureStateNamespaceStatesValueEnumMap = {
+  [key: string]: WorkloadIdentityFeatureStateNamespaceStatesValueEnum | (string & {}) | undefined;
 };
 export type WorkloadIdentityNamespaceStateDetailCodeEnum =
   | "NAMESPACE_STATE_UNSPECIFIED"
@@ -1176,28 +1368,63 @@ export interface WorkloadIdentityNamespaceStateDetail {
 export type WorkloadIdentityNamespaceStateDetailMap = {
   [key: string]: WorkloadIdentityNamespaceStateDetail | undefined;
 };
-export type WorkloadIdentityFeatureStateNamespaceStatesValueEnum =
-  | "NAMESPACE_STATE_UNSPECIFIED"
-  | "NAMESPACE_STATE_OK"
-  | "NAMESPACE_STATE_ERROR";
-export type WorkloadIdentityFeatureStateNamespaceStatesValueEnumMap = {
-  [key: string]: WorkloadIdentityFeatureStateNamespaceStatesValueEnum | (string & {}) | undefined;
-};
 /** **WorkloadIdentity**: Global feature state. */
 export interface WorkloadIdentityFeatureState {
-  /** The full name of the scope-tenancy pool for the fleet. */
-  scopeTenancyWorkloadIdentityPool?: string | undefined;
   /** The state of the Workload Identity Pools for the fleet. */
   workloadIdentityPoolStateDetails?: WorkloadIdentityWorkloadIdentityPoolStateDetailMap | undefined;
-  /** The state of the IAM namespaces for the fleet. */
-  namespaceStateDetails?: WorkloadIdentityNamespaceStateDetailMap | undefined;
+  /** The full name of the scope-tenancy pool for the fleet. */
+  scopeTenancyWorkloadIdentityPool?: string | undefined;
   /** Deprecated, this field will be erased after code is changed to use the new field. */
   namespaceStates?: WorkloadIdentityFeatureStateNamespaceStatesValueEnumMap | undefined;
+  /** The state of the IAM namespaces for the fleet. */
+  namespaceStateDetails?: WorkloadIdentityNamespaceStateDetailMap | undefined;
   /** The full name of the svc.id.goog pool for the fleet. */
   workloadIdentityPool?: string | undefined;
 }
 /** **RBAC RoleBinding Actuation**: An empty state left as an example Hub-wide Feature state. */
 export type RBACRoleBindingActuationFeatureState = CancelOperationRequest;
+/** GKEUpgradeState is a GKEUpgrade and its state at the scope and fleet level. */
+export interface ClusterUpgradeGKEUpgradeState {
+  /** Number of GKE clusters in each status code. */
+  stats?: StringMap | undefined;
+  /** Which upgrade to track the state. */
+  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
+  /** Status of the upgrade. */
+  status?: ClusterUpgradeUpgradeStatus | undefined;
+}
+export type ClusterUpgradeGKEUpgradeStateList = Array<ClusterUpgradeGKEUpgradeState>;
+/** GKEUpgradeFeatureCondition describes the condition of the feature for GKE clusters at a certain point of time. */
+export interface ClusterUpgradeGKEUpgradeFeatureCondition {
+  /** Status of the condition, one of True, False, Unknown. */
+  status?: string | undefined;
+  /** Last timestamp the condition was updated. */
+  updateTime?: string | undefined;
+  /** Reason why the feature is in this status. */
+  reason?: string | undefined;
+  /** Type of the condition, for example, "ready". */
+  type?: string | undefined;
+}
+export type ClusterUpgradeGKEUpgradeFeatureConditionList =
+  Array<ClusterUpgradeGKEUpgradeFeatureCondition>;
+/** GKEUpgradeFeatureState contains feature states for GKE clusters in the scope. */
+export interface ClusterUpgradeGKEUpgradeFeatureState {
+  /** Upgrade state. It will eventually replace `state`. */
+  upgradeState?: ClusterUpgradeGKEUpgradeStateList | undefined;
+  /** Current conditions of the feature. */
+  conditions?: ClusterUpgradeGKEUpgradeFeatureConditionList | undefined;
+}
+export type ClusterUpgradeIgnoredMembershipMap = {
+  [key: string]: ClusterUpgradeIgnoredMembership | undefined;
+};
+/** **ClusterUpgrade**: The state for the fleet-level ClusterUpgrade feature. */
+export interface ClusterUpgradeFleetState {
+  /** Feature state for GKE clusters. */
+  gkeState?: ClusterUpgradeGKEUpgradeFeatureState | undefined;
+  /** A list of memberships ignored by the feature. For example, manually upgraded clusters can be ignored if they are newer than the default versions of its release channel. The membership resource is in the format: `projects/{p}/locations/{l}/membership/{m}`. */
+  ignored?: ClusterUpgradeIgnoredMembershipMap | undefined;
+  /** This fleets whose upstream_fleets contain the current fleet. The fleet name should be either fleet project number or id. */
+  downstreamFleets?: StringList | undefined;
+}
 export type ServiceMeshFeatureConditionCodeEnum =
   | "CODE_UNSPECIFIED"
   | "MESH_IAM_PERMISSION_DENIED"
@@ -1277,12 +1504,12 @@ export type ServiceMeshFeatureConditionSeverityEnum =
 export interface ServiceMeshFeatureCondition {
   /** Unique identifier of the condition which describes the condition recognizable to the user. */
   code?: ServiceMeshFeatureConditionCodeEnum | (string & {}) | undefined;
-  /** A short summary about the issue. */
-  details?: string | undefined;
-  /** Severity level of the condition. */
-  severity?: ServiceMeshFeatureConditionSeverityEnum | (string & {}) | undefined;
   /** Links contains actionable information. */
   documentationLink?: string | undefined;
+  /** Severity level of the condition. */
+  severity?: ServiceMeshFeatureConditionSeverityEnum | (string & {}) | undefined;
+  /** A short summary about the issue. */
+  details?: string | undefined;
 }
 export type ServiceMeshFeatureConditionList = Array<ServiceMeshFeatureCondition>;
 /** **Service Mesh**: State for the whole Hub, as analyzed by the Service Mesh Hub Controller. */
@@ -1290,320 +1517,40 @@ export interface ServiceMeshFeatureState {
   /** Output only. List of conditions reported for this feature. */
   conditions?: ServiceMeshFeatureConditionList | undefined;
 }
-export type ClusterUpgradeIgnoredMembershipMap = {
-  [key: string]: ClusterUpgradeIgnoredMembership | undefined;
-};
-/** GKEUpgradeFeatureCondition describes the condition of the feature for GKE clusters at a certain point of time. */
-export interface ClusterUpgradeGKEUpgradeFeatureCondition {
-  /** Reason why the feature is in this status. */
-  reason?: string | undefined;
-  /** Type of the condition, for example, "ready". */
-  type?: string | undefined;
-  /** Status of the condition, one of True, False, Unknown. */
-  status?: string | undefined;
-  /** Last timestamp the condition was updated. */
-  updateTime?: string | undefined;
-}
-export type ClusterUpgradeGKEUpgradeFeatureConditionList =
-  Array<ClusterUpgradeGKEUpgradeFeatureCondition>;
-/** GKEUpgradeState is a GKEUpgrade and its state at the scope and fleet level. */
-export interface ClusterUpgradeGKEUpgradeState {
-  /** Number of GKE clusters in each status code. */
-  stats?: StringMap | undefined;
-  /** Which upgrade to track the state. */
-  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
-  /** Status of the upgrade. */
-  status?: ClusterUpgradeUpgradeStatus | undefined;
-}
-export type ClusterUpgradeGKEUpgradeStateList = Array<ClusterUpgradeGKEUpgradeState>;
-/** GKEUpgradeFeatureState contains feature states for GKE clusters in the scope. */
-export interface ClusterUpgradeGKEUpgradeFeatureState {
-  /** Current conditions of the feature. */
-  conditions?: ClusterUpgradeGKEUpgradeFeatureConditionList | undefined;
-  /** Upgrade state. It will eventually replace `state`. */
-  upgradeState?: ClusterUpgradeGKEUpgradeStateList | undefined;
-}
-/** **ClusterUpgrade**: The state for the fleet-level ClusterUpgrade feature. */
-export interface ClusterUpgradeFleetState {
-  /** This fleets whose upstream_fleets contain the current fleet. The fleet name should be either fleet project number or id. */
-  downstreamFleets?: StringList | undefined;
-  /** A list of memberships ignored by the feature. For example, manually upgraded clusters can be ignored if they are newer than the default versions of its release channel. The membership resource is in the format: `projects/{p}/locations/{l}/membership/{m}`. */
-  ignored?: ClusterUpgradeIgnoredMembershipMap | undefined;
-  /** Feature state for GKE clusters. */
-  gkeState?: ClusterUpgradeGKEUpgradeFeatureState | undefined;
-}
 /** CommonFeatureState contains Fleet-wide Feature status information. */
 export interface CommonFeatureState {
-  /** Output only. The "running state" of the Feature in this Fleet. */
-  state?: FeatureState | undefined;
   /** FleetObservability feature state. */
   fleetobservability?: FleetObservabilityFeatureState | undefined;
   /** WorkloadIdentity fleet-level state. */
   workloadidentity?: WorkloadIdentityFeatureState | undefined;
   /** RBAC Role Binding Actuation feature state */
   rbacrolebindingactuation?: CancelOperationRequest | undefined;
-  /** Service Mesh-specific state. */
-  servicemesh?: ServiceMeshFeatureState | undefined;
   /** Appdevexperience specific state. */
   appdevexperience?: AppDevExperienceFeatureState | undefined;
+  /** Output only. The "running state" of the Feature in this Fleet. */
+  state?: FeatureState | undefined;
   /** ClusterUpgrade fleet-level state. */
   clusterupgrade?: ClusterUpgradeFleetState | undefined;
+  /** Service Mesh-specific state. */
+  servicemesh?: ServiceMeshFeatureState | undefined;
 }
-export type FeatureResourceStateStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ENABLING"
-  | "ACTIVE"
-  | "DISABLING"
-  | "UPDATING"
-  | "SERVICE_UPDATING";
-/** FeatureResourceState describes the state of a Feature *resource* in the GkeHub API. See `FeatureState` for the "running state" of the Feature in the Fleet and across Memberships. */
-export interface FeatureResourceState {
-  /** The current state of the Feature resource in the Hub API. */
-  state?: FeatureResourceStateStateEnum | (string & {}) | undefined;
-}
-export type ServiceMeshMembershipSpecManagementEnum =
-  | "MANAGEMENT_UNSPECIFIED"
-  | "MANAGEMENT_AUTOMATIC"
-  | "MANAGEMENT_MANUAL"
-  | "MANAGEMENT_NOT_INSTALLED";
-export type ServiceMeshMembershipSpecControlPlaneEnum =
-  | "CONTROL_PLANE_MANAGEMENT_UNSPECIFIED"
-  | "AUTOMATIC"
-  | "MANUAL";
-export type ServiceMeshMembershipSpecConfigApiEnum =
-  | "CONFIG_API_UNSPECIFIED"
-  | "CONFIG_API_ISTIO"
-  | "CONFIG_API_GATEWAY";
-/** **Service Mesh**: Spec for a single Membership for the servicemesh feature */
-export interface ServiceMeshMembershipSpec {
-  /** Optional. Enables automatic Service Mesh management. */
-  management?: ServiceMeshMembershipSpecManagementEnum | (string & {}) | undefined;
-  /** Deprecated: use `management` instead Enables automatic control plane management. */
-  controlPlane?: ServiceMeshMembershipSpecControlPlaneEnum | (string & {}) | undefined;
-  /** Optional. Specifies the API that will be used for configuring the mesh workloads. */
-  configApi?: ServiceMeshMembershipSpecConfigApiEnum | (string & {}) | undefined;
-}
-/** **FleetObservability**: The membership-specific input for FleetObservability feature. */
-export type FleetObservabilityMembershipSpec = CancelOperationRequest;
-export type PolicyControllerTemplateLibraryConfigInstallationEnum =
-  | "INSTALLATION_UNSPECIFIED"
-  | "NOT_INSTALLED"
-  | "ALL";
-/** The config specifying which default library templates to install. */
-export interface PolicyControllerTemplateLibraryConfig {
-  /** Configures the manner in which the template library is installed on the cluster. */
-  installation?: PolicyControllerTemplateLibraryConfigInstallationEnum | (string & {}) | undefined;
-}
-/** BundleInstallSpec is the specification configuration for a single managed bundle. */
-export interface PolicyControllerBundleInstallSpec {
-  /** The set of namespaces to be exempted from the bundle. */
-  exemptedNamespaces?: StringList | undefined;
-}
-export type PolicyControllerBundleInstallSpecMap = {
-  [key: string]: PolicyControllerBundleInstallSpec | undefined;
-};
-/** PolicyContentSpec defines the user's desired content configuration on the cluster. */
-export interface PolicyControllerPolicyContentSpec {
-  /** Configures the installation of the Template Library. */
-  templateLibrary?: PolicyControllerTemplateLibraryConfig | undefined;
-  /** map of bundle name to BundleInstallSpec. The bundle name maps to the `bundleName` key in the `policycontroller.gke.io/constraintData` annotation on a constraint. */
-  bundles?: PolicyControllerBundleInstallSpecMap | undefined;
-}
-export type PolicyControllerMonitoringConfigBackendsItemEnum =
-  | "MONITORING_BACKEND_UNSPECIFIED"
-  | "PROMETHEUS"
-  | "CLOUD_MONITORING";
-export type PolicyControllerMonitoringConfigBackendsItemEnumList = Array<
-  PolicyControllerMonitoringConfigBackendsItemEnum | (string & {})
->;
-/** MonitoringConfig specifies the backends Policy Controller should export metrics to. For example, to specify metrics should be exported to Cloud Monitoring and Prometheus, specify backends: ["cloudmonitoring", "prometheus"] */
-export interface PolicyControllerMonitoringConfig {
-  /** Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export. */
-  backends?: PolicyControllerMonitoringConfigBackendsItemEnumList | undefined;
-}
-/** Toleration of a node taint. */
-export interface PolicyControllerToleration {
-  /** Matches a taint operator. */
-  operator?: string | undefined;
-  /** Matches a taint effect. */
-  effect?: string | undefined;
-  /** Matches a taint value. */
-  value?: string | undefined;
-  /** Matches a taint key (not necessarily unique). */
-  key?: string | undefined;
-}
-export type PolicyControllerTolerationList = Array<PolicyControllerToleration>;
-/** ResourceList contains container resource requirements. */
-export interface PolicyControllerResourceList {
-  /** Memory requirement expressed in Kubernetes resource units. */
-  memory?: string | undefined;
-  /** CPU requirement expressed in Kubernetes resource units. */
-  cpu?: string | undefined;
-}
-/** ResourceRequirements describes the compute resource requirements. */
-export interface PolicyControllerResourceRequirements {
-  /** Requests describes the amount of compute resources reserved for the container by the kube-scheduler. */
-  requests?: PolicyControllerResourceList | undefined;
-  /** Limits describes the maximum amount of compute resources allowed for use by the running container. */
-  limits?: PolicyControllerResourceList | undefined;
-}
-export type PolicyControllerPolicyControllerDeploymentConfigPodAffinityEnum =
-  | "AFFINITY_UNSPECIFIED"
-  | "NO_AFFINITY"
-  | "ANTI_AFFINITY";
-/** Deployment-specific configuration. */
-export interface PolicyControllerPolicyControllerDeploymentConfig {
-  /** Pod tolerations of node taints. */
-  podTolerations?: PolicyControllerTolerationList | undefined;
-  /** Pod anti-affinity enablement. Deprecated: use `pod_affinity` instead. */
-  podAntiAffinity?: boolean | undefined;
-  /** Container resource requirements. */
-  containerResources?: PolicyControllerResourceRequirements | undefined;
-  /** Pod affinity configuration. */
-  podAffinity?:
-    | PolicyControllerPolicyControllerDeploymentConfigPodAffinityEnum
-    | (string & {})
-    | undefined;
-  /** Pod replica count. */
-  replicaCount?: string | undefined;
-}
-export type PolicyControllerPolicyControllerDeploymentConfigMap = {
-  [key: string]: PolicyControllerPolicyControllerDeploymentConfig | undefined;
-};
-export type PolicyControllerHubConfigInstallSpecEnum =
-  | "INSTALL_SPEC_UNSPECIFIED"
-  | "INSTALL_SPEC_NOT_INSTALLED"
-  | "INSTALL_SPEC_ENABLED"
-  | "INSTALL_SPEC_SUSPENDED"
-  | "INSTALL_SPEC_DETACHED";
-/** Configuration for Policy Controller */
-export interface PolicyControllerHubConfig {
-  /** Specifies the desired policy content on the cluster */
-  policyContent?: PolicyControllerPolicyContentSpec | undefined;
-  /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
-  referentialRulesEnabled?: boolean | undefined;
-  /** Logs all denies and dry run failures. */
-  logDeniesEnabled?: boolean | undefined;
-  /** Monitoring specifies the configuration of monitoring. */
-  monitoring?: PolicyControllerMonitoringConfig | undefined;
-  /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
-  /** Map of deployment configs to deployments ("admission", "audit", "mutation'). */
-  deploymentConfigs?: PolicyControllerPolicyControllerDeploymentConfigMap | undefined;
-  /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
-  constraintViolationLimit?: string | undefined;
-  /** The install_spec represents the intended state specified by the latest request that mutated install_spec in the feature spec, not the lifecycle state of the feature observed by the Hub feature controller that is reported in the feature state. */
-  installSpec?: PolicyControllerHubConfigInstallSpecEnum | (string & {}) | undefined;
-  /** Enables the ability to mutate resources using Policy Controller. */
-  mutationEnabled?: boolean | undefined;
-  /** The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster. */
-  exemptableNamespaces?: StringList | undefined;
-}
-/** **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR. */
-export interface PolicyControllerMembershipSpec {
-  /** Policy Controller configuration for the cluster. */
-  policyControllerHubConfig?: PolicyControllerHubConfig | undefined;
-  /** Version of Policy Controller installed. */
-  version?: string | undefined;
-}
-export type OriginTypeEnum = "TYPE_UNSPECIFIED" | "FLEET" | "FLEET_OUT_OF_SYNC" | "USER";
-/** Origin defines where this MembershipFeatureSpec originated from. */
-export interface Origin {
-  /** Type specifies which type of origin is set. */
-  type?: OriginTypeEnum | (string & {}) | undefined;
-}
-/** MembershipFeatureSpec contains configuration information for a single Membership. */
-export interface MembershipFeatureSpec {
-  /** Anthos Service Mesh-specific spec */
-  mesh?: ServiceMeshMembershipSpec | undefined;
-  /** Fleet observability membership spec */
-  fleetobservability?: CancelOperationRequest | undefined;
-  /** Config Management-specific spec. */
-  configmanagement?: ConfigManagementMembershipSpec | undefined;
-  /** Identity Service-specific spec. */
-  identityservice?: IdentityServiceMembershipSpec | undefined;
-  /** Policy Controller spec. */
-  policycontroller?: PolicyControllerMembershipSpec | undefined;
-  /** Whether this per-Membership spec was inherited from a fleet-level default. This field can be updated by users by either overriding a Membership config (updated to USER implicitly) or setting to FLEET explicitly. */
-  origin?: Origin | undefined;
-}
-export type MembershipFeatureSpecMap = { [key: string]: MembershipFeatureSpec | undefined };
 /** CommonFleetDefaultMemberConfigSpec contains default configuration information for memberships of a fleet */
 export interface CommonFleetDefaultMemberConfigSpec {
   /** Config Management-specific spec. */
   configmanagement?: ConfigManagementMembershipSpec | undefined;
+  /** Identity Service-specific spec. */
+  identityservice?: IdentityServiceMembershipSpec | undefined;
   /** Anthos Service Mesh-specific spec */
   mesh?: ServiceMeshMembershipSpec | undefined;
   /** Policy Controller spec. */
   policycontroller?: PolicyControllerMembershipSpec | undefined;
-  /** Identity Service-specific spec. */
-  identityservice?: IdentityServiceMembershipSpec | undefined;
 }
-/** ScopeFeatureState contains Scope-wide Feature status information. */
-export interface ScopeFeatureState {
-  /** Output only. The "running state" of the Feature in this Scope. */
-  state?: FeatureState | undefined;
-}
-export type ScopeFeatureStateMap = { [key: string]: ScopeFeatureState | undefined };
+/** Spec for App Dev Experience Feature. */
+export type AppDevExperienceFeatureSpec = CancelOperationRequest;
 /** **RBAC RoleBinding Actuation**: The Hub-wide input for the RBACRoleBindingActuation feature. */
 export interface RBACRoleBindingActuationFeatureSpec {
   /** The list of allowed custom roles (ClusterRoles). If a ClusterRole is not part of this list, it cannot be used in a Scope RBACRoleBinding. If a ClusterRole in this list is in use, it cannot be removed from the list. */
   allowedCustomRoles?: StringList | undefined;
-}
-/** **Multi-cluster Ingress**: The configuration for the MultiClusterIngress feature. */
-export interface MultiClusterIngressFeatureSpec {
-  /** Fully-qualified Membership name which hosts the MultiClusterIngress CRD. Example: `projects/foo-proj/locations/global/memberships/bar` */
-  configMembership?: string | undefined;
-}
-export type ServiceMeshFeatureSpecModernizationStrategyEnum =
-  | "MODERNIZATION_STRATEGY_UNSPECIFIED"
-  | "AUTOMATIC"
-  | "DEFERRED";
-export type ServiceMeshFeatureSpecModernizationCompatibilityEnum =
-  | "MODERNIZATION_COMPATIBILITY_UNSPECIFIED"
-  | "VALIDATION_ENABLED"
-  | "VALIDATION_DISABLED";
-/** **Service Mesh**: Spec for the fleet for the servicemesh feature */
-export interface ServiceMeshFeatureSpec {
-  /** Optional. Declares your intended modernization strategy for the fleet. */
-  modernizationStrategy?:
-    | ServiceMeshFeatureSpecModernizationStrategyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Specifies modernization compatibility for the fleet. */
-  modernizationCompatibility?:
-    | ServiceMeshFeatureSpecModernizationCompatibilityEnum
-    | (string & {})
-    | undefined;
-}
-/** Post conditional checks after an upgrade has been applied on all eligible clusters. */
-export interface ClusterUpgradePostConditions {
-  /** Required. Amount of time to "soak" after a rollout has been finished before marking it COMPLETE. Cannot exceed 30 days. Required. */
-  soaking?: string | undefined;
-}
-/** Properties of a GKE upgrade that can be overridden by the user. For example, a user can skip soaking by overriding the soaking to 0. */
-export interface ClusterUpgradeGKEUpgradeOverride {
-  /** Required. Post conditions to override for the specified upgrade (name + version). Required. */
-  postConditions?: ClusterUpgradePostConditions | undefined;
-  /** Required. Which upgrade to override. Required. */
-  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
-}
-export type ClusterUpgradeGKEUpgradeOverrideList = Array<ClusterUpgradeGKEUpgradeOverride>;
-/** **ClusterUpgrade**: The configuration for the fleet-level ClusterUpgrade feature. */
-export interface ClusterUpgradeFleetSpec {
-  /** This fleet consumes upgrades that have COMPLETE status code in the upstream fleets. See UpgradeStatus.Code for code definitions. The fleet name should be either fleet project number or id. This is defined as repeated for future proof reasons. Initial implementation will enforce at most one upstream fleet. */
-  upstreamFleets?: StringList | undefined;
-  /** Required. Post conditions to evaluate to mark an upgrade COMPLETE. Required. */
-  postConditions?: ClusterUpgradePostConditions | undefined;
-  /** Allow users to override some properties of each GKE upgrade. */
-  gkeUpgradeOverrides?: ClusterUpgradeGKEUpgradeOverrideList | undefined;
-}
-/** Spec for App Dev Experience Feature. */
-export type AppDevExperienceFeatureSpec = CancelOperationRequest;
-/** **WorkloadIdentity**: Global feature specification. */
-export interface WorkloadIdentityFeatureSpec {
-  /** Pool to be used for Workload Identity. This pool in trust-domain mode is used with Fleet Tenancy, so that sameness can be enforced. ex: projects/example/locations/global/workloadidentitypools/custompool */
-  scopeTenancyPool?: string | undefined;
 }
 /** **Dataplane V2**: Spec */
 export interface DataplaneV2FeatureSpec {
@@ -1628,104 +1575,116 @@ export interface FleetObservabilityFeatureSpec {
   /** Specified if fleet logging feature is enabled for the entire fleet. If UNSPECIFIED, fleet logging feature is disabled for the entire fleet. */
   loggingConfig?: FleetObservabilityLoggingConfig | undefined;
 }
+export type ServiceMeshFeatureSpecModernizationCompatibilityEnum =
+  | "MODERNIZATION_COMPATIBILITY_UNSPECIFIED"
+  | "VALIDATION_ENABLED"
+  | "VALIDATION_DISABLED";
+export type ServiceMeshFeatureSpecModernizationStrategyEnum =
+  | "MODERNIZATION_STRATEGY_UNSPECIFIED"
+  | "AUTOMATIC"
+  | "DEFERRED";
+/** **Service Mesh**: Spec for the fleet for the servicemesh feature */
+export interface ServiceMeshFeatureSpec {
+  /** Optional. Specifies modernization compatibility for the fleet. */
+  modernizationCompatibility?:
+    | ServiceMeshFeatureSpecModernizationCompatibilityEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Declares your intended modernization strategy for the fleet. */
+  modernizationStrategy?:
+    | ServiceMeshFeatureSpecModernizationStrategyEnum
+    | (string & {})
+    | undefined;
+}
+/** Post conditional checks after an upgrade has been applied on all eligible clusters. */
+export interface ClusterUpgradePostConditions {
+  /** Required. Amount of time to "soak" after a rollout has been finished before marking it COMPLETE. Cannot exceed 30 days. Required. */
+  soaking?: string | undefined;
+}
+/** Properties of a GKE upgrade that can be overridden by the user. For example, a user can skip soaking by overriding the soaking to 0. */
+export interface ClusterUpgradeGKEUpgradeOverride {
+  /** Required. Post conditions to override for the specified upgrade (name + version). Required. */
+  postConditions?: ClusterUpgradePostConditions | undefined;
+  /** Required. Which upgrade to override. Required. */
+  upgrade?: ClusterUpgradeGKEUpgrade | undefined;
+}
+export type ClusterUpgradeGKEUpgradeOverrideList = Array<ClusterUpgradeGKEUpgradeOverride>;
+/** **ClusterUpgrade**: The configuration for the fleet-level ClusterUpgrade feature. */
+export interface ClusterUpgradeFleetSpec {
+  /** Required. Post conditions to evaluate to mark an upgrade COMPLETE. Required. */
+  postConditions?: ClusterUpgradePostConditions | undefined;
+  /** Allow users to override some properties of each GKE upgrade. */
+  gkeUpgradeOverrides?: ClusterUpgradeGKEUpgradeOverrideList | undefined;
+  /** This fleet consumes upgrades that have COMPLETE status code in the upstream fleets. See UpgradeStatus.Code for code definitions. The fleet name should be either fleet project number or id. This is defined as repeated for future proof reasons. Initial implementation will enforce at most one upstream fleet. */
+  upstreamFleets?: StringList | undefined;
+}
+/** **Multi-cluster Ingress**: The configuration for the MultiClusterIngress feature. */
+export interface MultiClusterIngressFeatureSpec {
+  /** Fully-qualified Membership name which hosts the MultiClusterIngress CRD. Example: `projects/foo-proj/locations/global/memberships/bar` */
+  configMembership?: string | undefined;
+}
+/** **WorkloadIdentity**: Global feature specification. */
+export interface WorkloadIdentityFeatureSpec {
+  /** Pool to be used for Workload Identity. This pool in trust-domain mode is used with Fleet Tenancy, so that sameness can be enforced. ex: projects/example/locations/global/workloadidentitypools/custompool */
+  scopeTenancyPool?: string | undefined;
+}
 /** CommonFeatureSpec contains Fleet-wide configuration information */
 export interface CommonFeatureSpec {
-  /** RBAC Role Binding Actuation feature spec */
-  rbacrolebindingactuation?: RBACRoleBindingActuationFeatureSpec | undefined;
-  /** Multicluster Ingress-specific spec. */
-  multiclusteringress?: MultiClusterIngressFeatureSpec | undefined;
-  /** Servicemesh feature spec. */
-  mesh?: ServiceMeshFeatureSpec | undefined;
-  /** ClusterUpgrade (fleet-based) feature spec. */
-  clusterupgrade?: ClusterUpgradeFleetSpec | undefined;
   /** Appdevexperience specific spec. */
   appdevexperience?: CancelOperationRequest | undefined;
-  /** Workload Identity feature spec. */
-  workloadidentity?: WorkloadIdentityFeatureSpec | undefined;
+  /** RBAC Role Binding Actuation feature spec */
+  rbacrolebindingactuation?: RBACRoleBindingActuationFeatureSpec | undefined;
   /** DataplaneV2 feature spec. */
   dataplanev2?: DataplaneV2FeatureSpec | undefined;
   /** FleetObservability feature spec. */
   fleetobservability?: FleetObservabilityFeatureSpec | undefined;
+  /** Servicemesh feature spec. */
+  mesh?: ServiceMeshFeatureSpec | undefined;
+  /** ClusterUpgrade (fleet-based) feature spec. */
+  clusterupgrade?: ClusterUpgradeFleetSpec | undefined;
+  /** Multicluster Ingress-specific spec. */
+  multiclusteringress?: MultiClusterIngressFeatureSpec | undefined;
+  /** Workload Identity feature spec. */
+  workloadidentity?: WorkloadIdentityFeatureSpec | undefined;
 }
 /** Feature represents the settings and status of any Fleet Feature. */
 export interface Feature {
-  /** Optional. Scope-specific configuration for this Feature. If this Feature does not support any per-Scope configuration, this field may be unused. The keys indicate which Scope the configuration is for, in the form: `projects/{p}/locations/global/scopes/{s}` Where {p} is the project, {s} is a valid Scope in this project. {p} WILL match the Feature's project. {p} will always be returned as the project number, but the project ID is also accepted during input. If the same Scope is specified in the map twice (using the project ID form, and the project number form), exactly ONE of the entries will be saved, with no guarantees as to which. For this reason, it is recommended the same format be used for all entries when mutating a Feature. */
-  scopeSpecs?: ScopeFeatureSpecMap | undefined;
-  /** Output only. Membership-specific Feature status. If this Feature does report any per-Membership status, this field may be unused. The keys indicate which Membership the state is for, in the form: `projects/{p}/locations/{l}/memberships/{m}` Where {p} is the project number, {l} is a valid location and {m} is a valid Membership in this project at that location. {p} MUST match the Feature's project number. */
-  membershipStates?: MembershipFeatureStateMap | undefined;
-  /** Output only. List of locations that could not be reached while fetching this feature. */
-  unreachable?: StringList | undefined;
-  /** Output only. The Fleet-wide Feature state. */
-  state?: CommonFeatureState | undefined;
-  /** Output only. State of the Feature resource itself. */
-  resourceState?: FeatureResourceState | undefined;
-  /** Output only. When the Feature resource was created. */
-  createTime?: string | undefined;
-  /** Optional. Membership-specific configuration for this Feature. If this Feature does not support any per-Membership configuration, this field may be unused. The keys indicate which Membership the configuration is for, in the form: `projects/{p}/locations/{l}/memberships/{m}` Where {p} is the project, {l} is a valid location and {m} is a valid Membership in this project at that location. {p} WILL match the Feature's project. {p} will always be returned as the project number, but the project ID is also accepted during input. If the same Membership is specified in the map twice (using the project ID form, and the project number form), exactly ONE of the entries will be saved, with no guarantees as to which. For this reason, it is recommended the same format be used for all entries when mutating a Feature. */
-  membershipSpecs?: MembershipFeatureSpecMap | undefined;
   /** Output only. When the Feature resource was deleted. */
   deleteTime?: string | undefined;
-  /** Output only. When the Feature resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Feature configuration applicable to all memberships of the fleet. */
-  fleetDefaultMemberConfig?: CommonFleetDefaultMemberConfigSpec | undefined;
-  /** Output only. The full, unique name of this Feature resource in the format `projects/*\/locations/*\/features/*`. */
-  name?: string | undefined;
-  /** Labels for this Feature. */
-  labels?: StringMap | undefined;
+  /** Output only. Membership-specific Feature status. If this Feature does report any per-Membership status, this field may be unused. The keys indicate which Membership the state is for, in the form: `projects/{p}/locations/{l}/memberships/{m}` Where {p} is the project number, {l} is a valid location and {m} is a valid Membership in this project at that location. {p} MUST match the Feature's project number. */
+  membershipStates?: MembershipFeatureStateMap | undefined;
   /** Output only. Scope-specific Feature status. If this Feature does report any per-Scope status, this field may be unused. The keys indicate which Scope the state is for, in the form: `projects/{p}/locations/global/scopes/{s}` Where {p} is the project, {s} is a valid Scope in this project. {p} WILL match the Feature's project. */
   scopeStates?: ScopeFeatureStateMap | undefined;
+  /** Output only. List of locations that could not be reached while fetching this feature. */
+  unreachable?: StringList | undefined;
+  /** Optional. Membership-specific configuration for this Feature. If this Feature does not support any per-Membership configuration, this field may be unused. The keys indicate which Membership the configuration is for, in the form: `projects/{p}/locations/{l}/memberships/{m}` Where {p} is the project, {l} is a valid location and {m} is a valid Membership in this project at that location. {p} WILL match the Feature's project. {p} will always be returned as the project number, but the project ID is also accepted during input. If the same Membership is specified in the map twice (using the project ID form, and the project number form), exactly ONE of the entries will be saved, with no guarantees as to which. For this reason, it is recommended the same format be used for all entries when mutating a Feature. */
+  membershipSpecs?: MembershipFeatureSpecMap | undefined;
+  /** Optional. Scope-specific configuration for this Feature. If this Feature does not support any per-Scope configuration, this field may be unused. The keys indicate which Scope the configuration is for, in the form: `projects/{p}/locations/global/scopes/{s}` Where {p} is the project, {s} is a valid Scope in this project. {p} WILL match the Feature's project. {p} will always be returned as the project number, but the project ID is also accepted during input. If the same Scope is specified in the map twice (using the project ID form, and the project number form), exactly ONE of the entries will be saved, with no guarantees as to which. For this reason, it is recommended the same format be used for all entries when mutating a Feature. */
+  scopeSpecs?: ScopeFeatureSpecMap | undefined;
+  /** Output only. State of the Feature resource itself. */
+  resourceState?: FeatureResourceState | undefined;
+  /** Output only. The Fleet-wide Feature state. */
+  state?: CommonFeatureState | undefined;
+  /** Labels for this Feature. */
+  labels?: StringMap | undefined;
+  /** Optional. Feature configuration applicable to all memberships of the fleet. */
+  fleetDefaultMemberConfig?: CommonFleetDefaultMemberConfigSpec | undefined;
+  /** Output only. When the Feature resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The full, unique name of this Feature resource in the format `projects/*\/locations/*\/features/*`. */
+  name?: string | undefined;
   /** Optional. Fleet-wide Feature configuration. If this Feature does not support any Fleet-wide configuration, this field may be unused. */
   spec?: CommonFeatureSpec | undefined;
+  /** Output only. When the Feature resource was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsFeaturesRequest extends Feature {
   /** The ID of the feature to create. */
   featureId?: string | undefined;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The parent (project and location) where the Feature will be created. Specified in the format `projects/*\/locations/*`. */
   parent: string;
-}
-export type FleetLifecycleStateCodeEnum =
-  | "CODE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "DELETING"
-  | "UPDATING";
-/** FleetLifecycleState describes the state of a Fleet resource. */
-export interface FleetLifecycleState {
-  /** Output only. The current state of the Fleet resource. */
-  code?: FleetLifecycleStateCodeEnum | (string & {}) | undefined;
-}
-export type CompliancePostureConfigModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "ENABLED";
-export interface ComplianceStandard {
-  /** Name of the compliance standard. */
-  standard?: string | undefined;
-}
-export type ComplianceStandardList = Array<ComplianceStandard>;
-/** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. CompliancePostureConfig defines the settings needed to enable/disable features for the Compliance Posture. */
-export interface CompliancePostureConfig {
-  /** Defines the enablement mode for Compliance Posture. */
-  mode?: CompliancePostureConfigModeEnum | (string & {}) | undefined;
-  /** List of enabled compliance standards. */
-  complianceStandards?: ComplianceStandardList | undefined;
-}
-export type BinaryAuthorizationConfigEvaluationModeEnum =
-  | "EVALUATION_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "POLICY_BINDINGS";
-/** Binauthz policy that applies to this cluster. */
-export interface PolicyBinding {
-  /** The relative resource name of the binauthz platform policy to audit. GKE platform policies have the following format: `projects/{project_number}/platforms/gke/policies/{policy_id}`. */
-  name?: string | undefined;
-}
-export type PolicyBindingList = Array<PolicyBinding>;
-/** BinaryAuthorizationConfig defines the fleet level configuration of binary authorization feature. */
-export interface BinaryAuthorizationConfig {
-  /** Optional. Mode of operation for binauthz policy evaluation. */
-  evaluationMode?: BinaryAuthorizationConfigEvaluationModeEnum | (string & {}) | undefined;
-  /** Optional. Binauthz policies that apply to this cluster. */
-  policyBindings?: PolicyBindingList | undefined;
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type SecurityPostureConfigModeEnum =
   | "MODE_UNSPECIFIED"
@@ -1744,61 +1703,129 @@ export interface SecurityPostureConfig {
   /** Sets which mode to use for vulnerability scanning. */
   vulnerabilityMode?: SecurityPostureConfigVulnerabilityModeEnum | (string & {}) | undefined;
 }
+export interface ComplianceStandard {
+  /** Name of the compliance standard. */
+  standard?: string | undefined;
+}
+export type ComplianceStandardList = Array<ComplianceStandard>;
+export type CompliancePostureConfigModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "ENABLED";
+/** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. CompliancePostureConfig defines the settings needed to enable/disable features for the Compliance Posture. */
+export interface CompliancePostureConfig {
+  /** List of enabled compliance standards. */
+  complianceStandards?: ComplianceStandardList | undefined;
+  /** Defines the enablement mode for Compliance Posture. */
+  mode?: CompliancePostureConfigModeEnum | (string & {}) | undefined;
+}
+export type BinaryAuthorizationConfigEvaluationModeEnum =
+  | "EVALUATION_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "POLICY_BINDINGS";
+/** Binauthz policy that applies to this cluster. */
+export interface PolicyBinding {
+  /** The relative resource name of the binauthz platform policy to audit. GKE platform policies have the following format: `projects/{project_number}/platforms/gke/policies/{policy_id}`. */
+  name?: string | undefined;
+}
+export type PolicyBindingList = Array<PolicyBinding>;
+/** BinaryAuthorizationConfig defines the fleet level configuration of binary authorization feature. */
+export interface BinaryAuthorizationConfig {
+  /** Optional. Mode of operation for binauthz policy evaluation. */
+  evaluationMode?: BinaryAuthorizationConfigEvaluationModeEnum | (string & {}) | undefined;
+  /** Optional. Binauthz policies that apply to this cluster. */
+  policyBindings?: PolicyBindingList | undefined;
+}
 /** DefaultClusterConfig describes the default cluster configurations to be applied to all clusters born-in-fleet. */
 export interface DefaultClusterConfig {
+  /** Optional. Enable/Disable Security Posture features for the cluster. */
+  securityPostureConfig?: SecurityPostureConfig | undefined;
   /** Optional. Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Enable/Disable Compliance Posture features for the cluster. Note that on UpdateFleet, only full replacement of this field is allowed. Users are not allowed for partial updates through field mask. */
   compliancePostureConfig?: CompliancePostureConfig | undefined;
   /** Optional. Enable/Disable binary authorization features for the cluster. */
   binaryAuthorizationConfig?: BinaryAuthorizationConfig | undefined;
-  /** Optional. Enable/Disable Security Posture features for the cluster. */
-  securityPostureConfig?: SecurityPostureConfig | undefined;
+}
+export type FleetLifecycleStateCodeEnum =
+  | "CODE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "DELETING"
+  | "UPDATING";
+/** FleetLifecycleState describes the state of a Fleet resource. */
+export interface FleetLifecycleState {
+  /** Output only. The current state of the Fleet resource. */
+  code?: FleetLifecycleStateCodeEnum | (string & {}) | undefined;
 }
 /** Fleet contains the Fleet-wide metadata and configuration. */
 export interface Fleet {
   /** Optional. Labels for this Fleet. */
   labels?: StringMap | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all Fleet resources. If a Fleet resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
   /** Output only. When the Fleet was created. */
   createTime?: string | undefined;
-  /** Output only. The full, unique resource name of this fleet in the format of `projects/{project}/locations/{location}/fleets/{fleet}`. Each Google Cloud project can have at most one fleet resource, named "default". */
-  name?: string | undefined;
-  /** Output only. When the Fleet was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. When the Fleet was deleted. */
-  deleteTime?: string | undefined;
-  /** Optional. A user-assigned display name of the Fleet. When present, it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `Production Fleet` */
-  displayName?: string | undefined;
-  /** Output only. State of the namespace resource. */
-  state?: FleetLifecycleState | undefined;
   /** Optional. The default cluster configurations to apply across the fleet. */
   defaultClusterConfig?: DefaultClusterConfig | undefined;
+  /** Output only. When the Fleet was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all Fleet resources. If a Fleet resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
+  /** Optional. A user-assigned display name of the Fleet. When present, it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `Production Fleet` */
+  displayName?: string | undefined;
+  /** Output only. The full, unique resource name of this fleet in the format of `projects/{project}/locations/{location}/fleets/{fleet}`. Each Google Cloud project can have at most one fleet resource, named "default". */
+  name?: string | undefined;
+  /** Output only. State of the namespace resource. */
+  state?: FleetLifecycleState | undefined;
+  /** Output only. When the Fleet was deleted. */
+  deleteTime?: string | undefined;
 }
 export interface CreateProjectsLocationsFleetsRequest extends Fleet {
   /** Required. The parent (project and location) where the Fleet will be created. Specified in the format `projects/*\/locations/*`. */
   parent: string;
 }
+export type MembershipStateCodeEnum =
+  | "CODE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "DELETING"
+  | "UPDATING"
+  | "SERVICE_UPDATING";
+/** MembershipState describes the state of a Membership resource. */
+export interface MembershipState {
+  /** Output only. The current state of the Membership resource. */
+  code?: MembershipStateCodeEnum | (string & {}) | undefined;
+}
+/** MonitoringConfig informs Fleet-based applications/services/UIs how the metrics for the underlying cluster is reported to cloud monitoring services. It can be set from empty to non-empty, but can't be mutated directly to prevent accidentally breaking the constinousty of metrics. */
+export interface MonitoringConfig {
+  /** Optional. For GKE and Multicloud clusters, this is the UUID of the cluster resource. For VMWare and Baremetal clusters, this is the kube-system UID. */
+  clusterHash?: string | undefined;
+  /** Optional. Project used to report Metrics */
+  projectId?: string | undefined;
+  /** Optional. Kubernetes system metrics, if available, are written to this prefix. This defaults to kubernetes.io for GKE, and kubernetes.io/anthos for Anthos eventually. Noted: Anthos MultiCloud will have kubernetes.io prefix today but will migration to be under kubernetes.io/anthos. */
+  kubernetesMetricsPrefix?: string | undefined;
+  /** Optional. Location used to report Metrics */
+  location?: string | undefined;
+  /** Optional. Cluster name used to report metrics. For Anthos on VMWare/Baremetal/MultiCloud clusters, it would be in format {cluster_type}/{cluster_name}, e.g., "awsClusters/cluster_1". */
+  cluster?: string | undefined;
+}
+export type MembershipClusterTierEnum = "CLUSTER_TIER_UNSPECIFIED" | "STANDARD" | "ENTERPRISE";
 /** Authority encodes how Google will recognize identities from this Membership. See the workload identity documentation for more details: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity */
 export interface Authority {
-  /** Output only. An identity provider that reflects the `issuer` in the workload identity pool. */
-  identityProvider?: string | undefined;
-  /** Optional. A JSON Web Token (JWT) issuer URI. `issuer` must start with `https://` and be a valid URL with length <2000 characters, it must use `location` rather than `zone` for GKE clusters. If set, then Google will allow valid OIDC tokens from this issuer to authenticate within the workload_identity_pool. OIDC discovery will be performed on this URI to validate tokens from the issuer. Clearing `issuer` disables Workload Identity. `issuer` cannot be directly modified; it must be cleared (and Workload Identity disabled) before using a new issuer (and re-enabling Workload Identity). */
-  issuer?: string | undefined;
-  /** Optional. OIDC verification keys for this Membership in JWKS format (RFC 7517). When this field is set, OIDC discovery will NOT be performed on `issuer`, and instead OIDC tokens will be validated using this field. */
-  oidcJwks?: string | undefined;
   /** Optional. Output only. The name of the scope-tenancy workload identity pool. This pool is set in the fleet-level feature. */
   scopeTenancyWorkloadIdentityPool?: string | undefined;
-  /** Optional. Output only. The identity provider for the scope-tenancy workload identity pool. */
-  scopeTenancyIdentityProvider?: string | undefined;
+  /** Optional. A JSON Web Token (JWT) issuer URI. `issuer` must start with `https://` and be a valid URL with length <2000 characters, it must use `location` rather than `zone` for GKE clusters. If set, then Google will allow valid OIDC tokens from this issuer to authenticate within the workload_identity_pool. OIDC discovery will be performed on this URI to validate tokens from the issuer. Clearing `issuer` disables Workload Identity. `issuer` cannot be directly modified; it must be cleared (and Workload Identity disabled) before using a new issuer (and re-enabling Workload Identity). */
+  issuer?: string | undefined;
   /** Output only. The name of the workload identity pool in which `issuer` will be recognized. There is a single Workload Identity Pool per Hub that is shared between all Memberships that belong to that Hub. For a Hub hosted in {PROJECT_ID}, the workload pool format is `{PROJECT_ID}.hub.id.goog`, although this is subject to change in newer versions of this API. */
   workloadIdentityPool?: string | undefined;
+  /** Output only. An identity provider that reflects the `issuer` in the workload identity pool. */
+  identityProvider?: string | undefined;
+  /** Optional. Output only. The identity provider for the scope-tenancy workload identity pool. */
+  scopeTenancyIdentityProvider?: string | undefined;
+  /** Optional. OIDC verification keys for this Membership in JWKS format (RFC 7517). When this field is set, OIDC discovery will NOT be performed on `issuer`, and instead OIDC tokens will be validated using this field. */
+  oidcJwks?: string | undefined;
 }
+export type MembershipMembershipTypeEnum = "MEMBERSHIP_TYPE_UNSPECIFIED" | "LIGHTWEIGHT";
 /** ResourceManifest represents a single Kubernetes resource to be applied to the cluster. */
 export interface ResourceManifest {
-  /** Output only. YAML manifest of the resource. */
-  manifest?: string | undefined;
   /** Output only. Whether the resource provided in the manifest is `cluster_scoped`. If unset, the manifest is assumed to be namespace scoped. This field is used for REST mapping when applying the resource in a cluster. */
   clusterScoped?: boolean | undefined;
+  /** Output only. YAML manifest of the resource. */
+  manifest?: string | undefined;
 }
 export type ResourceManifestList = Array<ResourceManifest>;
 /** ResourceOptions represent options for Kubernetes resource generation. */
@@ -1807,46 +1834,48 @@ export interface ResourceOptions {
   k8sVersion?: string | undefined;
   /** Optional. The Connect agent version to use for connect_resources. Defaults to the latest GKE Connect version. The version must be a currently supported version, obsolete versions will be rejected. */
   connectVersion?: string | undefined;
-  /** Optional. Use `apiextensions/v1beta1` instead of `apiextensions/v1` for CustomResourceDefinition resources. This option should be set for clusters with Kubernetes apiserver versions <1.16. */
-  v1beta1Crd?: boolean | undefined;
   /** Optional. Git version of the Kubernetes cluster. This is only used to gate the Connect Agent migration to svc.id.goog on GDC-SO 1.33.100 patch and above. */
   k8sGitVersion?: string | undefined;
+  /** Optional. Use `apiextensions/v1beta1` instead of `apiextensions/v1` for CustomResourceDefinition resources. This option should be set for clusters with Kubernetes apiserver versions <1.16. */
+  v1beta1Crd?: boolean | undefined;
 }
 /** KubernetesResource contains the YAML manifests and configuration for Membership Kubernetes resources in the cluster. After CreateMembership or UpdateMembership, these resources should be re-applied in the cluster. */
 export interface KubernetesResource {
-  /** Output only. Additional Kubernetes resources that need to be applied to the cluster after Membership creation, and after every update. This field is only populated in the Membership returned from a successful long-running operation from CreateMembership or UpdateMembership. It is not populated during normal GetMembership or ListMemberships requests. To get the resource manifest after the initial registration, the caller should make a UpdateMembership call with an empty field mask. */
-  membershipResources?: ResourceManifestList | undefined;
-  /** Optional. Options for Kubernetes resource generation. */
-  resourceOptions?: ResourceOptions | undefined;
   /** Output only. The Kubernetes resources for installing the GKE Connect agent This field is only populated in the Membership returned from a successful long-running operation from CreateMembership or UpdateMembership. It is not populated during normal GetMembership or ListMemberships requests. To get the resource manifest after the initial registration, the caller should make a UpdateMembership call with an empty field mask. */
   connectResources?: ResourceManifestList | undefined;
   /** Input only. The YAML representation of the Membership CR. This field is ignored for GKE clusters where Hub can read the CR directly. Callers should provide the CR that is currently present in the cluster during CreateMembership or UpdateMembership, or leave this field empty if none exists. The CR manifest is used to validate the cluster has not been registered with another Membership. */
   membershipCrManifest?: string | undefined;
+  /** Output only. Additional Kubernetes resources that need to be applied to the cluster after Membership creation, and after every update. This field is only populated in the Membership returned from a successful long-running operation from CreateMembership or UpdateMembership. It is not populated during normal GetMembership or ListMemberships requests. To get the resource manifest after the initial registration, the caller should make a UpdateMembership call with an empty field mask. */
+  membershipResources?: ResourceManifestList | undefined;
+  /** Optional. Options for Kubernetes resource generation. */
+  resourceOptions?: ResourceOptions | undefined;
 }
 /** ApplianceCluster contains information specific to GDC Edge Appliance Clusters. */
 export interface ApplianceCluster {
   /** Immutable. Self-link of the Google Cloud resource for the Appliance Cluster. For example: //transferappliance.googleapis.com/projects/my-project/locations/us-west1-a/appliances/my-appliance */
   resourceLink?: string | undefined;
 }
-/** EdgeCluster contains information specific to Google Edge Clusters. */
-export interface EdgeCluster {
-  /** Immutable. Self-link of the Google Cloud resource for the Edge Cluster. For example: //edgecontainer.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster */
+/** MultiCloudCluster contains information specific to GKE Multi-Cloud clusters. */
+export interface MultiCloudCluster {
+  /** Output only. If cluster_missing is set then it denotes that API(gkemulticloud.googleapis.com) resource for this GKE Multi-Cloud cluster no longer exists. */
+  clusterMissing?: boolean | undefined;
+  /** Immutable. Self-link of the Google Cloud resource for the GKE Multi-Cloud cluster. For example: //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/awsClusters/my-cluster //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/azureClusters/my-cluster //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/attachedClusters/my-cluster */
   resourceLink?: string | undefined;
 }
 /** KubernetesMetadata provides informational metadata for Memberships representing Kubernetes clusters. */
 export interface KubernetesMetadata {
+  /** Output only. vCPU count as reported by Kubernetes nodes resources. */
+  vcpuCount?: number | undefined;
+  /** Output only. Node providerID as reported by the first node in the list of nodes on the Kubernetes endpoint. On Kubernetes platforms that support zero-node clusters (like GKE on Google Cloud), the node_count will be zero and the node_provider_id will be empty. */
+  nodeProviderId?: string | undefined;
   /** Output only. Kubernetes API server version string as reported by `/version`. */
   kubernetesApiServerVersion?: string | undefined;
+  /** Output only. The total memory capacity as reported by the sum of all Kubernetes nodes resources, defined in MB. */
+  memoryMb?: number | undefined;
   /** Output only. Node count as reported by Kubernetes nodes resources. */
   nodeCount?: number | undefined;
   /** Output only. The time at which these details were last updated. This update_time is different from the Membership-level update_time since EndpointDetails are updated internally for API consumers. */
   updateTime?: string | undefined;
-  /** Output only. Node providerID as reported by the first node in the list of nodes on the Kubernetes endpoint. On Kubernetes platforms that support zero-node clusters (like GKE on Google Cloud), the node_count will be zero and the node_provider_id will be empty. */
-  nodeProviderId?: string | undefined;
-  /** Output only. The total memory capacity as reported by the sum of all Kubernetes nodes resources, defined in MB. */
-  memoryMb?: number | undefined;
-  /** Output only. vCPU count as reported by Kubernetes nodes resources. */
-  vcpuCount?: number | undefined;
 }
 export type OnPremClusterClusterTypeEnum =
   | "CLUSTERTYPE_UNSPECIFIED"
@@ -1856,20 +1885,18 @@ export type OnPremClusterClusterTypeEnum =
   | "USER";
 /** OnPremCluster contains information specific to GKE On-Prem clusters. */
 export interface OnPremCluster {
-  /** Immutable. The on prem cluster's type. */
-  clusterType?: OnPremClusterClusterTypeEnum | (string & {}) | undefined;
-  /** Immutable. Self-link of the Google Cloud resource for the GKE On-Prem cluster. For example: //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/vmwareClusters/my-cluster //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/bareMetalClusters/my-cluster */
-  resourceLink?: string | undefined;
-  /** Output only. If cluster_missing is set then it denotes that API(gkeonprem.googleapis.com) resource for this GKE On-Prem cluster no longer exists. */
-  clusterMissing?: boolean | undefined;
   /** Immutable. Whether the cluster is an admin cluster. */
   adminCluster?: boolean | undefined;
-}
-/** MultiCloudCluster contains information specific to GKE Multi-Cloud clusters. */
-export interface MultiCloudCluster {
-  /** Output only. If cluster_missing is set then it denotes that API(gkemulticloud.googleapis.com) resource for this GKE Multi-Cloud cluster no longer exists. */
+  /** Immutable. The on prem cluster's type. */
+  clusterType?: OnPremClusterClusterTypeEnum | (string & {}) | undefined;
+  /** Output only. If cluster_missing is set then it denotes that API(gkeonprem.googleapis.com) resource for this GKE On-Prem cluster no longer exists. */
   clusterMissing?: boolean | undefined;
-  /** Immutable. Self-link of the Google Cloud resource for the GKE Multi-Cloud cluster. For example: //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/awsClusters/my-cluster //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/azureClusters/my-cluster //gkemulticloud.googleapis.com/projects/my-project/locations/us-west1-a/attachedClusters/my-cluster */
+  /** Immutable. Self-link of the Google Cloud resource for the GKE On-Prem cluster. For example: //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/vmwareClusters/my-cluster //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/bareMetalClusters/my-cluster */
+  resourceLink?: string | undefined;
+}
+/** EdgeCluster contains information specific to Google Edge Clusters. */
+export interface EdgeCluster {
+  /** Immutable. Self-link of the Google Cloud resource for the Edge Cluster. For example: //edgecontainer.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster */
   resourceLink?: string | undefined;
 }
 /** GkeCluster contains information specific to GKE clusters. */
@@ -1885,78 +1912,51 @@ export interface MembershipEndpoint {
   kubernetesResource?: KubernetesResource | undefined;
   /** Optional. Specific information for a GDC Edge Appliance cluster. */
   applianceCluster?: ApplianceCluster | undefined;
-  /** Optional. Specific information for a Google Edge cluster. */
-  edgeCluster?: EdgeCluster | undefined;
+  /** Optional. Specific information for a GKE Multi-Cloud cluster. */
+  multiCloudCluster?: MultiCloudCluster | undefined;
   /** Output only. Useful Kubernetes-specific metadata. */
   kubernetesMetadata?: KubernetesMetadata | undefined;
   /** Optional. Specific information for a GKE On-Prem cluster. An onprem user-cluster who has no resourceLink is not allowed to use this field, it should have a nil "type" instead. */
   onPremCluster?: OnPremCluster | undefined;
   /** Output only. Whether the lifecycle of this membership is managed by a google cluster platform service. */
   googleManaged?: boolean | undefined;
-  /** Optional. Specific information for a GKE Multi-Cloud cluster. */
-  multiCloudCluster?: MultiCloudCluster | undefined;
+  /** Optional. Specific information for a Google Edge cluster. */
+  edgeCluster?: EdgeCluster | undefined;
   /** Optional. Specific information for a GKE on Google Cloud cluster. */
   gkeCluster?: GkeCluster | undefined;
 }
-/** MonitoringConfig informs Fleet-based applications/services/UIs how the metrics for the underlying cluster is reported to cloud monitoring services. It can be set from empty to non-empty, but can't be mutated directly to prevent accidentally breaking the constinousty of metrics. */
-export interface MonitoringConfig {
-  /** Optional. Project used to report Metrics */
-  projectId?: string | undefined;
-  /** Optional. Location used to report Metrics */
-  location?: string | undefined;
-  /** Optional. Cluster name used to report metrics. For Anthos on VMWare/Baremetal/MultiCloud clusters, it would be in format {cluster_type}/{cluster_name}, e.g., "awsClusters/cluster_1". */
-  cluster?: string | undefined;
-  /** Optional. Kubernetes system metrics, if available, are written to this prefix. This defaults to kubernetes.io for GKE, and kubernetes.io/anthos for Anthos eventually. Noted: Anthos MultiCloud will have kubernetes.io prefix today but will migration to be under kubernetes.io/anthos. */
-  kubernetesMetricsPrefix?: string | undefined;
-  /** Optional. For GKE and Multicloud clusters, this is the UUID of the cluster resource. For VMWare and Baremetal clusters, this is the kube-system UID. */
-  clusterHash?: string | undefined;
-}
-export type MembershipClusterTierEnum = "CLUSTER_TIER_UNSPECIFIED" | "STANDARD" | "ENTERPRISE";
-export type MembershipMembershipTypeEnum = "MEMBERSHIP_TYPE_UNSPECIFIED" | "LIGHTWEIGHT";
-export type MembershipStateCodeEnum =
-  | "CODE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "DELETING"
-  | "UPDATING"
-  | "SERVICE_UPDATING";
-/** MembershipState describes the state of a Membership resource. */
-export interface MembershipState {
-  /** Output only. The current state of the Membership resource. */
-  code?: MembershipStateCodeEnum | (string & {}) | undefined;
-}
 /** Membership contains information about a member cluster. */
 export interface Membership {
-  /** Optional. How to identify workloads from this Membership. See the documentation on Workload Identity for more details: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity */
-  authority?: Authority | undefined;
-  /** Output only. The full, unique name of this Membership resource in the format `projects/*\/locations/*\/memberships/{membership_id}`, set during creation. `membership_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
-  name?: string | undefined;
-  /** Optional. Endpoint information to reach this member. */
-  endpoint?: MembershipEndpoint | undefined;
-  /** Output only. For clusters using Connect, the timestamp of the most recent connection established with Google Cloud. This time is updated every several minutes, not continuously. For clusters that do not use GKE Connect, or that have never connected successfully, this field will be unset. */
-  lastConnectionTime?: string | undefined;
-  /** Output only. When the Membership was deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. When the Membership was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Labels for this membership. These labels are not leveraged by multi-cluster features, instead, we prefer cluster labels, which can be set on GKE cluster or other cluster types. */
-  labels?: StringMap | undefined;
-  /** Output only. When the Membership was created. */
-  createTime?: string | undefined;
   /** Output only. Google-generated UUID for this resource. This is unique across all Membership resources. If a Membership resource is deleted and another resource with the same name is created, it gets a different unique_id. */
   uniqueId?: string | undefined;
-  /** Optional. An externally-generated and managed ID for this Membership. This ID may be modified after creation, but this is not recommended. The ID must match the regex: `a-zA-Z0-9*` If this Membership represents a Kubernetes cluster, this value should be set to the UID of the `kube-system` namespace object. */
-  externalId?: string | undefined;
-  /** Output only. Description of this membership, limited to 63 characters. Must match the regex: `a-zA-Z0-9*` This field is present for legacy purposes. */
-  description?: string | undefined;
+  /** Output only. When the Membership was deleted. */
+  deleteTime?: string | undefined;
+  /** Output only. The full, unique name of this Membership resource in the format `projects/*\/locations/*\/memberships/{membership_id}`, set during creation. `membership_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
+  name?: string | undefined;
+  /** Output only. State of the Membership resource. */
+  state?: MembershipState | undefined;
   /** Optional. The monitoring config information for this membership. */
   monitoringConfig?: MonitoringConfig | undefined;
   /** Output only. The tier of the cluster. */
   clusterTier?: MembershipClusterTierEnum | (string & {}) | undefined;
+  /** Optional. Labels for this membership. These labels are not leveraged by multi-cluster features, instead, we prefer cluster labels, which can be set on GKE cluster or other cluster types. */
+  labels?: StringMap | undefined;
+  /** Optional. How to identify workloads from this Membership. See the documentation on Workload Identity for more details: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity */
+  authority?: Authority | undefined;
+  /** Output only. Description of this membership, limited to 63 characters. Must match the regex: `a-zA-Z0-9*` This field is present for legacy purposes. */
+  description?: string | undefined;
+  /** Output only. When the Membership was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. An externally-generated and managed ID for this Membership. This ID may be modified after creation, but this is not recommended. The ID must match the regex: `a-zA-Z0-9*` If this Membership represents a Kubernetes cluster, this value should be set to the UID of the `kube-system` namespace object. */
+  externalId?: string | undefined;
   /** Output only. The type of the membership. */
   membershipType?: MembershipMembershipTypeEnum | (string & {}) | undefined;
-  /** Output only. State of the Membership resource. */
-  state?: MembershipState | undefined;
+  /** Optional. Endpoint information to reach this member. */
+  endpoint?: MembershipEndpoint | undefined;
+  /** Output only. When the Membership was created. */
+  createTime?: string | undefined;
+  /** Output only. For clusters using Connect, the timestamp of the most recent connection established with Google Cloud. This time is updated every several minutes, not continuously. For clusters that do not use GKE Connect, or that have never connected successfully, this field will be unset. */
+  lastConnectionTime?: string | undefined;
 }
 export interface CreateProjectsLocationsMembershipsRequest extends Membership {
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -1981,34 +1981,26 @@ export interface MembershipBindingLifecycleState {
 export interface MembershipBinding {
   /** Output only. When the membership binding was last updated. */
   updateTime?: string | undefined;
-  /** A Scope resource name in the format `projects/*\/locations/*\/scopes/*`. */
-  scope?: string | undefined;
-  /** Output only. State of the membership binding resource. */
-  state?: MembershipBindingLifecycleState | undefined;
-  /** Output only. When the membership binding was deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. When the membership binding was created. */
-  createTime?: string | undefined;
-  /** Optional. Labels for this MembershipBinding. */
-  labels?: StringMap | undefined;
   /** Output only. Google-generated UUID for this resource. This is unique across all membershipbinding resources. If a membershipbinding resource is deleted and another resource with the same name is created, it gets a different uid. */
   uid?: string | undefined;
   /** The resource name for the membershipbinding itself `projects/{project}/locations/{location}/memberships/{membership}/bindings/{membershipbinding}` */
   name?: string | undefined;
+  /** Optional. Labels for this MembershipBinding. */
+  labels?: StringMap | undefined;
+  /** Output only. State of the membership binding resource. */
+  state?: MembershipBindingLifecycleState | undefined;
+  /** Output only. When the membership binding was deleted. */
+  deleteTime?: string | undefined;
+  /** A Scope resource name in the format `projects/*\/locations/*\/scopes/*`. */
+  scope?: string | undefined;
+  /** Output only. When the membership binding was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsMembershipsBindingsRequest extends MembershipBinding {
-  /** Required. The ID to use for the MembershipBinding. */
-  membershipBindingId?: string | undefined;
   /** Required. The parent (project and location) where the MembershipBinding will be created. Specified in the format `projects/*\/locations/*\/memberships/*`. */
   parent: string;
-}
-export type RolePredefinedRoleEnum = "UNKNOWN" | "ADMIN" | "EDIT" | "VIEW" | "ANTHOS_SUPPORT";
-/** Role is the type for Kubernetes roles */
-export interface Role {
-  /** Optional. custom_role is the name of a custom KubernetesClusterRole to use. */
-  customRole?: string | undefined;
-  /** predefined_role is the Kubernetes default role to use */
-  predefinedRole?: RolePredefinedRoleEnum | (string & {}) | undefined;
+  /** Required. The ID to use for the MembershipBinding. */
+  membershipBindingId?: string | undefined;
 }
 export type RBACRoleBindingLifecycleStateCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -2021,28 +2013,36 @@ export interface RBACRoleBindingLifecycleState {
   /** Output only. The current state of the rbacrolebinding resource. */
   code?: RBACRoleBindingLifecycleStateCodeEnum | (string & {}) | undefined;
 }
+export type RolePredefinedRoleEnum = "UNKNOWN" | "ADMIN" | "EDIT" | "VIEW" | "ANTHOS_SUPPORT";
+/** Role is the type for Kubernetes roles */
+export interface Role {
+  /** predefined_role is the Kubernetes default role to use */
+  predefinedRole?: RolePredefinedRoleEnum | (string & {}) | undefined;
+  /** Optional. custom_role is the name of a custom KubernetesClusterRole to use. */
+  customRole?: string | undefined;
+}
 /** RBACRoleBinding represents a rbacrolebinding across the Fleet */
 export interface RBACRoleBinding {
   /** group is the group, as seen by the kubernetes cluster. */
   group?: string | undefined;
-  /** user is the name of the user as seen by the kubernetes cluster, example "alice" or "alice@domain.tld" */
-  user?: string | undefined;
   /** Output only. When the rbacrolebinding was deleted. */
   deleteTime?: string | undefined;
-  /** Required. Role to bind to the principal */
-  role?: Role | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all rbacrolebinding resources. If a rbacrolebinding resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
   /** Output only. State of the rbacrolebinding resource. */
   state?: RBACRoleBindingLifecycleState | undefined;
-  /** Output only. When the rbacrolebinding was last updated. */
-  updateTime?: string | undefined;
+  /** Required. Role to bind to the principal */
+  role?: Role | undefined;
+  /** user is the name of the user as seen by the kubernetes cluster, example "alice" or "alice@domain.tld" */
+  user?: string | undefined;
   /** Output only. When the rbacrolebinding was created. */
   createTime?: string | undefined;
+  /** Output only. When the rbacrolebinding was last updated. */
+  updateTime?: string | undefined;
   /** Optional. Labels for this RBACRolebinding. */
   labels?: StringMap | undefined;
   /** The resource name for the rbacrolebinding `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` or `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}` */
   name?: string | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all rbacrolebinding resources. If a rbacrolebinding resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsMembershipsRbacrolebindingsRequest extends RBACRoleBinding {
   /** Required. The parent (project and location) where the RBACRoleBinding will be created. Specified in the format `projects/*\/locations/*\/memberships/*`. */
@@ -2050,13 +2050,37 @@ export interface CreateProjectsLocationsMembershipsRbacrolebindingsRequest exten
   /** Required. Client chosen ID for the RBACRoleBinding. `rbacrolebinding_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
   rbacrolebindingId?: string | undefined;
 }
-export type RolloutSequenceComputedReleaseChannelEnum =
-  | "GKE_RELEASE_CHANNEL_UNSPECIFIED"
-  | "RAPID"
-  | "REGULAR"
-  | "STABLE"
-  | "EXTENDED"
-  | "NO_CHANNEL";
+/** Selector for clusters. */
+export interface ClusterSelector {
+  /** Required. A valid CEL (Common Expression Language) expression which evaluates `resource.labels`. */
+  labelSelector?: string | undefined;
+}
+export type OperationalStateStateEnum =
+  | "STATE_CODE_UNSPECIFIED"
+  | "ACTIVE"
+  | "WARNING"
+  | "ERROR"
+  | "INITIALIZING";
+export type OperationalStateReasonsItemEnum =
+  | "REASON_UNSPECIFIED"
+  | "FLEET_FEATURE_DELETED_ERROR"
+  | "FLEET_DELETED_ERROR"
+  | "EMPTY_STAGE_WARNING"
+  | "MIXED_RELEASE_CHANNELS_WARNING"
+  | "INTERNAL_ERROR"
+  | "NO_CLUSTERS_IN_SEQUENCE";
+export type OperationalStateReasonsItemEnumList = Array<
+  OperationalStateReasonsItemEnum | (string & {})
+>;
+/** Operational state of the Rollout Sequence. */
+export interface OperationalState {
+  /** Output only. The timestamp at which the operational state was last changed. Used to track how long it has been in the current state. */
+  stateChangeTime?: string | undefined;
+  /** Output only. State of the Rollout Sequence. */
+  state?: OperationalStateStateEnum | (string & {}) | undefined;
+  /** Output only. Reasons for the Rollout Sequence state. */
+  reasons?: OperationalStateReasonsItemEnumList | undefined;
+}
 export type RolloutCreationScopeUpgradeTypesItemEnum =
   | "UPGRADE_TYPE_UNSPECIFIED"
   | "CONTROL_PLANE_MINOR"
@@ -2078,91 +2102,67 @@ export interface AutoUpgradeConfig {
   /** Optional. Specifies the scope of automation for the creation of rollouts. Represents the types of rollouts (version upgrades) the sequence should initiate automatically. If this field is `unset`, it defaults to all types. If this field is `set` but the internal `upgrade_types` list is `empty`, most automatic rollouts are disabled for this sequence. Exceptions are rollouts enforcing our security policies (e.g. such as end-of-support and outdated control plane patch enforcements). These policy enforcements cannot be disabled. */
   rolloutCreationScope?: RolloutCreationScope | undefined;
 }
-/** Selector for clusters. */
-export interface ClusterSelector {
-  /** Required. A valid CEL (Common Expression Language) expression which evaluates `resource.labels`. */
-  labelSelector?: string | undefined;
-}
 /** Rollout stage. */
 export interface Stage {
-  /** Optional. Soak time after upgrading all the clusters in the stage. */
-  soakDuration?: string | undefined;
-  /** Required. List of Fleet projects to select the clusters from. Expected format: projects/{project} */
-  fleetProjects?: StringList | undefined;
   /** Optional. Filter members of fleets (above) to a subset of clusters. If not specified, all clusters in the fleets are selected. */
   clusterSelector?: ClusterSelector | undefined;
+  /** Required. List of Fleet projects to select the clusters from. Expected format: projects/{project} */
+  fleetProjects?: StringList | undefined;
+  /** Optional. Soak time after upgrading all the clusters in the stage. */
+  soakDuration?: string | undefined;
 }
 export type StageList = Array<Stage>;
-export type OperationalStateStateEnum =
-  | "STATE_CODE_UNSPECIFIED"
-  | "ACTIVE"
-  | "WARNING"
-  | "ERROR"
-  | "INITIALIZING";
-export type OperationalStateReasonsItemEnum =
-  | "REASON_UNSPECIFIED"
-  | "FLEET_FEATURE_DELETED_ERROR"
-  | "FLEET_DELETED_ERROR"
-  | "EMPTY_STAGE_WARNING"
-  | "MIXED_RELEASE_CHANNELS_WARNING"
-  | "INTERNAL_ERROR"
-  | "NO_CLUSTERS_IN_SEQUENCE";
-export type OperationalStateReasonsItemEnumList = Array<
-  OperationalStateReasonsItemEnum | (string & {})
->;
-/** Operational state of the Rollout Sequence. */
-export interface OperationalState {
-  /** Output only. State of the Rollout Sequence. */
-  state?: OperationalStateStateEnum | (string & {}) | undefined;
-  /** Output only. Reasons for the Rollout Sequence state. */
-  reasons?: OperationalStateReasonsItemEnumList | undefined;
-  /** Output only. The timestamp at which the operational state was last changed. Used to track how long it has been in the current state. */
-  stateChangeTime?: string | undefined;
-}
+export type RolloutSequenceComputedReleaseChannelEnum =
+  | "GKE_RELEASE_CHANNEL_UNSPECIFIED"
+  | "RAPID"
+  | "REGULAR"
+  | "STABLE"
+  | "EXTENDED"
+  | "NO_CHANNEL";
 /** RolloutSequence defines the desired order of upgrades. Next ID: 22 */
 export interface RolloutSequence {
-  /** Optional. Labels for this Rollout Sequence. */
-  labels?: StringMap | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all Rollout Sequence resources. If a Rollout Sequence resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
-  /** Identifier. Name of the rollout sequence in the format of: projects/{PROJECT_ID}/locations/global/rolloutSequences/{NAME} */
-  name?: string | undefined;
-  /** Output only. The target node version of the Rollout Sequence. */
-  targetNodeVersion?: string | undefined;
-  /** Output only. etag of the Rollout Sequence Ex. abc1234 */
-  etag?: string | undefined;
-  /** Output only. The computed release channel used for the Rollout Sequence. */
-  computedReleaseChannel?: RolloutSequenceComputedReleaseChannelEnum | (string & {}) | undefined;
-  /** Output only. The timestamp at the Rollout Sequence was deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. The last qualified control plane version. */
-  lastQualifiedControlPlaneVersion?: string | undefined;
   /** Output only. The timestamp at which the Rollout Sequence was last updated. */
   updateTime?: string | undefined;
-  /** Output only. The resolved auto-upgrade options which are in effect. */
-  effectiveAutoUpgradeConfig?: AutoUpgradeConfig | undefined;
-  /** Required. Ordered list of stages that constitutes this Rollout. */
-  stages?: StageList | undefined;
-  /** Output only. The timestamp at which the Rollout Sequence was created. */
-  createTime?: string | undefined;
-  /** Output only. The target control plane version of the Rollout Sequence. */
-  targetControlPlaneVersion?: string | undefined;
-  /** Output only. The last qualified node version. */
-  lastQualifiedNodeVersion?: string | undefined;
-  /** Output only. Operational state of the Rollout Sequence. */
-  operationalState?: OperationalState | undefined;
   /** Optional. Selector for clusters to exclude from the Rollout Sequence. */
   ignoredClustersSelector?: ClusterSelector | undefined;
+  /** Output only. The timestamp at which the Rollout Sequence was created. */
+  createTime?: string | undefined;
+  /** Identifier. Name of the rollout sequence in the format of: projects/{PROJECT_ID}/locations/global/rolloutSequences/{NAME} */
+  name?: string | undefined;
+  /** Output only. Operational state of the Rollout Sequence. */
+  operationalState?: OperationalState | undefined;
   /** Optional. Configuration for automatic upgrades. If this message is `unset`, the system applies default behavior. */
   autoUpgradeConfig?: AutoUpgradeConfig | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all Rollout Sequence resources. If a Rollout Sequence resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
+  /** Output only. The last qualified node version. */
+  lastQualifiedNodeVersion?: string | undefined;
+  /** Optional. Labels for this Rollout Sequence. */
+  labels?: StringMap | undefined;
+  /** Output only. The target node version of the Rollout Sequence. */
+  targetNodeVersion?: string | undefined;
+  /** Required. Ordered list of stages that constitutes this Rollout. */
+  stages?: StageList | undefined;
+  /** Output only. The target control plane version of the Rollout Sequence. */
+  targetControlPlaneVersion?: string | undefined;
+  /** Output only. The last qualified control plane version. */
+  lastQualifiedControlPlaneVersion?: string | undefined;
+  /** Output only. etag of the Rollout Sequence Ex. abc1234 */
+  etag?: string | undefined;
+  /** Output only. The resolved auto-upgrade options which are in effect. */
+  effectiveAutoUpgradeConfig?: AutoUpgradeConfig | undefined;
+  /** Output only. The computed release channel used for the Rollout Sequence. */
+  computedReleaseChannel?: RolloutSequenceComputedReleaseChannelEnum | (string & {}) | undefined;
   /** Optional. Human readable display name of the Rollout Sequence. */
   displayName?: string | undefined;
+  /** Output only. The timestamp at the Rollout Sequence was deleted. */
+  deleteTime?: string | undefined;
 }
 export interface CreateProjectsLocationsRolloutSequencesRequest extends RolloutSequence {
-  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
-  rolloutSequenceId?: string | undefined;
   /** Required. The parent resource where this rollout sequence will be created. projects/{project}/locations/{location} */
   parent: string;
+  /** Required. User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters. This comes out roughly to: /^a-z+[a-z0-9]$/ */
+  rolloutSequenceId?: string | undefined;
 }
 export type ScopeLifecycleStateCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -2177,22 +2177,22 @@ export interface ScopeLifecycleState {
 }
 /** Scope represents a Scope in a Fleet. */
 export interface Scope {
-  /** Output only. When the scope was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Scope-level cluster namespace labels. For the member clusters bound to the Scope, these labels are applied to each namespace under the Scope. Scope-level labels take precedence over Namespace-level labels (`namespace_labels` in the Fleet Namespace resource) if they share a key. Keys and values must be Kubernetes-conformant. */
-  namespaceLabels?: StringMap | undefined;
-  /** Output only. When the scope was deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. State of the scope resource. */
-  state?: ScopeLifecycleState | undefined;
   /** Optional. Labels for this Scope. */
   labels?: StringMap | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all scope resources. If a scope resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
   /** The resource name for the scope `projects/{project}/locations/{location}/scopes/{scope}` */
   name?: string | undefined;
+  /** Optional. Scope-level cluster namespace labels. For the member clusters bound to the Scope, these labels are applied to each namespace under the Scope. Scope-level labels take precedence over Namespace-level labels (`namespace_labels` in the Fleet Namespace resource) if they share a key. Keys and values must be Kubernetes-conformant. */
+  namespaceLabels?: StringMap | undefined;
+  /** Output only. State of the scope resource. */
+  state?: ScopeLifecycleState | undefined;
+  /** Output only. When the scope was deleted. */
+  deleteTime?: string | undefined;
   /** Output only. When the scope was created. */
   createTime?: string | undefined;
+  /** Output only. When the scope was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all scope resources. If a scope resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsScopesRequest extends Scope {
   /** Required. Client chosen ID for the Scope. `scope_id` must be a ???? */
@@ -2213,44 +2213,44 @@ export interface NamespaceLifecycleState {
 }
 /** Namespace represents a namespace across the Fleet */
 export interface Namespace {
-  /** Output only. Google-generated UUID for this resource. This is unique across all namespace resources. If a namespace resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
-  /** Output only. State of the namespace resource. */
-  state?: NamespaceLifecycleState | undefined;
-  /** Output only. When the namespace was created. */
-  createTime?: string | undefined;
-  /** Optional. Labels for this Namespace. */
-  labels?: StringMap | undefined;
-  /** Required. Scope associated with the namespace */
-  scope?: string | undefined;
-  /** Output only. When the namespace was deleted. */
-  deleteTime?: string | undefined;
   /** Output only. When the namespace was last updated. */
   updateTime?: string | undefined;
   /** Optional. Namespace-level cluster namespace labels. These labels are applied to the related namespace of the member clusters bound to the parent Scope. Scope-level labels (`namespace_labels` in the Fleet Scope resource) take precedence over Namespace-level labels if they share a key. Keys and values must be Kubernetes-conformant. */
   namespaceLabels?: StringMap | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all namespace resources. If a namespace resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
+  /** Output only. State of the namespace resource. */
+  state?: NamespaceLifecycleState | undefined;
+  /** Optional. Labels for this Namespace. */
+  labels?: StringMap | undefined;
+  /** Output only. When the namespace was created. */
+  createTime?: string | undefined;
+  /** Required. Scope associated with the namespace */
+  scope?: string | undefined;
+  /** Output only. When the namespace was deleted. */
+  deleteTime?: string | undefined;
   /** The resource name for the namespace `projects/{project}/locations/{location}/namespaces/{namespace}` */
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsScopesNamespacesRequest extends Namespace {
-  /** Required. Client chosen ID for the Namespace. `namespace_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
-  scopeNamespaceId?: string | undefined;
   /** Required. The parent (project and location) where the Namespace will be created. Specified in the format `projects/*\/locations/*\/scopes/*`. */
   parent: string;
+  /** Required. Client chosen ID for the Namespace. `namespace_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
+  scopeNamespaceId?: string | undefined;
 }
 export interface CreateProjectsLocationsScopesRbacrolebindingsRequest extends RBACRoleBinding {
-  /** Required. The parent (project and location) where the RBACRoleBinding will be created. Specified in the format `projects/*\/locations/*\/scopes/*`. */
-  parent: string;
   /** Required. Client chosen ID for the RBACRoleBinding. `rbacrolebinding_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
   rbacrolebindingId?: string | undefined;
+  /** Required. The parent (project and location) where the RBACRoleBinding will be created. Specified in the format `projects/*\/locations/*\/scopes/*`. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsFeaturesRequest {
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The Feature resource name in the format `projects/*\/locations/*\/features/*`. */
   name: string;
   /** If set to true, the delete will ignore any outstanding resources for this Feature (that is, `FeatureState.has_resources` is set to true). These resources will NOT be cleaned up or modified in any way. */
   force?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsFleetsRequest {
   /** Required. The Fleet resource name in the format `projects/*\/locations/*\/fleets/*`. */
@@ -2259,10 +2259,10 @@ export interface DeleteProjectsLocationsFleetsRequest {
 export interface DeleteProjectsLocationsMembershipsRequest {
   /** Optional. If set to true, any subresource from this Membership will also be deleted. Otherwise, the request will only work if the Membership has no subresource. */
   force?: boolean | undefined;
-  /** Required. The Membership resource name in the format `projects/*\/locations/*\/memberships/*`. */
-  name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Membership resource name in the format `projects/*\/locations/*\/memberships/*`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsMembershipsBindingsRequest {
   /** Required. The MembershipBinding resource name in the format `projects/*\/locations/*\/memberships/*\/bindings/*`. */
@@ -2308,34 +2308,34 @@ export interface ForceCompleteStageProjectsLocationsRolloutsRequest extends Forc
   name: string;
 }
 export interface GenerateConnectManifestProjectsLocationsMembershipsRequest {
-  /** Required. The Membership resource name the Agent will associate with, in the format `projects/*\/locations/*\/memberships/*`. */
-  name: string;
-  /** Optional. URI of a proxy if connectivity from the agent to gkeconnect.googleapis.com requires the use of a proxy. Format must be in the form `http(s)://{proxy_address}`, depending on the HTTP/HTTPS protocol supported by the proxy. This will direct the connect agent's outbound traffic through a HTTP(S) proxy. */
-  proxy?: string | undefined;
-  /** Optional. If true, generate the resources for upgrade only. Some resources generated only for installation (e.g. secrets) will be excluded. */
-  isUpgrade?: boolean | undefined;
-  /** Optional. The registry to fetch the connect agent image from. Defaults to gcr.io/gkeconnect. */
-  registry?: string | undefined;
-  /** Optional. The image pull secret content for the registry, if not public. */
-  imagePullSecretContent?: string | undefined;
-  /** Optional. Namespace for GKE Connect agent resources. Defaults to `gke-connect`. The Connect Agent is authorized automatically when run in the default namespace. Otherwise, explicit authorization must be granted with an additional IAM binding. */
-  namespace?: string | undefined;
   /** Optional. The Connect agent version to use. Defaults to the most current version. */
   version?: string | undefined;
+  /** Optional. The image pull secret content for the registry, if not public. */
+  imagePullSecretContent?: string | undefined;
+  /** Optional. URI of a proxy if connectivity from the agent to gkeconnect.googleapis.com requires the use of a proxy. Format must be in the form `http(s)://{proxy_address}`, depending on the HTTP/HTTPS protocol supported by the proxy. This will direct the connect agent's outbound traffic through a HTTP(S) proxy. */
+  proxy?: string | undefined;
+  /** Optional. Namespace for GKE Connect agent resources. Defaults to `gke-connect`. The Connect Agent is authorized automatically when run in the default namespace. Otherwise, explicit authorization must be granted with an additional IAM binding. */
+  namespace?: string | undefined;
+  /** Required. The Membership resource name the Agent will associate with, in the format `projects/*\/locations/*\/memberships/*`. */
+  name: string;
+  /** Optional. The registry to fetch the connect agent image from. Defaults to gcr.io/gkeconnect. */
+  registry?: string | undefined;
+  /** Optional. If true, generate the resources for upgrade only. Some resources generated only for installation (e.g. secrets) will be excluded. */
+  isUpgrade?: boolean | undefined;
 }
 /** TypeMeta is the type information needed for content unmarshalling of Kubernetes resources in the manifest. */
 export interface TypeMeta {
-  /** APIVersion of the resource (e.g. v1). */
-  apiVersion?: string | undefined;
   /** Kind of the resource (e.g. Deployment). */
   kind?: string | undefined;
+  /** APIVersion of the resource (e.g. v1). */
+  apiVersion?: string | undefined;
 }
 /** ConnectAgentResource represents a Kubernetes resource manifest for Connect Agent deployment. */
 export interface ConnectAgentResource {
-  /** YAML manifest of the resource. */
-  manifest?: string | undefined;
   /** Kubernetes type of the resource. */
   type?: TypeMeta | undefined;
+  /** YAML manifest of the resource. */
+  manifest?: string | undefined;
 }
 export type ConnectAgentResourceList = Array<ConnectAgentResource>;
 /** GenerateConnectManifestResponse contains manifest information for installing/upgrading a Connect agent. */
@@ -2344,10 +2344,10 @@ export interface GenerateConnectManifestResponse {
   manifest?: ConnectAgentResourceList | undefined;
 }
 export interface GenerateMembershipRBACRoleBindingYAMLProjectsLocationsMembershipsRbacrolebindingsRequest extends RBACRoleBinding {
-  /** Required. The parent (project and location) where the RBACRoleBinding will be created. Specified in the format `projects/*\/locations/*\/memberships/*`. */
-  parent: string;
   /** Required. Client chosen ID for the RBACRoleBinding. `rbacrolebinding_id` must be a valid RFC 1123 compliant DNS label: 1. At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters. */
   rbacrolebindingId?: string | undefined;
+  /** Required. The parent (project and location) where the RBACRoleBinding will be created. Specified in the format `projects/*\/locations/*\/memberships/*`. */
+  parent: string;
 }
 /** Response for GenerateRBACRoleBindingYAML. */
 export interface GenerateMembershipRBACRoleBindingYAMLResponse {
@@ -2355,10 +2355,10 @@ export interface GenerateMembershipRBACRoleBindingYAMLResponse {
   roleBindingsYaml?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsFeaturesRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
@@ -2383,47 +2383,47 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsMembershipsRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsScopesRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -2433,20 +2433,20 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
 }
 export interface GetProjectsLocationsFeaturesRequest {
-  /** Required. The Feature resource name in the format `projects/*\/locations/*\/features/*` */
-  name: string;
   /** Optional. If set to true, the response will return partial results when some regions are unreachable and the unreachable field in Feature proto will be populated. If set to false, the request will fail when some regions are unreachable. */
   returnPartialSuccess?: boolean | undefined;
+  /** Required. The Feature resource name in the format `projects/*\/locations/*\/features/*` */
+  name: string;
 }
 export interface GetProjectsLocationsFleetsRequest {
   /** Required. The Fleet resource name in the format `projects/*\/locations/*\/fleets/*`. */
@@ -2472,37 +2472,45 @@ export interface GetProjectsLocationsRolloutsRequest {
   /** Required. The name of the rollout to retrieve. projects/{project}/locations/{location}/rollouts/{rollout} */
   name: string;
 }
-export type VersionUpgradeTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_CONTROL_PLANE" | "TYPE_NODE_POOL";
-/** Config for version upgrade of clusters. */
-export interface VersionUpgrade {
-  /** Optional. Type of version upgrade specifies which component should be upgraded. */
-  type?: VersionUpgradeTypeEnum | undefined;
-  /** Optional. Desired version of the component. */
-  desiredVersion?: string | undefined;
+export type RolloutStageStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "SOAKING"
+  | "COMPLETED"
+  | "PAUSED";
+/** Stage represents a single stage in the Rollout. */
+export interface RolloutStage {
+  /** Optional. Output only. The time at which the stage ended. */
+  endTime?: string | undefined;
+  /** Output only. The selector from the sequence that was used to create this stage. Example CEL expression: resource.labels.canary == 'true' */
+  clusterSelector?: ClusterSelector | undefined;
+  /** Optional. Output only. The time at which the stage started. */
+  startTime?: string | undefined;
+  /** Output only. The state of the stage. */
+  state?: RolloutStageStateEnum | undefined;
+  /** Output only. The fleet projects from the sequence that was used to create this stage. Expected format: projects/{project_number} */
+  fleetProjects?: StringList | undefined;
+  /** Optional. Duration to soak after this stage before starting the next stage. */
+  soakDuration?: string | undefined;
+  /** Output only. The stage number to which this status applies. */
+  stageNumber?: number | undefined;
 }
-export type RolloutStateReasonTypeEnum =
-  | "STATE_REASON_TYPE_UNSPECIFIED"
-  | "PAUSED_BY_USER"
-  | "PAUSED_BY_SYSTEM_CONFIG"
-  | "PAUSED_WAITING_FOR_NEXT_STAGE"
-  | "CANCELLED_BY_USER"
-  | "CANCELLED_PAUSED_TOO_LONG"
-  | "CANCELLED_SUPERSEDED"
-  | "CANCELLED_INCOMPATIBLE_ROLLOUT_SEQUENCE"
-  | "CANCELLED_SUPERSEDED_BY_USER_ROLLOUT";
+export type RolloutStageList = Array<RolloutStage>;
 export type RolloutStateEnum =
   | "STATE_UNSPECIFIED"
   | "RUNNING"
   | "PAUSED"
   | "CANCELLED"
   | "COMPLETED";
-export type RolloutIntentEnum =
-  | "ROLLOUT_INTENT_UNSPECIFIED"
-  | "REGULAR_UPGRADE"
-  | "CONTROL_PLANE_PATCH_ENFORCEMENT"
-  | "END_OF_SUPPORT_ENFORCEMENT"
-  | "PARTIAL_PATCH";
-export type RolloutTriggerEnum = "ROLLOUT_TRIGGER_UNSPECIFIED" | "USER" | "GKE";
+export type VersionUpgradeTypeEnum = "TYPE_UNSPECIFIED" | "TYPE_CONTROL_PLANE" | "TYPE_NODE_POOL";
+/** Config for version upgrade of clusters. */
+export interface VersionUpgrade {
+  /** Optional. Desired version of the component. */
+  desiredVersion?: string | undefined;
+  /** Optional. Type of version upgrade specifies which component should be upgraded. */
+  type?: VersionUpgradeTypeEnum | undefined;
+}
 export type RolloutTargetStateEnum =
   | "STATE_UNSPECIFIED"
   | "PENDING"
@@ -2517,97 +2525,89 @@ export type RolloutTargetStateEnum =
 export interface RolloutTarget {
   /** Optional. Output only. The operation resource name performing the mutation. */
   operation?: string | undefined;
-  /** Optional. Output only. A human-readable description of the current status. */
-  reason?: string | undefined;
-  /** Optional. Output only. The resource link of the NodePool resource upgraded in this Rollout. It is formatted as: `//{api_service}/projects/{project_number}/locations/{location}/clusters/{cluster_name}/nodePools/{node_pool_name}`. */
-  nodePool?: string | undefined;
-  /** Output only. The high-level, machine-readable status of this Rollout for the target. */
-  state?: RolloutTargetStateEnum | undefined;
   /** Optional. Output only. The resource link of the Cluster resource upgraded in this Rollout. It is formatted as: `//{api_service}/projects/{project_number}/locations/{location}/clusters/{cluster_name}`. . */
   cluster?: string | undefined;
+  /** Output only. The high-level, machine-readable status of this Rollout for the target. */
+  state?: RolloutTargetStateEnum | undefined;
+  /** Optional. Output only. The resource link of the NodePool resource upgraded in this Rollout. It is formatted as: `//{api_service}/projects/{project_number}/locations/{location}/clusters/{cluster_name}/nodePools/{node_pool_name}`. */
+  nodePool?: string | undefined;
+  /** Optional. Output only. A human-readable description of the current status. */
+  reason?: string | undefined;
 }
 export type RolloutTargetList = Array<RolloutTarget>;
 /** Metadata about single cluster (GKE Hub membership) that's part of this Rollout. */
 export interface RolloutMembershipState {
-  /** Output only. The stage assignment of this cluster in this rollout. */
-  stageAssignment?: number | undefined;
-  /** Optional. Output only. The time this status and any related Rollout-specific details for the membership were updated. */
-  lastUpdateTime?: string | undefined;
   /** Output only. The targets of the rollout - clusters or node pools that are being upgraded. All targets belongs to the same cluster, identified by the membership name (key of membership_states map). */
   targets?: RolloutTargetList | undefined;
+  /** Optional. Output only. The time this status and any related Rollout-specific details for the membership were updated. */
+  lastUpdateTime?: string | undefined;
+  /** Output only. The stage assignment of this cluster in this rollout. */
+  stageAssignment?: number | undefined;
 }
 export type RolloutMembershipStateMap = { [key: string]: RolloutMembershipState | undefined };
-export type RolloutStageStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "SOAKING"
-  | "COMPLETED"
-  | "PAUSED";
-/** Stage represents a single stage in the Rollout. */
-export interface RolloutStage {
-  /** Optional. Duration to soak after this stage before starting the next stage. */
-  soakDuration?: string | undefined;
-  /** Optional. Output only. The time at which the stage ended. */
-  endTime?: string | undefined;
-  /** Output only. The fleet projects from the sequence that was used to create this stage. Expected format: projects/{project_number} */
-  fleetProjects?: StringList | undefined;
-  /** Optional. Output only. The time at which the stage started. */
-  startTime?: string | undefined;
-  /** Output only. The stage number to which this status applies. */
-  stageNumber?: number | undefined;
-  /** Output only. The state of the stage. */
-  state?: RolloutStageStateEnum | undefined;
-  /** Output only. The selector from the sequence that was used to create this stage. Example CEL expression: resource.labels.canary == 'true' */
-  clusterSelector?: ClusterSelector | undefined;
-}
-export type RolloutStageList = Array<RolloutStage>;
+export type RolloutTriggerEnum = "ROLLOUT_TRIGGER_UNSPECIFIED" | "USER" | "GKE";
+export type RolloutIntentEnum =
+  | "ROLLOUT_INTENT_UNSPECIFIED"
+  | "REGULAR_UPGRADE"
+  | "CONTROL_PLANE_PATCH_ENFORCEMENT"
+  | "END_OF_SUPPORT_ENFORCEMENT"
+  | "PARTIAL_PATCH";
+export type RolloutStateReasonTypeEnum =
+  | "STATE_REASON_TYPE_UNSPECIFIED"
+  | "PAUSED_BY_USER"
+  | "PAUSED_BY_SYSTEM_CONFIG"
+  | "PAUSED_WAITING_FOR_NEXT_STAGE"
+  | "CANCELLED_BY_USER"
+  | "CANCELLED_PAUSED_TOO_LONG"
+  | "CANCELLED_SUPERSEDED"
+  | "CANCELLED_INCOMPATIBLE_ROLLOUT_SEQUENCE"
+  | "CANCELLED_SUPERSEDED_BY_USER_ROLLOUT";
 /** Rollout contains the Rollout metadata and configuration. Next ID: 32 */
 export interface Rollout {
   /** Optional. Overrides the soak durations for specific stages of the rollout. Key is the stage number, value is the desired soak duration. Stages omitted from the map will receive the standard soak duration configured on the sequence for that stage. */
   stageSoakDurationOverrides?: StringMap | undefined;
-  /** Optional. If set to true, the rollout will ignore the disruption budgets of the clusters. */
-  ignoreClusterDisruptionBudgets?: boolean | undefined;
-  /** Optional. If set to true, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created. */
-  prioritized?: boolean | undefined;
-  /** Optional. Immutable. The full, unique resource name of the rollout sequence that initiatied this Rollout. In the format of `projects/{project}/locations/global/rolloutSequences/{rollout_sequence}`. */
-  rolloutSequence?: string | undefined;
-  /** Optional. Config for version upgrade of clusters. */
-  versionUpgrade?: VersionUpgrade | undefined;
-  /** Output only. StateReasonType specifies the reason type of the Rollout state. */
-  stateReasonType?: RolloutStateReasonTypeEnum | undefined;
-  /** Output only. The timestamp at which the Rollout was created. */
-  createTime?: string | undefined;
-  /** Output only. A human-readable description explaining the reason for the current state. */
-  stateReason?: string | undefined;
-  /** Optional. Labels for this Rollout. */
-  labels?: StringMap | undefined;
   /** Optional. If set to true, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters. */
   ignoreMaintenancePolicies?: boolean | undefined;
-  /** Output only. The timestamp at which the Rollout was completed. */
-  completeTime?: string | undefined;
-  /** Output only. The timestamp at the Rollout was deleted. */
-  deleteTime?: string | undefined;
+  /** Identifier. The full, unique resource name of this Rollout in the format of `projects/{project}/locations/global/rollouts/{rollout}`. */
+  name?: string | undefined;
+  /** Output only. A human-readable description explaining the reason for the current state. */
+  stateReason?: string | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all Rollout resources. If a Rollout resource is deleted and another resource with the same name is created, it gets a different uid. */
+  uid?: string | undefined;
+  /** Optional. Human readable display name of the Rollout. */
+  displayName?: string | undefined;
+  /** Output only. The stages of the Rollout. */
+  stages?: RolloutStageList | undefined;
   /** Output only. State specifies various states of the Rollout. */
   state?: RolloutStateEnum | undefined;
-  /** Output only. The intent of the rollout. */
-  intent?: RolloutIntentEnum | undefined;
+  /** Optional. Config for version upgrade of clusters. */
+  versionUpgrade?: VersionUpgrade | undefined;
+  /** Output only. States of upgrading control plane or node pool targets of a single cluster (GKE Hub membership) that's part of this Rollout. The key is the membership name of the cluster. The value is the state of the cluster. */
+  membershipStates?: RolloutMembershipStateMap | undefined;
+  /** Output only. The timestamp at the Rollout was deleted. */
+  deleteTime?: string | undefined;
   /** Output only. The timestamp at which the Rollout was last updated. */
   updateTime?: string | undefined;
   /** Output only. The trigger of the rollout. */
   trigger?: RolloutTriggerEnum | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all Rollout resources. If a Rollout resource is deleted and another resource with the same name is created, it gets a different uid. */
-  uid?: string | undefined;
   /** Output only. etag of the Rollout Ex. abc1234 */
   etag?: string | undefined;
-  /** Output only. States of upgrading control plane or node pool targets of a single cluster (GKE Hub membership) that's part of this Rollout. The key is the membership name of the cluster. The value is the state of the cluster. */
-  membershipStates?: RolloutMembershipStateMap | undefined;
-  /** Optional. Human readable display name of the Rollout. */
-  displayName?: string | undefined;
-  /** Identifier. The full, unique resource name of this Rollout in the format of `projects/{project}/locations/global/rollouts/{rollout}`. */
-  name?: string | undefined;
-  /** Output only. The stages of the Rollout. */
-  stages?: RolloutStageList | undefined;
+  /** Optional. If set to true, the rollout will ignore the disruption budgets of the clusters. */
+  ignoreClusterDisruptionBudgets?: boolean | undefined;
+  /** Output only. The timestamp at which the Rollout was created. */
+  createTime?: string | undefined;
+  /** Optional. Labels for this Rollout. */
+  labels?: StringMap | undefined;
+  /** Output only. The intent of the rollout. */
+  intent?: RolloutIntentEnum | undefined;
+  /** Optional. Immutable. The full, unique resource name of the rollout sequence that initiatied this Rollout. In the format of `projects/{project}/locations/global/rolloutSequences/{rollout_sequence}`. */
+  rolloutSequence?: string | undefined;
+  /** Optional. If set to true, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created. */
+  prioritized?: boolean | undefined;
+  /** Output only. StateReasonType specifies the reason type of the Rollout state. */
+  stateReasonType?: RolloutStateReasonTypeEnum | undefined;
+  /** Output only. The timestamp at which the Rollout was completed. */
+  completeTime?: string | undefined;
 }
 export interface GetProjectsLocationsRolloutSequencesRequest {
   /** Required. The name of the rollout sequence to retrieve. projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence} */
@@ -2626,24 +2626,24 @@ export interface GetProjectsLocationsScopesRbacrolebindingsRequest {
   name: string;
 }
 export interface ListMembershipsProjectsLocationsScopesRequest {
-  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. Pagination is currently not supported; therefore, setting this field does not have any impact for now. */
-  pageSize?: number | undefined;
-  /** Required. Name of the Scope, in the format `projects/*\/locations/global/scopes/*`, to which the Memberships are bound. */
-  scopeName: string;
   /** Optional. Token returned by previous call to `ListBoundMemberships` which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
   /** Optional. Lists Memberships that match the filter expression, following the syntax outlined in https://google.aip.dev/160. Currently, filtering can be done only based on Memberships's `name`, `labels`, `create_time`, `update_time`, and `unique_id`. */
   filter?: string | undefined;
+  /** Required. Name of the Scope, in the format `projects/*\/locations/global/scopes/*`, to which the Memberships are bound. */
+  scopeName: string;
+  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. Pagination is currently not supported; therefore, setting this field does not have any impact for now. */
+  pageSize?: number | undefined;
 }
 export type MembershipList = Array<Membership>;
 /** List of Memberships bound to a Scope. */
 export interface ListBoundMembershipsResponse {
-  /** List of locations that could not be reached while fetching this list. */
-  unreachable?: StringList | undefined;
-  /** The list of Memberships bound to the given Scope. */
-  memberships?: MembershipList | undefined;
   /** A token to request the next page of resources from the `ListBoundMemberships` method. The value of an empty string means that there are no more resources to return. */
   nextPageToken?: string | undefined;
+  /** The list of Memberships bound to the given Scope. */
+  memberships?: MembershipList | undefined;
+  /** List of locations that could not be reached while fetching this list. */
+  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsLocationsFleetsRequest {
   /** Optional. The maximum number of fleets to return. The service may return fewer than this value. If unspecified, at most 200 fleets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2656,16 +2656,16 @@ export interface ListOrganizationsLocationsFleetsRequest {
 export type FleetList = Array<Fleet>;
 /** Response message for the `GkeHub.ListFleetsResponse` method. */
 export interface ListFleetsResponse {
-  /** The list of matching fleets. */
-  fleets?: FleetList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. The token is only valid for 1h. */
   nextPageToken?: string | undefined;
+  /** The list of matching fleets. */
+  fleets?: FleetList | undefined;
 }
 export interface ListPermittedProjectsLocationsScopesRequest {
-  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
-  pageSize?: number | undefined;
   /** Required. The parent (project and location) where the Scope will be listed. Specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
+  pageSize?: number | undefined;
   /** Optional. Token returned by previous call to `ListPermittedScopes` which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
 }
@@ -2678,103 +2678,103 @@ export interface ListPermittedScopesResponse {
   scopes?: ScopeList | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsFeaturesRequest {
-  /** Token returned by previous call to `ListFeatures` which specifies the position in the list from where to continue listing the resources. */
-  pageToken?: string | undefined;
-  /** Lists Features that match the filter expression, following the syntax outlined in https://google.aip.dev/160. Examples: - Feature with the name "servicemesh" in project "foo-proj": name = "projects/foo-proj/locations/global/features/servicemesh" - Features that have a label called `foo`: labels.foo:* - Features that have a label called `foo` whose value is `bar`: labels.foo = bar */
-  filter?: string | undefined;
-  /** One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
-  orderBy?: string | undefined;
   /** When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
   pageSize?: number | undefined;
-  /** Optional. If set to true, the response will return partial results when some regions are unreachable and the unreachable field in Feature proto will be populated. If set to false, the request will fail when some regions are unreachable. */
-  returnPartialSuccess?: boolean | undefined;
   /** Required. The parent (project and location) where the Features will be listed. Specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
+  orderBy?: string | undefined;
+  /** Optional. If set to true, the response will return partial results when some regions are unreachable and the unreachable field in Feature proto will be populated. If set to false, the request will fail when some regions are unreachable. */
+  returnPartialSuccess?: boolean | undefined;
+  /** Lists Features that match the filter expression, following the syntax outlined in https://google.aip.dev/160. Examples: - Feature with the name "servicemesh" in project "foo-proj": name = "projects/foo-proj/locations/global/features/servicemesh" - Features that have a label called `foo`: labels.foo:* - Features that have a label called `foo` whose value is `bar`: labels.foo = bar */
+  filter?: string | undefined;
+  /** Token returned by previous call to `ListFeatures` which specifies the position in the list from where to continue listing the resources. */
+  pageToken?: string | undefined;
 }
 export type FeatureList = Array<Feature>;
 /** Response message for the `GkeHub.ListFeatures` method. */
 export interface ListFeaturesResponse {
-  /** The list of matching Features */
-  resources?: FeatureList | undefined;
   /** A token to request the next page of resources from the `ListFeatures` method. The value of an empty string means that there are no more resources to return. */
   nextPageToken?: string | undefined;
+  /** The list of matching Features */
+  resources?: FeatureList | undefined;
 }
 export interface ListProjectsLocationsFleetsRequest {
+  /** Optional. A page token, received from a previous `ListFleets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFleets` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of fleets to return. The service may return fewer than this value. If unspecified, at most 200 fleets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The organization or project to list for Fleets under, in the format `organizations/*\/locations/*` or `projects/*\/locations/*`. */
   parent: string;
-  /** Optional. A page token, received from a previous `ListFleets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListFleets` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsMembershipsRequest {
-  /** Optional. One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
-  orderBy?: string | undefined;
-  /** Required. The parent (project and location) where the Memberships will be listed. Specified in the format `projects/*\/locations/*`. `projects/*\/locations/-` list memberships in all the regions. */
-  parent: string;
   /** Optional. Token returned by previous call to `ListMemberships` which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
   /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
   pageSize?: number | undefined;
   /** Optional. Lists Memberships that match the filter expression, following the syntax outlined in https://google.aip.dev/160. Examples: - Name is `bar` in project `foo-proj` and location `global`: name = "projects/foo-proj/locations/global/membership/bar" - Memberships that have a label called `foo`: labels.foo:* - Memberships that have a label called `foo` whose value is `bar`: labels.foo = bar - Memberships in the CREATING state: state = CREATING */
   filter?: string | undefined;
+  /** Optional. One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
+  orderBy?: string | undefined;
+  /** Required. The parent (project and location) where the Memberships will be listed. Specified in the format `projects/*\/locations/*`. `projects/*\/locations/-` list memberships in all the regions. */
+  parent: string;
 }
 /** Response message for the `GkeHub.ListMemberships` method. */
 export interface ListMembershipsResponse {
-  /** List of locations that could not be reached while fetching this list. */
-  unreachable?: StringList | undefined;
   /** The list of matching Memberships. */
   resources?: MembershipList | undefined;
   /** A token to request the next page of resources from the `ListMemberships` method. The value of an empty string means that there are no more resources to return. */
   nextPageToken?: string | undefined;
+  /** List of locations that could not be reached while fetching this list. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsMembershipsBindingsRequest {
-  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
-  pageSize?: number | undefined;
   /** Required. The parent Membership for which the MembershipBindings will be listed. Specified in the format `projects/*\/locations/*\/memberships/*`. */
   parent: string;
-  /** Optional. Lists MembershipBindings that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
-  filter?: string | undefined;
+  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
+  pageSize?: number | undefined;
   /** Optional. Token returned by previous call to `ListMembershipBindings` which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
+  /** Optional. Lists MembershipBindings that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type MembershipBindingList = Array<MembershipBinding>;
 /** List of MembershipBindings. */
 export interface ListMembershipBindingsResponse {
+  /** List of locations that could not be reached while fetching this list. */
+  unreachable?: StringList | undefined;
   /** A token to request the next page of resources from the `ListMembershipBindings` method. The value of an empty string means that there are no more resources to return. */
   nextPageToken?: string | undefined;
   /** The list of membership_bindings */
   membershipBindings?: MembershipBindingList | undefined;
-  /** List of locations that could not be reached while fetching this list. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsMembershipsRbacrolebindingsRequest {
   /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
   pageSize?: number | undefined;
-  /** Optional. Token returned by previous call to `ListMembershipRBACRoleBindings` which specifies the position in the list from where to continue listing the resources. */
-  pageToken?: string | undefined;
   /** Required. The parent (project and location) where the Features will be listed. Specified in the format `projects/*\/locations/*\/memberships/*`. */
   parent: string;
+  /** Optional. Token returned by previous call to `ListMembershipRBACRoleBindings` which specifies the position in the list from where to continue listing the resources. */
+  pageToken?: string | undefined;
 }
 export type RBACRoleBindingList = Array<RBACRoleBinding>;
 /** List of Membership RBACRoleBindings. */
@@ -2787,10 +2787,10 @@ export interface ListMembershipRBACRoleBindingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list filter. */
@@ -2801,56 +2801,56 @@ export interface ListProjectsLocationsOperationsRequest {
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRolloutsRequest {
-  /** A page token, received from a previous `ListRollouts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRollouts` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of rollout. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. Lists Rollouts that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** The maximum number of rollout to return. The service may return fewer than this value. If unspecified, at most 50 rollouts will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListRollouts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRollouts` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of rollout. Format: projects/{project}/locations/{location} */
+  parent: string;
 }
 export type RolloutList = Array<Rollout>;
 /** Response message for listing rollouts. */
 export interface ListRolloutsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The rollouts from the specified parent resource. */
   rollouts?: RolloutList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRolloutSequencesRequest {
   /** Optional. The maximum number of rollout sequences to return. The service may return fewer than this value. If unspecified, at most 50 rollout sequences will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListRolloutSequences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRolloutSequences` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of rollout sequences. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. Lists Rollout Sequences that match the filter expression, following the syntax outlined in https://google.aip.dev/160. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListRolloutSequences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRolloutSequences` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type RolloutSequenceList = Array<RolloutSequence>;
 /** Response message for listing rollout sequences. */
 export interface ListRolloutSequencesResponse {
-  /** The rollout sequences from the specified parent resource. */
-  rolloutSequences?: RolloutSequenceList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The rollout sequences from the specified parent resource. */
+  rolloutSequences?: RolloutSequenceList | undefined;
 }
 export interface ListProjectsLocationsScopesRequest {
+  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
+  pageSize?: number | undefined;
   /** Optional. Token returned by previous call to `ListScopes` which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
   /** Required. The parent (project and location) where the Scope will be listed. Specified in the format `projects/*\/locations/*`. */
   parent: string;
-  /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
-  pageSize?: number | undefined;
 }
 /** List of Scopes. */
 export interface ListScopesResponse {
@@ -2860,10 +2860,10 @@ export interface ListScopesResponse {
   scopes?: ScopeList | undefined;
 }
 export interface ListProjectsLocationsScopesNamespacesRequest {
-  /** Optional. Token returned by previous call to `ListFeatures` which specifies the position in the list from where to continue listing the resources. */
-  pageToken?: string | undefined;
   /** Required. The parent (project and location) where the Features will be listed. Specified in the format `projects/*\/locations/*\/scopes/*`. */
   parent: string;
+  /** Optional. Token returned by previous call to `ListFeatures` which specifies the position in the list from where to continue listing the resources. */
+  pageToken?: string | undefined;
   /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
   pageSize?: number | undefined;
 }
@@ -2876,19 +2876,19 @@ export interface ListScopeNamespacesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsScopesRbacrolebindingsRequest {
-  /** Optional. Token returned by previous call to `ListScopeRBACRoleBindings` which specifies the position in the list from where to continue listing the resources. */
-  pageToken?: string | undefined;
-  /** Required. The parent (project and location) where the Features will be listed. Specified in the format `projects/*\/locations/*\/scopes/*`. */
-  parent: string;
   /** Optional. When requesting a 'page' of resources, `page_size` specifies number of resources to return. If unspecified or set to 0, all resources will be returned. */
   pageSize?: number | undefined;
+  /** Required. The parent (project and location) where the Features will be listed. Specified in the format `projects/*\/locations/*\/scopes/*`. */
+  parent: string;
+  /** Optional. Token returned by previous call to `ListScopeRBACRoleBindings` which specifies the position in the list from where to continue listing the resources. */
+  pageToken?: string | undefined;
 }
 /** List of Scope RBACRoleBindings. */
 export interface ListScopeRBACRoleBindingsResponse {
-  /** A token to request the next page of resources from the `ListScopeRBACRoleBindings` method. The value of an empty string means that there are no more resources to return. */
-  nextPageToken?: string | undefined;
   /** The list of Scope RBACRoleBindings. */
   rbacrolebindings?: RBACRoleBindingList | undefined;
+  /** A token to request the next page of resources from the `ListScopeRBACRoleBindings` method. The value of an empty string means that there are no more resources to return. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsFeaturesRequest extends Omit<Feature, "name"> {
   /** Mask of fields to update. */
@@ -2907,10 +2907,10 @@ export interface PatchProjectsLocationsFleetsRequest extends Omit<Fleet, "name">
 export interface PatchProjectsLocationsMembershipsRequest extends Omit<Membership, "name"> {
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Mask of fields to update. */
-  updateMask?: string | undefined;
   /** Required. The Membership resource name in the format `projects/*\/locations/*\/memberships/*`. */
   name: string;
+  /** Required. Mask of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsMembershipsBindingsRequest extends Omit<
   MembershipBinding,
@@ -2934,10 +2934,10 @@ export interface PatchProjectsLocationsRolloutSequencesRequest extends Omit<
   RolloutSequence,
   "name"
 > {
-  /** Identifier. Name of the rollout sequence in the format of: projects/{PROJECT_ID}/locations/global/rolloutSequences/{NAME} */
-  name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the rollout sequence in the format of: projects/{PROJECT_ID}/locations/global/rolloutSequences/{NAME} */
+  name: string;
 }
 export interface PatchProjectsLocationsScopesRequest extends Omit<Scope, "name"> {
   /** Required. The fields to be updated. */
@@ -2981,10 +2981,10 @@ export interface ResumeProjectsLocationsRolloutsRequest extends ResumeRolloutReq
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsFeaturesRequest extends SetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -3031,24 +3031,24 @@ export type UpgradeRolloutSequenceRequestUpgradeTypeEnum =
   | "NODE";
 /** Request message for upgrading a rollout sequence. */
 export interface UpgradeRolloutSequenceRequest {
-  /** Optional. Overrides the soak durations for specific stages of the rollout. */
-  soakDurationOverridePerStage?: PerStageSoakDurationOverrides | undefined;
-  /** Optional. Overrides the soak duration for all stages of the rollout. */
-  soakDurationOverrideAllStages?: string | undefined;
-  /** Optional. If set to true, any rollout already running on the first stage of the sequence will be cancelled to allow for the creation of the new rollout. */
-  force?: boolean | undefined;
   /** Optional. If set to true, the rollout will ignore the disruption budgets of the clusters. */
   ignoreClusterDisruptionBudgets?: boolean | undefined;
-  /** Optional. If set to true, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created. */
-  prioritized?: boolean | undefined;
-  /** Required. The type of upgrade. */
-  upgradeType?: UpgradeRolloutSequenceRequestUpgradeTypeEnum | (string & {}) | undefined;
-  /** Optional. If set to true, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters. */
-  ignoreMaintenancePolicies?: boolean | undefined;
-  /** Optional. If set to true, the rollout will only upgrade clusters that match the minor version of the `version` field, but are on an earlier patch version. */
-  patchOnly?: boolean | undefined;
   /** Required. GKE version to upgrade to. A valid GKE version available on the release channel used by the sequence. Patch versions from less conservative channels are allowed if their minor version is already available in the sequence's channel. This is similar to single-cluster upgrade rules, see https://cloud.google.com/kubernetes-engine/docs/how-to/upgrading-a-cluster#supported-versions Example: With the following versions available on the RAPID and REGULAR channels: * REGULAR: 1.35.3-gke.123000 * RAPID: 1.36.4-gke.321000, 1.35.6-gke.045000 Valid versions are 1.35.3-gke.123, 1.35.6-gke.045000 Aliases like `latest` are supported. For more information on valid upgrade versions and specifying cluster versions, see: https://cloud.google.com/kubernetes-engine/versioning#specifying_cluster_version */
   version?: string | undefined;
+  /** Optional. If set to true, the rollout will only upgrade clusters that match the minor version of the `version` field, but are on an earlier patch version. */
+  patchOnly?: boolean | undefined;
+  /** Optional. Overrides the soak durations for specific stages of the rollout. */
+  soakDurationOverridePerStage?: PerStageSoakDurationOverrides | undefined;
+  /** Optional. If set to true, any rollout already running on the first stage of the sequence will be cancelled to allow for the creation of the new rollout. */
+  force?: boolean | undefined;
+  /** Optional. Overrides the soak duration for all stages of the rollout. */
+  soakDurationOverrideAllStages?: string | undefined;
+  /** Required. The type of upgrade. */
+  upgradeType?: UpgradeRolloutSequenceRequestUpgradeTypeEnum | (string & {}) | undefined;
+  /** Optional. If set to true, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created. */
+  prioritized?: boolean | undefined;
+  /** Optional. If set to true, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters. */
+  ignoreMaintenancePolicies?: boolean | undefined;
 }
 export interface UpgradeProjectsLocationsRolloutSequencesRequest extends UpgradeRolloutSequenceRequest {
   /** Required. The name of the rollout sequence. Format: projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence} */
@@ -3728,7 +3728,7 @@ export const getProjectsLocationsFeatures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetProjectsLocationsFeaturesRequest>,
-  output: __S(2366, __c73, 30) as any as S.Schema<Feature>,
+  output: __S(2364, __c73, 28) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4683,23 +4683,23 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customRole: S.optional(S.String),
           predefinedRole: S.optional(S.String),
+          customRole: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           group: S.optional(S.String),
-          user: S.optional(S.String),
           deleteTime: S.optional(S.String),
-          role: S.optional(__S(32, __c1, 0)),
-          uid: S.optional(S.String),
           state: S.optional(__S(2784, __c87, 0)),
-          updateTime: S.optional(S.String),
+          role: S.optional(__S(32, __c1, 0)),
+          user: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           labels: S.optional(__S(2368, __c74, 0)),
           name: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "RBACRoleBinding" });
   }
@@ -4711,8 +4711,8 @@ function __c2(j: number): any {
         S.Extend(
           __S(133, __c4, 5),
           S.Struct({
-            rolloutSequenceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            rolloutSequenceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4739,55 +4739,55 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          upgradeTypes: S.optional(__S(2208, __c69, 0)),
+          stateChangeTime: S.optional(S.String),
+          state: S.optional(S.String),
+          reasons: S.optional(__S(2208, __c69, 0)),
         }),
-      ).annotate({ identifier: "RolloutCreationScope" });
+      ).annotate({ identifier: "OperationalState" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enforcedRollouts: S.optional(__S(2368, __c74, 0)),
-          rolloutCreationScope: S.optional(__S(128, __c4, 0)),
+          upgradeTypes: S.optional(__S(2208, __c69, 0)),
         }),
-      ).annotate({ identifier: "AutoUpgradeConfig" });
+      ).annotate({ identifier: "RolloutCreationScope" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          soakDuration: S.optional(S.String),
-          fleetProjects: S.optional(__S(2176, __c68, 0)),
-          clusterSelector: S.optional(__S(96, __c3, 0)),
+          enforcedRollouts: S.optional(__S(2368, __c74, 0)),
+          rolloutCreationScope: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "Stage" });
+      ).annotate({ identifier: "AutoUpgradeConfig" });
     case 3:
-      return S.Array(__S(130, __c4, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          reasons: S.optional(__S(2208, __c69, 0)),
-          stateChangeTime: S.optional(S.String),
+          clusterSelector: S.optional(__S(96, __c3, 0)),
+          fleetProjects: S.optional(__S(2176, __c68, 0)),
+          soakDuration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperationalState" });
+      ).annotate({ identifier: "Stage" });
+    case 4:
+      return S.Array(__S(131, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2368, __c74, 0)),
-          uid: S.optional(S.String),
-          name: S.optional(S.String),
-          targetNodeVersion: S.optional(S.String),
-          etag: S.optional(S.String),
-          computedReleaseChannel: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          lastQualifiedControlPlaneVersion: S.optional(S.String),
           updateTime: S.optional(S.String),
-          effectiveAutoUpgradeConfig: S.optional(__S(129, __c4, 1)),
-          stages: S.optional(__S(131, __c4, 3)),
-          createTime: S.optional(S.String),
-          targetControlPlaneVersion: S.optional(S.String),
-          lastQualifiedNodeVersion: S.optional(S.String),
-          operationalState: S.optional(__S(132, __c4, 4)),
           ignoredClustersSelector: S.optional(__S(96, __c3, 0)),
-          autoUpgradeConfig: S.optional(__S(129, __c4, 1)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          operationalState: S.optional(__S(128, __c4, 0)),
+          autoUpgradeConfig: S.optional(__S(130, __c4, 2)),
+          uid: S.optional(S.String),
+          lastQualifiedNodeVersion: S.optional(S.String),
+          labels: S.optional(__S(2368, __c74, 0)),
+          targetNodeVersion: S.optional(S.String),
+          stages: S.optional(__S(132, __c4, 4)),
+          targetControlPlaneVersion: S.optional(S.String),
+          lastQualifiedControlPlaneVersion: S.optional(S.String),
+          etag: S.optional(S.String),
+          effectiveAutoUpgradeConfig: S.optional(__S(130, __c4, 2)),
+          computedReleaseChannel: S.optional(S.String),
           displayName: S.optional(S.String),
+          deleteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RolloutSequence" });
   }
@@ -4817,14 +4817,14 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          namespaceLabels: S.optional(__S(2368, __c74, 0)),
-          deleteTime: S.optional(S.String),
-          state: S.optional(__S(2784, __c87, 0)),
           labels: S.optional(__S(2368, __c74, 0)),
-          uid: S.optional(S.String),
           name: S.optional(S.String),
+          namespaceLabels: S.optional(__S(2368, __c74, 0)),
+          state: S.optional(__S(2784, __c87, 0)),
+          deleteTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope" });
   }
@@ -4836,8 +4836,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
-            scopeNamespaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            scopeNamespaceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4854,14 +4854,14 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          state: S.optional(__S(2784, __c87, 0)),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(2368, __c74, 0)),
-          scope: S.optional(S.String),
-          deleteTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           namespaceLabels: S.optional(__S(2368, __c74, 0)),
+          uid: S.optional(S.String),
+          state: S.optional(__S(2784, __c87, 0)),
+          labels: S.optional(__S(2368, __c74, 0)),
+          createTime: S.optional(S.String),
+          scope: S.optional(S.String),
+          deleteTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Namespace" });
@@ -4874,8 +4874,8 @@ function __c9(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             rbacrolebindingId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4892,9 +4892,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4927,8 +4927,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           force: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5098,13 +5098,13 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          proxy: S.optional(S.String.pipe(T.Query())),
-          isUpgrade: S.optional(S.Boolean.pipe(T.Query())),
-          registry: S.optional(S.String.pipe(T.Query())),
-          imagePullSecretContent: S.optional(S.String.pipe(T.Query())),
-          namespace: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
+          imagePullSecretContent: S.optional(S.String.pipe(T.Query())),
+          proxy: S.optional(S.String.pipe(T.Query())),
+          namespace: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          registry: S.optional(S.String.pipe(T.Query())),
+          isUpgrade: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5116,15 +5116,15 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "TypeMeta" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          manifest: S.optional(S.String),
           type: S.optional(__S(705, __c22, 1)),
+          manifest: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectAgentResource" });
     case 3:
@@ -5144,8 +5144,8 @@ function __c23(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             rbacrolebindingId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5171,8 +5171,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5206,18 +5206,18 @@ function __c25(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          expression: S.optional(S.String),
           description: S.optional(S.String),
           title: S.optional(S.String),
           location: S.optional(S.String),
-          expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          role: S.optional(S.String),
           condition: S.optional(__S(804, __c25, 4)),
           members: S.optional(__S(2176, __c68, 0)),
-          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
@@ -5225,10 +5225,10 @@ function __c25(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          version: S.optional(S.Number),
+          etag: S.optional(S.String),
           auditConfigs: S.optional(__S(803, __c25, 3)),
           bindings: S.optional(__S(806, __c25, 6)),
-          etag: S.optional(S.String),
-          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -5238,8 +5238,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5255,8 +5255,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5285,9 +5285,9 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(1728, __c54, 0)),
-          labels: S.optional(__S(2368, __c74, 0)),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
+          labels: S.optional(__S(2368, __c74, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
@@ -5298,8 +5298,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://gkehub.googleapis.com/" }),
         ),
@@ -5383,71 +5383,71 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          desiredVersion: S.optional(S.String),
+          endTime: S.optional(S.String),
+          clusterSelector: S.optional(__S(96, __c3, 0)),
+          startTime: S.optional(S.String),
+          state: S.optional(S.String),
+          fleetProjects: S.optional(__S(2176, __c68, 0)),
+          soakDuration: S.optional(S.String),
+          stageNumber: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "VersionUpgrade" });
+      ).annotate({ identifier: "RolloutStage" });
     case 1:
+      return S.Array(__S(1184, __c37, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
-          reason: S.optional(S.String),
-          nodePool: S.optional(S.String),
-          state: S.optional(S.String),
-          cluster: S.optional(S.String),
+          desiredVersion: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RolloutTarget" });
-    case 2:
-      return S.Array(__S(1185, __c37, 1));
+      ).annotate({ identifier: "VersionUpgrade" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stageAssignment: S.optional(S.Number),
-          lastUpdateTime: S.optional(S.String),
-          targets: S.optional(__S(1186, __c37, 2)),
+          operation: S.optional(S.String),
+          cluster: S.optional(S.String),
+          state: S.optional(S.String),
+          nodePool: S.optional(S.String),
+          reason: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RolloutMembershipState" });
+      ).annotate({ identifier: "RolloutTarget" });
     case 4:
-      return S.Record(S.String, __S(1187, __c37, 3));
+      return S.Array(__S(1187, __c37, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          soakDuration: S.optional(S.String),
-          endTime: S.optional(S.String),
-          fleetProjects: S.optional(__S(2176, __c68, 0)),
-          startTime: S.optional(S.String),
-          stageNumber: S.optional(S.Number),
-          state: S.optional(S.String),
-          clusterSelector: S.optional(__S(96, __c3, 0)),
+          targets: S.optional(__S(1188, __c37, 4)),
+          lastUpdateTime: S.optional(S.String),
+          stageAssignment: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "RolloutStage" });
+      ).annotate({ identifier: "RolloutMembershipState" });
     case 6:
-      return S.Array(__S(1189, __c37, 5));
+      return S.Record(S.String, __S(1189, __c37, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           stageSoakDurationOverrides: S.optional(__S(2368, __c74, 0)),
-          ignoreClusterDisruptionBudgets: S.optional(S.Boolean),
-          prioritized: S.optional(S.Boolean),
-          rolloutSequence: S.optional(S.String),
-          versionUpgrade: S.optional(__S(1184, __c37, 0)),
-          stateReasonType: S.optional(S.String),
-          createTime: S.optional(S.String),
-          stateReason: S.optional(S.String),
-          labels: S.optional(__S(2368, __c74, 0)),
           ignoreMaintenancePolicies: S.optional(S.Boolean),
-          completeTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
+          name: S.optional(S.String),
+          stateReason: S.optional(S.String),
+          uid: S.optional(S.String),
+          displayName: S.optional(S.String),
+          stages: S.optional(__S(1185, __c37, 1)),
           state: S.optional(S.String),
-          intent: S.optional(S.String),
+          versionUpgrade: S.optional(__S(1186, __c37, 2)),
+          membershipStates: S.optional(__S(1190, __c37, 6)),
+          deleteTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           trigger: S.optional(S.String),
-          uid: S.optional(S.String),
           etag: S.optional(S.String),
-          membershipStates: S.optional(__S(1188, __c37, 4)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          stages: S.optional(__S(1190, __c37, 6)),
+          ignoreClusterDisruptionBudgets: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(2368, __c74, 0)),
+          intent: S.optional(S.String),
+          rolloutSequence: S.optional(S.String),
+          prioritized: S.optional(S.Boolean),
+          stateReasonType: S.optional(S.String),
+          completeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Rollout" });
   }
@@ -5528,10 +5528,10 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          scopeName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          scopeName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5543,9 +5543,9 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2176, __c68, 0)),
-          memberships: S.optional(__S(1440, __c45, 0)),
           nextPageToken: S.optional(S.String),
+          memberships: S.optional(__S(1440, __c45, 0)),
+          unreachable: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ListBoundMembershipsResponse" });
   }
@@ -5581,8 +5581,8 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fleets: S.optional(__S(1504, __c47, 0)),
           nextPageToken: S.optional(S.String),
+          fleets: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "ListFleetsResponse" });
   }
@@ -5592,8 +5592,8 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5623,11 +5623,11 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5641,8 +5641,8 @@ function __c50(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(1601, __c50, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(1601, __c50, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -5652,12 +5652,12 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5667,12 +5667,12 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsFeaturesRequest" });
     case 1:
-      return S.Array(__S(2366, __c73, 30));
+      return S.Array(__S(2364, __c73, 28));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1633, __c51, 1)),
           nextPageToken: S.optional(S.String),
+          resources: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "ListFeaturesResponse" });
   }
@@ -5682,9 +5682,9 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5725,19 +5725,19 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(1760, __c55, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(1728, __c54, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(1761, __c55, 1)),
           metadata: S.optional(__S(1728, __c54, 0)),
+          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          error: S.optional(__S(1761, __c55, 1)),
+          response: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -5747,11 +5747,11 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5763,9 +5763,9 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2176, __c68, 0)),
           resources: S.optional(__S(1440, __c45, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ListMembershipsResponse" });
   }
@@ -5775,10 +5775,10 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5792,9 +5792,9 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2176, __c68, 0)),
           nextPageToken: S.optional(S.String),
           membershipBindings: S.optional(__S(1825, __c57, 1)),
-          unreachable: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ListMembershipBindingsResponse" });
   }
@@ -5805,8 +5805,8 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5836,8 +5836,8 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -5854,9 +5854,9 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2176, __c68, 0)),
           operations: S.optional(__S(1921, __c60, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -5866,10 +5866,10 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5883,8 +5883,8 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           rollouts: S.optional(__S(1953, __c61, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRolloutsResponse" });
   }
@@ -5895,9 +5895,9 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5911,8 +5911,8 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rolloutSequences: S.optional(__S(1985, __c62, 1)),
           nextPageToken: S.optional(S.String),
+          rolloutSequences: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "ListRolloutSequencesResponse" });
   }
@@ -5922,9 +5922,9 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5940,8 +5940,8 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5967,9 +5967,9 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5981,8 +5981,8 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           rbacrolebindings: S.optional(__S(1888, __c59, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListScopeRBACRoleBindingsResponse" });
   }
@@ -5992,7 +5992,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2366, __c73, 30),
+          __S(2364, __c73, 28),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6009,11 +6009,11 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2366, __c73, 30),
+          __S(2364, __c73, 28),
           S.Struct({
             featureId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6040,243 +6040,245 @@ function __c69(j: number): any {
 function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1248, __c39, 0));
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          documentationLink: S.optional(S.String),
+          details: S.optional(S.String),
+          severity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshCondition" });
     case 1:
+      return S.Array(__S(2240, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(S.String),
+          code: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshStatusDetails" });
+    case 3:
+      return S.Array(__S(2242, __c70, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(__S(2243, __c70, 3)),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshDataPlaneManagement" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          details: S.optional(__S(2243, __c70, 3)),
+          implementation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshControlPlaneManagement" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(__S(2241, __c70, 1)),
+          dataPlaneManagement: S.optional(__S(2244, __c70, 4)),
+          controlPlaneManagement: S.optional(__S(2245, __c70, 5)),
+        }),
+      ).annotate({ identifier: "ServiceMeshMembershipState" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeatureState" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          networkingInstallSucceeded: S.optional(__S(2241, __c70, 1)),
-        }),
-      ).annotate({ identifier: "AppDevExperienceFeatureState" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          code: S.optional(S.String),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeatureState" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeGKEUpgrade" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeUpgradeStatus" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          upgrade: S.optional(__S(2244, __c70, 4)),
-          status: S.optional(__S(2245, __c70, 5)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeMembershipGKEUpgradeState" });
-    case 7:
-      return S.Array(__S(2246, __c70, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-          ignoredTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeIgnoredMembership" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          upgrades: S.optional(__S(2247, __c70, 7)),
-          ignored: S.optional(__S(2248, __c70, 8)),
+          networkingInstallSucceeded: S.optional(__S(2248, __c70, 8)),
         }),
-      ).annotate({ identifier: "ClusterUpgradeMembershipState" });
+      ).annotate({ identifier: "AppDevExperienceFeatureState" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          disable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "IdentityServiceGoogleConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          encryptedClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          clientId: S.optional(S.String),
-          tenant: S.optional(S.String),
-          kubectlRedirectUri: S.optional(S.String),
-          userClaim: S.optional(S.String),
-          groupFormat: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "IdentityServiceAzureADConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          groupPrefix: S.optional(S.String),
-          userAttribute: S.optional(S.String),
-          groupsAttribute: S.optional(S.String),
-          identityProviderSsoUri: S.optional(S.String),
-          identityProviderCertificates: S.optional(__S(2176, __c68, 0)),
-          identityProviderId: S.optional(S.String),
-          attributeMapping: S.optional(__S(2368, __c74, 0)),
-          userPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceSamlConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          idAttribute: S.optional(S.String),
-          baseDn: S.optional(S.String),
-          loginAttribute: S.optional(S.String),
-          filter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceUserConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          connectionType: S.optional(S.String),
-          certificateAuthorityData: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceServerConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          encryptedPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceSimpleBindCredentials" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          simpleBindCredentials: S.optional(__S(2255, __c70, 15)),
-        }),
-      ).annotate({ identifier: "IdentityServiceServiceAccountConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          baseDn: S.optional(S.String),
-          filter: S.optional(S.String),
-          idAttribute: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceGroupConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          user: S.optional(__S(2253, __c70, 13)),
-          server: S.optional(__S(2254, __c70, 14)),
-          serviceAccount: S.optional(__S(2256, __c70, 16)),
-          group: S.optional(__S(2257, __c70, 17)),
-        }),
-      ).annotate({ identifier: "IdentityServiceLdapConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          kubectlRedirectUri: S.optional(S.String),
-          groupPrefix: S.optional(S.String),
-          clientId: S.optional(S.String),
-          issuerUri: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          extraParams: S.optional(S.String),
-          certificateAuthorityData: S.optional(S.String),
-          encryptedClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          enableAccessToken: S.optional(S.Boolean),
-          deployCloudConsoleProxy: S.optional(S.Boolean),
-          userPrefix: S.optional(S.String),
-          scopes: S.optional(S.String),
-          groupsClaim: S.optional(S.String),
-          userClaim: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityServiceOidcConfig" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          proxy: S.optional(S.String),
-          googleConfig: S.optional(__S(2250, __c70, 10)),
-          azureadConfig: S.optional(__S(2251, __c70, 11)),
-          samlConfig: S.optional(__S(2252, __c70, 12)),
-          ldapConfig: S.optional(__S(2258, __c70, 18)),
-          name: S.optional(S.String),
-          oidcConfig: S.optional(__S(2259, __c70, 19)),
-        }),
-      ).annotate({ identifier: "IdentityServiceAuthMethod" });
-    case 21:
-      return S.Array(__S(2260, __c70, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           expirationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityServiceDiagnosticInterface" });
-    case 23:
+    case 11:
       return S.suspend(() =>
         S.Struct({
+          diagnosticInterface: S.optional(__S(2250, __c70, 10)),
           sessionDuration: S.optional(S.String),
-          diagnosticInterface: S.optional(__S(2262, __c70, 22)),
         }),
       ).annotate({ identifier: "IdentityServiceIdentityServiceOptions" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          groupsAttribute: S.optional(S.String),
+          identityProviderSsoUri: S.optional(S.String),
+          groupPrefix: S.optional(S.String),
+          identityProviderCertificates: S.optional(__S(2176, __c68, 0)),
+          userPrefix: S.optional(S.String),
+          userAttribute: S.optional(S.String),
+          identityProviderId: S.optional(S.String),
+          attributeMapping: S.optional(__S(2368, __c74, 0)),
+        }),
+      ).annotate({ identifier: "IdentityServiceSamlConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthorityData: S.optional(S.String),
+          connectionType: S.optional(S.String),
+          host: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityServiceServerConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          baseDn: S.optional(S.String),
+          idAttribute: S.optional(S.String),
+          filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityServiceGroupConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          baseDn: S.optional(S.String),
+          filter: S.optional(S.String),
+          loginAttribute: S.optional(S.String),
+          idAttribute: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityServiceUserConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          dn: S.optional(S.String),
+          encryptedPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "IdentityServiceSimpleBindCredentials" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          simpleBindCredentials: S.optional(__S(2256, __c70, 16)),
+        }),
+      ).annotate({ identifier: "IdentityServiceServiceAccountConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          server: S.optional(__S(2253, __c70, 13)),
+          group: S.optional(__S(2254, __c70, 14)),
+          user: S.optional(__S(2255, __c70, 15)),
+          serviceAccount: S.optional(__S(2257, __c70, 17)),
+        }),
+      ).annotate({ identifier: "IdentityServiceLdapConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          kubectlRedirectUri: S.optional(S.String),
+          tenant: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          encryptedClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          userClaim: S.optional(S.String),
+          clientId: S.optional(S.String),
+          groupFormat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityServiceAzureADConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          disable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "IdentityServiceGoogleConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          groupPrefix: S.optional(S.String),
+          certificateAuthorityData: S.optional(S.String),
+          userPrefix: S.optional(S.String),
+          groupsClaim: S.optional(S.String),
+          clientId: S.optional(S.String),
+          extraParams: S.optional(S.String),
+          encryptedClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          scopes: S.optional(S.String),
+          enableAccessToken: S.optional(S.Boolean),
+          kubectlRedirectUri: S.optional(S.String),
+          issuerUri: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          deployCloudConsoleProxy: S.optional(S.Boolean),
+          userClaim: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityServiceOidcConfig" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          samlConfig: S.optional(__S(2252, __c70, 12)),
+          ldapConfig: S.optional(__S(2258, __c70, 18)),
+          azureadConfig: S.optional(__S(2259, __c70, 19)),
+          name: S.optional(S.String),
+          proxy: S.optional(S.String),
+          googleConfig: S.optional(__S(2260, __c70, 20)),
+          oidcConfig: S.optional(__S(2261, __c70, 21)),
+        }),
+      ).annotate({ identifier: "IdentityServiceAuthMethod" });
+    case 23:
+      return S.Array(__S(2262, __c70, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          authMethods: S.optional(__S(2261, __c70, 21)),
-          identityServiceOptions: S.optional(__S(2263, __c70, 23)),
+          identityServiceOptions: S.optional(__S(2251, __c70, 11)),
+          authMethods: S.optional(__S(2263, __c70, 23)),
         }),
       ).annotate({ identifier: "IdentityServiceMembershipSpec" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          failureReason: S.optional(S.String),
           installedVersion: S.optional(S.String),
           memberConfig: S.optional(__S(2264, __c70, 24)),
+          failureReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityServiceMembershipState" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
           details: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ServiceMeshStatusDetails" });
+      ).annotate({ identifier: "PolicyControllerOnClusterState" });
     case 27:
-      return S.Array(__S(2266, __c70, 26));
+      return S.Record(S.String, __S(2266, __c70, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(2267, __c70, 27)),
-          implementation: S.optional(S.String),
-          state: S.optional(S.String),
+          bundleStates: S.optional(__S(2267, __c70, 27)),
+          templateLibraryState: S.optional(__S(2266, __c70, 26)),
+          referentialSyncConfigState: S.optional(__S(2266, __c70, 26)),
         }),
-      ).annotate({ identifier: "ServiceMeshControlPlaneManagement" });
+      ).annotate({ identifier: "PolicyControllerPolicyContentState" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          documentationLink: S.optional(S.String),
-          severity: S.optional(S.String),
-          details: S.optional(S.String),
-          code: S.optional(S.String),
+          state: S.optional(S.String),
+          componentStates: S.optional(__S(2267, __c70, 27)),
+          policyContentState: S.optional(__S(2268, __c70, 28)),
         }),
-      ).annotate({ identifier: "ServiceMeshCondition" });
+      ).annotate({ identifier: "PolicyControllerMembershipState" });
     case 30:
-      return S.Array(__S(2269, __c70, 29));
+      return S.Record(S.String, __S(2248, __c70, 8));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          details: S.optional(__S(2267, __c70, 27)),
+          description: S.optional(S.String),
+          identityProviderStateDetails: S.optional(__S(2270, __c70, 30)),
         }),
-      ).annotate({ identifier: "ServiceMeshDataPlaneManagement" });
+      ).annotate({ identifier: "WorkloadIdentityMembershipState" });
   }
 }
 function __c71(j: number): any {
@@ -6284,54 +6286,54 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          controlPlaneManagement: S.optional(__S(2268, __c70, 28)),
-          conditions: S.optional(__S(2270, __c70, 30)),
-          dataPlaneManagement: S.optional(__S(2271, __c70, 31)),
+          ignoredTime: S.optional(S.String),
+          reason: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ServiceMeshMembershipState" });
+      ).annotate({ identifier: "ClusterUpgradeIgnoredMembership" });
     case 1:
-      return S.Record(S.String, __S(2241, __c70, 1));
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterUpgradeGKEUpgrade" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          identityProviderStateDetails: S.optional(__S(2273, __c71, 1)),
+          reason: S.optional(S.String),
+          code: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkloadIdentityMembershipState" });
+      ).annotate({ identifier: "ClusterUpgradeUpgradeStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          extension: S.optional(S.String),
-          hnc: S.optional(S.String),
+          upgrade: S.optional(__S(2273, __c71, 1)),
+          status: S.optional(__S(2274, __c71, 2)),
         }),
-      ).annotate({ identifier: "ConfigManagementHierarchyControllerVersion" });
+      ).annotate({ identifier: "ClusterUpgradeMembershipGKEUpgradeState" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          extension: S.optional(S.String),
-          hnc: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfigManagementHierarchyControllerDeploymentState" });
+      return S.Array(__S(2275, __c71, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(2275, __c71, 3)),
-          state: S.optional(__S(2276, __c71, 4)),
+          ignored: S.optional(__S(2272, __c71, 0)),
+          upgrades: S.optional(__S(2276, __c71, 4)),
         }),
-      ).annotate({ identifier: "ConfigManagementHierarchyControllerState" });
+      ).annotate({ identifier: "ClusterUpgradeMembershipState" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          stage: S.optional(S.String),
+          copyTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfigManagementPolicyControllerMigration" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigManagementPolicyControllerVersion" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          copyTime: S.optional(S.String),
-          stage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfigManagementPolicyControllerMigration" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -6343,193 +6345,189 @@ function __c71(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(2278, __c71, 6)),
-          migration: S.optional(__S(2279, __c71, 7)),
+          migration: S.optional(__S(2278, __c71, 6)),
+          version: S.optional(__S(2279, __c71, 7)),
           deploymentState: S.optional(__S(2280, __c71, 8)),
         }),
       ).annotate({ identifier: "ConfigManagementPolicyControllerState" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
+          extension: S.optional(S.String),
+          hnc: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementInstallError" });
+      ).annotate({ identifier: "ConfigManagementHierarchyControllerVersion" });
     case 11:
-      return S.Array(__S(2282, __c71, 10));
+      return S.suspend(() =>
+        S.Struct({
+          extension: S.optional(S.String),
+          hnc: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfigManagementHierarchyControllerDeploymentState" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(2283, __c71, 11)),
-          version: S.optional(S.String),
-          deploymentState: S.optional(S.String),
+          version: S.optional(__S(2282, __c71, 10)),
+          state: S.optional(__S(2283, __c71, 11)),
         }),
-      ).annotate({ identifier: "ConfigManagementOperatorState" });
+      ).annotate({ identifier: "ConfigManagementHierarchyControllerState" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(2208, __c69, 0)),
+          errorMessage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementPolicyControllerMonitoring" });
+      ).annotate({ identifier: "ConfigManagementConfigSyncError" });
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          auditIntervalSeconds: S.optional(S.String),
-          logDeniesEnabled: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          templateLibraryInstalled: S.optional(S.Boolean),
-          referentialRulesEnabled: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          exemptableNamespaces: S.optional(__S(2176, __c68, 0)),
-          mutationEnabled: S.optional(S.Boolean),
-          monitoring: S.optional(__S(2285, __c71, 13)),
-        }),
-      ).annotate({ identifier: "ConfigManagementPolicyController" });
+      return S.Array(__S(2285, __c71, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          syncWaitSecs: S.optional(S.String),
-          gcpServiceAccountEmail: S.optional(S.String),
-          secretType: S.optional(S.String),
-          policyDir: S.optional(S.String),
-          syncRepo: S.optional(S.String),
+          kind: S.optional(S.String),
+          group: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementOciConfig" });
+      ).annotate({ identifier: "ConfigManagementGroupVersionKind" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          containerName: S.optional(S.String),
-          memoryRequest: S.optional(S.String),
-          memoryLimit: S.optional(S.String),
-          cpuLimit: S.optional(S.String),
-          cpuRequest: S.optional(S.String),
+          resourceNamespace: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          sourcePath: S.optional(S.String),
+          resourceGvk: S.optional(__S(2287, __c71, 15)),
         }),
-      ).annotate({ identifier: "ConfigManagementContainerOverride" });
+      ).annotate({ identifier: "ConfigManagementErrorResource" });
     case 17:
       return S.Array(__S(2288, __c71, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          deploymentNamespace: S.optional(S.String),
-          containers: S.optional(__S(2289, __c71, 17)),
-          deploymentName: S.optional(S.String),
+          code: S.optional(S.String),
+          errorResources: S.optional(__S(2289, __c71, 17)),
+          errorMessage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementDeploymentOverride" });
+      ).annotate({ identifier: "ConfigManagementSyncError" });
     case 19:
       return S.Array(__S(2290, __c71, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          syncRepo: S.optional(S.String),
-          syncRev: S.optional(S.String),
-          gcpServiceAccountEmail: S.optional(S.String),
-          syncBranch: S.optional(S.String),
-          httpsProxy: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
-          policyDir: S.optional(S.String),
-          secretType: S.optional(S.String),
+          importToken: S.optional(S.String),
+          code: S.optional(S.String),
+          errors: S.optional(__S(2291, __c71, 19)),
+          syncToken: S.optional(S.String),
+          lastSync: S.optional(S.String),
+          lastSyncTime: S.optional(S.String),
+          sourceToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementGitConfig" });
+      ).annotate({ identifier: "ConfigManagementSyncState" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          preventDrift: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          oci: S.optional(__S(2287, __c71, 15)),
-          sourceFormat: S.optional(S.String),
-          deploymentOverrides: S.optional(__S(2291, __c71, 19)),
-          git: S.optional(__S(2292, __c71, 20)),
-          stopSyncing: S.optional(S.Boolean),
-          metricsGcpServiceAccountEmail: S.optional(S.String),
+          reconcilerManager: S.optional(S.String),
+          rootReconciler: S.optional(S.String),
+          resourceGroupControllerManager: S.optional(S.String),
+          otelCollector: S.optional(S.String),
+          monitor: S.optional(S.String),
+          syncer: S.optional(S.String),
+          importer: S.optional(S.String),
+          admissionWebhook: S.optional(S.String),
+          gitSync: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementConfigSync" });
+      ).annotate({ identifier: "ConfigManagementConfigSyncDeploymentState" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          enablePodTreeLabels: S.optional(S.Boolean),
-          enableHierarchicalResourceQuota: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
+          importer: S.optional(S.String),
+          otelCollector: S.optional(S.String),
+          monitor: S.optional(S.String),
+          rootReconciler: S.optional(S.String),
+          gitSync: S.optional(S.String),
+          resourceGroupControllerManager: S.optional(S.String),
+          reconcilerManager: S.optional(S.String),
+          admissionWebhook: S.optional(S.String),
+          syncer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementHierarchyControllerConfig" });
+      ).annotate({ identifier: "ConfigManagementConfigSyncVersion" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          policyController: S.optional(__S(2286, __c71, 14)),
-          management: S.optional(S.String),
-          cluster: S.optional(S.String),
-          configSync: S.optional(__S(2293, __c71, 21)),
-          hierarchyController: S.optional(__S(2294, __c71, 22)),
-          version: S.optional(S.String),
+          state: S.optional(S.String),
+          errors: S.optional(__S(2286, __c71, 14)),
+          syncState: S.optional(__S(2292, __c71, 20)),
+          deploymentState: S.optional(__S(2293, __c71, 21)),
+          rootsyncCrd: S.optional(S.String),
+          clusterLevelStopSyncingState: S.optional(S.String),
+          version: S.optional(__S(2294, __c71, 22)),
+          crCount: S.optional(S.Number),
+          reposyncCrd: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementMembershipSpec" });
+      ).annotate({ identifier: "ConfigManagementConfigSyncState" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(S.String),
-          version: S.optional(S.String),
-          kind: S.optional(S.String),
+          enableHierarchicalResourceQuota: S.optional(S.Boolean),
+          enablePodTreeLabels: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConfigManagementGroupVersionKind" });
+      ).annotate({ identifier: "ConfigManagementHierarchyControllerConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          resourceName: S.optional(S.String),
-          sourcePath: S.optional(S.String),
-          resourceGvk: S.optional(__S(2296, __c71, 24)),
-          resourceNamespace: S.optional(S.String),
+          gcpServiceAccountEmail: S.optional(S.String),
+          syncRepo: S.optional(S.String),
+          policyDir: S.optional(S.String),
+          syncWaitSecs: S.optional(S.String),
+          secretType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementErrorResource" });
+      ).annotate({ identifier: "ConfigManagementOciConfig" });
     case 26:
-      return S.Array(__S(2297, __c71, 25));
+      return S.suspend(() =>
+        S.Struct({
+          gcpServiceAccountEmail: S.optional(S.String),
+          syncBranch: S.optional(S.String),
+          syncRev: S.optional(S.String),
+          syncWaitSecs: S.optional(S.String),
+          policyDir: S.optional(S.String),
+          syncRepo: S.optional(S.String),
+          httpsProxy: S.optional(S.String),
+          secretType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfigManagementGitConfig" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          errorResources: S.optional(__S(2298, __c71, 26)),
-          errorMessage: S.optional(S.String),
-          code: S.optional(S.String),
+          cpuRequest: S.optional(S.String),
+          memoryRequest: S.optional(S.String),
+          containerName: S.optional(S.String),
+          cpuLimit: S.optional(S.String),
+          memoryLimit: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementSyncError" });
+      ).annotate({ identifier: "ConfigManagementContainerOverride" });
     case 28:
       return S.Array(__S(2299, __c71, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          errors: S.optional(__S(2300, __c71, 28)),
-          lastSyncTime: S.optional(S.String),
-          syncToken: S.optional(S.String),
-          lastSync: S.optional(S.String),
-          importToken: S.optional(S.String),
-          sourceToken: S.optional(S.String),
+          containers: S.optional(__S(2300, __c71, 28)),
+          deploymentName: S.optional(S.String),
+          deploymentNamespace: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigManagementSyncState" });
+      ).annotate({ identifier: "ConfigManagementDeploymentOverride" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          rootReconciler: S.optional(S.String),
-          syncer: S.optional(S.String),
-          resourceGroupControllerManager: S.optional(S.String),
-          admissionWebhook: S.optional(S.String),
-          gitSync: S.optional(S.String),
-          otelCollector: S.optional(S.String),
-          monitor: S.optional(S.String),
-          reconcilerManager: S.optional(S.String),
-          importer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfigManagementConfigSyncVersion" });
+      return S.Array(__S(2301, __c71, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          syncer: S.optional(S.String),
-          admissionWebhook: S.optional(S.String),
-          rootReconciler: S.optional(S.String),
-          otelCollector: S.optional(S.String),
-          gitSync: S.optional(S.String),
-          importer: S.optional(S.String),
-          resourceGroupControllerManager: S.optional(S.String),
-          monitor: S.optional(S.String),
-          reconcilerManager: S.optional(S.String),
+          metricsGcpServiceAccountEmail: S.optional(S.String),
+          sourceFormat: S.optional(S.String),
+          oci: S.optional(__S(2297, __c71, 25)),
+          git: S.optional(__S(2298, __c71, 26)),
+          preventDrift: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          deploymentOverrides: S.optional(__S(2302, __c71, 30)),
+          stopSyncing: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConfigManagementConfigSyncDeploymentState" });
+      ).annotate({ identifier: "ConfigManagementConfigSync" });
   }
 }
 function __c72(j: number): any {
@@ -6537,214 +6535,222 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rootsyncCrd: S.optional(S.String),
-          crCount: S.optional(S.Number),
-          reposyncCrd: S.optional(S.String),
-          clusterLevelStopSyncingState: S.optional(S.String),
-          state: S.optional(S.String),
-          errors: S.optional(__S(2283, __c71, 11)),
-          syncState: S.optional(__S(2301, __c71, 29)),
-          version: S.optional(__S(2302, __c71, 30)),
-          deploymentState: S.optional(__S(2303, __c71, 31)),
+          backends: S.optional(__S(2208, __c69, 0)),
         }),
-      ).annotate({ identifier: "ConfigManagementConfigSyncState" });
+      ).annotate({ identifier: "ConfigManagementPolicyControllerMonitoring" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hierarchyControllerState: S.optional(__S(2277, __c71, 5)),
-          policyControllerState: S.optional(__S(2281, __c71, 9)),
-          kubernetesApiServerVersion: S.optional(S.String),
-          operatorState: S.optional(__S(2284, __c71, 12)),
-          clusterName: S.optional(S.String),
-          membershipSpec: S.optional(__S(2295, __c71, 23)),
-          configSyncState: S.optional(__S(2304, __c72, 0)),
+          exemptableNamespaces: S.optional(__S(2176, __c68, 0)),
+          monitoring: S.optional(__S(2304, __c72, 0)),
+          enabled: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          referentialRulesEnabled: S.optional(S.Boolean),
+          auditIntervalSeconds: S.optional(S.String),
+          mutationEnabled: S.optional(S.Boolean),
+          logDeniesEnabled: S.optional(S.Boolean),
+          templateLibraryInstalled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConfigManagementMembershipState" });
+      ).annotate({ identifier: "ConfigManagementPolicyController" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.String),
-          state: S.optional(S.String),
+          hierarchyController: S.optional(__S(2296, __c71, 24)),
+          configSync: S.optional(__S(2303, __c71, 31)),
+          policyController: S.optional(__S(2305, __c72, 1)),
+          management: S.optional(S.String),
+          version: S.optional(S.String),
+          cluster: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyControllerOnClusterState" });
+      ).annotate({ identifier: "ConfigManagementMembershipSpec" });
     case 3:
-      return S.Record(S.String, __S(2306, __c72, 2));
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          deploymentState: S.optional(S.String),
+          errors: S.optional(__S(2286, __c71, 14)),
+        }),
+      ).annotate({ identifier: "ConfigManagementOperatorState" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          referentialSyncConfigState: S.optional(__S(2306, __c72, 2)),
-          bundleStates: S.optional(__S(2307, __c72, 3)),
-          templateLibraryState: S.optional(__S(2306, __c72, 2)),
+          kubernetesApiServerVersion: S.optional(S.String),
+          policyControllerState: S.optional(__S(2281, __c71, 9)),
+          hierarchyControllerState: S.optional(__S(2284, __c71, 12)),
+          clusterName: S.optional(S.String),
+          configSyncState: S.optional(__S(2295, __c71, 23)),
+          membershipSpec: S.optional(__S(2306, __c72, 2)),
+          operatorState: S.optional(__S(2307, __c72, 3)),
         }),
-      ).annotate({ identifier: "PolicyControllerPolicyContentState" });
+      ).annotate({ identifier: "ConfigManagementMembershipState" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          componentStates: S.optional(__S(2307, __c72, 3)),
-          state: S.optional(S.String),
-          policyContentState: S.optional(__S(2308, __c72, 4)),
-        }),
-      ).annotate({ identifier: "PolicyControllerMembershipState" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
+          servicemesh: S.optional(__S(2246, __c70, 6)),
           fleetobservability: S.optional(__S(1248, __c39, 0)),
-          appdevexperience: S.optional(__S(2242, __c70, 2)),
-          state: S.optional(__S(2243, __c70, 3)),
-          clusterupgrade: S.optional(__S(2249, __c70, 9)),
+          state: S.optional(__S(2247, __c70, 7)),
+          appdevexperience: S.optional(__S(2249, __c70, 9)),
           identityservice: S.optional(__S(2265, __c70, 25)),
-          servicemesh: S.optional(__S(2272, __c71, 0)),
-          workloadidentity: S.optional(__S(2274, __c71, 2)),
-          configmanagement: S.optional(__S(2305, __c72, 1)),
-          policycontroller: S.optional(__S(2309, __c72, 5)),
+          policycontroller: S.optional(__S(2269, __c70, 29)),
+          workloadidentity: S.optional(__S(2271, __c70, 31)),
+          clusterupgrade: S.optional(__S(2277, __c71, 5)),
+          configmanagement: S.optional(__S(2308, __c72, 4)),
         }),
       ).annotate({ identifier: "MembershipFeatureState" });
+    case 6:
+      return S.Record(S.String, __S(2309, __c72, 5));
     case 7:
-      return S.Record(S.String, __S(2310, __c72, 6));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(__S(2247, __c70, 7)),
+        }),
+      ).annotate({ identifier: "ScopeFeatureState" });
     case 8:
+      return S.Record(S.String, __S(2311, __c72, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          configApi: S.optional(S.String),
+          management: S.optional(S.String),
+          controlPlane: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshMembershipSpec" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          exemptedNamespaces: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "PolicyControllerBundleInstallSpec" });
+    case 11:
+      return S.Record(S.String, __S(2314, __c72, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          installation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyControllerTemplateLibraryConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          bundles: S.optional(__S(2315, __c72, 11)),
+          templateLibrary: S.optional(__S(2316, __c72, 12)),
+        }),
+      ).annotate({ identifier: "PolicyControllerPolicyContentSpec" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          effect: S.optional(S.String),
+          operator: S.optional(S.String),
+          value: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyControllerToleration" });
+    case 15:
+      return S.Array(__S(2318, __c72, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          memory: S.optional(S.String),
+          cpu: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyControllerResourceList" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(2320, __c72, 16)),
+          limits: S.optional(__S(2320, __c72, 16)),
+        }),
+      ).annotate({ identifier: "PolicyControllerResourceRequirements" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          replicaCount: S.optional(S.String),
+          podTolerations: S.optional(__S(2319, __c72, 15)),
+          containerResources: S.optional(__S(2321, __c72, 17)),
+          podAffinity: S.optional(S.String),
+          podAntiAffinity: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PolicyControllerPolicyControllerDeploymentConfig" });
+    case 19:
+      return S.Record(S.String, __S(2322, __c72, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          exemptableNamespaces: S.optional(__S(2176, __c68, 0)),
+          logDeniesEnabled: S.optional(S.Boolean),
+          installSpec: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.String),
+          policyContent: S.optional(__S(2317, __c72, 13)),
+          referentialRulesEnabled: S.optional(S.Boolean),
+          deploymentConfigs: S.optional(__S(2323, __c72, 19)),
+          constraintViolationLimit: S.optional(S.String),
+          monitoring: S.optional(__S(2304, __c72, 0)),
+          mutationEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PolicyControllerHubConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          policyControllerHubConfig: S.optional(__S(2324, __c72, 20)),
+        }),
+      ).annotate({ identifier: "PolicyControllerMembershipSpec" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Origin" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          mesh: S.optional(__S(2313, __c72, 9)),
+          configmanagement: S.optional(__S(2306, __c72, 2)),
+          policycontroller: S.optional(__S(2325, __c72, 21)),
+          origin: S.optional(__S(2326, __c72, 22)),
+          fleetobservability: S.optional(__S(1248, __c39, 0)),
+          identityservice: S.optional(__S(2264, __c70, 24)),
+        }),
+      ).annotate({ identifier: "MembershipFeatureSpec" });
+    case 24:
+      return S.Record(S.String, __S(2327, __c72, 23));
+    case 25:
+      return S.Record(S.String, __S(1248, __c39, 0));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeatureResourceState" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           code: S.optional(S.String),
         }),
       ).annotate({ identifier: "FleetObservabilityFeatureError" });
-    case 9:
-      return S.Array(__S(2312, __c72, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          errors: S.optional(__S(2313, __c72, 9)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityBaseFeatureState" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(__S(2314, __c72, 10)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityMonitoringState" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          defaultLog: S.optional(__S(2314, __c72, 10)),
-          scopeLog: S.optional(__S(2314, __c72, 10)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityLoggingState" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          monitoring: S.optional(__S(2315, __c72, 11)),
-          logging: S.optional(__S(2316, __c72, 12)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFeatureState" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadIdentityWorkloadIdentityPoolStateDetail" });
-    case 15:
-      return S.Record(S.String, __S(2318, __c72, 14));
-    case 16:
-      return S.Record(S.String, S.String);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          scopeTenancyWorkloadIdentityPool: S.optional(S.String),
-          workloadIdentityPoolStateDetails: S.optional(__S(2319, __c72, 15)),
-          namespaceStateDetails: S.optional(__S(2273, __c71, 1)),
-          namespaceStates: S.optional(__S(2320, __c72, 16)),
-          workloadIdentityPool: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadIdentityFeatureState" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          details: S.optional(S.String),
-          severity: S.optional(S.String),
-          documentationLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceMeshFeatureCondition" });
-    case 19:
-      return S.Array(__S(2322, __c72, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: S.optional(__S(2323, __c72, 19)),
-        }),
-      ).annotate({ identifier: "ServiceMeshFeatureState" });
-    case 21:
-      return S.Record(S.String, __S(2248, __c70, 8));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeFeatureCondition" });
-    case 23:
-      return S.Array(__S(2326, __c72, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          stats: S.optional(__S(2368, __c74, 0)),
-          upgrade: S.optional(__S(2244, __c70, 4)),
-          status: S.optional(__S(2245, __c70, 5)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeState" });
-    case 25:
-      return S.Array(__S(2328, __c72, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: S.optional(__S(2327, __c72, 23)),
-          upgradeState: S.optional(__S(2329, __c72, 25)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeFeatureState" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          downstreamFleets: S.optional(__S(2176, __c68, 0)),
-          ignored: S.optional(__S(2325, __c72, 21)),
-          gkeState: S.optional(__S(2330, __c72, 26)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeFleetState" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(__S(2243, __c70, 3)),
-          fleetobservability: S.optional(__S(2317, __c72, 13)),
-          workloadidentity: S.optional(__S(2321, __c72, 17)),
-          rbacrolebindingactuation: S.optional(__S(1248, __c39, 0)),
-          servicemesh: S.optional(__S(2324, __c72, 20)),
-          appdevexperience: S.optional(__S(2242, __c70, 2)),
-          clusterupgrade: S.optional(__S(2331, __c72, 27)),
-        }),
-      ).annotate({ identifier: "CommonFeatureState" });
+      return S.Array(__S(2331, __c72, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          code: S.optional(S.String),
+          errors: S.optional(__S(2332, __c72, 28)),
         }),
-      ).annotate({ identifier: "FeatureResourceState" });
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityBaseFeatureState" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          management: S.optional(S.String),
-          controlPlane: S.optional(S.String),
-          configApi: S.optional(S.String),
+          state: S.optional(__S(2333, __c72, 29)),
         }),
-      ).annotate({ identifier: "ServiceMeshMembershipSpec" });
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityMonitoringState" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          installation: S.optional(S.String),
+          defaultLog: S.optional(__S(2333, __c72, 29)),
+          scopeLog: S.optional(__S(2333, __c72, 29)),
         }),
-      ).annotate({ identifier: "PolicyControllerTemplateLibraryConfig" });
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityLoggingState" });
   }
 }
 function __c73(j: number): any {
@@ -6752,216 +6758,201 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exemptedNamespaces: S.optional(__S(2176, __c68, 0)),
+          monitoring: S.optional(__S(2334, __c72, 30)),
+          logging: S.optional(__S(2335, __c72, 31)),
         }),
-      ).annotate({ identifier: "PolicyControllerBundleInstallSpec" });
+      ).annotate({ identifier: "FleetObservabilityFeatureState" });
     case 1:
-      return S.Record(S.String, __S(2336, __c73, 0));
+      return S.Record(S.String, S.String);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          templateLibrary: S.optional(__S(2335, __c72, 31)),
-          bundles: S.optional(__S(2337, __c73, 1)),
+          workloadIdentityPoolStateDetails: S.optional(__S(2270, __c70, 30)),
+          scopeTenancyWorkloadIdentityPool: S.optional(S.String),
+          namespaceStates: S.optional(__S(2337, __c73, 1)),
+          namespaceStateDetails: S.optional(__S(2270, __c70, 30)),
+          workloadIdentityPool: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyControllerPolicyContentSpec" });
+      ).annotate({ identifier: "WorkloadIdentityFeatureState" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operator: S.optional(S.String),
-          effect: S.optional(S.String),
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          stats: S.optional(__S(2368, __c74, 0)),
+          upgrade: S.optional(__S(2273, __c71, 1)),
+          status: S.optional(__S(2274, __c71, 2)),
         }),
-      ).annotate({ identifier: "PolicyControllerToleration" });
+      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeState" });
     case 4:
       return S.Array(__S(2339, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cpu: S.optional(S.String),
+          status: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          reason: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyControllerResourceList" });
+      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeFeatureCondition" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(2341, __c73, 5)),
-          limits: S.optional(__S(2341, __c73, 5)),
-        }),
-      ).annotate({ identifier: "PolicyControllerResourceRequirements" });
+      return S.Array(__S(2341, __c73, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          podTolerations: S.optional(__S(2340, __c73, 4)),
-          podAntiAffinity: S.optional(S.Boolean),
-          containerResources: S.optional(__S(2342, __c73, 6)),
-          podAffinity: S.optional(S.String),
-          replicaCount: S.optional(S.String),
+          upgradeState: S.optional(__S(2340, __c73, 4)),
+          conditions: S.optional(__S(2342, __c73, 6)),
         }),
-      ).annotate({ identifier: "PolicyControllerPolicyControllerDeploymentConfig" });
+      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeFeatureState" });
     case 8:
-      return S.Record(S.String, __S(2343, __c73, 7));
+      return S.Record(S.String, __S(2272, __c71, 0));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          policyContent: S.optional(__S(2338, __c73, 2)),
-          referentialRulesEnabled: S.optional(S.Boolean),
-          logDeniesEnabled: S.optional(S.Boolean),
-          monitoring: S.optional(__S(2285, __c71, 13)),
-          auditIntervalSeconds: S.optional(S.String),
-          deploymentConfigs: S.optional(__S(2344, __c73, 8)),
-          constraintViolationLimit: S.optional(S.String),
-          installSpec: S.optional(S.String),
-          mutationEnabled: S.optional(S.Boolean),
-          exemptableNamespaces: S.optional(__S(2176, __c68, 0)),
+          gkeState: S.optional(__S(2343, __c73, 7)),
+          ignored: S.optional(__S(2344, __c73, 8)),
+          downstreamFleets: S.optional(__S(2176, __c68, 0)),
         }),
-      ).annotate({ identifier: "PolicyControllerHubConfig" });
+      ).annotate({ identifier: "ClusterUpgradeFleetState" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          policyControllerHubConfig: S.optional(__S(2345, __c73, 9)),
-          version: S.optional(S.String),
+          code: S.optional(S.String),
+          documentationLink: S.optional(S.String),
+          severity: S.optional(S.String),
+          details: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyControllerMembershipSpec" });
+      ).annotate({ identifier: "ServiceMeshFeatureCondition" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Origin" });
+      return S.Array(__S(2346, __c73, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          mesh: S.optional(__S(2334, __c72, 30)),
-          fleetobservability: S.optional(__S(1248, __c39, 0)),
-          configmanagement: S.optional(__S(2295, __c71, 23)),
-          identityservice: S.optional(__S(2264, __c70, 24)),
-          policycontroller: S.optional(__S(2346, __c73, 10)),
-          origin: S.optional(__S(2347, __c73, 11)),
+          conditions: S.optional(__S(2347, __c73, 11)),
         }),
-      ).annotate({ identifier: "MembershipFeatureSpec" });
+      ).annotate({ identifier: "ServiceMeshFeatureState" });
     case 13:
-      return S.Record(S.String, __S(2348, __c73, 12));
+      return S.suspend(() =>
+        S.Struct({
+          fleetobservability: S.optional(__S(2336, __c73, 0)),
+          workloadidentity: S.optional(__S(2338, __c73, 2)),
+          rbacrolebindingactuation: S.optional(__S(1248, __c39, 0)),
+          appdevexperience: S.optional(__S(2249, __c70, 9)),
+          state: S.optional(__S(2247, __c70, 7)),
+          clusterupgrade: S.optional(__S(2345, __c73, 9)),
+          servicemesh: S.optional(__S(2348, __c73, 12)),
+        }),
+      ).annotate({ identifier: "CommonFeatureState" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          configmanagement: S.optional(__S(2295, __c71, 23)),
-          mesh: S.optional(__S(2334, __c72, 30)),
-          policycontroller: S.optional(__S(2346, __c73, 10)),
+          configmanagement: S.optional(__S(2306, __c72, 2)),
           identityservice: S.optional(__S(2264, __c70, 24)),
+          mesh: S.optional(__S(2313, __c72, 9)),
+          policycontroller: S.optional(__S(2325, __c72, 21)),
         }),
       ).annotate({ identifier: "CommonFleetDefaultMemberConfigSpec" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(__S(2243, __c70, 3)),
-        }),
-      ).annotate({ identifier: "ScopeFeatureState" });
-    case 16:
-      return S.Record(S.String, __S(2351, __c73, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           allowedCustomRoles: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "RBACRoleBindingActuationFeatureSpec" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          configMembership: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MultiClusterIngressFeatureSpec" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          modernizationStrategy: S.optional(S.String),
-          modernizationCompatibility: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceMeshFeatureSpec" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          soaking: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterUpgradePostConditions" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          postConditions: S.optional(__S(2356, __c73, 20)),
-          upgrade: S.optional(__S(2244, __c70, 4)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeOverride" });
-    case 22:
-      return S.Array(__S(2357, __c73, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          upstreamFleets: S.optional(__S(2176, __c68, 0)),
-          postConditions: S.optional(__S(2356, __c73, 20)),
-          gkeUpgradeOverrides: S.optional(__S(2358, __c73, 22)),
-        }),
-      ).annotate({ identifier: "ClusterUpgradeFleetSpec" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          scopeTenancyPool: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadIdentityFeatureSpec" });
-    case 25:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           enableEncryption: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataplaneV2FeatureSpec" });
-    case 26:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "FleetObservabilityRoutingConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          defaultConfig: S.optional(__S(2353, __c73, 17)),
+          fleetScopeLogsConfig: S.optional(__S(2353, __c73, 17)),
+        }),
+      ).annotate({ identifier: "FleetObservabilityLoggingConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          loggingConfig: S.optional(__S(2354, __c73, 18)),
+        }),
+      ).annotate({ identifier: "FleetObservabilityFeatureSpec" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          modernizationCompatibility: S.optional(S.String),
+          modernizationStrategy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceMeshFeatureSpec" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          soaking: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterUpgradePostConditions" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          postConditions: S.optional(__S(2357, __c73, 21)),
+          upgrade: S.optional(__S(2273, __c71, 1)),
+        }),
+      ).annotate({ identifier: "ClusterUpgradeGKEUpgradeOverride" });
+    case 23:
+      return S.Array(__S(2358, __c73, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          postConditions: S.optional(__S(2357, __c73, 21)),
+          gkeUpgradeOverrides: S.optional(__S(2359, __c73, 23)),
+          upstreamFleets: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "ClusterUpgradeFleetSpec" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          configMembership: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MultiClusterIngressFeatureSpec" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          scopeTenancyPool: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadIdentityFeatureSpec" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          defaultConfig: S.optional(__S(2362, __c73, 26)),
-          fleetScopeLogsConfig: S.optional(__S(2362, __c73, 26)),
+          appdevexperience: S.optional(__S(1248, __c39, 0)),
+          rbacrolebindingactuation: S.optional(__S(2351, __c73, 15)),
+          dataplanev2: S.optional(__S(2352, __c73, 16)),
+          fleetobservability: S.optional(__S(2355, __c73, 19)),
+          mesh: S.optional(__S(2356, __c73, 20)),
+          clusterupgrade: S.optional(__S(2360, __c73, 24)),
+          multiclusteringress: S.optional(__S(2361, __c73, 25)),
+          workloadidentity: S.optional(__S(2362, __c73, 26)),
         }),
-      ).annotate({ identifier: "FleetObservabilityLoggingConfig" });
+      ).annotate({ identifier: "CommonFeatureSpec" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          loggingConfig: S.optional(__S(2363, __c73, 27)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFeatureSpec" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          rbacrolebindingactuation: S.optional(__S(2353, __c73, 17)),
-          multiclusteringress: S.optional(__S(2354, __c73, 18)),
-          mesh: S.optional(__S(2355, __c73, 19)),
-          clusterupgrade: S.optional(__S(2359, __c73, 23)),
-          appdevexperience: S.optional(__S(1248, __c39, 0)),
-          workloadidentity: S.optional(__S(2360, __c73, 24)),
-          dataplanev2: S.optional(__S(2361, __c73, 25)),
-          fleetobservability: S.optional(__S(2364, __c73, 28)),
-        }),
-      ).annotate({ identifier: "CommonFeatureSpec" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          scopeSpecs: S.optional(__S(2240, __c70, 0)),
-          membershipStates: S.optional(__S(2311, __c72, 7)),
-          unreachable: S.optional(__S(2176, __c68, 0)),
-          state: S.optional(__S(2332, __c72, 28)),
-          resourceState: S.optional(__S(2333, __c72, 29)),
-          createTime: S.optional(S.String),
-          membershipSpecs: S.optional(__S(2349, __c73, 13)),
           deleteTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          fleetDefaultMemberConfig: S.optional(__S(2350, __c73, 14)),
-          name: S.optional(S.String),
+          membershipStates: S.optional(__S(2310, __c72, 6)),
+          scopeStates: S.optional(__S(2312, __c72, 8)),
+          unreachable: S.optional(__S(2176, __c68, 0)),
+          membershipSpecs: S.optional(__S(2328, __c72, 24)),
+          scopeSpecs: S.optional(__S(2329, __c72, 25)),
+          resourceState: S.optional(__S(2330, __c72, 26)),
+          state: S.optional(__S(2349, __c73, 13)),
           labels: S.optional(__S(2368, __c74, 0)),
-          scopeStates: S.optional(__S(2352, __c73, 16)),
-          spec: S.optional(__S(2365, __c73, 29)),
+          fleetDefaultMemberConfig: S.optional(__S(2350, __c73, 14)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          spec: S.optional(__S(2363, __c73, 27)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Feature" });
   }
@@ -6996,8 +6987,8 @@ function __c76(j: number): any {
           __S(3148, __c98, 12),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://gkehub.googleapis.com/" }),
@@ -7044,8 +7035,8 @@ function __c79(j: number): any {
         S.Extend(
           __S(133, __c4, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://gkehub.googleapis.com/" }),
@@ -7168,60 +7159,60 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          mode: S.optional(S.String),
+          vulnerabilityMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecurityPostureConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           standard: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComplianceStandard" });
-    case 1:
-      return S.Array(__S(2752, __c86, 0));
     case 2:
+      return S.Array(__S(2753, __c86, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
+          complianceStandards: S.optional(__S(2754, __c86, 2)),
           mode: S.optional(S.String),
-          complianceStandards: S.optional(__S(2753, __c86, 1)),
         }),
       ).annotate({ identifier: "CompliancePostureConfig" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyBinding" });
-    case 4:
-      return S.Array(__S(2755, __c86, 3));
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          evaluationMode: S.optional(S.String),
-          policyBindings: S.optional(__S(2756, __c86, 4)),
-        }),
-      ).annotate({ identifier: "BinaryAuthorizationConfig" });
+      return S.Array(__S(2756, __c86, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          vulnerabilityMode: S.optional(S.String),
+          evaluationMode: S.optional(S.String),
+          policyBindings: S.optional(__S(2757, __c86, 5)),
         }),
-      ).annotate({ identifier: "SecurityPostureConfig" });
+      ).annotate({ identifier: "BinaryAuthorizationConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          compliancePostureConfig: S.optional(__S(2754, __c86, 2)),
-          binaryAuthorizationConfig: S.optional(__S(2757, __c86, 5)),
-          securityPostureConfig: S.optional(__S(2758, __c86, 6)),
+          securityPostureConfig: S.optional(__S(2752, __c86, 0)),
+          compliancePostureConfig: S.optional(__S(2755, __c86, 3)),
+          binaryAuthorizationConfig: S.optional(__S(2758, __c86, 6)),
         }),
       ).annotate({ identifier: "DefaultClusterConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(2368, __c74, 0)),
-          uid: S.optional(S.String),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          state: S.optional(__S(2784, __c87, 0)),
           defaultClusterConfig: S.optional(__S(2759, __c86, 7)),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(__S(2784, __c87, 0)),
+          deleteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Fleet" });
   }
@@ -7260,8 +7251,8 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(807, __c25, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
@@ -7382,15 +7373,15 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          soakDurationOverridePerStage: S.optional(__S(3072, __c96, 0)),
-          soakDurationOverrideAllStages: S.optional(S.String),
-          force: S.optional(S.Boolean),
           ignoreClusterDisruptionBudgets: S.optional(S.Boolean),
-          prioritized: S.optional(S.Boolean),
-          upgradeType: S.optional(S.String),
-          ignoreMaintenancePolicies: S.optional(S.Boolean),
-          patchOnly: S.optional(S.Boolean),
           version: S.optional(S.String),
+          patchOnly: S.optional(S.Boolean),
+          soakDurationOverridePerStage: S.optional(__S(3072, __c96, 0)),
+          force: S.optional(S.Boolean),
+          soakDurationOverrideAllStages: S.optional(S.String),
+          upgradeType: S.optional(S.String),
+          prioritized: S.optional(S.Boolean),
+          ignoreMaintenancePolicies: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpgradeRolloutSequenceRequest" });
     case 2:
@@ -7436,122 +7427,122 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identityProvider: S.optional(S.String),
-          issuer: S.optional(S.String),
-          oidcJwks: S.optional(S.String),
-          scopeTenancyWorkloadIdentityPool: S.optional(S.String),
-          scopeTenancyIdentityProvider: S.optional(S.String),
-          workloadIdentityPool: S.optional(S.String),
+          clusterHash: S.optional(S.String),
+          projectId: S.optional(S.String),
+          kubernetesMetricsPrefix: S.optional(S.String),
+          location: S.optional(S.String),
+          cluster: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Authority" });
+      ).annotate({ identifier: "MonitoringConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          manifest: S.optional(S.String),
+          scopeTenancyWorkloadIdentityPool: S.optional(S.String),
+          issuer: S.optional(S.String),
+          workloadIdentityPool: S.optional(S.String),
+          identityProvider: S.optional(S.String),
+          scopeTenancyIdentityProvider: S.optional(S.String),
+          oidcJwks: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Authority" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           clusterScoped: S.optional(S.Boolean),
+          manifest: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceManifest" });
-    case 2:
-      return S.Array(__S(3137, __c98, 1));
     case 3:
+      return S.Array(__S(3138, __c98, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           k8sVersion: S.optional(S.String),
           connectVersion: S.optional(S.String),
-          v1beta1Crd: S.optional(S.Boolean),
           k8sGitVersion: S.optional(S.String),
+          v1beta1Crd: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ResourceOptions" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          membershipResources: S.optional(__S(3138, __c98, 2)),
-          resourceOptions: S.optional(__S(3139, __c98, 3)),
-          connectResources: S.optional(__S(3138, __c98, 2)),
+          connectResources: S.optional(__S(3139, __c98, 3)),
           membershipCrManifest: S.optional(S.String),
+          membershipResources: S.optional(__S(3139, __c98, 3)),
+          resourceOptions: S.optional(__S(3140, __c98, 4)),
         }),
       ).annotate({ identifier: "KubernetesResource" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           resourceLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplianceCluster" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          kubernetesApiServerVersion: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
-          updateTime: S.optional(S.String),
-          nodeProviderId: S.optional(S.String),
-          memoryMb: S.optional(S.Number),
-          vcpuCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "KubernetesMetadata" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          clusterType: S.optional(S.String),
-          resourceLink: S.optional(S.String),
-          clusterMissing: S.optional(S.Boolean),
-          adminCluster: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "OnPremCluster" });
-    case 8:
       return S.suspend(() =>
         S.Struct({
           clusterMissing: S.optional(S.Boolean),
           resourceLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "MultiCloudCluster" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          vcpuCount: S.optional(S.Number),
+          nodeProviderId: S.optional(S.String),
+          kubernetesApiServerVersion: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          nodeCount: S.optional(S.Number),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "KubernetesMetadata" });
     case 9:
+      return S.suspend(() =>
+        S.Struct({
+          adminCluster: S.optional(S.Boolean),
+          clusterType: S.optional(S.String),
+          clusterMissing: S.optional(S.Boolean),
+          resourceLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OnPremCluster" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           resourceLink: S.optional(S.String),
           clusterMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GkeCluster" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          kubernetesResource: S.optional(__S(3140, __c98, 4)),
-          applianceCluster: S.optional(__S(3141, __c98, 5)),
-          edgeCluster: S.optional(__S(3141, __c98, 5)),
-          kubernetesMetadata: S.optional(__S(3142, __c98, 6)),
-          onPremCluster: S.optional(__S(3143, __c98, 7)),
-          googleManaged: S.optional(S.Boolean),
-          multiCloudCluster: S.optional(__S(3144, __c98, 8)),
-          gkeCluster: S.optional(__S(3145, __c98, 9)),
-        }),
-      ).annotate({ identifier: "MembershipEndpoint" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          location: S.optional(S.String),
-          cluster: S.optional(S.String),
-          kubernetesMetricsPrefix: S.optional(S.String),
-          clusterHash: S.optional(S.String),
+          kubernetesResource: S.optional(__S(3141, __c98, 5)),
+          applianceCluster: S.optional(__S(3142, __c98, 6)),
+          multiCloudCluster: S.optional(__S(3143, __c98, 7)),
+          kubernetesMetadata: S.optional(__S(3144, __c98, 8)),
+          onPremCluster: S.optional(__S(3145, __c98, 9)),
+          googleManaged: S.optional(S.Boolean),
+          edgeCluster: S.optional(__S(3142, __c98, 6)),
+          gkeCluster: S.optional(__S(3146, __c98, 10)),
         }),
-      ).annotate({ identifier: "MonitoringConfig" });
+      ).annotate({ identifier: "MembershipEndpoint" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          authority: S.optional(__S(3136, __c98, 0)),
-          name: S.optional(S.String),
-          endpoint: S.optional(__S(3146, __c98, 10)),
-          lastConnectionTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(2368, __c74, 0)),
-          createTime: S.optional(S.String),
           uniqueId: S.optional(S.String),
-          externalId: S.optional(S.String),
-          description: S.optional(S.String),
-          monitoringConfig: S.optional(__S(3147, __c98, 11)),
-          clusterTier: S.optional(S.String),
-          membershipType: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          name: S.optional(S.String),
           state: S.optional(__S(2784, __c87, 0)),
+          monitoringConfig: S.optional(__S(3136, __c98, 0)),
+          clusterTier: S.optional(S.String),
+          labels: S.optional(__S(2368, __c74, 0)),
+          authority: S.optional(__S(3137, __c98, 1)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          externalId: S.optional(S.String),
+          membershipType: S.optional(S.String),
+          endpoint: S.optional(__S(3147, __c98, 11)),
+          createTime: S.optional(S.String),
+          lastConnectionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Membership" });
   }
@@ -7563,8 +7554,8 @@ function __c99(j: number): any {
         S.Extend(
           __S(3200, __c100, 0),
           S.Struct({
-            membershipBindingId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            membershipBindingId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7582,13 +7573,13 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          scope: S.optional(S.String),
-          state: S.optional(__S(2784, __c87, 0)),
-          deleteTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(2368, __c74, 0)),
           uid: S.optional(S.String),
           name: S.optional(S.String),
+          labels: S.optional(__S(2368, __c74, 0)),
+          state: S.optional(__S(2784, __c87, 0)),
+          deleteTime: S.optional(S.String),
+          scope: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipBinding" });
   }
