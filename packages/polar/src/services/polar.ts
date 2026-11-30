@@ -5285,6 +5285,11 @@ export type CustomerPortalOrdersListRequestSubscriptionIdCase1List = Array<strin
 export type CustomerPortalOrdersListRequestSubscriptionId =
   | string
   | CustomerPortalOrdersListRequestSubscriptionIdCase1List;
+export type CustomerPortalOrdersListRequestStatusCase1List = Array<OrderStatus | (string & {})>;
+/** Filter by order status. */
+export type CustomerPortalOrdersListRequestStatus =
+  | OrderStatus
+  | CustomerPortalOrdersListRequestStatusCase1List;
 export type CustomerOrderSortProperty =
   | "created_at"
   | "-created_at"
@@ -5308,6 +5313,8 @@ export interface CustomerPortalOrdersListRequest {
   subscription_id?: CustomerPortalOrdersListRequestSubscriptionId | undefined;
   /** Search by product or organization name. */
   query?: string | undefined;
+  /** Filter by order status. */
+  status?: CustomerPortalOrdersListRequestStatus | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -22299,6 +22306,7 @@ function __c197(j: number): any {
           product_billing_type: S.optional(S.Unknown.pipe(T.Query())),
           subscription_id: S.optional(S.Unknown.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
