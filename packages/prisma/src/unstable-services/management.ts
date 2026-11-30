@@ -3941,7 +3941,12 @@ export const putProjectBranchApplicationTopology: API.OperationMethod<
   span: "PutProjectBranchApplicationTopology",
 }));
 
-export type UpdateBranchError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
+export type UpdateBranchError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
 /** Update a branch U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Promotes a Branch to be the Project's default. Only isDefault is mutable -- gitName rename and role changes are rejected. */
 export const updateBranch: API.OperationMethod<
   UpdateBranchRequest,
@@ -3951,7 +3956,7 @@ export const updateBranch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c96, 0) as any as S.Schema<UpdateBranchRequest>,
   output: __S(368, __c23, 0) as any as S.Schema<UpdateBranchResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
