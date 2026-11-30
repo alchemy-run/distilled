@@ -53,6 +53,7 @@ export interface CreateAgentRequest {
   Manifest?: string | undefined;
   ConnectorSet?: ConnectorRefInputList | undefined;
   AccountId?: string | undefined;
+  MemoryEnabled?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -265,6 +266,7 @@ export interface AgentItem {
   PublicApiUrl?: string | null | undefined;
   CreatorUin?: string | null | undefined;
   AccountId?: string | null | undefined;
+  MemoryEnabled?: boolean | null | undefined;
 }
 export type AgentItemList = Array<AgentItem>;
 export interface DescribeAgentListResponse {
@@ -1571,6 +1573,7 @@ function __c1(j: number): any {
           Manifest: S.optional(S.String),
           ConnectorSet: S.optional(__S(25, __c3, 1)),
           AccountId: S.optional(S.String),
+          MemoryEnabled: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1675,6 +1678,7 @@ function __c5(j: number): any {
           PublicApiUrl: S.optional(S.NullOr(S.String)),
           CreatorUin: S.optional(S.NullOr(S.String)),
           AccountId: S.optional(S.NullOr(S.String)),
+          MemoryEnabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AgentItem" });
     case 2:
