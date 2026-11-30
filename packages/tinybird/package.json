@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/tinybird",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.21",
   "description": "Effect-native Tinybird API SDK generated from the official public API reference.",
   "license": "Apache-2.0",
   "repository": {
