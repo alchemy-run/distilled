@@ -643,3 +643,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-telegram.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/x/specs/spec-mirror-x"]
+	path = packages/x/specs/spec-mirror-x
+	url = https://github.com/distilled-mirror/spec-mirror-x.git
+	ignore = dirty
+	shallow = true
