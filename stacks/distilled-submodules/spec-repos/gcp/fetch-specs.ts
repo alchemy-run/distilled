@@ -83,6 +83,21 @@ const EXTRAS: DirectoryItem[] = [
     discoveryRestUrl: "https://storageinsights.googleapis.com/$discovery/rest?version=v1",
     preferred: true,
   },
+  // Google Business Profile v4 (local posts, reviews, media) has no live
+  // discovery endpoint. Google publishes its discovery document on the
+  // developer site, linked from
+  // https://developers.google.com/my-business/samples/previousVersions
+  {
+    kind: "discovery#directoryItem",
+    id: "mybusiness:v4",
+    name: "mybusiness",
+    version: "v4",
+    title: "Google My Business API",
+    description: "The Google My Business API v4 (local posts, reviews and media).",
+    discoveryRestUrl:
+      "https://developers.google.com/static/my-business/samples/mybusiness_google_rest_v4p9.json",
+    preferred: true,
+  },
 ];
 
 const concurrency = 20;
