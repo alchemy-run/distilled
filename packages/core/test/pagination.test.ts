@@ -1,4 +1,9 @@
+import * as Cause from "effect/Cause";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
@@ -81,6 +86,33 @@ describe("page-number pagination without a continuation token", () => {
     const stream = paginatePageNumber(() => Effect.fail(failure), {}, trait);
     expectTypeOf(stream).toEqualTypeOf<Stream.Stream<never, typeof failure | SdkError>>();
     expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toBe(failure);
+  });
+
+  test("interrupting the item stream releases the in-flight page and does not request another", async () => {
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const started = yield* Deferred.make<void>();
+        const requests = yield* Ref.make(0);
+        const finalized = yield* Ref.make(0);
+        const pages = paginatePageNumber(
+          () =>
+            Ref.update(requests, (n) => n + 1).pipe(
+              Effect.andThen(Deferred.succeed(started, undefined)),
+              Effect.andThen(Effect.never),
+              Effect.ensuring(Ref.update(finalized, (n) => n + 1)),
+            ),
+          {},
+          trait,
+        );
+        const fiber = yield* Effect.forkChild(Stream.runCollect(extractItems(pages, "items")));
+        yield* Deferred.await(started);
+        yield* Fiber.interrupt(fiber);
+        const exit = yield* Fiber.await(fiber);
+        expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
+        expect(yield* Ref.get(requests)).toBe(1);
+        expect(yield* Ref.get(finalized)).toBe(1);
+      }).pipe(Effect.timeout("2 seconds")),
+    );
   });
 
   test("advances a nested page member without changing the original input", async () => {
@@ -206,6 +238,23 @@ test("numbered pagination preserves advancing, current and terminal output token
     1, 3, 4,
   ]);
   expect(requests).toEqual([1, 3, 4]);
+});
+
+test("does not request an unsafe page number reported by an output token", async () => {
+  const requests: number[] = [];
+  const stream = paginatePageNumber(
+    (input: { page?: number }) =>
+      Effect.sync(() => {
+        requests.push(input.page ?? 1);
+        return { items: [1], next: Number.MAX_SAFE_INTEGER + 1 };
+      }),
+    {},
+    { mode: "page", inputToken: "page", outputToken: "next", items: "items" },
+  );
+  expect(await Effect.runPromise(Effect.flip(Stream.runCollect(stream)))).toMatchObject({
+    _tag: "SdkError",
+  });
+  expect(requests).toEqual([1]);
 });
 
 const pagination: PaginatedTrait = {

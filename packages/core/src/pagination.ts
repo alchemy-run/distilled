@@ -22,6 +22,7 @@ import * as Effect from "effect/Effect";
 import * as Num from "effect/Number";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
+import type * as Pull from "effect/Pull";
 import * as Rec from "effect/Record";
 import * as Stream from "effect/Stream";
 import * as Str from "effect/String";
@@ -177,13 +178,12 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
 
   return Stream.paginate(startPage, (page) =>
     Effect.gen(function* () {
-      // An items-only traversal has no server-supplied next token to
-      // correct an invalid or no-longer-advancing numeric page.
+      // No numbered traversal may send an invalid page or keep advancing
+      // past the last exactly representable integer, even with an output token.
       if (
-        !outputToken &&
-        (!Number.isSafeInteger(page) ||
-          Num.isLessThan(page, 0) ||
-          (Predicate.isNotNullish(suppliedPage) && !Predicate.isNumber(suppliedPage)))
+        !Number.isSafeInteger(page) ||
+        Num.isLessThan(page, 0) ||
+        (Predicate.isNotNullish(suppliedPage) && !Predicate.isNumber(suppliedPage))
       ) {
         return yield* Effect.fail(
           new SdkError({
@@ -221,7 +221,10 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
         (!!outputToken && Predicate.isNullish(nextPage)) ||
         items === null ||
         (Arr.isArray(items) && Arr.isArrayEmpty(items));
-      const next = Predicate.isNumber(nextPage) && nextPage > page ? nextPage : Num.increment(page);
+      const next =
+        Num.isNumber(nextPage) && Num.isGreaterThan(nextPage, page)
+          ? nextPage
+          : Num.increment(page);
 
       // Each response is one stream element, even when it is a bare array.
       return [[response], done ? Option.none<number>() : Option.some(next)] as const;
@@ -596,7 +599,9 @@ export const paginateWithDefaults: PaginationStrategy = (operation, input, pagin
 export const extractItems = <Output, Item, E, R>(
   pages: Stream.Stream<Output, E, R>,
   itemsPath: string,
-): Stream.Stream<Item, E, R> => flattenPages(pages, (page) => getItems(page, itemsPath));
+): Stream.Stream<Item, E, R> =>
+  // The generator derives Item from the response schema's items path.
+  flattenPages(pages, (page) => getItems(page, itemsPath) as readonly Item[]);
 
 /**
  * The items of a stream of pages that are themselves the lists (bare-array
@@ -604,11 +609,12 @@ export const extractItems = <Output, Item, E, R>(
  */
 export const extractArrayItems = <Output, Item, E, R>(
   pages: Stream.Stream<Output, E, R>,
-): Stream.Stream<Item, E, R> => flattenPages(pages, (page) => (Array.isArray(page) ? page : []));
+): Stream.Stream<Item, E, R> =>
+  flattenPages(pages, (page) => (Arr.isArray(page) ? (page as readonly Item[]) : []));
 
 const flattenPages = <Output, Item, E, R>(
   pages: Stream.Stream<Output, E, R>,
-  itemsOf: (page: Output) => readonly unknown[],
+  itemsOf: (page: Output) => readonly Item[],
 ): Stream.Stream<Item, E, R> =>
   // Flattens each pulled chunk of pages directly, skipping pages with no
   // items. `Stream.flatMap` / `flattenIterable` would do the same but pull in
@@ -616,15 +622,9 @@ const flattenPages = <Output, Item, E, R>(
   // gzip in every bundle that uses a paginated operation.
   Stream.transformPull(pages, (pull) => {
     // Same error channel as `pull` (its `Done` included), so the stream ends where the pages end.
-    const next: Effect.Effect<Arr.NonEmptyReadonlyArray<Item>, unknown> = Effect.flatMap(
-      pull,
-      (chunk) => {
-        const items: Item[] = [];
-        for (const page of chunk) for (const item of itemsOf(page)) items.push(item as Item);
-        return items.length > 0
-          ? Effect.succeed(items as unknown as Arr.NonEmptyReadonlyArray<Item>)
-          : next;
-      },
-    );
+    const next: Pull.Pull<Arr.NonEmptyReadonlyArray<Item>, E> = Effect.flatMap(pull, (chunk) => {
+      const items = Arr.flatMap(chunk, itemsOf);
+      return Arr.isArrayNonEmpty(items) ? Effect.succeed(items) : next;
+    });
     return Effect.succeed(next);
-  }) as unknown as Stream.Stream<Item, E, R>;
+  });
