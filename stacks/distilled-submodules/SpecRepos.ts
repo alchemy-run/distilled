@@ -157,6 +157,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "surrealdb" },
   { package: "tailscale" },
   { package: "technitium" },
+  // Telegram publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the core.telegram.org/bots/api reference pages.
+  { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
   { package: "tinybird" },
