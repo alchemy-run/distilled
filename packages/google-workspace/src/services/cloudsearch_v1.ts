@@ -82,21 +82,21 @@ export class NotFound
   ) {}
 
 export interface GSuitePrincipal {
+  /** This principal represents all users of the Google Workspace domain of the customer. */
+  gsuiteDomain?: boolean | undefined;
   /** This principal references a Google Workspace user account. */
   gsuiteUserEmail?: string | undefined;
   /** This principal references a Google Workspace group name. */
   gsuiteGroupEmail?: string | undefined;
-  /** This principal represents all users of the Google Workspace domain of the customer. */
-  gsuiteDomain?: boolean | undefined;
 }
 /** Reference to a user, group, or domain. */
 export interface Principal {
   /** This principal is a user identified using an external identity. The name field must specify the user resource name with this format: identitysources/{source_id}/users/{ID} */
   userResourceName?: string | undefined;
-  /** This principal is a group identified using an external identity. The name field must specify the group resource name with this format: identitysources/{source_id}/groups/{ID} */
-  groupResourceName?: string | undefined;
   /** This principal is a Google Workspace user, group or domain. */
   gsuitePrincipal?: GSuitePrincipal | undefined;
+  /** This principal is a group identified using an external identity. The name field must specify the group resource name with this format: identitysources/{source_id}/groups/{ID} */
+  groupResourceName?: string | undefined;
 }
 export interface CheckAccessDebugDatasourcesItemsRequest extends Principal {
   /** Item name, format: datasources/{source_id}/items/{item_id} */
@@ -108,28 +108,28 @@ export interface CheckAccessResponse {
   /** Returns true if principal has access. Returns false otherwise. */
   hasAccess?: boolean | undefined;
 }
-export type GSuitePrincipalList = Array<GSuitePrincipal>;
 export type StringList = Array<string>;
+export type GSuitePrincipalList = Array<GSuitePrincipal>;
 /** Datasource is a logical namespace for items to be indexed. All items must belong to a datasource. This is the prerequisite before items can be indexed into Cloud Search. */
 export interface DataSource {
-  /** Required. Display name of the datasource The maximum length is 300 characters. */
-  displayName?: string | undefined;
-  /** Can a user request to get thumbnail URI for Items indexed in this data source. */
-  returnThumbnailUrls?: boolean | undefined;
-  /** If true, sets the datasource to read-only mode. In read-only mode, the Indexing API rejects any requests to index or delete items in this source. Enabling read-only mode does not stop the processing of previously accepted data. */
-  disableModifications?: boolean | undefined;
-  /** This field restricts visibility to items at the datasource level. Items within the datasource are restricted to the union of users and groups included in this field. Note that, this does not ensure access to a specific item, as users need to have ACL permissions on the contained items. This ensures a high level access on the entire datasource, and that the individual items are not shared outside this visibility. */
-  itemsVisibility?: GSuitePrincipalList | undefined;
-  /** A short name or alias for the source. This value will be used to match the 'source' operator. For example, if the short name is *<value>* then queries like *source:<value>* will only return results for this source. The value must be unique across all datasources. The value must only contain alphanumeric characters (a-zA-Z0-9). The value cannot start with 'google' and cannot be one of the following: mail, gmail, docs, drive, groups, sites, calendar, hangouts, gplus, keep, people, teams. Its maximum length is 32 characters. */
-  shortName?: string | undefined;
-  /** The name of the datasource resource. Format: datasources/{source_id}. The name is ignored when creating a datasource. */
-  name?: string | undefined;
-  /** List of service accounts that have indexing access. */
-  indexingServiceAccounts?: StringList | undefined;
   /** IDs of the Long Running Operations (LROs) currently running for this schema. */
   operationIds?: StringList | undefined;
+  /** A short name or alias for the source. This value will be used to match the 'source' operator. For example, if the short name is *<value>* then queries like *source:<value>* will only return results for this source. The value must be unique across all datasources. The value must only contain alphanumeric characters (a-zA-Z0-9). The value cannot start with 'google' and cannot be one of the following: mail, gmail, docs, drive, groups, sites, calendar, hangouts, gplus, keep, people, teams. Its maximum length is 32 characters. */
+  shortName?: string | undefined;
+  /** List of service accounts that have indexing access. */
+  indexingServiceAccounts?: StringList | undefined;
+  /** This field restricts visibility to items at the datasource level. Items within the datasource are restricted to the union of users and groups included in this field. Note that, this does not ensure access to a specific item, as users need to have ACL permissions on the contained items. This ensures a high level access on the entire datasource, and that the individual items are not shared outside this visibility. */
+  itemsVisibility?: GSuitePrincipalList | undefined;
+  /** The name of the datasource resource. Format: datasources/{source_id}. The name is ignored when creating a datasource. */
+  name?: string | undefined;
   /** Disable serving any search or assist results. */
   disableServing?: boolean | undefined;
+  /** Required. Display name of the datasource The maximum length is 300 characters. */
+  displayName?: string | undefined;
+  /** If true, sets the datasource to read-only mode. In read-only mode, the Indexing API rejects any requests to index or delete items in this source. Enabling read-only mode does not stop the processing of previously accepted data. */
+  disableModifications?: boolean | undefined;
+  /** Can a user request to get thumbnail URI for Items indexed in this data source. */
+  returnThumbnailUrls?: boolean | undefined;
 }
 export interface CreateSettingsDatasourcesRequest extends DataSource {}
 export type DocumentMap = { [key: string]: unknown | undefined };
@@ -145,63 +145,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-}
-/** Scoring configurations for a source while processing a Search or Suggest request. */
-export interface ScoringConfig {
-  /** Whether to use freshness as a ranking signal. By default, freshness is used as a ranking signal. Note that this setting is not available in the Admin UI. */
-  disableFreshness?: boolean | undefined;
-  /** Whether to personalize the results. By default, personal signals will be used to boost results. */
-  disablePersonalization?: boolean | undefined;
-}
-/** Default options to interpret user query. */
-export interface QueryInterpretationConfig {
-  /** Enable this flag to turn off all internal optimizations like natural language (NL) interpretation of queries, supplemental results retrieval, and usage of synonyms including custom ones. If this flag is set to True, it will take precedence over the option set at Query level. For the default value of False, query level flag will set the correct interpretation for verbatim mode. */
-  forceVerbatimMode?: boolean | undefined;
-  /** Set this flag to disable supplemental results retrieval, setting a flag here will not retrieve supplemental results for queries associated with a given search application. If this flag is set to True, it will take precedence over the option set at Query level. For the default value of False, query level flag will set the correct interpretation for supplemental results. */
-  forceDisableSupplementalResults?: boolean | undefined;
-}
-export type SortOptionsSortOrderEnum = "ASCENDING" | "DESCENDING";
-export interface SortOptions {
-  /** The name of the operator corresponding to the field to sort on. The corresponding property must be marked as sortable. */
-  operatorName?: string | undefined;
-  /** Ascending is the default sort order */
-  sortOrder?: SortOptionsSortOrderEnum | (string & {}) | undefined;
-}
-/** Used to specify integer faceting options. */
-export interface IntegerFacetingOptions {
-  /** Buckets for given integer values should be in strictly ascending order. For example, if values supplied are (1,5,10,100), the following facet buckets will be formed {<1, [1,5), [5-10), [10-100), >=100}. */
-  integerBuckets?: StringList | undefined;
-}
-/** Specifies operators to return facet results for. There will be one FacetResult for every source_name/object_type/operator_name combination. */
-export interface FacetOptions {
-  /** If object_type is set, only those objects of that type will be used to compute facets. If empty, then all objects will be used to compute facets. */
-  objectType?: string | undefined;
-  /** The name of the operator chosen for faceting. @see cloudsearch.SchemaPropertyOptions */
-  operatorName?: string | undefined;
-  /** If set, describes integer faceting options for the given integer property. The corresponding integer property in the schema should be marked isFacetable. The number of buckets returned would be minimum of this and num_facet_buckets. */
-  integerFacetingOptions?: IntegerFacetingOptions | undefined;
-  /** Maximum number of facet buckets that should be returned for this facet. Defaults to 10. Maximum value is 100. */
-  numFacetBuckets?: number | undefined;
-  /** Source name to facet on. Format: datasources/{source_id} If empty, all data sources will be used. */
-  sourceName?: string | undefined;
-}
-export type FacetOptionsList = Array<FacetOptions>;
-/** Set search results crowding limits. Crowding is a situation in which multiple results from the same source or host "crowd out" other results, diminishing the quality of search for users. To foster better search quality and source diversity in search results, you can set a condition to reduce repetitive results by source. */
-export interface SourceCrowdingConfig {
-  /** Maximum number of results allowed from a datasource in a result page as long as results from other sources are not exhausted. Value specified must not be negative. A default value is used if this value is equal to 0. To disable crowding, set the value greater than 100. */
-  numResults?: number | undefined;
-  /** Maximum number of suggestions allowed from a source. No limits will be set on results if this value is less than or equal to 0. */
-  numSuggestions?: number | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type SourcePredefinedSourceEnum =
   | "NONE"
@@ -215,27 +168,11 @@ export type SourcePredefinedSourceEnum =
   | "GOOGLE_KEEP";
 /** Defines sources for the suggest/search APIs. */
 export interface Source {
-  /** Predefined content source for Google Apps. */
-  predefinedSource?: SourcePredefinedSourceEnum | (string & {}) | undefined;
   /** Source name for content indexed by the Indexing API. */
   name?: string | undefined;
+  /** Predefined content source for Google Apps. */
+  predefinedSource?: SourcePredefinedSourceEnum | (string & {}) | undefined;
 }
-export type SourceScoringConfigSourceImportanceEnum = "DEFAULT" | "LOW" | "HIGH";
-/** Set the scoring configuration. This allows modifying the ranking of results for a source. */
-export interface SourceScoringConfig {
-  /** Importance of the source. */
-  sourceImportance?: SourceScoringConfigSourceImportanceEnum | (string & {}) | undefined;
-}
-/** Configurations for a source while processing a Search or Suggest request. */
-export interface SourceConfig {
-  /** The crowding configuration for the source. */
-  crowdingConfig?: SourceCrowdingConfig | undefined;
-  /** The source for which this configuration is to be used. */
-  source?: Source | undefined;
-  /** The scoring configuration for the source. */
-  scoringConfig?: SourceScoringConfig | undefined;
-}
-export type SourceConfigList = Array<SourceConfig>;
 export type FilterList = Array<Filter>;
 export type CompositeFilterLogicOperatorEnum = "AND" | "OR" | "NOT";
 export interface CompositeFilter {
@@ -255,12 +192,12 @@ export interface Cloudsearch_Date {
 }
 /** Definition of a single value with generic type. */
 export interface Value {
-  stringValue?: string | undefined;
-  dateValue?: Cloudsearch_Date | undefined;
   doubleValue?: number | undefined;
-  timestampValue?: string | undefined;
   integerValue?: string | undefined;
   booleanValue?: boolean | undefined;
+  stringValue?: string | undefined;
+  dateValue?: Cloudsearch_Date | undefined;
+  timestampValue?: string | undefined;
 }
 export interface ValueFilter {
   /** The `operator_name` applied to the query, such as *price_greater_than*. The filter can work against both types of filters defined in the schema for your data source: 1. `operator_name`, where the query filters results by the property that matches the value. 2. `greater_than_operator_name` or `less_than_operator_name` in your schema. The query filters the results for the property values that are greater than or less than the supplied value in the query. */
@@ -275,56 +212,119 @@ export interface Filter {
 }
 /** Filter options to be applied on query. */
 export interface FilterOptions {
-  /** If object_type is set, only objects of that type are returned. This should correspond to the name of the object that was registered within the definition of schema. The maximum length is 256 characters. */
-  objectType?: string | undefined;
   /** Generic filter to restrict the search, such as `lang:en`, `site:xyz`. */
   filter?: Filter | undefined;
+  /** If object_type is set, only objects of that type are returned. This should correspond to the name of the object that was registered within the definition of schema. The maximum length is 256 characters. */
+  objectType?: string | undefined;
 }
 export type FilterOptionsList = Array<FilterOptions>;
 /** Restriction on Datasource. */
 export interface DataSourceRestriction {
-  /** Filter options restricting the results. If multiple filters are present, they are grouped by object type before joining. Filters with the same object type are joined conjunctively, then the resulting expressions are joined disjunctively. The maximum number of elements is 20. NOTE: Suggest API supports only few filters at the moment: "objecttype", "type" and "mimetype". For now, schema specific filters cannot be used to filter suggestions. */
-  filterOptions?: FilterOptionsList | undefined;
   /** The source of restriction. */
   source?: Source | undefined;
+  /** Filter options restricting the results. If multiple filters are present, they are grouped by object type before joining. Filters with the same object type are joined conjunctively, then the resulting expressions are joined disjunctively. The maximum number of elements is 20. NOTE: Suggest API supports only few filters at the moment: "objecttype", "type" and "mimetype". For now, schema specific filters cannot be used to filter suggestions. */
+  filterOptions?: FilterOptionsList | undefined;
 }
 export type DataSourceRestrictionList = Array<DataSourceRestriction>;
+/** Scoring configurations for a source while processing a Search or Suggest request. */
+export interface ScoringConfig {
+  /** Whether to use freshness as a ranking signal. By default, freshness is used as a ranking signal. Note that this setting is not available in the Admin UI. */
+  disableFreshness?: boolean | undefined;
+  /** Whether to personalize the results. By default, personal signals will be used to boost results. */
+  disablePersonalization?: boolean | undefined;
+}
+export type SortOptionsSortOrderEnum = "ASCENDING" | "DESCENDING";
+export interface SortOptions {
+  /** The name of the operator corresponding to the field to sort on. The corresponding property must be marked as sortable. */
+  operatorName?: string | undefined;
+  /** Ascending is the default sort order */
+  sortOrder?: SortOptionsSortOrderEnum | (string & {}) | undefined;
+}
+/** Default options to interpret user query. */
+export interface QueryInterpretationConfig {
+  /** Set this flag to disable supplemental results retrieval, setting a flag here will not retrieve supplemental results for queries associated with a given search application. If this flag is set to True, it will take precedence over the option set at Query level. For the default value of False, query level flag will set the correct interpretation for supplemental results. */
+  forceDisableSupplementalResults?: boolean | undefined;
+  /** Enable this flag to turn off all internal optimizations like natural language (NL) interpretation of queries, supplemental results retrieval, and usage of synonyms including custom ones. If this flag is set to True, it will take precedence over the option set at Query level. For the default value of False, query level flag will set the correct interpretation for verbatim mode. */
+  forceVerbatimMode?: boolean | undefined;
+}
+/** Used to specify integer faceting options. */
+export interface IntegerFacetingOptions {
+  /** Buckets for given integer values should be in strictly ascending order. For example, if values supplied are (1,5,10,100), the following facet buckets will be formed {<1, [1,5), [5-10), [10-100), >=100}. */
+  integerBuckets?: StringList | undefined;
+}
+/** Specifies operators to return facet results for. There will be one FacetResult for every source_name/object_type/operator_name combination. */
+export interface FacetOptions {
+  /** The name of the operator chosen for faceting. @see cloudsearch.SchemaPropertyOptions */
+  operatorName?: string | undefined;
+  /** Source name to facet on. Format: datasources/{source_id} If empty, all data sources will be used. */
+  sourceName?: string | undefined;
+  /** If set, describes integer faceting options for the given integer property. The corresponding integer property in the schema should be marked isFacetable. The number of buckets returned would be minimum of this and num_facet_buckets. */
+  integerFacetingOptions?: IntegerFacetingOptions | undefined;
+  /** If object_type is set, only those objects of that type will be used to compute facets. If empty, then all objects will be used to compute facets. */
+  objectType?: string | undefined;
+  /** Maximum number of facet buckets that should be returned for this facet. Defaults to 10. Maximum value is 100. */
+  numFacetBuckets?: number | undefined;
+}
+export type FacetOptionsList = Array<FacetOptions>;
+export type SourceScoringConfigSourceImportanceEnum = "DEFAULT" | "LOW" | "HIGH";
+/** Set the scoring configuration. This allows modifying the ranking of results for a source. */
+export interface SourceScoringConfig {
+  /** Importance of the source. */
+  sourceImportance?: SourceScoringConfigSourceImportanceEnum | (string & {}) | undefined;
+}
+/** Set search results crowding limits. Crowding is a situation in which multiple results from the same source or host "crowd out" other results, diminishing the quality of search for users. To foster better search quality and source diversity in search results, you can set a condition to reduce repetitive results by source. */
+export interface SourceCrowdingConfig {
+  /** Maximum number of suggestions allowed from a source. No limits will be set on results if this value is less than or equal to 0. */
+  numSuggestions?: number | undefined;
+  /** Maximum number of results allowed from a datasource in a result page as long as results from other sources are not exhausted. Value specified must not be negative. A default value is used if this value is equal to 0. To disable crowding, set the value greater than 100. */
+  numResults?: number | undefined;
+}
+/** Configurations for a source while processing a Search or Suggest request. */
+export interface SourceConfig {
+  /** The scoring configuration for the source. */
+  scoringConfig?: SourceScoringConfig | undefined;
+  /** The source for which this configuration is to be used. */
+  source?: Source | undefined;
+  /** The crowding configuration for the source. */
+  crowdingConfig?: SourceCrowdingConfig | undefined;
+}
+export type SourceConfigList = Array<SourceConfig>;
 /** SearchApplication */
 export interface SearchApplication {
-  /** Configuration for ranking results. */
-  scoringConfig?: ScoringConfig | undefined;
-  /** The default options for query interpretation */
-  queryInterpretationConfig?: QueryInterpretationConfig | undefined;
-  /** The default options for sorting the search results */
-  defaultSortOptions?: SortOptions | undefined;
-  /** The default fields for returning facet results. The sources specified here also have been included in data_source_restrictions above. */
-  defaultFacetOptions?: FacetOptionsList | undefined;
-  /** Display name of the Search Application. The maximum length is 300 characters. */
-  displayName?: string | undefined;
-  /** Output only. IDs of the Long Running Operations (LROs) currently running for this schema. Output only field. */
-  operationIds?: StringList | undefined;
-  /** Configuration for a sources specified in data_source_restrictions. */
-  sourceConfig?: SourceConfigList | undefined;
-  /** With each result we should return the URI for its thumbnail (when applicable) */
-  returnResultThumbnailUrls?: boolean | undefined;
-  /** Indicates whether audit logging is on/off for requests made for the search application in query APIs. */
-  enableAuditLog?: boolean | undefined;
-  /** The name of the Search Application. Format: searchapplications/{application_id}. */
-  name?: string | undefined;
   /** Retrictions applied to the configurations. The maximum number of elements is 10. */
   dataSourceRestrictions?: DataSourceRestrictionList | undefined;
+  /** Configuration for ranking results. */
+  scoringConfig?: ScoringConfig | undefined;
+  /** The default options for sorting the search results */
+  defaultSortOptions?: SortOptions | undefined;
+  /** Output only. IDs of the Long Running Operations (LROs) currently running for this schema. Output only field. */
+  operationIds?: StringList | undefined;
+  /** The default options for query interpretation */
+  queryInterpretationConfig?: QueryInterpretationConfig | undefined;
+  /** Indicates whether audit logging is on/off for requests made for the search application in query APIs. */
+  enableAuditLog?: boolean | undefined;
+  /** The default fields for returning facet results. The sources specified here also have been included in data_source_restrictions above. */
+  defaultFacetOptions?: FacetOptionsList | undefined;
+  /** The name of the Search Application. Format: searchapplications/{application_id}. */
+  name?: string | undefined;
+  /** Configuration for a sources specified in data_source_restrictions. */
+  sourceConfig?: SourceConfigList | undefined;
+  /** Display name of the Search Application. The maximum length is 300 characters. */
+  displayName?: string | undefined;
+  /** With each result we should return the URI for its thumbnail (when applicable) */
+  returnResultThumbnailUrls?: boolean | undefined;
 }
 export interface CreateSettingsSearchapplicationsRequest extends SearchApplication {}
 export type DeleteIndexingDatasourcesItemsModeEnum = "UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
 export interface DeleteIndexingDatasourcesItemsRequest {
   /** Required. The incremented version of the item to delete from the index. The indexing system stores the version from the datasource as a byte string and compares the Item version in the index to the version of the queued Item using lexical ordering. Cloud Search Indexing won't delete any queued item with a version value that is less than or equal to the version of the currently indexed item. The maximum length for this field is 1024 bytes. For information on how item version affects the deletion process, refer to [Handle revisions after manual deletes](https://developers.google.com/workspace/cloud-search/docs/guides/operations). */
   version?: string | undefined;
+  /** Required. The name of the item to delete. Format: datasources/{source_id}/items/{item_id} */
+  name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
-  /** Required. The name of the item to delete. Format: datasources/{source_id}/items/{item_id} */
-  name: string;
   /** Required. The RequestMode for this request. */
   mode?: DeleteIndexingDatasourcesItemsModeEnum | (string & {}) | undefined;
 }
@@ -370,14 +370,14 @@ export interface VPCSettings {
 }
 /** Represents the settings for Cloud audit logging */
 export interface AuditLoggingSettings {
-  /** Indicates whether audit logging is on/off for data access write APIs i.e. IndexItem etc. */
-  logDataWriteActions?: boolean | undefined;
   /** Indicates whether audit logging is on/off for admin activity read APIs i.e. Get/List DataSources, Get/List SearchApplications etc. */
   logAdminReadActions?: boolean | undefined;
-  /** Indicates whether audit logging is on/off for data access read APIs i.e. ListItems, GetItem etc. */
-  logDataReadActions?: boolean | undefined;
+  /** Indicates whether audit logging is on/off for data access write APIs i.e. IndexItem etc. */
+  logDataWriteActions?: boolean | undefined;
   /** The resource name of the GCP Project to store audit logs. Cloud audit logging will be enabled after project_name has been updated through CustomerService. Format: projects/{project_id} */
   project?: string | undefined;
+  /** Indicates whether audit logging is on/off for data access read APIs i.e. ListItems, GetItem etc. */
+  logDataReadActions?: boolean | undefined;
 }
 /** Represents settings at a customer level. */
 export interface CustomerSettings {
@@ -387,117 +387,24 @@ export interface CustomerSettings {
   auditLoggingSettings?: AuditLoggingSettings | undefined;
 }
 export interface GetIndexingDatasourcesItemsRequest {
-  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
-  "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of the item to get info. Format: datasources/{source_id}/items/{item_id} */
   name: string;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
-}
-export type ItemAclAclInheritanceTypeEnum =
-  | "NOT_APPLICABLE"
-  | "CHILD_OVERRIDE"
-  | "PARENT_OVERRIDE"
-  | "BOTH_PERMIT";
-export type PrincipalList = Array<Principal>;
-/** Access control list information for the item. For more information see [Map ACLs](https://developers.google.com/workspace/cloud-search/docs/guides/acls). */
-export interface ItemAcl {
-  /** Sets the type of access rules to apply when an item inherits its ACL from a parent. This should always be set in tandem with the inheritAclFrom field. Also, when the inheritAclFrom field is set, this field should be set to a valid AclInheritanceType. */
-  aclInheritanceType?: ItemAclAclInheritanceTypeEnum | (string & {}) | undefined;
-  /** The name of the item to inherit the Access Permission List (ACL) from. Note: ACL inheritance *only* provides access permissions to child items and does not define structural relationships, nor does it provide convenient ways to delete large groups of items. Deleting an ACL parent from the index only alters the access permissions of child items that reference the parent in the inheritAclFrom field. The item is still in the index, but may not visible in search results. By contrast, deletion of a container item also deletes all items that reference the container via the containerName field. The maximum length for this field is 1536 characters. */
-  inheritAclFrom?: string | undefined;
-  /** List of principals who are explicitly denied access to the item in search results. While principals are denied access by default, use denied readers to handle exceptions and override the list allowed readers. The maximum number of elements is 100. */
-  deniedReaders?: PrincipalList | undefined;
-  /** List of principals who are allowed to see the item in search results. Optional if inheriting permissions from another item or if the item is not intended to be visible, such as virtual containers. The maximum number of elements is 1000. */
-  readers?: PrincipalList | undefined;
-  /** Optional. List of owners for the item. This field has no bearing on document access permissions. It does, however, offer a slight ranking boosts items where the querying user is an owner. The maximum number of elements is 5. */
-  owners?: PrincipalList | undefined;
-}
-/** A named attribute associated with an item which can be used for influencing the ranking of the item based on the context in the request. */
-export interface ContextAttribute {
-  /** Text values of the attribute. The maximum number of elements is 10. The maximum length of an element in the array is 32 characters. The value will be normalized (lower-cased) before being matched. */
-  values?: StringList | undefined;
-  /** The name of the attribute. It should not be empty. The maximum length is 32 characters. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The name will be normalized (lower-cased) before being matched. */
-  name?: string | undefined;
-}
-export type ContextAttributeList = Array<ContextAttribute>;
-export type InteractionTypeEnum = "UNSPECIFIED" | "VIEW" | "EDIT";
-/** Represents an interaction between a user and an item. */
-export interface Interaction {
-  /** The user that acted on the item. */
-  principal?: Principal | undefined;
-  /** The time when the user acted on the item. If multiple actions of the same type exist for a single user, only the most recent action is recorded. */
-  interactionTime?: string | undefined;
-  type?: InteractionTypeEnum | (string & {}) | undefined;
-}
-export type InteractionList = Array<Interaction>;
-/** Additional search quality metadata of the item. */
-export interface SearchQualityMetadata {
-  /** An indication of the quality of the item, used to influence search quality. Value should be between 0.0 (lowest quality) and 1.0 (highest quality). The default value is 0.0. */
-  quality?: number | undefined;
-}
-/** Available metadata fields for the item. */
-export interface ItemMetadata {
-  /** Additional keywords or phrases that should match the item. Used internally for user generated content. The maximum number of elements is 100. The maximum length is 8192 characters. */
-  keywords?: StringList | undefined;
-  /** The time when the item was last modified in the source repository. */
-  updateTime?: string | undefined;
-  /** The BCP-47 language code for the item, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. The maximum length is 32 characters. */
-  contentLanguage?: string | undefined;
-  /** Link to the source repository serving the data. Seach results apply this link to the title. Whitespace or special characters may cause Cloud Seach result links to trigger a redirect notice; to avoid this, encode the URL. The maximum length is 2048 characters. */
-  sourceRepositoryUrl?: string | undefined;
-  /** The name of the container for this item. Deletion of the container item leads to automatic deletion of this item. Note: ACLs are not inherited from a container item. To provide ACL inheritance for an item, use the inheritAclFrom field. The maximum length is 1536 characters. */
-  containerName?: string | undefined;
-  /** The title of the item. If given, this will be the displayed title of the Search result. The maximum length is 2048 characters. */
-  title?: string | undefined;
-  /** A set of named attributes associated with the item. This can be used for influencing the ranking of the item based on the context in the request. The maximum number of elements is 10. */
-  contextAttributes?: ContextAttributeList | undefined;
-  /** A list of interactions for the item. Interactions are used to improve Search quality, but are not exposed to end users. The maximum number of elements is 1000. */
-  interactions?: InteractionList | undefined;
-  /** The original mime-type of ItemContent.content in the source repository. The maximum length is 256 characters. */
-  mimeType?: string | undefined;
-  /** Hashing value provided by the API caller. This can be used with the items.push method to calculate modified state. The maximum length is 2048 characters. */
-  hash?: string | undefined;
-  /** The time when the item was created in the source repository. */
-  createTime?: string | undefined;
-  /** The type of the item. This should correspond to the name of an object definition in the schema registered for the data source. For example, if the schema for the data source contains an object definition with name 'document', then item indexing requests for objects of that type should set objectType to 'document'. The maximum length is 256 characters. */
-  objectType?: string | undefined;
-  /** Additional search quality metadata of the item */
-  searchQualityMetadata?: SearchQualityMetadata | undefined;
+  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
+  "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export type ItemItemTypeEnum =
   | "UNSPECIFIED"
   | "CONTENT_ITEM"
   | "CONTAINER_ITEM"
   | "VIRTUAL_CONTAINER_ITEM";
-/** Represents an upload session reference. This reference is created via upload method. This reference is valid for 30 days after its creation. Updating of item content may refer to this uploaded content via contentDataRef. */
-export interface UploadItemRef {
-  /** The name of the content reference. The maximum length is 2048 characters. */
-  name?: string | undefined;
-}
-export type ItemContentContentFormatEnum = "UNSPECIFIED" | "HTML" | "TEXT" | "RAW";
-/** Content of an item to be indexed and surfaced by Cloud Search. Only UTF-8 encoded strings are allowed as inlineContent. If the content is uploaded and not binary, it must be UTF-8 encoded. */
-export interface ItemContent {
-  /** Upload reference ID of a previously uploaded content via write method. */
-  contentDataRef?: UploadItemRef | undefined;
-  /** Content that is supplied inlined within the update method. The maximum length is 102400 bytes (100 KiB). */
-  inlineContent?: string | undefined;
-  /** Hashing info calculated and provided by the API client for content. Can be used with the items.push method to calculate modified state. The maximum length is 2048 characters. */
-  hash?: string | undefined;
-  contentFormat?: ItemContentContentFormatEnum | (string & {}) | undefined;
-}
 export type ItemStatusCodeEnum =
   | "CODE_UNSPECIFIED"
   | "ERROR"
   | "MODIFIED"
   | "NEW_ITEM"
   | "ACCEPTED";
-export type ProcessingErrorCodeEnum =
-  | "PROCESSING_ERROR_CODE_UNSPECIFIED"
-  | "MALFORMED_REQUEST"
-  | "UNSUPPORTED_CONTENT_FORMAT"
-  | "INDIRECT_BROKEN_ACL"
-  | "ACL_CYCLE";
 export interface FieldViolation {
   /** The description of the error. */
   description?: string | undefined;
@@ -505,13 +412,19 @@ export interface FieldViolation {
   field?: string | undefined;
 }
 export type FieldViolationList = Array<FieldViolation>;
+export type ProcessingErrorCodeEnum =
+  | "PROCESSING_ERROR_CODE_UNSPECIFIED"
+  | "MALFORMED_REQUEST"
+  | "UNSUPPORTED_CONTENT_FORMAT"
+  | "INDIRECT_BROKEN_ACL"
+  | "ACL_CYCLE";
 export interface ProcessingError {
-  /** The description of the error. */
-  errorMessage?: string | undefined;
-  /** Error code indicating the nature of the error. */
-  code?: ProcessingErrorCodeEnum | (string & {}) | undefined;
   /** In case the item fields are invalid, this field contains the details about the validation errors. */
   fieldViolations?: FieldViolationList | undefined;
+  /** Error code indicating the nature of the error. */
+  code?: ProcessingErrorCodeEnum | (string & {}) | undefined;
+  /** The description of the error. */
+  errorMessage?: string | undefined;
 }
 export type ProcessingErrorList = Array<ProcessingError>;
 export type RepositoryErrorTypeEnum =
@@ -527,12 +440,12 @@ export type RepositoryErrorTypeEnum =
   | "CLIENT_ERROR";
 /** Errors when the connector is communicating to the source repository. */
 export interface RepositoryError {
-  /** Message that describes the error. The maximum allowable length of the message is 8192 characters. */
-  errorMessage?: string | undefined;
-  /** The type of error. */
-  type?: RepositoryErrorTypeEnum | (string & {}) | undefined;
   /** Error codes. Matches the definition of HTTP status codes. */
   httpStatusCode?: number | undefined;
+  /** The type of error. */
+  type?: RepositoryErrorTypeEnum | (string & {}) | undefined;
+  /** Message that describes the error. The maximum allowable length of the message is 8192 characters. */
+  errorMessage?: string | undefined;
 }
 export type RepositoryErrorList = Array<RepositoryError>;
 /** This contains item's status and any errors. */
@@ -544,13 +457,35 @@ export interface ItemStatus {
   /** Repository error reported by connector. */
   repositoryErrors?: RepositoryErrorList | undefined;
 }
+export type StructuredDataObjectList = Array<StructuredDataObject>;
+/** List of object values. */
+export interface ObjectValues {
+  values?: StructuredDataObjectList | undefined;
+}
+export type DoubleList = Array<number>;
+/** List of double values. */
+export interface DoubleValues {
+  values?: DoubleList | undefined;
+}
+/** List of integer values. */
+export interface IntegerValues {
+  values?: StringList | undefined;
+}
+/** List of timestamp values. */
+export type TimestampValues = IntegerValues;
 /** List of html values. */
 export interface HtmlValues {
   /** The maximum allowable length for html values is 2048 characters. */
   values?: StringList | undefined;
 }
-/** List of integer values. */
-export interface IntegerValues {
+/** List of text values. */
+export interface TextValues {
+  /** The maximum allowable length for text values is 2048 characters. */
+  values?: StringList | undefined;
+}
+/** List of enum values. */
+export interface EnumValues {
+  /** The maximum allowable length for string values is 32 characters. */
   values?: StringList | undefined;
 }
 export type Cloudsearch_DateList = Array<Cloudsearch_Date>;
@@ -558,41 +493,19 @@ export type Cloudsearch_DateList = Array<Cloudsearch_Date>;
 export interface DateValues {
   values?: Cloudsearch_DateList | undefined;
 }
-/** List of enum values. */
-export interface EnumValues {
-  /** The maximum allowable length for string values is 32 characters. */
-  values?: StringList | undefined;
-}
-export type DoubleList = Array<number>;
-/** List of double values. */
-export interface DoubleValues {
-  values?: DoubleList | undefined;
-}
-/** List of timestamp values. */
-export type TimestampValues = IntegerValues;
-export type StructuredDataObjectList = Array<StructuredDataObject>;
-/** List of object values. */
-export interface ObjectValues {
-  values?: StructuredDataObjectList | undefined;
-}
-/** List of text values. */
-export interface TextValues {
-  /** The maximum allowable length for text values is 2048 characters. */
-  values?: StringList | undefined;
-}
 /** A typed name-value pair for structured data. The type of the value should be the same as the registered type for the `name` property in the object definition of `objectType`. */
 export interface NamedProperty {
-  htmlValues?: HtmlValues | undefined;
+  objectValues?: ObjectValues | undefined;
+  doubleValues?: DoubleValues | undefined;
   integerValues?: IntegerValues | undefined;
-  dateValues?: DateValues | undefined;
+  timestampValues?: IntegerValues | undefined;
+  booleanValue?: boolean | undefined;
+  htmlValues?: HtmlValues | undefined;
+  textValues?: TextValues | undefined;
   /** The name of the property. This name should correspond to the name of the property that was registered for object definition in the schema. The maximum allowable length for this property is 256 characters. */
   name?: string | undefined;
   enumValues?: EnumValues | undefined;
-  booleanValue?: boolean | undefined;
-  doubleValues?: DoubleValues | undefined;
-  timestampValues?: IntegerValues | undefined;
-  objectValues?: ObjectValues | undefined;
-  textValues?: TextValues | undefined;
+  dateValues?: DateValues | undefined;
 }
 export type NamedPropertyList = Array<NamedProperty>;
 /** A structured data object consisting of named properties. */
@@ -607,42 +520,129 @@ export interface ItemStructuredData {
   /** The structured data object that should conform to a registered object definition in the schema for the data source. */
   object?: StructuredDataObject | undefined;
 }
+/** A named attribute associated with an item which can be used for influencing the ranking of the item based on the context in the request. */
+export interface ContextAttribute {
+  /** The name of the attribute. It should not be empty. The maximum length is 32 characters. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The name will be normalized (lower-cased) before being matched. */
+  name?: string | undefined;
+  /** Text values of the attribute. The maximum number of elements is 10. The maximum length of an element in the array is 32 characters. The value will be normalized (lower-cased) before being matched. */
+  values?: StringList | undefined;
+}
+export type ContextAttributeList = Array<ContextAttribute>;
+/** Additional search quality metadata of the item. */
+export interface SearchQualityMetadata {
+  /** An indication of the quality of the item, used to influence search quality. Value should be between 0.0 (lowest quality) and 1.0 (highest quality). The default value is 0.0. */
+  quality?: number | undefined;
+}
+export type InteractionTypeEnum = "UNSPECIFIED" | "VIEW" | "EDIT";
+/** Represents an interaction between a user and an item. */
+export interface Interaction {
+  /** The user that acted on the item. */
+  principal?: Principal | undefined;
+  /** The time when the user acted on the item. If multiple actions of the same type exist for a single user, only the most recent action is recorded. */
+  interactionTime?: string | undefined;
+  type?: InteractionTypeEnum | (string & {}) | undefined;
+}
+export type InteractionList = Array<Interaction>;
+/** Available metadata fields for the item. */
+export interface ItemMetadata {
+  /** Additional keywords or phrases that should match the item. Used internally for user generated content. The maximum number of elements is 100. The maximum length is 8192 characters. */
+  keywords?: StringList | undefined;
+  /** A set of named attributes associated with the item. This can be used for influencing the ranking of the item based on the context in the request. The maximum number of elements is 10. */
+  contextAttributes?: ContextAttributeList | undefined;
+  /** The name of the container for this item. Deletion of the container item leads to automatic deletion of this item. Note: ACLs are not inherited from a container item. To provide ACL inheritance for an item, use the inheritAclFrom field. The maximum length is 1536 characters. */
+  containerName?: string | undefined;
+  /** Hashing value provided by the API caller. This can be used with the items.push method to calculate modified state. The maximum length is 2048 characters. */
+  hash?: string | undefined;
+  /** Additional search quality metadata of the item */
+  searchQualityMetadata?: SearchQualityMetadata | undefined;
+  /** The type of the item. This should correspond to the name of an object definition in the schema registered for the data source. For example, if the schema for the data source contains an object definition with name 'document', then item indexing requests for objects of that type should set objectType to 'document'. The maximum length is 256 characters. */
+  objectType?: string | undefined;
+  /** The time when the item was created in the source repository. */
+  createTime?: string | undefined;
+  /** A list of interactions for the item. Interactions are used to improve Search quality, but are not exposed to end users. The maximum number of elements is 1000. */
+  interactions?: InteractionList | undefined;
+  /** The title of the item. If given, this will be the displayed title of the Search result. The maximum length is 2048 characters. */
+  title?: string | undefined;
+  /** The time when the item was last modified in the source repository. */
+  updateTime?: string | undefined;
+  /** The BCP-47 language code for the item, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. The maximum length is 32 characters. */
+  contentLanguage?: string | undefined;
+  /** Link to the source repository serving the data. Seach results apply this link to the title. Whitespace or special characters may cause Cloud Seach result links to trigger a redirect notice; to avoid this, encode the URL. The maximum length is 2048 characters. */
+  sourceRepositoryUrl?: string | undefined;
+  /** The original mime-type of ItemContent.content in the source repository. The maximum length is 256 characters. */
+  mimeType?: string | undefined;
+}
+/** Represents an upload session reference. This reference is created via upload method. This reference is valid for 30 days after its creation. Updating of item content may refer to this uploaded content via contentDataRef. */
+export interface UploadItemRef {
+  /** The name of the content reference. The maximum length is 2048 characters. */
+  name?: string | undefined;
+}
+export type ItemContentContentFormatEnum = "UNSPECIFIED" | "HTML" | "TEXT" | "RAW";
+/** Content of an item to be indexed and surfaced by Cloud Search. Only UTF-8 encoded strings are allowed as inlineContent. If the content is uploaded and not binary, it must be UTF-8 encoded. */
+export interface ItemContent {
+  /** Upload reference ID of a previously uploaded content via write method. */
+  contentDataRef?: UploadItemRef | undefined;
+  /** Hashing info calculated and provided by the API client for content. Can be used with the items.push method to calculate modified state. The maximum length is 2048 characters. */
+  hash?: string | undefined;
+  /** Content that is supplied inlined within the update method. The maximum length is 102400 bytes (100 KiB). */
+  inlineContent?: string | undefined;
+  contentFormat?: ItemContentContentFormatEnum | (string & {}) | undefined;
+}
+export type PrincipalList = Array<Principal>;
+export type ItemAclAclInheritanceTypeEnum =
+  | "NOT_APPLICABLE"
+  | "CHILD_OVERRIDE"
+  | "PARENT_OVERRIDE"
+  | "BOTH_PERMIT";
+/** Access control list information for the item. For more information see [Map ACLs](https://developers.google.com/workspace/cloud-search/docs/guides/acls). */
+export interface ItemAcl {
+  /** List of principals who are explicitly denied access to the item in search results. While principals are denied access by default, use denied readers to handle exceptions and override the list allowed readers. The maximum number of elements is 100. */
+  deniedReaders?: PrincipalList | undefined;
+  /** List of principals who are allowed to see the item in search results. Optional if inheriting permissions from another item or if the item is not intended to be visible, such as virtual containers. The maximum number of elements is 1000. */
+  readers?: PrincipalList | undefined;
+  /** Sets the type of access rules to apply when an item inherits its ACL from a parent. This should always be set in tandem with the inheritAclFrom field. Also, when the inheritAclFrom field is set, this field should be set to a valid AclInheritanceType. */
+  aclInheritanceType?: ItemAclAclInheritanceTypeEnum | (string & {}) | undefined;
+  /** Optional. List of owners for the item. This field has no bearing on document access permissions. It does, however, offer a slight ranking boosts items where the querying user is an owner. The maximum number of elements is 5. */
+  owners?: PrincipalList | undefined;
+  /** The name of the item to inherit the Access Permission List (ACL) from. Note: ACL inheritance *only* provides access permissions to child items and does not define structural relationships, nor does it provide convenient ways to delete large groups of items. Deleting an ACL parent from the index only alters the access permissions of child items that reference the parent in the inheritAclFrom field. The item is still in the index, but may not visible in search results. By contrast, deletion of a container item also deletes all items that reference the container via the containerName field. The maximum length for this field is 1536 characters. */
+  inheritAclFrom?: string | undefined;
+}
 /** Represents a single object that is an item in the search index, such as a file, folder, or a database record. */
 export interface Item {
-  /** Access control list for this item. */
-  acl?: ItemAcl | undefined;
-  /** The name of the Item. Format: datasources/{source_id}/items/{item_id} This is a required field. The maximum length is 1536 characters. */
-  name?: string | undefined;
-  /** Additional state connector can store for this item. The maximum length is 10000 bytes. */
-  payload?: string | undefined;
-  /** The metadata information. */
-  metadata?: ItemMetadata | undefined;
-  /** Required. The indexing system stores the version from the datasource as a byte string and compares the Item version in the index to the version of the queued Item using lexical ordering. Cloud Search Indexing won't index or delete any queued item with a version value that is less than or equal to the version of the currently indexed item. The maximum length for this field is 1024 bytes. For information on how item version affects the deletion process, refer to [Handle revisions after manual deletes](https://developers.google.com/workspace/cloud-search/docs/guides/operations). */
-  version?: string | undefined;
   /** The type for this item. */
   itemType?: ItemItemTypeEnum | (string & {}) | undefined;
-  /** Item content to be indexed and made text searchable. */
-  content?: ItemContent | undefined;
+  /** Required. The indexing system stores the version from the datasource as a byte string and compares the Item version in the index to the version of the queued Item using lexical ordering. Cloud Search Indexing won't index or delete any queued item with a version value that is less than or equal to the version of the currently indexed item. The maximum length for this field is 1024 bytes. For information on how item version affects the deletion process, refer to [Handle revisions after manual deletes](https://developers.google.com/workspace/cloud-search/docs/guides/operations). */
+  version?: string | undefined;
   /** Status of the item. Output only field. */
   status?: ItemStatus | undefined;
+  /** Additional state connector can store for this item. The maximum length is 10000 bytes. */
+  payload?: string | undefined;
   /** Queue this item belongs to. The maximum length is 100 characters. */
   queue?: string | undefined;
   /** The structured data for the item that should conform to a registered object definition in the schema for the data source. */
   structuredData?: ItemStructuredData | undefined;
+  /** The metadata information. */
+  metadata?: ItemMetadata | undefined;
+  /** Item content to be indexed and made text searchable. */
+  content?: ItemContent | undefined;
+  /** Access control list for this item. */
+  acl?: ItemAcl | undefined;
+  /** The name of the Item. Format: datasources/{source_id}/items/{item_id} This is a required field. The maximum length is 1536 characters. */
+  name?: string | undefined;
 }
 export interface GetIndexStatsRequest {
-  /** Year of date. Must be from 1 to 9999. */
-  "toDate.year"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
   "fromDate.month"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "toDate.month"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "toDate.year"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "toDate.day"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "fromDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "fromDate.year"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "toDate.day"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
-  "toDate.month"?: number | undefined;
 }
 export type ItemCountByStatusStatusCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -651,20 +651,20 @@ export type ItemCountByStatusStatusCodeEnum =
   | "NEW_ITEM"
   | "ACCEPTED";
 export interface ItemCountByStatus {
-  /** Number of items matching the status code for which billing is done. This excludes virtual container items from the total count. This count would not be applicable for items with ERROR or NEW_ITEM status code. */
-  indexedItemsCount?: string | undefined;
-  /** Status of the items. */
-  statusCode?: ItemCountByStatusStatusCodeEnum | undefined;
   /** Number of items matching the status code. */
   count?: string | undefined;
+  /** Status of the items. */
+  statusCode?: ItemCountByStatusStatusCodeEnum | undefined;
+  /** Number of items matching the status code for which billing is done. This excludes virtual container items from the total count. This count would not be applicable for items with ERROR or NEW_ITEM status code. */
+  indexedItemsCount?: string | undefined;
 }
 export type ItemCountByStatusList = Array<ItemCountByStatus>;
 /** Aggregation of items by status code as of the specified date. */
 export interface CustomerIndexStats {
-  /** The date for which statistics were calculated. */
-  date?: Cloudsearch_Date | undefined;
   /** Number of items aggregrated by status code. */
   itemCountByStatus?: ItemCountByStatusList | undefined;
+  /** The date for which statistics were calculated. */
+  date?: Cloudsearch_Date | undefined;
 }
 export type CustomerIndexStatsList = Array<CustomerIndexStats>;
 export interface GetCustomerIndexStatsResponse {
@@ -679,34 +679,34 @@ export interface GetOperationsRequest {
 }
 export interface GetQueryStatsRequest {
   /** Month of date. Must be from 1 to 12. */
+  "fromDate.month"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "fromDate.year"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "fromDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "toDate.year"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "fromDate.year"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
-  "fromDate.month"?: number | undefined;
 }
 export interface QueryCountByStatus {
-  count?: string | undefined;
   /** This represents the http status code. */
   statusCode?: number | undefined;
+  count?: string | undefined;
 }
 export type QueryCountByStatusList = Array<QueryCountByStatus>;
 export interface CustomerQueryStats {
-  queryCountByStatus?: QueryCountByStatusList | undefined;
   /** The date for which query stats were calculated. Stats calculated on the next day close to midnight are returned. */
   date?: Cloudsearch_Date | undefined;
+  queryCountByStatus?: QueryCountByStatusList | undefined;
 }
 export type CustomerQueryStatsList = Array<CustomerQueryStats>;
 export interface GetCustomerQueryStatsResponse {
-  stats?: CustomerQueryStatsList | undefined;
   /** Total successful query count (status code 200) for the given date range. */
   totalQueryCount?: string | undefined;
+  stats?: CustomerQueryStatsList | undefined;
 }
 export interface GetSchemaIndexingDatasourcesRequest {
   /** The name of the data source to get Schema. Format: datasources/{source_id} */
@@ -714,170 +714,6 @@ export interface GetSchemaIndexingDatasourcesRequest {
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
-/** Used to provide a search operator for double properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface DoubleOperatorOptions {
-  /** Indicates the operator name required in the query in order to use the double property in sorting or as a facet. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-/** The options for double properties. */
-export interface DoublePropertyOptions {
-  /** If set, describes how the double should be used as a search operator. */
-  operatorOptions?: DoubleOperatorOptions | undefined;
-}
-/** Optional. Provides a search operator for date properties. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface DateOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the date property using the greater-than operator. For example, if greaterThanOperatorName is *closedafter* and the property's name is *closeDate*, then queries like *closedafter:<value>* show results only where the value of the property named *closeDate* is later than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  greaterThanOperatorName?: string | undefined;
-  /** Indicates the operator name required in the query in order to isolate the date property using the less-than operator. For example, if lessThanOperatorName is *closedbefore* and the property's name is *closeDate*, then queries like *closedbefore:<value>* show results only where the value of the property named *closeDate* is earlier than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  lessThanOperatorName?: string | undefined;
-  /** Indicates the actual string required in the query in order to isolate the date property. For example, suppose an issue tracking schema object has a property named *closeDate* that specifies an operator with an operatorName of *closedon*. For searches on that data, queries like *closedon:<value>* show results only where the value of the *closeDate* property matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the indexed datasource. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-/** The options for date properties. */
-export interface DatePropertyOptions {
-  /** If set, describes how the date should be used as a search operator. */
-  operatorOptions?: DateOperatorOptions | undefined;
-}
-/** Used to provide a search operator for enum properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. For example, if you provide no operator for a *priority* enum property with possible values *p0* and *p1*, a query that contains the term *p0* returns items that have *p0* as the value of the *priority* property, as well as any items that contain the string *p0* in other fields. If you provide an operator name for the enum, such as *priority*, then search users can use that operator to refine results to only items that have *p0* as this property's value, with the query *priority:p0*. */
-export interface EnumOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the enum property. For example, if operatorName is *priority* and the property's name is *priorityVal*, then queries like *priority:<value>* show results only where the value of the property named *priorityVal* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-export type EnumPropertyOptionsOrderedRankingEnum = "NO_ORDER" | "ASCENDING" | "DESCENDING";
-/** The enumeration value pair defines two things: a required string value and an optional integer value. The string value defines the necessary query term required to retrieve that item, such as *p0* for a priority item. The integer value determines the ranking of that string value relative to other enumerated values for the same property. For example, you might associate *p0* with *0* and define another enum pair such as *p1* and *1*. You must use the integer value in combination with ordered ranking to set the ranking of a given value relative to other enumerated values for the same property name. Here, a ranking order of DESCENDING for *priority* properties results in a ranking boost for items indexed with a value of *p0* compared to items indexed with a value of *p1*. Without a specified ranking order, the integer value has no effect on item ranking. */
-export interface EnumValuePair {
-  /** The string value of the EnumValuePair. The maximum length is 32 characters. */
-  stringValue?: string | undefined;
-  /** The integer value of the EnumValuePair which must be non-negative. Optional. */
-  integerValue?: number | undefined;
-}
-export type EnumValuePairList = Array<EnumValuePair>;
-/** The options for enum properties, which allow you to define a restricted set of strings to match user queries, set rankings for those string values, and define an operator name to be paired with those strings so that users can narrow results to only items with a specific value. For example, for items in a request tracking system with priority information, you could define *p0* as an allowable enum value and tie this enum to the operator name *priority* so that search users could add *priority:p0* to their query to restrict the set of results to only those items indexed with the value *p0*. */
-export interface EnumPropertyOptions {
-  /** If set, describes how the enum should be used as a search operator. */
-  operatorOptions?: EnumOperatorOptions | undefined;
-  /** Used to specify the ordered ranking for the enumeration that determines how the integer values provided in the possible EnumValuePairs are used to rank results. If specified, integer values must be provided for all possible EnumValuePair values given for this property. Can only be used if isRepeatable is false. */
-  orderedRanking?: EnumPropertyOptionsOrderedRankingEnum | (string & {}) | undefined;
-  /** The list of possible values for the enumeration property. All EnumValuePairs must provide a string value. If you specify an integer value for one EnumValuePair, then all possible EnumValuePairs must provide an integer value. Both the string value and integer value must be unique over all possible values. Once set, possible values cannot be removed or modified. If you supply an ordered ranking and think you might insert additional enum values in the future, leave gaps in the initial integer values to allow adding a value in between previously registered values. The maximum number of elements is 100. */
-  possibleValues?: EnumValuePairList | undefined;
-}
-/** Used to provide a search operator for boolean properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface BooleanOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the boolean property. For example, if operatorName is *closed* and the property's name is *isClosed*, then queries like *closed:<value>* show results only where the value of the property named *isClosed* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-/** The options for boolean properties. */
-export interface BooleanPropertyOptions {
-  /** If set, describes how the boolean should be used as a search operator. */
-  operatorOptions?: BooleanOperatorOptions | undefined;
-}
-export type RetrievalImportanceImportanceEnum = "DEFAULT" | "HIGHEST" | "HIGH" | "LOW" | "NONE";
-export interface RetrievalImportance {
-  /** Indicates the ranking importance given to property when it is matched during retrieval. Once set, the token importance of a property cannot be changed. */
-  importance?: RetrievalImportanceImportanceEnum | (string & {}) | undefined;
-}
-/** Used to provide a search operator for text properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface TextOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the text property. For example, if operatorName is *subject* and the property's name is *subjectLine*, then queries like *subject:<value>* show results only where the value of the property named *subjectLine* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any text properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-  /** If true, the text value is tokenized as one atomic value in operator searches and facet matches. For example, if the operator name is "genre" and the value is "science-fiction" the query restrictions "genre:science" and "genre:fiction" doesn't match the item; "genre:science-fiction" does. Text value matching is case-sensitive and does not remove special characters. If false, the text is tokenized. For example, if the value is "science-fiction" the queries "genre:science" and "genre:fiction" matches the item. */
-  exactMatchWithOperator?: boolean | undefined;
-}
-/** The options for text properties. */
-export interface TextPropertyOptions {
-  /** Indicates the search quality importance of the tokens within the field when used for retrieval. */
-  retrievalImportance?: RetrievalImportance | undefined;
-  /** If set, describes how the property should be used as a search operator. */
-  operatorOptions?: TextOperatorOptions | undefined;
-}
-/** The display options for a property. */
-export interface PropertyDisplayOptions {
-  /** The user friendly label for the property that is used if the property is specified to be displayed in ObjectDisplayOptions. If provided, the display label is shown in front of the property values when the property is part of the object display options. For example, if the property value is '1', the value by itself may not be useful context for the user. If the display name given was 'priority', then the user sees 'priority : 1' in the search results which provides clear context to search users. This is OPTIONAL; if not given, only the property values are displayed. The maximum length is 64 characters. */
-  displayLabel?: string | undefined;
-}
-/** Used to provide a search operator for integer properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface IntegerOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the integer property using the greater-than operator. For example, if greaterThanOperatorName is *priorityabove* and the property's name is *priorityVal*, then queries like *priorityabove:<value>* show results only where the value of the property named *priorityVal* is greater than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  greaterThanOperatorName?: string | undefined;
-  /** Indicates the operator name required in the query in order to isolate the integer property. For example, if operatorName is *priority* and the property's name is *priorityVal*, then queries like *priority:<value>* show results only where the value of the property named *priorityVal* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-  /** Indicates the operator name required in the query in order to isolate the integer property using the less-than operator. For example, if lessThanOperatorName is *prioritybelow* and the property's name is *priorityVal*, then queries like *prioritybelow:<value>* show results only where the value of the property named *priorityVal* is less than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  lessThanOperatorName?: string | undefined;
-}
-export type IntegerPropertyOptionsOrderedRankingEnum = "NO_ORDER" | "ASCENDING" | "DESCENDING";
-/** The options for integer properties. */
-export interface IntegerPropertyOptions {
-  /** If set, describes integer faceting options for the given integer property. The corresponding integer property should be marked isFacetable. */
-  integerFacetingOptions?: IntegerFacetingOptions | undefined;
-  /** The maximum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values greater than the maximum are accepted and ranked with the same weight as items indexed with the maximum value. */
-  maximumValue?: string | undefined;
-  /** If set, describes how the integer should be used as a search operator. */
-  operatorOptions?: IntegerOperatorOptions | undefined;
-  /** Used to specify the ordered ranking for the integer. Can only be used if isRepeatable is false. */
-  orderedRanking?: IntegerPropertyOptionsOrderedRankingEnum | (string & {}) | undefined;
-  /** The minimum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values less than the minimum are accepted and ranked with the same weight as items indexed with the minimum value. */
-  minimumValue?: string | undefined;
-}
-/** Used to provide a search operator for timestamp properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface TimestampOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the timestamp property using the greater-than operator. For example, if greaterThanOperatorName is *closedafter* and the property's name is *closeDate*, then queries like *closedafter:<value>* show results only where the value of the property named *closeDate* is later than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  greaterThanOperatorName?: string | undefined;
-  /** Indicates the operator name required in the query in order to isolate the timestamp property using the less-than operator. For example, if lessThanOperatorName is *closedbefore* and the property's name is *closeDate*, then queries like *closedbefore:<value>* show results only where the value of the property named *closeDate* is earlier than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  lessThanOperatorName?: string | undefined;
-  /** Indicates the operator name required in the query in order to isolate the timestamp property. For example, if operatorName is *closedon* and the property's name is *closeDate*, then queries like *closedon:<value>* show results only where the value of the property named *closeDate* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-/** The options for timestamp properties. */
-export interface TimestampPropertyOptions {
-  /** If set, describes how the timestamp should be used as a search operator. */
-  operatorOptions?: TimestampOperatorOptions | undefined;
-}
-/** Used to provide a search operator for html properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
-export interface HtmlOperatorOptions {
-  /** Indicates the operator name required in the query in order to isolate the html property. For example, if operatorName is *subject* and the property's name is *subjectLine*, then queries like *subject:<value>* show results only where the value of the property named *subjectLine* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator return all items where *<value>* matches the value of any html properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
-  operatorName?: string | undefined;
-}
-/** The options for html properties. */
-export interface HtmlPropertyOptions {
-  /** Indicates the search quality importance of the tokens within the field when used for retrieval. Can only be set to DEFAULT or NONE. */
-  retrievalImportance?: RetrievalImportance | undefined;
-  /** If set, describes how the property should be used as a search operator. */
-  operatorOptions?: HtmlOperatorOptions | undefined;
-}
-/** The options for object properties. */
-export interface ObjectPropertyOptions {
-  /** The properties of the sub-object. These properties represent a nested object. For example, if this property represents a postal address, the subobjectProperties might be named *street*, *city*, and *state*. The maximum number of elements is 1000. */
-  subobjectProperties?: PropertyDefinitionList | undefined;
-}
-/** The definition of a property within an object. */
-export interface PropertyDefinition {
-  /** The name of the property. Item indexing requests sent to the Indexing API should set the property name equal to this value. For example, if name is *subject_line*, then indexing requests for document items with subject fields should set the name for that field equal to *subject_line*. Use the name as the identifier for the object property. Once registered as a property for an object, you cannot re-use this name for another property within that object. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The maximum length is 256 characters. */
-  name?: string | undefined;
-  /** Indicates that the property can be used for generating query suggestions. */
-  isSuggestable?: boolean | undefined;
-  /** Indicates that the property can be used for sorting. Cannot be true for properties that are repeatable. Cannot be true for properties whose type is object. IsReturnable must be true to set this option. Only supported for boolean, date, double, integer, and timestamp properties. */
-  isSortable?: boolean | undefined;
-  doublePropertyOptions?: DoublePropertyOptions | undefined;
-  datePropertyOptions?: DatePropertyOptions | undefined;
-  enumPropertyOptions?: EnumPropertyOptions | undefined;
-  /** Indicates that multiple values are allowed for the property. For example, a document only has one description but can have multiple comments. Cannot be true for properties whose type is a boolean. If set to false, properties that contain more than one value cause the indexing request for that item to be rejected. */
-  isRepeatable?: boolean | undefined;
-  booleanPropertyOptions?: BooleanPropertyOptions | undefined;
-  /** Indicates that users can perform wildcard search for this property. Only supported for Text properties. IsReturnable must be true to set this option. In a given datasource maximum of 5 properties can be marked as is_wildcard_searchable. For more details, see [Define object properties](https://developers.google.com/workspace/cloud-search/docs/guides/schema-guide#properties) */
-  isWildcardSearchable?: boolean | undefined;
-  textPropertyOptions?: TextPropertyOptions | undefined;
-  /** The options that determine how the property is displayed in the Cloud Search results page if it's specified to be displayed in the object's display options. */
-  displayOptions?: PropertyDisplayOptions | undefined;
-  /** Indicates that the property identifies data that should be returned in search results via the Query API. If set to *true*, indicates that Query API users can use matching property fields in results. However, storing fields requires more space allocation and uses more bandwidth for search queries, which impacts performance over large datasets. Set to *true* here only if the field is needed for search results. Cannot be true for properties whose type is an object. */
-  isReturnable?: boolean | undefined;
-  integerPropertyOptions?: IntegerPropertyOptions | undefined;
-  timestampPropertyOptions?: TimestampPropertyOptions | undefined;
-  htmlPropertyOptions?: HtmlPropertyOptions | undefined;
-  objectPropertyOptions?: ObjectPropertyOptions | undefined;
-  /** Indicates that the property can be used for generating facets. Cannot be true for properties whose type is object. IsReturnable must be true to set this option. Only supported for boolean, enum, integer, and text properties. */
-  isFacetable?: boolean | undefined;
-}
-export type PropertyDefinitionList = Array<PropertyDefinition>;
 /** A reference to a top-level property within the object that should be displayed in search results. The values of the chosen properties is displayed in the search results along with the display label for that property if one is specified. If a display label is not specified, only the values is shown. */
 export interface DisplayedProperty {
   /** The name of the top-level property as defined in a property definition for the object. If the name is not a defined property in the schema, an error is given when attempting to update the schema. */
@@ -906,43 +742,207 @@ export interface FreshnessOptions {
 }
 /** The options for an object. */
 export interface ObjectOptions {
-  /** Operators that can be used to filter suggestions. For Suggest API, only operators mentioned here will be honored in the FilterOptions. Only TEXT and ENUM operators are supported. NOTE: "objecttype", "type" and "mimetype" are already supported. This property is to configure schema specific operators. Even though this is an array, only one operator can be specified. This is an array for future extensibility. Operators mapping to multiple properties within the same object are not supported. If the operator spans across different object types, this option has to be set once for each object definition. */
-  suggestionFilteringOperators?: StringList | undefined;
   /** The options that determine how the object is displayed in the Cloud Search results page. */
   displayOptions?: ObjectDisplayOptions | undefined;
+  /** Operators that can be used to filter suggestions. For Suggest API, only operators mentioned here will be honored in the FilterOptions. Only TEXT and ENUM operators are supported. NOTE: "objecttype", "type" and "mimetype" are already supported. This property is to configure schema specific operators. Even though this is an array, only one operator can be specified. This is an array for future extensibility. Operators mapping to multiple properties within the same object are not supported. If the operator spans across different object types, this option has to be set once for each object definition. */
+  suggestionFilteringOperators?: StringList | undefined;
   /** The freshness options for an object. */
   freshnessOptions?: FreshnessOptions | undefined;
 }
+/** Used to provide a search operator for timestamp properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface TimestampOperatorOptions {
+  /** Indicates the operator name required in the query in order to isolate the timestamp property using the less-than operator. For example, if lessThanOperatorName is *closedbefore* and the property's name is *closeDate*, then queries like *closedbefore:<value>* show results only where the value of the property named *closeDate* is earlier than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  lessThanOperatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the timestamp property using the greater-than operator. For example, if greaterThanOperatorName is *closedafter* and the property's name is *closeDate*, then queries like *closedafter:<value>* show results only where the value of the property named *closeDate* is later than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  greaterThanOperatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the timestamp property. For example, if operatorName is *closedon* and the property's name is *closeDate*, then queries like *closedon:<value>* show results only where the value of the property named *closeDate* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+/** The options for timestamp properties. */
+export interface TimestampPropertyOptions {
+  /** If set, describes how the timestamp should be used as a search operator. */
+  operatorOptions?: TimestampOperatorOptions | undefined;
+}
+/** Used to provide a search operator for enum properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. For example, if you provide no operator for a *priority* enum property with possible values *p0* and *p1*, a query that contains the term *p0* returns items that have *p0* as the value of the *priority* property, as well as any items that contain the string *p0* in other fields. If you provide an operator name for the enum, such as *priority*, then search users can use that operator to refine results to only items that have *p0* as this property's value, with the query *priority:p0*. */
+export interface EnumOperatorOptions {
+  /** Indicates the operator name required in the query in order to isolate the enum property. For example, if operatorName is *priority* and the property's name is *priorityVal*, then queries like *priority:<value>* show results only where the value of the property named *priorityVal* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+/** The enumeration value pair defines two things: a required string value and an optional integer value. The string value defines the necessary query term required to retrieve that item, such as *p0* for a priority item. The integer value determines the ranking of that string value relative to other enumerated values for the same property. For example, you might associate *p0* with *0* and define another enum pair such as *p1* and *1*. You must use the integer value in combination with ordered ranking to set the ranking of a given value relative to other enumerated values for the same property name. Here, a ranking order of DESCENDING for *priority* properties results in a ranking boost for items indexed with a value of *p0* compared to items indexed with a value of *p1*. Without a specified ranking order, the integer value has no effect on item ranking. */
+export interface EnumValuePair {
+  /** The integer value of the EnumValuePair which must be non-negative. Optional. */
+  integerValue?: number | undefined;
+  /** The string value of the EnumValuePair. The maximum length is 32 characters. */
+  stringValue?: string | undefined;
+}
+export type EnumValuePairList = Array<EnumValuePair>;
+export type EnumPropertyOptionsOrderedRankingEnum = "NO_ORDER" | "ASCENDING" | "DESCENDING";
+/** The options for enum properties, which allow you to define a restricted set of strings to match user queries, set rankings for those string values, and define an operator name to be paired with those strings so that users can narrow results to only items with a specific value. For example, for items in a request tracking system with priority information, you could define *p0* as an allowable enum value and tie this enum to the operator name *priority* so that search users could add *priority:p0* to their query to restrict the set of results to only those items indexed with the value *p0*. */
+export interface EnumPropertyOptions {
+  /** If set, describes how the enum should be used as a search operator. */
+  operatorOptions?: EnumOperatorOptions | undefined;
+  /** The list of possible values for the enumeration property. All EnumValuePairs must provide a string value. If you specify an integer value for one EnumValuePair, then all possible EnumValuePairs must provide an integer value. Both the string value and integer value must be unique over all possible values. Once set, possible values cannot be removed or modified. If you supply an ordered ranking and think you might insert additional enum values in the future, leave gaps in the initial integer values to allow adding a value in between previously registered values. The maximum number of elements is 100. */
+  possibleValues?: EnumValuePairList | undefined;
+  /** Used to specify the ordered ranking for the enumeration that determines how the integer values provided in the possible EnumValuePairs are used to rank results. If specified, integer values must be provided for all possible EnumValuePair values given for this property. Can only be used if isRepeatable is false. */
+  orderedRanking?: EnumPropertyOptionsOrderedRankingEnum | (string & {}) | undefined;
+}
+/** Used to provide a search operator for text properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface TextOperatorOptions {
+  /** If true, the text value is tokenized as one atomic value in operator searches and facet matches. For example, if the operator name is "genre" and the value is "science-fiction" the query restrictions "genre:science" and "genre:fiction" doesn't match the item; "genre:science-fiction" does. Text value matching is case-sensitive and does not remove special characters. If false, the text is tokenized. For example, if the value is "science-fiction" the queries "genre:science" and "genre:fiction" matches the item. */
+  exactMatchWithOperator?: boolean | undefined;
+  /** Indicates the operator name required in the query in order to isolate the text property. For example, if operatorName is *subject* and the property's name is *subjectLine*, then queries like *subject:<value>* show results only where the value of the property named *subjectLine* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any text properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+export type RetrievalImportanceImportanceEnum = "DEFAULT" | "HIGHEST" | "HIGH" | "LOW" | "NONE";
+export interface RetrievalImportance {
+  /** Indicates the ranking importance given to property when it is matched during retrieval. Once set, the token importance of a property cannot be changed. */
+  importance?: RetrievalImportanceImportanceEnum | (string & {}) | undefined;
+}
+/** The options for text properties. */
+export interface TextPropertyOptions {
+  /** If set, describes how the property should be used as a search operator. */
+  operatorOptions?: TextOperatorOptions | undefined;
+  /** Indicates the search quality importance of the tokens within the field when used for retrieval. */
+  retrievalImportance?: RetrievalImportance | undefined;
+}
+/** The options for object properties. */
+export interface ObjectPropertyOptions {
+  /** The properties of the sub-object. These properties represent a nested object. For example, if this property represents a postal address, the subobjectProperties might be named *street*, *city*, and *state*. The maximum number of elements is 1000. */
+  subobjectProperties?: PropertyDefinitionList | undefined;
+}
+/** Used to provide a search operator for double properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface DoubleOperatorOptions {
+  /** Indicates the operator name required in the query in order to use the double property in sorting or as a facet. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+/** The options for double properties. */
+export interface DoublePropertyOptions {
+  /** If set, describes how the double should be used as a search operator. */
+  operatorOptions?: DoubleOperatorOptions | undefined;
+}
+/** Used to provide a search operator for html properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface HtmlOperatorOptions {
+  /** Indicates the operator name required in the query in order to isolate the html property. For example, if operatorName is *subject* and the property's name is *subjectLine*, then queries like *subject:<value>* show results only where the value of the property named *subjectLine* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator return all items where *<value>* matches the value of any html properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+/** The options for html properties. */
+export interface HtmlPropertyOptions {
+  /** If set, describes how the property should be used as a search operator. */
+  operatorOptions?: HtmlOperatorOptions | undefined;
+  /** Indicates the search quality importance of the tokens within the field when used for retrieval. Can only be set to DEFAULT or NONE. */
+  retrievalImportance?: RetrievalImportance | undefined;
+}
+/** Used to provide a search operator for boolean properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface BooleanOperatorOptions {
+  /** Indicates the operator name required in the query in order to isolate the boolean property. For example, if operatorName is *closed* and the property's name is *isClosed*, then queries like *closed:<value>* show results only where the value of the property named *isClosed* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+}
+/** The options for boolean properties. */
+export interface BooleanPropertyOptions {
+  /** If set, describes how the boolean should be used as a search operator. */
+  operatorOptions?: BooleanOperatorOptions | undefined;
+}
+/** The display options for a property. */
+export interface PropertyDisplayOptions {
+  /** The user friendly label for the property that is used if the property is specified to be displayed in ObjectDisplayOptions. If provided, the display label is shown in front of the property values when the property is part of the object display options. For example, if the property value is '1', the value by itself may not be useful context for the user. If the display name given was 'priority', then the user sees 'priority : 1' in the search results which provides clear context to search users. This is OPTIONAL; if not given, only the property values are displayed. The maximum length is 64 characters. */
+  displayLabel?: string | undefined;
+}
+/** Optional. Provides a search operator for date properties. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface DateOperatorOptions {
+  /** Indicates the actual string required in the query in order to isolate the date property. For example, suppose an issue tracking schema object has a property named *closeDate* that specifies an operator with an operatorName of *closedon*. For searches on that data, queries like *closedon:<value>* show results only where the value of the *closeDate* property matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the indexed datasource. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the date property using the greater-than operator. For example, if greaterThanOperatorName is *closedafter* and the property's name is *closeDate*, then queries like *closedafter:<value>* show results only where the value of the property named *closeDate* is later than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  greaterThanOperatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the date property using the less-than operator. For example, if lessThanOperatorName is *closedbefore* and the property's name is *closeDate*, then queries like *closedbefore:<value>* show results only where the value of the property named *closeDate* is earlier than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  lessThanOperatorName?: string | undefined;
+}
+/** The options for date properties. */
+export interface DatePropertyOptions {
+  /** If set, describes how the date should be used as a search operator. */
+  operatorOptions?: DateOperatorOptions | undefined;
+}
+export type IntegerPropertyOptionsOrderedRankingEnum = "NO_ORDER" | "ASCENDING" | "DESCENDING";
+/** Used to provide a search operator for integer properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
+export interface IntegerOperatorOptions {
+  /** Indicates the operator name required in the query in order to isolate the integer property. For example, if operatorName is *priority* and the property's name is *priorityVal*, then queries like *priority:<value>* show results only where the value of the property named *priorityVal* matches *<value>*. By contrast, a search that uses the same *<value>* without an operator returns all items where *<value>* matches the value of any String properties or text within the content field for the item. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  operatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the integer property using the greater-than operator. For example, if greaterThanOperatorName is *priorityabove* and the property's name is *priorityVal*, then queries like *priorityabove:<value>* show results only where the value of the property named *priorityVal* is greater than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  greaterThanOperatorName?: string | undefined;
+  /** Indicates the operator name required in the query in order to isolate the integer property using the less-than operator. For example, if lessThanOperatorName is *prioritybelow* and the property's name is *priorityVal*, then queries like *prioritybelow:<value>* show results only where the value of the property named *priorityVal* is less than *<value>*. The operator name can only contain lowercase letters (a-z). The maximum length is 32 characters. */
+  lessThanOperatorName?: string | undefined;
+}
+/** The options for integer properties. */
+export interface IntegerPropertyOptions {
+  /** The minimum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values less than the minimum are accepted and ranked with the same weight as items indexed with the minimum value. */
+  minimumValue?: string | undefined;
+  /** Used to specify the ordered ranking for the integer. Can only be used if isRepeatable is false. */
+  orderedRanking?: IntegerPropertyOptionsOrderedRankingEnum | (string & {}) | undefined;
+  /** If set, describes how the integer should be used as a search operator. */
+  operatorOptions?: IntegerOperatorOptions | undefined;
+  /** If set, describes integer faceting options for the given integer property. The corresponding integer property should be marked isFacetable. */
+  integerFacetingOptions?: IntegerFacetingOptions | undefined;
+  /** The maximum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values greater than the maximum are accepted and ranked with the same weight as items indexed with the maximum value. */
+  maximumValue?: string | undefined;
+}
+/** The definition of a property within an object. */
+export interface PropertyDefinition {
+  /** Indicates that the property can be used for generating query suggestions. */
+  isSuggestable?: boolean | undefined;
+  /** Indicates that the property can be used for generating facets. Cannot be true for properties whose type is object. IsReturnable must be true to set this option. Only supported for boolean, enum, integer, and text properties. */
+  isFacetable?: boolean | undefined;
+  /** The name of the property. Item indexing requests sent to the Indexing API should set the property name equal to this value. For example, if name is *subject_line*, then indexing requests for document items with subject fields should set the name for that field equal to *subject_line*. Use the name as the identifier for the object property. Once registered as a property for an object, you cannot re-use this name for another property within that object. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The maximum length is 256 characters. */
+  name?: string | undefined;
+  /** Indicates that the property identifies data that should be returned in search results via the Query API. If set to *true*, indicates that Query API users can use matching property fields in results. However, storing fields requires more space allocation and uses more bandwidth for search queries, which impacts performance over large datasets. Set to *true* here only if the field is needed for search results. Cannot be true for properties whose type is an object. */
+  isReturnable?: boolean | undefined;
+  /** Indicates that the property can be used for sorting. Cannot be true for properties that are repeatable. Cannot be true for properties whose type is object. IsReturnable must be true to set this option. Only supported for boolean, date, double, integer, and timestamp properties. */
+  isSortable?: boolean | undefined;
+  /** Indicates that users can perform wildcard search for this property. Only supported for Text properties. IsReturnable must be true to set this option. In a given datasource maximum of 5 properties can be marked as is_wildcard_searchable. For more details, see [Define object properties](https://developers.google.com/workspace/cloud-search/docs/guides/schema-guide#properties) */
+  isWildcardSearchable?: boolean | undefined;
+  timestampPropertyOptions?: TimestampPropertyOptions | undefined;
+  enumPropertyOptions?: EnumPropertyOptions | undefined;
+  textPropertyOptions?: TextPropertyOptions | undefined;
+  objectPropertyOptions?: ObjectPropertyOptions | undefined;
+  doublePropertyOptions?: DoublePropertyOptions | undefined;
+  htmlPropertyOptions?: HtmlPropertyOptions | undefined;
+  booleanPropertyOptions?: BooleanPropertyOptions | undefined;
+  /** Indicates that multiple values are allowed for the property. For example, a document only has one description but can have multiple comments. Cannot be true for properties whose type is a boolean. If set to false, properties that contain more than one value cause the indexing request for that item to be rejected. */
+  isRepeatable?: boolean | undefined;
+  /** The options that determine how the property is displayed in the Cloud Search results page if it's specified to be displayed in the object's display options. */
+  displayOptions?: PropertyDisplayOptions | undefined;
+  datePropertyOptions?: DatePropertyOptions | undefined;
+  integerPropertyOptions?: IntegerPropertyOptions | undefined;
+}
+export type PropertyDefinitionList = Array<PropertyDefinition>;
 /** The definition for an object within a data source. */
 export interface ObjectDefinition {
-  /** The property definitions for the object. The maximum number of elements is 1000. */
-  propertyDefinitions?: PropertyDefinitionList | undefined;
-  /** The name for the object, which then defines its type. Item indexing requests should set the objectType field equal to this value. For example, if *name* is *Document*, then indexing requests for items of type Document should set objectType equal to *Document*. Each object definition must be uniquely named within a schema. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The maximum length is 256 characters. */
-  name?: string | undefined;
   /** The optional object-specific options. */
   options?: ObjectOptions | undefined;
+  /** The name for the object, which then defines its type. Item indexing requests should set the objectType field equal to this value. For example, if *name* is *Document*, then indexing requests for items of type Document should set objectType equal to *Document*. Each object definition must be uniquely named within a schema. The name must start with a letter and can only contain letters (A-Z, a-z) or numbers (0-9). The maximum length is 256 characters. */
+  name?: string | undefined;
+  /** The property definitions for the object. The maximum number of elements is 1000. */
+  propertyDefinitions?: PropertyDefinitionList | undefined;
 }
 export type ObjectDefinitionList = Array<ObjectDefinition>;
 /** The schema definition for a data source. */
 export interface Cloudsearch_Schema {
-  /** The list of top-level objects for the data source. The maximum number of elements is 10. */
-  objectDefinitions?: ObjectDefinitionList | undefined;
   /** IDs of the Long Running Operations (LROs) currently running for this schema. After modifying the schema, wait for operations to complete before indexing additional content. */
   operationIds?: StringList | undefined;
+  /** The list of top-level objects for the data source. The maximum number of elements is 10. */
+  objectDefinitions?: ObjectDefinitionList | undefined;
 }
 export interface GetSearchapplicationStatsRequest {
-  /** Month of date. Must be from 1 to 12. */
-  "startDate.month"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
-  "endDate.month"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "startDate.day"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "endDate.year"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "startDate.year"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "startDate.day"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "endDate.month"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "startDate.month"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "endDate.day"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "endDate.year"?: number | undefined;
 }
 /** Search application stats for a customer for the given date. */
 export interface CustomerSearchApplicationStats {
@@ -960,16 +960,16 @@ export interface GetCustomerSearchApplicationStatsResponse {
   stats?: CustomerSearchApplicationStatsList | undefined;
 }
 export interface GetSessionStatsRequest {
-  /** Month of date. Must be from 1 to 12. */
-  "toDate.month"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "fromDate.day"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
-  "fromDate.month"?: number | undefined;
+  "toDate.month"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "toDate.year"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "fromDate.month"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "fromDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "fromDate.year"?: number | undefined;
 }
@@ -984,10 +984,10 @@ export interface GetCustomerSessionStatsResponse {
   stats?: CustomerSessionStatsList | undefined;
 }
 export interface GetSettingsDatasourcesRequest {
-  /** The name of the datasource resource. Format: datasources/{source_id}. */
-  name: string;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
+  /** The name of the datasource resource. Format: datasources/{source_id}. */
+  name: string;
 }
 export interface GetSettingsSearchapplicationsRequest {
   /** The name of the search application. Format: searchapplications/{application_id}. */
@@ -996,20 +996,20 @@ export interface GetSettingsSearchapplicationsRequest {
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export interface GetStatsIndexDatasourcesRequest {
+  /** Year of date. Must be from 1 to 9999. */
+  "fromDate.year"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "toDate.year"?: number | undefined;
+  /** The resource id of the data source to retrieve statistics for, in the following format: "datasources/{source_id}" */
+  name: string;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "fromDate.day"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "fromDate.month"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "fromDate.day"?: number | undefined;
-  /** The resource id of the data source to retrieve statistics for, in the following format: "datasources/{source_id}" */
-  name: string;
-  /** Year of date. Must be from 1 to 9999. */
-  "toDate.year"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "fromDate.year"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
-  "fromDate.month"?: number | undefined;
 }
 /** Aggregation of items by status code as of the specified date. */
 export interface DataSourceIndexStats {
@@ -1026,18 +1026,18 @@ export interface GetDataSourceIndexStatsResponse {
   stats?: DataSourceIndexStatsList | undefined;
 }
 export interface GetStatsQuerySearchapplicationsRequest {
-  /** Month of date. Must be from 1 to 12. */
-  "toDate.month"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "fromDate.year"?: number | undefined;
-  /** The resource id of the search application query stats, in the following format: searchapplications/{application_id} */
-  name: string;
   /** Year of date. Must be from 1 to 9999. */
   "toDate.year"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "fromDate.day"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "fromDate.year"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "toDate.month"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
   "fromDate.month"?: number | undefined;
+  /** The resource id of the search application query stats, in the following format: searchapplications/{application_id} */
+  name: string;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "fromDate.day"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
 }
@@ -1046,26 +1046,26 @@ export type SearchApplicationQueryStats = CustomerQueryStats;
 export type SearchApplicationQueryStatsList = Array<CustomerQueryStats>;
 /** Response format for getting query stats for a search application between given dates. */
 export interface GetSearchApplicationQueryStatsResponse {
-  /** Total successful query count (status code 200) for the given date range. */
-  totalQueryCount?: string | undefined;
   /** Query stats per date for a search application. */
   stats?: SearchApplicationQueryStatsList | undefined;
+  /** Total successful query count (status code 200) for the given date range. */
+  totalQueryCount?: string | undefined;
 }
 export interface GetStatsSessionSearchapplicationsRequest {
-  /** The resource id of the search application session stats, in the following format: searchapplications/{application_id} */
-  name: string;
-  /** Year of date. Must be from 1 to 9999. */
-  "toDate.year"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
   "toDate.month"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "toDate.day"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "toDate.year"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "fromDate.year"?: number | undefined;
+  /** The resource id of the search application session stats, in the following format: searchapplications/{application_id} */
+  name: string;
   /** Month of date. Must be from 1 to 12. */
   "fromDate.month"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "toDate.day"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "fromDate.day"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "fromDate.year"?: number | undefined;
 }
 export interface SearchApplicationSessionStats {
   /** The count of search sessions on the day */
@@ -1078,56 +1078,56 @@ export interface GetSearchApplicationSessionStatsResponse {
   stats?: SearchApplicationSessionStatsList | undefined;
 }
 export interface GetStatsUserSearchapplicationsRequest {
+  /** Month of date. Must be from 1 to 12. */
+  "toDate.month"?: number | undefined;
+  /** The resource id of the search application session stats, in the following format: searchapplications/{application_id} */
+  name: string;
   /** Year of date. Must be from 1 to 9999. */
   "toDate.year"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
-  "toDate.month"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
   "fromDate.month"?: number | undefined;
-  /** The resource id of the search application session stats, in the following format: searchapplications/{application_id} */
-  name: string;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "toDate.day"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "fromDate.day"?: number | undefined;
   /** Year of date. Must be from 1 to 9999. */
   "fromDate.year"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "fromDate.day"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "toDate.day"?: number | undefined;
 }
 export interface SearchApplicationUserStats {
-  /** The count of unique active users in the past seven days */
-  sevenDaysActiveUsersCount?: string | undefined;
+  /** The date for which session stats were calculated. Stats calculated on the next day close to midnight are returned. */
+  date?: Cloudsearch_Date | undefined;
   /** The count of unique active users in the past one day */
   oneDayActiveUsersCount?: string | undefined;
   /** The count of unique active users in the past thirty days */
   thirtyDaysActiveUsersCount?: string | undefined;
-  /** The date for which session stats were calculated. Stats calculated on the next day close to midnight are returned. */
-  date?: Cloudsearch_Date | undefined;
+  /** The count of unique active users in the past seven days */
+  sevenDaysActiveUsersCount?: string | undefined;
 }
 export type SearchApplicationUserStatsList = Array<SearchApplicationUserStats>;
 export interface GetSearchApplicationUserStatsResponse {
   stats?: SearchApplicationUserStatsList | undefined;
 }
 export interface GetUserStatsRequest {
+  /** Year of date. Must be from 1 to 9999. */
+  "fromDate.year"?: number | undefined;
+  /** Year of date. Must be from 1 to 9999. */
+  "toDate.year"?: number | undefined;
+  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
+  "fromDate.day"?: number | undefined;
+  /** Month of date. Must be from 1 to 12. */
+  "toDate.month"?: number | undefined;
   /** Month of date. Must be from 1 to 12. */
   "fromDate.month"?: number | undefined;
   /** Day of month. Must be from 1 to 31 and valid for the year and month. */
-  "fromDate.day"?: number | undefined;
-  /** Day of month. Must be from 1 to 31 and valid for the year and month. */
   "toDate.day"?: number | undefined;
-  /** Month of date. Must be from 1 to 12. */
-  "toDate.month"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "toDate.year"?: number | undefined;
-  /** Year of date. Must be from 1 to 9999. */
-  "fromDate.year"?: number | undefined;
 }
 export interface CustomerUserStats {
-  /** The count of unique active users in the past seven days */
-  sevenDaysActiveUsersCount?: string | undefined;
   /** The count of unique active users in the past thirty days */
   thirtyDaysActiveUsersCount?: string | undefined;
   /** The count of unique active users in the past one day */
   oneDayActiveUsersCount?: string | undefined;
+  /** The count of unique active users in the past seven days */
+  sevenDaysActiveUsersCount?: string | undefined;
   /** The date for which session stats were calculated. Stats calculated on the next day close to midnight are returned. */
   date?: Cloudsearch_Date | undefined;
 }
@@ -1135,21 +1135,21 @@ export type CustomerUserStatsList = Array<CustomerUserStats>;
 export interface GetCustomerUserStatsResponse {
   stats?: CustomerUserStatsList | undefined;
 }
-export type IndexItemRequestModeEnum = "UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
 export interface IndexItemOptions {
   /** Specifies if the index request should allow Google Workspace principals that do not exist or are deleted. */
   allowUnknownGsuitePrincipals?: boolean | undefined;
 }
+export type IndexItemRequestModeEnum = "UNSPECIFIED" | "SYNCHRONOUS" | "ASYNCHRONOUS";
 export interface IndexItemRequest {
+  indexItemOptions?: IndexItemOptions | undefined;
+  /** Required. The RequestMode for this request. */
+  mode?: IndexItemRequestModeEnum | (string & {}) | undefined;
+  /** Common debug options. */
+  debugOptions?: DebugOptions | undefined;
   /** The name of the item. Format: datasources/{source_id}/items/{item_id} */
   item?: Item | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
-  /** Common debug options. */
-  debugOptions?: DebugOptions | undefined;
-  /** Required. The RequestMode for this request. */
-  mode?: IndexItemRequestModeEnum | (string & {}) | undefined;
-  indexItemOptions?: IndexItemOptions | undefined;
 }
 export interface IndexIndexingDatasourcesItemsRequest extends IndexItemRequest {
   /** The name of the Item. Format: datasources/{source_id}/items/{item_id} This is a required field. The maximum length is 1536 characters. */
@@ -1164,12 +1164,12 @@ export interface InitializeCustomerV1Request {
 export interface ListDebugDatasourcesItemsUnmappedidsRequest {
   /** Maximum number of items to fetch in a request. Defaults to 100. */
   pageSize?: number | undefined;
-  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
-  "debugOptions.enableDebugging"?: boolean | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The name of the item, in the following format: datasources/{source_id}/items/{ID} */
   parent: string;
+  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
+  "debugOptions.enableDebugging"?: boolean | undefined;
 }
 export type UnmappedIdentityResolutionStatusCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -1179,16 +1179,16 @@ export type UnmappedIdentityResolutionStatusCodeEnum =
   | "TOO_MANY_MAPPINGS_FOUND"
   | "INTERNAL_ERROR";
 export interface UnmappedIdentity {
-  /** The resolution status for the external identity. */
-  resolutionStatusCode?: UnmappedIdentityResolutionStatusCodeEnum | undefined;
   /** The resource name for an external user. */
   externalIdentity?: Principal | undefined;
+  /** The resolution status for the external identity. */
+  resolutionStatusCode?: UnmappedIdentityResolutionStatusCodeEnum | undefined;
 }
 export type UnmappedIdentityList = Array<UnmappedIdentity>;
 export interface ListUnmappedIdentitiesResponse {
-  unmappedIdentities?: UnmappedIdentityList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  unmappedIdentities?: UnmappedIdentityList | undefined;
 }
 export type ListDebugIdentitysourcesUnmappedidsResolutionStatusCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -1198,50 +1198,50 @@ export type ListDebugIdentitysourcesUnmappedidsResolutionStatusCodeEnum =
   | "TOO_MANY_MAPPINGS_FOUND"
   | "INTERNAL_ERROR";
 export interface ListDebugIdentitysourcesUnmappedidsRequest {
-  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
-  "debugOptions.enableDebugging"?: boolean | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** The name of the identity source, in the following format: identitysources/{source_id} */
   parent: string;
-  /** Maximum number of items to fetch in a request. Defaults to 100. */
-  pageSize?: number | undefined;
   /** Limit users selection to this status. */
   resolutionStatusCode?:
     | ListDebugIdentitysourcesUnmappedidsResolutionStatusCodeEnum
     | (string & {})
     | undefined;
-}
-export interface ListForunmappedidentityDebugIdentitysourcesItemsRequest {
-  userResourceName?: string | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
-  /** The name of the identity source, in the following format: identitysources/{source_id}} */
-  parent: string;
   /** Maximum number of items to fetch in a request. Defaults to 100. */
   pageSize?: number | undefined;
-  groupResourceName?: string | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
 }
-export interface ListItemNamesForUnmappedIdentityResponse {
-  itemNames?: StringList | undefined;
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
-}
-export interface ListIndexingDatasourcesItemsRequest {
-  /** When set to true, the indexing system only populates the following fields: name, version, queue. metadata.hash, metadata.title, metadata.sourceRepositoryURL, metadata.objectType, metadata.createTime, metadata.updateTime, metadata.contentLanguage, metadata.mimeType, structured_data.hash, content.hash, itemType, itemStatus.code, itemStatus.processingError.code, itemStatus.repositoryError.type, If this value is false, then all the fields are populated in Item. */
-  brief?: boolean | undefined;
-  /** The name of the Data Source to list Items. Format: datasources/{source_id} */
-  name: string;
+export interface ListForunmappedidentityDebugIdentitysourcesItemsRequest {
+  userResourceName?: string | undefined;
+  groupResourceName?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Maximum number of items to fetch in a request. The max value is 1000 when brief is true. The max value is 10 if brief is false. The default value is 10 */
+  /** Maximum number of items to fetch in a request. Defaults to 100. */
   pageSize?: number | undefined;
+  /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
+  "debugOptions.enableDebugging"?: boolean | undefined;
+  /** The name of the identity source, in the following format: identitysources/{source_id}} */
+  parent: string;
+}
+export interface ListItemNamesForUnmappedIdentityResponse {
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
+  itemNames?: StringList | undefined;
+}
+export interface ListIndexingDatasourcesItemsRequest {
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** The name of the Data Source to list Items. Format: datasources/{source_id} */
+  name: string;
+  /** Maximum number of items to fetch in a request. The max value is 1000 when brief is true. The max value is 10 if brief is false. The default value is 10 */
+  pageSize?: number | undefined;
+  /** When set to true, the indexing system only populates the following fields: name, version, queue. metadata.hash, metadata.title, metadata.sourceRepositoryURL, metadata.objectType, metadata.createTime, metadata.updateTime, metadata.contentLanguage, metadata.mimeType, structured_data.hash, content.hash, itemType, itemStatus.code, itemStatus.processingError.code, itemStatus.repositoryError.type, If this value is false, then all the fields are populated in Item. */
+  brief?: boolean | undefined;
 }
 export type ItemList = Array<Item>;
 export interface ListItemsResponse {
@@ -1250,44 +1250,44 @@ export interface ListItemsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsLroRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
 }
 export interface ListQuerySourcesRequest {
+  /** The BCP-47 language code, such as "pt" or "en". It represents the user's preferred Display Language. */
+  "requestOptions.clientDisplayLanguageCode"?: string | undefined;
+  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. For translations. Set this field using the language set in browser or for the page. In the event that the user's language preference is known, set this field to the known user language. When specified, the documents in search results are biased towards the specified language. The Suggest API uses this field as a hint to make better third-party autocomplete predictions. */
+  "requestOptions.languageCode"?: string | undefined;
   /** Optional. Specifies the country/region where the query originated, as a lowercase ISO 3166-1 alpha-2 region code (using 'uk' instead of 'gb' for the United Kingdom). */
   "requestOptions.countryCode"?: string | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "requestOptions.debugOptions.enableDebugging"?: boolean | undefined;
-  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. For translations. Set this field using the language set in browser or for the page. In the event that the user's language preference is known, set this field to the known user language. When specified, the documents in search results are biased towards the specified language. The Suggest API uses this field as a hint to make better third-party autocomplete predictions. */
-  "requestOptions.languageCode"?: string | undefined;
-  /** Current user's time zone id, such as "America/Los_Angeles" or "Australia/Sydney". These IDs are defined by [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/) project, and currently available in the file [timezone.xml](http://unicode.org/repos/cldr/trunk/common/bcp47/timezone.xml). This field is used to correctly interpret date and time queries. If this field is not specified, the default time zone (UTC) is used. */
-  "requestOptions.timeZone"?: string | undefined;
-  /** The ID generated when you create a search application using the [admin console](https://support.google.com/a/answer/9043922). */
-  "requestOptions.searchApplicationId"?: string | undefined;
-  /** Optional. The BCP-47 language code representing the language of the query. */
-  "requestOptions.queryLanguageCode"?: string | undefined;
-  /** The BCP-47 language code, such as "pt" or "en". It represents the user's preferred Display Language. */
-  "requestOptions.clientDisplayLanguageCode"?: string | undefined;
   /** Number of sources to return in the response. */
   pageToken?: string | undefined;
+  /** The ID generated when you create a search application using the [admin console](https://support.google.com/a/answer/9043922). */
+  "requestOptions.searchApplicationId"?: string | undefined;
+  /** Current user's time zone id, such as "America/Los_Angeles" or "Australia/Sydney". These IDs are defined by [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/) project, and currently available in the file [timezone.xml](http://unicode.org/repos/cldr/trunk/common/bcp47/timezone.xml). This field is used to correctly interpret date and time queries. If this field is not specified, the default time zone (UTC) is used. */
+  "requestOptions.timeZone"?: string | undefined;
+  /** Optional. The BCP-47 language code representing the language of the query. */
+  "requestOptions.queryLanguageCode"?: string | undefined;
 }
 export type QueryOperatorTypeEnum =
   | "UNKNOWN"
@@ -1301,28 +1301,28 @@ export type QueryOperatorTypeEnum =
   | "HTML";
 /** The definition of a operator that can be used in a Search/Suggest request. */
 export interface QueryOperator {
-  /** Indicates the operator name that can be used to isolate the property using the less-than operator. */
-  lessThanOperatorName?: string | undefined;
-  /** Indicates the operator name that can be used to isolate the property using the greater-than operator. */
-  greaterThanOperatorName?: string | undefined;
-  /** Can this operator be used to sort results. */
-  isSortable?: boolean | undefined;
-  /** The name of the object corresponding to the operator. This field is only filled for schema-specific operators, and is unset for common operators. */
-  objectType?: string | undefined;
   /** The type of the operator. */
   type?: QueryOperatorTypeEnum | undefined;
-  /** Indicates if multiple values can be set for this property. */
-  isRepeatable?: boolean | undefined;
-  /** Potential list of values for the opeatror field. This field is only filled when we can safely enumerate all the possible values of this operator. */
-  enumValues?: StringList | undefined;
-  /** Can this operator be used to get facets. */
-  isFacetable?: boolean | undefined;
   /** Can get suggestions for this field. */
   isSuggestable?: boolean | undefined;
-  /** Display name of the operator */
-  displayName?: string | undefined;
+  /** Indicates if multiple values can be set for this property. */
+  isRepeatable?: boolean | undefined;
+  /** The name of the object corresponding to the operator. This field is only filled for schema-specific operators, and is unset for common operators. */
+  objectType?: string | undefined;
   /** The name of the operator. */
   operatorName?: string | undefined;
+  /** Potential list of values for the opeatror field. This field is only filled when we can safely enumerate all the possible values of this operator. */
+  enumValues?: StringList | undefined;
+  /** Indicates the operator name that can be used to isolate the property using the greater-than operator. */
+  greaterThanOperatorName?: string | undefined;
+  /** Display name of the operator */
+  displayName?: string | undefined;
+  /** Indicates the operator name that can be used to isolate the property using the less-than operator. */
+  lessThanOperatorName?: string | undefined;
+  /** Can this operator be used to get facets. */
+  isFacetable?: boolean | undefined;
+  /** Can this operator be used to sort results. */
+  isSortable?: boolean | undefined;
   /** Will the property associated with this facet be returned as part of search results. */
   isReturnable?: boolean | undefined;
 }
@@ -1333,38 +1333,38 @@ export interface QuerySource {
   displayName?: string | undefined;
   /** A short name or alias for the source. This value can be used with the 'source' operator. */
   shortName?: string | undefined;
-  /** List of all operators applicable for this source. */
-  operators?: QueryOperatorList | undefined;
   /** The name of the source */
   source?: Source | undefined;
+  /** List of all operators applicable for this source. */
+  operators?: QueryOperatorList | undefined;
 }
 export type QuerySourceList = Array<QuerySource>;
 /** List sources response. */
 export interface ListQuerySourcesResponse {
-  nextPageToken?: string | undefined;
   sources?: QuerySourceList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListSettingsDatasourcesRequest {
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
-  /** Starting index of the results. */
-  pageToken?: string | undefined;
   /** Maximum number of datasources to fetch in a request. The max value is 1000. The default value is 1000. */
   pageSize?: number | undefined;
+  /** Starting index of the results. */
+  pageToken?: string | undefined;
 }
 export type DataSourceList = Array<DataSource>;
 export interface ListDataSourceResponse {
-  sources?: DataSourceList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  sources?: DataSourceList | undefined;
 }
 export interface ListSettingsSearchapplicationsRequest {
   /** The next_page_token value returned from a previous List request, if any. The default value is 10 */
   pageToken?: string | undefined;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** If you are asked by Google to help with debugging, set this field. Otherwise, ignore this field. */
   "debugOptions.enableDebugging"?: boolean | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type SearchApplicationList = Array<SearchApplication>;
 export interface ListSearchApplicationsResponse {
@@ -1396,16 +1396,16 @@ export type PollItemsRequestStatusCodesItemEnumList = Array<
   PollItemsRequestStatusCodesItemEnum | (string & {})
 >;
 export interface PollItemsRequest {
-  /** Maximum number of items to return. The maximum value is 100 and the default value is 20. */
-  limit?: number | undefined;
-  /** Queue name to fetch items from. If unspecified, PollItems will fetch from 'default' queue. The maximum length is 100 characters. */
-  queue?: string | undefined;
-  /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
-  connectorName?: string | undefined;
   /** Common debug options. */
   debugOptions?: DebugOptions | undefined;
   /** Limit the items polled to the ones with these statuses. */
   statusCodes?: PollItemsRequestStatusCodesItemEnumList | undefined;
+  /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
+  connectorName?: string | undefined;
+  /** Maximum number of items to return. The maximum value is 100 and the default value is 20. */
+  limit?: number | undefined;
+  /** Queue name to fetch items from. If unspecified, PollItems will fetch from 'default' queue. The maximum length is 100 characters. */
+  queue?: string | undefined;
 }
 export interface PollIndexingDatasourcesItemsRequest extends PollItemsRequest {
   /** The name of the Data Source to poll items. Format: datasources/{source_id} */
@@ -1423,32 +1423,49 @@ export type PushItemTypeEnum =
   | "REQUEUE";
 /** Represents an item to be pushed to the indexing queue. */
 export interface PushItem {
-  /** Content hash of the item according to the repository. If specified, this is used to determine how to modify this item's status. Setting this field and the type field results in argument error. The maximum length is 2048 characters. */
-  contentHash?: string | undefined;
-  /** Populate this field to store Connector or repository error details. This information is displayed in the Admin Console. This field may only be populated when the Type is REPOSITORY_ERROR. */
-  repositoryError?: RepositoryError | undefined;
   /** The type of the push operation that defines the push behavior. */
   type?: PushItemTypeEnum | (string & {}) | undefined;
   /** The metadata hash of the item according to the repository. If specified, this is used to determine how to modify this item's status. Setting this field and the type field results in argument error. The maximum length is 2048 characters. */
   metadataHash?: string | undefined;
-  /** Queue to which this item belongs. The `default` queue is chosen if this field is not specified. The maximum length is 512 characters. */
-  queue?: string | undefined;
-  /** Structured data hash of the item according to the repository. If specified, this is used to determine how to modify this item's status. Setting this field and the type field results in argument error. The maximum length is 2048 characters. */
-  structuredDataHash?: string | undefined;
+  /** Content hash of the item according to the repository. If specified, this is used to determine how to modify this item's status. Setting this field and the type field results in argument error. The maximum length is 2048 characters. */
+  contentHash?: string | undefined;
+  /** Populate this field to store Connector or repository error details. This information is displayed in the Admin Console. This field may only be populated when the Type is REPOSITORY_ERROR. */
+  repositoryError?: RepositoryError | undefined;
   /** Provides additional document state information for the connector, such as an alternate repository ID and other metadata. The maximum length is 8192 bytes. */
   payload?: string | undefined;
+  /** Structured data hash of the item according to the repository. If specified, this is used to determine how to modify this item's status. Setting this field and the type field results in argument error. The maximum length is 2048 characters. */
+  structuredDataHash?: string | undefined;
+  /** Queue to which this item belongs. The `default` queue is chosen if this field is not specified. The maximum length is 512 characters. */
+  queue?: string | undefined;
 }
 export interface PushItemRequest {
-  /** Common debug options. */
-  debugOptions?: DebugOptions | undefined;
   /** Item to push onto the queue. */
   item?: PushItem | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
+  /** Common debug options. */
+  debugOptions?: DebugOptions | undefined;
 }
 export interface PushIndexingDatasourcesItemsRequest extends PushItemRequest {
   /** The name of the item to push into the indexing queue. Format: datasources/{source_id}/items/{ID} This is a required field. The maximum length is 1536 characters. */
   name: string;
+}
+/** Shared request options for all RPC methods. */
+export interface RequestOptions {
+  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. For translations. Set this field using the language set in browser or for the page. In the event that the user's language preference is known, set this field to the known user language. When specified, the documents in search results are biased towards the specified language. The Suggest API uses this field as a hint to make better third-party autocomplete predictions. */
+  languageCode?: string | undefined;
+  /** The BCP-47 language code, such as "pt" or "en". It represents the user's preferred Display Language. */
+  clientDisplayLanguageCode?: string | undefined;
+  /** Optional. Specifies the country/region where the query originated, as a lowercase ISO 3166-1 alpha-2 region code (using 'uk' instead of 'gb' for the United Kingdom). */
+  countryCode?: string | undefined;
+  /** Optional. The BCP-47 language code representing the language of the query. */
+  queryLanguageCode?: string | undefined;
+  /** Current user's time zone id, such as "America/Los_Angeles" or "Australia/Sydney". These IDs are defined by [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/) project, and currently available in the file [timezone.xml](http://unicode.org/repos/cldr/trunk/common/bcp47/timezone.xml). This field is used to correctly interpret date and time queries. If this field is not specified, the default time zone (UTC) is used. */
+  timeZone?: string | undefined;
+  /** The ID generated when you create a search application using the [admin console](https://support.google.com/a/answer/9043922). */
+  searchApplicationId?: string | undefined;
+  /** Debug options of the request */
+  debugOptions?: DebugOptions | undefined;
 }
 /** Details about a user's query activity. */
 export interface QueryActivity {
@@ -1460,29 +1477,12 @@ export interface UserActivity {
   /** Contains data which needs to be logged/removed. */
   queryActivity?: QueryActivity | undefined;
 }
-/** Shared request options for all RPC methods. */
-export interface RequestOptions {
-  /** Optional. The BCP-47 language code representing the language of the query. */
-  queryLanguageCode?: string | undefined;
-  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. For translations. Set this field using the language set in browser or for the page. In the event that the user's language preference is known, set this field to the known user language. When specified, the documents in search results are biased towards the specified language. The Suggest API uses this field as a hint to make better third-party autocomplete predictions. */
-  languageCode?: string | undefined;
-  /** Debug options of the request */
-  debugOptions?: DebugOptions | undefined;
-  /** Optional. Specifies the country/region where the query originated, as a lowercase ISO 3166-1 alpha-2 region code (using 'uk' instead of 'gb' for the United Kingdom). */
-  countryCode?: string | undefined;
-  /** The ID generated when you create a search application using the [admin console](https://support.google.com/a/answer/9043922). */
-  searchApplicationId?: string | undefined;
-  /** Current user's time zone id, such as "America/Los_Angeles" or "Australia/Sydney". These IDs are defined by [Unicode Common Locale Data Repository (CLDR)](http://cldr.unicode.org/) project, and currently available in the file [timezone.xml](http://unicode.org/repos/cldr/trunk/common/bcp47/timezone.xml). This field is used to correctly interpret date and time queries. If this field is not specified, the default time zone (UTC) is used. */
-  timeZone?: string | undefined;
-  /** The BCP-47 language code, such as "pt" or "en". It represents the user's preferred Display Language. */
-  clientDisplayLanguageCode?: string | undefined;
-}
 /** Remove Logged Activity Request. */
 export interface RemoveActivityRequest {
-  /** User Activity containing the data to be deleted. */
-  userActivity?: UserActivity | undefined;
   /** Request options, such as the search application and clientId. */
   requestOptions?: RequestOptions | undefined;
+  /** User Activity containing the data to be deleted. */
+  userActivity?: UserActivity | undefined;
 }
 export interface RemoveActivityQueryRequest extends RemoveActivityRequest {}
 /** Remove Logged Activity Response. will return an empty response for now. Will be revisited in later phases. */
@@ -1508,9 +1508,9 @@ export interface SearchByViewUrlDebugDatasourcesItemsRequest extends SearchItems
   name: string;
 }
 export interface SearchItemsByViewUrlResponse {
-  items?: ItemList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  items?: ItemList | undefined;
 }
 /** Options to interpret user query. */
 export interface QueryInterpretationOptions {
@@ -1523,6 +1523,13 @@ export interface QueryInterpretationOptions {
 }
 /** The search API request. NEXT ID: 26 */
 export interface SearchRequest {
+  facetOptions?: FacetOptionsList | undefined;
+  /** Request options, such as the search application and user timezone. */
+  requestOptions?: RequestOptions | undefined;
+  /** The raw query string. See supported search operators in the [Narrow your search with operators](https://support.google.com/cloudsearch/answer/6172299) */
+  query?: string | undefined;
+  /** The options for sorting the search results */
+  sortOptions?: SortOptions | undefined;
   /** Starting index of the results. */
   start?: number | undefined;
   /** The sources to use for querying. If not specified, all data sources from the current search application are used. */
@@ -1533,20 +1540,187 @@ export interface SearchRequest {
   pageSize?: number | undefined;
   /** Context attributes for the request which will be used to adjust ranking of search results. The maximum number of elements is 10. */
   contextAttributes?: ContextAttributeList | undefined;
-  /** The raw query string. See supported search operators in the [Narrow your search with operators](https://support.google.com/cloudsearch/answer/6172299) */
-  query?: string | undefined;
-  facetOptions?: FacetOptionsList | undefined;
-  /** The options for sorting the search results */
-  sortOptions?: SortOptions | undefined;
-  /** Request options, such as the search application and user timezone. */
-  requestOptions?: RequestOptions | undefined;
 }
 export interface SearchQueryRequest extends SearchRequest {}
+/** Error message per source response. */
+export interface ErrorMessage {
+  errorMessage?: string | undefined;
+  source?: Source | undefined;
+}
+export type ErrorMessageList = Array<ErrorMessage>;
+/** Error information about the response. */
+export interface ErrorInfo {
+  errorMessages?: ErrorMessageList | undefined;
+}
 /** Debugging information about the response. */
 export interface ResponseDebugInfo {
   /** General debug info formatted for display. */
   formattedDebugInfo?: string | undefined;
 }
+/** A bucket in a facet is the basic unit of operation. A bucket can comprise either a single value OR a contiguous range of values, depending on the type of the field bucketed. FacetBucket is currently used only for returning the response object. */
+export interface FacetBucket {
+  /** Percent of results that match the bucket value. The returned value is between (0-100], and is rounded down to an integer if fractional. If the value is not explicitly returned, it represents a percentage value that rounds to 0. Percentages are returned for all searches, but are an estimate. Because percentages are always returned, you should render percentages instead of counts. */
+  percentage?: number | undefined;
+  /** Filter to be passed in the search request if the corresponding bucket is selected. */
+  filter?: Filter | undefined;
+  value?: Value | undefined;
+  /** Number of results that match the bucket value. Counts are only returned for searches when count accuracy is ensured. Cloud Search does not guarantee facet counts for any query and facet counts might be present only intermittently, even for identical queries. Do not build dependencies on facet count existence; instead use facet ount percentages which are always returned. */
+  count?: number | undefined;
+}
+export type FacetBucketList = Array<FacetBucket>;
+/** Source specific facet response */
+export interface FacetResult {
+  /** The name of the operator chosen for faceting. @see cloudsearch.SchemaPropertyOptions */
+  operatorName?: string | undefined;
+  /** FacetBuckets for values in response containing at least a single result with the corresponding filter. */
+  buckets?: FacetBucketList | undefined;
+  /** Source name for which facet results are returned. Will not be empty. */
+  sourceName?: string | undefined;
+  /** Object type for which facet results are returned. Can be empty. */
+  objectType?: string | undefined;
+}
+export type FacetResultList = Array<FacetResult>;
+/** Per source result count information. */
+export interface SourceResultCount {
+  /** The exact result count for this source. */
+  resultCountExact?: string | undefined;
+  /** The source the result count information is associated with. */
+  source?: Source | undefined;
+  /** The estimated result count for this source. */
+  resultCountEstimate?: string | undefined;
+  /** Whether there are more search results for this source. */
+  hasMoreResults?: boolean | undefined;
+}
+export type SourceResultCountList = Array<SourceResultCount>;
+/** Result count information */
+export interface ResultCounts {
+  /** Result count information for each source with results. */
+  sourceResultCounts?: SourceResultCountList | undefined;
+}
+/** Debugging information about the result. */
+export type ResultDebugInfo = ResponseDebugInfo;
+/** Matched range of a snippet [start, end). */
+export interface MatchRange {
+  /** Starting position of the match in the snippet. */
+  start?: number | undefined;
+  /** End of the match in the snippet. */
+  end?: number | undefined;
+}
+export type MatchRangeList = Array<MatchRange>;
+/** Snippet of the search result, which summarizes the content of the resulting page. */
+export interface Snippet {
+  /** The snippet of the document. May contain escaped HTML character that should be unescaped prior to rendering. */
+  snippet?: string | undefined;
+  /** The matched ranges in the snippet. */
+  matchRanges?: MatchRangeList | undefined;
+}
+/** Display Fields for Search Results */
+export interface ResultDisplayField {
+  /** The display label for the property. */
+  label?: string | undefined;
+  /** The name value pair for the property. */
+  property?: NamedProperty | undefined;
+  /** The operator name of the property. */
+  operatorName?: string | undefined;
+}
+export type ResultDisplayFieldList = Array<ResultDisplayField>;
+/** The collection of fields that make up a displayed line */
+export interface ResultDisplayLine {
+  fields?: ResultDisplayFieldList | undefined;
+}
+export type ResultDisplayLineList = Array<ResultDisplayLine>;
+export interface ResultDisplayMetadata {
+  /** The display label for the object. */
+  objectTypeLabel?: string | undefined;
+  /** The metalines content to be displayed with the result. */
+  metalines?: ResultDisplayLineList | undefined;
+}
+/** A person's name. */
+export interface Name {
+  /** The read-only display name formatted according to the locale specified by the viewer's account or the `Accept-Language` HTTP header. */
+  displayName?: string | undefined;
+}
+export type NameList = Array<Name>;
+/** A person's email address. */
+export interface EmailAddress {
+  /** The type of the email account. Acceptable values are: "custom", "home", "other", "work". */
+  type?: string | undefined;
+  /** The URL to send email. */
+  emailUrl?: string | undefined;
+  /** If the value of type is custom, this property contains the custom type string. */
+  customType?: string | undefined;
+  /** The email address. */
+  emailAddress?: string | undefined;
+  /** Indicates if this is the user's primary email. Only one entry can be marked as primary. */
+  primary?: boolean | undefined;
+}
+export type EmailAddressList = Array<EmailAddress>;
+/** A person's photo. */
+export interface Photo {
+  /** The URL of the photo. */
+  url?: string | undefined;
+}
+export type PhotoList = Array<Photo>;
+export type PhoneNumberTypeEnum = "OTHER" | "MOBILE" | "OFFICE";
+/** A person's Phone Number */
+export interface PhoneNumber {
+  /** The phone number of the person. */
+  phoneNumber?: string | undefined;
+  type?: PhoneNumberTypeEnum | undefined;
+}
+export type PhoneNumberList = Array<PhoneNumber>;
+/** Object to represent a person. */
+export interface Person {
+  /** The person's name */
+  personNames?: NameList | undefined;
+  /** The resource name of the person to provide information about. See [`People.get`](https://developers.google.com/people/api/rest/v1/people/get) from the Google People API. */
+  name?: string | undefined;
+  /** The person's email addresses */
+  emailAddresses?: EmailAddressList | undefined;
+  /** A person's read-only photo. A picture shown next to the person's name to help others recognize the person in search results. */
+  photos?: PhotoList | undefined;
+  /** Obfuscated ID of a person. */
+  obfuscatedId?: string | undefined;
+  /** The person's phone numbers */
+  phoneNumbers?: PhoneNumberList | undefined;
+}
+/** Metadata of a matched search result. */
+export interface Metadata {
+  /** Options that specify how to display a structured data search result. */
+  displayOptions?: ResultDisplayMetadata | undefined;
+  /** The thumbnail URL of the result. */
+  thumbnailUrl?: string | undefined;
+  /** Indexed fields in structured data, returned as a generic named property. */
+  fields?: NamedPropertyList | undefined;
+  /** Object type of the search result. */
+  objectType?: string | undefined;
+  /** Owner (usually creator) of the document or object of the search result. */
+  owner?: Person | undefined;
+  /** Mime type of the search result. */
+  mimeType?: string | undefined;
+  /** The named source for the result, such as Gmail. */
+  source?: Source | undefined;
+  /** The last modified date for the object in the search result. If not set in the item, the value returned here is empty. When `updateTime` is used for calculating freshness and is not set, this value defaults to 2 years from the current time. */
+  updateTime?: string | undefined;
+  /** The creation time for this document or object in the search result. */
+  createTime?: string | undefined;
+}
+/** Results containing indexed information for a document. Next ID: 17 */
+export interface SearchResult {
+  /** Title of the search result. */
+  title?: string | undefined;
+  /** If source is clustered, provide list of clustered results. There will only be one level of clustered results. If current source is not enabled for clustering, this field will be empty. */
+  clusteredResults?: SearchResultList | undefined;
+  /** Debugging information about this search result. */
+  debugInfo?: ResponseDebugInfo | undefined;
+  /** The concatenation of all snippets (summaries) available for this result. */
+  snippet?: Snippet | undefined;
+  /** The URL of the search result. The URL contains a Google redirect to the actual item. This URL is signed and shouldn't be changed. */
+  url?: string | undefined;
+  /** Metadata of the search result. */
+  metadata?: Metadata | undefined;
+}
+export type SearchResultList = Array<SearchResult>;
 export type SpellResultSuggestionTypeEnum =
   | "SUGGESTION_TYPE_UNSPECIFIED"
   | "NON_EMPTY_RESULTS_SPELL_SUGGESTION"
@@ -1565,54 +1739,21 @@ export interface SpellResult {
   suggestedQueryHtml?: SafeHtmlProto | undefined;
 }
 export type SpellResultList = Array<SpellResult>;
-/** A person's email address. */
-export interface EmailAddress {
-  /** The email address. */
-  emailAddress?: string | undefined;
-  /** Indicates if this is the user's primary email. Only one entry can be marked as primary. */
-  primary?: boolean | undefined;
-  /** If the value of type is custom, this property contains the custom type string. */
-  customType?: string | undefined;
-  /** The type of the email account. Acceptable values are: "custom", "home", "other", "work". */
-  type?: string | undefined;
-  /** The URL to send email. */
-  emailUrl?: string | undefined;
-}
-export type EmailAddressList = Array<EmailAddress>;
-/** A person's photo. */
-export interface Photo {
-  /** The URL of the photo. */
-  url?: string | undefined;
-}
-export type PhotoList = Array<Photo>;
-export type PhoneNumberTypeEnum = "OTHER" | "MOBILE" | "OFFICE";
-/** A person's Phone Number */
-export interface PhoneNumber {
-  type?: PhoneNumberTypeEnum | undefined;
-  /** The phone number of the person. */
-  phoneNumber?: string | undefined;
-}
-export type PhoneNumberList = Array<PhoneNumber>;
-/** A person's name. */
-export interface Name {
-  /** The read-only display name formatted according to the locale specified by the viewer's account or the `Accept-Language` HTTP header. */
-  displayName?: string | undefined;
-}
-export type NameList = Array<Name>;
-/** Object to represent a person. */
-export interface Person {
-  /** The person's email addresses */
-  emailAddresses?: EmailAddressList | undefined;
-  /** A person's read-only photo. A picture shown next to the person's name to help others recognize the person in search results. */
-  photos?: PhotoList | undefined;
-  /** The resource name of the person to provide information about. See [`People.get`](https://developers.google.com/people/api/rest/v1/people/get) from the Google People API. */
-  name?: string | undefined;
-  /** The person's phone numbers */
-  phoneNumbers?: PhoneNumberList | undefined;
-  /** The person's name */
-  personNames?: NameList | undefined;
-  /** Obfuscated ID of a person. */
-  obfuscatedId?: string | undefined;
+export type QueryInterpretationInterpretationTypeEnum = "NONE" | "BLEND" | "REPLACE";
+export type QueryInterpretationReasonEnum =
+  | "UNSPECIFIED"
+  | "QUERY_HAS_NATURAL_LANGUAGE_INTENT"
+  | "NOT_ENOUGH_RESULTS_FOUND_FOR_USER_QUERY";
+export interface QueryInterpretation {
+  /** The actual number of results returned by the interpreted query. */
+  interpretedQueryActualResultCount?: number | undefined;
+  interpretationType?: QueryInterpretationInterpretationTypeEnum | undefined;
+  /** The interpretation of the query used in search. For example, queries with natural language intent like "email from john" will be interpreted as "from:john source:mail". This field will not be filled when the reason is NOT_ENOUGH_RESULTS_FOUND_FOR_USER_QUERY. */
+  interpretedQuery?: string | undefined;
+  /** The reason for interpretation of the query. This field will not be UNSPECIFIED if the interpretation type is not NONE. */
+  reason?: QueryInterpretationReasonEnum | undefined;
+  /** The estimated number of results returned by the interpreted query. */
+  interpretedQueryEstimatedResultCount?: string | undefined;
 }
 /** Structured results that are returned as part of search request. */
 export interface StructuredResult {
@@ -1620,187 +1761,41 @@ export interface StructuredResult {
   person?: Person | undefined;
 }
 export type StructuredResultList = Array<StructuredResult>;
-/** A bucket in a facet is the basic unit of operation. A bucket can comprise either a single value OR a contiguous range of values, depending on the type of the field bucketed. FacetBucket is currently used only for returning the response object. */
-export interface FacetBucket {
-  /** Percent of results that match the bucket value. The returned value is between (0-100], and is rounded down to an integer if fractional. If the value is not explicitly returned, it represents a percentage value that rounds to 0. Percentages are returned for all searches, but are an estimate. Because percentages are always returned, you should render percentages instead of counts. */
-  percentage?: number | undefined;
-  value?: Value | undefined;
-  /** Filter to be passed in the search request if the corresponding bucket is selected. */
-  filter?: Filter | undefined;
-  /** Number of results that match the bucket value. Counts are only returned for searches when count accuracy is ensured. Cloud Search does not guarantee facet counts for any query and facet counts might be present only intermittently, even for identical queries. Do not build dependencies on facet count existence; instead use facet ount percentages which are always returned. */
-  count?: number | undefined;
-}
-export type FacetBucketList = Array<FacetBucket>;
-/** Source specific facet response */
-export interface FacetResult {
-  /** Source name for which facet results are returned. Will not be empty. */
-  sourceName?: string | undefined;
-  /** The name of the operator chosen for faceting. @see cloudsearch.SchemaPropertyOptions */
-  operatorName?: string | undefined;
-  /** FacetBuckets for values in response containing at least a single result with the corresponding filter. */
-  buckets?: FacetBucketList | undefined;
-  /** Object type for which facet results are returned. Can be empty. */
-  objectType?: string | undefined;
-}
-export type FacetResultList = Array<FacetResult>;
-/** Per source result count information. */
-export interface SourceResultCount {
-  /** Whether there are more search results for this source. */
-  hasMoreResults?: boolean | undefined;
-  /** The exact result count for this source. */
-  resultCountExact?: string | undefined;
-  /** The estimated result count for this source. */
-  resultCountEstimate?: string | undefined;
-  /** The source the result count information is associated with. */
-  source?: Source | undefined;
-}
-export type SourceResultCountList = Array<SourceResultCount>;
-/** Result count information */
-export interface ResultCounts {
-  /** Result count information for each source with results. */
-  sourceResultCounts?: SourceResultCountList | undefined;
-}
-/** Error message per source response. */
-export interface ErrorMessage {
-  source?: Source | undefined;
-  errorMessage?: string | undefined;
-}
-export type ErrorMessageList = Array<ErrorMessage>;
-/** Error information about the response. */
-export interface ErrorInfo {
-  errorMessages?: ErrorMessageList | undefined;
-}
-export type QueryInterpretationInterpretationTypeEnum = "NONE" | "BLEND" | "REPLACE";
-export type QueryInterpretationReasonEnum =
-  | "UNSPECIFIED"
-  | "QUERY_HAS_NATURAL_LANGUAGE_INTENT"
-  | "NOT_ENOUGH_RESULTS_FOUND_FOR_USER_QUERY";
-export interface QueryInterpretation {
-  interpretationType?: QueryInterpretationInterpretationTypeEnum | undefined;
-  /** The estimated number of results returned by the interpreted query. */
-  interpretedQueryEstimatedResultCount?: string | undefined;
-  /** The interpretation of the query used in search. For example, queries with natural language intent like "email from john" will be interpreted as "from:john source:mail". This field will not be filled when the reason is NOT_ENOUGH_RESULTS_FOUND_FOR_USER_QUERY. */
-  interpretedQuery?: string | undefined;
-  /** The reason for interpretation of the query. This field will not be UNSPECIFIED if the interpretation type is not NONE. */
-  reason?: QueryInterpretationReasonEnum | undefined;
-  /** The actual number of results returned by the interpreted query. */
-  interpretedQueryActualResultCount?: number | undefined;
-}
-/** Display Fields for Search Results */
-export interface ResultDisplayField {
-  /** The display label for the property. */
-  label?: string | undefined;
-  /** The operator name of the property. */
-  operatorName?: string | undefined;
-  /** The name value pair for the property. */
-  property?: NamedProperty | undefined;
-}
-export type ResultDisplayFieldList = Array<ResultDisplayField>;
-/** The collection of fields that make up a displayed line */
-export interface ResultDisplayLine {
-  fields?: ResultDisplayFieldList | undefined;
-}
-export type ResultDisplayLineList = Array<ResultDisplayLine>;
-export interface ResultDisplayMetadata {
-  /** The display label for the object. */
-  objectTypeLabel?: string | undefined;
-  /** The metalines content to be displayed with the result. */
-  metalines?: ResultDisplayLineList | undefined;
-}
-/** Metadata of a matched search result. */
-export interface Metadata {
-  /** The last modified date for the object in the search result. If not set in the item, the value returned here is empty. When `updateTime` is used for calculating freshness and is not set, this value defaults to 2 years from the current time. */
-  updateTime?: string | undefined;
-  /** The named source for the result, such as Gmail. */
-  source?: Source | undefined;
-  /** The thumbnail URL of the result. */
-  thumbnailUrl?: string | undefined;
-  /** Options that specify how to display a structured data search result. */
-  displayOptions?: ResultDisplayMetadata | undefined;
-  /** Owner (usually creator) of the document or object of the search result. */
-  owner?: Person | undefined;
-  /** Mime type of the search result. */
-  mimeType?: string | undefined;
-  /** The creation time for this document or object in the search result. */
-  createTime?: string | undefined;
-  /** Object type of the search result. */
-  objectType?: string | undefined;
-  /** Indexed fields in structured data, returned as a generic named property. */
-  fields?: NamedPropertyList | undefined;
-}
-/** Matched range of a snippet [start, end). */
-export interface MatchRange {
-  /** Starting position of the match in the snippet. */
-  start?: number | undefined;
-  /** End of the match in the snippet. */
-  end?: number | undefined;
-}
-export type MatchRangeList = Array<MatchRange>;
-/** Snippet of the search result, which summarizes the content of the resulting page. */
-export interface Snippet {
-  /** The snippet of the document. May contain escaped HTML character that should be unescaped prior to rendering. */
-  snippet?: string | undefined;
-  /** The matched ranges in the snippet. */
-  matchRanges?: MatchRangeList | undefined;
-}
-/** Debugging information about the result. */
-export type ResultDebugInfo = ResponseDebugInfo;
-/** Results containing indexed information for a document. Next ID: 17 */
-export interface SearchResult {
-  /** The URL of the search result. The URL contains a Google redirect to the actual item. This URL is signed and shouldn't be changed. */
-  url?: string | undefined;
-  /** If source is clustered, provide list of clustered results. There will only be one level of clustered results. If current source is not enabled for clustering, this field will be empty. */
-  clusteredResults?: SearchResultList | undefined;
-  /** Metadata of the search result. */
-  metadata?: Metadata | undefined;
-  /** Title of the search result. */
-  title?: string | undefined;
-  /** The concatenation of all snippets (summaries) available for this result. */
-  snippet?: Snippet | undefined;
-  /** Debugging information about this search result. */
-  debugInfo?: ResponseDebugInfo | undefined;
-}
-export type SearchResultList = Array<SearchResult>;
 /** The search API response. NEXT ID: 21 */
 export interface SearchResponse {
   /** The exact result count for this query. */
   resultCountExact?: string | undefined;
+  /** Error information about the response. */
+  errorInfo?: ErrorInfo | undefined;
   /** Debugging information about the response. */
   debugInfo?: ResponseDebugInfo | undefined;
-  /** Suggested spelling for the query. */
-  spellResults?: SpellResultList | undefined;
-  /** Structured results for the user query. These results are not counted against the page_size. */
-  structuredResults?: StructuredResultList | undefined;
   /** Repeated facet results. */
   facetResults?: FacetResultList | undefined;
   /** Expanded result count information. */
   resultCounts?: ResultCounts | undefined;
-  /** The estimated result count for this query. */
-  resultCountEstimate?: string | undefined;
-  /** Error information about the response. */
-  errorInfo?: ErrorInfo | undefined;
-  /** Whether there are more search results matching the query. */
-  hasMoreResults?: boolean | undefined;
-  /** Query interpretation result for user query. Empty if query interpretation is disabled. */
-  queryInterpretation?: QueryInterpretation | undefined;
   /** Results from a search query. */
   results?: SearchResultList | undefined;
+  /** Whether there are more search results matching the query. */
+  hasMoreResults?: boolean | undefined;
+  /** Suggested spelling for the query. */
+  spellResults?: SpellResultList | undefined;
+  /** Query interpretation result for user query. Empty if query interpretation is disabled. */
+  queryInterpretation?: QueryInterpretation | undefined;
+  /** The estimated result count for this query. */
+  resultCountEstimate?: string | undefined;
+  /** Structured results for the user query. These results are not counted against the page_size. */
+  structuredResults?: StructuredResultList | undefined;
 }
 /** Request of suggest API. */
 export interface SuggestRequest {
-  /** Request options, such as the search application and user timezone. */
-  requestOptions?: RequestOptions | undefined;
-  /** Partial query for which autocomplete suggestions will be shown. For example, if the query is "sea", then the server might return "season", "search", "seagull" and so on. */
-  query?: string | undefined;
   /** The sources to use for suggestions. If not specified, the data sources are taken from the current search application. NOTE: Suggestions are only supported for the following sources: * Third-party data sources * PredefinedSource.PERSON * PredefinedSource.GOOGLE_DRIVE */
   dataSourceRestrictions?: DataSourceRestrictionList | undefined;
+  /** Partial query for which autocomplete suggestions will be shown. For example, if the query is "sea", then the server might return "season", "search", "seagull" and so on. */
+  query?: string | undefined;
+  /** Request options, such as the search application and user timezone. */
+  requestOptions?: RequestOptions | undefined;
 }
 export interface SuggestQueryRequest extends SuggestRequest {}
-/** This field contains information about the person being suggested. */
-export interface PeopleSuggestion {
-  /** Suggested person. All fields of the person object might not be populated. */
-  person?: Person | undefined;
-}
 export type QuerySuggestionSourceCorpusEnum =
   | "SOURCE_CORPUS_UNSPECIFIED"
   | "GMAIL"
@@ -1813,16 +1808,21 @@ export interface QuerySuggestion {
   /** Source corpus of the suggestion. */
   sourceCorpus?: QuerySuggestionSourceCorpusEnum | undefined;
 }
+/** This field contains information about the person being suggested. */
+export interface PeopleSuggestion {
+  /** Suggested person. All fields of the person object might not be populated. */
+  person?: Person | undefined;
+}
 /** One suggestion result. */
 export interface SuggestResult {
-  /** This is present when the suggestion indicates a person. It contains more information about the person - like their email ID, name etc. */
-  peopleSuggestion?: PeopleSuggestion | undefined;
+  /** The source of the suggestion. */
+  source?: Source | undefined;
   /** This field will be present if the suggested query is a word/phrase completion. */
   querySuggestion?: QuerySuggestion | undefined;
   /** The suggested query that will be used for search, when the user clicks on the suggestion */
   suggestedQuery?: string | undefined;
-  /** The source of the suggestion. */
-  source?: Source | undefined;
+  /** This is present when the suggestion indicates a person. It contains more information about the person - like their email ID, name etc. */
+  peopleSuggestion?: PeopleSuggestion | undefined;
 }
 export type SuggestResultList = Array<SuggestResult>;
 /** Response of the suggest API. */
@@ -1831,10 +1831,10 @@ export interface SuggestResponse {
   suggestResults?: SuggestResultList | undefined;
 }
 export interface UnreserveItemsRequest {
-  /** Common debug options. */
-  debugOptions?: DebugOptions | undefined;
   /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
   connectorName?: string | undefined;
+  /** Common debug options. */
+  debugOptions?: DebugOptions | undefined;
   /** The name of a queue to unreserve items from. */
   queue?: string | undefined;
 }
@@ -1847,40 +1847,40 @@ export interface UpdateCustomerSettingsRequest extends CustomerSettings {
   updateMask?: string | undefined;
 }
 export interface UpdateSchemaRequest {
-  /** Common debug options. */
-  debugOptions?: DebugOptions | undefined;
   /** The new schema for the source. */
   schema?: Cloudsearch_Schema | undefined;
   /** If true, the schema will be checked for validity, but will not be registered with the data source, even if valid. */
   validateOnly?: boolean | undefined;
+  /** Common debug options. */
+  debugOptions?: DebugOptions | undefined;
 }
 export interface UpdateSchemaIndexingDatasourcesRequest extends UpdateSchemaRequest {
   /** The name of the data source to update Schema. Format: datasources/{source_id} */
   name: string;
 }
 export interface UpdateDataSourceRequest {
+  /** Common debug options. */
+  debugOptions?: DebugOptions | undefined;
   /** Only applies to [`settings.datasources.patch`](https://developers.google.com/workspace/cloud-search/docs/reference/rest/v1/settings.datasources/patch). Update mask to control which fields to update. Example field paths: `name`, `displayName`. * If `update_mask` is non-empty, then only the fields specified in the `update_mask` are updated. * If you specify a field in the `update_mask`, but don't specify its value in the source, that field is cleared. * If the `update_mask` is not present or empty or has the value `*`, then all fields are updated. */
   updateMask?: string | undefined;
   source?: DataSource | undefined;
-  /** Common debug options. */
-  debugOptions?: DebugOptions | undefined;
 }
 export interface UpdateSettingsDatasourcesRequest extends UpdateDataSourceRequest {
   /** The name of the datasource resource. Format: datasources/{source_id}. The name is ignored when creating a datasource. */
   name: string;
 }
 export interface UpdateSettingsSearchapplicationsRequest extends Omit<SearchApplication, "name"> {
-  /** The name of the Search Application. Format: searchapplications/{application_id}. */
-  name: string;
   /** Only applies to [`settings.searchapplications.patch`](https://developers.google.com/workspace/cloud-search/docs/reference/rest/v1/settings.searchapplications/patch). Update mask to control which fields to update. Example field paths: `search_application.name`, `search_application.displayName`. * If `update_mask` is non-empty, then only the fields specified in the `update_mask` are updated. * If you specify a field in the `update_mask`, but don't specify its value in the `search_application`, then that field is cleared. * If the `update_mask` is not present or empty or has the value `*`, then all fields are updated. */
   updateMask?: string | undefined;
+  /** The name of the Search Application. Format: searchapplications/{application_id}. */
+  name: string;
 }
 /** Start upload file request. */
 export interface StartUploadItemRequest {
-  /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
-  connectorName?: string | undefined;
   /** Common debug options. */
   debugOptions?: DebugOptions | undefined;
+  /** The name of connector making this call. Format: datasources/{source_id}/connectors/{ID} */
+  connectorName?: string | undefined;
 }
 export interface UploadIndexingDatasourcesItemsRequest extends StartUploadItemRequest {
   /** The name of the Item to start a resumable upload. Format: datasources/{source_id}/items/{item_id}. The maximum length is 1536 bytes. */
@@ -2124,7 +2124,7 @@ export const getIndexStats: API.OperationMethod<
   GoogleWorkspaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetIndexStatsRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<GetCustomerIndexStatsResponse>,
+  output: __S(257, __c8, 1) as any as S.Schema<GetCustomerIndexStatsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GoogleWorkspaceServiceErrors,
   protocol: GoogleWorkspaceProtocol,
@@ -2178,7 +2178,7 @@ export const getSchemaIndexingDatasources: API.OperationMethod<
   GoogleWorkspaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetSchemaIndexingDatasourcesRequest>,
-  output: __S(474, __c14, 26) as any as S.Schema<Cloudsearch_Schema>,
+  output: __S(475, __c14, 27) as any as S.Schema<Cloudsearch_Schema>,
   errors: [NotFound, Forbidden],
   serviceErrors: GoogleWorkspaceServiceErrors,
   protocol: GoogleWorkspaceProtocol,
@@ -2268,7 +2268,7 @@ export const getStatsIndexDatasources: API.OperationMethod<
   GoogleWorkspaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetStatsIndexDatasourcesRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<GetDataSourceIndexStatsResponse>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetDataSourceIndexStatsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GoogleWorkspaceServiceErrors,
   protocol: GoogleWorkspaceProtocol,
@@ -2996,10 +2996,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logDataWriteActions: S.optional(S.Boolean),
           logAdminReadActions: S.optional(S.Boolean),
-          logDataReadActions: S.optional(S.Boolean),
+          logDataWriteActions: S.optional(S.Boolean),
           project: S.optional(S.String),
+          logDataReadActions: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AuditLoggingSettings" });
     case 2:
@@ -3016,9 +3016,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           connectorName: S.optional(S.String.pipe(T.Query())),
+          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3032,18 +3032,56 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1312, __c41, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          aclInheritanceType: S.optional(S.String),
-          inheritAclFrom: S.optional(S.String),
-          deniedReaders: S.optional(__S(160, __c5, 0)),
-          readers: S.optional(__S(160, __c5, 0)),
-          owners: S.optional(__S(160, __c5, 0)),
+          description: S.optional(S.String),
+          field: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemAcl" });
+      ).annotate({ identifier: "FieldViolation" });
+    case 1:
+      return S.Array(__S(160, __c5, 0));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fieldViolations: S.optional(__S(161, __c5, 1)),
+          code: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProcessingError" });
+    case 3:
+      return S.Array(__S(162, __c5, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          httpStatusCode: S.optional(S.Number),
+          type: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RepositoryError" });
+    case 5:
+      return S.Array(__S(164, __c5, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          processingErrors: S.optional(__S(163, __c5, 3)),
+          repositoryErrors: S.optional(__S(165, __c5, 5)),
+        }),
+      ).annotate({ identifier: "ItemStatus" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.optional(S.String),
+          object: S.optional(__S(201, __c6, 9)),
+        }),
+      ).annotate({ identifier: "ItemStructuredData" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          quality: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SearchQualityMetadata" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           principal: S.optional(__S(1312, __c41, 0)),
@@ -3051,98 +3089,60 @@ function __c5(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interaction" });
-    case 3:
-      return S.Array(__S(162, __c5, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          quality: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SearchQualityMetadata" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          keywords: S.optional(__S(1824, __c57, 0)),
-          updateTime: S.optional(S.String),
-          contentLanguage: S.optional(S.String),
-          sourceRepositoryUrl: S.optional(S.String),
-          containerName: S.optional(S.String),
-          title: S.optional(S.String),
-          contextAttributes: S.optional(__S(193, __c6, 1)),
-          interactions: S.optional(__S(163, __c5, 3)),
-          mimeType: S.optional(S.String),
-          hash: S.optional(S.String),
-          createTime: S.optional(S.String),
-          objectType: S.optional(S.String),
-          searchQualityMetadata: S.optional(__S(164, __c5, 4)),
-        }),
-      ).annotate({ identifier: "ItemMetadata" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          contentDataRef: S.optional(__S(224, __c7, 0)),
-          inlineContent: S.optional(S.String),
-          hash: S.optional(S.String),
-          contentFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ItemContent" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          field: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldViolation" });
-    case 8:
-      return S.Array(__S(167, __c5, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.String),
-          code: S.optional(S.String),
-          fieldViolations: S.optional(__S(168, __c5, 8)),
-        }),
-      ).annotate({ identifier: "ProcessingError" });
     case 10:
       return S.Array(__S(169, __c5, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
-          type: S.optional(S.String),
-          httpStatusCode: S.optional(S.Number),
+          keywords: S.optional(__S(1824, __c57, 0)),
+          contextAttributes: S.optional(__S(203, __c6, 11)),
+          containerName: S.optional(S.String),
+          hash: S.optional(S.String),
+          searchQualityMetadata: S.optional(__S(168, __c5, 8)),
+          objectType: S.optional(S.String),
+          createTime: S.optional(S.String),
+          interactions: S.optional(__S(170, __c5, 10)),
+          title: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          contentLanguage: S.optional(S.String),
+          sourceRepositoryUrl: S.optional(S.String),
+          mimeType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RepositoryError" });
+      ).annotate({ identifier: "ItemMetadata" });
     case 12:
-      return S.Array(__S(171, __c5, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          processingErrors: S.optional(__S(170, __c5, 10)),
-          repositoryErrors: S.optional(__S(172, __c5, 12)),
+          contentDataRef: S.optional(__S(224, __c7, 0)),
+          hash: S.optional(S.String),
+          inlineContent: S.optional(S.String),
+          contentFormat: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemStatus" });
+      ).annotate({ identifier: "ItemContent" });
+    case 13:
+      return S.Array(__S(1312, __c41, 0));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          object: S.optional(__S(203, __c6, 11)),
+          deniedReaders: S.optional(__S(173, __c5, 13)),
+          readers: S.optional(__S(173, __c5, 13)),
+          aclInheritanceType: S.optional(S.String),
+          owners: S.optional(__S(173, __c5, 13)),
+          inheritAclFrom: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemStructuredData" });
+      ).annotate({ identifier: "ItemAcl" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(161, __c5, 1)),
-          name: S.optional(S.String),
-          payload: S.optional(S.String),
-          metadata: S.optional(__S(165, __c5, 5)),
-          version: S.optional(S.String),
           itemType: S.optional(S.String),
-          content: S.optional(__S(166, __c5, 6)),
-          status: S.optional(__S(173, __c5, 13)),
+          version: S.optional(S.String),
+          status: S.optional(__S(166, __c5, 6)),
+          payload: S.optional(S.String),
           queue: S.optional(S.String),
-          structuredData: S.optional(__S(174, __c5, 14)),
+          structuredData: S.optional(__S(167, __c5, 7)),
+          metadata: S.optional(__S(171, __c5, 11)),
+          content: S.optional(__S(172, __c5, 12)),
+          acl: S.optional(__S(174, __c5, 14)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Item" });
   }
@@ -3150,67 +3150,67 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(1824, __c57, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContextAttribute" });
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(201, __c6, 9)));
     case 1:
-      return S.Array(__S(192, __c6, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(1824, __c57, 0)),
+          values: S.optional(__S(192, __c6, 0)),
         }),
-      ).annotate({ identifier: "HtmlValues" });
+      ).annotate({ identifier: "ObjectValues" });
+    case 2:
+      return S.Array(S.Number);
     case 3:
-      return S.Array(__S(2016, __c63, 0));
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(194, __c6, 2)),
+        }),
+      ).annotate({ identifier: "DoubleValues" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(195, __c6, 3)),
+          values: S.optional(__S(1824, __c57, 0)),
         }),
-      ).annotate({ identifier: "DateValues" });
+      ).annotate({ identifier: "IntegerValues" });
     case 5:
-      return S.Array(S.Number);
+      return S.Array(__S(2016, __c63, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
           values: S.optional(__S(197, __c6, 5)),
         }),
-      ).annotate({ identifier: "DoubleValues" });
+      ).annotate({ identifier: "DateValues" });
     case 7:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(203, __c6, 11)));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(199, __c6, 7)),
+          objectValues: S.optional(__S(193, __c6, 1)),
+          doubleValues: S.optional(__S(195, __c6, 3)),
+          integerValues: S.optional(__S(196, __c6, 4)),
+          timestampValues: S.optional(__S(196, __c6, 4)),
+          booleanValue: S.optional(S.Boolean),
+          htmlValues: S.optional(__S(196, __c6, 4)),
+          textValues: S.optional(__S(196, __c6, 4)),
+          name: S.optional(S.String),
+          enumValues: S.optional(__S(196, __c6, 4)),
+          dateValues: S.optional(__S(198, __c6, 6)),
         }),
-      ).annotate({ identifier: "ObjectValues" });
+      ).annotate({ identifier: "NamedProperty" });
+    case 8:
+      return S.Array(__S(199, __c6, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          htmlValues: S.optional(__S(194, __c6, 2)),
-          integerValues: S.optional(__S(194, __c6, 2)),
-          dateValues: S.optional(__S(196, __c6, 4)),
-          name: S.optional(S.String),
-          enumValues: S.optional(__S(194, __c6, 2)),
-          booleanValue: S.optional(S.Boolean),
-          doubleValues: S.optional(__S(198, __c6, 6)),
-          timestampValues: S.optional(__S(194, __c6, 2)),
-          objectValues: S.optional(__S(200, __c6, 8)),
-          textValues: S.optional(__S(194, __c6, 2)),
-        }),
-      ).annotate({ identifier: "NamedProperty" });
-    case 10:
-      return S.Array(__S(201, __c6, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(202, __c6, 10)),
+          properties: S.optional(__S(200, __c6, 8)),
         }),
       ).annotate({ identifier: "StructuredDataObject" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          values: S.optional(__S(1824, __c57, 0)),
+        }),
+      ).annotate({ identifier: "ContextAttribute" });
+    case 11:
+      return S.Array(__S(202, __c6, 10));
   }
 }
 function __c7(j: number): any {
@@ -3228,12 +3228,12 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          "toDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
-          "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "toDate.month": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3245,16 +3245,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(2016, __c63, 0)),
-          itemCountByStatus: S.optional(__S(289, __c9, 1)),
-        }),
-      ).annotate({ identifier: "CustomerIndexStats" });
-    case 2:
-      return S.Array(__S(257, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          stats: S.optional(__S(258, __c8, 2)),
+          stats: S.optional(__S(291, __c9, 3)),
           averageIndexedItemCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCustomerIndexStatsResponse" });
@@ -3265,13 +3256,22 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          indexedItemsCount: S.optional(S.String),
-          statusCode: S.optional(S.String),
           count: S.optional(S.String),
+          statusCode: S.optional(S.String),
+          indexedItemsCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ItemCountByStatus" });
     case 1:
       return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          itemCountByStatus: S.optional(__S(289, __c9, 1)),
+          date: S.optional(__S(2016, __c63, 0)),
+        }),
+      ).annotate({ identifier: "CustomerIndexStats" });
+    case 3:
+      return S.Array(__S(290, __c9, 2));
   }
 }
 function __c10(j: number): any {
@@ -3295,12 +3295,12 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.year": S.optional(S.Number.pipe(T.Query())),
           "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.year": S.optional(S.Number.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3312,8 +3312,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stats: S.optional(__S(387, __c12, 3)),
           totalQueryCount: S.optional(S.String),
+          stats: S.optional(__S(387, __c12, 3)),
         }),
       ).annotate({ identifier: "GetCustomerQueryStatsResponse" });
   }
@@ -3323,8 +3323,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
           statusCode: S.optional(S.Number),
+          count: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryCountByStatus" });
     case 1:
@@ -3332,8 +3332,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          queryCountByStatus: S.optional(__S(385, __c12, 1)),
           date: S.optional(__S(2016, __c63, 0)),
+          queryCountByStatus: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "CustomerQueryStats" });
     case 3:
@@ -3362,180 +3362,186 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operatorName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DoubleOperatorOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          operatorOptions: S.optional(__S(448, __c14, 0)),
-        }),
-      ).annotate({ identifier: "DoublePropertyOptions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          greaterThanOperatorName: S.optional(S.String),
-          lessThanOperatorName: S.optional(S.String),
-          operatorName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateOperatorOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          operatorOptions: S.optional(__S(450, __c14, 2)),
-        }),
-      ).annotate({ identifier: "DatePropertyOptions" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          stringValue: S.optional(S.String),
-          integerValue: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EnumValuePair" });
-    case 5:
-      return S.Array(__S(452, __c14, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          operatorOptions: S.optional(__S(448, __c14, 0)),
-          orderedRanking: S.optional(S.String),
-          possibleValues: S.optional(__S(453, __c14, 5)),
-        }),
-      ).annotate({ identifier: "EnumPropertyOptions" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          importance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RetrievalImportance" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          operatorName: S.optional(S.String),
-          exactMatchWithOperator: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TextOperatorOptions" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          retrievalImportance: S.optional(__S(455, __c14, 7)),
-          operatorOptions: S.optional(__S(456, __c14, 8)),
-        }),
-      ).annotate({ identifier: "TextPropertyOptions" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          displayLabel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PropertyDisplayOptions" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          greaterThanOperatorName: S.optional(S.String),
-          operatorName: S.optional(S.String),
-          lessThanOperatorName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IntegerOperatorOptions" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          integerFacetingOptions: S.optional(__S(2048, __c64, 0)),
-          maximumValue: S.optional(S.String),
-          operatorOptions: S.optional(__S(459, __c14, 11)),
-          orderedRanking: S.optional(S.String),
-          minimumValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IntegerPropertyOptions" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          retrievalImportance: S.optional(__S(455, __c14, 7)),
-          operatorOptions: S.optional(__S(448, __c14, 0)),
-        }),
-      ).annotate({ identifier: "HtmlPropertyOptions" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          subobjectProperties: S.optional(S.suspend(() => __S(464, __c14, 16))),
-        }),
-      ).annotate({ identifier: "ObjectPropertyOptions" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          isSuggestable: S.optional(S.Boolean),
-          isSortable: S.optional(S.Boolean),
-          doublePropertyOptions: S.optional(__S(449, __c14, 1)),
-          datePropertyOptions: S.optional(__S(451, __c14, 3)),
-          enumPropertyOptions: S.optional(__S(454, __c14, 6)),
-          isRepeatable: S.optional(S.Boolean),
-          booleanPropertyOptions: S.optional(__S(449, __c14, 1)),
-          isWildcardSearchable: S.optional(S.Boolean),
-          textPropertyOptions: S.optional(__S(457, __c14, 9)),
-          displayOptions: S.optional(__S(458, __c14, 10)),
-          isReturnable: S.optional(S.Boolean),
-          integerPropertyOptions: S.optional(__S(460, __c14, 12)),
-          timestampPropertyOptions: S.optional(__S(451, __c14, 3)),
-          htmlPropertyOptions: S.optional(__S(461, __c14, 13)),
-          objectPropertyOptions: S.optional(__S(462, __c14, 14)),
-          isFacetable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PropertyDefinition" });
-    case 16:
-      return S.Array(__S(463, __c14, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           propertyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisplayedProperty" });
-    case 18:
-      return S.Array(__S(465, __c14, 17));
-    case 19:
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(466, __c14, 18)),
+          properties: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "Metaline" });
-    case 20:
-      return S.Array(__S(467, __c14, 19));
-    case 21:
+    case 3:
+      return S.Array(__S(450, __c14, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           objectDisplayLabel: S.optional(S.String),
-          metalines: S.optional(__S(468, __c14, 20)),
+          metalines: S.optional(__S(451, __c14, 3)),
         }),
       ).annotate({ identifier: "ObjectDisplayOptions" });
-    case 22:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           freshnessProperty: S.optional(S.String),
           freshnessDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "FreshnessOptions" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          displayOptions: S.optional(__S(452, __c14, 4)),
+          suggestionFilteringOperators: S.optional(__S(1824, __c57, 0)),
+          freshnessOptions: S.optional(__S(453, __c14, 5)),
+        }),
+      ).annotate({ identifier: "ObjectOptions" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          lessThanOperatorName: S.optional(S.String),
+          greaterThanOperatorName: S.optional(S.String),
+          operatorName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimestampOperatorOptions" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(455, __c14, 7)),
+        }),
+      ).annotate({ identifier: "TimestampPropertyOptions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          operatorName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnumOperatorOptions" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          integerValue: S.optional(S.Number),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnumValuePair" });
+    case 11:
+      return S.Array(__S(458, __c14, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(457, __c14, 9)),
+          possibleValues: S.optional(__S(459, __c14, 11)),
+          orderedRanking: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnumPropertyOptions" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          exactMatchWithOperator: S.optional(S.Boolean),
+          operatorName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextOperatorOptions" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          importance: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RetrievalImportance" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(461, __c14, 13)),
+          retrievalImportance: S.optional(__S(462, __c14, 14)),
+        }),
+      ).annotate({ identifier: "TextPropertyOptions" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          subobjectProperties: S.optional(S.suspend(() => __S(472, __c14, 24))),
+        }),
+      ).annotate({ identifier: "ObjectPropertyOptions" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(457, __c14, 9)),
+        }),
+      ).annotate({ identifier: "DoublePropertyOptions" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(457, __c14, 9)),
+          retrievalImportance: S.optional(__S(462, __c14, 14)),
+        }),
+      ).annotate({ identifier: "HtmlPropertyOptions" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          displayLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PropertyDisplayOptions" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          operatorName: S.optional(S.String),
+          greaterThanOperatorName: S.optional(S.String),
+          lessThanOperatorName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DateOperatorOptions" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          operatorOptions: S.optional(__S(468, __c14, 20)),
+        }),
+      ).annotate({ identifier: "DatePropertyOptions" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          minimumValue: S.optional(S.String),
+          orderedRanking: S.optional(S.String),
+          operatorOptions: S.optional(__S(468, __c14, 20)),
+          integerFacetingOptions: S.optional(__S(2048, __c64, 0)),
+          maximumValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IntegerPropertyOptions" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          suggestionFilteringOperators: S.optional(__S(1824, __c57, 0)),
-          displayOptions: S.optional(__S(469, __c14, 21)),
-          freshnessOptions: S.optional(__S(470, __c14, 22)),
+          isSuggestable: S.optional(S.Boolean),
+          isFacetable: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          isReturnable: S.optional(S.Boolean),
+          isSortable: S.optional(S.Boolean),
+          isWildcardSearchable: S.optional(S.Boolean),
+          timestampPropertyOptions: S.optional(__S(456, __c14, 8)),
+          enumPropertyOptions: S.optional(__S(460, __c14, 12)),
+          textPropertyOptions: S.optional(__S(463, __c14, 15)),
+          objectPropertyOptions: S.optional(__S(464, __c14, 16)),
+          doublePropertyOptions: S.optional(__S(465, __c14, 17)),
+          htmlPropertyOptions: S.optional(__S(466, __c14, 18)),
+          booleanPropertyOptions: S.optional(__S(465, __c14, 17)),
+          isRepeatable: S.optional(S.Boolean),
+          displayOptions: S.optional(__S(467, __c14, 19)),
+          datePropertyOptions: S.optional(__S(469, __c14, 21)),
+          integerPropertyOptions: S.optional(__S(470, __c14, 22)),
         }),
-      ).annotate({ identifier: "ObjectOptions" });
+      ).annotate({ identifier: "PropertyDefinition" });
     case 24:
+      return S.Array(__S(471, __c14, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          propertyDefinitions: S.optional(__S(464, __c14, 16)),
+          options: S.optional(__S(454, __c14, 6)),
           name: S.optional(S.String),
-          options: S.optional(__S(471, __c14, 23)),
+          propertyDefinitions: S.optional(__S(472, __c14, 24)),
         }),
       ).annotate({ identifier: "ObjectDefinition" });
-    case 25:
-      return S.Array(__S(472, __c14, 24));
     case 26:
+      return S.Array(__S(473, __c14, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          objectDefinitions: S.optional(__S(473, __c14, 25)),
           operationIds: S.optional(__S(1824, __c57, 0)),
+          objectDefinitions: S.optional(__S(474, __c14, 26)),
         }),
       ).annotate({ identifier: "Cloudsearch_Schema" });
   }
@@ -3545,12 +3551,12 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "startDate.month": S.optional(S.Number.pipe(T.Query())),
-          "endDate.month": S.optional(S.Number.pipe(T.Query())),
-          "startDate.day": S.optional(S.Number.pipe(T.Query())),
-          "startDate.year": S.optional(S.Number.pipe(T.Query())),
-          "endDate.day": S.optional(S.Number.pipe(T.Query())),
           "endDate.year": S.optional(S.Number.pipe(T.Query())),
+          "startDate.year": S.optional(S.Number.pipe(T.Query())),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "endDate.month": S.optional(S.Number.pipe(T.Query())),
+          "startDate.month": S.optional(S.Number.pipe(T.Query())),
+          "endDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3582,11 +3588,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3618,8 +3624,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3652,13 +3658,13 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          "toDate.year": S.optional(S.Number.pipe(T.Query())),
-          "toDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
+          "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3670,17 +3676,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          itemCountByStatus: S.optional(__S(289, __c9, 1)),
-          date: S.optional(__S(2016, __c63, 0)),
-        }),
-      ).annotate({ identifier: "DataSourceIndexStats" });
-    case 2:
-      return S.Array(__S(609, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           averageIndexedItemCount: S.optional(S.String),
-          stats: S.optional(__S(610, __c19, 2)),
+          stats: S.optional(__S(291, __c9, 3)),
         }),
       ).annotate({ identifier: "GetDataSourceIndexStatsResponse" });
   }
@@ -3690,12 +3687,12 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.year": S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           "toDate.year": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.year": S.optional(S.Number.pipe(T.Query())),
+          "toDate.month": S.optional(S.Number.pipe(T.Query())),
           "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3708,8 +3705,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalQueryCount: S.optional(S.String),
           stats: S.optional(__S(387, __c12, 3)),
+          totalQueryCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSearchApplicationQueryStatsResponse" });
   }
@@ -3719,13 +3716,13 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
+          "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3756,13 +3753,13 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
+          "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
+          "toDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3774,10 +3771,10 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sevenDaysActiveUsersCount: S.optional(S.String),
+          date: S.optional(__S(2016, __c63, 0)),
           oneDayActiveUsersCount: S.optional(S.String),
           thirtyDaysActiveUsersCount: S.optional(S.String),
-          date: S.optional(__S(2016, __c63, 0)),
+          sevenDaysActiveUsersCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchApplicationUserStats" });
     case 2:
@@ -3795,12 +3792,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
-          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
-          "toDate.day": S.optional(S.Number.pipe(T.Query())),
-          "toDate.month": S.optional(S.Number.pipe(T.Query())),
-          "toDate.year": S.optional(S.Number.pipe(T.Query())),
           "fromDate.year": S.optional(S.Number.pipe(T.Query())),
+          "toDate.year": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.day": S.optional(S.Number.pipe(T.Query())),
+          "toDate.month": S.optional(S.Number.pipe(T.Query())),
+          "fromDate.month": S.optional(S.Number.pipe(T.Query())),
+          "toDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3812,9 +3809,9 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sevenDaysActiveUsersCount: S.optional(S.String),
           thirtyDaysActiveUsersCount: S.optional(S.String),
           oneDayActiveUsersCount: S.optional(S.String),
+          sevenDaysActiveUsersCount: S.optional(S.String),
           date: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "CustomerUserStats" });
@@ -3839,11 +3836,11 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          indexItemOptions: S.optional(__S(768, __c24, 0)),
+          mode: S.optional(S.String),
+          debugOptions: S.optional(__S(2272, __c71, 0)),
           item: S.optional(__S(175, __c5, 15)),
           connectorName: S.optional(S.String),
-          debugOptions: S.optional(__S(2272, __c71, 0)),
-          mode: S.optional(S.String),
-          indexItemOptions: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "IndexItemRequest" });
     case 2:
@@ -3891,9 +3888,9 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3909,8 +3906,8 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resolutionStatusCode: S.optional(S.String),
           externalIdentity: S.optional(__S(1312, __c41, 0)),
+          resolutionStatusCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnmappedIdentity" });
     case 1:
@@ -3918,8 +3915,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unmappedIdentities: S.optional(__S(897, __c28, 1)),
           nextPageToken: S.optional(S.String),
+          unmappedIdentities: S.optional(__S(897, __c28, 1)),
         }),
       ).annotate({ identifier: "ListUnmappedIdentitiesResponse" });
   }
@@ -3929,11 +3926,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           resolutionStatusCode: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3950,11 +3947,11 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userResourceName: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           groupResourceName: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3966,8 +3963,8 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          itemNames: S.optional(__S(1824, __c57, 0)),
           nextPageToken: S.optional(S.String),
+          itemNames: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "ListItemNamesForUnmappedIdentityResponse" });
   }
@@ -3977,12 +3974,12 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          brief: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           connectorName: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          brief: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4011,11 +4008,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4029,8 +4026,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(1057, __c33, 1)),
           unreachable: S.optional(__S(1824, __c57, 0)),
+          operations: S.optional(__S(1057, __c33, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -4041,14 +4038,14 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          "requestOptions.clientDisplayLanguageCode": S.optional(S.String.pipe(T.Query())),
+          "requestOptions.languageCode": S.optional(S.String.pipe(T.Query())),
           "requestOptions.countryCode": S.optional(S.String.pipe(T.Query())),
           "requestOptions.debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
-          "requestOptions.languageCode": S.optional(S.String.pipe(T.Query())),
-          "requestOptions.timeZone": S.optional(S.String.pipe(T.Query())),
-          "requestOptions.searchApplicationId": S.optional(S.String.pipe(T.Query())),
-          "requestOptions.queryLanguageCode": S.optional(S.String.pipe(T.Query())),
-          "requestOptions.clientDisplayLanguageCode": S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          "requestOptions.searchApplicationId": S.optional(S.String.pipe(T.Query())),
+          "requestOptions.timeZone": S.optional(S.String.pipe(T.Query())),
+          "requestOptions.queryLanguageCode": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4060,17 +4057,17 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lessThanOperatorName: S.optional(S.String),
-          greaterThanOperatorName: S.optional(S.String),
-          isSortable: S.optional(S.Boolean),
-          objectType: S.optional(S.String),
           type: S.optional(S.String),
-          isRepeatable: S.optional(S.Boolean),
-          enumValues: S.optional(__S(1824, __c57, 0)),
-          isFacetable: S.optional(S.Boolean),
           isSuggestable: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
+          isRepeatable: S.optional(S.Boolean),
+          objectType: S.optional(S.String),
           operatorName: S.optional(S.String),
+          enumValues: S.optional(__S(1824, __c57, 0)),
+          greaterThanOperatorName: S.optional(S.String),
+          displayName: S.optional(S.String),
+          lessThanOperatorName: S.optional(S.String),
+          isFacetable: S.optional(S.Boolean),
+          isSortable: S.optional(S.Boolean),
           isReturnable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryOperator" });
@@ -4081,8 +4078,8 @@ function __c34(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
           shortName: S.optional(S.String),
-          operators: S.optional(__S(1090, __c34, 2)),
           source: S.optional(__S(2080, __c65, 0)),
+          operators: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "QuerySource" });
     case 4:
@@ -4090,8 +4087,8 @@ function __c34(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           sources: S.optional(__S(1092, __c34, 4)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQuerySourcesResponse" });
   }
@@ -4102,8 +4099,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4117,8 +4114,8 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(1121, __c35, 1)),
           nextPageToken: S.optional(S.String),
+          sources: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "ListDataSourceResponse" });
   }
@@ -4129,8 +4126,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4198,11 +4195,11 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number),
-          queue: S.optional(S.String),
-          connectorName: S.optional(S.String),
           debugOptions: S.optional(__S(2272, __c71, 0)),
           statusCodes: S.optional(__S(1248, __c39, 0)),
+          connectorName: S.optional(S.String),
+          limit: S.optional(S.Number),
+          queue: S.optional(S.String),
         }),
       ).annotate({ identifier: "PollItemsRequest" });
     case 2:
@@ -4260,8 +4257,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userResourceName: S.optional(S.String),
-          groupResourceName: S.optional(S.String),
           gsuitePrincipal: S.optional(__S(1344, __c42, 0)),
+          groupResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Principal" });
   }
@@ -4271,9 +4268,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          gsuiteDomain: S.optional(S.Boolean),
           gsuiteUserEmail: S.optional(S.String),
           gsuiteGroupEmail: S.optional(S.String),
-          gsuiteDomain: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GSuitePrincipal" });
   }
@@ -4283,21 +4280,21 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contentHash: S.optional(S.String),
-          repositoryError: S.optional(__S(171, __c5, 11)),
           type: S.optional(S.String),
           metadataHash: S.optional(S.String),
-          queue: S.optional(S.String),
-          structuredDataHash: S.optional(S.String),
+          contentHash: S.optional(S.String),
+          repositoryError: S.optional(__S(164, __c5, 4)),
           payload: S.optional(S.String),
+          structuredDataHash: S.optional(S.String),
+          queue: S.optional(S.String),
         }),
       ).annotate({ identifier: "PushItem" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2272, __c71, 0)),
           item: S.optional(__S(1376, __c43, 0)),
           connectorName: S.optional(S.String),
+          debugOptions: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "PushItemRequest" });
     case 2:
@@ -4334,8 +4331,8 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userActivity: S.optional(__S(1409, __c44, 1)),
           requestOptions: S.optional(__S(1440, __c45, 0)),
+          userActivity: S.optional(__S(1409, __c44, 1)),
         }),
       ).annotate({ identifier: "RemoveActivityRequest" });
     case 3:
@@ -4355,13 +4352,13 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queryLanguageCode: S.optional(S.String),
           languageCode: S.optional(S.String),
-          debugOptions: S.optional(__S(2272, __c71, 0)),
-          countryCode: S.optional(S.String),
-          searchApplicationId: S.optional(S.String),
-          timeZone: S.optional(S.String),
           clientDisplayLanguageCode: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          queryLanguageCode: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          searchApplicationId: S.optional(S.String),
+          debugOptions: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "RequestOptions" });
   }
@@ -4419,8 +4416,8 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1024, __c32, 0)),
           nextPageToken: S.optional(S.String),
+          items: S.optional(__S(1024, __c32, 0)),
         }),
       ).annotate({ identifier: "SearchItemsByViewUrlResponse" });
   }
@@ -4438,15 +4435,15 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          facetOptions: S.optional(__S(2146, __c67, 2)),
+          requestOptions: S.optional(__S(1440, __c45, 0)),
+          query: S.optional(S.String),
+          sortOptions: S.optional(__S(2144, __c67, 0)),
           start: S.optional(S.Number),
           dataSourceRestrictions: S.optional(__S(2120, __c66, 8)),
           queryInterpretationOptions: S.optional(__S(1536, __c48, 0)),
           pageSize: S.optional(S.Number),
-          contextAttributes: S.optional(__S(193, __c6, 1)),
-          query: S.optional(S.String),
-          facetOptions: S.optional(__S(2146, __c67, 2)),
-          sortOptions: S.optional(__S(2144, __c67, 0)),
-          requestOptions: S.optional(__S(1440, __c45, 0)),
+          contextAttributes: S.optional(__S(203, __c6, 11)),
         }),
       ).annotate({ identifier: "SearchRequest" });
     case 2:
@@ -4462,173 +4459,173 @@ function __c48(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          formattedDebugInfo: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          source: S.optional(__S(2080, __c65, 0)),
         }),
-      ).annotate({ identifier: "ResponseDebugInfo" });
+      ).annotate({ identifier: "ErrorMessage" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          privateDoNotAccessOrElseSafeHtmlWrappedValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SafeHtmlProto" });
+      return S.Array(__S(1539, __c48, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          suggestedQuery: S.optional(S.String),
-          suggestionType: S.optional(S.String),
-          suggestedQueryHtml: S.optional(__S(1540, __c48, 4)),
+          errorMessages: S.optional(__S(1540, __c48, 4)),
         }),
-      ).annotate({ identifier: "SpellResult" });
+      ).annotate({ identifier: "ErrorInfo" });
     case 6:
-      return S.Array(__S(1541, __c48, 5));
+      return S.suspend(() =>
+        S.Struct({
+          formattedDebugInfo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResponseDebugInfo" });
     case 7:
-      return S.Array(__S(1577, __c49, 9));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           percentage: S.optional(S.Number),
-          value: S.optional(__S(2114, __c66, 2)),
           filter: S.optional(__S(2116, __c66, 4)),
+          value: S.optional(__S(2114, __c66, 2)),
           count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FacetBucket" });
+    case 8:
+      return S.Array(__S(1543, __c48, 7));
     case 9:
-      return S.Array(__S(1544, __c48, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          sourceName: S.optional(S.String),
           operatorName: S.optional(S.String),
-          buckets: S.optional(__S(1545, __c48, 9)),
+          buckets: S.optional(__S(1544, __c48, 8)),
+          sourceName: S.optional(S.String),
           objectType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FacetResult" });
+    case 10:
+      return S.Array(__S(1545, __c48, 9));
     case 11:
-      return S.Array(__S(1546, __c48, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          hasMoreResults: S.optional(S.Boolean),
           resultCountExact: S.optional(S.String),
-          resultCountEstimate: S.optional(S.String),
           source: S.optional(__S(2080, __c65, 0)),
+          resultCountEstimate: S.optional(S.String),
+          hasMoreResults: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SourceResultCount" });
+    case 12:
+      return S.Array(__S(1547, __c48, 11));
     case 13:
-      return S.Array(__S(1548, __c48, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          sourceResultCounts: S.optional(__S(1549, __c48, 13)),
+          sourceResultCounts: S.optional(__S(1548, __c48, 12)),
         }),
       ).annotate({ identifier: "ResultCounts" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(2080, __c65, 0)),
-          errorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorMessage" });
-    case 16:
-      return S.Array(__S(1551, __c48, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessages: S.optional(__S(1552, __c48, 16)),
-        }),
-      ).annotate({ identifier: "ErrorInfo" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          interpretationType: S.optional(S.String),
-          interpretedQueryEstimatedResultCount: S.optional(S.String),
-          interpretedQuery: S.optional(S.String),
-          reason: S.optional(S.String),
-          interpretedQueryActualResultCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "QueryInterpretation" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          operatorName: S.optional(S.String),
-          property: S.optional(__S(201, __c6, 9)),
-        }),
-      ).annotate({ identifier: "ResultDisplayField" });
-    case 20:
-      return S.Array(__S(1555, __c48, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(1556, __c48, 20)),
-        }),
-      ).annotate({ identifier: "ResultDisplayLine" });
-    case 22:
-      return S.Array(__S(1557, __c48, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          objectTypeLabel: S.optional(S.String),
-          metalines: S.optional(__S(1558, __c48, 22)),
-        }),
-      ).annotate({ identifier: "ResultDisplayMetadata" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          source: S.optional(__S(2080, __c65, 0)),
-          thumbnailUrl: S.optional(S.String),
-          displayOptions: S.optional(__S(1559, __c48, 23)),
-          owner: S.optional(__S(1576, __c49, 8)),
-          mimeType: S.optional(S.String),
-          createTime: S.optional(S.String),
-          objectType: S.optional(S.String),
-          fields: S.optional(__S(202, __c6, 10)),
-        }),
-      ).annotate({ identifier: "Metadata" });
-    case 25:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           end: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MatchRange" });
-    case 26:
-      return S.Array(__S(1561, __c48, 25));
-    case 27:
+    case 15:
+      return S.Array(__S(1550, __c48, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           snippet: S.optional(S.String),
-          matchRanges: S.optional(__S(1562, __c48, 26)),
+          matchRanges: S.optional(__S(1551, __c48, 15)),
         }),
       ).annotate({ identifier: "Snippet" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          property: S.optional(__S(199, __c6, 7)),
+          operatorName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResultDisplayField" });
+    case 18:
+      return S.Array(__S(1553, __c48, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(__S(1554, __c48, 18)),
+        }),
+      ).annotate({ identifier: "ResultDisplayLine" });
+    case 20:
+      return S.Array(__S(1555, __c48, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          objectTypeLabel: S.optional(S.String),
+          metalines: S.optional(__S(1556, __c48, 20)),
+        }),
+      ).annotate({ identifier: "ResultDisplayMetadata" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          displayOptions: S.optional(__S(1557, __c48, 21)),
+          thumbnailUrl: S.optional(S.String),
+          fields: S.optional(__S(200, __c6, 8)),
+          objectType: S.optional(S.String),
+          owner: S.optional(__S(1576, __c49, 8)),
+          mimeType: S.optional(S.String),
+          source: S.optional(__S(2080, __c65, 0)),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Metadata" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          clusteredResults: S.optional(S.suspend(() => __S(1560, __c48, 24))),
+          debugInfo: S.optional(__S(1542, __c48, 6)),
+          snippet: S.optional(__S(1552, __c48, 16)),
+          url: S.optional(S.String),
+          metadata: S.optional(__S(1558, __c48, 22)),
+        }),
+      ).annotate({ identifier: "SearchResult" });
+    case 24:
+      return S.Array(__S(1559, __c48, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          privateDoNotAccessOrElseSafeHtmlWrappedValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SafeHtmlProto" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          suggestedQuery: S.optional(S.String),
+          suggestionType: S.optional(S.String),
+          suggestedQueryHtml: S.optional(__S(1561, __c48, 25)),
+        }),
+      ).annotate({ identifier: "SpellResult" });
+    case 27:
+      return S.Array(__S(1562, __c48, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          clusteredResults: S.optional(S.suspend(() => __S(1565, __c48, 29))),
-          metadata: S.optional(__S(1560, __c48, 24)),
-          title: S.optional(S.String),
-          snippet: S.optional(__S(1563, __c48, 27)),
-          debugInfo: S.optional(__S(1539, __c48, 3)),
+          interpretedQueryActualResultCount: S.optional(S.Number),
+          interpretationType: S.optional(S.String),
+          interpretedQuery: S.optional(S.String),
+          reason: S.optional(S.String),
+          interpretedQueryEstimatedResultCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SearchResult" });
+      ).annotate({ identifier: "QueryInterpretation" });
     case 29:
-      return S.Array(__S(1564, __c48, 28));
+      return S.Array(__S(1577, __c49, 9));
     case 30:
       return S.suspend(() =>
         S.Struct({
           resultCountExact: S.optional(S.String),
-          debugInfo: S.optional(__S(1539, __c48, 3)),
-          spellResults: S.optional(__S(1542, __c48, 6)),
-          structuredResults: S.optional(__S(1543, __c48, 7)),
-          facetResults: S.optional(__S(1547, __c48, 11)),
-          resultCounts: S.optional(__S(1550, __c48, 14)),
-          resultCountEstimate: S.optional(S.String),
-          errorInfo: S.optional(__S(1553, __c48, 17)),
+          errorInfo: S.optional(__S(1541, __c48, 5)),
+          debugInfo: S.optional(__S(1542, __c48, 6)),
+          facetResults: S.optional(__S(1546, __c48, 10)),
+          resultCounts: S.optional(__S(1549, __c48, 13)),
+          results: S.optional(__S(1560, __c48, 24)),
           hasMoreResults: S.optional(S.Boolean),
-          queryInterpretation: S.optional(__S(1554, __c48, 18)),
-          results: S.optional(__S(1565, __c48, 29)),
+          spellResults: S.optional(__S(1563, __c48, 27)),
+          queryInterpretation: S.optional(__S(1564, __c48, 28)),
+          resultCountEstimate: S.optional(S.String),
+          structuredResults: S.optional(__S(1565, __c48, 29)),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }
@@ -4638,49 +4635,49 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          emailAddress: S.optional(S.String),
-          primary: S.optional(S.Boolean),
-          customType: S.optional(S.String),
-          type: S.optional(S.String),
-          emailUrl: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EmailAddress" });
+      ).annotate({ identifier: "Name" });
     case 1:
       return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          type: S.optional(S.String),
+          emailUrl: S.optional(S.String),
+          customType: S.optional(S.String),
+          emailAddress: S.optional(S.String),
+          primary: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Photo" });
+      ).annotate({ identifier: "EmailAddress" });
     case 3:
       return S.Array(__S(1570, __c49, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PhoneNumber" });
+      ).annotate({ identifier: "Photo" });
     case 5:
       return S.Array(__S(1572, __c49, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Name" });
+      ).annotate({ identifier: "PhoneNumber" });
     case 7:
       return S.Array(__S(1574, __c49, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          emailAddresses: S.optional(__S(1569, __c49, 1)),
-          photos: S.optional(__S(1571, __c49, 3)),
+          personNames: S.optional(__S(1569, __c49, 1)),
           name: S.optional(S.String),
-          phoneNumbers: S.optional(__S(1573, __c49, 5)),
-          personNames: S.optional(__S(1575, __c49, 7)),
+          emailAddresses: S.optional(__S(1571, __c49, 3)),
+          photos: S.optional(__S(1573, __c49, 5)),
           obfuscatedId: S.optional(S.String),
+          phoneNumbers: S.optional(__S(1575, __c49, 7)),
         }),
       ).annotate({ identifier: "Person" });
     case 9:
@@ -4696,9 +4693,9 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestOptions: S.optional(__S(1440, __c45, 0)),
-          query: S.optional(S.String),
           dataSourceRestrictions: S.optional(__S(2120, __c66, 8)),
+          query: S.optional(S.String),
+          requestOptions: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "SuggestRequest" });
     case 1:
@@ -4721,10 +4718,10 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          peopleSuggestion: S.optional(__S(1577, __c49, 9)),
+          source: S.optional(__S(2080, __c65, 0)),
           querySuggestion: S.optional(__S(1602, __c50, 2)),
           suggestedQuery: S.optional(S.String),
-          source: S.optional(__S(2080, __c65, 0)),
+          peopleSuggestion: S.optional(__S(1577, __c49, 9)),
         }),
       ).annotate({ identifier: "SuggestResult" });
     case 4:
@@ -4742,8 +4739,8 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2272, __c71, 0)),
           connectorName: S.optional(S.String),
+          debugOptions: S.optional(__S(2272, __c71, 0)),
           queue: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnreserveItemsRequest" });
@@ -4788,9 +4785,9 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2272, __c71, 0)),
-          schema: S.optional(__S(474, __c14, 26)),
+          schema: S.optional(__S(475, __c14, 27)),
           validateOnly: S.optional(S.Boolean),
+          debugOptions: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "UpdateSchemaRequest" });
     case 1:
@@ -4815,9 +4812,9 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          debugOptions: S.optional(__S(2272, __c71, 0)),
           updateMask: S.optional(S.String),
           source: S.optional(__S(1793, __c56, 1)),
-          debugOptions: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "UpdateDataSourceRequest" });
     case 1:
@@ -4858,15 +4855,15 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          returnThumbnailUrls: S.optional(S.Boolean),
-          disableModifications: S.optional(S.Boolean),
-          itemsVisibility: S.optional(__S(1792, __c56, 0)),
-          shortName: S.optional(S.String),
-          name: S.optional(S.String),
-          indexingServiceAccounts: S.optional(__S(1824, __c57, 0)),
           operationIds: S.optional(__S(1824, __c57, 0)),
+          shortName: S.optional(S.String),
+          indexingServiceAccounts: S.optional(__S(1824, __c57, 0)),
+          itemsVisibility: S.optional(__S(1792, __c56, 0)),
+          name: S.optional(S.String),
           disableServing: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          disableModifications: S.optional(S.Boolean),
+          returnThumbnailUrls: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataSource" });
   }
@@ -4894,11 +4891,11 @@ function __c58(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(1856, __c58, 0)),
           name: S.optional(S.String),
-          error: S.optional(__S(1858, __c58, 2)),
           done: S.optional(S.Boolean),
           metadata: S.optional(__S(1856, __c58, 0)),
-          response: S.optional(__S(1856, __c58, 0)),
+          error: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4910,8 +4907,8 @@ function __c59(j: number): any {
         S.Extend(
           __S(2182, __c68, 6),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4928,8 +4925,8 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectorName: S.optional(S.String),
           debugOptions: S.optional(__S(2272, __c71, 0)),
+          connectorName: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartUploadItemRequest" });
     case 1:
@@ -5015,8 +5012,8 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          predefinedSource: S.optional(S.String),
           name: S.optional(S.String),
+          predefinedSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "Source" });
   }
@@ -5035,12 +5032,12 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stringValue: S.optional(S.String),
-          dateValue: S.optional(__S(2016, __c63, 0)),
           doubleValue: S.optional(S.Number),
-          timestampValue: S.optional(S.String),
           integerValue: S.optional(S.String),
           booleanValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          dateValue: S.optional(__S(2016, __c63, 0)),
+          timestampValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "Value" });
     case 3:
@@ -5060,8 +5057,8 @@ function __c66(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          objectType: S.optional(S.String),
           filter: S.optional(__S(2116, __c66, 4)),
+          objectType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilterOptions" });
     case 6:
@@ -5069,8 +5066,8 @@ function __c66(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          filterOptions: S.optional(__S(2118, __c66, 6)),
           source: S.optional(__S(2080, __c65, 0)),
+          filterOptions: S.optional(__S(2118, __c66, 6)),
         }),
       ).annotate({ identifier: "DataSourceRestriction" });
     case 8:
@@ -5089,11 +5086,11 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          objectType: S.optional(S.String),
           operatorName: S.optional(S.String),
-          integerFacetingOptions: S.optional(__S(2048, __c64, 0)),
-          numFacetBuckets: S.optional(S.Number),
           sourceName: S.optional(S.String),
+          integerFacetingOptions: S.optional(__S(2048, __c64, 0)),
+          objectType: S.optional(S.String),
+          numFacetBuckets: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FacetOptions" });
     case 2:
@@ -5112,29 +5109,29 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          forceVerbatimMode: S.optional(S.Boolean),
           forceDisableSupplementalResults: S.optional(S.Boolean),
+          forceVerbatimMode: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryInterpretationConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          numResults: S.optional(S.Number),
-          numSuggestions: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SourceCrowdingConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           sourceImportance: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceScoringConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          numSuggestions: S.optional(S.Number),
+          numResults: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SourceCrowdingConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          crowdingConfig: S.optional(__S(2178, __c68, 2)),
+          scoringConfig: S.optional(__S(2178, __c68, 2)),
           source: S.optional(__S(2080, __c65, 0)),
-          scoringConfig: S.optional(__S(2179, __c68, 3)),
+          crowdingConfig: S.optional(__S(2179, __c68, 3)),
         }),
       ).annotate({ identifier: "SourceConfig" });
     case 5:
@@ -5142,17 +5139,17 @@ function __c68(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          scoringConfig: S.optional(__S(2176, __c68, 0)),
-          queryInterpretationConfig: S.optional(__S(2177, __c68, 1)),
-          defaultSortOptions: S.optional(__S(2144, __c67, 0)),
-          defaultFacetOptions: S.optional(__S(2146, __c67, 2)),
-          displayName: S.optional(S.String),
-          operationIds: S.optional(__S(1824, __c57, 0)),
-          sourceConfig: S.optional(__S(2181, __c68, 5)),
-          returnResultThumbnailUrls: S.optional(S.Boolean),
-          enableAuditLog: S.optional(S.Boolean),
-          name: S.optional(S.String),
           dataSourceRestrictions: S.optional(__S(2120, __c66, 8)),
+          scoringConfig: S.optional(__S(2176, __c68, 0)),
+          defaultSortOptions: S.optional(__S(2144, __c67, 0)),
+          operationIds: S.optional(__S(1824, __c57, 0)),
+          queryInterpretationConfig: S.optional(__S(2177, __c68, 1)),
+          enableAuditLog: S.optional(S.Boolean),
+          defaultFacetOptions: S.optional(__S(2146, __c67, 2)),
+          name: S.optional(S.String),
+          sourceConfig: S.optional(__S(2181, __c68, 5)),
+          displayName: S.optional(S.String),
+          returnResultThumbnailUrls: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SearchApplication" });
   }
@@ -5163,9 +5160,9 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           "debugOptions.enableDebugging": S.optional(S.Boolean.pipe(T.Query())),
           connectorName: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           mode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
