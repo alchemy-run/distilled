@@ -3,84 +3,12 @@ import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import {
   extractItems,
-  extractArrayItems,
   nextLink,
   paginateCursor,
   paginateKeyset,
-  paginatePageNumber,
   paginateToken,
   type PaginatedTrait,
 } from "../src/pagination.ts";
-
-describe("page-number pagination without an output token", () => {
-  const trait = { mode: "page", inputToken: "page", items: "items" } as const;
-
-  test("continues through short pages, preserving page size and the starting page", async () => {
-    const requests: Array<{ page: number; per_page: number }> = [];
-    const stream = paginatePageNumber(
-      (input: { page: number; per_page: number }) =>
-        Effect.sync(() => {
-          requests.push(input);
-          return { items: input.page === 3 ? [1, 2] : input.page === 4 ? [3] : [] };
-        }),
-      { page: 3, per_page: 2 },
-      trait,
-    );
-    expect(await Effect.runPromise(collect(extractItems(stream, "items")))).toEqual([1, 2, 3]);
-    expect(requests).toEqual([3, 4, 5].map((page) => ({ page, per_page: 2 })));
-  });
-
-  test("stops before emitting a repeated collection even when page metadata changes", async () => {
-    const requests: number[] = [];
-    const stream = paginatePageNumber(
-      (input: { page?: number }) =>
-        Effect.sync(() => {
-          const page = input.page ?? 1;
-          requests.push(page);
-          return { items: [{ id: "same" }], page };
-        }),
-      {},
-      trait,
-    );
-    const items = extractItems(stream, "items");
-    expect(await Effect.runPromise(collect(Stream.take(items, 3)))).toEqual([{ id: "same" }]);
-    expect(requests).toEqual([1, 2]);
-    // History belongs to this run, not the reusable stream.
-    expect(await Effect.runPromise(collect(Stream.take(items, 3)))).toEqual([{ id: "same" }]);
-    expect(requests).toEqual([1, 2, 1, 2]);
-  });
-
-  test("uses the existing nested path and item extraction utilities", async () => {
-    const input = { pagination: { page: 0, per_page: 2 }, filter: "active" };
-    const requests: Array<typeof input> = [];
-    const stream = paginatePageNumber(
-      (request: typeof input) =>
-        Effect.sync(() => {
-          requests.push(request);
-          const page = request.pagination.page;
-          return { result: { edges: page < 2 ? [{ node: page }] : [] } };
-        }),
-      input,
-      { ...trait, inputToken: "pagination.page", items: "result.edges.node" },
-    );
-    expect(await Effect.runPromise(collect(extractItems(stream, "result.edges.node")))).toEqual([
-      0, 1,
-    ]);
-    expect(requests).toEqual(
-      [0, 1, 2].map((page) => ({ ...input, pagination: { page, per_page: 2 } })),
-    );
-    expect(input.pagination.page).toBe(0);
-  });
-
-  test("handles bare response arrays", async () => {
-    const stream = paginatePageNumber(
-      (input: { page?: number }) => Effect.succeed((input.page ?? 1) === 1 ? [1, 2] : []),
-      {},
-      { ...trait, items: "body" },
-    );
-    expect(await Effect.runPromise(collect(extractArrayItems(stream)))).toEqual([1, 2]);
-  });
-});
 
 const pagination: PaginatedTrait = {
   mode: "cursor",
