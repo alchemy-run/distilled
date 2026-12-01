@@ -107,6 +107,29 @@ Every GET takes `fields`. The Graph API returns only the fields you ask for,
 so every field of a returned node is optional. `/me` is the `User` node:
 `listUserAccounts({ user_id: "me" })` lists the Pages you manage.
 
+### Targeting Search and the Ad Library
+
+Two reads hang off the root rather than a node, so the node specs have
+neither. `@distilled.cloud/meta-business/Search` adds them as operations
+like the generated ones (same credentials, errors and pagination):
+
+- `searchTargeting`: `GET /search?type=…`, the countries, regions, cities,
+  locales, interests, schools and employers a targeting spec can name;
+- `listAdsArchive`: `GET /ads_archive`, ads from Meta's Ad Library.
+
+```ts
+import * as Search from "@distilled.cloud/meta-business/Search";
+
+const countries = yield* Search.searchTargeting({
+  type: "adgeolocation",
+  location_types: ["country"],
+  q: "un",
+});
+const ads = yield* Search.listAdsArchive
+  .items({ ad_reached_countries: ["FR"], search_terms: "vélo", fields: ["id", "page_name"] })
+  .pipe(Stream.take(100), Stream.runCollect);
+```
+
 ## Pagination
 
 Graph API lists take `limit` and `after`, and return `paging.cursors.after`
