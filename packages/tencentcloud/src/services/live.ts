@@ -353,6 +353,24 @@ export interface CreateAvatarEditingLiveResponse {
   ChannelId?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface CreateAvatarRealtimeSessionRequest {
+  ChannelId: string;
+  ImageUrl: string;
+  ActionEnabled?: boolean | undefined;
+  ActionLibraryId?: string | undefined;
+  Moderation?: string | undefined;
+  IdleMotionEnabled?: string | undefined;
+  PublishCdnUrl?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateAvatarRealtimeSessionResponse {
+  LiveId?: string | undefined;
+  Status?: string | undefined;
+  ChannelId?: string | undefined;
+  RelayError?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface CreateCasterRequest {
   CasterName?: string | undefined;
   Description?: string | undefined;
@@ -1653,6 +1671,22 @@ export interface DescribeAvatarEditingLiveResponse {
   LiveId?: string | undefined;
   Status?: string | undefined;
   Phase?: string | undefined;
+  CallMode?: string | undefined;
+  CreatedAt?: string | undefined;
+  StartTime?: string | undefined;
+  EndTime?: string | undefined;
+  TraceId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeAvatarRealtimeSessionRequest {
+  ChannelId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribeAvatarRealtimeSessionResponse {
+  ChannelId?: string | undefined;
+  LiveId?: string | undefined;
+  Status?: string | undefined;
   CallMode?: string | undefined;
   CreatedAt?: string | undefined;
   StartTime?: string | undefined;
@@ -3996,6 +4030,16 @@ export interface InsertTaskTemporaryFilesRequest {
 export interface InsertTaskTemporaryFilesResponse {
   RequestId?: string | undefined;
 }
+export interface InterruptAvatarRealtimeRequest {
+  ChannelId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface InterruptAvatarRealtimeResponse {
+  ChannelId?: string | undefined;
+  LiveId?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyAuditKeywordLibRequest {
   Name: string;
   Description: string;
@@ -4492,6 +4536,27 @@ export interface ResumeLiveStreamRequest {
 export interface ResumeLiveStreamResponse {
   RequestId?: string | undefined;
 }
+export interface SendAvatarRealtimeTextRequest {
+  ChannelId: string;
+  Text?: string | undefined;
+  AudioUrl?: string | undefined;
+  ActionText?: string | undefined;
+  Interrupt?: boolean | undefined;
+  Voice?: string | undefined;
+  Speed?: string | undefined;
+  EnableLLM?: boolean | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface SendAvatarRealtimeTextResponse {
+  ChannelId?: string | undefined;
+  LiveId?: string | undefined;
+  AudioUrl?: string | undefined;
+  DurationMs?: number | undefined;
+  Question?: string | undefined;
+  Answer?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface SendLiveCloudEffectRequest {
   AppName: string;
   PushDomainName: string;
@@ -4570,6 +4635,16 @@ export interface StopAvatarEditingLiveRequest {
   region?: string | undefined;
 }
 export interface StopAvatarEditingLiveResponse {
+  ChannelId?: string | undefined;
+  LiveId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface StopAvatarRealtimeSessionRequest {
+  ChannelId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface StopAvatarRealtimeSessionResponse {
   ChannelId?: string | undefined;
   LiveId?: string | undefined;
   RequestId?: string | undefined;
@@ -4664,6 +4739,27 @@ export interface SwitchAvatarEditingSceneRequest {
 export interface SwitchAvatarEditingSceneResponse {
   ChannelId?: string | undefined;
   LiveId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface LiveAvatarMaterials {
+  ImageUri: string;
+  ImageId?: string | undefined;
+  Kind?: string | undefined;
+  UserText?: string | undefined;
+}
+export type LiveAvatarMaterialsList = Array<LiveAvatarMaterials>;
+export interface SwitchAvatarRealtimePromptRequest {
+  ChannelId: string;
+  OpType?: string | undefined;
+  Images?: LiveAvatarMaterialsList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface SwitchAvatarRealtimePromptResponse {
+  ChannelId?: string | undefined;
+  LiveId?: string | undefined;
+  OpType?: string | undefined;
+  ImageNum?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface SwitchBackupStreamRequest {
@@ -4770,7 +4866,7 @@ export const addCasterMarkWordInfo: API.OperationMethod<
   AddCasterMarkWordInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1848, __c231, 0) as any as S.Schema<AddCasterMarkWordInfoRequest>,
+  input: __S(1896, __c237, 0) as any as S.Schema<AddCasterMarkWordInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<AddCasterMarkWordInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4787,7 +4883,7 @@ export const addCasterOutputInfo: API.OperationMethod<
   AddCasterOutputInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c246, 0) as any as S.Schema<AddCasterOutputInfoRequest>,
+  input: __S(2016, __c252, 0) as any as S.Schema<AddCasterOutputInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<AddCasterOutputInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4804,7 +4900,7 @@ export const addDelayLiveStream: API.OperationMethod<
   AddDelayLiveStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c260, 0) as any as S.Schema<AddDelayLiveStreamRequest>,
+  input: __S(2128, __c266, 0) as any as S.Schema<AddDelayLiveStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<AddDelayLiveStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4821,7 +4917,7 @@ export const addLiveDomain: API.OperationMethod<
   AddLiveDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c272, 0) as any as S.Schema<AddLiveDomainRequest>,
+  input: __S(2224, __c278, 0) as any as S.Schema<AddLiveDomainRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<AddLiveDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4838,8 +4934,8 @@ export const addLiveWatermark: API.OperationMethod<
   AddLiveWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2264, __c283, 0) as any as S.Schema<AddLiveWatermarkRequest>,
-  output: __S(2265, __c283, 1) as any as S.Schema<AddLiveWatermarkResponse>,
+  input: __S(2312, __c289, 0) as any as S.Schema<AddLiveWatermarkRequest>,
+  output: __S(2313, __c289, 1) as any as S.Schema<AddLiveWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4855,8 +4951,8 @@ export const authenticateDomainOwner: API.OperationMethod<
   AuthenticateDomainOwnerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c294, 0) as any as S.Schema<AuthenticateDomainOwnerRequest>,
-  output: __S(2353, __c294, 1) as any as S.Schema<AuthenticateDomainOwnerResponse>,
+  input: __S(2400, __c300, 0) as any as S.Schema<AuthenticateDomainOwnerRequest>,
+  output: __S(2401, __c300, 1) as any as S.Schema<AuthenticateDomainOwnerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4872,7 +4968,7 @@ export const cancelCommonMixStream: API.OperationMethod<
   CancelCommonMixStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2440, __c305, 0) as any as S.Schema<CancelCommonMixStreamRequest>,
+  input: __S(2488, __c311, 0) as any as S.Schema<CancelCommonMixStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CancelCommonMixStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4957,8 +5053,8 @@ export const createAuditKeywordLib: API.OperationMethod<
   CreateAuditKeywordLibError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<CreateAuditKeywordLibRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<CreateAuditKeywordLibResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<CreateAuditKeywordLibRequest>,
+  output: __S(481, __c60, 1) as any as S.Schema<CreateAuditKeywordLibResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4974,8 +5070,8 @@ export const createAuditKeywords: API.OperationMethod<
   CreateAuditKeywordsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(586, __c73, 2) as any as S.Schema<CreateAuditKeywordsRequest>,
-  output: __S(587, __c73, 3) as any as S.Schema<CreateAuditKeywordsResponse>,
+  input: __S(578, __c72, 2) as any as S.Schema<CreateAuditKeywordsRequest>,
+  output: __S(579, __c72, 3) as any as S.Schema<CreateAuditKeywordsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4991,7 +5087,7 @@ export const createAuditRule: API.OperationMethod<
   CreateAuditRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<CreateAuditRuleRequest>,
+  input: __S(688, __c86, 0) as any as S.Schema<CreateAuditRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateAuditRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5009,7 +5105,7 @@ export const createAuditTemplate: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c100, 0) as any as S.Schema<CreateAuditTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateAuditTemplateResponse>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateAuditTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5035,6 +5131,23 @@ export const createAvatarEditingLive: API.OperationMethod<
   span: "CreateAvatarEditingLive",
 }));
 
+export type CreateAvatarRealtimeSessionError = TencentCloudOpError;
+export const createAvatarRealtimeSession: API.OperationMethod<
+  CreateAvatarRealtimeSessionRequest,
+  CreateAvatarRealtimeSessionResponse,
+  CreateAvatarRealtimeSessionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1016, __c127, 0) as any as S.Schema<CreateAvatarRealtimeSessionRequest>,
+  output: __S(1017, __c127, 1) as any as S.Schema<CreateAvatarRealtimeSessionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAvatarRealtimeSession",
+}));
+
 export type CreateCasterError = TencentCloudOpError;
 export const createCaster: API.OperationMethod<
   CreateCasterRequest,
@@ -5042,7 +5155,7 @@ export const createCaster: API.OperationMethod<
   CreateCasterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1016, __c127, 0) as any as S.Schema<CreateCasterRequest>,
+  input: __S(1128, __c141, 0) as any as S.Schema<CreateCasterRequest>,
   output: __S(168, __c21, 0) as any as S.Schema<CreateCasterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5059,8 +5172,8 @@ export const createCasterInputPushUrl: API.OperationMethod<
   CreateCasterInputPushUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c141, 0) as any as S.Schema<CreateCasterInputPushUrlRequest>,
-  output: __S(1129, __c141, 1) as any as S.Schema<CreateCasterInputPushUrlResponse>,
+  input: __S(1216, __c152, 0) as any as S.Schema<CreateCasterInputPushUrlRequest>,
+  output: __S(1217, __c152, 1) as any as S.Schema<CreateCasterInputPushUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5076,8 +5189,8 @@ export const createCasterPgm: API.OperationMethod<
   CreateCasterPgmError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c152, 0) as any as S.Schema<CreateCasterPgmRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateCasterPgmResponse>,
+  input: __S(1304, __c163, 0) as any as S.Schema<CreateCasterPgmRequest>,
+  output: __S(1312, __c164, 0) as any as S.Schema<CreateCasterPgmResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5093,8 +5206,8 @@ export const createCasterPgmFromPvw: API.OperationMethod<
   CreateCasterPgmFromPvwError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c166, 0) as any as S.Schema<CreateCasterPgmFromPvwRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateCasterPgmFromPvwResponse>,
+  input: __S(1424, __c178, 0) as any as S.Schema<CreateCasterPgmFromPvwRequest>,
+  output: __S(1312, __c164, 0) as any as S.Schema<CreateCasterPgmFromPvwResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5110,8 +5223,8 @@ export const createCasterPvw: API.OperationMethod<
   CreateCasterPvwError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1416, __c177, 0) as any as S.Schema<CreateCasterPvwRequest>,
-  output: __S(1417, __c177, 1) as any as S.Schema<CreateCasterPvwResponse>,
+  input: __S(1512, __c189, 0) as any as S.Schema<CreateCasterPvwRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<CreateCasterPvwResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5127,7 +5240,7 @@ export const createCommonMixStream: API.OperationMethod<
   CreateCommonMixStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1511, __c188, 7) as any as S.Schema<CreateCommonMixStreamRequest>,
+  input: __S(1607, __c200, 7) as any as S.Schema<CreateCommonMixStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateCommonMixStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5144,8 +5257,8 @@ export const createCustomDictTemplate: API.OperationMethod<
   CreateCustomDictTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1592, __c199, 0) as any as S.Schema<CreateCustomDictTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateCustomDictTemplateResponse>,
+  input: __S(1688, __c211, 0) as any as S.Schema<CreateCustomDictTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateCustomDictTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5161,8 +5274,8 @@ export const createLiveAvatarCloneFigure: API.OperationMethod<
   CreateLiveAvatarCloneFigureError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1688, __c211, 0) as any as S.Schema<CreateLiveAvatarCloneFigureRequest>,
-  output: __S(1689, __c211, 1) as any as S.Schema<CreateLiveAvatarCloneFigureResponse>,
+  input: __S(1784, __c223, 0) as any as S.Schema<CreateLiveAvatarCloneFigureRequest>,
+  output: __S(1785, __c223, 1) as any as S.Schema<CreateLiveAvatarCloneFigureResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5178,7 +5291,7 @@ export const createLiveAvatarRoom: API.OperationMethod<
   CreateLiveAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1784, __c223, 0) as any as S.Schema<CreateLiveAvatarRoomRequest>,
+  input: __S(1872, __c234, 0) as any as S.Schema<CreateLiveAvatarRoomRequest>,
   output: __S(272, __c34, 0) as any as S.Schema<CreateLiveAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5195,8 +5308,8 @@ export const createLiveAvatarScript: API.OperationMethod<
   CreateLiveAvatarScriptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1832, __c229, 0) as any as S.Schema<CreateLiveAvatarScriptRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<CreateLiveAvatarScriptResponse>,
+  input: __S(1888, __c236, 0) as any as S.Schema<CreateLiveAvatarScriptRequest>,
+  output: __S(1889, __c236, 1) as any as S.Schema<CreateLiveAvatarScriptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5212,7 +5325,7 @@ export const createLiveCallbackRule: API.OperationMethod<
   CreateLiveCallbackRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c230, 0) as any as S.Schema<CreateLiveCallbackRuleRequest>,
+  input: __S(1912, __c239, 0) as any as S.Schema<CreateLiveCallbackRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveCallbackRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5229,8 +5342,8 @@ export const createLiveCallbackTemplate: API.OperationMethod<
   CreateLiveCallbackTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1864, __c233, 0) as any as S.Schema<CreateLiveCallbackTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveCallbackTemplateResponse>,
+  input: __S(1920, __c240, 0) as any as S.Schema<CreateLiveCallbackTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveCallbackTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5246,8 +5359,8 @@ export const createLiveCloudEffect: API.OperationMethod<
   CreateLiveCloudEffectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c234, 0) as any as S.Schema<CreateLiveCloudEffectRequest>,
-  output: __S(1873, __c234, 1) as any as S.Schema<CreateLiveCloudEffectResponse>,
+  input: __S(1928, __c241, 0) as any as S.Schema<CreateLiveCloudEffectRequest>,
+  output: __S(1929, __c241, 1) as any as S.Schema<CreateLiveCloudEffectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5263,7 +5376,7 @@ export const createLivePadRule: API.OperationMethod<
   CreateLivePadRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1880, __c235, 0) as any as S.Schema<CreateLivePadRuleRequest>,
+  input: __S(1936, __c242, 0) as any as S.Schema<CreateLivePadRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLivePadRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5280,8 +5393,8 @@ export const createLivePadTemplate: API.OperationMethod<
   CreateLivePadTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c236, 0) as any as S.Schema<CreateLivePadTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLivePadTemplateResponse>,
+  input: __S(1944, __c243, 0) as any as S.Schema<CreateLivePadTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLivePadTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5297,8 +5410,8 @@ export const createLivePullStreamTask: API.OperationMethod<
   CreateLivePullStreamTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1896, __c237, 0) as any as S.Schema<CreateLivePullStreamTaskRequest>,
-  output: __S(1912, __c239, 0) as any as S.Schema<CreateLivePullStreamTaskResponse>,
+  input: __S(1952, __c244, 0) as any as S.Schema<CreateLivePullStreamTaskRequest>,
+  output: __S(1968, __c246, 0) as any as S.Schema<CreateLivePullStreamTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5314,8 +5427,8 @@ export const createLiveRecord: API.OperationMethod<
   CreateLiveRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c240, 0) as any as S.Schema<CreateLiveRecordRequest>,
-  output: __S(1921, __c240, 1) as any as S.Schema<CreateLiveRecordResponse>,
+  input: __S(1976, __c247, 0) as any as S.Schema<CreateLiveRecordRequest>,
+  output: __S(1977, __c247, 1) as any as S.Schema<CreateLiveRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5331,7 +5444,7 @@ export const createLiveRecordRule: API.OperationMethod<
   CreateLiveRecordRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1928, __c241, 0) as any as S.Schema<CreateLiveRecordRuleRequest>,
+  input: __S(1984, __c248, 0) as any as S.Schema<CreateLiveRecordRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveRecordRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5348,8 +5461,8 @@ export const createLiveRecordTemplate: API.OperationMethod<
   CreateLiveRecordTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c242, 0) as any as S.Schema<CreateLiveRecordTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveRecordTemplateResponse>,
+  input: __S(1992, __c249, 0) as any as S.Schema<CreateLiveRecordTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveRecordTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5365,7 +5478,7 @@ export const createLiveSmartEraseRule: API.OperationMethod<
   CreateLiveSmartEraseRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c244, 0) as any as S.Schema<CreateLiveSmartEraseRuleRequest>,
+  input: __S(2008, __c251, 0) as any as S.Schema<CreateLiveSmartEraseRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveSmartEraseRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5382,8 +5495,8 @@ export const createLiveSmartEraseTemplate: API.OperationMethod<
   CreateLiveSmartEraseTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1960, __c245, 0) as any as S.Schema<CreateLiveSmartEraseTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveSmartEraseTemplateResponse>,
+  input: __S(2032, __c254, 0) as any as S.Schema<CreateLiveSmartEraseTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveSmartEraseTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5399,7 +5512,7 @@ export const createLiveSnapshotRule: API.OperationMethod<
   CreateLiveSnapshotRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c248, 0) as any as S.Schema<CreateLiveSnapshotRuleRequest>,
+  input: __S(2040, __c255, 0) as any as S.Schema<CreateLiveSnapshotRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveSnapshotRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5416,8 +5529,8 @@ export const createLiveSnapshotTemplate: API.OperationMethod<
   CreateLiveSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1992, __c249, 0) as any as S.Schema<CreateLiveSnapshotTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveSnapshotTemplateResponse>,
+  input: __S(2048, __c256, 0) as any as S.Schema<CreateLiveSnapshotTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5433,8 +5546,8 @@ export const createLiveStreamMonitor: API.OperationMethod<
   CreateLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c250, 0) as any as S.Schema<CreateLiveStreamMonitorRequest>,
-  output: __S(2001, __c250, 1) as any as S.Schema<CreateLiveStreamMonitorResponse>,
+  input: __S(2056, __c257, 0) as any as S.Schema<CreateLiveStreamMonitorRequest>,
+  output: __S(2057, __c257, 1) as any as S.Schema<CreateLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5450,7 +5563,7 @@ export const createLiveTimeShiftRule: API.OperationMethod<
   CreateLiveTimeShiftRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c252, 0) as any as S.Schema<CreateLiveTimeShiftRuleRequest>,
+  input: __S(2072, __c259, 0) as any as S.Schema<CreateLiveTimeShiftRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveTimeShiftRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5467,8 +5580,8 @@ export const createLiveTimeShiftTemplate: API.OperationMethod<
   CreateLiveTimeShiftTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2024, __c253, 0) as any as S.Schema<CreateLiveTimeShiftTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveTimeShiftTemplateResponse>,
+  input: __S(2080, __c260, 0) as any as S.Schema<CreateLiveTimeShiftTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveTimeShiftTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5484,7 +5597,7 @@ export const createLiveTranscodeRule: API.OperationMethod<
   CreateLiveTranscodeRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c254, 0) as any as S.Schema<CreateLiveTranscodeRuleRequest>,
+  input: __S(2088, __c261, 0) as any as S.Schema<CreateLiveTranscodeRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveTranscodeRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5501,8 +5614,8 @@ export const createLiveTranscodeTemplate: API.OperationMethod<
   CreateLiveTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2040, __c255, 0) as any as S.Schema<CreateLiveTranscodeTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateLiveTranscodeTemplateResponse>,
+  input: __S(2096, __c262, 0) as any as S.Schema<CreateLiveTranscodeTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateLiveTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5518,7 +5631,7 @@ export const createLiveWatermarkRule: API.OperationMethod<
   CreateLiveWatermarkRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2056, __c257, 0) as any as S.Schema<CreateLiveWatermarkRuleRequest>,
+  input: __S(2112, __c264, 0) as any as S.Schema<CreateLiveWatermarkRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<CreateLiveWatermarkRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5535,8 +5648,8 @@ export const createPullStreamConfig: API.OperationMethod<
   CreatePullStreamConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c258, 0) as any as S.Schema<CreatePullStreamConfigRequest>,
-  output: __S(2065, __c258, 1) as any as S.Schema<CreatePullStreamConfigResponse>,
+  input: __S(2120, __c265, 0) as any as S.Schema<CreatePullStreamConfigRequest>,
+  output: __S(2121, __c265, 1) as any as S.Schema<CreatePullStreamConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5552,8 +5665,8 @@ export const createRecordTask: API.OperationMethod<
   CreateRecordTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2072, __c259, 0) as any as S.Schema<CreateRecordTaskRequest>,
-  output: __S(1912, __c239, 0) as any as S.Schema<CreateRecordTaskResponse>,
+  input: __S(2136, __c267, 0) as any as S.Schema<CreateRecordTaskRequest>,
+  output: __S(1968, __c246, 0) as any as S.Schema<CreateRecordTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5569,8 +5682,8 @@ export const createSceneVideoTask: API.OperationMethod<
   CreateSceneVideoTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2094, __c261, 6) as any as S.Schema<CreateSceneVideoTaskRequest>,
-  output: __S(1912, __c239, 0) as any as S.Schema<CreateSceneVideoTaskResponse>,
+  input: __S(2150, __c268, 6) as any as S.Schema<CreateSceneVideoTaskRequest>,
+  output: __S(1968, __c246, 0) as any as S.Schema<CreateSceneVideoTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5586,8 +5699,8 @@ export const createScreenshotTask: API.OperationMethod<
   CreateScreenshotTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c262, 0) as any as S.Schema<CreateScreenshotTaskRequest>,
-  output: __S(1912, __c239, 0) as any as S.Schema<CreateScreenshotTaskResponse>,
+  input: __S(2152, __c269, 0) as any as S.Schema<CreateScreenshotTaskRequest>,
+  output: __S(1968, __c246, 0) as any as S.Schema<CreateScreenshotTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5603,8 +5716,8 @@ export const createSubtitleTemplate: API.OperationMethod<
   CreateSubtitleTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2104, __c263, 0) as any as S.Schema<CreateSubtitleTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<CreateSubtitleTemplateResponse>,
+  input: __S(2160, __c270, 0) as any as S.Schema<CreateSubtitleTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<CreateSubtitleTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5620,8 +5733,8 @@ export const createVideoRedrawTask: API.OperationMethod<
   CreateVideoRedrawTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2123, __c265, 3) as any as S.Schema<CreateVideoRedrawTaskRequest>,
-  output: __S(1912, __c239, 0) as any as S.Schema<CreateVideoRedrawTaskResponse>,
+  input: __S(2179, __c272, 3) as any as S.Schema<CreateVideoRedrawTaskRequest>,
+  output: __S(1968, __c246, 0) as any as S.Schema<CreateVideoRedrawTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5637,8 +5750,8 @@ export const deleteAuditImages: API.OperationMethod<
   DeleteAuditImagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c266, 0) as any as S.Schema<DeleteAuditImagesRequest>,
-  output: __S(2131, __c266, 3) as any as S.Schema<DeleteAuditImagesResponse>,
+  input: __S(2184, __c273, 0) as any as S.Schema<DeleteAuditImagesRequest>,
+  output: __S(2187, __c273, 3) as any as S.Schema<DeleteAuditImagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5654,7 +5767,7 @@ export const deleteAuditKeywordLib: API.OperationMethod<
   DeleteAuditKeywordLibError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2136, __c267, 0) as any as S.Schema<DeleteAuditKeywordLibRequest>,
+  input: __S(2192, __c274, 0) as any as S.Schema<DeleteAuditKeywordLibRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteAuditKeywordLibResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5671,8 +5784,8 @@ export const deleteAuditKeywords: API.OperationMethod<
   DeleteAuditKeywordsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c268, 0) as any as S.Schema<DeleteAuditKeywordsRequest>,
-  output: __S(2147, __c268, 3) as any as S.Schema<DeleteAuditKeywordsResponse>,
+  input: __S(2200, __c275, 0) as any as S.Schema<DeleteAuditKeywordsRequest>,
+  output: __S(2203, __c275, 3) as any as S.Schema<DeleteAuditKeywordsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5688,7 +5801,7 @@ export const deleteAuditRule: API.OperationMethod<
   DeleteAuditRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2152, __c269, 0) as any as S.Schema<DeleteAuditRuleRequest>,
+  input: __S(2208, __c276, 0) as any as S.Schema<DeleteAuditRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteAuditRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5705,7 +5818,7 @@ export const deleteAuditTemplate: API.OperationMethod<
   DeleteAuditTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c270, 0) as any as S.Schema<DeleteAuditTemplateRequest>,
+  input: __S(2216, __c277, 0) as any as S.Schema<DeleteAuditTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteAuditTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5722,7 +5835,7 @@ export const deleteCaster: API.OperationMethod<
   DeleteCasterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2168, __c271, 0) as any as S.Schema<DeleteCasterRequest>,
+  input: __S(2232, __c279, 0) as any as S.Schema<DeleteCasterRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5739,7 +5852,7 @@ export const deleteCasterInputInfo: API.OperationMethod<
   DeleteCasterInputInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2184, __c273, 0) as any as S.Schema<DeleteCasterInputInfoRequest>,
+  input: __S(2240, __c280, 0) as any as S.Schema<DeleteCasterInputInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterInputInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5756,7 +5869,7 @@ export const deleteCasterLayoutInfo: API.OperationMethod<
   DeleteCasterLayoutInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c274, 0) as any as S.Schema<DeleteCasterLayoutInfoRequest>,
+  input: __S(2248, __c281, 0) as any as S.Schema<DeleteCasterLayoutInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterLayoutInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5773,7 +5886,7 @@ export const deleteCasterMarkPicInfo: API.OperationMethod<
   DeleteCasterMarkPicInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2200, __c275, 0) as any as S.Schema<DeleteCasterMarkPicInfoRequest>,
+  input: __S(2256, __c282, 0) as any as S.Schema<DeleteCasterMarkPicInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterMarkPicInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5790,7 +5903,7 @@ export const deleteCasterMarkWordInfo: API.OperationMethod<
   DeleteCasterMarkWordInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c276, 0) as any as S.Schema<DeleteCasterMarkWordInfoRequest>,
+  input: __S(2264, __c283, 0) as any as S.Schema<DeleteCasterMarkWordInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterMarkWordInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5807,7 +5920,7 @@ export const deleteCasterOutputInfo: API.OperationMethod<
   DeleteCasterOutputInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2216, __c277, 0) as any as S.Schema<DeleteCasterOutputInfoRequest>,
+  input: __S(2272, __c284, 0) as any as S.Schema<DeleteCasterOutputInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteCasterOutputInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5824,7 +5937,7 @@ export const deleteLiveAvatarCloneFigure: API.OperationMethod<
   DeleteLiveAvatarCloneFigureError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c278, 0) as any as S.Schema<DeleteLiveAvatarCloneFigureRequest>,
+  input: __S(2280, __c285, 0) as any as S.Schema<DeleteLiveAvatarCloneFigureRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveAvatarCloneFigureResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5841,7 +5954,7 @@ export const deleteLiveAvatarRoom: API.OperationMethod<
   DeleteLiveAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2232, __c279, 0) as any as S.Schema<DeleteLiveAvatarRoomRequest>,
+  input: __S(2288, __c286, 0) as any as S.Schema<DeleteLiveAvatarRoomRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5858,7 +5971,7 @@ export const deleteLiveAvatarScript: API.OperationMethod<
   DeleteLiveAvatarScriptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c280, 0) as any as S.Schema<DeleteLiveAvatarScriptRequest>,
+  input: __S(2296, __c287, 0) as any as S.Schema<DeleteLiveAvatarScriptRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveAvatarScriptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5875,7 +5988,7 @@ export const deleteLiveCallbackRule: API.OperationMethod<
   DeleteLiveCallbackRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2248, __c281, 0) as any as S.Schema<DeleteLiveCallbackRuleRequest>,
+  input: __S(2304, __c288, 0) as any as S.Schema<DeleteLiveCallbackRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveCallbackRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5892,7 +6005,7 @@ export const deleteLiveCallbackTemplate: API.OperationMethod<
   DeleteLiveCallbackTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c282, 0) as any as S.Schema<DeleteLiveCallbackTemplateRequest>,
+  input: __S(2320, __c290, 0) as any as S.Schema<DeleteLiveCallbackTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveCallbackTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5909,7 +6022,7 @@ export const deleteLiveDomain: API.OperationMethod<
   DeleteLiveDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c284, 0) as any as S.Schema<DeleteLiveDomainRequest>,
+  input: __S(2328, __c291, 0) as any as S.Schema<DeleteLiveDomainRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5926,7 +6039,7 @@ export const deleteLivePadRule: API.OperationMethod<
   DeleteLivePadRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2280, __c285, 0) as any as S.Schema<DeleteLivePadRuleRequest>,
+  input: __S(2336, __c292, 0) as any as S.Schema<DeleteLivePadRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLivePadRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5943,7 +6056,7 @@ export const deleteLivePadTemplate: API.OperationMethod<
   DeleteLivePadTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c286, 0) as any as S.Schema<DeleteLivePadTemplateRequest>,
+  input: __S(2344, __c293, 0) as any as S.Schema<DeleteLivePadTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLivePadTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5960,7 +6073,7 @@ export const deleteLivePullStreamTask: API.OperationMethod<
   DeleteLivePullStreamTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2296, __c287, 0) as any as S.Schema<DeleteLivePullStreamTaskRequest>,
+  input: __S(2352, __c294, 0) as any as S.Schema<DeleteLivePullStreamTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLivePullStreamTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5977,7 +6090,7 @@ export const deleteLiveRecord: API.OperationMethod<
   DeleteLiveRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c288, 0) as any as S.Schema<DeleteLiveRecordRequest>,
+  input: __S(2360, __c295, 0) as any as S.Schema<DeleteLiveRecordRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5994,7 +6107,7 @@ export const deleteLiveRecordRule: API.OperationMethod<
   DeleteLiveRecordRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2312, __c289, 0) as any as S.Schema<DeleteLiveRecordRuleRequest>,
+  input: __S(2368, __c296, 0) as any as S.Schema<DeleteLiveRecordRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveRecordRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6011,7 +6124,7 @@ export const deleteLiveRecordTemplate: API.OperationMethod<
   DeleteLiveRecordTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c290, 0) as any as S.Schema<DeleteLiveRecordTemplateRequest>,
+  input: __S(2376, __c297, 0) as any as S.Schema<DeleteLiveRecordTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveRecordTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6028,7 +6141,7 @@ export const deleteLiveSmartEraseRule: API.OperationMethod<
   DeleteLiveSmartEraseRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2328, __c291, 0) as any as S.Schema<DeleteLiveSmartEraseRuleRequest>,
+  input: __S(2384, __c298, 0) as any as S.Schema<DeleteLiveSmartEraseRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveSmartEraseRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6045,7 +6158,7 @@ export const deleteLiveSmartEraseTemplate: API.OperationMethod<
   DeleteLiveSmartEraseTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c292, 0) as any as S.Schema<DeleteLiveSmartEraseTemplateRequest>,
+  input: __S(2392, __c299, 0) as any as S.Schema<DeleteLiveSmartEraseTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveSmartEraseTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6062,7 +6175,7 @@ export const deleteLiveSnapshotRule: API.OperationMethod<
   DeleteLiveSnapshotRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2344, __c293, 0) as any as S.Schema<DeleteLiveSnapshotRuleRequest>,
+  input: __S(2408, __c301, 0) as any as S.Schema<DeleteLiveSnapshotRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveSnapshotRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6079,7 +6192,7 @@ export const deleteLiveSnapshotTemplate: API.OperationMethod<
   DeleteLiveSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2360, __c295, 0) as any as S.Schema<DeleteLiveSnapshotTemplateRequest>,
+  input: __S(2416, __c302, 0) as any as S.Schema<DeleteLiveSnapshotTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6096,7 +6209,7 @@ export const deleteLiveStreamMonitor: API.OperationMethod<
   DeleteLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c296, 0) as any as S.Schema<DeleteLiveStreamMonitorRequest>,
+  input: __S(2424, __c303, 0) as any as S.Schema<DeleteLiveStreamMonitorRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6113,7 +6226,7 @@ export const deleteLiveTimeShiftRule: API.OperationMethod<
   DeleteLiveTimeShiftRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2376, __c297, 0) as any as S.Schema<DeleteLiveTimeShiftRuleRequest>,
+  input: __S(2432, __c304, 0) as any as S.Schema<DeleteLiveTimeShiftRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveTimeShiftRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6130,7 +6243,7 @@ export const deleteLiveTimeShiftTemplate: API.OperationMethod<
   DeleteLiveTimeShiftTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c298, 0) as any as S.Schema<DeleteLiveTimeShiftTemplateRequest>,
+  input: __S(2440, __c305, 0) as any as S.Schema<DeleteLiveTimeShiftTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveTimeShiftTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6147,7 +6260,7 @@ export const deleteLiveTranscodeRule: API.OperationMethod<
   DeleteLiveTranscodeRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2392, __c299, 0) as any as S.Schema<DeleteLiveTranscodeRuleRequest>,
+  input: __S(2448, __c306, 0) as any as S.Schema<DeleteLiveTranscodeRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveTranscodeRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6164,7 +6277,7 @@ export const deleteLiveTranscodeTemplate: API.OperationMethod<
   DeleteLiveTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c300, 0) as any as S.Schema<DeleteLiveTranscodeTemplateRequest>,
+  input: __S(2456, __c307, 0) as any as S.Schema<DeleteLiveTranscodeTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6181,7 +6294,7 @@ export const deleteLiveWatermark: API.OperationMethod<
   DeleteLiveWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2408, __c301, 0) as any as S.Schema<DeleteLiveWatermarkRequest>,
+  input: __S(2464, __c308, 0) as any as S.Schema<DeleteLiveWatermarkRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6198,7 +6311,7 @@ export const deleteLiveWatermarkRule: API.OperationMethod<
   DeleteLiveWatermarkRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c302, 0) as any as S.Schema<DeleteLiveWatermarkRuleRequest>,
+  input: __S(2472, __c309, 0) as any as S.Schema<DeleteLiveWatermarkRuleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteLiveWatermarkRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6215,7 +6328,7 @@ export const deletePullStreamConfig: API.OperationMethod<
   DeletePullStreamConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2424, __c303, 0) as any as S.Schema<DeletePullStreamConfigRequest>,
+  input: __S(2480, __c310, 0) as any as S.Schema<DeletePullStreamConfigRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeletePullStreamConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6232,7 +6345,7 @@ export const deleteRecordTask: API.OperationMethod<
   DeleteRecordTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c304, 0) as any as S.Schema<DeleteRecordTaskRequest>,
+  input: __S(2496, __c312, 0) as any as S.Schema<DeleteRecordTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteRecordTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6249,7 +6362,7 @@ export const deleteScreenshotTask: API.OperationMethod<
   DeleteScreenshotTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c306, 0) as any as S.Schema<DeleteScreenshotTaskRequest>,
+  input: __S(2504, __c313, 0) as any as S.Schema<DeleteScreenshotTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DeleteScreenshotTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6266,8 +6379,8 @@ export const describeAIGCTaskStatus: API.OperationMethod<
   DescribeAIGCTaskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2456, __c307, 0) as any as S.Schema<DescribeAIGCTaskStatusRequest>,
-  output: __S(2457, __c307, 1) as any as S.Schema<DescribeAIGCTaskStatusResponse>,
+  input: __S(2512, __c314, 0) as any as S.Schema<DescribeAIGCTaskStatusRequest>,
+  output: __S(2513, __c314, 1) as any as S.Schema<DescribeAIGCTaskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6283,8 +6396,8 @@ export const describeAllStreamPlayInfoList: API.OperationMethod<
   DescribeAllStreamPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c308, 0) as any as S.Schema<DescribeAllStreamPlayInfoListRequest>,
-  output: __S(2467, __c308, 3) as any as S.Schema<DescribeAllStreamPlayInfoListResponse>,
+  input: __S(2520, __c315, 0) as any as S.Schema<DescribeAllStreamPlayInfoListRequest>,
+  output: __S(2523, __c315, 3) as any as S.Schema<DescribeAllStreamPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6300,8 +6413,8 @@ export const describeAreaBillBandwidthAndFluxList: API.OperationMethod<
   DescribeAreaBillBandwidthAndFluxListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2472, __c309, 0) as any as S.Schema<DescribeAreaBillBandwidthAndFluxListRequest>,
-  output: __S(2477, __c309, 5) as any as S.Schema<DescribeAreaBillBandwidthAndFluxListResponse>,
+  input: __S(2528, __c316, 0) as any as S.Schema<DescribeAreaBillBandwidthAndFluxListRequest>,
+  output: __S(2533, __c316, 5) as any as S.Schema<DescribeAreaBillBandwidthAndFluxListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6317,8 +6430,8 @@ export const describeAuditGroupTag: API.OperationMethod<
   DescribeAuditGroupTagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2488, __c311, 0) as any as S.Schema<DescribeAuditGroupTagRequest>,
-  output: __S(2495, __c311, 7) as any as S.Schema<DescribeAuditGroupTagResponse>,
+  input: __S(2544, __c318, 0) as any as S.Schema<DescribeAuditGroupTagRequest>,
+  output: __S(2551, __c318, 7) as any as S.Schema<DescribeAuditGroupTagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6334,8 +6447,8 @@ export const describeAuditImages: API.OperationMethod<
   DescribeAuditImagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c312, 0) as any as S.Schema<DescribeAuditImagesRequest>,
-  output: __S(2499, __c312, 3) as any as S.Schema<DescribeAuditImagesResponse>,
+  input: __S(2552, __c319, 0) as any as S.Schema<DescribeAuditImagesRequest>,
+  output: __S(2555, __c319, 3) as any as S.Schema<DescribeAuditImagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6351,8 +6464,8 @@ export const describeAuditKeywordLibs: API.OperationMethod<
   DescribeAuditKeywordLibsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2504, __c313, 0) as any as S.Schema<DescribeAuditKeywordLibsRequest>,
-  output: __S(2507, __c313, 3) as any as S.Schema<DescribeAuditKeywordLibsResponse>,
+  input: __S(2560, __c320, 0) as any as S.Schema<DescribeAuditKeywordLibsRequest>,
+  output: __S(2563, __c320, 3) as any as S.Schema<DescribeAuditKeywordLibsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6368,8 +6481,8 @@ export const describeAuditKeywords: API.OperationMethod<
   DescribeAuditKeywordsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c314, 0) as any as S.Schema<DescribeAuditKeywordsRequest>,
-  output: __S(2513, __c314, 1) as any as S.Schema<DescribeAuditKeywordsResponse>,
+  input: __S(2568, __c321, 0) as any as S.Schema<DescribeAuditKeywordsRequest>,
+  output: __S(2569, __c321, 1) as any as S.Schema<DescribeAuditKeywordsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6385,8 +6498,8 @@ export const describeAuditRules: API.OperationMethod<
   DescribeAuditRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2520, __c315, 0) as any as S.Schema<DescribeAuditRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeAuditRulesResponse>,
+  input: __S(2576, __c322, 0) as any as S.Schema<DescribeAuditRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeAuditRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6402,8 +6515,8 @@ export const describeAuditTemplate: API.OperationMethod<
   DescribeAuditTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2536, __c317, 0) as any as S.Schema<DescribeAuditTemplateRequest>,
-  output: __S(2537, __c317, 1) as any as S.Schema<DescribeAuditTemplateResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DescribeAuditTemplateRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<DescribeAuditTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6419,8 +6532,8 @@ export const describeAuditTemplates: API.OperationMethod<
   DescribeAuditTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DescribeAuditTemplatesRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<DescribeAuditTemplatesResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DescribeAuditTemplatesRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<DescribeAuditTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6436,14 +6549,31 @@ export const describeAvatarEditingLive: API.OperationMethod<
   DescribeAvatarEditingLiveError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DescribeAvatarEditingLiveRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DescribeAvatarEditingLiveResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DescribeAvatarEditingLiveRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<DescribeAvatarEditingLiveResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DescribeAvatarEditingLive",
+}));
+
+export type DescribeAvatarRealtimeSessionError = TencentCloudOpError;
+export const describeAvatarRealtimeSession: API.OperationMethod<
+  DescribeAvatarRealtimeSessionRequest,
+  DescribeAvatarRealtimeSessionResponse,
+  DescribeAvatarRealtimeSessionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<DescribeAvatarRealtimeSessionRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<DescribeAvatarRealtimeSessionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeAvatarRealtimeSession",
 }));
 
 export type DescribeBackupStreamListError = TencentCloudOpError;
@@ -6453,8 +6583,8 @@ export const describeBackupStreamList: API.OperationMethod<
   DescribeBackupStreamListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DescribeBackupStreamListRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<DescribeBackupStreamListResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DescribeBackupStreamListRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<DescribeBackupStreamListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6470,8 +6600,8 @@ export const describeBillBandwidthAndFluxList: API.OperationMethod<
   DescribeBillBandwidthAndFluxListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DescribeBillBandwidthAndFluxListRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DescribeBillBandwidthAndFluxListResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<DescribeBillBandwidthAndFluxListRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DescribeBillBandwidthAndFluxListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6487,8 +6617,8 @@ export const describeCallbackRecordsList: API.OperationMethod<
   DescribeCallbackRecordsListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DescribeCallbackRecordsListRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<DescribeCallbackRecordsListResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<DescribeCallbackRecordsListRequest>,
+  output: __S(123, __c15, 3) as any as S.Schema<DescribeCallbackRecordsListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6504,8 +6634,8 @@ export const describeCaster: API.OperationMethod<
   DescribeCasterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DescribeCasterRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<DescribeCasterResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DescribeCasterRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<DescribeCasterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6521,8 +6651,8 @@ export const describeCasterDisplayInfo: API.OperationMethod<
   DescribeCasterDisplayInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DescribeCasterDisplayInfoRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<DescribeCasterDisplayInfoResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<DescribeCasterDisplayInfoRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<DescribeCasterDisplayInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6538,8 +6668,8 @@ export const describeCasterEmergencyStatus: API.OperationMethod<
   DescribeCasterEmergencyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DescribeCasterEmergencyStatusRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DescribeCasterEmergencyStatusResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DescribeCasterEmergencyStatusRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DescribeCasterEmergencyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6555,8 +6685,8 @@ export const describeCasterInputInfos: API.OperationMethod<
   DescribeCasterInputInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DescribeCasterInputInfosRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<DescribeCasterInputInfosResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DescribeCasterInputInfosRequest>,
+  output: __S(178, __c22, 2) as any as S.Schema<DescribeCasterInputInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6572,8 +6702,8 @@ export const describeCasterLayoutInfos: API.OperationMethod<
   DescribeCasterLayoutInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DescribeCasterLayoutInfosRequest>,
-  output: __S(154, __c19, 2) as any as S.Schema<DescribeCasterLayoutInfosResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DescribeCasterLayoutInfosRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<DescribeCasterLayoutInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6589,8 +6719,8 @@ export const describeCasterList: API.OperationMethod<
   DescribeCasterListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DescribeCasterListRequest>,
-  output: __S(179, __c22, 3) as any as S.Schema<DescribeCasterListResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DescribeCasterListRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<DescribeCasterListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6606,8 +6736,8 @@ export const describeCasterMarkPicInfos: API.OperationMethod<
   DescribeCasterMarkPicInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DescribeCasterMarkPicInfosRequest>,
-  output: __S(186, __c23, 2) as any as S.Schema<DescribeCasterMarkPicInfosResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DescribeCasterMarkPicInfosRequest>,
+  output: __S(202, __c25, 2) as any as S.Schema<DescribeCasterMarkPicInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6623,8 +6753,8 @@ export const describeCasterMarkWordInfos: API.OperationMethod<
   DescribeCasterMarkWordInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeCasterMarkWordInfosRequest>,
-  output: __S(194, __c24, 2) as any as S.Schema<DescribeCasterMarkWordInfosResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DescribeCasterMarkWordInfosRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<DescribeCasterMarkWordInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6640,8 +6770,8 @@ export const describeCasterOutputInfos: API.OperationMethod<
   DescribeCasterOutputInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DescribeCasterOutputInfosRequest>,
-  output: __S(202, __c25, 2) as any as S.Schema<DescribeCasterOutputInfosResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DescribeCasterOutputInfosRequest>,
+  output: __S(218, __c27, 2) as any as S.Schema<DescribeCasterOutputInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6657,8 +6787,8 @@ export const describeCasterPlayUrl: API.OperationMethod<
   DescribeCasterPlayUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribeCasterPlayUrlRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<DescribeCasterPlayUrlResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DescribeCasterPlayUrlRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<DescribeCasterPlayUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6674,8 +6804,8 @@ export const describeCasterTransitionTypes: API.OperationMethod<
   DescribeCasterTransitionTypesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeCasterTransitionTypesRequest>,
-  output: __S(219, __c27, 3) as any as S.Schema<DescribeCasterTransitionTypesResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DescribeCasterTransitionTypesRequest>,
+  output: __S(235, __c29, 3) as any as S.Schema<DescribeCasterTransitionTypesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6691,8 +6821,8 @@ export const describeCasterUserStatus: API.OperationMethod<
   DescribeCasterUserStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DescribeCasterUserStatusRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<DescribeCasterUserStatusResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DescribeCasterUserStatusRequest>,
+  output: __S(241, __c30, 1) as any as S.Schema<DescribeCasterUserStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6708,8 +6838,8 @@ export const describeConcurrentRecordStreamNum: API.OperationMethod<
   DescribeConcurrentRecordStreamNumError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DescribeConcurrentRecordStreamNumRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<DescribeConcurrentRecordStreamNumResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DescribeConcurrentRecordStreamNumRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<DescribeConcurrentRecordStreamNumResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6725,8 +6855,8 @@ export const describeCustomDictTemplate: API.OperationMethod<
   DescribeCustomDictTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DescribeCustomDictTemplateRequest>,
-  output: __S(249, __c31, 1) as any as S.Schema<DescribeCustomDictTemplateResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<DescribeCustomDictTemplateRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<DescribeCustomDictTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6742,8 +6872,8 @@ export const describeCustomDictTemplates: API.OperationMethod<
   DescribeCustomDictTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DescribeCustomDictTemplatesRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<DescribeCustomDictTemplatesResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<DescribeCustomDictTemplatesRequest>,
+  output: __S(290, __c36, 2) as any as S.Schema<DescribeCustomDictTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6759,8 +6889,8 @@ export const describeDeliverBandwidthList: API.OperationMethod<
   DescribeDeliverBandwidthListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DescribeDeliverBandwidthListRequest>,
-  output: __S(283, __c35, 3) as any as S.Schema<DescribeDeliverBandwidthListResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DescribeDeliverBandwidthListRequest>,
+  output: __S(299, __c37, 3) as any as S.Schema<DescribeDeliverBandwidthListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6776,8 +6906,8 @@ export const describeDeliverLogDownList: API.OperationMethod<
   DescribeDeliverLogDownListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DescribeDeliverLogDownListRequest>,
-  output: __S(298, __c37, 2) as any as S.Schema<DescribeDeliverLogDownListResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DescribeDeliverLogDownListRequest>,
+  output: __S(314, __c39, 2) as any as S.Schema<DescribeDeliverLogDownListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6793,8 +6923,8 @@ export const describeGroupProIspPlayInfoList: API.OperationMethod<
   DescribeGroupProIspPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DescribeGroupProIspPlayInfoListRequest>,
-  output: __S(307, __c38, 3) as any as S.Schema<DescribeGroupProIspPlayInfoListResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DescribeGroupProIspPlayInfoListRequest>,
+  output: __S(323, __c40, 3) as any as S.Schema<DescribeGroupProIspPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6810,8 +6940,8 @@ export const describeHttpStatusInfoList: API.OperationMethod<
   DescribeHttpStatusInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<DescribeHttpStatusInfoListRequest>,
-  output: __S(325, __c40, 5) as any as S.Schema<DescribeHttpStatusInfoListResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<DescribeHttpStatusInfoListRequest>,
+  output: __S(341, __c42, 5) as any as S.Schema<DescribeHttpStatusInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6827,8 +6957,8 @@ export const describeLiveAvatarBackgroundList: API.OperationMethod<
   DescribeLiveAvatarBackgroundListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<DescribeLiveAvatarBackgroundListRequest>,
-  output: __S(331, __c41, 3) as any as S.Schema<DescribeLiveAvatarBackgroundListResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<DescribeLiveAvatarBackgroundListRequest>,
+  output: __S(347, __c43, 3) as any as S.Schema<DescribeLiveAvatarBackgroundListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6844,8 +6974,8 @@ export const describeLiveAvatarCloneFigureList: API.OperationMethod<
   DescribeLiveAvatarCloneFigureListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<DescribeLiveAvatarCloneFigureListRequest>,
-  output: __S(339, __c42, 3) as any as S.Schema<DescribeLiveAvatarCloneFigureListResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<DescribeLiveAvatarCloneFigureListRequest>,
+  output: __S(355, __c44, 3) as any as S.Schema<DescribeLiveAvatarCloneFigureListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6861,8 +6991,8 @@ export const describeLiveAvatarImageList: API.OperationMethod<
   DescribeLiveAvatarImageListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<DescribeLiveAvatarImageListRequest>,
-  output: __S(348, __c43, 4) as any as S.Schema<DescribeLiveAvatarImageListResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<DescribeLiveAvatarImageListRequest>,
+  output: __S(364, __c45, 4) as any as S.Schema<DescribeLiveAvatarImageListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6878,8 +7008,8 @@ export const describeLiveAvatarRooms: API.OperationMethod<
   DescribeLiveAvatarRoomsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DescribeLiveAvatarRoomsRequest>,
-  output: __S(355, __c44, 3) as any as S.Schema<DescribeLiveAvatarRoomsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<DescribeLiveAvatarRoomsRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<DescribeLiveAvatarRoomsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6895,8 +7025,8 @@ export const describeLiveAvatarScripts: API.OperationMethod<
   DescribeLiveAvatarScriptsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<DescribeLiveAvatarScriptsRequest>,
-  output: __S(363, __c45, 3) as any as S.Schema<DescribeLiveAvatarScriptsResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<DescribeLiveAvatarScriptsRequest>,
+  output: __S(387, __c48, 3) as any as S.Schema<DescribeLiveAvatarScriptsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6912,8 +7042,8 @@ export const describeLiveAvatarTemporaryScriptList: API.OperationMethod<
   DescribeLiveAvatarTemporaryScriptListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DescribeLiveAvatarTemporaryScriptListRequest>,
-  output: __S(371, __c46, 3) as any as S.Schema<DescribeLiveAvatarTemporaryScriptListResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<DescribeLiveAvatarTemporaryScriptListRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<DescribeLiveAvatarTemporaryScriptListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6929,8 +7059,8 @@ export const describeLiveAvatarTimbreList: API.OperationMethod<
   DescribeLiveAvatarTimbreListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DescribeLiveAvatarTimbreListRequest>,
-  output: __S(389, __c48, 5) as any as S.Schema<DescribeLiveAvatarTimbreListResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<DescribeLiveAvatarTimbreListRequest>,
+  output: __S(405, __c50, 5) as any as S.Schema<DescribeLiveAvatarTimbreListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6946,8 +7076,8 @@ export const describeLiveCallbackRules: API.OperationMethod<
   DescribeLiveCallbackRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<DescribeLiveCallbackRulesRequest>,
-  output: __S(395, __c49, 3) as any as S.Schema<DescribeLiveCallbackRulesResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<DescribeLiveCallbackRulesRequest>,
+  output: __S(411, __c51, 3) as any as S.Schema<DescribeLiveCallbackRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6963,8 +7093,8 @@ export const describeLiveCallbackTemplate: API.OperationMethod<
   DescribeLiveCallbackTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<DescribeLiveCallbackTemplateRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<DescribeLiveCallbackTemplateResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<DescribeLiveCallbackTemplateRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<DescribeLiveCallbackTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6980,8 +7110,8 @@ export const describeLiveCallbackTemplates: API.OperationMethod<
   DescribeLiveCallbackTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<DescribeLiveCallbackTemplatesRequest>,
-  output: __S(418, __c52, 2) as any as S.Schema<DescribeLiveCallbackTemplatesResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<DescribeLiveCallbackTemplatesRequest>,
+  output: __S(434, __c54, 2) as any as S.Schema<DescribeLiveCallbackTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6997,8 +7127,8 @@ export const describeLiveCert: API.OperationMethod<
   DescribeLiveCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<DescribeLiveCertRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<DescribeLiveCertResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<DescribeLiveCertRequest>,
+  output: __S(441, __c55, 1) as any as S.Schema<DescribeLiveCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7014,8 +7144,8 @@ export const describeLiveCerts: API.OperationMethod<
   DescribeLiveCertsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<DescribeLiveCertsRequest>,
-  output: __S(442, __c55, 2) as any as S.Schema<DescribeLiveCertsResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<DescribeLiveCertsRequest>,
+  output: __S(458, __c57, 2) as any as S.Schema<DescribeLiveCertsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7031,8 +7161,8 @@ export const describeLiveCloudEffectConfig: API.OperationMethod<
   DescribeLiveCloudEffectConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<DescribeLiveCloudEffectConfigRequest>,
-  output: __S(451, __c56, 3) as any as S.Schema<DescribeLiveCloudEffectConfigResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<DescribeLiveCloudEffectConfigRequest>,
+  output: __S(467, __c58, 3) as any as S.Schema<DescribeLiveCloudEffectConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7048,8 +7178,8 @@ export const describeLiveCloudEffectList: API.OperationMethod<
   DescribeLiveCloudEffectListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<DescribeLiveCloudEffectListRequest>,
-  output: __S(459, __c57, 3) as any as S.Schema<DescribeLiveCloudEffectListResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<DescribeLiveCloudEffectListRequest>,
+  output: __S(475, __c59, 3) as any as S.Schema<DescribeLiveCloudEffectListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7065,8 +7195,8 @@ export const describeLiveDelayInfoList: API.OperationMethod<
   DescribeLiveDelayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<DescribeLiveDelayInfoListRequest>,
-  output: __S(467, __c58, 3) as any as S.Schema<DescribeLiveDelayInfoListResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<DescribeLiveDelayInfoListRequest>,
+  output: __S(491, __c61, 3) as any as S.Schema<DescribeLiveDelayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7082,8 +7212,8 @@ export const describeLiveDomain: API.OperationMethod<
   DescribeLiveDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<DescribeLiveDomainRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<DescribeLiveDomainResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<DescribeLiveDomainRequest>,
+  output: __S(497, __c62, 1) as any as S.Schema<DescribeLiveDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7099,8 +7229,8 @@ export const describeLiveDomainCert: API.OperationMethod<
   DescribeLiveDomainCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<DescribeLiveDomainCertRequest>,
-  output: __S(498, __c62, 2) as any as S.Schema<DescribeLiveDomainCertResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<DescribeLiveDomainCertRequest>,
+  output: __S(514, __c64, 2) as any as S.Schema<DescribeLiveDomainCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7116,8 +7246,8 @@ export const describeLiveDomainCertBindings: API.OperationMethod<
   DescribeLiveDomainCertBindingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<DescribeLiveDomainCertBindingsRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<DescribeLiveDomainCertBindingsResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<DescribeLiveDomainCertBindingsRequest>,
+  output: __S(523, __c65, 3) as any as S.Schema<DescribeLiveDomainCertBindingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7133,8 +7263,8 @@ export const describeLiveDomainPlayInfoList: API.OperationMethod<
   DescribeLiveDomainPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<DescribeLiveDomainPlayInfoListRequest>,
-  output: __S(517, __c64, 5) as any as S.Schema<DescribeLiveDomainPlayInfoListResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<DescribeLiveDomainPlayInfoListRequest>,
+  output: __S(533, __c66, 5) as any as S.Schema<DescribeLiveDomainPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7150,8 +7280,8 @@ export const describeLiveDomainReferer: API.OperationMethod<
   DescribeLiveDomainRefererError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<DescribeLiveDomainRefererRequest>,
-  output: __S(522, __c65, 2) as any as S.Schema<DescribeLiveDomainRefererResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<DescribeLiveDomainRefererRequest>,
+  output: __S(538, __c67, 2) as any as S.Schema<DescribeLiveDomainRefererResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7167,8 +7297,8 @@ export const describeLiveDomains: API.OperationMethod<
   DescribeLiveDomainsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<DescribeLiveDomainsRequest>,
-  output: __S(530, __c66, 2) as any as S.Schema<DescribeLiveDomainsResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<DescribeLiveDomainsRequest>,
+  output: __S(546, __c68, 2) as any as S.Schema<DescribeLiveDomainsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7184,8 +7314,8 @@ export const describeLiveEnhanceInfoList: API.OperationMethod<
   DescribeLiveEnhanceInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<DescribeLiveEnhanceInfoListRequest>,
-  output: __S(539, __c67, 3) as any as S.Schema<DescribeLiveEnhanceInfoListResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<DescribeLiveEnhanceInfoListRequest>,
+  output: __S(555, __c69, 3) as any as S.Schema<DescribeLiveEnhanceInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7201,8 +7331,8 @@ export const describeLivePackageInfo: API.OperationMethod<
   DescribeLivePackageInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<DescribeLivePackageInfoRequest>,
-  output: __S(547, __c68, 3) as any as S.Schema<DescribeLivePackageInfoResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<DescribeLivePackageInfoRequest>,
+  output: __S(563, __c70, 3) as any as S.Schema<DescribeLivePackageInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7218,8 +7348,8 @@ export const describeLivePadRules: API.OperationMethod<
   DescribeLivePadRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<DescribeLivePadRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLivePadRulesResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<DescribeLivePadRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLivePadRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7235,8 +7365,8 @@ export const describeLivePadStreamList: API.OperationMethod<
   DescribeLivePadStreamListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<DescribeLivePadStreamListRequest>,
-  output: __S(563, __c70, 3) as any as S.Schema<DescribeLivePadStreamListResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<DescribeLivePadStreamListRequest>,
+  output: __S(595, __c74, 3) as any as S.Schema<DescribeLivePadStreamListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7252,8 +7382,8 @@ export const describeLivePadTemplate: API.OperationMethod<
   DescribeLivePadTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<DescribeLivePadTemplateRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<DescribeLivePadTemplateResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<DescribeLivePadTemplateRequest>,
+  output: __S(601, __c75, 1) as any as S.Schema<DescribeLivePadTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7269,8 +7399,8 @@ export const describeLivePadTemplates: API.OperationMethod<
   DescribeLivePadTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<DescribeLivePadTemplatesRequest>,
-  output: __S(602, __c75, 2) as any as S.Schema<DescribeLivePadTemplatesResponse>,
+  input: __S(616, __c77, 0) as any as S.Schema<DescribeLivePadTemplatesRequest>,
+  output: __S(618, __c77, 2) as any as S.Schema<DescribeLivePadTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7286,8 +7416,8 @@ export const describeLivePlayAuthKey: API.OperationMethod<
   DescribeLivePlayAuthKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<DescribeLivePlayAuthKeyRequest>,
-  output: __S(610, __c76, 2) as any as S.Schema<DescribeLivePlayAuthKeyResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<DescribeLivePlayAuthKeyRequest>,
+  output: __S(626, __c78, 2) as any as S.Schema<DescribeLivePlayAuthKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7303,8 +7433,8 @@ export const describeLivePullStreamTasks: API.OperationMethod<
   DescribeLivePullStreamTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<DescribeLivePullStreamTasksRequest>,
-  output: __S(620, __c77, 4) as any as S.Schema<DescribeLivePullStreamTasksResponse>,
+  input: __S(632, __c79, 0) as any as S.Schema<DescribeLivePullStreamTasksRequest>,
+  output: __S(636, __c79, 4) as any as S.Schema<DescribeLivePullStreamTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7320,8 +7450,8 @@ export const describeLivePullStreamTaskStatus: API.OperationMethod<
   DescribeLivePullStreamTaskStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<DescribeLivePullStreamTaskStatusRequest>,
-  output: __S(626, __c78, 2) as any as S.Schema<DescribeLivePullStreamTaskStatusResponse>,
+  input: __S(640, __c80, 0) as any as S.Schema<DescribeLivePullStreamTaskStatusRequest>,
+  output: __S(642, __c80, 2) as any as S.Schema<DescribeLivePullStreamTaskStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7337,8 +7467,8 @@ export const describeLivePushAuthKey: API.OperationMethod<
   DescribeLivePushAuthKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<DescribeLivePushAuthKeyRequest>,
-  output: __S(634, __c79, 2) as any as S.Schema<DescribeLivePushAuthKeyResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<DescribeLivePushAuthKeyRequest>,
+  output: __S(650, __c81, 2) as any as S.Schema<DescribeLivePushAuthKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7354,8 +7484,8 @@ export const describeLiveRecordRules: API.OperationMethod<
   DescribeLiveRecordRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<DescribeLiveRecordRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveRecordRulesResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<DescribeLiveRecordRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveRecordRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7371,8 +7501,8 @@ export const describeLiveRecordTemplate: API.OperationMethod<
   DescribeLiveRecordTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<DescribeLiveRecordTemplateRequest>,
-  output: __S(649, __c81, 1) as any as S.Schema<DescribeLiveRecordTemplateResponse>,
+  input: __S(664, __c83, 0) as any as S.Schema<DescribeLiveRecordTemplateRequest>,
+  output: __S(665, __c83, 1) as any as S.Schema<DescribeLiveRecordTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7388,8 +7518,8 @@ export const describeLiveRecordTemplates: API.OperationMethod<
   DescribeLiveRecordTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<DescribeLiveRecordTemplatesRequest>,
-  output: __S(666, __c83, 2) as any as S.Schema<DescribeLiveRecordTemplatesResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<DescribeLiveRecordTemplatesRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<DescribeLiveRecordTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7405,8 +7535,8 @@ export const describeLiveSmartEraseRules: API.OperationMethod<
   DescribeLiveSmartEraseRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<DescribeLiveSmartEraseRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveSmartEraseRulesResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<DescribeLiveSmartEraseRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveSmartEraseRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7422,8 +7552,8 @@ export const describeLiveSmartEraseTemplate: API.OperationMethod<
   DescribeLiveSmartEraseTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<DescribeLiveSmartEraseTemplateRequest>,
-  output: __S(681, __c85, 1) as any as S.Schema<DescribeLiveSmartEraseTemplateResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<DescribeLiveSmartEraseTemplateRequest>,
+  output: __S(705, __c88, 1) as any as S.Schema<DescribeLiveSmartEraseTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7439,8 +7569,8 @@ export const describeLiveSmartEraseTemplates: API.OperationMethod<
   DescribeLiveSmartEraseTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<DescribeLiveSmartEraseTemplatesRequest>,
-  output: __S(706, __c88, 2) as any as S.Schema<DescribeLiveSmartEraseTemplatesResponse>,
+  input: __S(720, __c90, 0) as any as S.Schema<DescribeLiveSmartEraseTemplatesRequest>,
+  output: __S(722, __c90, 2) as any as S.Schema<DescribeLiveSmartEraseTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7456,8 +7586,8 @@ export const describeLiveSnapshotRules: API.OperationMethod<
   DescribeLiveSnapshotRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<DescribeLiveSnapshotRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveSnapshotRulesResponse>,
+  input: __S(728, __c91, 0) as any as S.Schema<DescribeLiveSnapshotRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveSnapshotRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7473,8 +7603,8 @@ export const describeLiveSnapshotTemplate: API.OperationMethod<
   DescribeLiveSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<DescribeLiveSnapshotTemplateRequest>,
-  output: __S(721, __c90, 1) as any as S.Schema<DescribeLiveSnapshotTemplateResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<DescribeLiveSnapshotTemplateRequest>,
+  output: __S(737, __c92, 1) as any as S.Schema<DescribeLiveSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7490,8 +7620,8 @@ export const describeLiveSnapshotTemplates: API.OperationMethod<
   DescribeLiveSnapshotTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<DescribeLiveSnapshotTemplatesRequest>,
-  output: __S(738, __c92, 2) as any as S.Schema<DescribeLiveSnapshotTemplatesResponse>,
+  input: __S(752, __c94, 0) as any as S.Schema<DescribeLiveSnapshotTemplatesRequest>,
+  output: __S(754, __c94, 2) as any as S.Schema<DescribeLiveSnapshotTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7507,8 +7637,8 @@ export const describeLiveStreamEventList: API.OperationMethod<
   DescribeLiveStreamEventListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<DescribeLiveStreamEventListRequest>,
-  output: __S(747, __c93, 3) as any as S.Schema<DescribeLiveStreamEventListResponse>,
+  input: __S(760, __c95, 0) as any as S.Schema<DescribeLiveStreamEventListRequest>,
+  output: __S(763, __c95, 3) as any as S.Schema<DescribeLiveStreamEventListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7524,8 +7654,8 @@ export const describeLiveStreamMonitor: API.OperationMethod<
   DescribeLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<DescribeLiveStreamMonitorRequest>,
-  output: __S(753, __c94, 1) as any as S.Schema<DescribeLiveStreamMonitorResponse>,
+  input: __S(768, __c96, 0) as any as S.Schema<DescribeLiveStreamMonitorRequest>,
+  output: __S(769, __c96, 1) as any as S.Schema<DescribeLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7541,8 +7671,8 @@ export const describeLiveStreamMonitorList: API.OperationMethod<
   DescribeLiveStreamMonitorListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<DescribeLiveStreamMonitorListRequest>,
-  output: __S(770, __c96, 2) as any as S.Schema<DescribeLiveStreamMonitorListResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<DescribeLiveStreamMonitorListRequest>,
+  output: __S(786, __c98, 2) as any as S.Schema<DescribeLiveStreamMonitorListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7558,8 +7688,8 @@ export const describeLiveStreamOnlineList: API.OperationMethod<
   DescribeLiveStreamOnlineListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<DescribeLiveStreamOnlineListRequest>,
-  output: __S(781, __c97, 5) as any as S.Schema<DescribeLiveStreamOnlineListResponse>,
+  input: __S(792, __c99, 0) as any as S.Schema<DescribeLiveStreamOnlineListRequest>,
+  output: __S(797, __c99, 5) as any as S.Schema<DescribeLiveStreamOnlineListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7575,8 +7705,8 @@ export const describeLiveStreamPublishedList: API.OperationMethod<
   DescribeLiveStreamPublishedListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<DescribeLiveStreamPublishedListRequest>,
-  output: __S(787, __c98, 3) as any as S.Schema<DescribeLiveStreamPublishedListResponse>,
+  input: __S(824, __c103, 0) as any as S.Schema<DescribeLiveStreamPublishedListRequest>,
+  output: __S(827, __c103, 3) as any as S.Schema<DescribeLiveStreamPublishedListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7592,8 +7722,8 @@ export const describeLiveStreamPushInfoList: API.OperationMethod<
   DescribeLiveStreamPushInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(792, __c99, 0) as any as S.Schema<DescribeLiveStreamPushInfoListRequest>,
-  output: __S(795, __c99, 3) as any as S.Schema<DescribeLiveStreamPushInfoListResponse>,
+  input: __S(832, __c104, 0) as any as S.Schema<DescribeLiveStreamPushInfoListRequest>,
+  output: __S(835, __c104, 3) as any as S.Schema<DescribeLiveStreamPushInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7609,8 +7739,8 @@ export const describeLiveStreamState: API.OperationMethod<
   DescribeLiveStreamStateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<DescribeLiveStreamStateRequest>,
-  output: __S(825, __c103, 1) as any as S.Schema<DescribeLiveStreamStateResponse>,
+  input: __S(840, __c105, 0) as any as S.Schema<DescribeLiveStreamStateRequest>,
+  output: __S(841, __c105, 1) as any as S.Schema<DescribeLiveStreamStateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7626,8 +7756,8 @@ export const describeLiveTimeShiftBillInfoList: API.OperationMethod<
   DescribeLiveTimeShiftBillInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<DescribeLiveTimeShiftBillInfoListRequest>,
-  output: __S(835, __c104, 3) as any as S.Schema<DescribeLiveTimeShiftBillInfoListResponse>,
+  input: __S(848, __c106, 0) as any as S.Schema<DescribeLiveTimeShiftBillInfoListRequest>,
+  output: __S(851, __c106, 3) as any as S.Schema<DescribeLiveTimeShiftBillInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7643,8 +7773,8 @@ export const describeLiveTimeShiftRules: API.OperationMethod<
   DescribeLiveTimeShiftRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<DescribeLiveTimeShiftRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveTimeShiftRulesResponse>,
+  input: __S(856, __c107, 0) as any as S.Schema<DescribeLiveTimeShiftRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveTimeShiftRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7660,8 +7790,8 @@ export const describeLiveTimeShiftTemplates: API.OperationMethod<
   DescribeLiveTimeShiftTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<DescribeLiveTimeShiftTemplatesRequest>,
-  output: __S(851, __c106, 3) as any as S.Schema<DescribeLiveTimeShiftTemplatesResponse>,
+  input: __S(864, __c108, 0) as any as S.Schema<DescribeLiveTimeShiftTemplatesRequest>,
+  output: __S(867, __c108, 3) as any as S.Schema<DescribeLiveTimeShiftTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7677,8 +7807,8 @@ export const describeLiveTimeShiftWriteSizeInfoList: API.OperationMethod<
   DescribeLiveTimeShiftWriteSizeInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(856, __c107, 0) as any as S.Schema<DescribeLiveTimeShiftWriteSizeInfoListRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<DescribeLiveTimeShiftWriteSizeInfoListResponse>,
+  input: __S(872, __c109, 0) as any as S.Schema<DescribeLiveTimeShiftWriteSizeInfoListRequest>,
+  output: __S(875, __c109, 3) as any as S.Schema<DescribeLiveTimeShiftWriteSizeInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7694,8 +7824,8 @@ export const describeLiveTranscodeDetailInfo: API.OperationMethod<
   DescribeLiveTranscodeDetailInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c108, 0) as any as S.Schema<DescribeLiveTranscodeDetailInfoRequest>,
-  output: __S(867, __c108, 3) as any as S.Schema<DescribeLiveTranscodeDetailInfoResponse>,
+  input: __S(880, __c110, 0) as any as S.Schema<DescribeLiveTranscodeDetailInfoRequest>,
+  output: __S(883, __c110, 3) as any as S.Schema<DescribeLiveTranscodeDetailInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7711,8 +7841,8 @@ export const describeLiveTranscodeRules: API.OperationMethod<
   DescribeLiveTranscodeRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<DescribeLiveTranscodeRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveTranscodeRulesResponse>,
+  input: __S(888, __c111, 0) as any as S.Schema<DescribeLiveTranscodeRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveTranscodeRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7728,8 +7858,8 @@ export const describeLiveTranscodeTemplate: API.OperationMethod<
   DescribeLiveTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c110, 0) as any as S.Schema<DescribeLiveTranscodeTemplateRequest>,
-  output: __S(881, __c110, 1) as any as S.Schema<DescribeLiveTranscodeTemplateResponse>,
+  input: __S(896, __c112, 0) as any as S.Schema<DescribeLiveTranscodeTemplateRequest>,
+  output: __S(897, __c112, 1) as any as S.Schema<DescribeLiveTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7745,8 +7875,8 @@ export const describeLiveTranscodeTemplates: API.OperationMethod<
   DescribeLiveTranscodeTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<DescribeLiveTranscodeTemplatesRequest>,
-  output: __S(898, __c112, 2) as any as S.Schema<DescribeLiveTranscodeTemplatesResponse>,
+  input: __S(920, __c115, 0) as any as S.Schema<DescribeLiveTranscodeTemplatesRequest>,
+  output: __S(922, __c115, 2) as any as S.Schema<DescribeLiveTranscodeTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7762,8 +7892,8 @@ export const describeLiveTranscodeTotalInfo: API.OperationMethod<
   DescribeLiveTranscodeTotalInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(904, __c113, 0) as any as S.Schema<DescribeLiveTranscodeTotalInfoRequest>,
-  output: __S(907, __c113, 3) as any as S.Schema<DescribeLiveTranscodeTotalInfoResponse>,
+  input: __S(928, __c116, 0) as any as S.Schema<DescribeLiveTranscodeTotalInfoRequest>,
+  output: __S(931, __c116, 3) as any as S.Schema<DescribeLiveTranscodeTotalInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7779,8 +7909,8 @@ export const describeLiveWatermark: API.OperationMethod<
   DescribeLiveWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<DescribeLiveWatermarkRequest>,
-  output: __S(921, __c115, 1) as any as S.Schema<DescribeLiveWatermarkResponse>,
+  input: __S(936, __c117, 0) as any as S.Schema<DescribeLiveWatermarkRequest>,
+  output: __S(937, __c117, 1) as any as S.Schema<DescribeLiveWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7796,8 +7926,8 @@ export const describeLiveWatermarkRules: API.OperationMethod<
   DescribeLiveWatermarkRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<DescribeLiveWatermarkRulesRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<DescribeLiveWatermarkRulesResponse>,
+  input: __S(952, __c119, 0) as any as S.Schema<DescribeLiveWatermarkRulesRequest>,
+  output: __S(2586, __c323, 2) as any as S.Schema<DescribeLiveWatermarkRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7813,8 +7943,8 @@ export const describeLiveWatermarks: API.OperationMethod<
   DescribeLiveWatermarksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c118, 0) as any as S.Schema<DescribeLiveWatermarksRequest>,
-  output: __S(946, __c118, 2) as any as S.Schema<DescribeLiveWatermarksResponse>,
+  input: __S(960, __c120, 0) as any as S.Schema<DescribeLiveWatermarksRequest>,
+  output: __S(962, __c120, 2) as any as S.Schema<DescribeLiveWatermarksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7830,8 +7960,8 @@ export const describeLiveXP2PDetailInfoList: API.OperationMethod<
   DescribeLiveXP2PDetailInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<DescribeLiveXP2PDetailInfoListRequest>,
-  output: __S(955, __c119, 3) as any as S.Schema<DescribeLiveXP2PDetailInfoListResponse>,
+  input: __S(968, __c121, 0) as any as S.Schema<DescribeLiveXP2PDetailInfoListRequest>,
+  output: __S(971, __c121, 3) as any as S.Schema<DescribeLiveXP2PDetailInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7847,8 +7977,8 @@ export const describeLogDownloadList: API.OperationMethod<
   DescribeLogDownloadListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c120, 0) as any as S.Schema<DescribeLogDownloadListRequest>,
-  output: __S(298, __c37, 2) as any as S.Schema<DescribeLogDownloadListResponse>,
+  input: __S(976, __c122, 0) as any as S.Schema<DescribeLogDownloadListRequest>,
+  output: __S(314, __c39, 2) as any as S.Schema<DescribeLogDownloadListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7864,8 +7994,8 @@ export const describeMonitorReport: API.OperationMethod<
   DescribeMonitorReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(968, __c121, 0) as any as S.Schema<DescribeMonitorReportRequest>,
-  output: __S(971, __c121, 3) as any as S.Schema<DescribeMonitorReportResponse>,
+  input: __S(984, __c123, 0) as any as S.Schema<DescribeMonitorReportRequest>,
+  output: __S(987, __c123, 3) as any as S.Schema<DescribeMonitorReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7881,8 +8011,8 @@ export const describeOriginStreamInfo: API.OperationMethod<
   DescribeOriginStreamInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c122, 0) as any as S.Schema<DescribeOriginStreamInfoRequest>,
-  output: __S(977, __c122, 1) as any as S.Schema<DescribeOriginStreamInfoResponse>,
+  input: __S(992, __c124, 0) as any as S.Schema<DescribeOriginStreamInfoRequest>,
+  output: __S(993, __c124, 1) as any as S.Schema<DescribeOriginStreamInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7898,7 +8028,7 @@ export const describeOriginWhiteIpList: API.OperationMethod<
   DescribeOriginWhiteIpListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c124, 0) as any as S.Schema<DescribeOriginWhiteIpListRequest>,
+  input: __S(1008, __c126, 0) as any as S.Schema<DescribeOriginWhiteIpListRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DescribeOriginWhiteIpListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -7915,8 +8045,8 @@ export const describePlayErrorCodeDetailInfoList: API.OperationMethod<
   DescribePlayErrorCodeDetailInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1000, __c125, 0) as any as S.Schema<DescribePlayErrorCodeDetailInfoListRequest>,
-  output: __S(1005, __c125, 5) as any as S.Schema<DescribePlayErrorCodeDetailInfoListResponse>,
+  input: __S(1024, __c128, 0) as any as S.Schema<DescribePlayErrorCodeDetailInfoListRequest>,
+  output: __S(1029, __c128, 5) as any as S.Schema<DescribePlayErrorCodeDetailInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7932,8 +8062,8 @@ export const describePlayErrorCodeSumInfoList: API.OperationMethod<
   DescribePlayErrorCodeSumInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c126, 0) as any as S.Schema<DescribePlayErrorCodeSumInfoListRequest>,
-  output: __S(1013, __c126, 5) as any as S.Schema<DescribePlayErrorCodeSumInfoListResponse>,
+  input: __S(1032, __c129, 0) as any as S.Schema<DescribePlayErrorCodeSumInfoListRequest>,
+  output: __S(1037, __c129, 5) as any as S.Schema<DescribePlayErrorCodeSumInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7949,8 +8079,8 @@ export const describeProIspPlaySumInfoList: API.OperationMethod<
   DescribeProIspPlaySumInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c128, 0) as any as S.Schema<DescribeProIspPlaySumInfoListRequest>,
-  output: __S(1027, __c128, 3) as any as S.Schema<DescribeProIspPlaySumInfoListResponse>,
+  input: __S(1040, __c130, 0) as any as S.Schema<DescribeProIspPlaySumInfoListRequest>,
+  output: __S(1043, __c130, 3) as any as S.Schema<DescribeProIspPlaySumInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7966,8 +8096,8 @@ export const describeProvinceIspPlayInfoList: API.OperationMethod<
   DescribeProvinceIspPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1032, __c129, 0) as any as S.Schema<DescribeProvinceIspPlayInfoListRequest>,
-  output: __S(1035, __c129, 3) as any as S.Schema<DescribeProvinceIspPlayInfoListResponse>,
+  input: __S(1048, __c131, 0) as any as S.Schema<DescribeProvinceIspPlayInfoListRequest>,
+  output: __S(1051, __c131, 3) as any as S.Schema<DescribeProvinceIspPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7983,8 +8113,8 @@ export const describePullStreamConfigs: API.OperationMethod<
   DescribePullStreamConfigsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<DescribePullStreamConfigsRequest>,
-  output: __S(1043, __c130, 3) as any as S.Schema<DescribePullStreamConfigsResponse>,
+  input: __S(1056, __c132, 0) as any as S.Schema<DescribePullStreamConfigsRequest>,
+  output: __S(1059, __c132, 3) as any as S.Schema<DescribePullStreamConfigsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8000,8 +8130,8 @@ export const describePullTransformPushInfo: API.OperationMethod<
   DescribePullTransformPushInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1048, __c131, 0) as any as S.Schema<DescribePullTransformPushInfoRequest>,
-  output: __S(1051, __c131, 3) as any as S.Schema<DescribePullTransformPushInfoResponse>,
+  input: __S(1064, __c133, 0) as any as S.Schema<DescribePullTransformPushInfoRequest>,
+  output: __S(1067, __c133, 3) as any as S.Schema<DescribePullTransformPushInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8017,8 +8147,8 @@ export const describePullTransformPushInfoList: API.OperationMethod<
   DescribePullTransformPushInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c132, 0) as any as S.Schema<DescribePullTransformPushInfoListRequest>,
-  output: __S(1059, __c132, 3) as any as S.Schema<DescribePullTransformPushInfoListResponse>,
+  input: __S(1072, __c134, 0) as any as S.Schema<DescribePullTransformPushInfoListRequest>,
+  output: __S(1075, __c134, 3) as any as S.Schema<DescribePullTransformPushInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8034,8 +8164,8 @@ export const describePushBandwidthAndFluxList: API.OperationMethod<
   DescribePushBandwidthAndFluxListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<DescribePushBandwidthAndFluxListRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DescribePushBandwidthAndFluxListResponse>,
+  input: __S(1080, __c135, 0) as any as S.Schema<DescribePushBandwidthAndFluxListRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DescribePushBandwidthAndFluxListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8051,8 +8181,8 @@ export const describeRecordTask: API.OperationMethod<
   DescribeRecordTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<DescribeRecordTaskRequest>,
-  output: __S(1082, __c135, 2) as any as S.Schema<DescribeRecordTaskResponse>,
+  input: __S(1088, __c136, 0) as any as S.Schema<DescribeRecordTaskRequest>,
+  output: __S(1098, __c137, 2) as any as S.Schema<DescribeRecordTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8068,8 +8198,8 @@ export const describeSceneVideoTask: API.OperationMethod<
   DescribeSceneVideoTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c136, 0) as any as S.Schema<DescribeSceneVideoTaskRequest>,
-  output: __S(1091, __c136, 3) as any as S.Schema<DescribeSceneVideoTaskResponse>,
+  input: __S(1104, __c138, 0) as any as S.Schema<DescribeSceneVideoTaskRequest>,
+  output: __S(1107, __c138, 3) as any as S.Schema<DescribeSceneVideoTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8085,8 +8215,8 @@ export const describeScreenShotSheetNumList: API.OperationMethod<
   DescribeScreenShotSheetNumListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1096, __c137, 0) as any as S.Schema<DescribeScreenShotSheetNumListRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<DescribeScreenShotSheetNumListResponse>,
+  input: __S(1136, __c142, 0) as any as S.Schema<DescribeScreenShotSheetNumListRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<DescribeScreenShotSheetNumListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8102,8 +8232,8 @@ export const describeScreenshotTask: API.OperationMethod<
   DescribeScreenshotTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c138, 0) as any as S.Schema<DescribeScreenshotTaskRequest>,
-  output: __S(1082, __c135, 2) as any as S.Schema<DescribeScreenshotTaskResponse>,
+  input: __S(1144, __c143, 0) as any as S.Schema<DescribeScreenshotTaskRequest>,
+  output: __S(1098, __c137, 2) as any as S.Schema<DescribeScreenshotTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8119,8 +8249,8 @@ export const describeStreamDayPlayInfoList: API.OperationMethod<
   DescribeStreamDayPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<DescribeStreamDayPlayInfoListRequest>,
-  output: __S(1139, __c142, 3) as any as S.Schema<DescribeStreamDayPlayInfoListResponse>,
+  input: __S(1152, __c144, 0) as any as S.Schema<DescribeStreamDayPlayInfoListRequest>,
+  output: __S(1155, __c144, 3) as any as S.Schema<DescribeStreamDayPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8136,8 +8266,8 @@ export const describeStreamPackageIngestStatistics: API.OperationMethod<
   DescribeStreamPackageIngestStatisticsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<DescribeStreamPackageIngestStatisticsRequest>,
-  output: __S(1147, __c143, 3) as any as S.Schema<DescribeStreamPackageIngestStatisticsResponse>,
+  input: __S(1160, __c145, 0) as any as S.Schema<DescribeStreamPackageIngestStatisticsRequest>,
+  output: __S(1163, __c145, 3) as any as S.Schema<DescribeStreamPackageIngestStatisticsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8153,8 +8283,8 @@ export const describeStreamPackageOutputStatistics: API.OperationMethod<
   DescribeStreamPackageOutputStatisticsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c144, 0) as any as S.Schema<DescribeStreamPackageOutputStatisticsRequest>,
-  output: __S(1155, __c144, 3) as any as S.Schema<DescribeStreamPackageOutputStatisticsResponse>,
+  input: __S(1168, __c146, 0) as any as S.Schema<DescribeStreamPackageOutputStatisticsRequest>,
+  output: __S(1171, __c146, 3) as any as S.Schema<DescribeStreamPackageOutputStatisticsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8170,8 +8300,8 @@ export const describeStreamPackageRemuxStatistics: API.OperationMethod<
   DescribeStreamPackageRemuxStatisticsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1160, __c145, 0) as any as S.Schema<DescribeStreamPackageRemuxStatisticsRequest>,
-  output: __S(1163, __c145, 3) as any as S.Schema<DescribeStreamPackageRemuxStatisticsResponse>,
+  input: __S(1176, __c147, 0) as any as S.Schema<DescribeStreamPackageRemuxStatisticsRequest>,
+  output: __S(1179, __c147, 3) as any as S.Schema<DescribeStreamPackageRemuxStatisticsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8187,8 +8317,8 @@ export const describeStreamPlayInfoList: API.OperationMethod<
   DescribeStreamPlayInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c146, 0) as any as S.Schema<DescribeStreamPlayInfoListRequest>,
-  output: __S(1169, __c146, 1) as any as S.Schema<DescribeStreamPlayInfoListResponse>,
+  input: __S(1184, __c148, 0) as any as S.Schema<DescribeStreamPlayInfoListRequest>,
+  output: __S(1185, __c148, 1) as any as S.Schema<DescribeStreamPlayInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8204,8 +8334,8 @@ export const describeStreamPushInfoList: API.OperationMethod<
   DescribeStreamPushInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c147, 0) as any as S.Schema<DescribeStreamPushInfoListRequest>,
-  output: __S(1179, __c147, 3) as any as S.Schema<DescribeStreamPushInfoListResponse>,
+  input: __S(1192, __c149, 0) as any as S.Schema<DescribeStreamPushInfoListRequest>,
+  output: __S(1195, __c149, 3) as any as S.Schema<DescribeStreamPushInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8221,8 +8351,8 @@ export const describeSubtitleTemplate: API.OperationMethod<
   DescribeSubtitleTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<DescribeSubtitleTemplateRequest>,
-  output: __S(1185, __c148, 1) as any as S.Schema<DescribeSubtitleTemplateResponse>,
+  input: __S(1200, __c150, 0) as any as S.Schema<DescribeSubtitleTemplateRequest>,
+  output: __S(1201, __c150, 1) as any as S.Schema<DescribeSubtitleTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8238,8 +8368,8 @@ export const describeSubtitleTemplates: API.OperationMethod<
   DescribeSubtitleTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1192, __c149, 0) as any as S.Schema<DescribeSubtitleTemplatesRequest>,
-  output: __S(1194, __c149, 2) as any as S.Schema<DescribeSubtitleTemplatesResponse>,
+  input: __S(1208, __c151, 0) as any as S.Schema<DescribeSubtitleTemplatesRequest>,
+  output: __S(1210, __c151, 2) as any as S.Schema<DescribeSubtitleTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8255,8 +8385,8 @@ export const describeTimeShiftRecordDetail: API.OperationMethod<
   DescribeTimeShiftRecordDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c150, 0) as any as S.Schema<DescribeTimeShiftRecordDetailRequest>,
-  output: __S(1203, __c150, 3) as any as S.Schema<DescribeTimeShiftRecordDetailResponse>,
+  input: __S(1224, __c153, 0) as any as S.Schema<DescribeTimeShiftRecordDetailRequest>,
+  output: __S(1227, __c153, 3) as any as S.Schema<DescribeTimeShiftRecordDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8272,8 +8402,8 @@ export const describeTimeShiftStreamList: API.OperationMethod<
   DescribeTimeShiftStreamListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1208, __c151, 0) as any as S.Schema<DescribeTimeShiftStreamListRequest>,
-  output: __S(1213, __c151, 5) as any as S.Schema<DescribeTimeShiftStreamListResponse>,
+  input: __S(1232, __c154, 0) as any as S.Schema<DescribeTimeShiftStreamListRequest>,
+  output: __S(1237, __c154, 5) as any as S.Schema<DescribeTimeShiftStreamListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8289,8 +8419,8 @@ export const describeTopClientIpSumInfoList: API.OperationMethod<
   DescribeTopClientIpSumInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<DescribeTopClientIpSumInfoListRequest>,
-  output: __S(1251, __c156, 3) as any as S.Schema<DescribeTopClientIpSumInfoListResponse>,
+  input: __S(1240, __c155, 0) as any as S.Schema<DescribeTopClientIpSumInfoListRequest>,
+  output: __S(1243, __c155, 3) as any as S.Schema<DescribeTopClientIpSumInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8306,8 +8436,8 @@ export const describeTranscodeTaskNum: API.OperationMethod<
   DescribeTranscodeTaskNumError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1256, __c157, 0) as any as S.Schema<DescribeTranscodeTaskNumRequest>,
-  output: __S(1259, __c157, 3) as any as S.Schema<DescribeTranscodeTaskNumResponse>,
+  input: __S(1248, __c156, 0) as any as S.Schema<DescribeTranscodeTaskNumRequest>,
+  output: __S(1251, __c156, 3) as any as S.Schema<DescribeTranscodeTaskNumResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8323,8 +8453,8 @@ export const describeUploadStreamNums: API.OperationMethod<
   DescribeUploadStreamNumsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c158, 0) as any as S.Schema<DescribeUploadStreamNumsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<DescribeUploadStreamNumsResponse>,
+  input: __S(1256, __c157, 0) as any as S.Schema<DescribeUploadStreamNumsRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<DescribeUploadStreamNumsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8340,8 +8470,8 @@ export const describeVisitTopSumInfoList: API.OperationMethod<
   DescribeVisitTopSumInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1272, __c159, 0) as any as S.Schema<DescribeVisitTopSumInfoListRequest>,
-  output: __S(1275, __c159, 3) as any as S.Schema<DescribeVisitTopSumInfoListResponse>,
+  input: __S(1264, __c158, 0) as any as S.Schema<DescribeVisitTopSumInfoListRequest>,
+  output: __S(1267, __c158, 3) as any as S.Schema<DescribeVisitTopSumInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8357,7 +8487,7 @@ export const dropLiveStream: API.OperationMethod<
   DropLiveStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c160, 0) as any as S.Schema<DropLiveStreamRequest>,
+  input: __S(1272, __c159, 0) as any as S.Schema<DropLiveStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<DropLiveStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8374,7 +8504,7 @@ export const enableLiveDomain: API.OperationMethod<
   EnableLiveDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1288, __c161, 0) as any as S.Schema<EnableLiveDomainRequest>,
+  input: __S(1280, __c160, 0) as any as S.Schema<EnableLiveDomainRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<EnableLiveDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8391,7 +8521,7 @@ export const enableOptimalSwitching: API.OperationMethod<
   EnableOptimalSwitchingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c162, 0) as any as S.Schema<EnableOptimalSwitchingRequest>,
+  input: __S(1288, __c161, 0) as any as S.Schema<EnableOptimalSwitchingRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<EnableOptimalSwitchingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8408,7 +8538,7 @@ export const forbidLiveDomain: API.OperationMethod<
   ForbidLiveDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1304, __c163, 0) as any as S.Schema<ForbidLiveDomainRequest>,
+  input: __S(1296, __c162, 0) as any as S.Schema<ForbidLiveDomainRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ForbidLiveDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8425,7 +8555,7 @@ export const forbidLiveStream: API.OperationMethod<
   ForbidLiveStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c164, 0) as any as S.Schema<ForbidLiveStreamRequest>,
+  input: __S(1336, __c167, 0) as any as S.Schema<ForbidLiveStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ForbidLiveStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8442,8 +8572,8 @@ export const generateLiveAvatarScriptBroadcast: API.OperationMethod<
   GenerateLiveAvatarScriptBroadcastError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1320, __c165, 0) as any as S.Schema<GenerateLiveAvatarScriptBroadcastRequest>,
-  output: __S(1321, __c165, 1) as any as S.Schema<GenerateLiveAvatarScriptBroadcastResponse>,
+  input: __S(1344, __c168, 0) as any as S.Schema<GenerateLiveAvatarScriptBroadcastRequest>,
+  output: __S(1345, __c168, 1) as any as S.Schema<GenerateLiveAvatarScriptBroadcastResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8459,7 +8589,7 @@ export const insertTaskTemporaryFiles: API.OperationMethod<
   InsertTaskTemporaryFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1336, __c167, 0) as any as S.Schema<InsertTaskTemporaryFilesRequest>,
+  input: __S(1352, __c169, 0) as any as S.Schema<InsertTaskTemporaryFilesRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<InsertTaskTemporaryFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8469,6 +8599,23 @@ export const insertTaskTemporaryFiles: API.OperationMethod<
   span: "InsertTaskTemporaryFiles",
 }));
 
+export type InterruptAvatarRealtimeError = TencentCloudOpError;
+export const interruptAvatarRealtime: API.OperationMethod<
+  InterruptAvatarRealtimeRequest,
+  InterruptAvatarRealtimeResponse,
+  InterruptAvatarRealtimeError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1360, __c170, 0) as any as S.Schema<InterruptAvatarRealtimeRequest>,
+  output: __S(1368, __c171, 0) as any as S.Schema<InterruptAvatarRealtimeResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InterruptAvatarRealtime",
+}));
+
 export type ModifyAuditKeywordLibError = TencentCloudOpError;
 export const modifyAuditKeywordLib: API.OperationMethod<
   ModifyAuditKeywordLibRequest,
@@ -8476,7 +8623,7 @@ export const modifyAuditKeywordLib: API.OperationMethod<
   ModifyAuditKeywordLibError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c168, 0) as any as S.Schema<ModifyAuditKeywordLibRequest>,
+  input: __S(1376, __c172, 0) as any as S.Schema<ModifyAuditKeywordLibRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyAuditKeywordLibResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8493,8 +8640,8 @@ export const modifyAuditTemplate: API.OperationMethod<
   ModifyAuditTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1352, __c169, 0) as any as S.Schema<ModifyAuditTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<ModifyAuditTemplateResponse>,
+  input: __S(1384, __c173, 0) as any as S.Schema<ModifyAuditTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<ModifyAuditTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8510,7 +8657,7 @@ export const modifyCaster: API.OperationMethod<
   ModifyCasterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c170, 0) as any as S.Schema<ModifyCasterRequest>,
+  input: __S(1392, __c174, 0) as any as S.Schema<ModifyCasterRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyCasterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8527,7 +8674,7 @@ export const modifyCasterInputInfo: API.OperationMethod<
   ModifyCasterInputInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1368, __c171, 0) as any as S.Schema<ModifyCasterInputInfoRequest>,
+  input: __S(1400, __c175, 0) as any as S.Schema<ModifyCasterInputInfoRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<ModifyCasterInputInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8544,7 +8691,7 @@ export const modifyCasterLayoutInfo: API.OperationMethod<
   ModifyCasterLayoutInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c172, 0) as any as S.Schema<ModifyCasterLayoutInfoRequest>,
+  input: __S(1408, __c176, 0) as any as S.Schema<ModifyCasterLayoutInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyCasterLayoutInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8561,7 +8708,7 @@ export const modifyCasterMarkPicInfo: API.OperationMethod<
   ModifyCasterMarkPicInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1384, __c173, 0) as any as S.Schema<ModifyCasterMarkPicInfoRequest>,
+  input: __S(1416, __c177, 0) as any as S.Schema<ModifyCasterMarkPicInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyCasterMarkPicInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8578,7 +8725,7 @@ export const modifyCasterMarkWordInfo: API.OperationMethod<
   ModifyCasterMarkWordInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c174, 0) as any as S.Schema<ModifyCasterMarkWordInfoRequest>,
+  input: __S(1432, __c179, 0) as any as S.Schema<ModifyCasterMarkWordInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyCasterMarkWordInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8595,7 +8742,7 @@ export const modifyCasterOutputInfo: API.OperationMethod<
   ModifyCasterOutputInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1400, __c175, 0) as any as S.Schema<ModifyCasterOutputInfoRequest>,
+  input: __S(1440, __c180, 0) as any as S.Schema<ModifyCasterOutputInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyCasterOutputInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8612,8 +8759,8 @@ export const modifyCustomDictTemplate: API.OperationMethod<
   ModifyCustomDictTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c176, 0) as any as S.Schema<ModifyCustomDictTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<ModifyCustomDictTemplateResponse>,
+  input: __S(1448, __c181, 0) as any as S.Schema<ModifyCustomDictTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<ModifyCustomDictTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8629,7 +8776,7 @@ export const modifyLiveAvatarRoom: API.OperationMethod<
   ModifyLiveAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c178, 0) as any as S.Schema<ModifyLiveAvatarRoomRequest>,
+  input: __S(1456, __c182, 0) as any as S.Schema<ModifyLiveAvatarRoomRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8646,7 +8793,7 @@ export const modifyLiveAvatarScript: API.OperationMethod<
   ModifyLiveAvatarScriptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1432, __c179, 0) as any as S.Schema<ModifyLiveAvatarScriptRequest>,
+  input: __S(1464, __c183, 0) as any as S.Schema<ModifyLiveAvatarScriptRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveAvatarScriptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8663,7 +8810,7 @@ export const modifyLiveCallbackTemplate: API.OperationMethod<
   ModifyLiveCallbackTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c180, 0) as any as S.Schema<ModifyLiveCallbackTemplateRequest>,
+  input: __S(1472, __c184, 0) as any as S.Schema<ModifyLiveCallbackTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveCallbackTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8680,8 +8827,8 @@ export const modifyLiveDomainCertBindings: API.OperationMethod<
   ModifyLiveDomainCertBindingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1450, __c181, 2) as any as S.Schema<ModifyLiveDomainCertBindingsRequest>,
-  output: __S(1453, __c181, 5) as any as S.Schema<ModifyLiveDomainCertBindingsResponse>,
+  input: __S(1482, __c185, 2) as any as S.Schema<ModifyLiveDomainCertBindingsRequest>,
+  output: __S(1485, __c185, 5) as any as S.Schema<ModifyLiveDomainCertBindingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8697,7 +8844,7 @@ export const modifyLiveDomainReferer: API.OperationMethod<
   ModifyLiveDomainRefererError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c182, 0) as any as S.Schema<ModifyLiveDomainRefererRequest>,
+  input: __S(1488, __c186, 0) as any as S.Schema<ModifyLiveDomainRefererRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveDomainRefererResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8714,7 +8861,7 @@ export const modifyLivePadTemplate: API.OperationMethod<
   ModifyLivePadTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1464, __c183, 0) as any as S.Schema<ModifyLivePadTemplateRequest>,
+  input: __S(1496, __c187, 0) as any as S.Schema<ModifyLivePadTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLivePadTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8731,7 +8878,7 @@ export const modifyLivePlayAuthKey: API.OperationMethod<
   ModifyLivePlayAuthKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c184, 0) as any as S.Schema<ModifyLivePlayAuthKeyRequest>,
+  input: __S(1504, __c188, 0) as any as S.Schema<ModifyLivePlayAuthKeyRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLivePlayAuthKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8748,7 +8895,7 @@ export const modifyLivePlayDomain: API.OperationMethod<
   ModifyLivePlayDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1480, __c185, 0) as any as S.Schema<ModifyLivePlayDomainRequest>,
+  input: __S(1520, __c190, 0) as any as S.Schema<ModifyLivePlayDomainRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLivePlayDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8765,7 +8912,7 @@ export const modifyLivePullStreamTask: API.OperationMethod<
   ModifyLivePullStreamTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c186, 0) as any as S.Schema<ModifyLivePullStreamTaskRequest>,
+  input: __S(1528, __c191, 0) as any as S.Schema<ModifyLivePullStreamTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLivePullStreamTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8782,7 +8929,7 @@ export const modifyLivePushAuthKey: API.OperationMethod<
   ModifyLivePushAuthKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1496, __c187, 0) as any as S.Schema<ModifyLivePushAuthKeyRequest>,
+  input: __S(1536, __c192, 0) as any as S.Schema<ModifyLivePushAuthKeyRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLivePushAuthKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8799,7 +8946,7 @@ export const modifyLiveRecordTemplate: API.OperationMethod<
   ModifyLiveRecordTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1512, __c189, 0) as any as S.Schema<ModifyLiveRecordTemplateRequest>,
+  input: __S(1544, __c193, 0) as any as S.Schema<ModifyLiveRecordTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveRecordTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8816,7 +8963,7 @@ export const modifyLiveSmartEraseTemplate: API.OperationMethod<
   ModifyLiveSmartEraseTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c190, 0) as any as S.Schema<ModifyLiveSmartEraseTemplateRequest>,
+  input: __S(1552, __c194, 0) as any as S.Schema<ModifyLiveSmartEraseTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveSmartEraseTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8833,7 +8980,7 @@ export const modifyLiveSnapshotTemplate: API.OperationMethod<
   ModifyLiveSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1528, __c191, 0) as any as S.Schema<ModifyLiveSnapshotTemplateRequest>,
+  input: __S(1560, __c195, 0) as any as S.Schema<ModifyLiveSnapshotTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8850,7 +8997,7 @@ export const modifyLiveStreamMonitor: API.OperationMethod<
   ModifyLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c192, 0) as any as S.Schema<ModifyLiveStreamMonitorRequest>,
+  input: __S(1568, __c196, 0) as any as S.Schema<ModifyLiveStreamMonitorRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8867,7 +9014,7 @@ export const modifyLiveTimeShiftTemplate: API.OperationMethod<
   ModifyLiveTimeShiftTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1544, __c193, 0) as any as S.Schema<ModifyLiveTimeShiftTemplateRequest>,
+  input: __S(1576, __c197, 0) as any as S.Schema<ModifyLiveTimeShiftTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveTimeShiftTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8884,7 +9031,7 @@ export const modifyLiveTranscodeTemplate: API.OperationMethod<
   ModifyLiveTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<ModifyLiveTranscodeTemplateRequest>,
+  input: __S(1584, __c198, 0) as any as S.Schema<ModifyLiveTranscodeTemplateRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyLiveTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8901,7 +9048,7 @@ export const modifyOriginStreamInfo: API.OperationMethod<
   ModifyOriginStreamInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<ModifyOriginStreamInfoRequest>,
+  input: __S(1592, __c199, 0) as any as S.Schema<ModifyOriginStreamInfoRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyOriginStreamInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8918,7 +9065,7 @@ export const modifyPullStreamConfig: API.OperationMethod<
   ModifyPullStreamConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c196, 0) as any as S.Schema<ModifyPullStreamConfigRequest>,
+  input: __S(1608, __c201, 0) as any as S.Schema<ModifyPullStreamConfigRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyPullStreamConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8935,7 +9082,7 @@ export const modifyPullStreamStatus: API.OperationMethod<
   ModifyPullStreamStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1576, __c197, 0) as any as S.Schema<ModifyPullStreamStatusRequest>,
+  input: __S(1616, __c202, 0) as any as S.Schema<ModifyPullStreamStatusRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ModifyPullStreamStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8952,8 +9099,8 @@ export const modifySubtitleTemplate: API.OperationMethod<
   ModifySubtitleTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c198, 0) as any as S.Schema<ModifySubtitleTemplateRequest>,
-  output: __S(808, __c101, 0) as any as S.Schema<ModifySubtitleTemplateResponse>,
+  input: __S(1624, __c203, 0) as any as S.Schema<ModifySubtitleTemplateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<ModifySubtitleTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8969,7 +9116,7 @@ export const releaseCaster: API.OperationMethod<
   ReleaseCasterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1608, __c201, 0) as any as S.Schema<ReleaseCasterRequest>,
+  input: __S(1632, __c204, 0) as any as S.Schema<ReleaseCasterRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ReleaseCasterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8986,7 +9133,7 @@ export const restartLivePullStreamTask: API.OperationMethod<
   RestartLivePullStreamTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c202, 0) as any as S.Schema<RestartLivePullStreamTaskRequest>,
+  input: __S(1640, __c205, 0) as any as S.Schema<RestartLivePullStreamTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<RestartLivePullStreamTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9003,7 +9150,7 @@ export const resumeDelayLiveStream: API.OperationMethod<
   ResumeDelayLiveStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1624, __c203, 0) as any as S.Schema<ResumeDelayLiveStreamRequest>,
+  input: __S(1648, __c206, 0) as any as S.Schema<ResumeDelayLiveStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ResumeDelayLiveStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9020,7 +9167,7 @@ export const resumeLiveStream: API.OperationMethod<
   ResumeLiveStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c204, 0) as any as S.Schema<ResumeLiveStreamRequest>,
+  input: __S(1656, __c207, 0) as any as S.Schema<ResumeLiveStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<ResumeLiveStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9030,6 +9177,23 @@ export const resumeLiveStream: API.OperationMethod<
   span: "ResumeLiveStream",
 }));
 
+export type SendAvatarRealtimeTextError = TencentCloudOpError;
+export const sendAvatarRealtimeText: API.OperationMethod<
+  SendAvatarRealtimeTextRequest,
+  SendAvatarRealtimeTextResponse,
+  SendAvatarRealtimeTextError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1664, __c208, 0) as any as S.Schema<SendAvatarRealtimeTextRequest>,
+  output: __S(1665, __c208, 1) as any as S.Schema<SendAvatarRealtimeTextResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SendAvatarRealtimeText",
+}));
+
 export type SendLiveCloudEffectError = TencentCloudOpError;
 export const sendLiveCloudEffect: API.OperationMethod<
   SendLiveCloudEffectRequest,
@@ -9037,7 +9201,7 @@ export const sendLiveCloudEffect: API.OperationMethod<
   SendLiveCloudEffectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1640, __c205, 0) as any as S.Schema<SendLiveCloudEffectRequest>,
+  input: __S(1672, __c209, 0) as any as S.Schema<SendLiveCloudEffectRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<SendLiveCloudEffectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9054,7 +9218,7 @@ export const sendTemporaryScriptToAvatarRoom: API.OperationMethod<
   SendTemporaryScriptToAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c206, 0) as any as S.Schema<SendTemporaryScriptToAvatarRoomRequest>,
+  input: __S(1680, __c210, 0) as any as S.Schema<SendTemporaryScriptToAvatarRoomRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<SendTemporaryScriptToAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9071,7 +9235,7 @@ export const startLiveAvatarRoom: API.OperationMethod<
   StartLiveAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1656, __c207, 0) as any as S.Schema<StartLiveAvatarRoomRequest>,
+  input: __S(1704, __c213, 0) as any as S.Schema<StartLiveAvatarRoomRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StartLiveAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9088,7 +9252,7 @@ export const startLivePadStream: API.OperationMethod<
   StartLivePadStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c208, 0) as any as S.Schema<StartLivePadStreamRequest>,
+  input: __S(1712, __c214, 0) as any as S.Schema<StartLivePadStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StartLivePadStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9105,7 +9269,7 @@ export const startLiveStreamMonitor: API.OperationMethod<
   StartLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1672, __c209, 0) as any as S.Schema<StartLiveStreamMonitorRequest>,
+  input: __S(1720, __c215, 0) as any as S.Schema<StartLiveStreamMonitorRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StartLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9122,7 +9286,7 @@ export const startLiveSubtitle: API.OperationMethod<
   StartLiveSubtitleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c210, 0) as any as S.Schema<StartLiveSubtitleRequest>,
+  input: __S(1728, __c216, 0) as any as S.Schema<StartLiveSubtitleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StartLiveSubtitleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9139,14 +9303,31 @@ export const stopAvatarEditingLive: API.OperationMethod<
   StopAvatarEditingLiveError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c212, 0) as any as S.Schema<StopAvatarEditingLiveRequest>,
-  output: __S(1704, __c213, 0) as any as S.Schema<StopAvatarEditingLiveResponse>,
+  input: __S(1736, __c217, 0) as any as S.Schema<StopAvatarEditingLiveRequest>,
+  output: __S(1368, __c171, 0) as any as S.Schema<StopAvatarEditingLiveResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopAvatarEditingLive",
+}));
+
+export type StopAvatarRealtimeSessionError = TencentCloudOpError;
+export const stopAvatarRealtimeSession: API.OperationMethod<
+  StopAvatarRealtimeSessionRequest,
+  StopAvatarRealtimeSessionResponse,
+  StopAvatarRealtimeSessionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1744, __c218, 0) as any as S.Schema<StopAvatarRealtimeSessionRequest>,
+  output: __S(1368, __c171, 0) as any as S.Schema<StopAvatarRealtimeSessionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopAvatarRealtimeSession",
 }));
 
 export type StopCasterPgmError = TencentCloudOpError;
@@ -9156,7 +9337,7 @@ export const stopCasterPgm: API.OperationMethod<
   StopCasterPgmError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c214, 0) as any as S.Schema<StopCasterPgmRequest>,
+  input: __S(1752, __c219, 0) as any as S.Schema<StopCasterPgmRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopCasterPgmResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9173,7 +9354,7 @@ export const stopCasterPvw: API.OperationMethod<
   StopCasterPvwError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1720, __c215, 0) as any as S.Schema<StopCasterPvwRequest>,
+  input: __S(1760, __c220, 0) as any as S.Schema<StopCasterPvwRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopCasterPvwResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9190,7 +9371,7 @@ export const stopLiveAvatarRoom: API.OperationMethod<
   StopLiveAvatarRoomError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c216, 0) as any as S.Schema<StopLiveAvatarRoomRequest>,
+  input: __S(1768, __c221, 0) as any as S.Schema<StopLiveAvatarRoomRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopLiveAvatarRoomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9207,7 +9388,7 @@ export const stopLivePadStream: API.OperationMethod<
   StopLivePadStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1736, __c217, 0) as any as S.Schema<StopLivePadStreamRequest>,
+  input: __S(1776, __c222, 0) as any as S.Schema<StopLivePadStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopLivePadStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9224,7 +9405,7 @@ export const stopLiveRecord: API.OperationMethod<
   StopLiveRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c218, 0) as any as S.Schema<StopLiveRecordRequest>,
+  input: __S(1792, __c224, 0) as any as S.Schema<StopLiveRecordRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopLiveRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9241,7 +9422,7 @@ export const stopLiveStreamMonitor: API.OperationMethod<
   StopLiveStreamMonitorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1752, __c219, 0) as any as S.Schema<StopLiveStreamMonitorRequest>,
+  input: __S(1800, __c225, 0) as any as S.Schema<StopLiveStreamMonitorRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopLiveStreamMonitorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9258,7 +9439,7 @@ export const stopLiveSubtitle: API.OperationMethod<
   StopLiveSubtitleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<StopLiveSubtitleRequest>,
+  input: __S(1808, __c226, 0) as any as S.Schema<StopLiveSubtitleRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopLiveSubtitleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9275,7 +9456,7 @@ export const stopRecordTask: API.OperationMethod<
   StopRecordTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1768, __c221, 0) as any as S.Schema<StopRecordTaskRequest>,
+  input: __S(1816, __c227, 0) as any as S.Schema<StopRecordTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopRecordTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9292,7 +9473,7 @@ export const stopScreenshotTask: API.OperationMethod<
   StopScreenshotTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c222, 0) as any as S.Schema<StopScreenshotTaskRequest>,
+  input: __S(1824, __c228, 0) as any as S.Schema<StopScreenshotTaskRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<StopScreenshotTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9309,14 +9490,31 @@ export const switchAvatarEditingScene: API.OperationMethod<
   SwitchAvatarEditingSceneError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c224, 0) as any as S.Schema<SwitchAvatarEditingSceneRequest>,
-  output: __S(1704, __c213, 0) as any as S.Schema<SwitchAvatarEditingSceneResponse>,
+  input: __S(1832, __c229, 0) as any as S.Schema<SwitchAvatarEditingSceneRequest>,
+  output: __S(1368, __c171, 0) as any as S.Schema<SwitchAvatarEditingSceneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SwitchAvatarEditingScene",
+}));
+
+export type SwitchAvatarRealtimePromptError = TencentCloudOpError;
+export const switchAvatarRealtimePrompt: API.OperationMethod<
+  SwitchAvatarRealtimePromptRequest,
+  SwitchAvatarRealtimePromptResponse,
+  SwitchAvatarRealtimePromptError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1842, __c230, 2) as any as S.Schema<SwitchAvatarRealtimePromptRequest>,
+  output: __S(1843, __c230, 3) as any as S.Schema<SwitchAvatarRealtimePromptResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SwitchAvatarRealtimePrompt",
 }));
 
 export type SwitchBackupStreamError = TencentCloudOpError;
@@ -9326,7 +9524,7 @@ export const switchBackupStream: API.OperationMethod<
   SwitchBackupStreamError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1800, __c225, 0) as any as S.Schema<SwitchBackupStreamRequest>,
+  input: __S(1848, __c231, 0) as any as S.Schema<SwitchBackupStreamRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<SwitchBackupStreamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9343,8 +9541,8 @@ export const switchCasterToEmergency: API.OperationMethod<
   SwitchCasterToEmergencyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c226, 0) as any as S.Schema<SwitchCasterToEmergencyRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<SwitchCasterToEmergencyResponse>,
+  input: __S(1856, __c232, 0) as any as S.Schema<SwitchCasterToEmergencyRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<SwitchCasterToEmergencyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9360,7 +9558,7 @@ export const unBindLiveDomainCert: API.OperationMethod<
   UnBindLiveDomainCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1816, __c227, 0) as any as S.Schema<UnBindLiveDomainCertRequest>,
+  input: __S(1864, __c233, 0) as any as S.Schema<UnBindLiveDomainCertRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<UnBindLiveDomainCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9377,7 +9575,7 @@ export const updateLiveWatermark: API.OperationMethod<
   UpdateLiveWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c228, 0) as any as S.Schema<UpdateLiveWatermarkRequest>,
+  input: __S(1880, __c235, 0) as any as S.Schema<UpdateLiveWatermarkRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<UpdateLiveWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9504,6 +9702,26 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          TemplateId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeAuditTemplate" }),
+        ),
+      ).annotate({ identifier: "DescribeAuditTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuditTemplate: S.optional(__S(812, __c101, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAuditTemplateResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           WithTextAudit: S.optional(S.Boolean),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
@@ -9513,17 +9731,17 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "DescribeAuditTemplatesRequest" });
     case 1:
-      return S.Array(__S(820, __c102, 4));
+      return S.Array(__S(812, __c101, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AuditTemplates: S.optional(__S(65, __c8, 1)),
+          AuditTemplates: S.optional(__S(73, __c9, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditTemplatesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9551,7 +9769,38 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DescribeAvatarEditingLiveResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeAvatarRealtimeSession",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeAvatarRealtimeSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.String),
+          LiveId: S.optional(S.String),
+          Status: S.optional(S.String),
+          CallMode: S.optional(S.String),
+          CreatedAt: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          TraceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAvatarRealtimeSessionResponse" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9574,28 +9823,28 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "BackupStreamDetailData" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           StreamName: S.optional(S.String),
-          BackupList: S.optional(__S(82, __c10, 2)),
+          BackupList: S.optional(__S(98, __c12, 2)),
           OptimalEnable: S.optional(S.Number),
           HostGroupName: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupStreamGroupInfo" });
     case 4:
-      return S.Array(__S(83, __c10, 3));
+      return S.Array(__S(99, __c12, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          StreamInfoList: S.optional(__S(84, __c10, 4)),
+          StreamInfoList: S.optional(__S(100, __c12, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupStreamListResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9618,7 +9867,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DescribeBillBandwidthAndFluxListRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9628,13 +9877,13 @@ function __c12(j: number): any {
           P95PeakBandwidthTime: S.optional(S.String),
           P95PeakBandwidth: S.optional(S.Number),
           SumFlux: S.optional(S.Number),
-          DataInfoList: S.optional(__S(2481, __c310, 1)),
+          DataInfoList: S.optional(__S(2537, __c317, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBillBandwidthAndFluxListResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9668,11 +9917,11 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CallbackEventInfo" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(106, __c13, 2)),
+          DataInfoList: S.optional(__S(122, __c15, 2)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -9682,7 +9931,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DescribeCallbackRecordsListResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9717,13 +9966,13 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          CasterInfo: S.optional(__S(113, __c14, 1)),
+          CasterInfo: S.optional(__S(129, __c16, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9738,15 +9987,15 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Status: S.optional(S.Number),
-          PvwDisplayInfo: S.optional(__S(1232, __c154, 0)),
-          PgmDisplayInfo: S.optional(__S(1232, __c154, 0)),
+          PvwDisplayInfo: S.optional(__S(1320, __c165, 0)),
+          PgmDisplayInfo: S.optional(__S(1320, __c165, 0)),
           StartLiveTime: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterDisplayInfoResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9763,7 +10012,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DescribeCasterEmergencyStatusRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9772,50 +10021,6 @@ function __c17(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterEmergencyStatusResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeCasterInputInfos" }),
-        ),
-      ).annotate({ identifier: "DescribeCasterInputInfosRequest" });
-    case 1:
-      return S.Array(__S(8, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          InputInfos: S.optional(__S(145, __c18, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCasterInputInfosResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeCasterLayoutInfos" }),
-        ),
-      ).annotate({ identifier: "DescribeCasterLayoutInfosRequest" });
-    case 1:
-      return S.Array(__S(42, __c5, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          LayoutInfos: S.optional(__S(153, __c19, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCasterLayoutInfosResponse" });
   }
 }
 function __c20(j: number): any {
@@ -9847,6 +10052,50 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeCasterInputInfos" }),
+        ),
+      ).annotate({ identifier: "DescribeCasterInputInfosRequest" });
+    case 1:
+      return S.Array(__S(8, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          InputInfos: S.optional(__S(177, __c22, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCasterInputInfosResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeCasterLayoutInfos" }),
+        ),
+      ).annotate({ identifier: "DescribeCasterLayoutInfosRequest" });
+    case 1:
+      return S.Array(__S(42, __c5, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          LayoutInfos: S.optional(__S(185, __c23, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCasterLayoutInfosResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DescribeCasterList" })),
       ).annotate({ identifier: "DescribeCasterListRequest" });
@@ -9865,17 +10114,17 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "CasterBriefInfo" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CasterList: S.optional(__S(178, __c22, 2)),
+          CasterList: S.optional(__S(194, __c24, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterListResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9895,13 +10144,13 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          MarkPicInfos: S.optional(__S(185, __c23, 1)),
+          MarkPicInfos: S.optional(__S(201, __c25, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterMarkPicInfosResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9917,17 +10166,17 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "DescribeCasterMarkWordInfosRequest" });
     case 1:
-      return S.Array(__S(1856, __c232, 0));
+      return S.Array(__S(1904, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          MarkWordInfos: S.optional(__S(193, __c24, 1)),
+          MarkWordInfos: S.optional(__S(209, __c26, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterMarkWordInfosResponse" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9939,17 +10188,17 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "DescribeCasterOutputInfosRequest" });
     case 1:
-      return S.Array(__S(1976, __c247, 0));
+      return S.Array(__S(2024, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          OutputInfos: S.optional(__S(201, __c25, 1)),
+          OutputInfos: S.optional(__S(217, __c27, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterOutputInfosResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9972,7 +10221,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DescribeCasterPlayUrlResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9996,17 +10245,17 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "TransitionTypeInfo" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(233, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TransitionTypes: S.optional(__S(218, __c27, 2)),
+          TransitionTypes: S.optional(__S(234, __c29, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCasterTransitionTypesResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10025,7 +10274,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DescribeCasterUserStatusResponse" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10046,7 +10295,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DescribeConcurrentRecordStreamNumRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10056,65 +10305,14 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ConcurrentRecordStreamNum" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(256, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(241, __c30, 1)),
+          DataInfoList: S.optional(__S(257, __c32, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeConcurrentRecordStreamNumResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeCustomDictTemplate",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeCustomDictTemplateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CustomDictTemplate: S.optional(__S(1602, __c200, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCustomDictTemplateResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PageNum: S.optional(S.Number),
-          PageSize: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeCustomDictTemplates",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeCustomDictTemplatesRequest" });
-    case 1:
-      return S.Array(__S(1602, __c200, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          CustomDictTemplates: S.optional(__S(257, __c32, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCustomDictTemplatesResponse" });
   }
 }
 function __c33(j: number): any {
@@ -10147,6 +10345,57 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          TemplateId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeCustomDictTemplate",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeCustomDictTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CustomDictTemplate: S.optional(__S(1698, __c212, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCustomDictTemplateResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PageNum: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeCustomDictTemplates",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeCustomDictTemplatesRequest" });
+    case 1:
+      return S.Array(__S(1698, __c212, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          CustomDictTemplates: S.optional(__S(289, __c36, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCustomDictTemplatesResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           StartTime: S.String,
           EndTime: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -10166,17 +10415,17 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "BandwidthInfo" });
     case 2:
-      return S.Array(__S(281, __c35, 1));
+      return S.Array(__S(297, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(282, __c35, 2)),
+          DataInfoList: S.optional(__S(298, __c37, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDeliverBandwidthListResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10195,7 +10444,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DescribeDeliverLogDownListRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10207,18 +10456,18 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "PushLogInfo" });
     case 1:
-      return S.Array(__S(296, __c37, 0));
+      return S.Array(__S(312, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          LogInfoList: S.optional(__S(297, __c37, 1)),
+          LogInfoList: S.optional(__S(313, __c39, 1)),
           TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDeliverLogDownListResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10243,21 +10492,21 @@ function __c38(j: number): any {
         S.Struct({
           ProvinceName: S.optional(S.String),
           IspName: S.optional(S.String),
-          DetailInfoList: S.optional(__S(313, __c39, 1)),
+          DetailInfoList: S.optional(__S(329, __c41, 1)),
         }),
       ).annotate({ identifier: "GroupProIspDataInfo" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(306, __c38, 2)),
+          DataInfoList: S.optional(__S(322, __c40, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeGroupProIspPlayInfoListResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10270,10 +10519,10 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "CdnPlayStatData" });
     case 1:
-      return S.Array(__S(312, __c39, 0));
+      return S.Array(__S(328, __c41, 0));
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10298,26 +10547,26 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "HttpStatusInfo" });
     case 2:
-      return S.Array(__S(321, __c40, 1));
+      return S.Array(__S(337, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Time: S.optional(S.String),
-          HttpStatusInfoList: S.optional(__S(322, __c40, 2)),
+          HttpStatusInfoList: S.optional(__S(338, __c42, 2)),
         }),
       ).annotate({ identifier: "HttpStatusData" });
     case 4:
-      return S.Array(__S(323, __c40, 3));
+      return S.Array(__S(339, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(324, __c40, 4)),
+          DataInfoList: S.optional(__S(340, __c42, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeHttpStatusInfoListResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10341,17 +10590,17 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "AvatarBackgroundInfo" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(345, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InfoList: S.optional(__S(330, __c41, 2)),
+          InfoList: S.optional(__S(346, __c43, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveAvatarBackgroundListResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10394,18 +10643,18 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "LiveAvatarCloneFigureInfo" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(353, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CloneFigureList: S.optional(__S(338, __c42, 2)),
+          CloneFigureList: S.optional(__S(354, __c44, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveAvatarCloneFigureListResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10436,23 +10685,23 @@ function __c43(j: number): any {
           PoseImage: S.optional(S.String),
           PoseImageResolution: S.optional(S.String),
           ReferenceVideoSegmentUrl: S.optional(S.String),
-          HorizontalAvatar: S.optional(__S(345, __c43, 1)),
-          VerticalAvatar: S.optional(__S(345, __c43, 1)),
+          HorizontalAvatar: S.optional(__S(361, __c45, 1)),
+          VerticalAvatar: S.optional(__S(361, __c45, 1)),
           SuggestTimbreKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "AvatarAnchorInfo" });
     case 3:
-      return S.Array(__S(346, __c43, 2));
+      return S.Array(__S(362, __c45, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ImageInfoList: S.optional(__S(347, __c43, 3)),
+          ImageInfoList: S.optional(__S(363, __c45, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveAvatarImageListResponse" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10490,92 +10739,16 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "AvatarRoomInfo" });
     case 2:
-      return S.Array(__S(353, __c44, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          InfoList: S.optional(__S(354, __c44, 2)),
-          LimitCreateNum: S.optional(S.Number),
-          TotalNum: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveAvatarRoomsResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoomId: S.String,
-          ScriptId: S.optional(S.String),
-          PageIndex: S.optional(S.Number),
-          PageSize: S.optional(S.Number),
-          ProductId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveAvatarScripts" }),
-        ),
-      ).annotate({ identifier: "DescribeLiveAvatarScriptsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ScriptId: S.optional(S.String),
-          ProductId: S.optional(S.String),
-          Title: S.optional(S.String),
-          Content: S.optional(S.String),
-          Status: S.optional(S.String),
-          Duration: S.optional(S.Number),
-          Position: S.optional(S.Number),
-          CreateTime: S.optional(S.String),
-          UpdateTime: S.optional(S.String),
-          MediaUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AvatarScriptInfo" });
-    case 2:
-      return S.Array(__S(361, __c45, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          InfoList: S.optional(__S(362, __c45, 2)),
-          LimitCreateNum: S.optional(S.Number),
-          TotalNum: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveAvatarScriptsResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoomId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeLiveAvatarTemporaryScriptList",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeLiveAvatarTemporaryScriptListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Content: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AvatarTemporaryScriptInfo" });
-    case 2:
       return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InfoList: S.optional(__S(370, __c46, 2)),
+          LimitCreateNum: S.optional(S.Number),
+          TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeLiveAvatarTemporaryScriptListResponse" });
+      ).annotate({ identifier: "DescribeLiveAvatarRoomsResponse" });
   }
 }
 function __c47(j: number): any {
@@ -10623,6 +10796,82 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          RoomId: S.String,
+          ScriptId: S.optional(S.String),
+          PageIndex: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          ProductId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveAvatarScripts" }),
+        ),
+      ).annotate({ identifier: "DescribeLiveAvatarScriptsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ScriptId: S.optional(S.String),
+          ProductId: S.optional(S.String),
+          Title: S.optional(S.String),
+          Content: S.optional(S.String),
+          Status: S.optional(S.String),
+          Duration: S.optional(S.Number),
+          Position: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
+          MediaUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AvatarScriptInfo" });
+    case 2:
+      return S.Array(__S(385, __c48, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          InfoList: S.optional(__S(386, __c48, 2)),
+          LimitCreateNum: S.optional(S.Number),
+          TotalNum: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveAvatarScriptsResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoomId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeLiveAvatarTemporaryScriptList",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeLiveAvatarTemporaryScriptListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Content: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AvatarTemporaryScriptInfo" });
+    case 2:
+      return S.Array(__S(393, __c49, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          InfoList: S.optional(__S(394, __c49, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveAvatarTemporaryScriptListResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           TimbreGender: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -10644,26 +10893,26 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "AvatarTimbreInfo" });
     case 2:
-      return S.Array(__S(385, __c48, 1));
+      return S.Array(__S(401, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TimbreType: S.optional(S.String),
-          TimbreInfoList: S.optional(__S(386, __c48, 2)),
+          TimbreInfoList: S.optional(__S(402, __c50, 2)),
         }),
       ).annotate({ identifier: "AvatarTimbreList" });
     case 4:
-      return S.Array(__S(387, __c48, 3));
+      return S.Array(__S(403, __c50, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TimbreList: S.optional(__S(388, __c48, 4)),
+          TimbreList: S.optional(__S(404, __c50, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveAvatarTimbreListResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10684,17 +10933,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "CallBackRuleInfo" });
     case 2:
-      return S.Array(__S(393, __c49, 1));
+      return S.Array(__S(409, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(394, __c49, 2)),
+          Rules: S.optional(__S(410, __c51, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCallbackRulesResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10712,13 +10961,13 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(408, __c51, 0)),
+          Template: S.optional(__S(424, __c53, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCallbackTemplateResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10741,7 +10990,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CallBackTemplateInfo" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10756,17 +11005,17 @@ function __c52(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveCallbackTemplatesRequest" });
     case 1:
-      return S.Array(__S(408, __c51, 0));
+      return S.Array(__S(424, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(417, __c52, 1)),
+          Templates: S.optional(__S(433, __c54, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCallbackTemplatesResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10778,13 +11027,13 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          CertInfo: S.optional(__S(432, __c54, 0)),
+          CertInfo: S.optional(__S(448, __c56, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCertResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10801,7 +11050,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CertInfo" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10810,17 +11059,17 @@ function __c55(j: number): any {
         }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveCerts" })),
       ).annotate({ identifier: "DescribeLiveCertsRequest" });
     case 1:
-      return S.Array(__S(432, __c54, 0));
+      return S.Array(__S(448, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          CertInfoSet: S.optional(__S(441, __c55, 1)),
+          CertInfoSet: S.optional(__S(457, __c57, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCertsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10845,18 +11094,18 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "CloudEffectTemplateInfo" });
     case 2:
-      return S.Array(__S(449, __c56, 1));
+      return S.Array(__S(465, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EffectTemplateList: S.optional(__S(450, __c56, 2)),
-          PunishmentEffectTemplateList: S.optional(__S(450, __c56, 2)),
+          EffectTemplateList: S.optional(__S(466, __c58, 2)),
+          PunishmentEffectTemplateList: S.optional(__S(466, __c58, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveCloudEffectConfigResponse" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10889,11 +11138,11 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "CloudEffectInfo" });
     case 2:
-      return S.Array(__S(457, __c57, 1));
+      return S.Array(__S(473, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InfoList: S.optional(__S(458, __c57, 2)),
+          InfoList: S.optional(__S(474, __c59, 2)),
           EnableCreateNum: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -10901,79 +11150,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DescribeLiveCloudEffectListResponse" });
   }
 }
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveDelayInfoList" }),
-        ),
-      ).annotate({ identifier: "DescribeLiveDelayInfoListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.optional(S.String),
-          AppName: S.optional(S.String),
-          StreamName: S.optional(S.String),
-          DelayInterval: S.optional(S.Number),
-          CreateTime: S.optional(S.String),
-          ExpireTime: S.optional(S.String),
-          Status: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DelayInfo" });
-    case 2:
-      return S.Array(__S(465, __c58, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DelayInfoList: S.optional(__S(466, __c58, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveDelayInfoListResponse" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveDomain" })),
-      ).annotate({ identifier: "DescribeLiveDomainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DomainInfo: S.optional(__S(480, __c60, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveDomainResponse" });
-  }
-}
 function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Type: S.optional(S.Number),
-          Status: S.optional(S.Number),
-          CreateTime: S.optional(S.String),
-          BCName: S.optional(S.Number),
-          TargetDomain: S.optional(S.String),
-          PlayType: S.optional(S.Number),
-          IsDelayLive: S.optional(S.Number),
-          CurrentCName: S.optional(S.String),
-          RentTag: S.optional(S.Number),
-          RentExpireTime: S.optional(S.String),
-          IsMiniProgramLive: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DomainInfo" });
-  }
-}
-function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10996,7 +11173,79 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateAuditKeywordLibResponse" });
   }
 }
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveDelayInfoList" }),
+        ),
+      ).annotate({ identifier: "DescribeLiveDelayInfoListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.optional(S.String),
+          AppName: S.optional(S.String),
+          StreamName: S.optional(S.String),
+          DelayInterval: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
+          ExpireTime: S.optional(S.String),
+          Status: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DelayInfo" });
+    case 2:
+      return S.Array(__S(489, __c61, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DelayInfoList: S.optional(__S(490, __c61, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveDelayInfoListResponse" });
+  }
+}
 function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DescribeLiveDomain" })),
+      ).annotate({ identifier: "DescribeLiveDomainRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DomainInfo: S.optional(__S(504, __c63, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveDomainResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Type: S.optional(S.Number),
+          Status: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
+          BCName: S.optional(S.Number),
+          TargetDomain: S.optional(S.String),
+          PlayType: S.optional(S.Number),
+          IsDelayLive: S.optional(S.Number),
+          CurrentCName: S.optional(S.String),
+          RentTag: S.optional(S.Number),
+          RentExpireTime: S.optional(S.String),
+          IsMiniProgramLive: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DomainInfo" });
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11026,13 +11275,13 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DomainCertInfo: S.optional(__S(497, __c62, 1)),
+          DomainCertInfo: S.optional(__S(513, __c64, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveDomainCertResponse" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11065,18 +11314,18 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "LiveDomainCertBindings" });
     case 2:
-      return S.Array(__S(505, __c63, 1));
+      return S.Array(__S(521, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LiveDomainCertBindings: S.optional(__S(506, __c63, 2)),
+          LiveDomainCertBindings: S.optional(__S(522, __c65, 2)),
           TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveDomainCertBindingsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11102,16 +11351,16 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "DomainDetailInfo" });
     case 2:
-      return S.Array(__S(513, __c64, 1));
+      return S.Array(__S(529, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Domain: S.optional(S.String),
-          DetailInfoList: S.optional(__S(514, __c64, 2)),
+          DetailInfoList: S.optional(__S(530, __c66, 2)),
         }),
       ).annotate({ identifier: "DomainInfoList" });
     case 4:
-      return S.Array(__S(515, __c64, 3));
+      return S.Array(__S(531, __c66, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11120,13 +11369,13 @@ function __c64(j: number): any {
           TotalFlux: S.optional(S.Number),
           TotalRequest: S.optional(S.Number),
           TotalOnline: S.optional(S.Number),
-          DomainInfoList: S.optional(__S(516, __c64, 4)),
+          DomainInfoList: S.optional(__S(532, __c66, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveDomainPlayInfoListResponse" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11150,13 +11399,13 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          RefererAuthConfig: S.optional(__S(521, __c65, 1)),
+          RefererAuthConfig: S.optional(__S(537, __c67, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveDomainRefererResponse" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11174,20 +11423,20 @@ function __c66(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveDomainsRequest" });
     case 1:
-      return S.Array(__S(480, __c60, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           AllCount: S.optional(S.Number),
-          DomainList: S.optional(__S(529, __c66, 1)),
+          DomainList: S.optional(__S(545, __c68, 1)),
           CreateLimitCount: S.optional(S.Number),
-          PlayTypeCount: S.optional(__S(1240, __c155, 0)),
+          PlayTypeCount: S.optional(__S(1328, __c166, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveDomainsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11220,17 +11469,17 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "LiveEnhanceInfo" });
     case 2:
-      return S.Array(__S(537, __c67, 1));
+      return S.Array(__S(553, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(538, __c67, 2)),
+          DataInfoList: S.optional(__S(554, __c69, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveEnhanceInfoListResponse" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11260,11 +11509,11 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "LivePackageInfo" });
     case 2:
-      return S.Array(__S(545, __c68, 1));
+      return S.Array(__S(561, __c70, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LivePackageInfoList: S.optional(__S(546, __c68, 2)),
+          LivePackageInfoList: S.optional(__S(562, __c70, 2)),
           PackageBillMode: S.optional(S.Number),
           TotalPage: S.optional(S.NullOr(S.Number)),
           TotalNum: S.optional(S.NullOr(S.Number)),
@@ -11276,7 +11525,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "DescribeLivePackageInfoResponse" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11288,7 +11537,54 @@ function __c69(j: number): any {
       ).annotate({ identifier: "DescribeLivePadRulesRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Content: S.String,
+          Label: S.String,
+        }),
+      ).annotate({ identifier: "AuditKeyword" });
+    case 1:
+      return S.Array(__S(576, __c72, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Keywords: __S(577, __c72, 1),
+          LibId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditKeywords" }),
+        ),
+      ).annotate({ identifier: "CreateAuditKeywordsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          KeywordIds: S.optional(__S(16, __c2, 0)),
+          DupInfos: S.optional(__S(585, __c73, 1)),
+          Keywords: S.optional(__S(584, __c73, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAuditKeywordsResponse" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          KeywordId: S.optional(S.String),
+          Content: S.optional(S.String),
+          Label: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditKeywordInfo" });
+    case 1:
+      return S.Array(__S(584, __c73, 0));
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11314,11 +11610,11 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "PadStreamInfo" });
     case 2:
-      return S.Array(__S(561, __c70, 1));
+      return S.Array(__S(593, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          StreamInfoList: S.optional(__S(562, __c70, 2)),
+          StreamInfoList: S.optional(__S(594, __c74, 2)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -11328,7 +11624,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "DescribeLivePadStreamListResponse" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11342,13 +11638,13 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(576, __c72, 0)),
+          Template: S.optional(__S(608, __c76, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLivePadTemplateResponse" });
   }
 }
-function __c72(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11367,54 +11663,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "PadTemplate" });
   }
 }
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Content: S.String,
-          Label: S.String,
-        }),
-      ).annotate({ identifier: "AuditKeyword" });
-    case 1:
-      return S.Array(__S(584, __c73, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Keywords: __S(585, __c73, 1),
-          LibId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditKeywords" }),
-        ),
-      ).annotate({ identifier: "CreateAuditKeywordsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          KeywordIds: S.optional(__S(16, __c2, 0)),
-          DupInfos: S.optional(__S(593, __c74, 1)),
-          Keywords: S.optional(__S(592, __c74, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAuditKeywordsResponse" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          KeywordId: S.optional(S.String),
-          Content: S.optional(S.String),
-          Label: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditKeywordInfo" });
-    case 1:
-      return S.Array(__S(592, __c74, 0));
-  }
-}
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11425,17 +11674,17 @@ function __c75(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLivePadTemplatesRequest" });
     case 1:
-      return S.Array(__S(576, __c72, 0));
+      return S.Array(__S(608, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(601, __c75, 1)),
+          Templates: S.optional(__S(617, __c77, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLivePadTemplatesResponse" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11459,13 +11708,13 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PlayAuthKeyInfo: S.optional(__S(609, __c76, 1)),
+          PlayAuthKeyInfo: S.optional(__S(625, __c78, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLivePlayAuthKeyResponse" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11516,11 +11765,11 @@ function __c77(j: number): any {
           CallbackInfo: S.optional(S.String),
           ErrorInfo: S.optional(S.String),
           Status: S.optional(S.String),
-          RecentPullInfo: S.optional(__S(617, __c77, 1)),
+          RecentPullInfo: S.optional(__S(633, __c79, 1)),
           Comment: S.optional(S.String),
           BackupSourceType: S.optional(S.String),
           BackupSourceUrl: S.optional(S.String),
-          WatermarkList: S.optional(__S(1905, __c238, 1)),
+          WatermarkList: S.optional(__S(1961, __c245, 1)),
           VodLocalMode: S.optional(S.Number),
           RecordTemplateId: S.optional(S.String),
           BackupToUrl: S.optional(S.String),
@@ -11528,11 +11777,11 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "PullStreamTaskInfo" });
     case 3:
-      return S.Array(__S(618, __c77, 2));
+      return S.Array(__S(634, __c79, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          TaskInfos: S.optional(__S(619, __c77, 3)),
+          TaskInfos: S.optional(__S(635, __c79, 3)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -11543,7 +11792,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DescribeLivePullStreamTasksResponse" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11573,13 +11822,13 @@ function __c78(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          TaskStatusInfo: S.optional(__S(625, __c78, 1)),
+          TaskStatusInfo: S.optional(__S(641, __c80, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLivePullStreamTaskStatusResponse" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11603,13 +11852,13 @@ function __c79(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PushAuthKeyInfo: S.optional(__S(633, __c79, 1)),
+          PushAuthKeyInfo: S.optional(__S(649, __c81, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLivePushAuthKeyResponse" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11621,7 +11870,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DescribeLiveRecordRulesRequest" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11639,13 +11888,13 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(656, __c82, 0)),
+          Template: S.optional(__S(672, __c84, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveRecordTemplateResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11653,21 +11902,21 @@ function __c82(j: number): any {
           TemplateId: S.optional(S.Number),
           TemplateName: S.optional(S.String),
           Description: S.optional(S.String),
-          FlvParam: S.optional(__S(1944, __c243, 0)),
-          HlsParam: S.optional(__S(1944, __c243, 0)),
-          Mp4Param: S.optional(__S(1944, __c243, 0)),
-          AacParam: S.optional(__S(1944, __c243, 0)),
+          FlvParam: S.optional(__S(2000, __c250, 0)),
+          HlsParam: S.optional(__S(2000, __c250, 0)),
+          Mp4Param: S.optional(__S(2000, __c250, 0)),
+          AacParam: S.optional(__S(2000, __c250, 0)),
           IsDelayLive: S.optional(S.Number),
-          HlsSpecialParam: S.optional(__S(1945, __c243, 1)),
-          Mp3Param: S.optional(__S(1944, __c243, 0)),
+          HlsSpecialParam: S.optional(__S(2001, __c250, 1)),
+          Mp3Param: S.optional(__S(2000, __c250, 0)),
           RemoveWatermark: S.optional(S.NullOr(S.Boolean)),
           CosStore: S.optional(S.NullOr(S.Number)),
-          FlvSpecialParam: S.optional(S.NullOr(__S(1946, __c243, 2))),
+          FlvSpecialParam: S.optional(S.NullOr(__S(2002, __c250, 2))),
         }),
       ).annotate({ identifier: "RecordTemplateInfo" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11683,17 +11932,31 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveRecordTemplatesRequest" });
     case 1:
-      return S.Array(__S(656, __c82, 0));
+      return S.Array(__S(672, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(665, __c83, 1)),
+          Templates: S.optional(__S(681, __c85, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveRecordTemplatesResponse" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.String,
+          AppName: S.String,
+          TemplateId: S.Number,
+          StreamName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditRule" })),
+      ).annotate({ identifier: "CreateAuditRuleRequest" });
+  }
+}
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11709,7 +11972,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DescribeLiveSmartEraseRulesRequest" });
   }
 }
-function __c85(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11727,13 +11990,13 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(688, __c86, 0)),
+          Template: S.optional(__S(712, __c89, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveSmartEraseTemplateResponse" });
   }
 }
-function __c86(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11756,21 +12019,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "SmartEraseTemplate" });
   }
 }
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.String,
-          AppName: S.String,
-          TemplateId: S.Number,
-          StreamName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditRule" })),
-      ).annotate({ identifier: "CreateAuditRuleRequest" });
-  }
-}
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11785,17 +12034,17 @@ function __c88(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveSmartEraseTemplatesRequest" });
     case 1:
-      return S.Array(__S(688, __c86, 0));
+      return S.Array(__S(712, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(705, __c88, 1)),
+          Templates: S.optional(__S(721, __c90, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveSmartEraseTemplatesResponse" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11807,7 +12056,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DescribeLiveSnapshotRulesRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11825,13 +12074,13 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(728, __c91, 0)),
+          Template: S.optional(__S(744, __c93, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveSnapshotTemplateResponse" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11854,7 +12103,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "SnapshotTemplateInfo" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11869,17 +12118,17 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveSnapshotTemplatesRequest" });
     case 1:
-      return S.Array(__S(728, __c91, 0));
+      return S.Array(__S(744, __c93, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(737, __c92, 1)),
+          Templates: S.optional(__S(753, __c94, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveSnapshotTemplatesResponse" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11918,11 +12167,11 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "StreamEventInfo" });
     case 2:
-      return S.Array(__S(745, __c93, 1));
+      return S.Array(__S(761, __c95, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EventList: S.optional(__S(746, __c93, 2)),
+          EventList: S.optional(__S(762, __c95, 2)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -11932,7 +12181,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "DescribeLiveStreamEventListResponse" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11946,34 +12195,34 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LiveStreamMonitor: S.optional(__S(760, __c95, 0)),
+          LiveStreamMonitor: S.optional(__S(776, __c97, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveStreamMonitorResponse" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           MonitorId: S.optional(S.String),
           MonitorName: S.optional(S.String),
-          OutputInfo: S.optional(__S(2008, __c251, 0)),
-          InputList: S.optional(__S(2010, __c251, 2)),
+          OutputInfo: S.optional(__S(2064, __c258, 0)),
+          InputList: S.optional(__S(2066, __c258, 2)),
           Status: S.optional(S.Number),
           StartTime: S.optional(S.Number),
           StopTime: S.optional(S.Number),
           CreateTime: S.optional(S.Number),
           UpdateTime: S.optional(S.Number),
-          NotifyPolicy: S.optional(__S(2011, __c251, 3)),
-          AudibleInputIndexList: S.optional(__S(1240, __c155, 0)),
-          AiAsrInputIndexList: S.optional(__S(1240, __c155, 0)),
+          NotifyPolicy: S.optional(__S(2067, __c258, 3)),
+          AudibleInputIndexList: S.optional(__S(1328, __c166, 0)),
+          AiAsrInputIndexList: S.optional(__S(1328, __c166, 0)),
           CheckStreamBroken: S.optional(S.Number),
           CheckStreamLowFrameRate: S.optional(S.Number),
           AsrLanguage: S.optional(S.Number),
           OcrLanguage: S.optional(S.Number),
-          AiOcrInputIndexList: S.optional(__S(1240, __c155, 0)),
+          AiOcrInputIndexList: S.optional(__S(1328, __c166, 0)),
           AllowMonitorReport: S.optional(S.Number),
           AiFormatDiagnose: S.optional(S.Number),
           AiQualityControl: S.optional(S.Number),
@@ -11983,7 +12232,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "LiveStreamMonitorInfo" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12000,18 +12249,18 @@ function __c96(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveStreamMonitorListRequest" });
     case 1:
-      return S.Array(__S(760, __c95, 0));
+      return S.Array(__S(776, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          LiveStreamMonitors: S.optional(__S(769, __c96, 1)),
+          LiveStreamMonitors: S.optional(__S(785, __c98, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveStreamMonitorListResponse" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12037,19 +12286,19 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "PublishTime" });
     case 2:
-      return S.Array(__S(777, __c97, 1));
+      return S.Array(__S(793, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           StreamName: S.optional(S.String),
-          PublishTimeList: S.optional(__S(778, __c97, 2)),
+          PublishTimeList: S.optional(__S(794, __c99, 2)),
           AppName: S.optional(S.String),
           DomainName: S.optional(S.String),
           PushToDelay: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StreamOnlineInfo" });
     case 4:
-      return S.Array(__S(779, __c97, 3));
+      return S.Array(__S(795, __c99, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -12057,13 +12306,81 @@ function __c97(j: number): any {
           TotalPage: S.optional(S.Number),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
-          OnlineInfo: S.optional(__S(780, __c97, 4)),
+          OnlineInfo: S.optional(__S(796, __c99, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveStreamOnlineListResponse" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AuditTemplate: __S(812, __c101, 4),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditTemplate" }),
+        ),
+      ).annotate({ identifier: "CreateAuditTemplateRequest" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StrategyType: S.NullOr(S.String),
+          BizType: S.NullOr(S.String),
+          Status: S.NullOr(S.Boolean),
+          StrategyConfig: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CMSBizInfo" });
+    case 1:
+      return S.Array(__S(808, __c101, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          BizInfos: S.optional(__S(809, __c101, 1)),
+          SceneID: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CMSSceneDetail" });
+    case 3:
+      return S.Array(__S(810, __c101, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.optional(S.Number),
+          TemplateName: S.optional(S.String),
+          Description: S.optional(S.String),
+          CosBucket: S.optional(S.String),
+          CosRegion: S.optional(S.String),
+          CosFilePath: S.optional(S.String),
+          AuditImage: S.optional(S.Boolean),
+          AuditAudio: S.optional(S.Boolean),
+          SnapshotInterval: S.optional(S.Number),
+          AudioInterval: S.optional(S.Number),
+          EnableFailoverCos: S.optional(S.Boolean),
+          FailoverCosBucket: S.optional(S.String),
+          FailoverCosRegion: S.optional(S.String),
+          SceneInfos: S.optional(S.NullOr(__S(811, __c101, 3))),
+          AuditText: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuditTemplate" });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAuditTemplateResponse" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12099,11 +12416,11 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "StreamName" });
     case 2:
-      return S.Array(__S(785, __c98, 1));
+      return S.Array(__S(825, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PublishInfo: S.optional(__S(786, __c98, 2)),
+          PublishInfo: S.optional(__S(826, __c103, 2)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -12113,7 +12430,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "DescribeLiveStreamPublishedListResponse" });
   }
 }
-function __c99(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12154,11 +12471,11 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "PushDataInfo" });
     case 2:
-      return S.Array(__S(793, __c99, 1));
+      return S.Array(__S(833, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(794, __c99, 2)),
+          DataInfoList: S.optional(__S(834, __c104, 2)),
           TotalNum: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
           PageNum: S.optional(S.Number),
@@ -12168,75 +12485,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DescribeLiveStreamPushInfoListResponse" });
   }
 }
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AuditTemplate: __S(820, __c102, 4),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateAuditTemplate" }),
-        ),
-      ).annotate({ identifier: "CreateAuditTemplateRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAuditTemplateResponse" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StrategyType: S.NullOr(S.String),
-          BizType: S.NullOr(S.String),
-          Status: S.NullOr(S.Boolean),
-          StrategyConfig: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CMSBizInfo" });
-    case 1:
-      return S.Array(__S(816, __c102, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          BizInfos: S.optional(__S(817, __c102, 1)),
-          SceneID: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CMSSceneDetail" });
-    case 3:
-      return S.Array(__S(818, __c102, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.optional(S.Number),
-          TemplateName: S.optional(S.String),
-          Description: S.optional(S.String),
-          CosBucket: S.optional(S.String),
-          CosRegion: S.optional(S.String),
-          CosFilePath: S.optional(S.String),
-          AuditImage: S.optional(S.Boolean),
-          AuditAudio: S.optional(S.Boolean),
-          SnapshotInterval: S.optional(S.Number),
-          AudioInterval: S.optional(S.Number),
-          EnableFailoverCos: S.optional(S.Boolean),
-          FailoverCosBucket: S.optional(S.String),
-          FailoverCosRegion: S.optional(S.String),
-          SceneInfos: S.optional(S.NullOr(__S(819, __c102, 3))),
-          AuditText: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AuditTemplate" });
-  }
-}
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12258,7 +12507,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DescribeLiveStreamStateResponse" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12286,17 +12535,17 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "TimeShiftBillData" });
     case 2:
-      return S.Array(__S(833, __c104, 1));
+      return S.Array(__S(849, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(834, __c104, 2)),
+          DataInfoList: S.optional(__S(850, __c106, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveTimeShiftBillInfoListResponse" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12312,7 +12561,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DescribeLiveTimeShiftRulesRequest" });
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12336,21 +12585,21 @@ function __c106(j: number): any {
           Description: S.optional(S.String),
           Area: S.optional(S.String),
           RemoveWatermark: S.optional(S.Boolean),
-          TranscodeTemplateIds: S.optional(__S(1240, __c155, 0)),
+          TranscodeTemplateIds: S.optional(__S(1328, __c166, 0)),
         }),
       ).annotate({ identifier: "TimeShiftTemplate" });
     case 2:
-      return S.Array(__S(849, __c106, 1));
+      return S.Array(__S(865, __c108, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Templates: S.optional(__S(850, __c106, 2)),
+          Templates: S.optional(__S(866, __c108, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveTimeShiftTemplatesResponse" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12359,7 +12608,7 @@ function __c107(j: number): any {
           EndTime: S.String,
           DomainNames: S.optional(__S(16, __c2, 0)),
           Dimensions: S.optional(__S(16, __c2, 0)),
-          StorageDays: S.optional(__S(1240, __c155, 0)),
+          StorageDays: S.optional(__S(1328, __c166, 0)),
           Granularity: S.optional(S.Number),
           MainlandOrOversea: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -12382,17 +12631,17 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "TimeShiftWriteSizeData" });
     case 2:
-      return S.Array(__S(857, __c107, 1));
+      return S.Array(__S(873, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(858, __c107, 2)),
+          DataInfoList: S.optional(__S(874, __c109, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveTimeShiftWriteSizeInfoListResponse" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12429,11 +12678,11 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "TranscodeDetailInfo" });
     case 2:
-      return S.Array(__S(865, __c108, 1));
+      return S.Array(__S(881, __c110, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(866, __c108, 2)),
+          DataInfoList: S.optional(__S(882, __c110, 2)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
@@ -12443,12 +12692,12 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DescribeLiveTranscodeDetailInfoResponse" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TemplateIds: S.optional(__S(1240, __c155, 0)),
+          TemplateIds: S.optional(__S(1328, __c166, 0)),
           DomainNames: S.optional(__S(16, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12461,7 +12710,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DescribeLiveTranscodeRulesRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12479,13 +12728,13 @@ function __c110(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Template: S.optional(__S(888, __c111, 0)),
+          Template: S.optional(__S(904, __c113, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveTranscodeTemplateResponse" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12514,75 +12763,11 @@ function __c111(j: number): any {
           DRMType: S.optional(S.NullOr(S.String)),
           DRMTracks: S.optional(S.NullOr(S.String)),
           IsAdaptiveBitRate: S.optional(S.NullOr(S.Number)),
-          AdaptiveChildren: S.optional(S.NullOr(__S(2049, __c256, 1))),
+          AdaptiveChildren: S.optional(S.NullOr(__S(2105, __c263, 1))),
           AudienceDrivenTranscode: S.optional(S.Number),
           AudienceThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TemplateInfo" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeLiveTranscodeTemplates",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeLiveTranscodeTemplatesRequest" });
-    case 1:
-      return S.Array(__S(888, __c111, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Templates: S.optional(__S(897, __c112, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveTranscodeTemplatesResponse" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StartTime: S.String,
-          EndTime: S.String,
-          PushDomains: S.optional(__S(16, __c2, 0)),
-          MainlandOrOversea: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeLiveTranscodeTotalInfo",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeLiveTranscodeTotalInfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Time: S.optional(S.String),
-          Duration: S.optional(S.Number),
-          ModuleCodec: S.optional(S.String),
-          Resolution: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TranscodeTotalInfo" });
-    case 2:
-      return S.Array(__S(905, __c113, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DataInfoList: S.optional(__S(906, __c113, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLiveTranscodeTotalInfoResponse" });
   }
 }
 function __c114(j: number): any {
@@ -12614,6 +12799,70 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          TemplateType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeLiveTranscodeTemplates",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeLiveTranscodeTemplatesRequest" });
+    case 1:
+      return S.Array(__S(904, __c113, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Templates: S.optional(__S(921, __c115, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveTranscodeTemplatesResponse" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StartTime: S.String,
+          EndTime: S.String,
+          PushDomains: S.optional(__S(16, __c2, 0)),
+          MainlandOrOversea: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeLiveTranscodeTotalInfo",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeLiveTranscodeTotalInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Time: S.optional(S.String),
+          Duration: S.optional(S.Number),
+          ModuleCodec: S.optional(S.String),
+          Resolution: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TranscodeTotalInfo" });
+    case 2:
+      return S.Array(__S(929, __c116, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DataInfoList: S.optional(__S(930, __c116, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLiveTranscodeTotalInfoResponse" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           WatermarkId: S.Number,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12623,13 +12872,13 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Watermark: S.optional(__S(928, __c116, 0)),
+          Watermark: S.optional(__S(944, __c118, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveWatermarkResponse" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12649,7 +12898,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "WatermarkInfo" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12665,7 +12914,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DescribeLiveWatermarkRulesRequest" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12679,18 +12928,18 @@ function __c118(j: number): any {
         ),
       ).annotate({ identifier: "DescribeLiveWatermarksRequest" });
     case 1:
-      return S.Array(__S(928, __c116, 0));
+      return S.Array(__S(944, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          WatermarkList: S.optional(__S(945, __c118, 1)),
+          WatermarkList: S.optional(__S(961, __c120, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveWatermarksResponse" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12725,17 +12974,17 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "XP2PDetailInfo" });
     case 2:
-      return S.Array(__S(953, __c119, 1));
+      return S.Array(__S(969, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(954, __c119, 2)),
+          DataInfoList: S.optional(__S(970, __c121, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLiveXP2PDetailInfoListResponse" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12751,7 +13000,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DescribeLogDownloadListRequest" });
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12781,14 +13030,14 @@ function __c121(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MPSResult: S.optional(__S(969, __c121, 1)),
-          DiagnoseResult: S.optional(__S(970, __c121, 2)),
+          MPSResult: S.optional(__S(985, __c123, 1)),
+          DiagnoseResult: S.optional(__S(986, __c123, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMonitorReportResponse" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12834,14 +13083,14 @@ function __c122(j: number): any {
           MediaPackageChannelTypes: S.optional(__S(16, __c2, 0)),
           IndexerHeader: S.optional(S.NullOr(__S(16, __c2, 0))),
           FragmentHeader: S.optional(S.NullOr(__S(16, __c2, 0))),
-          CustomizationRules: S.optional(S.NullOr(__S(985, __c123, 1))),
+          CustomizationRules: S.optional(S.NullOr(__S(1001, __c125, 1))),
           CacheFormatRule: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeOriginStreamInfoResponse" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12866,10 +13115,10 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "OriginStreamCustomizationRule" });
     case 1:
-      return S.Array(__S(984, __c123, 0));
+      return S.Array(__S(1000, __c125, 0));
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12882,7 +13131,40 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DescribeOriginWhiteIpListRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          ImageUrl: S.String,
+          ActionEnabled: S.optional(S.Boolean),
+          ActionLibraryId: S.optional(S.String),
+          Moderation: S.optional(S.String),
+          IdleMotionEnabled: S.optional(S.String),
+          PublishCdnUrl: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "CreateAvatarRealtimeSession",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAvatarRealtimeSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          LiveId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ChannelId: S.optional(S.String),
+          RelayError: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAvatarRealtimeSessionResponse" });
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12911,27 +13193,27 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "HttpCodeValue" });
     case 2:
-      return S.Array(__S(1001, __c125, 1));
+      return S.Array(__S(1025, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           HttpCode: S.optional(S.String),
-          ValueList: S.optional(__S(1002, __c125, 2)),
+          ValueList: S.optional(__S(1026, __c128, 2)),
         }),
       ).annotate({ identifier: "HttpCodeInfo" });
     case 4:
-      return S.Array(__S(1003, __c125, 3));
+      return S.Array(__S(1027, __c128, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          HttpCodeList: S.optional(__S(1004, __c125, 4)),
+          HttpCodeList: S.optional(__S(1028, __c128, 4)),
           StatType: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePlayErrorCodeDetailInfoListResponse" });
   }
 }
-function __c126(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12966,7 +13248,7 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "ProIspPlayCodeDataInfo" });
     case 2:
-      return S.Array(__S(1009, __c126, 1));
+      return S.Array(__S(1033, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12975,15 +13257,15 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "PlayCodeTotalInfo" });
     case 4:
-      return S.Array(__S(1011, __c126, 3));
+      return S.Array(__S(1035, __c129, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ProIspInfoList: S.optional(__S(1010, __c126, 2)),
+          ProIspInfoList: S.optional(__S(1034, __c129, 2)),
           TotalCodeAll: S.optional(S.Number),
           TotalCode4xx: S.optional(S.Number),
           TotalCode5xx: S.optional(S.Number),
-          TotalCodeList: S.optional(__S(1012, __c126, 4)),
+          TotalCodeList: S.optional(__S(1036, __c129, 4)),
           PageNum: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
@@ -12995,29 +13277,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DescribePlayErrorCodeSumInfoListResponse" });
   }
 }
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterName: S.optional(S.String),
-          Description: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          DelayTime: S.optional(S.Number),
-          TransitionType: S.optional(S.String),
-          PgmWidth: S.optional(S.Number),
-          PgmHeight: S.optional(S.Number),
-          PgmFps: S.optional(S.Number),
-          PgmBitRate: S.optional(S.Number),
-          FeeType: S.optional(S.Number),
-          PgmAudioBitRate: S.optional(S.Number),
-          PgmVcodec: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCaster" })),
-      ).annotate({ identifier: "CreateCasterRequest" });
-  }
-}
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13049,7 +13309,7 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "ProIspPlaySumInfo" });
     case 2:
-      return S.Array(__S(1025, __c128, 1));
+      return S.Array(__S(1041, __c130, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13060,14 +13320,14 @@ function __c128(j: number): any {
           PageNum: S.optional(S.Number),
           TotalNum: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
-          DataInfoList: S.optional(__S(1026, __c128, 2)),
+          DataInfoList: S.optional(__S(1042, __c130, 2)),
           AvgFluxPerSecond: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProIspPlaySumInfoListResponse" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13098,18 +13358,18 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "PlayStatInfo" });
     case 2:
-      return S.Array(__S(1033, __c129, 1));
+      return S.Array(__S(1049, __c131, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1034, __c129, 2)),
+          DataInfoList: S.optional(__S(1050, __c131, 2)),
           StatType: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProvinceIspPlayInfoListResponse" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13134,17 +13394,17 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "PullStreamConfig" });
     case 2:
-      return S.Array(__S(1041, __c130, 1));
+      return S.Array(__S(1057, __c132, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PullStreamConfigs: S.optional(__S(1042, __c130, 2)),
+          PullStreamConfigs: S.optional(__S(1058, __c132, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePullStreamConfigsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13171,11 +13431,11 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "TaskDurationInfo" });
     case 2:
-      return S.Array(__S(1049, __c131, 1));
+      return S.Array(__S(1065, __c133, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1050, __c131, 2)),
+          DataInfoList: S.optional(__S(1066, __c133, 2)),
           TotalDuration: S.optional(S.Number),
           TotalDurationSecond: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -13183,7 +13443,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "DescribePullTransformPushInfoResponse" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13212,17 +13472,17 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "TurnPushInfo" });
     case 2:
-      return S.Array(__S(1057, __c132, 1));
+      return S.Array(__S(1073, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1058, __c132, 2)),
+          DataInfoList: S.optional(__S(1074, __c134, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePullTransformPushInfoListResponse" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13245,7 +13505,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DescribePushBandwidthAndFluxListRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13261,7 +13521,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DescribeRecordTaskRequest" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13277,18 +13537,18 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "RecordTask" });
     case 1:
-      return S.Array(__S(1080, __c135, 0));
+      return S.Array(__S(1096, __c137, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ScrollToken: S.optional(S.String),
-          TaskList: S.optional(__S(1081, __c135, 1)),
+          TaskList: S.optional(__S(1097, __c137, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRecordTaskResponse" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13307,11 +13567,11 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "SceneVideoOutputInfo" });
     case 2:
-      return S.Array(__S(1089, __c136, 1));
+      return S.Array(__S(1105, __c138, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InfoList: S.optional(__S(1090, __c136, 2)),
+          InfoList: S.optional(__S(1106, __c138, 2)),
           Status: S.optional(S.String),
           Resolution: S.optional(S.String),
           Message: S.optional(S.String),
@@ -13319,45 +13579,6 @@ function __c136(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSceneVideoTaskResponse" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StartTime: S.String,
-          EndTime: S.String,
-          Zone: S.optional(S.String),
-          PushDomains: S.optional(__S(16, __c2, 0)),
-          Granularity: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DescribeScreenShotSheetNumList",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeScreenShotSheetNumListRequest" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StartTime: S.Number,
-          EndTime: S.Number,
-          StreamName: S.optional(S.String),
-          DomainName: S.optional(S.String),
-          AppName: S.optional(S.String),
-          ScrollToken: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeScreenshotTask" }),
-        ),
-      ).annotate({ identifier: "DescribeScreenshotTaskRequest" });
   }
 }
 function __c139(j: number): any {
@@ -13397,24 +13618,63 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CasterId: S.Number,
-          InputIndex: S.Number,
-          Protocol: S.optional(S.String),
+          CasterName: S.optional(S.String),
+          Description: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          DelayTime: S.optional(S.Number),
+          TransitionType: S.optional(S.String),
+          PgmWidth: S.optional(S.Number),
+          PgmHeight: S.optional(S.Number),
+          PgmFps: S.optional(S.Number),
+          PgmBitRate: S.optional(S.Number),
+          FeeType: S.optional(S.Number),
+          PgmAudioBitRate: S.optional(S.Number),
+          PgmVcodec: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterInputPushUrl" }),
-        ),
-      ).annotate({ identifier: "CreateCasterInputPushUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          PushUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCasterInputPushUrlResponse" });
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCaster" })),
+      ).annotate({ identifier: "CreateCasterRequest" });
   }
 }
 function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StartTime: S.String,
+          EndTime: S.String,
+          Zone: S.optional(S.String),
+          PushDomains: S.optional(__S(16, __c2, 0)),
+          Granularity: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DescribeScreenShotSheetNumList",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeScreenShotSheetNumListRequest" });
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StartTime: S.Number,
+          EndTime: S.Number,
+          StreamName: S.optional(S.String),
+          DomainName: S.optional(S.String),
+          AppName: S.optional(S.String),
+          ScrollToken: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DescribeScreenshotTask" }),
+        ),
+      ).annotate({ identifier: "DescribeScreenshotTaskRequest" });
+  }
+}
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13442,11 +13702,11 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "PlayDataInfoByStream" });
     case 2:
-      return S.Array(__S(1137, __c142, 1));
+      return S.Array(__S(1153, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1138, __c142, 2)),
+          DataInfoList: S.optional(__S(1154, __c144, 2)),
           TotalNum: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
           PageNum: S.optional(S.Number),
@@ -13456,7 +13716,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DescribeStreamDayPlayInfoListResponse" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13486,18 +13746,18 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "IngestStatisticsDataInfo" });
     case 2:
-      return S.Array(__S(1145, __c143, 1));
+      return S.Array(__S(1161, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1146, __c143, 2)),
+          DataInfoList: S.optional(__S(1162, __c145, 2)),
           TotalIngest: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStreamPackageIngestStatisticsResponse" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13527,18 +13787,18 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "OutputStatisticsDataInfo" });
     case 2:
-      return S.Array(__S(1153, __c144, 1));
+      return S.Array(__S(1169, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1154, __c144, 2)),
+          DataInfoList: S.optional(__S(1170, __c146, 2)),
           TotalOutput: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStreamPackageOutputStatisticsResponse" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13566,18 +13826,18 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "RemuxStatisticsDataInfo" });
     case 2:
-      return S.Array(__S(1161, __c145, 1));
+      return S.Array(__S(1177, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1162, __c145, 2)),
+          DataInfoList: S.optional(__S(1178, __c147, 2)),
           TotalRemux: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStreamPackageRemuxStatisticsResponse" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13600,13 +13860,13 @@ function __c146(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(313, __c39, 1)),
+          DataInfoList: S.optional(__S(329, __c41, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStreamPlayInfoListResponse" });
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13655,17 +13915,17 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "PushQualityData" });
     case 2:
-      return S.Array(__S(1177, __c147, 1));
+      return S.Array(__S(1193, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1178, __c147, 2)),
+          DataInfoList: S.optional(__S(1194, __c149, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStreamPushInfoListResponse" });
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13679,13 +13939,13 @@ function __c148(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SubtitleTemplate: S.optional(__S(2112, __c264, 0)),
+          SubtitleTemplate: S.optional(__S(2168, __c271, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubtitleTemplateResponse" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13696,17 +13956,39 @@ function __c149(j: number): any {
         ),
       ).annotate({ identifier: "DescribeSubtitleTemplatesRequest" });
     case 1:
-      return S.Array(__S(2112, __c264, 0));
+      return S.Array(__S(2168, __c271, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SubtitleTemplates: S.optional(__S(1193, __c149, 1)),
+          SubtitleTemplates: S.optional(__S(1209, __c151, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubtitleTemplatesResponse" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          InputIndex: S.Number,
+          Protocol: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterInputPushUrl" }),
+        ),
+      ).annotate({ identifier: "CreateCasterInputPushUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PushUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCasterInputPushUrlResponse" });
+  }
+}
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13736,17 +14018,17 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "TimeShiftRecord" });
     case 2:
-      return S.Array(__S(1201, __c150, 1));
+      return S.Array(__S(1225, __c153, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RecordList: S.optional(__S(1202, __c150, 2)),
+          RecordList: S.optional(__S(1226, __c153, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTimeShiftRecordDetailResponse" });
   }
 }
-function __c151(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13774,7 +14056,7 @@ function __c151(j: number): any {
         }),
       ).annotate({ identifier: "TimeShiftSubStream" });
     case 2:
-      return S.Array(__S(1209, __c151, 1));
+      return S.Array(__S(1233, __c154, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13787,70 +14069,22 @@ function __c151(j: number): any {
           TransCodeId: S.optional(S.NullOr(S.Number)),
           StreamType: S.optional(S.Number),
           Duration: S.optional(S.NullOr(S.Number)),
-          TimeShiftSubStreams: S.optional(S.NullOr(__S(1210, __c151, 2))),
+          TimeShiftSubStreams: S.optional(S.NullOr(__S(1234, __c154, 2))),
         }),
       ).annotate({ identifier: "TimeShiftStreamInfo" });
     case 4:
-      return S.Array(__S(1211, __c151, 3));
+      return S.Array(__S(1235, __c154, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalSize: S.optional(S.Number),
-          StreamList: S.optional(__S(1212, __c151, 4)),
+          StreamList: S.optional(__S(1236, __c154, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTimeShiftStreamListResponse" });
   }
 }
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PgmDisplayInfo: __S(1232, __c154, 0),
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPgm" })),
-      ).annotate({ identifier: "CreateCasterPgmRequest" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PgmPlayUrl: S.optional(S.String),
-          CdnPlayUrl: S.optional(S.String),
-          CdnStreamId: S.optional(S.String),
-          PgmWebRTCPlayUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCasterPgmResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          LayoutIndex: S.optional(S.Number),
-          MarkPicIndexList: S.optional(__S(1240, __c155, 0)),
-          MarkWordIndexList: S.optional(__S(1240, __c155, 0)),
-          TransitionType: S.optional(S.String),
-          AudioIndexList: S.optional(__S(1240, __c155, 0)),
-          InputStartType: S.optional(S.Number),
-          LayoutIndexType: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CasterDisplayInfo" });
-  }
-}
 function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13884,7 +14118,7 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "ClientIpPlaySumInfo" });
     case 2:
-      return S.Array(__S(1249, __c156, 1));
+      return S.Array(__S(1241, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13893,13 +14127,13 @@ function __c156(j: number): any {
           OrderParam: S.optional(S.String),
           TotalNum: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
-          DataInfoList: S.optional(__S(1250, __c156, 2)),
+          DataInfoList: S.optional(__S(1242, __c155, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTopClientIpSumInfoListResponse" });
   }
 }
-function __c157(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13921,17 +14155,17 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "TranscodeTaskNum" });
     case 2:
-      return S.Array(__S(1257, __c157, 1));
+      return S.Array(__S(1249, __c156, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(1258, __c157, 2)),
+          DataInfoList: S.optional(__S(1250, __c156, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTranscodeTaskNumResponse" });
   }
 }
-function __c158(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13947,7 +14181,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "DescribeUploadStreamNumsRequest" });
   }
 }
-function __c159(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13978,7 +14212,7 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "PlaySumStatInfo" });
     case 2:
-      return S.Array(__S(1273, __c159, 1));
+      return S.Array(__S(1265, __c158, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13988,13 +14222,13 @@ function __c159(j: number): any {
           OrderParam: S.optional(S.String),
           TotalNum: S.optional(S.Number),
           TotalPage: S.optional(S.Number),
-          DataInfoList: S.optional(__S(1274, __c159, 2)),
+          DataInfoList: S.optional(__S(1266, __c158, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVisitTopSumInfoListResponse" });
   }
 }
-function __c160(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14007,7 +14241,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "DropLiveStreamRequest" });
   }
 }
-function __c161(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14018,7 +14252,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "EnableLiveDomainRequest" });
   }
 }
-function __c162(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14033,7 +14267,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "EnableOptimalSwitchingRequest" });
   }
 }
-function __c163(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14044,7 +14278,55 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ForbidLiveDomainRequest" });
   }
 }
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PgmDisplayInfo: __S(1320, __c165, 0),
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPgm" })),
+      ).annotate({ identifier: "CreateCasterPgmRequest" });
+  }
+}
 function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PgmPlayUrl: S.optional(S.String),
+          CdnPlayUrl: S.optional(S.String),
+          CdnStreamId: S.optional(S.String),
+          PgmWebRTCPlayUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCasterPgmResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          LayoutIndex: S.optional(S.Number),
+          MarkPicIndexList: S.optional(__S(1328, __c166, 0)),
+          MarkWordIndexList: S.optional(__S(1328, __c166, 0)),
+          TransitionType: S.optional(S.String),
+          AudioIndexList: S.optional(__S(1328, __c166, 0)),
+          InputStartType: S.optional(S.Number),
+          LayoutIndexType: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CasterDisplayInfo" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14059,7 +14341,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ForbidLiveStreamRequest" });
   }
 }
-function __c165(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14087,20 +14369,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GenerateLiveAvatarScriptBroadcastResponse" });
   }
 }
-function __c166(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPgmFromPvw" }),
-        ),
-      ).annotate({ identifier: "CreateCasterPgmFromPvwRequest" });
-  }
-}
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14118,7 +14387,32 @@ function __c167(j: number): any {
       ).annotate({ identifier: "InsertTaskTemporaryFilesRequest" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "InterruptAvatarRealtime" }),
+        ),
+      ).annotate({ identifier: "InterruptAvatarRealtimeRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.String),
+          LiveId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterruptAvatarRealtimeResponse" });
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14134,12 +14428,12 @@ function __c168(j: number): any {
       ).annotate({ identifier: "ModifyAuditKeywordLibRequest" });
   }
 }
-function __c169(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AuditTemplate: __S(820, __c102, 4),
+          AuditTemplate: __S(812, __c101, 4),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifyAuditTemplate" }),
@@ -14147,7 +14441,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "ModifyAuditTemplateRequest" });
   }
 }
-function __c170(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14173,7 +14467,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ModifyCasterRequest" });
   }
 }
-function __c171(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14187,7 +14481,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "ModifyCasterInputInfoRequest" });
   }
 }
-function __c172(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14201,7 +14495,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ModifyCasterLayoutInfoRequest" });
   }
 }
-function __c173(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14215,13 +14509,26 @@ function __c173(j: number): any {
       ).annotate({ identifier: "ModifyCasterMarkPicInfoRequest" });
   }
 }
-function __c174(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CasterId: S.Number,
-          MarkWordInfo: __S(1856, __c232, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPgmFromPvw" }),
+        ),
+      ).annotate({ identifier: "CreateCasterPgmFromPvwRequest" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          MarkWordInfo: __S(1904, __c238, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifyCasterMarkWordInfo" }),
@@ -14229,13 +14536,13 @@ function __c174(j: number): any {
       ).annotate({ identifier: "ModifyCasterMarkWordInfoRequest" });
   }
 }
-function __c175(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CasterId: S.Number,
-          OutputInfo: __S(1976, __c247, 0),
+          OutputInfo: __S(2024, __c253, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifyCasterOutputInfo" }),
@@ -14243,12 +14550,12 @@ function __c175(j: number): any {
       ).annotate({ identifier: "ModifyCasterOutputInfoRequest" });
   }
 }
-function __c176(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CustomDictTemplate: __S(1602, __c200, 2),
+          CustomDictTemplate: __S(1698, __c212, 2),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifyCustomDictTemplate" }),
@@ -14256,27 +14563,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "ModifyCustomDictTemplateRequest" });
   }
 }
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PvwDisplayInfo: __S(1232, __c154, 0),
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPvw" })),
-      ).annotate({ identifier: "CreateCasterPvwRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          PvwPlayUrl: S.optional(S.String),
-          PvwWebRTCPlayUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCasterPvwResponse" });
-  }
-}
-function __c178(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14300,7 +14587,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "ModifyLiveAvatarRoomRequest" });
   }
 }
-function __c179(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14317,7 +14604,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "ModifyLiveAvatarScriptRequest" });
   }
 }
-function __c180(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14347,7 +14634,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "ModifyLiveCallbackTemplateRequest" });
   }
 }
-function __c181(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14357,11 +14644,11 @@ function __c181(j: number): any {
         }),
       ).annotate({ identifier: "LiveCertDomainInfo" });
     case 1:
-      return S.Array(__S(1448, __c181, 0));
+      return S.Array(__S(1480, __c185, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DomainInfos: __S(1449, __c181, 1),
+          DomainInfos: __S(1481, __c185, 1),
           CloudCertId: S.optional(S.String),
           CertificatePublicKey: S.optional(S.String),
           CertificatePrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -14384,18 +14671,18 @@ function __c181(j: number): any {
         }),
       ).annotate({ identifier: "BatchDomainOperateErrors" });
     case 4:
-      return S.Array(__S(1451, __c181, 3));
+      return S.Array(__S(1483, __c185, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           MismatchedDomainNames: S.optional(__S(16, __c2, 0)),
-          Errors: S.optional(__S(1452, __c181, 4)),
+          Errors: S.optional(__S(1484, __c185, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyLiveDomainCertBindingsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14412,7 +14699,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "ModifyLiveDomainRefererRequest" });
   }
 }
-function __c183(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14432,7 +14719,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "ModifyLivePadTemplateRequest" });
   }
 }
-function __c184(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14449,7 +14736,27 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ModifyLivePlayAuthKeyRequest" });
   }
 }
-function __c185(j: number): any {
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PvwDisplayInfo: __S(1320, __c165, 0),
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "CreateCasterPvw" })),
+      ).annotate({ identifier: "CreateCasterPvwRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PvwPlayUrl: S.optional(S.String),
+          PvwWebRTCPlayUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCasterPvwResponse" });
+  }
+}
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14463,7 +14770,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "ModifyLivePlayDomainRequest" });
   }
 }
-function __c186(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14485,7 +14792,7 @@ function __c186(j: number): any {
           Comment: S.optional(S.String),
           BackupSourceType: S.optional(S.String),
           BackupSourceUrl: S.optional(S.String),
-          WatermarkList: S.optional(__S(1905, __c238, 1)),
+          WatermarkList: S.optional(__S(1961, __c245, 1)),
           VodLocalMode: S.optional(S.Number),
           BackupToUrl: S.optional(S.String),
           BackupVodUrl: S.optional(S.String),
@@ -14496,7 +14803,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "ModifyLivePullStreamTaskRequest" });
   }
 }
-function __c187(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14513,87 +14820,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "ModifyLivePushAuthKeyRequest" });
   }
 }
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageLayer: S.Number,
-          InputType: S.optional(S.Number),
-          ImageHeight: S.optional(S.Number),
-          ImageWidth: S.optional(S.Number),
-          LocationX: S.optional(S.Number),
-          LocationY: S.optional(S.Number),
-          Color: S.optional(S.String),
-          WatermarkId: S.optional(S.Number),
-          WebPageUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommonMixLayoutParams" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CropWidth: S.optional(S.Number),
-          CropHeight: S.optional(S.Number),
-          CropStartLocationX: S.optional(S.Number),
-          CropStartLocationY: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CommonMixCropParams" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Color: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MixPortraitSegmentParams" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          InputStreamName: S.String,
-          LayoutParams: __S(1504, __c188, 0),
-          CropParams: S.optional(__S(1505, __c188, 1)),
-          PortraitSegmentParams: S.optional(__S(1506, __c188, 2)),
-        }),
-      ).annotate({ identifier: "CommonMixInputParam" });
-    case 4:
-      return S.Array(__S(1507, __c188, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          OutputStreamName: S.String,
-          OutputStreamType: S.optional(S.Number),
-          OutputStreamBitRate: S.optional(S.Number),
-          OutputStreamGop: S.optional(S.Number),
-          OutputStreamFrameRate: S.optional(S.Number),
-          OutputAudioBitRate: S.optional(S.Number),
-          OutputAudioSampleRate: S.optional(S.Number),
-          OutputAudioChannels: S.optional(S.Number),
-          MixSei: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommonMixOutputParams" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          UseMixCropCenter: S.optional(S.Number),
-          AllowCopy: S.optional(S.Number),
-          PassInputSei: S.optional(S.Number),
-          UsePictureTransparent: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CommonMixControlParams" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          MixStreamSessionId: S.String,
-          InputStreamList: __S(1508, __c188, 4),
-          OutputParams: __S(1509, __c188, 5),
-          MixStreamTemplateId: S.optional(S.Number),
-          ControlParams: S.optional(__S(1510, __c188, 6)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateCommonMixStream" }),
-        ),
-      ).annotate({ identifier: "CreateCommonMixStreamRequest" });
-  }
-}
-function __c189(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14601,14 +14828,14 @@ function __c189(j: number): any {
           TemplateId: S.Number,
           TemplateName: S.optional(S.String),
           Description: S.optional(S.String),
-          FlvParam: S.optional(__S(1944, __c243, 0)),
-          HlsParam: S.optional(__S(1944, __c243, 0)),
-          Mp4Param: S.optional(__S(1944, __c243, 0)),
-          AacParam: S.optional(__S(1944, __c243, 0)),
-          HlsSpecialParam: S.optional(__S(1945, __c243, 1)),
-          Mp3Param: S.optional(__S(1944, __c243, 0)),
+          FlvParam: S.optional(__S(2000, __c250, 0)),
+          HlsParam: S.optional(__S(2000, __c250, 0)),
+          Mp4Param: S.optional(__S(2000, __c250, 0)),
+          AacParam: S.optional(__S(2000, __c250, 0)),
+          HlsSpecialParam: S.optional(__S(2001, __c250, 1)),
+          Mp3Param: S.optional(__S(2000, __c250, 0)),
           RemoveWatermark: S.optional(S.Boolean),
-          FlvSpecialParam: S.optional(__S(1946, __c243, 2)),
+          FlvSpecialParam: S.optional(__S(2002, __c250, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifyLiveRecordTemplate" }),
@@ -14616,7 +14843,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "ModifyLiveRecordTemplateRequest" });
   }
 }
-function __c190(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14644,7 +14871,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "ModifyLiveSmartEraseTemplateRequest" });
   }
 }
-function __c191(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14672,20 +14899,20 @@ function __c191(j: number): any {
       ).annotate({ identifier: "ModifyLiveSnapshotTemplateRequest" });
   }
 }
-function __c192(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           MonitorId: S.String,
           MonitorName: S.optional(S.String),
-          OutputInfo: S.optional(__S(2008, __c251, 0)),
-          InputList: S.optional(__S(2010, __c251, 2)),
-          NotifyPolicy: S.optional(__S(2011, __c251, 3)),
+          OutputInfo: S.optional(__S(2064, __c258, 0)),
+          InputList: S.optional(__S(2066, __c258, 2)),
+          NotifyPolicy: S.optional(__S(2067, __c258, 3)),
           AsrLanguage: S.optional(S.Number),
           OcrLanguage: S.optional(S.Number),
-          AiAsrInputIndexList: S.optional(__S(1240, __c155, 0)),
-          AiOcrInputIndexList: S.optional(__S(1240, __c155, 0)),
+          AiAsrInputIndexList: S.optional(__S(1328, __c166, 0)),
+          AiOcrInputIndexList: S.optional(__S(1328, __c166, 0)),
           CheckStreamBroken: S.optional(S.Number),
           CheckStreamLowFrameRate: S.optional(S.Number),
           AllowMonitorReport: S.optional(S.Number),
@@ -14698,7 +14925,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "ModifyLiveStreamMonitorRequest" });
   }
 }
-function __c193(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14709,7 +14936,7 @@ function __c193(j: number): any {
           Duration: S.optional(S.Number),
           ItemDuration: S.optional(S.Number),
           RemoveWatermark: S.optional(S.Boolean),
-          TranscodeTemplateIds: S.optional(__S(1240, __c155, 0)),
+          TranscodeTemplateIds: S.optional(__S(1328, __c166, 0)),
           Area: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -14722,7 +14949,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "ModifyLiveTimeShiftTemplateRequest" });
   }
 }
-function __c194(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14749,7 +14976,7 @@ function __c194(j: number): any {
           DRMType: S.optional(S.String),
           DRMTracks: S.optional(S.String),
           IsAdaptiveBitRate: S.optional(S.Number),
-          AdaptiveChildren: S.optional(__S(2049, __c256, 1)),
+          AdaptiveChildren: S.optional(__S(2105, __c263, 1)),
           AudienceDrivenTranscode: S.optional(S.Number),
           AudienceThreshold: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14763,7 +14990,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "ModifyLiveTranscodeTemplateRequest" });
   }
 }
-function __c195(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14798,7 +15025,7 @@ function __c195(j: number): any {
           MediaPackageChannelTypes: S.optional(__S(16, __c2, 0)),
           IndexerHeader: S.optional(__S(16, __c2, 0)),
           FragmentHeader: S.optional(__S(16, __c2, 0)),
-          CustomizationRules: S.optional(__S(985, __c123, 1)),
+          CustomizationRules: S.optional(__S(1001, __c125, 1)),
           CacheFormatRule: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -14807,7 +15034,87 @@ function __c195(j: number): any {
       ).annotate({ identifier: "ModifyOriginStreamInfoRequest" });
   }
 }
-function __c196(j: number): any {
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageLayer: S.Number,
+          InputType: S.optional(S.Number),
+          ImageHeight: S.optional(S.Number),
+          ImageWidth: S.optional(S.Number),
+          LocationX: S.optional(S.Number),
+          LocationY: S.optional(S.Number),
+          Color: S.optional(S.String),
+          WatermarkId: S.optional(S.Number),
+          WebPageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommonMixLayoutParams" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CropWidth: S.optional(S.Number),
+          CropHeight: S.optional(S.Number),
+          CropStartLocationX: S.optional(S.Number),
+          CropStartLocationY: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CommonMixCropParams" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Color: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MixPortraitSegmentParams" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          InputStreamName: S.String,
+          LayoutParams: __S(1600, __c200, 0),
+          CropParams: S.optional(__S(1601, __c200, 1)),
+          PortraitSegmentParams: S.optional(__S(1602, __c200, 2)),
+        }),
+      ).annotate({ identifier: "CommonMixInputParam" });
+    case 4:
+      return S.Array(__S(1603, __c200, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          OutputStreamName: S.String,
+          OutputStreamType: S.optional(S.Number),
+          OutputStreamBitRate: S.optional(S.Number),
+          OutputStreamGop: S.optional(S.Number),
+          OutputStreamFrameRate: S.optional(S.Number),
+          OutputAudioBitRate: S.optional(S.Number),
+          OutputAudioSampleRate: S.optional(S.Number),
+          OutputAudioChannels: S.optional(S.Number),
+          MixSei: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommonMixOutputParams" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          UseMixCropCenter: S.optional(S.Number),
+          AllowCopy: S.optional(S.Number),
+          PassInputSei: S.optional(S.Number),
+          UsePictureTransparent: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CommonMixControlParams" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          MixStreamSessionId: S.String,
+          InputStreamList: __S(1604, __c200, 4),
+          OutputParams: __S(1605, __c200, 5),
+          MixStreamTemplateId: S.optional(S.Number),
+          ControlParams: S.optional(__S(1606, __c200, 6)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateCommonMixStream" }),
+        ),
+      ).annotate({ identifier: "CreateCommonMixStreamRequest" });
+  }
+}
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14826,7 +15133,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "ModifyPullStreamConfigRequest" });
   }
 }
-function __c197(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14840,12 +15147,12 @@ function __c197(j: number): any {
       ).annotate({ identifier: "ModifyPullStreamStatusRequest" });
   }
 }
-function __c198(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SubtitleTemplate: __S(2112, __c264, 0),
+          SubtitleTemplate: __S(2168, __c271, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "ModifySubtitleTemplate" }),
@@ -14853,50 +15160,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "ModifySubtitleTemplateRequest" });
   }
 }
-function __c199(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CustomDictTemplate: __S(1602, __c200, 2),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateCustomDictTemplate" }),
-        ),
-      ).annotate({ identifier: "CreateCustomDictTemplateRequest" });
-  }
-}
-function __c200(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Source: S.optional(S.String),
-          Target: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TermPhrase" });
-    case 1:
-      return S.Array(__S(1600, __c200, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.optional(S.Number),
-          Name: S.optional(S.String),
-          Description: S.optional(S.String),
-          WordList: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-          UpdateTime: S.optional(S.String),
-          Type: S.optional(S.String),
-          TermBase: S.optional(S.String),
-          Source: S.optional(S.String),
-          Target: S.optional(S.String),
-          Reversible: S.optional(S.Boolean),
-          TermPhrase: S.optional(__S(1601, __c200, 1)),
-        }),
-      ).annotate({ identifier: "HotWordsTemplate" });
-  }
-}
-function __c201(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14907,7 +15171,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "ReleaseCasterRequest" });
   }
 }
-function __c202(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14921,7 +15185,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "RestartLivePullStreamTaskRequest" });
   }
 }
-function __c203(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14936,7 +15200,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "ResumeDelayLiveStreamRequest" });
   }
 }
-function __c204(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14949,7 +15213,39 @@ function __c204(j: number): any {
       ).annotate({ identifier: "ResumeLiveStreamRequest" });
   }
 }
-function __c205(j: number): any {
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          Text: S.optional(S.String),
+          AudioUrl: S.optional(S.String),
+          ActionText: S.optional(S.String),
+          Interrupt: S.optional(S.Boolean),
+          Voice: S.optional(S.String),
+          Speed: S.optional(S.String),
+          EnableLLM: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "SendAvatarRealtimeText" }),
+        ),
+      ).annotate({ identifier: "SendAvatarRealtimeTextRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.String),
+          LiveId: S.optional(S.String),
+          AudioUrl: S.optional(S.String),
+          DurationMs: S.optional(S.Number),
+          Question: S.optional(S.String),
+          Answer: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SendAvatarRealtimeTextResponse" });
+  }
+}
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14970,7 +15266,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "SendLiveCloudEffectRequest" });
   }
 }
-function __c206(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14988,7 +15284,50 @@ function __c206(j: number): any {
       ).annotate({ identifier: "SendTemporaryScriptToAvatarRoomRequest" });
   }
 }
-function __c207(j: number): any {
+function __c211(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CustomDictTemplate: __S(1698, __c212, 2),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateCustomDictTemplate" }),
+        ),
+      ).annotate({ identifier: "CreateCustomDictTemplateRequest" });
+  }
+}
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Source: S.optional(S.String),
+          Target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TermPhrase" });
+    case 1:
+      return S.Array(__S(1696, __c212, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.optional(S.Number),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          WordList: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
+          Type: S.optional(S.String),
+          TermBase: S.optional(S.String),
+          Source: S.optional(S.String),
+          Target: S.optional(S.String),
+          Reversible: S.optional(S.Boolean),
+          TermPhrase: S.optional(__S(1697, __c212, 1)),
+        }),
+      ).annotate({ identifier: "HotWordsTemplate" });
+  }
+}
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15009,7 +15348,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "StartLiveAvatarRoomRequest" });
   }
 }
-function __c208(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15023,13 +15362,13 @@ function __c208(j: number): any {
       ).annotate({ identifier: "StartLivePadStreamRequest" });
   }
 }
-function __c209(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           MonitorId: S.String,
-          AudibleInputIndexList: S.optional(__S(1240, __c155, 0)),
+          AudibleInputIndexList: S.optional(__S(1328, __c166, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "StartLiveStreamMonitor" }),
@@ -15037,7 +15376,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "StartLiveStreamMonitorRequest" });
   }
 }
-function __c210(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15051,7 +15390,81 @@ function __c210(j: number): any {
       ).annotate({ identifier: "StartLiveSubtitleRequest" });
   }
 }
-function __c211(j: number): any {
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "StopAvatarEditingLive" }),
+        ),
+      ).annotate({ identifier: "StopAvatarEditingLiveRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "StopAvatarRealtimeSession" }),
+        ),
+      ).annotate({ identifier: "StopAvatarRealtimeSessionRequest" });
+  }
+}
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopCasterPgm" })),
+      ).annotate({ identifier: "StopCasterPgmRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopCasterPvw" })),
+      ).annotate({ identifier: "StopCasterPvwRequest" });
+  }
+}
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoomId: S.String,
+          Operator: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopLiveAvatarRoom" })),
+      ).annotate({ identifier: "StopLiveAvatarRoomRequest" });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AppName: S.String,
+          PushDomainName: S.String,
+          StreamName: S.String,
+          Operator: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopLivePadStream" })),
+      ).annotate({ identifier: "StopLivePadStreamRequest" });
+  }
+}
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15082,80 +15495,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "CreateLiveAvatarCloneFigureResponse" });
   }
 }
-function __c212(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ChannelId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "StopAvatarEditingLive" }),
-        ),
-      ).annotate({ identifier: "StopAvatarEditingLiveRequest" });
-  }
-}
-function __c213(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ChannelId: S.optional(S.String),
-          LiveId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StopAvatarEditingLiveResponse" });
-  }
-}
-function __c214(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopCasterPgm" })),
-      ).annotate({ identifier: "StopCasterPgmRequest" });
-  }
-}
-function __c215(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopCasterPvw" })),
-      ).annotate({ identifier: "StopCasterPvwRequest" });
-  }
-}
-function __c216(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoomId: S.String,
-          Operator: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopLiveAvatarRoom" })),
-      ).annotate({ identifier: "StopLiveAvatarRoomRequest" });
-  }
-}
-function __c217(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AppName: S.String,
-          PushDomainName: S.String,
-          StreamName: S.String,
-          Operator: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "StopLivePadStream" })),
-      ).annotate({ identifier: "StopLivePadStreamRequest" });
-  }
-}
-function __c218(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15167,7 +15507,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "StopLiveRecordRequest" });
   }
 }
-function __c219(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15180,7 +15520,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "StopLiveStreamMonitorRequest" });
   }
 }
-function __c220(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15194,7 +15534,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "StopLiveSubtitleRequest" });
   }
 }
-function __c221(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15205,7 +15545,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "StopRecordTaskRequest" });
   }
 }
-function __c222(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15216,7 +15556,104 @@ function __c222(j: number): any {
       ).annotate({ identifier: "StopScreenshotTaskRequest" });
   }
 }
-function __c223(j: number): any {
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          EditingType: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "SwitchAvatarEditingScene" }),
+        ),
+      ).annotate({ identifier: "SwitchAvatarEditingSceneRequest" });
+  }
+}
+function __c230(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageUri: S.String,
+          ImageId: S.optional(S.String),
+          Kind: S.optional(S.String),
+          UserText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveAvatarMaterials" });
+    case 1:
+      return S.Array(__S(1840, __c230, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.String,
+          OpType: S.optional(S.String),
+          Images: S.optional(__S(1841, __c230, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "SwitchAvatarRealtimePrompt",
+          }),
+        ),
+      ).annotate({ identifier: "SwitchAvatarRealtimePromptRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.String),
+          LiveId: S.optional(S.String),
+          OpType: S.optional(S.String),
+          ImageNum: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SwitchAvatarRealtimePromptResponse" });
+  }
+}
+function __c231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PushDomainName: S.String,
+          AppName: S.String,
+          StreamName: S.String,
+          UpstreamSequence: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "SwitchBackupStream" })),
+      ).annotate({ identifier: "SwitchBackupStreamRequest" });
+  }
+}
+function __c232(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          FromBeginning: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "SwitchCasterToEmergency" }),
+        ),
+      ).annotate({ identifier: "SwitchCasterToEmergencyRequest" });
+  }
+}
+function __c233(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.String,
+          Type: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "UnBindLiveDomainCert" }),
+        ),
+      ).annotate({ identifier: "UnBindLiveDomainCertRequest" });
+  }
+}
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15233,64 +15670,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "CreateLiveAvatarRoomRequest" });
   }
 }
-function __c224(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ChannelId: S.String,
-          EditingType: S.optional(S.String),
-          ImageUrl: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "SwitchAvatarEditingScene" }),
-        ),
-      ).annotate({ identifier: "SwitchAvatarEditingSceneRequest" });
-  }
-}
-function __c225(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          PushDomainName: S.String,
-          AppName: S.String,
-          StreamName: S.String,
-          UpstreamSequence: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "SwitchBackupStream" })),
-      ).annotate({ identifier: "SwitchBackupStreamRequest" });
-  }
-}
-function __c226(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          FromBeginning: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "SwitchCasterToEmergency" }),
-        ),
-      ).annotate({ identifier: "SwitchCasterToEmergencyRequest" });
-  }
-}
-function __c227(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.String,
-          Type: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "UnBindLiveDomainCert" }),
-        ),
-      ).annotate({ identifier: "UnBindLiveDomainCertRequest" });
-  }
-}
-function __c228(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15311,7 +15691,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "UpdateLiveWatermarkRequest" });
   }
 }
-function __c229(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15336,28 +15716,13 @@ function __c229(j: number): any {
       ).annotate({ identifier: "CreateLiveAvatarScriptResponse" });
   }
 }
-function __c230(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.String,
-          AppName: S.String,
-          TemplateId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "CreateLiveCallbackRule" }),
-        ),
-      ).annotate({ identifier: "CreateLiveCallbackRuleRequest" });
-  }
-}
-function __c231(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CasterId: S.Number,
-          MarkWordInfo: __S(1856, __c232, 0),
+          MarkWordInfo: __S(1904, __c238, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "AddCasterMarkWordInfo" }),
@@ -15365,7 +15730,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "AddCasterMarkWordInfoRequest" });
   }
 }
-function __c232(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15386,7 +15751,22 @@ function __c232(j: number): any {
       ).annotate({ identifier: "CasterMarkWordInfo" });
   }
 }
-function __c233(j: number): any {
+function __c239(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.String,
+          AppName: S.String,
+          TemplateId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "CreateLiveCallbackRule" }),
+        ),
+      ).annotate({ identifier: "CreateLiveCallbackRuleRequest" });
+  }
+}
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15416,7 +15796,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "CreateLiveCallbackTemplateRequest" });
   }
 }
-function __c234(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15440,7 +15820,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "CreateLiveCloudEffectResponse" });
   }
 }
-function __c235(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15454,7 +15834,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "CreateLivePadRuleRequest" });
   }
 }
-function __c236(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15473,7 +15853,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CreateLivePadTemplateRequest" });
   }
 }
-function __c237(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15499,7 +15879,7 @@ function __c237(j: number): any {
           OffsetTime: S.optional(S.Number),
           BackupSourceType: S.optional(S.String),
           BackupSourceUrl: S.optional(S.String),
-          WatermarkList: S.optional(__S(1905, __c238, 1)),
+          WatermarkList: S.optional(__S(1961, __c245, 1)),
           VodLocalMode: S.optional(S.Number),
           RecordTemplateId: S.optional(S.String),
           BackupToUrl: S.optional(S.String),
@@ -15511,7 +15891,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "CreateLivePullStreamTaskRequest" });
   }
 }
-function __c238(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15525,10 +15905,10 @@ function __c238(j: number): any {
         }),
       ).annotate({ identifier: "PullPushWatermarkInfo" });
     case 1:
-      return S.Array(__S(1904, __c238, 0));
+      return S.Array(__S(1960, __c245, 0));
   }
 }
-function __c239(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15539,7 +15919,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "CreateLivePullStreamTaskResponse" });
   }
 }
-function __c240(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15566,7 +15946,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CreateLiveRecordResponse" });
   }
 }
-function __c241(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15582,23 +15962,23 @@ function __c241(j: number): any {
       ).annotate({ identifier: "CreateLiveRecordRuleRequest" });
   }
 }
-function __c242(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TemplateName: S.String,
           Description: S.optional(S.String),
-          FlvParam: S.optional(__S(1944, __c243, 0)),
-          HlsParam: S.optional(__S(1944, __c243, 0)),
-          Mp4Param: S.optional(__S(1944, __c243, 0)),
-          AacParam: S.optional(__S(1944, __c243, 0)),
+          FlvParam: S.optional(__S(2000, __c250, 0)),
+          HlsParam: S.optional(__S(2000, __c250, 0)),
+          Mp4Param: S.optional(__S(2000, __c250, 0)),
+          AacParam: S.optional(__S(2000, __c250, 0)),
           IsDelayLive: S.optional(S.Number),
-          HlsSpecialParam: S.optional(__S(1945, __c243, 1)),
-          Mp3Param: S.optional(__S(1944, __c243, 0)),
+          HlsSpecialParam: S.optional(__S(2001, __c250, 1)),
+          Mp3Param: S.optional(__S(2000, __c250, 0)),
           CosStore: S.optional(S.Number),
           RemoveWatermark: S.optional(S.Boolean),
-          FlvSpecialParam: S.optional(__S(1946, __c243, 2)),
+          FlvSpecialParam: S.optional(__S(2002, __c250, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateLiveRecordTemplate" }),
@@ -15606,7 +15986,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "CreateLiveRecordTemplateRequest" });
   }
 }
-function __c243(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15638,7 +16018,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "FlvSpecialParam" });
   }
 }
-function __c244(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15654,7 +16034,38 @@ function __c244(j: number): any {
       ).annotate({ identifier: "CreateLiveSmartEraseRuleRequest" });
   }
 }
-function __c245(j: number): any {
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          OutputInfo: __S(2024, __c253, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "AddCasterOutputInfo" }),
+        ),
+      ).annotate({ identifier: "AddCasterOutputInfoRequest" });
+  }
+}
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OutputIndex: S.Number,
+          OutputUrl: S.optional(S.String),
+          Description: S.optional(S.String),
+          OutputStreamId: S.optional(S.String),
+          OutputType: S.optional(S.Number),
+          OutputDomainName: S.optional(S.String),
+          OutputAppName: S.optional(S.String),
+          OutputParam: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CasterOutputInfo" });
+  }
+}
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15681,38 +16092,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "CreateLiveSmartEraseTemplateRequest" });
   }
 }
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          OutputInfo: __S(1976, __c247, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "AddCasterOutputInfo" }),
-        ),
-      ).annotate({ identifier: "AddCasterOutputInfoRequest" });
-  }
-}
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OutputIndex: S.Number,
-          OutputUrl: S.optional(S.String),
-          Description: S.optional(S.String),
-          OutputStreamId: S.optional(S.String),
-          OutputType: S.optional(S.Number),
-          OutputDomainName: S.optional(S.String),
-          OutputAppName: S.optional(S.String),
-          OutputParam: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CasterOutputInfo" });
-  }
-}
-function __c248(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15728,7 +16108,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "CreateLiveSnapshotRuleRequest" });
   }
 }
-function __c249(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15755,19 +16135,19 @@ function __c249(j: number): any {
       ).annotate({ identifier: "CreateLiveSnapshotTemplateRequest" });
   }
 }
-function __c250(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          OutputInfo: __S(2008, __c251, 0),
-          InputList: __S(2010, __c251, 2),
+          OutputInfo: __S(2064, __c258, 0),
+          InputList: __S(2066, __c258, 2),
           MonitorName: S.optional(S.String),
-          NotifyPolicy: S.optional(__S(2011, __c251, 3)),
+          NotifyPolicy: S.optional(__S(2067, __c258, 3)),
           AsrLanguage: S.optional(S.Number),
           OcrLanguage: S.optional(S.Number),
-          AiAsrInputIndexList: S.optional(__S(1240, __c155, 0)),
-          AiOcrInputIndexList: S.optional(__S(1240, __c155, 0)),
+          AiAsrInputIndexList: S.optional(__S(1328, __c166, 0)),
+          AiOcrInputIndexList: S.optional(__S(1328, __c166, 0)),
           CheckStreamBroken: S.optional(S.Number),
           CheckStreamLowFrameRate: S.optional(S.Number),
           AllowMonitorReport: S.optional(S.Number),
@@ -15789,7 +16169,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "CreateLiveStreamMonitorResponse" });
   }
 }
-function __c251(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15815,7 +16195,7 @@ function __c251(j: number): any {
         }),
       ).annotate({ identifier: "LiveStreamMonitorInputInfo" });
     case 2:
-      return S.Array(__S(2009, __c251, 1));
+      return S.Array(__S(2065, __c258, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15825,7 +16205,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "LiveStreamMonitorNotifyPolicy" });
   }
 }
-function __c252(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15841,7 +16221,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreateLiveTimeShiftRuleRequest" });
   }
 }
-function __c253(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15852,7 +16232,7 @@ function __c253(j: number): any {
           Area: S.optional(S.String),
           ItemDuration: S.optional(S.Number),
           RemoveWatermark: S.optional(S.Boolean),
-          TranscodeTemplateIds: S.optional(__S(1240, __c155, 0)),
+          TranscodeTemplateIds: S.optional(__S(1328, __c166, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -15864,7 +16244,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "CreateLiveTimeShiftTemplateRequest" });
   }
 }
-function __c254(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15880,7 +16260,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "CreateLiveTranscodeRuleRequest" });
   }
 }
-function __c255(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15908,7 +16288,7 @@ function __c255(j: number): any {
           DRMType: S.optional(S.String),
           DRMTracks: S.optional(S.String),
           IsAdaptiveBitRate: S.optional(S.Number),
-          AdaptiveChildren: S.optional(__S(2049, __c256, 1)),
+          AdaptiveChildren: S.optional(__S(2105, __c263, 1)),
           AudienceDrivenTranscode: S.optional(S.Number),
           AudienceThreshold: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -15922,7 +16302,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "CreateLiveTranscodeTemplateRequest" });
   }
 }
-function __c256(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15948,10 +16328,10 @@ function __c256(j: number): any {
         }),
       ).annotate({ identifier: "ChildTemplateInfo" });
     case 1:
-      return S.Array(__S(2048, __c256, 0));
+      return S.Array(__S(2104, __c263, 0));
   }
 }
-function __c257(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15967,7 +16347,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "CreateLiveWatermarkRuleRequest" });
   }
 }
-function __c258(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15992,7 +16372,22 @@ function __c258(j: number): any {
       ).annotate({ identifier: "CreatePullStreamConfigResponse" });
   }
 }
-function __c259(j: number): any {
+function __c266(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AppName: S.String,
+          DomainName: S.String,
+          StreamName: S.String,
+          DelayTime: S.Number,
+          ExpireTime: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "AddDelayLiveStream" })),
+      ).annotate({ identifier: "AddDelayLiveStreamRequest" });
+  }
+}
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16010,22 +16405,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "CreateRecordTaskRequest" });
   }
 }
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AppName: S.String,
-          DomainName: S.String,
-          StreamName: S.String,
-          DelayTime: S.Number,
-          ExpireTime: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "AddDelayLiveStream" })),
-      ).annotate({ identifier: "AddDelayLiveStreamRequest" });
-  }
-}
-function __c261(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16036,7 +16416,7 @@ function __c261(j: number): any {
         }),
       ).annotate({ identifier: "SceneVideoReferenceImageInfo" });
     case 1:
-      return S.Array(__S(2088, __c261, 0));
+      return S.Array(__S(2144, __c268, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16044,7 +16424,7 @@ function __c261(j: number): any {
         }),
       ).annotate({ identifier: "SceneVideoReferenceVideoInfo" });
     case 3:
-      return S.Array(__S(2090, __c261, 2));
+      return S.Array(__S(2146, __c268, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -16076,11 +16456,11 @@ function __c261(j: number): any {
           Duration: S.optional(S.Number),
           ImageUrl: S.optional(S.String),
           LastImageUrl: S.optional(S.String),
-          ImageInfos: S.optional(__S(2089, __c261, 1)),
-          VideoInfos: S.optional(__S(2091, __c261, 3)),
-          ExtraParameters: S.optional(__S(2092, __c261, 4)),
+          ImageInfos: S.optional(__S(2145, __c268, 1)),
+          VideoInfos: S.optional(__S(2147, __c268, 3)),
+          ExtraParameters: S.optional(__S(2148, __c268, 4)),
           AdditionalParameters: S.optional(S.String),
-          StoreCosParam: S.optional(__S(2093, __c261, 5)),
+          StoreCosParam: S.optional(__S(2149, __c268, 5)),
           Operator: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -16089,7 +16469,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "CreateSceneVideoTaskRequest" });
   }
 }
-function __c262(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16109,12 +16489,12 @@ function __c262(j: number): any {
       ).annotate({ identifier: "CreateScreenshotTaskRequest" });
   }
 }
-function __c263(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SubtitleTemplate: __S(2112, __c264, 0),
+          SubtitleTemplate: __S(2168, __c271, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateSubtitleTemplate" }),
@@ -16122,7 +16502,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateSubtitleTemplateRequest" });
   }
 }
-function __c264(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16169,7 +16549,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "SubtitleTemplate" });
   }
 }
-function __c265(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16197,9 +16577,9 @@ function __c265(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Input: __S(2120, __c265, 0),
-          CosInfo: S.optional(__S(2121, __c265, 1)),
-          TaskInfo: S.optional(__S(2122, __c265, 2)),
+          Input: __S(2176, __c272, 0),
+          CosInfo: S.optional(__S(2177, __c272, 1)),
+          TaskInfo: S.optional(__S(2178, __c272, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateVideoRedrawTask" }),
@@ -16207,7 +16587,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "CreateVideoRedrawTaskRequest" });
   }
 }
-function __c266(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16227,17 +16607,17 @@ function __c266(j: number): any {
         }),
       ).annotate({ identifier: "AuditImageDeleteDetail" });
     case 2:
-      return S.Array(__S(2129, __c266, 1));
+      return S.Array(__S(2185, __c273, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Infos: S.optional(__S(2130, __c266, 2)),
+          Infos: S.optional(__S(2186, __c273, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteAuditImagesResponse" });
   }
 }
-function __c267(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16250,7 +16630,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "DeleteAuditKeywordLibRequest" });
   }
 }
-function __c268(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16272,18 +16652,18 @@ function __c268(j: number): any {
         }),
       ).annotate({ identifier: "AuditKeywordDeleteDetail" });
     case 2:
-      return S.Array(__S(2145, __c268, 1));
+      return S.Array(__S(2201, __c275, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SuccessCount: S.optional(S.Number),
-          Infos: S.optional(__S(2146, __c268, 2)),
+          Infos: S.optional(__S(2202, __c275, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteAuditKeywordsResponse" });
   }
 }
-function __c269(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16296,7 +16676,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "DeleteAuditRuleRequest" });
   }
 }
-function __c270(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16309,18 +16689,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "DeleteAuditTemplateRequest" });
   }
 }
-function __c271(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CasterId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DeleteCaster" })),
-      ).annotate({ identifier: "DeleteCasterRequest" });
-  }
-}
-function __c272(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16336,7 +16705,18 @@ function __c272(j: number): any {
       ).annotate({ identifier: "AddLiveDomainRequest" });
   }
 }
-function __c273(j: number): any {
+function __c279(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CasterId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DeleteCaster" })),
+      ).annotate({ identifier: "DeleteCasterRequest" });
+  }
+}
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16350,7 +16730,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "DeleteCasterInputInfoRequest" });
   }
 }
-function __c274(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16364,7 +16744,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "DeleteCasterLayoutInfoRequest" });
   }
 }
-function __c275(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16378,7 +16758,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "DeleteCasterMarkPicInfoRequest" });
   }
 }
-function __c276(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16392,7 +16772,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "DeleteCasterMarkWordInfoRequest" });
   }
 }
-function __c277(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16406,7 +16786,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "DeleteCasterOutputInfoRequest" });
   }
 }
-function __c278(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16423,7 +16803,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "DeleteLiveAvatarCloneFigureRequest" });
   }
 }
-function __c279(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16436,7 +16816,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "DeleteLiveAvatarRoomRequest" });
   }
 }
-function __c280(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16449,7 +16829,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "DeleteLiveAvatarScriptRequest" });
   }
 }
-function __c281(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16463,24 +16843,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "DeleteLiveCallbackRuleRequest" });
   }
 }
-function __c282(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "live",
-            version: "2018-08-01",
-            action: "DeleteLiveCallbackTemplate",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteLiveCallbackTemplateRequest" });
-  }
-}
-function __c283(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16505,7 +16868,24 @@ function __c283(j: number): any {
       ).annotate({ identifier: "AddLiveWatermarkResponse" });
   }
 }
-function __c284(j: number): any {
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "live",
+            version: "2018-08-01",
+            action: "DeleteLiveCallbackTemplate",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteLiveCallbackTemplateRequest" });
+  }
+}
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16517,7 +16897,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DeleteLiveDomainRequest" });
   }
 }
-function __c285(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16531,7 +16911,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "DeleteLivePadRuleRequest" });
   }
 }
-function __c286(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16544,7 +16924,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DeleteLivePadTemplateRequest" });
   }
 }
-function __c287(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16559,7 +16939,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "DeleteLivePullStreamTaskRequest" });
   }
 }
-function __c288(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16571,7 +16951,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DeleteLiveRecordRequest" });
   }
 }
-function __c289(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16586,7 +16966,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "DeleteLiveRecordRuleRequest" });
   }
 }
-function __c290(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16599,7 +16979,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "DeleteLiveRecordTemplateRequest" });
   }
 }
-function __c291(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16615,7 +16995,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "DeleteLiveSmartEraseRuleRequest" });
   }
 }
-function __c292(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16632,22 +17012,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "DeleteLiveSmartEraseTemplateRequest" });
   }
 }
-function __c293(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainName: S.String,
-          AppName: S.optional(S.String),
-          StreamName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DeleteLiveSnapshotRule" }),
-        ),
-      ).annotate({ identifier: "DeleteLiveSnapshotRuleRequest" });
-  }
-}
-function __c294(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16670,7 +17035,22 @@ function __c294(j: number): any {
       ).annotate({ identifier: "AuthenticateDomainOwnerResponse" });
   }
 }
-function __c295(j: number): any {
+function __c301(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DomainName: S.String,
+          AppName: S.optional(S.String),
+          StreamName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "live", version: "2018-08-01", action: "DeleteLiveSnapshotRule" }),
+        ),
+      ).annotate({ identifier: "DeleteLiveSnapshotRuleRequest" });
+  }
+}
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16687,7 +17067,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "DeleteLiveSnapshotTemplateRequest" });
   }
 }
-function __c296(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16700,7 +17080,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "DeleteLiveStreamMonitorRequest" });
   }
 }
-function __c297(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16715,7 +17095,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DeleteLiveTimeShiftRuleRequest" });
   }
 }
-function __c298(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16732,7 +17112,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DeleteLiveTimeShiftTemplateRequest" });
   }
 }
-function __c299(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16748,7 +17128,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "DeleteLiveTranscodeRuleRequest" });
   }
 }
-function __c300(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16765,7 +17145,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "DeleteLiveTranscodeTemplateRequest" });
   }
 }
-function __c301(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16778,7 +17158,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "DeleteLiveWatermarkRequest" });
   }
 }
-function __c302(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16793,7 +17173,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteLiveWatermarkRuleRequest" });
   }
 }
-function __c303(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16806,18 +17186,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeletePullStreamConfigRequest" });
   }
 }
-function __c304(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DeleteRecordTask" })),
-      ).annotate({ identifier: "DeleteRecordTaskRequest" });
-  }
-}
-function __c305(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16830,7 +17199,18 @@ function __c305(j: number): any {
       ).annotate({ identifier: "CancelCommonMixStreamRequest" });
   }
 }
-function __c306(j: number): any {
+function __c312(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "live", version: "2018-08-01", action: "DeleteRecordTask" })),
+      ).annotate({ identifier: "DeleteRecordTaskRequest" });
+  }
+}
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16843,7 +17223,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteScreenshotTaskRequest" });
   }
 }
-function __c307(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16872,7 +17252,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "DescribeAIGCTaskStatusResponse" });
   }
 }
-function __c308(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16901,18 +17281,18 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "MonitorStreamPlayInfo" });
     case 2:
-      return S.Array(__S(2465, __c308, 1));
+      return S.Array(__S(2521, __c315, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           QueryTime: S.optional(S.String),
-          DataInfoList: S.optional(__S(2466, __c308, 2)),
+          DataInfoList: S.optional(__S(2522, __c315, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAllStreamPlayInfoListResponse" });
   }
 }
-function __c309(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16933,30 +17313,30 @@ function __c309(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          BandInfoList: S.optional(__S(2481, __c310, 1)),
+          BandInfoList: S.optional(__S(2537, __c317, 1)),
         }),
       ).annotate({ identifier: "BillCountryInfo" });
     case 2:
-      return S.Array(__S(2473, __c309, 1));
+      return S.Array(__S(2529, __c316, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Countrys: S.optional(__S(2474, __c309, 2)),
+          Countrys: S.optional(__S(2530, __c316, 2)),
         }),
       ).annotate({ identifier: "BillAreaInfo" });
     case 4:
-      return S.Array(__S(2475, __c309, 3));
+      return S.Array(__S(2531, __c316, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          DataInfoList: S.optional(__S(2476, __c309, 4)),
+          DataInfoList: S.optional(__S(2532, __c316, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAreaBillBandwidthAndFluxListResponse" });
   }
 }
-function __c310(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16968,10 +17348,10 @@ function __c310(j: number): any {
         }),
       ).annotate({ identifier: "BillDataInfo" });
     case 1:
-      return S.Array(__S(2480, __c310, 0));
+      return S.Array(__S(2536, __c317, 0));
   }
 }
-function __c311(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16991,36 +17371,36 @@ function __c311(j: number): any {
         }),
       ).annotate({ identifier: "AuditLabelGroupInfo" });
     case 2:
-      return S.Array(__S(2489, __c311, 1));
+      return S.Array(__S(2545, __c318, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           GroupClassName: S.optional(S.String),
           GroupClassEname: S.optional(S.String),
-          LabelGroupList: S.optional(S.NullOr(__S(2490, __c311, 2))),
+          LabelGroupList: S.optional(S.NullOr(__S(2546, __c318, 2))),
         }),
       ).annotate({ identifier: "AuditGroupClassInfo" });
     case 4:
-      return S.Array(__S(2491, __c311, 3));
+      return S.Array(__S(2547, __c318, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TagType: S.optional(S.String),
-          GroupClassList: S.optional(S.NullOr(__S(2492, __c311, 4))),
+          GroupClassList: S.optional(S.NullOr(__S(2548, __c318, 4))),
         }),
       ).annotate({ identifier: "AuditGroupInfo" });
     case 6:
-      return S.Array(__S(2493, __c311, 5));
+      return S.Array(__S(2549, __c318, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          GroupTypeList: S.optional(__S(2494, __c311, 6)),
+          GroupTypeList: S.optional(__S(2550, __c318, 6)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditGroupTagResponse" });
   }
 }
-function __c312(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17040,18 +17420,18 @@ function __c312(j: number): any {
         }),
       ).annotate({ identifier: "AuditImageInfo" });
     case 2:
-      return S.Array(__S(2497, __c312, 1));
+      return S.Array(__S(2553, __c319, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Infos: S.optional(__S(2498, __c312, 2)),
+          Infos: S.optional(__S(2554, __c319, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditImagesResponse" });
   }
 }
-function __c313(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17076,18 +17456,18 @@ function __c313(j: number): any {
         }),
       ).annotate({ identifier: "AuditKeywordLibInfo" });
     case 2:
-      return S.Array(__S(2505, __c313, 1));
+      return S.Array(__S(2561, __c320, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          Infos: S.optional(__S(2506, __c313, 2)),
+          Infos: S.optional(__S(2562, __c320, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditKeywordLibsResponse" });
   }
 }
-function __c314(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17096,7 +17476,7 @@ function __c314(j: number): any {
           Limit: S.Number,
           LibId: S.String,
           Content: S.String,
-          Labels: S.optional(__S(1240, __c155, 0)),
+          Labels: S.optional(__S(1328, __c166, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "DescribeAuditKeywords" }),
@@ -17106,13 +17486,13 @@ function __c314(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          Infos: S.optional(__S(593, __c74, 1)),
+          Infos: S.optional(__S(585, __c73, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditKeywordsResponse" });
   }
 }
-function __c315(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17126,7 +17506,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DescribeAuditRulesRequest" });
   }
 }
-function __c316(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17140,34 +17520,14 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "RuleInfo" });
     case 1:
-      return S.Array(__S(2528, __c316, 0));
+      return S.Array(__S(2584, __c323, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(2529, __c316, 1)),
+          Rules: S.optional(__S(2585, __c323, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditRulesResponse" });
-  }
-}
-function __c317(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "live", version: "2018-08-01", action: "DescribeAuditTemplate" }),
-        ),
-      ).annotate({ identifier: "DescribeAuditTemplateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuditTemplate: S.optional(__S(820, __c102, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeAuditTemplateResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

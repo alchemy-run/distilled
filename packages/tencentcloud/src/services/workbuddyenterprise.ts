@@ -231,6 +231,9 @@ export interface DescribeAgentResponse {
   RoutingSet?: RoutingItemList | undefined;
   A2AConfig?: A2AConfig | undefined;
   AccountId?: string | undefined;
+  CreatorUin?: string | undefined;
+  MemoryEnabled?: boolean | undefined;
+  MemoryEvolutionEnabled?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface Filter {
@@ -779,6 +782,8 @@ export interface ModifyAgentRequest {
   AgentName?: string | undefined;
   Description?: string | undefined;
   AvatarUrl?: string | undefined;
+  MemoryEnabled?: boolean | undefined;
+  MemoryEvolutionEnabled?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2653,6 +2658,8 @@ function __c32(j: number): any {
           AgentName: S.optional(S.String),
           Description: S.optional(S.String),
           AvatarUrl: S.optional(S.String),
+          MemoryEnabled: S.optional(S.Boolean),
+          MemoryEvolutionEnabled: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -3033,6 +3040,9 @@ function __c48(j: number): any {
           RoutingSet: S.optional(__S(33, __c4, 1)),
           A2AConfig: S.optional(__S(34, __c4, 2)),
           AccountId: S.optional(S.String),
+          CreatorUin: S.optional(S.String),
+          MemoryEnabled: S.optional(S.Boolean),
+          MemoryEvolutionEnabled: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAgentResponse" });

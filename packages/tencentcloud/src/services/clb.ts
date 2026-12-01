@@ -1992,6 +1992,8 @@ export interface ModelKeyInfoItem {
   HealthCheckConfigs?: ServiceProviderHealthCheckConfigItemOutputList | undefined;
   Capability?: string | null | undefined;
   EndpointPath?: string | null | undefined;
+  ConnectionType?: string | undefined;
+  IntranetSite?: string | null | undefined;
 }
 export type ModelKeyInfoItemList = Array<ModelKeyInfoItem>;
 export interface DescribeModelKeysResponse {
@@ -2600,6 +2602,8 @@ export interface DescribeUpperModelsRequest {
   ModelProvider?: string | undefined;
   ServiceProviderId?: string | undefined;
   CMRPrivateNetworkTunnelId?: string | undefined;
+  ConnectionType?: string | undefined;
+  IntranetSite?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3361,6 +3365,8 @@ export interface TestModelInputModalitiesRequest {
   VerifySSL?: boolean | undefined;
   HealthCheckProtocol?: string | undefined;
   CMRPrivateNetworkTunnelId?: string | undefined;
+  ConnectionType?: string | undefined;
+  IntranetSite?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3398,6 +3404,8 @@ export interface TestServiceProviderConnectionRequest {
   EndpointPath?: string | undefined;
   HealthCheckMethod?: string | undefined;
   HealthCheckPath?: string | undefined;
+  ConnectionType?: string | undefined;
+  IntranetSite?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6255,6 +6263,8 @@ function __c6(j: number): any {
           ModelProvider: S.optional(S.String),
           ServiceProviderId: S.optional(S.String),
           CMRPrivateNetworkTunnelId: S.optional(S.String),
+          ConnectionType: S.optional(S.String),
+          IntranetSite: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "clb", version: "2018-03-17", action: "DescribeUpperModels" })),
       ).annotate({ identifier: "DescribeUpperModelsRequest" });
@@ -7686,6 +7696,8 @@ function __c78(j: number): any {
           VerifySSL: S.optional(S.Boolean),
           HealthCheckProtocol: S.optional(S.String),
           CMRPrivateNetworkTunnelId: S.optional(S.String),
+          ConnectionType: S.optional(S.String),
+          IntranetSite: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "clb", version: "2018-03-17", action: "TestModelInputModalities" }),
@@ -7745,6 +7757,8 @@ function __c80(j: number): any {
           EndpointPath: S.optional(S.String),
           HealthCheckMethod: S.optional(S.String),
           HealthCheckPath: S.optional(S.String),
+          ConnectionType: S.optional(S.String),
+          IntranetSite: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -10589,6 +10603,8 @@ function __c178(j: number): any {
           HealthCheckConfigs: S.optional(__S(2856, __c178, 8)),
           Capability: S.optional(S.NullOr(S.String)),
           EndpointPath: S.optional(S.NullOr(S.String)),
+          ConnectionType: S.optional(S.String),
+          IntranetSite: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ModelKeyInfoItem" });
     case 10:
