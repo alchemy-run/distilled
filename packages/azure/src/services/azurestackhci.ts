@@ -250,6 +250,320 @@ export interface ArcSettingsReconcileResponse {
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
   retryAfter?: number | undefined;
 }
+/** Explicit node names or machine references held back from placement for upgrade or maintenance. Empty by default. */
+export type AppliedCapacityPolicyReservedNodesList = Array<string>;
+/** Cluster-wide placement policy used by capacity calculations. Day Zero values are hydrated from Deployment Settings; missing values are filled in with service defaults. Day N updates use PATCH on the Capacity Settings singleton. */
+export interface AppliedCapacityPolicy {
+  /** Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. Default: 1.0. */
+  cpuOvercommitRatio?: number | undefined;
+  /** Cluster-wide system reservation ratio that holds back a fraction of effective capacity for platform and system overhead. Default: 0.05. */
+  systemReservationRatio?: number | undefined;
+  /** Number of failure domains to reserve for n+1/n+2 style placement planning. Default: 0. */
+  failureDomainReservationCount?: number | undefined;
+  /** Explicit node names or machine references held back from placement for upgrade or maintenance. Empty by default. */
+  reservedNodes?: AppliedCapacityPolicyReservedNodesList | undefined;
+}
+/** Properties of the Capacity Settings singleton child resource. Capacity Settings is hydrated by the service during cluster deployment and surfaces the applied capacity policy plus the latest reported capacity snapshot collated from cluster services and edge machines. */
+export interface CapacitySettingPropertiesInput {
+  /** Placement settings currently applied to capacity calculations. Service-hydrated during cluster deployment and updatable through PATCH for Day N edits. */
+  appliedPolicy?: AppliedCapacityPolicy | undefined;
+}
+export interface CapacitySettingsCreateOrUpdateRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the cluster. */
+  clusterName: string;
+  /** Name of the Capacity Settings singleton. Always `default` in v1. */
+  capacitySettingsName: string;
+  /** The resource-specific properties for this resource. */
+  properties?: CapacitySettingPropertiesInput | undefined;
+}
+/** Capacity details for a volume reported by the cluster. */
+export interface CapacityVolumeSnapshot {
+  /** Unique identifier of the volume. */
+  id?: string | undefined;
+  /** Path of the volume. */
+  path?: string | undefined;
+  /** Total size of the volume in bytes, represented as a decimal string. */
+  sizeInBytes?: string | undefined;
+  /** Remaining size of the volume in bytes, represented as a decimal string. */
+  sizeRemainingInBytes?: string | undefined;
+  /** Consumed size of the volume in bytes, represented as a decimal string. */
+  sizeConsumedInBytes?: string | undefined;
+}
+/** Capacity details for volumes reported by the cluster. */
+export type CapacityStorageSnapshotVolumesList = Array<CapacityVolumeSnapshot>;
+/** Cluster-wide storage capacity aggregate derived from eligible user volumes projected by the Cluster Volume resource. */
+export interface CapacityStorageSnapshot {
+  /** Sum of reportedProperties.sizeInBytes across user volumes. */
+  totalBytes?: number | undefined;
+  /** Sum of sizeInBytes minus sizeRemainingInBytes across user volumes. */
+  consumedBytes?: number | undefined;
+  /** Sum of reportedProperties.sizeRemainingInBytes across user volumes. */
+  effectiveAvailableBytes?: number | undefined;
+  /** Capacity details for volumes reported by the cluster. */
+  volumes?: CapacityStorageSnapshotVolumesList | undefined;
+  /** Last storage update time. */
+  lastUpdated?: string | undefined;
+}
+/** Cluster-wide CPU capacity summary. Useful for fleet reporting and coarse filtering; not a single-workload fit signal. Final placement must evaluate machines[] with workload-specific constraints. */
+export interface CapacityCpuSnapshot {
+  /** Physical CPU core count (P-core count) aggregated across cluster machines. */
+  physicalCoreCount?: number | undefined;
+  /** Logical CPU core count (L-core count) aggregated across cluster machines. */
+  logicalCoreCount?: number | undefined;
+  /** Processor package count aggregated across cluster machines. */
+  processorCount?: number | undefined;
+  /** CPU socket count aggregated across cluster machines. */
+  socketCount?: number | undefined;
+  /** Effective cluster policy value mirrored from appliedPolicy.cpuOvercommitRatio. */
+  cpuOvercommitRatio?: number | undefined;
+  /** Total cluster vCPU supply after applying cpuOvercommitRatio, before allocation and reservation. For v1 this is calculated from logicalCoreCount * cpuOvercommitRatio. */
+  totalEffectiveVirtualCpuCapacity?: number | undefined;
+  /** vCPU already allocated to workloads. This is not runtime CPU utilization. */
+  workloadAllocatedVirtualCpu?: number | undefined;
+  /** vCPU withheld by reserved nodes, failure-domain reservation policy, upgrade, or maintenance policy. */
+  policyReservedVirtualCpu?: number | undefined;
+  /** vCPU reserved at the machine level for the host OS and Azure Local platform services before workload allocation and policy reservation. */
+  systemReservedVirtualCpu?: number | undefined;
+  /** Total remaining vCPU across nodes, derived from node-level availability after machine-level system reserve, workload allocation, and policy reservation. This is a summed value and must not be treated as the largest VM that can fit. */
+  aggregateAvailableVirtualCpu?: number | undefined;
+  /** Last CPU inventory or consumption update. */
+  lastUpdated?: string | undefined;
+}
+/** Cluster-wide memory capacity summary. Useful for reporting and coarse filtering; not a single-workload fit guarantee. */
+export interface CapacityMemorySnapshot {
+  /** Total memory across cluster machines, in bytes. */
+  totalBytes?: number | undefined;
+  /** Memory allocated to workloads across the cluster. This is not runtime memory pressure. */
+  workloadAllocatedBytes?: number | undefined;
+  /** Memory withheld for host OS, Azure Local platform services, reserved nodes, failure-domain reservation policy, upgrade, or maintenance policy. */
+  policyReservedBytes?: number | undefined;
+  /** Memory reserved at the machine level for the host OS and Azure Local platform services before workload allocation as well as policy reservation, in bytes. */
+  systemReservedBytes?: number | undefined;
+  /** Total remaining memory across nodes after workload allocation and policy/platform reservation. Summed value; not a per-node fit guarantee. */
+  aggregateAvailableBytes?: number | undefined;
+  /** Last memory update time. */
+  lastUpdated?: string | undefined;
+}
+/** GPU capacity for devices grouped by type, mode, and partition size. */
+export interface CapacityGpuGroup {
+  /** GPU type represented by the group. */
+  type?: string | undefined;
+  /** GPU assignment mode represented by the group. */
+  mode?: string | undefined;
+  /** Partition size in megabytes, represented as a decimal string. */
+  partitionSizeInMB?: string | undefined;
+  /** Total number of assignable GPUs, represented as a decimal string. */
+  totalAssignableGpuCount?: string | undefined;
+  /** Number of assignable GPUs reserved by policy, represented as a decimal string. */
+  reservedAssignableGpuCount?: string | undefined;
+  /** Number of assignable GPUs consumed by workloads, represented as a decimal string. */
+  consumedAssignableGpuCount?: string | undefined;
+  /** Total number of partitionable GPUs, represented as a decimal string. */
+  totalPartitionableGpuCount?: string | undefined;
+  /** Number of partitionable GPUs reserved by policy, represented as a decimal string. */
+  reservedPartitionableGpuCount?: string | undefined;
+  /** Number of partitionable GPUs consumed by workloads, represented as a decimal string. */
+  consumedPartitionableGpuCount?: string | undefined;
+}
+/** GPU capacity grouped by type, mode, and partition size. */
+export type CapacityGpuSnapshotGroupsList = Array<CapacityGpuGroup>;
+/** Cluster-wide GPU capacity summary. Per-GPU details remain available through the EdgeMachineGpu resource tree. */
+export interface CapacityGpuSnapshot {
+  /** Total GPU resources discovered across edge machines. */
+  totalGpuCount?: number | undefined;
+  /** Count of GPUs where properties.assignable is true. */
+  assignableGpuCount?: number | undefined;
+  /** Count of GPUs assigned in DDA mode or otherwise consumed by workloads. */
+  consumedGpuCount?: number | undefined;
+  /** Sum of GPU-P partitionDetails.totalPartitions across GPUs in partitioned mode. */
+  totalPartitionCount?: number | undefined;
+  /** Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode. */
+  consumedPartitionCount?: number | undefined;
+  /** GPU-P partitions available for placement after assignments and reservation policy. */
+  effectiveAvailablePartitionCount?: number | undefined;
+  /** GPU capacity grouped by type, mode, and partition size. */
+  groups?: CapacityGpuSnapshotGroupsList | undefined;
+  /** Last GPU inventory update time. */
+  lastUpdated?: string | undefined;
+}
+/** Cluster-wide workload networking capacity summary. Represents workload logical networks and the static IP address pools VMs can attach to. Infrastructure logical networks are excluded. */
+export interface CapacityNetworkingSnapshot {
+  /** Count of workload logical networks known to the cluster. Infrastructure logical networks are excluded. */
+  totalLogicalNetworkCount?: number | undefined;
+  /** Count of workload logical networks that can accept new VM network interfaces. For static IP networks, this requires at least one available static IP address. */
+  availableLogicalNetworkCount?: number | undefined;
+  /** Count of workload logical networks using static IP address pools. */
+  staticLogicalNetworkCount?: number | undefined;
+  /** Count of workload logical networks using DHCP address assignment. DHCP IP pool capacity is not calculated in v1. */
+  dhcpLogicalNetworkCount?: number | undefined;
+  /** Total allocatable static IP addresses across workload logical network IP pools. */
+  totalStaticIpAddressCount?: number | undefined;
+  /** Static IP addresses already assigned or reserved for VM network interfaces across workload logical networks. */
+  allocatedStaticIpAddressCount?: number | undefined;
+  /** Remaining allocatable static IP addresses across workload logical networks after assignments and reservations. */
+  effectiveAvailableStaticIpAddressCount?: number | undefined;
+  /** Last logical network or IP pool capacity update time. */
+  lastUpdated?: string | undefined;
+}
+/** Cluster-perspective state of a machine for capacity and placement. */
+export type CapacityMachineState =
+  | "Active"
+  | "Reserved"
+  | "Draining"
+  | "Maintenance"
+  | "Excluded"
+  | "Unknown";
+/** Connectivity status reported by Arc for a cluster machine. */
+export type CapacityMachineConnectivityStatus =
+  | "Connected"
+  | "Disconnected"
+  | "Expired"
+  | "Unknown";
+/** Node-local CPU capacity values used for fit-aware placement. CPU overcommit remains a cluster-level policy and is not exposed per machine; effective vCPU values here already reflect that policy. */
+export interface MachineCpuCapacity {
+  /** Physical CPU core count on the machine. */
+  physicalCoreCount?: number | undefined;
+  /** Logical CPU core count on the machine. */
+  logicalCoreCount?: number | undefined;
+  /** Processor package count on the machine. */
+  processorCount?: number | undefined;
+  /** CPU socket count on the machine. */
+  socketCount?: number | undefined;
+  /** Node-local vCPU supply after applying the cluster-level CPU overcommit policy. */
+  effectiveVirtualCpuCapacity?: number | undefined;
+  /** Service-computed vCPU-equivalent host and platform reserve on this machine. The initial implementation may compute this as a percentage of the machine's effective vCPU capacity; later implementations can replace the rule with CPU model-aware calculation while preserving this field. */
+  systemReservedVirtualCpu?: number | undefined;
+  /** vCPU already allocated to workloads on this machine. */
+  workloadAllocatedVirtualCpu?: number | undefined;
+  /** vCPU withheld from this machine because the node or its failure domain is reserved. */
+  policyReservedVirtualCpu?: number | undefined;
+  /** Node-local vCPU available for placement after system reserve, workload allocation, and policy reservation. Upper-layer systems should use this value with memory and other constraints to evaluate VM fit. */
+  availableVirtualCpu?: number | undefined;
+}
+/** Node-local memory capacity values used for fit-aware placement. */
+export interface MachineMemoryCapacity {
+  /** Total memory on the machine, in bytes. */
+  totalBytes?: number | undefined;
+  /** Memory withheld for host OS and Azure Local platform services on this machine. */
+  systemReservedBytes?: number | undefined;
+  /** Memory allocated to workloads on this machine. */
+  workloadAllocatedBytes?: number | undefined;
+  /** Memory withheld from this machine because the node or its failure domain is reserved. */
+  policyReservedBytes?: number | undefined;
+  /** Node-local memory available for placement after system reserve, workload allocation, and policy reservation. */
+  availableBytes?: number | undefined;
+}
+/** GPU capacity on this machine grouped by type, mode, and partition size. */
+export type MachineGpuCapacityGroupsList = Array<CapacityGpuGroup>;
+/** Node-local GPU capacity values used for placement. Per-GPU details remain available through the EdgeMachineGpu resource tree under each machine. */
+export interface MachineGpuCapacity {
+  /** Total GPUs on this machine. */
+  totalGpuCount?: number | undefined;
+  /** Count of GPUs on this machine where properties.assignable is true. */
+  assignableGpuCount?: number | undefined;
+  /** Count of GPUs on this machine assigned in DDA mode or otherwise consumed by workloads. */
+  consumedGpuCount?: number | undefined;
+  /** Sum of GPU-P partitionDetails.totalPartitions across GPUs on this machine in partitioned mode. */
+  totalPartitionCount?: number | undefined;
+  /** Sum of GPU-P partitionDetails.assignedPartitions across GPUs on this machine in partitioned mode. */
+  consumedPartitionCount?: number | undefined;
+  /** GPU-P partitions available for placement on this machine after assignments and reservation policy. */
+  effectiveAvailablePartitionCount?: number | undefined;
+  /** GPU capacity on this machine grouped by type, mode, and partition size. */
+  groups?: MachineGpuCapacityGroupsList | undefined;
+}
+/** Per-machine capacity breakdown. Includes identifiers, node state, connectivity, and the CPU, memory, and GPU facts upper-layer placement systems need for fit-aware decisions. */
+export interface CapacityMachineSnapshot {
+  /** Cluster node name as reported by Arc (properties.displayName). */
+  machineName?: string | undefined;
+  /** ARM resource ID of the corresponding EdgeMachine resource when available. */
+  edgeMachineResourceId?: string | undefined;
+  /** ARM resource ID of the corresponding Arc for Server machine resource when available. */
+  arcMachineResourceId?: string | undefined;
+  /** Cluster-perspective state of the machine, such as whether it is active, reserved, draining, or excluded from placement. */
+  machineState?: CapacityMachineState | undefined;
+  /** Connectivity status reported by Arc for the underlying machine. */
+  connectivityStatus?: CapacityMachineConnectivityStatus | undefined;
+  /** Node-local CPU capacity breakdown. */
+  cpu?: MachineCpuCapacity | undefined;
+  /** Node-local memory capacity breakdown. */
+  memory?: MachineMemoryCapacity | undefined;
+  /** Node-local GPU capacity breakdown. */
+  gpu?: MachineGpuCapacity | undefined;
+}
+/** Per-machine capacity breakdown for cluster nodes. Upper-layer placement systems should use this list, with workload-specific constraints, to evaluate VM fit. */
+export type ReportedCapacitySnapshotMachinesList = Array<CapacityMachineSnapshot>;
+/** Placement-relevant workload allocation record, collated from EdgeMachine workload inventory reported by the device management extension. For v1 this is intentionally VM-shaped and does not distinguish between standalone Hyper-V VMs, Azure-created VMs, or VMs that back AKS nodes. */
+export interface CapacityWorkloadConsumption {
+  /** Stable device-reported workload identifier, such as the Hyper-V VM ID when available. */
+  workloadId?: string | undefined;
+  /** Hyper-V VM name reported by the node. */
+  workloadName?: string | undefined;
+  /** Optional ARM resource ID when the service can map the local VM to an ARM resource. */
+  resourceId?: string | undefined;
+  /** Workload type. For v1 this should be VirtualMachine. */
+  workloadType?: string | undefined;
+  /** Cluster node name that currently hosts the workload. */
+  machineName?: string | undefined;
+  /** Hyper-V VM state reported by the node. */
+  workloadState?: string | undefined;
+  /** Configured virtual processor count from Hyper-V used for vCPU allocation accounting. */
+  virtualCpu?: number | undefined;
+  /** Maximum memory the VM can consume, in bytes, used for memory allocation accounting. For a dynamic memory VM this is the Hyper-V maximum memory value; for a fixed memory VM this is the configured startup memory. */
+  memoryBytes?: number | undefined;
+}
+/** Placement-relevant workload allocation records collated from EdgeMachine workload inventory across the cluster. */
+export type ReportedCapacitySnapshotWorkloadsList = Array<CapacityWorkloadConsumption>;
+/** Aggregate, placement-oriented capacity snapshot reported by the cluster. All properties are read-only and reflect the latest service-collated view. */
+export interface ReportedCapacitySnapshot {
+  /** Last time the aggregate snapshot was updated. */
+  lastUpdated?: string | undefined;
+  /** Storage capacity aggregated from eligible user Cluster Volume resources. Infrastructure volumes are excluded. */
+  storage?: CapacityStorageSnapshot | undefined;
+  /** CPU capacity summary including P-core, L-core, policy-adjusted vCPU, and consumption. */
+  cpu?: CapacityCpuSnapshot | undefined;
+  /** Memory capacity summary including supply, allocation, and policy reservation. */
+  memory?: CapacityMemorySnapshot | undefined;
+  /** GPU capacity summary including device, mode, partition, and assignment data. */
+  gpu?: CapacityGpuSnapshot | undefined;
+  /** Workload networking capacity summary covering workload logical networks and static IP address pools. Infrastructure logical networks are excluded. */
+  networking?: CapacityNetworkingSnapshot | undefined;
+  /** Per-machine capacity breakdown for cluster nodes. Upper-layer placement systems should use this list, with workload-specific constraints, to evaluate VM fit. */
+  machines?: ReportedCapacitySnapshotMachinesList | undefined;
+  /** Placement-relevant workload allocation records collated from EdgeMachine workload inventory across the cluster. */
+  workloads?: ReportedCapacitySnapshotWorkloadsList | undefined;
+}
+/** Properties of the Capacity Settings singleton child resource. Capacity Settings is hydrated by the service during cluster deployment and surfaces the applied capacity policy plus the latest reported capacity snapshot collated from cluster services and edge machines. */
+export interface CapacitySettingProperties {
+  /** Placement settings currently applied to capacity calculations. Service-hydrated during cluster deployment and updatable through PATCH for Day N edits. */
+  appliedPolicy?: AppliedCapacityPolicy | undefined;
+  /** The latest aggregate capacity snapshot reported by the cluster, with effective availability already adjusted by the applied policy. Read-only. */
+  reportedCapacity?: ReportedCapacitySnapshot | undefined;
+  /** Provisioning state of the Capacity Settings resource. */
+  provisioningState?: ProvisioningState | undefined;
+  /** Last time the top-level Capacity Settings projection was refreshed by the service. */
+  lastUpdated?: string | undefined;
+}
+export interface CapacitySettingsCreateOrUpdateResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CapacitySettingProperties | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
 export interface CheckUpdateSummariesOperationGroupHealthRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -281,9 +595,20 @@ export interface CheckUpdateSummariesOperationGroupUpdatesResponse {
   retryAfter?: number | undefined;
 }
 /** Job Type to support polymorphic resource. */
-export type HciAddServerJobPropertiesInputJobType = "AddServer";
+export type GpuCreatePartitionJobPropertiesInputJobType = "GpuCreatePartition";
 /** Deployment mode to trigger job. */
 export type ClusterJobPropertiesDeploymentMode = "Validate" | "Deploy";
+/** Properties for creating GPU partitions for virtualization and workload isolation. */
+export interface GpuCreatePartitionJobPropertiesInput {
+  /** Job Type to support polymorphic resource. */
+  jobType: GpuCreatePartitionJobPropertiesInputJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | (string & {}) | undefined;
+  /** Number of partitions to be created on the GPU. */
+  partitionCount: number;
+}
+/** Job Type to support polymorphic resource. */
+export type HciAddServerJobPropertiesInputJobType = "AddServer";
 /** Details of servers to be added to the cluster. */
 export interface AddServerJobServerDetails {
   /** Name of server to be added to cluster. */
@@ -329,6 +654,47 @@ export interface HciAddServerJobPropertiesInput {
   secrets?: HciAddServerJobPropertiesInputSecretsList | undefined;
 }
 /** Job Type to support polymorphic resource. */
+export type HciConfigureCvmJobPropertiesInputJobType = "ConfigureCVM";
+/** Captures the customer's intent to enable or disable Confidential Virtual Machine (CVM) support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N). */
+export type ConfidentialVmIntent = "Enable" | "Disable";
+/** Defines the customer's intent for updating confidential VM properties */
+export interface HciConfigureCvmJobPropertiesInput {
+  /** Job Type to support polymorphic resource. */
+  jobType: HciConfigureCvmJobPropertiesInputJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | (string & {}) | undefined;
+  /** Defines the customer's intent for updating confidential VM properties */
+  confidentialVmIntent: ConfidentialVmIntent | (string & {});
+}
+/** Job Type to support polymorphic resource. */
+export type HciConfigureLocalAvailabilityZoneJobPropertiesInputJobType =
+  "ConfigureLocalAvailabilityZone";
+/** List of node names assigned to this local availability zone. All cluster nodes must appear exactly once across all zone entries. */
+export type LocalAvailabilityZoneEntryNodesList = Array<string>;
+/** A single local availability zone entry containing the list of nodes belonging to it. */
+export interface LocalAvailabilityZoneEntry {
+  /** List of node names assigned to this local availability zone. All cluster nodes must appear exactly once across all zone entries. */
+  nodes: LocalAvailabilityZoneEntryNodesList;
+}
+/** Array of zone-to-node mappings. Each entry specifies the nodes belonging to one local availability zone. Maximum 8 zones allowed. Each zone must contain at least one node. Every cluster node must be assigned to exactly one zone. */
+export type LocalAvailabilityZoneConfigurationZonesList = Array<LocalAvailabilityZoneEntry>;
+/** Configuration for local availability zones, including the naming prefix and zone-to-node mappings. */
+export interface LocalAvailabilityZoneConfiguration {
+  /** Naming prefix used to generate local availability zone names (Prefix1..PrefixN). */
+  prefix: string;
+  /** Array of zone-to-node mappings. Each entry specifies the nodes belonging to one local availability zone. Maximum 8 zones allowed. Each zone must contain at least one node. Every cluster node must be assigned to exactly one zone. */
+  zones: LocalAvailabilityZoneConfigurationZonesList;
+}
+/** Properties for configuring local availability zones in the cluster. */
+export interface HciConfigureLocalAvailabilityZoneJobPropertiesInput {
+  /** Job Type to support polymorphic resource. */
+  jobType: HciConfigureLocalAvailabilityZoneJobPropertiesInputJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | (string & {}) | undefined;
+  /** Configuration for local availability zones including naming prefix and zone-to-node mappings. */
+  localAvailabilityZoneConfiguration: LocalAvailabilityZoneConfiguration;
+}
+/** Job Type to support polymorphic resource. */
 export type HciConfigureSdnIntegrationJobPropertiesInputJobType = "ConfigureSdnIntegration";
 /** Indicates whether Software Defined Networking (SDN) integration should be enabled or disabled for this deployment. */
 export type SdnIntegrationIntent = "Enable" | "Disable";
@@ -370,7 +736,10 @@ export interface HciRepairServerJobPropertiesInput {
 }
 /** Cluster Job properties */
 export type ClusterJobPropertiesInput =
+  | GpuCreatePartitionJobPropertiesInput
   | HciAddServerJobPropertiesInput
+  | HciConfigureCvmJobPropertiesInput
+  | HciConfigureLocalAvailabilityZoneJobPropertiesInput
   | HciConfigureSdnIntegrationJobPropertiesInput
   | HciRepairServerJobPropertiesInput;
 export interface ClusterJobsCreateOrUpdateRequest {
@@ -386,7 +755,7 @@ export interface ClusterJobsCreateOrUpdateRequest {
   properties?: ClusterJobPropertiesInput | undefined;
 }
 /** Job Type to support polymorphic resource. */
-export type HciAddServerJobPropertiesJobType = "AddServer";
+export type GpuCreatePartitionJobPropertiesJobType = "GpuCreatePartition";
 /** Represents the various statuses a job can have throughout its lifecycle. */
 export type JobStatus =
   | "NotSpecified"
@@ -502,6 +871,29 @@ export interface JobReportedProperties {
   /** Deployment status of job. */
   deploymentStatus?: EceActionStatus | undefined;
 }
+/** Properties for creating GPU partitions for virtualization and workload isolation. */
+export interface GpuCreatePartitionJobProperties {
+  /** Job Type to support polymorphic resource. */
+  jobType: GpuCreatePartitionJobPropertiesJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | undefined;
+  /** Job provisioning state */
+  provisioningState?: ProvisioningState | undefined;
+  /** Unique, immutable job id. */
+  jobId?: string | undefined;
+  /** The UTC date and time at which the job started. */
+  startTimeUtc?: string | undefined;
+  /** The UTC date and time at which the job completed. */
+  endTimeUtc?: string | undefined;
+  /** Status of Cluster job. */
+  status?: JobStatus | undefined;
+  /** Reported properties for job */
+  reportedProperties?: JobReportedProperties | undefined;
+  /** Number of partitions to be created on the GPU. */
+  partitionCount: number;
+}
+/** Job Type to support polymorphic resource. */
+export type HciAddServerJobPropertiesJobType = "AddServer";
 /** Details of servers to be added to the cluster. */
 export type HciAddServerJobPropertiesAddServerJobServerDetailsList =
   Array<AddServerJobServerDetails>;
@@ -529,6 +921,53 @@ export interface HciAddServerJobProperties {
   addServerJobServerDetails: HciAddServerJobPropertiesAddServerJobServerDetailsList;
   /** List of protected parameters to pass to trigger the job for the cluster. */
   secrets?: HciAddServerJobPropertiesSecretsList | undefined;
+}
+/** Job Type to support polymorphic resource. */
+export type HciConfigureCvmJobPropertiesJobType = "ConfigureCVM";
+/** Defines the customer's intent for updating confidential VM properties */
+export interface HciConfigureCvmJobProperties {
+  /** Job Type to support polymorphic resource. */
+  jobType: HciConfigureCvmJobPropertiesJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | undefined;
+  /** Job provisioning state */
+  provisioningState?: ProvisioningState | undefined;
+  /** Unique, immutable job id. */
+  jobId?: string | undefined;
+  /** The UTC date and time at which the job started. */
+  startTimeUtc?: string | undefined;
+  /** The UTC date and time at which the job completed. */
+  endTimeUtc?: string | undefined;
+  /** Status of Cluster job. */
+  status?: JobStatus | undefined;
+  /** Reported properties for job */
+  reportedProperties?: JobReportedProperties | undefined;
+  /** Defines the customer's intent for updating confidential VM properties */
+  confidentialVmIntent: ConfidentialVmIntent;
+}
+/** Job Type to support polymorphic resource. */
+export type HciConfigureLocalAvailabilityZoneJobPropertiesJobType =
+  "ConfigureLocalAvailabilityZone";
+/** Properties for configuring local availability zones in the cluster. */
+export interface HciConfigureLocalAvailabilityZoneJobProperties {
+  /** Job Type to support polymorphic resource. */
+  jobType: HciConfigureLocalAvailabilityZoneJobPropertiesJobType;
+  /** Deployment mode to trigger job. */
+  deploymentMode?: ClusterJobPropertiesDeploymentMode | undefined;
+  /** Job provisioning state */
+  provisioningState?: ProvisioningState | undefined;
+  /** Unique, immutable job id. */
+  jobId?: string | undefined;
+  /** The UTC date and time at which the job started. */
+  startTimeUtc?: string | undefined;
+  /** The UTC date and time at which the job completed. */
+  endTimeUtc?: string | undefined;
+  /** Status of Cluster job. */
+  status?: JobStatus | undefined;
+  /** Reported properties for job */
+  reportedProperties?: JobReportedProperties | undefined;
+  /** Configuration for local availability zones including naming prefix and zone-to-node mappings. */
+  localAvailabilityZoneConfiguration: LocalAvailabilityZoneConfiguration;
 }
 /** Job Type to support polymorphic resource. */
 export type HciConfigureSdnIntegrationJobPropertiesJobType = "ConfigureSdnIntegration";
@@ -587,7 +1026,10 @@ export interface HciRepairServerJobProperties {
 }
 /** Cluster Job properties */
 export type ClusterJobProperties =
+  | GpuCreatePartitionJobProperties
   | HciAddServerJobProperties
+  | HciConfigureCvmJobProperties
+  | HciConfigureLocalAvailabilityZoneJobProperties
   | HciConfigureSdnIntegrationJobProperties
   | HciRepairServerJobProperties;
 export interface ClusterJobsCreateOrUpdateResponse {
@@ -748,6 +1190,7 @@ export type RemoteSupportProvisioningState =
   | "GrantInProgress"
   | "RevokeInProgress"
   | "Succeeded"
+  | "PartiallySucceeded"
   | "Failed";
 /** Remote Support properties of the cluster. */
 export interface RemoteSupportProperties {
@@ -777,6 +1220,8 @@ export interface ClusterDesiredProperties {
 export type ClusterNodeType = "FirstParty" | "ThirdParty";
 /** OEM activation status of the cluster. */
 export type OemActivation = "Disabled" | "Enabled";
+/** Failover cluster membership state of a node, as reported by the cluster agent. Mirrors the Windows failover cluster node state. */
+export type ClusterNodeState = "Unknown" | "NodeUp" | "NodeDown" | "NodePaused" | "NodeJoining";
 /** Cluster node details. */
 export interface ClusterNode {
   /** Name of the cluster node. */
@@ -809,6 +1254,8 @@ export interface ClusterNode {
   lastLicensingTimestamp?: string | undefined;
   /** OEM activation status of the node. */
   oemActivation?: OemActivation | undefined;
+  /** Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a state or reports an unrecognized state. */
+  nodeState?: ClusterNodeState | undefined;
 }
 /** List of nodes reported by the cluster. */
 export type ClusterReportedPropertiesNodesList = Array<ClusterNode>;
@@ -846,6 +1293,8 @@ export interface ClusterReportedProperties {
   oemActivation?: OemActivation | undefined;
   /** Hardware class of the cluster. */
   hardwareClass?: ClusterReportedPropertiesHardwareClass | undefined;
+  /** Number of local availability zones configured in the cluster. */
+  localAvailabilityZoneCount?: number | undefined;
 }
 /** Attestation configurations for isolated VM (e.g. TVM, CVM) of the cluster. */
 export interface IsolatedVmAttestationConfiguration {
@@ -885,6 +1334,22 @@ export interface SecretsLocationDetails {
 export type ClusterPropertiesSecretsLocationsList = Array<SecretsLocationDetails>;
 /** Supported Storage Pattern for HCI Cluster */
 export type ClusterPattern = "Standard" | "RackAware";
+/** Captures the customer's intent to enable or disable CVM support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N). */
+export type ConfidentialVmPropertiesConfidentialVmIntent = "Enable" | "Disable";
+/** Captures the current status of CVM support on the cluster. */
+export type ConfidentialVmPropertiesConfidentialVmStatus =
+  | "Enabled"
+  | "PartiallyEnabled"
+  | "Disabled";
+/** Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. */
+export interface ConfidentialVmProperties {
+  /** Captures the customer's intent to enable or disable CVM support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N). */
+  confidentialVmIntent?: ConfidentialVmPropertiesConfidentialVmIntent | undefined;
+  /** Captures the current status of CVM support on the cluster. */
+  confidentialVmStatus?: ConfidentialVmPropertiesConfidentialVmStatus | undefined;
+  /** Additional context about CVM support on the cluster, such as reasons for partial enablement or hardware constraints. */
+  confidentialVmStatusSummary?: string | undefined;
+}
 /** Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual device or a cluster. */
 export type SdnStatus = "Unknown" | "Disabled" | "Enabled";
 /** Represents the Software Defined Networking (SDN) configuration state of the Azure Stack HCI cluster. */
@@ -967,6 +1432,8 @@ export interface ClusterProperties {
   secretsLocations?: ClusterPropertiesSecretsLocationsList | undefined;
   /** Supported Storage Type for HCI Cluster */
   clusterPattern?: ClusterPattern | undefined;
+  /** Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. */
+  confidentialVmProperties?: ConfidentialVmProperties | undefined;
   /** Software Defined Networking Properties of the cluster */
   sdnProperties?: ClusterSdnProperties | undefined;
   /** Local Availability Zone information for HCI cluster */
@@ -975,6 +1442,8 @@ export interface ClusterProperties {
   identityProvider?: ClusterPropertiesIdentityProvider | undefined;
   /** Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. */
   storageType?: StorageType | undefined;
+  /** Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account access key. */
+  useManagedIdentityForWitness?: boolean | undefined;
 }
 /** Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed). */
 export type ManagedServiceIdentityType =
@@ -1436,6 +1905,22 @@ export interface DeleteArcSettingsResponse {
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
   retryAfter?: number | undefined;
 }
+export interface DeleteCapacitySettingsRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the cluster. */
+  clusterName: string;
+  /** Name of the Capacity Settings singleton. Always `default` in v1. */
+  capacitySettingsName: string;
+}
+export interface DeleteCapacitySettingsResponse {
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
 export interface DeleteClusterRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -1585,6 +2070,40 @@ export interface DeleteEdgeMachineDiskPrivilegedJobRequest {
   privilegedJobName: string;
 }
 export interface DeleteEdgeMachineDiskPrivilegedJobResponse {
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
+export interface DeleteEdgeMachineGpuJobRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+  /** Name of EdgeMachineGpuJob */
+  jobsName: string;
+}
+export interface DeleteEdgeMachineGpuJobResponse {
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
+export interface DeleteEdgeMachineGpusRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+}
+export interface DeleteEdgeMachineGpusResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
   location?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
@@ -1874,6 +2393,10 @@ export interface DeploymentClusterInput {
   azureServiceEndpoint?: string | undefined;
   /** Cluster Pattern supported. */
   clusterPattern?: ClusterPattern | (string & {}) | undefined;
+  /** Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB. */
+  witnessLunId?: string | undefined;
+  /** Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode. */
+  useManagedIdentityForWitness?: boolean | undefined;
 }
 /** Identity Provider for the cluster */
 export type IdentityProvider = "ActiveDirectory" | "LocalIdentity";
@@ -2103,10 +2626,29 @@ export interface SdnIntegration {
 }
 /** secrets used for cloud deployment. */
 export type DeploymentDataInputSecretsList = Array<EceDeploymentSecrets>;
+/** Explicit node names held back from placement for upgrade or maintenance. */
+export type DeploymentCapacityPolicyReservedNodesList = Array<string>;
+/** Day Zero capacity placement policy supplied via Deployment Settings. Mirrors the patchable shape of AppliedCapacityPolicy so the values can be plumbed into the Capacity Settings singleton at cluster creation time. */
+export interface DeploymentCapacityPolicy {
+  /** Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. */
+  cpuOvercommitRatio?: number | undefined;
+  /** Cluster-wide system reservation ratio that holds back a fraction of effective capacity for platform and system overhead. Default: 0.05. */
+  systemReservationRatio?: number | undefined;
+  /** Number of failure domains to reserve for n+1/n+2 style placement planning. */
+  failureDomainReservationCount?: number | undefined;
+  /** Explicit node names held back from placement for upgrade or maintenance. */
+  reservedNodes?: DeploymentCapacityPolicyReservedNodesList | undefined;
+}
+/** Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster. */
+export type OptionalServicesConfidentialVmIntent = "Enable" | "Disable";
 /** The OptionalServices of AzureStackHCI Cluster. */
 export interface OptionalServices {
   /** The name of custom location. */
   customLocation?: string | undefined;
+  /** Optional Day Zero capacity policy used to seed the cluster's Capacity Settings singleton during deployment. When omitted, the service uses its own defaults. */
+  capacityPolicy?: DeploymentCapacityPolicy | undefined;
+  /** Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster. */
+  confidentialVmIntent?: OptionalServicesConfidentialVmIntent | (string & {}) | undefined;
 }
 /** Local Availability Zone information for HCI cluster */
 export type DeploymentDataInputLocalAvailabilityZonesList = Array<LocalAvailabilityZones>;
@@ -2254,6 +2796,10 @@ export interface DeploymentCluster {
   hardwareClass?: DeploymentClusterHardwareClass | undefined;
   /** Cluster Pattern supported. */
   clusterPattern?: ClusterPattern | undefined;
+  /** Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB. */
+  witnessLunId?: string | undefined;
+  /** Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode. */
+  useManagedIdentityForWitness?: boolean | undefined;
 }
 /** InfrastructureNetwork config to deploy AzureStackHCI Cluster. */
 export type DeploymentDataInfrastructureNetworkList = Array<InfrastructureNetwork>;
@@ -2687,6 +3233,24 @@ export interface ExtensionProfile {
   /** List of Arc extensions installed on edge device. */
   extensions?: ExtensionProfileExtensionsList | undefined;
 }
+/** Represents the IGVM support status for the device. */
+export type IgvmStatus = "Unknown" | "Enabled" | "Disabled";
+/** Provides component-level status information related to IGVM enablement on the device. */
+export interface IgvmStatusDetail {
+  /** A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation. */
+  code?: string | undefined;
+  /** A human-readable message providing context or explanation for the associated status code. */
+  message?: string | undefined;
+}
+/** Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error diagnostics. */
+export type ConfidentialVmProfileStatusDetailsList = Array<IgvmStatusDetail>;
+/** Represents the Confidential Virtual Machine (CVM) configuration status for an edge device. It includes the current IGVM support state and detailed component-level status information. */
+export interface ConfidentialVmProfile {
+  /** Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined. */
+  igvmStatus?: IgvmStatus | undefined;
+  /** Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error diagnostics. */
+  statusDetails?: ConfidentialVmProfileStatusDetailsList | undefined;
+}
 /** DNS Servers for NIC */
 export type HciNicDetailDnsServersList = Array<string>;
 /** Describes the RDMA capability of the network adapter. */
@@ -2900,6 +3464,8 @@ export interface HciReportedProperties {
   extensionProfile?: ExtensionProfile | undefined;
   /** Most recent edge device sync timestamp in UTC. */
   lastSyncTimestamp?: string | undefined;
+  /** CVM support details for edge device. */
+  confidentialVmProfile?: ConfidentialVmProfile | undefined;
   /** HCI device network information. */
   networkProfile?: HciNetworkProfile | undefined;
   /** HCI device OS specific information. */
@@ -3470,6 +4036,226 @@ export interface EdgeMachineDisksCreateOrUpdateResponse {
   systemData?: SystemData | undefined;
   /** The resource-specific properties for this resource. */
   properties?: EdgeMachineDiskProperties | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
+/** Type of GPU job to be performed. */
+export type CreatePartitionGpuJobPropertiesInputJobType = "CreatePartition";
+/** The error detail. */
+export type CreatePartitionGpuJobPropertiesInputError = LogCollectionPropertiesInput;
+/** Properties for creating GPU partitions for virtualization and workload isolation. */
+export interface CreatePartitionGpuJobPropertiesInput {
+  /** Type of GPU job to be performed. */
+  jobType: CreatePartitionGpuJobPropertiesInputJobType | (string & {});
+  /** Deployment mode for the GPU job. */
+  deploymentMode?: DeploymentMode | (string & {}) | undefined;
+  /** The error detail. */
+  error?: LogCollectionPropertiesInput | undefined;
+  /** Number of partitions to be created on the GPU. */
+  partitionCount: number;
+}
+export interface EdgeMachineGpuJobsCreateOrUpdateRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+  /** Name of EdgeMachineGpuJob */
+  jobsName: string;
+  /** The resource-specific properties for this resource. */
+  properties?: CreatePartitionGpuJobPropertiesInput | undefined;
+}
+/** Type of GPU job to be performed. */
+export type CreatePartitionGpuJobPropertiesJobType = "CreatePartition";
+/** The error details. */
+export type CreatePartitionGpuJobPropertiesErrorDetailsList = Array<ErrorDetail>;
+/** The error additional info. */
+export type CreatePartitionGpuJobPropertiesErrorAdditionalInfoList = Array<ErrorAdditionalInfo>;
+/** The error detail. */
+export interface CreatePartitionGpuJobPropertiesError {
+  /** The error code. */
+  code?: string | undefined;
+  /** The error message. */
+  message?: string | undefined;
+  /** The error target. */
+  target?: string | undefined;
+  /** The error details. */
+  details?: CreatePartitionGpuJobPropertiesErrorDetailsList | undefined;
+  /** The error additional info. */
+  additionalInfo?: CreatePartitionGpuJobPropertiesErrorAdditionalInfoList | undefined;
+}
+/** Properties for creating GPU partitions for virtualization and workload isolation. */
+export interface CreatePartitionGpuJobProperties {
+  /** The ID of the GPU on which the job is to be performed. */
+  gpuId?: string | undefined;
+  /** Type of GPU job to be performed. */
+  jobType: CreatePartitionGpuJobPropertiesJobType;
+  /** Deployment mode for the GPU job. */
+  deploymentMode?: DeploymentMode | undefined;
+  /** Job provisioning state */
+  provisioningState?: ProvisioningState | undefined;
+  /** Unique, immutable job id. */
+  jobId?: string | undefined;
+  /** The UTC date and time at which the job started. */
+  startTimeUtc?: string | undefined;
+  /** The UTC date and time at which the job completed. */
+  endTimeUtc?: string | undefined;
+  /** Status of GPU job. */
+  status?: JobStatus | undefined;
+  /** The error detail. */
+  error?: CreatePartitionGpuJobPropertiesError | undefined;
+  /** Reported properties specific to the GPU job. */
+  reportedProperties?: JobReportedProperties | undefined;
+  /** Number of partitions to be created on the GPU. */
+  partitionCount: number;
+}
+export interface EdgeMachineGpuJobsCreateOrUpdateResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CreatePartitionGpuJobProperties | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
+/** GPU resource properties */
+export type EdgeMachineGpuPropertiesInput = LogCollectionPropertiesInput;
+export interface EdgeMachineGpusCreateOrUpdateRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+  /** The resource-specific properties for this resource. */
+  properties?: LogCollectionPropertiesInput | undefined;
+}
+/** GPU modes supported. */
+export type GpuMode = "Unknown" | "GPUP" | "DDA";
+/** Represents the details of a workload. */
+export interface WorkloadDetails {
+  /** workload Id to which GPU is assigned. */
+  workloadId?: string | undefined;
+  /** This gives information about workload name (VM/AKS) specifically the VM Name or AKS Name. */
+  workloadName?: string | undefined;
+  /** This gives information about workload status, running or down. */
+  workloadStatus?: string | undefined;
+  /** This tells if workload is VM, AKS, etc. */
+  workloadType?: string | undefined;
+  /** This is the unique instance path for a workload using GPU-P. */
+  slotLocation?: string | undefined;
+}
+/** Represents the details of the GPU specifically in DDA mode. */
+export interface DdaDetails {
+  /** It is a resource pool on each server containing the clustered GPU resources. */
+  ddaPool?: string | undefined;
+  /** The workload to which this GPU is assigned. */
+  workloadDetail?: WorkloadDetails | undefined;
+}
+/** IA set of valid partition counts that's predefined to configure. */
+export type GpuPartitionDetailsValidPartitionCountList = Array<string>;
+/** Represents the GPU partition details */
+export interface PartitionDetails {
+  /** Unique identifier for the partition */
+  uniqueId?: string | undefined;
+  /** The partition number that is being used by the workload */
+  partitionId?: number | undefined;
+  /** The current vRAM that is used by the partition */
+  currentVram?: string | undefined;
+  /** The current encode that is used by the partition */
+  currentEncode?: string | undefined;
+  /** The current decode that is used by the partition */
+  currentDecode?: string | undefined;
+  /** The workload to which this partition is assigned. */
+  workloadDetail?: WorkloadDetails | undefined;
+}
+/** partition details to which GPU is assigned. */
+export type GpuPartitionDetailsPartitionsList = Array<PartitionDetails>;
+/** Represents the details of the GPU specifically in GPU-P mode. */
+export interface GpuPartitionDetails {
+  /** The name used by Hyper-V commandlets for GPU partitioning */
+  partitionableGpuName?: string | undefined;
+  /** Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. */
+  partitionSizeMb?: string | undefined;
+  /** This is the count of total partitions. */
+  totalPartitions?: number | undefined;
+  /** The number of available partitions. */
+  availablePartitions?: number | undefined;
+  /** This is the count of assigned partitions. */
+  assignedPartitions?: number | undefined;
+  /** It is the available processing power to encode video. */
+  availableEncode?: string | undefined;
+  /** It is the available processing power to decode video. */
+  availableDecode?: string | undefined;
+  /** It is a high-speed memory which drivers allow the GPU to borrow from system memory. */
+  availableVram?: string | undefined;
+  /** VRAM (Video Random-Access Memory) is the total RAM that is plugged into your GPU and acts as temporary storage for data related to graphics rendering. */
+  totalVram?: string | undefined;
+  /** IA set of valid partition counts that's predefined to configure. */
+  validPartitionCount?: GpuPartitionDetailsValidPartitionCountList | undefined;
+  /** partition details to which GPU is assigned. */
+  partitions?: GpuPartitionDetailsPartitionsList | undefined;
+}
+/** GPU resource properties */
+export interface EdgeMachineGpuProperties {
+  /** The provisioning state of the GPU. */
+  provisioningState?: ProvisioningState | undefined;
+  /** Represents the instance Id of the GPU. */
+  gpuId?: string | undefined;
+  /** The vendor of the GPU. */
+  manufacturer?: string | undefined;
+  /** The model of the GPU. */
+  model?: string | undefined;
+  /** The status of the GPU. */
+  status?: string | undefined;
+  /** The PCI location of the GPU. */
+  pciLocation?: string | undefined;
+  /** Indicates whether the GPU is assignable. */
+  assignable?: boolean | undefined;
+  /** Indicates whether the GPU is partitionable. */
+  partitionable?: boolean | undefined;
+  /** This is the host driver for the host on which GPU is assigned, only for DDA */
+  hostDriverVersion?: string | undefined;
+  /** This is the assignment status of the GPU. */
+  assignmentStatus?: string | undefined;
+  /** Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not attached to any VM. */
+  gpuMode?: GpuMode | undefined;
+  /** Details of the workload using DDA mode. */
+  ddaDetails?: DdaDetails | undefined;
+  /** Details of the GPU specifically in GPU-P mode. */
+  partitionDetails?: GpuPartitionDetails | undefined;
+  /** The type of the accelerator. */
+  acceleratorType?: string | undefined;
+  /** The memory model of the GPU. Possible values are 'Dedicated VRAM', 'Unified (Shared System Memory)', and 'Unified (SoC LPDDR)'. */
+  memoryModel?: string | undefined;
+  /** The total memory of the GPU in bytes. */
+  totalMemoryInBytes?: string | undefined;
+}
+export interface EdgeMachineGpusCreateOrUpdateResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: EdgeMachineGpuProperties | undefined;
   /** A link to the status monitor */
   azureAsyncOperation?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
@@ -4386,7 +5172,12 @@ export interface LifecycleStatus {
   recommendedSteps?: LifecycleStatusRecommendedStepsList | undefined;
 }
 /** Status of an operation. Maps to Steps.Status / SubSteps.Status. */
-export type LifecycleOperationStatus = "NotStarted" | "InProgress" | "Completed" | "Failed";
+export type LifecycleOperationStatus =
+  | "NotStarted"
+  | "InProgress"
+  | "Completed"
+  | "Skipped"
+  | "Failed";
 /** The error details. */
 export type LifecycleStageErrorDetailsList = Array<ErrorDetail>;
 /** The error additional info. */
@@ -4666,11 +5457,15 @@ export interface HardwareProfile {
   processorType?: string | undefined;
   /** CPU architecture of the machine, for example amd64 or arm64. */
   architecture?: Architecture | undefined;
+  /** Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties. */
+  logicalCoreCount?: number | undefined;
 }
 /** StorageProfile of edge machine. */
 export interface StorageProfile {
   /** Number of storage disks in the device with $CanPool as true. */
   poolableDisksCount?: number | undefined;
+  /** Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds. */
+  localAvailabilityZoneName?: string | undefined;
 }
 /** Represents a single workload (Hyper-V VM) inventory entry reported by the device management extension running on the edge machine. */
 export interface EdgeMachineWorkloadInventoryItem {
@@ -4727,6 +5522,8 @@ export interface EdgeMachineReportedProperties {
   sbeDeploymentPackageInfo?: SbeDeploymentPackageInfo | undefined;
   /** Extension details for edge machine. */
   extensionProfile?: ExtensionProfile | undefined;
+  /** CVM (Confidential VM) support details for the edge machine. */
+  confidentialVmProfile?: ConfidentialVmProfile | undefined;
   /** Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. */
   workloadInventory?: EdgeMachineReportedPropertiesWorkloadInventoryList | undefined;
   /** Last time the device management extension refreshed the local Hyper-V workload inventory. */
@@ -5258,6 +6055,28 @@ export interface GetArcSettingsResponse {
   /** ArcSetting properties. */
   properties?: ArcSettingProperties | undefined;
 }
+export interface GetCapacitySettingsRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the cluster. */
+  clusterName: string;
+  /** Name of the Capacity Settings singleton. Always `default` in v1. */
+  capacitySettingsName: string;
+}
+export interface GetCapacitySettingsResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CapacitySettingProperties | undefined;
+}
 export interface GetClusterRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -5495,6 +6314,52 @@ export interface GetEdgeMachineDiskPrivilegedJobResponse {
   systemData?: SystemData | undefined;
   /** The resource-specific properties for this resource. */
   properties?: DeleteVolumeJobProperties | undefined;
+}
+export interface GetEdgeMachineGpuJobRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+  /** Name of EdgeMachineGpuJob */
+  jobsName: string;
+}
+export interface GetEdgeMachineGpuJobResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CreatePartitionGpuJobProperties | undefined;
+}
+export interface GetEdgeMachineGpusRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+}
+export interface GetEdgeMachineGpusResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: EdgeMachineGpuProperties | undefined;
 }
 export interface GetEdgeMachineJobRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -7283,6 +8148,38 @@ export interface ArcSettingList {
   /** The link to the next page of items */
   nextLink?: string | undefined;
 }
+export interface ListCapacitySettingsByClustersRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the cluster. */
+  clusterName: string;
+  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+  nextLink?: string | undefined;
+}
+/** Capacity Settings singleton child resource of a cluster. Exposes placement-oriented capacity information for Azure Local clusters, including the applied capacity policy and the latest reported capacity snapshot collated by the service. The resource is hydrated by the service during cluster deployment with the conventional singleton name `default`. The v1 API supports GET (single), LIST, PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE. */
+export interface CapacitySetting {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CapacitySettingProperties | undefined;
+}
+/** The CapacitySetting items on this page */
+export type CapacitySettingListResultValueList = Array<CapacitySetting>;
+/** The response of a CapacitySetting list operation. */
+export interface CapacitySettingListResult {
+  /** The CapacitySetting items on this page */
+  value: CapacitySettingListResultValueList;
+  /** The link to the next page of items */
+  nextLink?: string | undefined;
+}
 export interface ListClusterByResourceGroupRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -7626,6 +8523,72 @@ export type EdgeMachineDiskListResultValueList = Array<EdgeMachineDisk>;
 export interface EdgeMachineDiskListResult {
   /** The EdgeMachineDisk items on this page */
   value: EdgeMachineDiskListResultValueList;
+  /** The link to the next page of items */
+  nextLink?: string | undefined;
+}
+export interface ListEdgeMachineGpuJobsRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The name of the EdgeMachineGpu */
+  gpuName: string;
+  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+  nextLink?: string | undefined;
+}
+/** Details of a GPU Job on an Edge Machine GPU. */
+export interface EdgeMachineGpuJob {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CreatePartitionGpuJobProperties | undefined;
+}
+/** The EdgeMachineGpuJob items on this page */
+export type EdgeMachineGpuJobListResultValueList = Array<EdgeMachineGpuJob>;
+/** The response of a EdgeMachineGpuJob list operation. */
+export interface EdgeMachineGpuJobListResult {
+  /** The EdgeMachineGpuJob items on this page */
+  value: EdgeMachineGpuJobListResultValueList;
+  /** The link to the next page of items */
+  nextLink?: string | undefined;
+}
+export interface ListEdgeMachineGpusRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** Name of Device */
+  edgeMachineName: string;
+  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+  nextLink?: string | undefined;
+}
+/** Details of a particular GPU in an EdgeMachine. */
+export interface EdgeMachineGpu {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: EdgeMachineGpuProperties | undefined;
+}
+/** The EdgeMachineGpu items on this page */
+export type GpuListValueList = Array<EdgeMachineGpu>;
+/** List of GPUs in Edge Machine. */
+export interface GpuList {
+  /** The EdgeMachineGpu items on this page */
+  value: GpuListValueList;
   /** The link to the next page of items */
   nextLink?: string | undefined;
 }
@@ -9264,6 +10227,35 @@ export interface UpdateArcSettingsResponse {
   /** ArcSetting properties. */
   properties?: ArcSettingProperties | undefined;
 }
+/** Patchable properties of the Capacity Settings resource for Day N edits. */
+export interface CapacitySettingPatchProperties {
+  /** Updated placement policy to apply to capacity calculations. */
+  appliedPolicy?: AppliedCapacityPolicy | undefined;
+}
+export interface UpdateCapacitySettingsRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the cluster. */
+  clusterName: string;
+  /** Name of the Capacity Settings singleton. Always `default` in v1. */
+  capacitySettingsName: string;
+  /** The patchable properties of the Capacity Settings resource. */
+  properties?: CapacitySettingPatchProperties | undefined;
+}
+export interface UpdateCapacitySettingsResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** The resource-specific properties for this resource. */
+  properties?: CapacitySettingProperties | undefined;
+}
 /** Resource tags. */
 export type UpdateClusterRequestTagsMap = { [key: string]: string | undefined };
 /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
@@ -10213,14 +11205,32 @@ export const ArcSettingsReconcile: API.OperationMethod<
   ArcSettingsReconcileError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3201, __c100, 1) as any as S.Schema<ArcSettingsReconcileRequest>,
-  output: __S(3202, __c100, 2) as any as S.Schema<ArcSettingsReconcileResponse>,
+  input: __S(3809, __c119, 1) as any as S.Schema<ArcSettingsReconcileRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<ArcSettingsReconcileResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ArcSettingsReconcile",
+}));
+
+export type CapacitySettingsCreateOrUpdateError = AzureOpError;
+/** Create or update the Capacity Settings singleton for a cluster. Only `appliedPolicy` fields are client-settable; reported capacity and provisioning state remain service-owned. */
+export const CapacitySettingsCreateOrUpdate: API.OperationMethod<
+  CapacitySettingsCreateOrUpdateRequest,
+  CapacitySettingsCreateOrUpdateResponse,
+  CapacitySettingsCreateOrUpdateError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4192, __c131, 0) as any as S.Schema<CapacitySettingsCreateOrUpdateRequest>,
+  output: __S(4193, __c131, 1) as any as S.Schema<CapacitySettingsCreateOrUpdateResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CapacitySettingsCreateOrUpdate",
 }));
 
 export type CheckUpdateSummariesOperationGroupHealthError = AzureOpError;
@@ -10231,8 +11241,8 @@ export const CheckUpdateSummariesOperationGroupHealth: API.OperationMethod<
   CheckUpdateSummariesOperationGroupHealthError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupHealthRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupHealthResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupHealthRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupHealthResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10249,10 +11259,10 @@ export const CheckUpdateSummariesOperationGroupUpdates: API.OperationMethod<
   CheckUpdateSummariesOperationGroupUpdatesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupUpdatesRequest>,
+  input: __S(5504, __c172, 0) as any as S.Schema<CheckUpdateSummariesOperationGroupUpdatesRequest>,
   output: __S(
-    3648,
-    __c114,
+    4704,
+    __c147,
     0,
   ) as any as S.Schema<CheckUpdateSummariesOperationGroupUpdatesResponse>,
   errors: [],
@@ -10271,8 +11281,8 @@ export const ClusterJobsCreateOrUpdate: API.OperationMethod<
   ClusterJobsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4996, __c156, 4) as any as S.Schema<ClusterJobsCreateOrUpdateRequest>,
-  output: __S(4997, __c156, 5) as any as S.Schema<ClusterJobsCreateOrUpdateResponse>,
+  input: __S(6279, __c196, 7) as any as S.Schema<ClusterJobsCreateOrUpdateRequest>,
+  output: __S(6280, __c196, 8) as any as S.Schema<ClusterJobsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10289,8 +11299,8 @@ export const ClustersConfigureRemoteSupport: API.OperationMethod<
   ClustersConfigureRemoteSupportError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5889, __c184, 1) as any as S.Schema<ClustersConfigureRemoteSupportRequest>,
-  output: __S(5920, __c185, 0) as any as S.Schema<ClustersConfigureRemoteSupportResponse>,
+  input: __S(7073, __c221, 1) as any as S.Schema<ClustersConfigureRemoteSupportRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<ClustersConfigureRemoteSupportResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10307,7 +11317,7 @@ export const CreateArcSettings: API.OperationMethod<
   CreateArcSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6689, __c209, 1) as any as S.Schema<CreateArcSettingsRequest>,
+  input: __S(7937, __c248, 1) as any as S.Schema<CreateArcSettingsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<CreateArcSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -10325,8 +11335,8 @@ export const CreateArcSettingsIdentity: API.OperationMethod<
   CreateArcSettingsIdentityError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<CreateArcSettingsIdentityRequest>,
-  output: __S(7490, __c234, 2) as any as S.Schema<ArcIdentityResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<CreateArcSettingsIdentityRequest>,
+  output: __S(8770, __c274, 2) as any as S.Schema<ArcIdentityResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10343,8 +11353,8 @@ export const CreateCluster: API.OperationMethod<
   CreateClusterError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8321, __c260, 1) as any as S.Schema<CreateClusterRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CreateClusterResponse>,
+  input: __S(193, __c6, 1) as any as S.Schema<CreateClusterRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateClusterResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10361,8 +11371,8 @@ export const CreateClusterIdentity: API.OperationMethod<
   CreateClusterIdentityError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateClusterIdentityRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<ClusterIdentityResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreateClusterIdentityRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<ClusterIdentityResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10379,8 +11389,8 @@ export const CreateExtension: API.OperationMethod<
   CreateExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(545, __c17, 1) as any as S.Schema<CreateExtensionRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<CreateExtensionResponse>,
+  input: __S(1089, __c34, 1) as any as S.Schema<CreateExtensionRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<CreateExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10397,8 +11407,8 @@ export const CreateGuestAgent: API.OperationMethod<
   CreateGuestAgentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1121, __c35, 1) as any as S.Schema<CreateGuestAgentRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<CreateGuestAgentResponse>,
+  input: __S(1633, __c51, 1) as any as S.Schema<CreateGuestAgentRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<CreateGuestAgentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10421,14 +11431,32 @@ export const DeleteArcSettings: API.OperationMethod<
   DeleteArcSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DeleteArcSettingsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<DeleteArcSettingsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<DeleteArcSettingsRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<DeleteArcSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteArcSettings",
+}));
+
+export type DeleteCapacitySettingsError = AzureOpError;
+/** Delete the Capacity Settings singleton for a cluster. */
+export const DeleteCapacitySettings: API.OperationMethod<
+  DeleteCapacitySettingsRequest,
+  DeleteCapacitySettingsResponse,
+  DeleteCapacitySettingsError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2528, __c79, 0) as any as S.Schema<DeleteCapacitySettingsRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteCapacitySettingsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCapacitySettings",
 }));
 
 export type DeleteClusterError = AzureOpError;
@@ -10439,8 +11467,8 @@ export const DeleteCluster: API.OperationMethod<
   DeleteClusterError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<DeleteClusterRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteClusterResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<DeleteClusterRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteClusterResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10457,8 +11485,8 @@ export const DeleteClusterJob: API.OperationMethod<
   DeleteClusterJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<DeleteClusterJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteClusterJobResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<DeleteClusterJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteClusterJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10475,8 +11503,8 @@ export const DeleteDeploymentSettings: API.OperationMethod<
   DeleteDeploymentSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<DeleteDeploymentSettingsRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteDeploymentSettingsResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<DeleteDeploymentSettingsRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteDeploymentSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10493,8 +11521,8 @@ export const DeleteEdgeDevice: API.OperationMethod<
   DeleteEdgeDeviceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<DeleteEdgeDeviceRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeDeviceResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<DeleteEdgeDeviceRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeDeviceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10517,8 +11545,8 @@ export const DeleteEdgeDeviceJob: API.OperationMethod<
   DeleteEdgeDeviceJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<DeleteEdgeDeviceJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeDeviceJobResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<DeleteEdgeDeviceJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeDeviceJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10541,8 +11569,8 @@ export const DeleteEdgeMachine: API.OperationMethod<
   DeleteEdgeMachineError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<DeleteEdgeMachineRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<DeleteEdgeMachineRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10559,8 +11587,8 @@ export const DeleteEdgeMachineDeploymentSettings: API.OperationMethod<
   DeleteEdgeMachineDeploymentSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<DeleteEdgeMachineDeploymentSettingsRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineDeploymentSettingsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<DeleteEdgeMachineDeploymentSettingsRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineDeploymentSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10577,8 +11605,8 @@ export const DeleteEdgeMachineDisk: API.OperationMethod<
   DeleteEdgeMachineDiskError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<DeleteEdgeMachineDiskRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineDiskResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<DeleteEdgeMachineDiskRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineDiskResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10595,8 +11623,8 @@ export const DeleteEdgeMachineDiskJob: API.OperationMethod<
   DeleteEdgeMachineDiskJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<DeleteEdgeMachineDiskJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineDiskJobResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<DeleteEdgeMachineDiskJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineDiskJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10613,14 +11641,50 @@ export const DeleteEdgeMachineDiskPrivilegedJob: API.OperationMethod<
   DeleteEdgeMachineDiskPrivilegedJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<DeleteEdgeMachineDiskPrivilegedJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineDiskPrivilegedJobResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<DeleteEdgeMachineDiskPrivilegedJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineDiskPrivilegedJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEdgeMachineDiskPrivilegedJob",
+}));
+
+export type DeleteEdgeMachineGpuJobError = AzureOpError;
+/** Delete a specific GPU Job on an Edge Machine GPU. */
+export const DeleteEdgeMachineGpuJob: API.OperationMethod<
+  DeleteEdgeMachineGpuJobRequest,
+  DeleteEdgeMachineGpuJobResponse,
+  DeleteEdgeMachineGpuJobError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteEdgeMachineGpuJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineGpuJobResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEdgeMachineGpuJob",
+}));
+
+export type DeleteEdgeMachineGpusError = AzureOpError;
+/** Delete a EdgeMachineGpu */
+export const DeleteEdgeMachineGpus: API.OperationMethod<
+  DeleteEdgeMachineGpusRequest,
+  DeleteEdgeMachineGpusResponse,
+  DeleteEdgeMachineGpusError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteEdgeMachineGpusRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineGpusResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEdgeMachineGpus",
 }));
 
 export type DeleteEdgeMachineJobError = AzureOpError;
@@ -10631,8 +11695,8 @@ export const DeleteEdgeMachineJob: API.OperationMethod<
   DeleteEdgeMachineJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DeleteEdgeMachineJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineJobResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteEdgeMachineJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10649,8 +11713,8 @@ export const DeleteEdgeMachineNetworkAdapterJob: API.OperationMethod<
   DeleteEdgeMachineNetworkAdapterJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<DeleteEdgeMachineNetworkAdapterJobRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineNetworkAdapterJobResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<DeleteEdgeMachineNetworkAdapterJobRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineNetworkAdapterJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10667,10 +11731,10 @@ export const DeleteEdgeMachineSecuritySettingsOperation: API.OperationMethod<
   DeleteEdgeMachineSecuritySettingsOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteEdgeMachineSecuritySettingsOperationRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteEdgeMachineSecuritySettingsOperationRequest>,
   output: __S(
-    3648,
-    __c114,
+    4704,
+    __c147,
     0,
   ) as any as S.Schema<DeleteEdgeMachineSecuritySettingsOperationResponse>,
   errors: [],
@@ -10689,8 +11753,8 @@ export const DeleteEdgeMachineVolume: API.OperationMethod<
   DeleteEdgeMachineVolumeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<DeleteEdgeMachineVolumeRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteEdgeMachineVolumeResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<DeleteEdgeMachineVolumeRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteEdgeMachineVolumeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10707,7 +11771,7 @@ export const DeleteExtension: API.OperationMethod<
   DeleteExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<DeleteExtensionRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteExtensionRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -10725,8 +11789,8 @@ export const DeleteGalleryImage: API.OperationMethod<
   DeleteGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<DeleteGalleryImageRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteGalleryImageResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<DeleteGalleryImageRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10743,8 +11807,8 @@ export const DeleteGuestAgent: API.OperationMethod<
   DeleteGuestAgentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DeleteGuestAgentRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteGuestAgentResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<DeleteGuestAgentRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteGuestAgentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10767,8 +11831,8 @@ export const DeleteLogicalNetwork: API.OperationMethod<
   DeleteLogicalNetworkError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<DeleteLogicalNetworkRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteLogicalNetworkResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<DeleteLogicalNetworkRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteLogicalNetworkResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10785,8 +11849,8 @@ export const DeleteMarketplaceGalleryImage: API.OperationMethod<
   DeleteMarketplaceGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<DeleteMarketplaceGalleryImageRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteMarketplaceGalleryImageResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<DeleteMarketplaceGalleryImageRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteMarketplaceGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10803,8 +11867,8 @@ export const DeleteNetworkInterface: API.OperationMethod<
   DeleteNetworkInterfaceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<DeleteNetworkInterfaceRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteNetworkInterfaceResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<DeleteNetworkInterfaceRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteNetworkInterfaceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10821,8 +11885,8 @@ export const DeleteSecuritySettings: API.OperationMethod<
   DeleteSecuritySettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<DeleteSecuritySettingsRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<DeleteSecuritySettingsResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<DeleteSecuritySettingsRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<DeleteSecuritySettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10839,8 +11903,8 @@ export const DeleteStorageContainer: API.OperationMethod<
   DeleteStorageContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<DeleteStorageContainerRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteStorageContainerResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<DeleteStorageContainerRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteStorageContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10857,8 +11921,8 @@ export const DeleteUpdate: API.OperationMethod<
   DeleteUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<DeleteUpdateRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<DeleteUpdateResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<DeleteUpdateRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<DeleteUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10875,8 +11939,8 @@ export const DeleteUpdateRun: API.OperationMethod<
   DeleteUpdateRunError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<DeleteUpdateRunRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<DeleteUpdateRunResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<DeleteUpdateRunRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<DeleteUpdateRunResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10893,8 +11957,8 @@ export const DeleteUpdateSummary: API.OperationMethod<
   DeleteUpdateSummaryError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<DeleteUpdateSummaryRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<DeleteUpdateSummaryResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteUpdateSummaryRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<DeleteUpdateSummaryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10911,8 +11975,8 @@ export const DeleteVirtualHardDisk: API.OperationMethod<
   DeleteVirtualHardDiskError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DeleteVirtualHardDiskRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteVirtualHardDiskResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<DeleteVirtualHardDiskRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteVirtualHardDiskResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10929,8 +11993,8 @@ export const DeleteVirtualMachineInstance: API.OperationMethod<
   DeleteVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DeleteVirtualMachineInstanceRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<DeleteVirtualMachineInstanceResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<DeleteVirtualMachineInstanceRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<DeleteVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10953,8 +12017,8 @@ export const DeploymentSettingsCreateOrUpdate: API.OperationMethod<
   DeploymentSettingsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4070, __c127, 6) as any as S.Schema<DeploymentSettingsCreateOrUpdateRequest>,
-  output: __S(4071, __c127, 7) as any as S.Schema<DeploymentSettingsCreateOrUpdateResponse>,
+  input: __S(4902, __c153, 6) as any as S.Schema<DeploymentSettingsCreateOrUpdateRequest>,
+  output: __S(4903, __c153, 7) as any as S.Schema<DeploymentSettingsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10971,8 +12035,8 @@ export const EdgeDeviceJobsCreateOrUpdate: API.OperationMethod<
   EdgeDeviceJobsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4228, __c132, 4) as any as S.Schema<EdgeDeviceJobsCreateOrUpdateRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<EdgeDeviceJobsCreateOrUpdateResponse>,
+  input: __S(5060, __c158, 4) as any as S.Schema<EdgeDeviceJobsCreateOrUpdateRequest>,
+  output: __S(5120, __c160, 0) as any as S.Schema<EdgeDeviceJobsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -10995,8 +12059,8 @@ export const EdgeDevicesCreateOrUpdate: API.OperationMethod<
   EdgeDevicesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4354, __c136, 2) as any as S.Schema<EdgeDevicesCreateOrUpdateRequest>,
-  output: __S(4416, __c138, 0) as any as S.Schema<EdgeDevicesCreateOrUpdateResponse>,
+  input: __S(5186, __c162, 2) as any as S.Schema<EdgeDevicesCreateOrUpdateRequest>,
+  output: __S(5248, __c164, 0) as any as S.Schema<EdgeDevicesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11020,13 +12084,13 @@ export const EdgeMachineDeploymentSettingsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4481,
-    __c140,
+    5313,
+    __c166,
     1,
   ) as any as S.Schema<EdgeMachineDeploymentSettingsCreateOrUpdateRequest>,
   output: __S(
-    4482,
-    __c140,
+    5314,
+    __c166,
     2,
   ) as any as S.Schema<EdgeMachineDeploymentSettingsCreateOrUpdateResponse>,
   errors: [],
@@ -11045,8 +12109,8 @@ export const EdgeMachineDiskJobsCreateOrUpdate: API.OperationMethod<
   EdgeMachineDiskJobsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4546, __c142, 2) as any as S.Schema<EdgeMachineDiskJobsCreateOrUpdateRequest>,
-  output: __S(4547, __c142, 3) as any as S.Schema<EdgeMachineDiskJobsCreateOrUpdateResponse>,
+  input: __S(5378, __c168, 2) as any as S.Schema<EdgeMachineDiskJobsCreateOrUpdateRequest>,
+  output: __S(5379, __c168, 3) as any as S.Schema<EdgeMachineDiskJobsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11064,13 +12128,13 @@ export const EdgeMachineDiskPrivilegedJobsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4673,
-    __c146,
+    5537,
+    __c173,
     1,
   ) as any as S.Schema<EdgeMachineDiskPrivilegedJobsCreateOrUpdateRequest>,
   output: __S(
-    4674,
-    __c146,
+    5538,
+    __c173,
     2,
   ) as any as S.Schema<EdgeMachineDiskPrivilegedJobsCreateOrUpdateResponse>,
   errors: [],
@@ -11089,14 +12153,50 @@ export const EdgeMachineDisksCreateOrUpdate: API.OperationMethod<
   EdgeMachineDisksCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4737, __c148, 1) as any as S.Schema<EdgeMachineDisksCreateOrUpdateRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<EdgeMachineDisksCreateOrUpdateResponse>,
+  input: __S(5601, __c175, 1) as any as S.Schema<EdgeMachineDisksCreateOrUpdateRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<EdgeMachineDisksCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EdgeMachineDisksCreateOrUpdate",
+}));
+
+export type EdgeMachineGpuJobsCreateOrUpdateError = AzureOpError;
+/** Create or update a GPU Job on an Edge Machine GPU. */
+export const EdgeMachineGpuJobsCreateOrUpdate: API.OperationMethod<
+  EdgeMachineGpuJobsCreateOrUpdateRequest,
+  EdgeMachineGpuJobsCreateOrUpdateResponse,
+  EdgeMachineGpuJobsCreateOrUpdateError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5665, __c177, 1) as any as S.Schema<EdgeMachineGpuJobsCreateOrUpdateRequest>,
+  output: __S(5666, __c177, 2) as any as S.Schema<EdgeMachineGpuJobsCreateOrUpdateResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EdgeMachineGpuJobsCreateOrUpdate",
+}));
+
+export type EdgeMachineGpusCreateOrUpdateError = AzureOpError;
+/** Create or update a GPU on an Edge Machine. */
+export const EdgeMachineGpusCreateOrUpdate: API.OperationMethod<
+  EdgeMachineGpusCreateOrUpdateRequest,
+  EdgeMachineGpusCreateOrUpdateResponse,
+  EdgeMachineGpusCreateOrUpdateError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5728, __c179, 0) as any as S.Schema<EdgeMachineGpusCreateOrUpdateRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<EdgeMachineGpusCreateOrUpdateResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EdgeMachineGpusCreateOrUpdate",
 }));
 
 export type EdgeMachineJobsCreateOrUpdateError = AzureOpError;
@@ -11107,8 +12207,8 @@ export const EdgeMachineJobsCreateOrUpdate: API.OperationMethod<
   EdgeMachineJobsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4805, __c150, 5) as any as S.Schema<EdgeMachineJobsCreateOrUpdateRequest>,
-  output: __S(4806, __c150, 6) as any as S.Schema<EdgeMachineJobsCreateOrUpdateResponse>,
+  input: __S(5797, __c181, 5) as any as S.Schema<EdgeMachineJobsCreateOrUpdateRequest>,
+  output: __S(5798, __c181, 6) as any as S.Schema<EdgeMachineJobsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11126,13 +12226,13 @@ export const EdgeMachineNetworkAdapterJobsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4899,
-    __c153,
+    5891,
+    __c184,
     3,
   ) as any as S.Schema<EdgeMachineNetworkAdapterJobsCreateOrUpdateRequest>,
   output: __S(
-    4900,
-    __c153,
+    5892,
+    __c184,
     4,
   ) as any as S.Schema<EdgeMachineNetworkAdapterJobsCreateOrUpdateResponse>,
   errors: [],
@@ -11151,8 +12251,8 @@ export const EdgeMachinesCreateOrUpdate: API.OperationMethod<
   EdgeMachinesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5185, __c162, 1) as any as S.Schema<EdgeMachinesCreateOrUpdateRequest>,
-  output: __S(5186, __c162, 2) as any as S.Schema<EdgeMachinesCreateOrUpdateResponse>,
+  input: __S(5985, __c187, 1) as any as S.Schema<EdgeMachinesCreateOrUpdateRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<EdgeMachinesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11170,13 +12270,13 @@ export const EdgeMachineSecuritySettingsOperationsCreateOrUpdate: API.OperationM
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5312,
-    __c166,
+    6112,
+    __c191,
     0,
   ) as any as S.Schema<EdgeMachineSecuritySettingsOperationsCreateOrUpdateRequest>,
   output: __S(
-    5313,
-    __c166,
+    6113,
+    __c191,
     1,
   ) as any as S.Schema<EdgeMachineSecuritySettingsOperationsCreateOrUpdateResponse>,
   errors: [],
@@ -11195,8 +12295,8 @@ export const EdgeMachineVolumesCreateOrUpdate: API.OperationMethod<
   EdgeMachineVolumesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5377, __c168, 1) as any as S.Schema<EdgeMachineVolumesCreateOrUpdateRequest>,
-  output: __S(5378, __c168, 2) as any as S.Schema<EdgeMachineVolumesCreateOrUpdateResponse>,
+  input: __S(6177, __c193, 1) as any as S.Schema<EdgeMachineVolumesCreateOrUpdateRequest>,
+  output: __S(6178, __c193, 2) as any as S.Schema<EdgeMachineVolumesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11213,8 +12313,8 @@ export const ExtendClusterSoftwareAssuranceBenefit: API.OperationMethod<
   ExtendClusterSoftwareAssuranceBenefitError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ExtendClusterSoftwareAssuranceBenefitRequest>,
-  output: __S(5920, __c185, 0) as any as S.Schema<ExtendClusterSoftwareAssuranceBenefitResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<ExtendClusterSoftwareAssuranceBenefitRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<ExtendClusterSoftwareAssuranceBenefitResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11231,8 +12331,8 @@ export const ExtensionsUpgrade: API.OperationMethod<
   ExtensionsUpgradeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ExtensionsUpgradeRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<ExtensionsUpgradeResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<ExtensionsUpgradeRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<ExtensionsUpgradeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11249,8 +12349,8 @@ export const GalleryImagesCreateOrUpdate: API.OperationMethod<
   GalleryImagesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5505, __c172, 1) as any as S.Schema<GalleryImagesCreateOrUpdateRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<GalleryImagesCreateOrUpdateResponse>,
+  input: __S(6497, __c203, 1) as any as S.Schema<GalleryImagesCreateOrUpdateRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<GalleryImagesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11267,8 +12367,8 @@ export const GenerateArcSettingsPassword: API.OperationMethod<
   GenerateArcSettingsPasswordError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GenerateArcSettingsPasswordRequest>,
-  output: __S(5729, __c179, 1) as any as S.Schema<PasswordCredential>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GenerateArcSettingsPasswordRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<PasswordCredential>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11285,7 +12385,7 @@ export const GetArcSettings: API.OperationMethod<
   GetArcSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetArcSettingsRequest>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetArcSettingsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<GetArcSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -11293,6 +12393,24 @@ export const GetArcSettings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetArcSettings",
+}));
+
+export type GetCapacitySettingsError = AzureOpError;
+/** Get the Capacity Settings singleton for a cluster. */
+export const GetCapacitySettings: API.OperationMethod<
+  GetCapacitySettingsRequest,
+  GetCapacitySettingsResponse,
+  GetCapacitySettingsError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6784, __c212, 0) as any as S.Schema<GetCapacitySettingsRequest>,
+  output: __S(6816, __c213, 0) as any as S.Schema<GetCapacitySettingsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCapacitySettings",
 }));
 
 export type GetClusterError = AzureOpError;
@@ -11303,8 +12421,8 @@ export const GetCluster: API.OperationMethod<
   GetClusterError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetClusterRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<GetClusterResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetClusterRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetClusterResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11321,8 +12439,8 @@ export const GetClusterJob: API.OperationMethod<
   GetClusterJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetClusterJobRequest>,
-  output: __S(5856, __c183, 0) as any as S.Schema<GetClusterJobResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetClusterJobRequest>,
+  output: __S(6912, __c216, 0) as any as S.Schema<GetClusterJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11339,8 +12457,8 @@ export const GetDeploymentSettings: API.OperationMethod<
   GetDeploymentSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetDeploymentSettingsRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<GetDeploymentSettingsResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetDeploymentSettingsRequest>,
+  output: __S(6976, __c218, 0) as any as S.Schema<GetDeploymentSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11357,8 +12475,8 @@ export const GetEdgeDevice: API.OperationMethod<
   GetEdgeDeviceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetEdgeDeviceRequest>,
-  output: __S(4416, __c138, 0) as any as S.Schema<GetEdgeDeviceResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetEdgeDeviceRequest>,
+  output: __S(5248, __c164, 0) as any as S.Schema<GetEdgeDeviceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11381,8 +12499,8 @@ export const GetEdgeDeviceJob: API.OperationMethod<
   GetEdgeDeviceJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetEdgeDeviceJobRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<GetEdgeDeviceJobResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<GetEdgeDeviceJobRequest>,
+  output: __S(5120, __c160, 0) as any as S.Schema<GetEdgeDeviceJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11405,8 +12523,8 @@ export const GetEdgeMachine: API.OperationMethod<
   GetEdgeMachineError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetEdgeMachineRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<GetEdgeMachineResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetEdgeMachineRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<GetEdgeMachineResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11423,8 +12541,8 @@ export const GetEdgeMachineDeploymentSettings: API.OperationMethod<
   GetEdgeMachineDeploymentSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetEdgeMachineDeploymentSettingsRequest>,
-  output: __S(6304, __c197, 0) as any as S.Schema<GetEdgeMachineDeploymentSettingsResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<GetEdgeMachineDeploymentSettingsRequest>,
+  output: __S(7360, __c230, 0) as any as S.Schema<GetEdgeMachineDeploymentSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11441,8 +12559,8 @@ export const GetEdgeMachineDisk: API.OperationMethod<
   GetEdgeMachineDiskError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetEdgeMachineDiskRequest>,
-  output: __S(6368, __c199, 0) as any as S.Schema<GetEdgeMachineDiskResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<GetEdgeMachineDiskRequest>,
+  output: __S(7424, __c232, 0) as any as S.Schema<GetEdgeMachineDiskResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11459,8 +12577,8 @@ export const GetEdgeMachineDiskJob: API.OperationMethod<
   GetEdgeMachineDiskJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetEdgeMachineDiskJobRequest>,
-  output: __S(6432, __c201, 0) as any as S.Schema<GetEdgeMachineDiskJobResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetEdgeMachineDiskJobRequest>,
+  output: __S(7488, __c234, 0) as any as S.Schema<GetEdgeMachineDiskJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11477,14 +12595,50 @@ export const GetEdgeMachineDiskPrivilegedJob: API.OperationMethod<
   GetEdgeMachineDiskPrivilegedJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetEdgeMachineDiskPrivilegedJobRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<GetEdgeMachineDiskPrivilegedJobResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetEdgeMachineDiskPrivilegedJobRequest>,
+  output: __S(7552, __c236, 0) as any as S.Schema<GetEdgeMachineDiskPrivilegedJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEdgeMachineDiskPrivilegedJob",
+}));
+
+export type GetEdgeMachineGpuJobError = AzureOpError;
+/** Get a specific GPU Job on an Edge Machine GPU. */
+export const GetEdgeMachineGpuJob: API.OperationMethod<
+  GetEdgeMachineGpuJobRequest,
+  GetEdgeMachineGpuJobResponse,
+  GetEdgeMachineGpuJobError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7584, __c237, 0) as any as S.Schema<GetEdgeMachineGpuJobRequest>,
+  output: __S(7616, __c238, 0) as any as S.Schema<GetEdgeMachineGpuJobResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEdgeMachineGpuJob",
+}));
+
+export type GetEdgeMachineGpusError = AzureOpError;
+/** Get a specific GPU on an Edge Machine. */
+export const GetEdgeMachineGpus: API.OperationMethod<
+  GetEdgeMachineGpusRequest,
+  GetEdgeMachineGpusResponse,
+  GetEdgeMachineGpusError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7648, __c239, 0) as any as S.Schema<GetEdgeMachineGpusRequest>,
+  output: __S(7680, __c240, 0) as any as S.Schema<GetEdgeMachineGpusResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEdgeMachineGpus",
 }));
 
 export type GetEdgeMachineJobError = AzureOpError;
@@ -11495,8 +12649,8 @@ export const GetEdgeMachineJob: API.OperationMethod<
   GetEdgeMachineJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetEdgeMachineJobRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<GetEdgeMachineJobResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<GetEdgeMachineJobRequest>,
+  output: __S(7744, __c242, 0) as any as S.Schema<GetEdgeMachineJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11513,8 +12667,8 @@ export const GetEdgeMachineNetworkAdapter: API.OperationMethod<
   GetEdgeMachineNetworkAdapterError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterRequest>,
-  output: __S(6627, __c207, 3) as any as S.Schema<GetEdgeMachineNetworkAdapterResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterRequest>,
+  output: __S(7811, __c244, 3) as any as S.Schema<GetEdgeMachineNetworkAdapterResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11531,8 +12685,8 @@ export const GetEdgeMachineNetworkAdapterJob: API.OperationMethod<
   GetEdgeMachineNetworkAdapterJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterJobRequest>,
-  output: __S(6752, __c211, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterJobResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterJobRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<GetEdgeMachineNetworkAdapterJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11549,8 +12703,8 @@ export const GetEdgeMachineSecuritySettingsOperation: API.OperationMethod<
   GetEdgeMachineSecuritySettingsOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetEdgeMachineSecuritySettingsOperationRequest>,
-  output: __S(6816, __c213, 0) as any as S.Schema<GetEdgeMachineSecuritySettingsOperationResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetEdgeMachineSecuritySettingsOperationRequest>,
+  output: __S(8000, __c250, 0) as any as S.Schema<GetEdgeMachineSecuritySettingsOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11567,8 +12721,8 @@ export const GetEdgeMachineVolume: API.OperationMethod<
   GetEdgeMachineVolumeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetEdgeMachineVolumeRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<GetEdgeMachineVolumeResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetEdgeMachineVolumeRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<GetEdgeMachineVolumeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11585,8 +12739,8 @@ export const GetExtension: API.OperationMethod<
   GetExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetExtensionRequest>,
-  output: __S(6944, __c217, 0) as any as S.Schema<GetExtensionResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetExtensionRequest>,
+  output: __S(8128, __c254, 0) as any as S.Schema<GetExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11603,8 +12757,8 @@ export const GetGalleryImage: API.OperationMethod<
   GetGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetGalleryImageRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<GetGalleryImageResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetGalleryImageRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<GetGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11621,8 +12775,8 @@ export const GetGuestAgent: API.OperationMethod<
   GetGuestAgentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetGuestAgentRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<GetGuestAgentResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<GetGuestAgentRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<GetGuestAgentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11645,8 +12799,8 @@ export const GetHybridIdentityMetadata: API.OperationMethod<
   GetHybridIdentityMetadataError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<GetHybridIdentityMetadataRequest>,
-  output: __S(7073, __c221, 1) as any as S.Schema<GetHybridIdentityMetadataResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetHybridIdentityMetadataRequest>,
+  output: __S(8257, __c258, 1) as any as S.Schema<GetHybridIdentityMetadataResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11668,8 +12822,8 @@ export const GetLogicalNetwork: API.OperationMethod<
   GetLogicalNetworkError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<GetLogicalNetworkRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<GetLogicalNetworkResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetLogicalNetworkRequest>,
+  output: __S(8352, __c261, 0) as any as S.Schema<GetLogicalNetworkResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11686,8 +12840,8 @@ export const GetMarketplaceGalleryImage: API.OperationMethod<
   GetMarketplaceGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetMarketplaceGalleryImageRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<GetMarketplaceGalleryImageResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<GetMarketplaceGalleryImageRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<GetMarketplaceGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11704,8 +12858,8 @@ export const GetNetworkInterface: API.OperationMethod<
   GetNetworkInterfaceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<GetNetworkInterfaceRequest>,
-  output: __S(7392, __c231, 0) as any as S.Schema<GetNetworkInterfaceResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<GetNetworkInterfaceRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<GetNetworkInterfaceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11722,8 +12876,8 @@ export const GetOffer: API.OperationMethod<
   GetOfferError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetOfferRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<GetOfferResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetOfferRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<GetOfferResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11740,8 +12894,8 @@ export const GetOsImage: API.OperationMethod<
   GetOsImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<GetOsImageRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<GetOsImageResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<GetOsImageRequest>,
+  output: __S(8833, __c276, 1) as any as S.Schema<GetOsImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11758,8 +12912,8 @@ export const GetSecuritySettings: API.OperationMethod<
   GetSecuritySettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetSecuritySettingsRequest>,
-  output: __S(7712, __c241, 0) as any as S.Schema<GetSecuritySettingsResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<GetSecuritySettingsRequest>,
+  output: __S(8896, __c278, 0) as any as S.Schema<GetSecuritySettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11776,8 +12930,8 @@ export const GetSkus: API.OperationMethod<
   GetSkusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<GetSkusRequest>,
-  output: __S(7809, __c244, 1) as any as S.Schema<GetSkusResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<GetSkusRequest>,
+  output: __S(8993, __c281, 1) as any as S.Schema<GetSkusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11794,8 +12948,8 @@ export const GetStorageContainer: API.OperationMethod<
   GetStorageContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<GetStorageContainerRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<GetStorageContainerResponse>,
+  input: __S(9024, __c282, 0) as any as S.Schema<GetStorageContainerRequest>,
+  output: __S(9056, __c283, 0) as any as S.Schema<GetStorageContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11812,8 +12966,8 @@ export const GetUpdate: API.OperationMethod<
   GetUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<GetUpdateRequest>,
-  output: __S(7972, __c249, 4) as any as S.Schema<GetUpdateResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<GetUpdateRequest>,
+  output: __S(9156, __c286, 4) as any as S.Schema<GetUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11830,8 +12984,8 @@ export const GetUpdateRun: API.OperationMethod<
   GetUpdateRunError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetUpdateRunRequest>,
-  output: __S(8067, __c252, 3) as any as S.Schema<GetUpdateRunResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<GetUpdateRunRequest>,
+  output: __S(9251, __c289, 3) as any as S.Schema<GetUpdateRunResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11848,8 +13002,8 @@ export const GetUpdateSummary: API.OperationMethod<
   GetUpdateSummaryError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetUpdateSummaryRequest>,
-  output: __S(8129, __c254, 1) as any as S.Schema<GetUpdateSummaryResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<GetUpdateSummaryRequest>,
+  output: __S(9313, __c291, 1) as any as S.Schema<GetUpdateSummaryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11866,8 +13020,8 @@ export const GetValidatedSolutionRecipe: API.OperationMethod<
   GetValidatedSolutionRecipeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetValidatedSolutionRecipeRequest>,
-  output: __S(8203, __c256, 11) as any as S.Schema<GetValidatedSolutionRecipeResponse>,
+  input: __S(9344, __c292, 0) as any as S.Schema<GetValidatedSolutionRecipeRequest>,
+  output: __S(9387, __c293, 11) as any as S.Schema<GetValidatedSolutionRecipeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11884,8 +13038,8 @@ export const GetVirtualHardDisk: API.OperationMethod<
   GetVirtualHardDiskError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<GetVirtualHardDiskRequest>,
-  output: __S(8288, __c259, 0) as any as S.Schema<GetVirtualHardDiskResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<GetVirtualHardDiskRequest>,
+  output: __S(9472, __c296, 0) as any as S.Schema<GetVirtualHardDiskResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11902,8 +13056,8 @@ export const GetVirtualMachineInstance: API.OperationMethod<
   GetVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<GetVirtualMachineInstanceRequest>,
-  output: __S(8544, __c267, 0) as any as S.Schema<GetVirtualMachineInstanceResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<GetVirtualMachineInstanceRequest>,
+  output: __S(9568, __c299, 0) as any as S.Schema<GetVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11927,14 +13081,39 @@ export const ListArcSettingsByCluster: API.PaginatedOperationMethod<
   AzureOpContext,
   ArcSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<ListArcSettingsByClusterRequest>,
-  output: __S(8578, __c268, 2) as any as S.Schema<ArcSettingList>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListArcSettingsByClusterRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<ArcSettingList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListArcSettingsByCluster",
+  pagination: {
+    mode: "cursor",
+    inputToken: "nextLink",
+    outputToken: "nextLink",
+    items: "value",
+  } as const,
+})) as any;
+
+export type ListCapacitySettingsByClustersError = AzureOpError;
+/** List the Capacity Settings singletons under a cluster. The collection contains the single `default` resource. */
+export const ListCapacitySettingsByClusters: API.PaginatedOperationMethod<
+  ListCapacitySettingsByClustersRequest,
+  CapacitySettingListResult,
+  ListCapacitySettingsByClustersError,
+  AzureOpContext,
+  CapacitySetting
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<ListCapacitySettingsByClustersRequest>,
+  output: __S(386, __c12, 2) as any as S.Schema<CapacitySettingListResult>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCapacitySettingsByClusters",
   pagination: {
     mode: "cursor",
     inputToken: "nextLink",
@@ -11952,8 +13131,8 @@ export const ListClusterByResourceGroup: API.PaginatedOperationMethod<
   AzureOpContext,
   Cluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<ListClusterByResourceGroupRequest>,
-  output: __S(8641, __c270, 1) as any as S.Schema<ClusterList>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListClusterByResourceGroupRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ClusterList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11977,8 +13156,8 @@ export const ListClusterBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   Cluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<ListClusterBySubscriptionRequest>,
-  output: __S(8641, __c270, 1) as any as S.Schema<ClusterList>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListClusterBySubscriptionRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ClusterList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12002,8 +13181,8 @@ export const ListClusterJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   ClusterJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<ListClusterJobsRequest>,
-  output: __S(8706, __c272, 2) as any as S.Schema<ClusterJobListResult>,
+  input: __S(512, __c16, 0) as any as S.Schema<ListClusterJobsRequest>,
+  output: __S(514, __c16, 2) as any as S.Schema<ClusterJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12027,8 +13206,8 @@ export const ListDeploymentSettingsByClusters: API.PaginatedOperationMethod<
   AzureOpContext,
   DeploymentSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<ListDeploymentSettingsByClustersRequest>,
-  output: __S(8738, __c273, 2) as any as S.Schema<DeploymentSettingListResult>,
+  input: __S(544, __c17, 0) as any as S.Schema<ListDeploymentSettingsByClustersRequest>,
+  output: __S(546, __c17, 2) as any as S.Schema<DeploymentSettingListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12052,8 +13231,8 @@ export const ListEdgeDeviceJobByEdgeDevice: API.PaginatedOperationMethod<
   AzureOpContext,
   HciEdgeDeviceJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<ListEdgeDeviceJobByEdgeDeviceRequest>,
-  output: __S(8770, __c274, 2) as any as S.Schema<EdgeDeviceJobListResult>,
+  input: __S(576, __c18, 0) as any as S.Schema<ListEdgeDeviceJobByEdgeDeviceRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<EdgeDeviceJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12083,8 +13262,8 @@ export const ListEdgeDevices: API.PaginatedOperationMethod<
   AzureOpContext,
   HciEdgeDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<ListEdgeDevicesRequest>,
-  output: __S(8802, __c275, 2) as any as S.Schema<EdgeDeviceListResult>,
+  input: __S(608, __c19, 0) as any as S.Schema<ListEdgeDevicesRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<EdgeDeviceListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12111,8 +13290,8 @@ export const ListEdgeMachineByResourceGroup: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachine
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<ListEdgeMachineByResourceGroupRequest>,
-  output: __S(8865, __c277, 1) as any as S.Schema<EdgeMachineListResult>,
+  input: __S(640, __c20, 0) as any as S.Schema<ListEdgeMachineByResourceGroupRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<EdgeMachineListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12136,8 +13315,8 @@ export const ListEdgeMachineBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachine
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<ListEdgeMachineBySubscriptionRequest>,
-  output: __S(8865, __c277, 1) as any as S.Schema<EdgeMachineListResult>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListEdgeMachineBySubscriptionRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<EdgeMachineListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12162,11 +13341,11 @@ export const ListEdgeMachineDeploymentSettingsByEdgeMachine: API.PaginatedOperat
   EdgeMachineDeploymentSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    224,
-    __c7,
+    768,
+    __c24,
     0,
   ) as any as S.Schema<ListEdgeMachineDeploymentSettingsByEdgeMachineRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<EdgeMachineDeploymentSettingListResult>,
+  output: __S(770, __c24, 2) as any as S.Schema<EdgeMachineDeploymentSettingListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12190,8 +13369,8 @@ export const ListEdgeMachineDiskJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineDiskJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListEdgeMachineDiskJobsRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<EdgeMachineDiskJobListResult>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListEdgeMachineDiskJobsRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<EdgeMachineDiskJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12215,8 +13394,8 @@ export const ListEdgeMachineDiskPrivilegedJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineDiskPrivilegedJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListEdgeMachineDiskPrivilegedJobsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<EdgeMachineDiskPrivilegedJobListResult>,
+  input: __S(832, __c26, 0) as any as S.Schema<ListEdgeMachineDiskPrivilegedJobsRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<EdgeMachineDiskPrivilegedJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12240,14 +13419,64 @@ export const ListEdgeMachineDisks: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineDisk
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListEdgeMachineDisksRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<EdgeMachineDiskListResult>,
+  input: __S(864, __c27, 0) as any as S.Schema<ListEdgeMachineDisksRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<EdgeMachineDiskListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEdgeMachineDisks",
+  pagination: {
+    mode: "cursor",
+    inputToken: "nextLink",
+    outputToken: "nextLink",
+    items: "value",
+  } as const,
+})) as any;
+
+export type ListEdgeMachineGpuJobsError = AzureOpError;
+/** List EdgeMachineGpuJob resources by EdgeMachineGpu. */
+export const ListEdgeMachineGpuJobs: API.PaginatedOperationMethod<
+  ListEdgeMachineGpuJobsRequest,
+  EdgeMachineGpuJobListResult,
+  ListEdgeMachineGpuJobsError,
+  AzureOpContext,
+  EdgeMachineGpuJob
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<ListEdgeMachineGpuJobsRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<EdgeMachineGpuJobListResult>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEdgeMachineGpuJobs",
+  pagination: {
+    mode: "cursor",
+    inputToken: "nextLink",
+    outputToken: "nextLink",
+    items: "value",
+  } as const,
+})) as any;
+
+export type ListEdgeMachineGpusError = AzureOpError;
+/** List all GPUs on an Edge Machine. */
+export const ListEdgeMachineGpus: API.PaginatedOperationMethod<
+  ListEdgeMachineGpusRequest,
+  GpuList,
+  ListEdgeMachineGpusError,
+  AzureOpContext,
+  EdgeMachineGpu
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(928, __c29, 0) as any as S.Schema<ListEdgeMachineGpusRequest>,
+  output: __S(930, __c29, 2) as any as S.Schema<GpuList>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEdgeMachineGpus",
   pagination: {
     mode: "cursor",
     inputToken: "nextLink",
@@ -12265,8 +13494,8 @@ export const ListEdgeMachineJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListEdgeMachineJobsRequest>,
-  output: __S(354, __c11, 2) as any as S.Schema<EdgeMachineJobListResult>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListEdgeMachineJobsRequest>,
+  output: __S(962, __c30, 2) as any as S.Schema<EdgeMachineJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12290,8 +13519,8 @@ export const ListEdgeMachineNetworkAdapterJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineNetworkAdapterJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ListEdgeMachineNetworkAdapterJobsRequest>,
-  output: __S(386, __c12, 2) as any as S.Schema<EdgeMachineNetworkAdapterJobListResult>,
+  input: __S(992, __c31, 0) as any as S.Schema<ListEdgeMachineNetworkAdapterJobsRequest>,
+  output: __S(994, __c31, 2) as any as S.Schema<EdgeMachineNetworkAdapterJobListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12315,8 +13544,8 @@ export const ListEdgeMachineNetworkAdapters: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineNetworkAdapter
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ListEdgeMachineNetworkAdaptersRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<EdgeMachineNetworkAdapterListResult>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListEdgeMachineNetworkAdaptersRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<EdgeMachineNetworkAdapterListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12341,11 +13570,11 @@ export const ListEdgeMachineSecuritySettingsOperationByEdgeMachine: API.Paginate
   EdgeMachineSecuritySettings
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    448,
-    __c14,
+    1056,
+    __c33,
     0,
   ) as any as S.Schema<ListEdgeMachineSecuritySettingsOperationByEdgeMachineRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<EdgeMachineSecuritySettingsListResult>,
+  output: __S(1058, __c33, 2) as any as S.Schema<EdgeMachineSecuritySettingsListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12369,8 +13598,8 @@ export const ListEdgeMachineVolumes: API.PaginatedOperationMethod<
   AzureOpContext,
   EdgeMachineVolume
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ListEdgeMachineVolumesRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<EdgeMachineVolumeListResult>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListEdgeMachineVolumesRequest>,
+  output: __S(1218, __c38, 2) as any as S.Schema<EdgeMachineVolumeListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12394,8 +13623,8 @@ export const ListExtensionByArcSetting: API.PaginatedOperationMethod<
   AzureOpContext,
   Extension
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<ListExtensionByArcSettingRequest>,
-  output: __S(514, __c16, 2) as any as S.Schema<ExtensionList>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListExtensionByArcSettingRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<ExtensionList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12419,8 +13648,8 @@ export const ListGalleryImageAll: API.PaginatedOperationMethod<
   AzureOpContext,
   GalleryImages
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListGalleryImageAllRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<GalleryImagesListResult>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListGalleryImageAllRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<GalleryImagesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12444,8 +13673,8 @@ export const ListGalleryImages: API.PaginatedOperationMethod<
   AzureOpContext,
   GalleryImages
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListGalleryImagesRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<GalleryImagesListResult>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ListGalleryImagesRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<GalleryImagesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12469,8 +13698,8 @@ export const ListGuestAgents: API.PaginatedOperationMethod<
   AzureOpContext,
   GuestAgent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListGuestAgentsRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<GuestAgentList>,
+  input: __S(1376, __c43, 0) as any as S.Schema<ListGuestAgentsRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<GuestAgentList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12500,8 +13729,8 @@ export const ListHybridIdentityMetadata: API.PaginatedOperationMethod<
   AzureOpContext,
   HybridIdentityMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ListHybridIdentityMetadataRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<HybridIdentityMetadataList>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListHybridIdentityMetadataRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<HybridIdentityMetadataList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12531,8 +13760,8 @@ export const ListLogicalNetworkAll: API.PaginatedOperationMethod<
   AzureOpContext,
   LogicalNetworks
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListLogicalNetworkAllRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<LogicalNetworksListResult>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListLogicalNetworkAllRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<LogicalNetworksListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12556,8 +13785,8 @@ export const ListLogicalNetworks: API.PaginatedOperationMethod<
   AzureOpContext,
   LogicalNetworks
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListLogicalNetworksRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<LogicalNetworksListResult>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListLogicalNetworksRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<LogicalNetworksListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12581,8 +13810,8 @@ export const ListMarketplaceGalleryImageAll: API.PaginatedOperationMethod<
   AzureOpContext,
   MarketplaceGalleryImages
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ListMarketplaceGalleryImageAllRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<MarketplaceGalleryImagesListResult>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListMarketplaceGalleryImageAllRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<MarketplaceGalleryImagesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12606,8 +13835,8 @@ export const ListMarketplaceGalleryImages: API.PaginatedOperationMethod<
   AzureOpContext,
   MarketplaceGalleryImages
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListMarketplaceGalleryImagesRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<MarketplaceGalleryImagesListResult>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListMarketplaceGalleryImagesRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<MarketplaceGalleryImagesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12631,8 +13860,8 @@ export const ListNetworkInterfaceAll: API.PaginatedOperationMethod<
   AzureOpContext,
   NetworkInterfaces
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListNetworkInterfaceAllRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<NetworkInterfacesListResult>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ListNetworkInterfaceAllRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<NetworkInterfacesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12656,8 +13885,8 @@ export const ListNetworkInterfaces: API.PaginatedOperationMethod<
   AzureOpContext,
   NetworkInterfaces
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListNetworkInterfacesRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<NetworkInterfacesListResult>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ListNetworkInterfacesRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<NetworkInterfacesListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12681,8 +13910,8 @@ export const ListOfferByCluster: API.PaginatedOperationMethod<
   AzureOpContext,
   Offer
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListOfferByClusterRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<OfferList>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListOfferByClusterRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<OfferList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12706,8 +13935,8 @@ export const ListOfferByPublisher: API.PaginatedOperationMethod<
   AzureOpContext,
   Offer
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListOfferByPublisherRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<OfferList>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListOfferByPublisherRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<OfferList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12731,8 +13960,8 @@ export const ListOperations: API.PaginatedOperationMethod<
   AzureOpContext,
   Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListOperationsRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<ListOperationsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListOperationsRequest>,
+  output: __S(1892, __c59, 4) as any as S.Schema<ListOperationsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12756,8 +13985,8 @@ export const ListOsImageBySubscriptionLocationResource: API.PaginatedOperationMe
   AzureOpContext,
   OsImage
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<ListOsImageBySubscriptionLocationResourceRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<OsImageListResult>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListOsImageBySubscriptionLocationResourceRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<OsImageListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12781,8 +14010,8 @@ export const ListSecuritySettingsByClusters: API.PaginatedOperationMethod<
   AzureOpContext,
   SecuritySetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<ListSecuritySettingsByClustersRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<SecuritySettingListResult>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListSecuritySettingsByClustersRequest>,
+  output: __S(1954, __c61, 2) as any as S.Schema<SecuritySettingListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12806,8 +14035,8 @@ export const ListSkusByOffer: API.PaginatedOperationMethod<
   AzureOpContext,
   Sku
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<ListSkusByOfferRequest>,
-  output: __S(1378, __c43, 2) as any as S.Schema<SkuList>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListSkusByOfferRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<SkuList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12831,8 +14060,8 @@ export const ListStorageContainerAll: API.PaginatedOperationMethod<
   AzureOpContext,
   StorageContainers
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<ListStorageContainerAllRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<StorageContainersListResult>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListStorageContainerAllRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<StorageContainersListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12856,8 +14085,8 @@ export const ListStorageContainers: API.PaginatedOperationMethod<
   AzureOpContext,
   StorageContainers
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListStorageContainersRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<StorageContainersListResult>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListStorageContainersRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<StorageContainersListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12881,8 +14110,8 @@ export const ListUpdateRuns: API.PaginatedOperationMethod<
   AzureOpContext,
   UpdateRun
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ListUpdateRunsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<UpdateRunList>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListUpdateRunsRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<UpdateRunList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12906,8 +14135,8 @@ export const ListUpdates: API.PaginatedOperationMethod<
   AzureOpContext,
   Update
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListUpdatesRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<UpdateList>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListUpdatesRequest>,
+  output: __S(2210, __c69, 2) as any as S.Schema<UpdateList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12931,8 +14160,8 @@ export const ListUpdateSummaries: API.PaginatedOperationMethod<
   AzureOpContext,
   UpdateSummaries
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ListUpdateSummariesRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<UpdateSummariesList>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListUpdateSummariesRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<UpdateSummariesList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12957,11 +14186,11 @@ export const ListValidatedSolutionRecipeBySubscriptionLocationResource: API.Pagi
   ValidatedSolutionRecipe
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1664,
-    __c52,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<ListValidatedSolutionRecipeBySubscriptionLocationResourceRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<ValidatedSolutionRecipeListResult>,
+  output: __S(2274, __c71, 2) as any as S.Schema<ValidatedSolutionRecipeListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12985,8 +14214,8 @@ export const ListVirtualHardDiskAll: API.PaginatedOperationMethod<
   AzureOpContext,
   VirtualHardDisks
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListVirtualHardDiskAllRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<VirtualHardDisksListResult>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListVirtualHardDiskAllRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<VirtualHardDisksListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13010,8 +14239,8 @@ export const ListVirtualHardDisks: API.PaginatedOperationMethod<
   AzureOpContext,
   VirtualHardDisks
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListVirtualHardDisksRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<VirtualHardDisksListResult>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListVirtualHardDisksRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<VirtualHardDisksListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13035,8 +14264,8 @@ export const ListVirtualMachineInstances: API.PaginatedOperationMethod<
   AzureOpContext,
   VirtualMachineInstance
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListVirtualMachineInstancesRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<VirtualMachineInstanceListResult>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListVirtualMachineInstancesRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<VirtualMachineInstanceListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13064,8 +14293,8 @@ export const LogicalNetworksCreateOrUpdate: API.OperationMethod<
   LogicalNetworksCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1831, __c57, 7) as any as S.Schema<LogicalNetworksCreateOrUpdateRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<LogicalNetworksCreateOrUpdateResponse>,
+  input: __S(2439, __c76, 7) as any as S.Schema<LogicalNetworksCreateOrUpdateRequest>,
+  output: __S(8352, __c261, 0) as any as S.Schema<LogicalNetworksCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13082,8 +14311,8 @@ export const MarketplaceGalleryImagesCreateOrUpdate: API.OperationMethod<
   MarketplaceGalleryImagesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1857, __c58, 1) as any as S.Schema<MarketplaceGalleryImagesCreateOrUpdateRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<MarketplaceGalleryImagesCreateOrUpdateResponse>,
+  input: __S(2465, __c77, 1) as any as S.Schema<MarketplaceGalleryImagesCreateOrUpdateRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<MarketplaceGalleryImagesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13100,8 +14329,8 @@ export const NetworkInterfacesCreateOrUpdate: API.OperationMethod<
   NetworkInterfacesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1892, __c59, 4) as any as S.Schema<NetworkInterfacesCreateOrUpdateRequest>,
-  output: __S(7392, __c231, 0) as any as S.Schema<NetworkInterfacesCreateOrUpdateResponse>,
+  input: __S(2500, __c78, 4) as any as S.Schema<NetworkInterfacesCreateOrUpdateRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<NetworkInterfacesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13118,7 +14347,7 @@ export const PostUpdate: API.OperationMethod<
   PostUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<PostUpdateRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<PostUpdateRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<PostUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13136,8 +14365,8 @@ export const PutUpdate: API.OperationMethod<
   PutUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1953, __c61, 1) as any as S.Schema<PutUpdateRequest>,
-  output: __S(7972, __c249, 4) as any as S.Schema<PutUpdateResponse>,
+  input: __S(2593, __c81, 1) as any as S.Schema<PutUpdateRequest>,
+  output: __S(9156, __c286, 4) as any as S.Schema<PutUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13154,8 +14383,8 @@ export const PutUpdateRun: API.OperationMethod<
   PutUpdateRunError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2017, __c63, 1) as any as S.Schema<PutUpdateRunRequest>,
-  output: __S(8067, __c252, 3) as any as S.Schema<PutUpdateRunResponse>,
+  input: __S(2625, __c82, 1) as any as S.Schema<PutUpdateRunRequest>,
+  output: __S(9251, __c289, 3) as any as S.Schema<PutUpdateRunResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13172,8 +14401,8 @@ export const PutUpdateSummary: API.OperationMethod<
   PutUpdateSummaryError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2049, __c64, 1) as any as S.Schema<PutUpdateSummaryRequest>,
-  output: __S(8129, __c254, 1) as any as S.Schema<PutUpdateSummaryResponse>,
+  input: __S(2657, __c83, 1) as any as S.Schema<PutUpdateSummaryRequest>,
+  output: __S(9313, __c291, 1) as any as S.Schema<PutUpdateSummaryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13190,8 +14419,8 @@ export const RefreshEdgeMachineApplicableUpdates: API.OperationMethod<
   RefreshEdgeMachineApplicableUpdatesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<RefreshEdgeMachineApplicableUpdatesRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<RefreshEdgeMachineApplicableUpdatesResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<RefreshEdgeMachineApplicableUpdatesRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<RefreshEdgeMachineApplicableUpdatesResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13208,8 +14437,8 @@ export const RefreshEdgeMachineSecuritySettings: API.OperationMethod<
   RefreshEdgeMachineSecuritySettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<RefreshEdgeMachineSecuritySettingsRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<RefreshEdgeMachineSecuritySettingsResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<RefreshEdgeMachineSecuritySettingsRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<RefreshEdgeMachineSecuritySettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13226,8 +14455,8 @@ export const RestartVirtualMachineInstance: API.OperationMethod<
   RestartVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<RestartVirtualMachineInstanceRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<RestartVirtualMachineInstanceResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<RestartVirtualMachineInstanceRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RestartVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13250,8 +14479,8 @@ export const SecuritySettingsCreateOrUpdate: API.OperationMethod<
   SecuritySettingsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2209, __c69, 1) as any as S.Schema<SecuritySettingsCreateOrUpdateRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<SecuritySettingsCreateOrUpdateResponse>,
+  input: __S(2817, __c88, 1) as any as S.Schema<SecuritySettingsCreateOrUpdateRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<SecuritySettingsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13268,8 +14497,8 @@ export const StartVirtualMachineInstance: API.OperationMethod<
   StartVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<StartVirtualMachineInstanceRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<StartVirtualMachineInstanceResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<StartVirtualMachineInstanceRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<StartVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13292,8 +14521,8 @@ export const StopVirtualMachineInstance: API.OperationMethod<
   StopVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<StopVirtualMachineInstanceRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<StopVirtualMachineInstanceResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<StopVirtualMachineInstanceRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<StopVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13316,8 +14545,8 @@ export const StorageContainersCreateOrUpdate: API.OperationMethod<
   StorageContainersCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2305, __c72, 1) as any as S.Schema<StorageContainersCreateOrUpdateRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<StorageContainersCreateOrUpdateResponse>,
+  input: __S(2945, __c92, 1) as any as S.Schema<StorageContainersCreateOrUpdateRequest>,
+  output: __S(9056, __c283, 0) as any as S.Schema<StorageContainersCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13334,8 +14563,8 @@ export const TriggerClusterLogCollection: API.OperationMethod<
   TriggerClusterLogCollectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2337, __c73, 1) as any as S.Schema<TriggerClusterLogCollectionRequest>,
-  output: __S(5920, __c185, 0) as any as S.Schema<TriggerClusterLogCollectionResponse>,
+  input: __S(2977, __c93, 1) as any as S.Schema<TriggerClusterLogCollectionRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<TriggerClusterLogCollectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13352,7 +14581,7 @@ export const UpdateArcSettings: API.OperationMethod<
   UpdateArcSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2401, __c75, 1) as any as S.Schema<UpdateArcSettingsRequest>,
+  input: __S(3009, __c94, 1) as any as S.Schema<UpdateArcSettingsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UpdateArcSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13360,6 +14589,24 @@ export const UpdateArcSettings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateArcSettings",
+}));
+
+export type UpdateCapacitySettingsError = AzureOpError;
+/** Update the applied capacity policy on the Capacity Settings singleton (Day N edits). Only `appliedPolicy` fields are updatable; reported capacity and provisioning state remain service-owned. */
+export const UpdateCapacitySettings: API.OperationMethod<
+  UpdateCapacitySettingsRequest,
+  UpdateCapacitySettingsResponse,
+  UpdateCapacitySettingsError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateCapacitySettingsRequest>,
+  output: __S(6816, __c213, 0) as any as S.Schema<UpdateCapacitySettingsResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCapacitySettings",
 }));
 
 export type UpdateClusterError = AzureOpError;
@@ -13370,8 +14617,8 @@ export const UpdateCluster: API.OperationMethod<
   UpdateClusterError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2433, __c76, 1) as any as S.Schema<UpdateClusterRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UpdateClusterResponse>,
+  input: __S(3073, __c96, 1) as any as S.Schema<UpdateClusterRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<UpdateClusterResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13388,8 +14635,8 @@ export const UpdateClusterSecretsLocations: API.OperationMethod<
   UpdateClusterSecretsLocationsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<UpdateClusterSecretsLocationsRequest>,
-  output: __S(5920, __c185, 0) as any as S.Schema<UpdateClusterSecretsLocationsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<UpdateClusterSecretsLocationsRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<UpdateClusterSecretsLocationsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13406,8 +14653,8 @@ export const UpdateEdgeMachine: API.OperationMethod<
   UpdateEdgeMachineError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdateEdgeMachineRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<UpdateEdgeMachineResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<UpdateEdgeMachineRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<UpdateEdgeMachineResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13424,8 +14671,8 @@ export const UpdateExtension: API.OperationMethod<
   UpdateExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2530, __c79, 2) as any as S.Schema<UpdateExtensionRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<UpdateExtensionResponse>,
+  input: __S(3170, __c99, 2) as any as S.Schema<UpdateExtensionRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<UpdateExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13442,8 +14689,8 @@ export const UpdateGalleryImage: API.OperationMethod<
   UpdateGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<UpdateGalleryImageRequest>,
-  output: __S(2561, __c80, 1) as any as S.Schema<UpdateGalleryImageResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UpdateGalleryImageRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<UpdateGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13460,8 +14707,8 @@ export const UpdateLogicalNetwork: API.OperationMethod<
   UpdateLogicalNetworkError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<UpdateLogicalNetworkRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<UpdateLogicalNetworkResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UpdateLogicalNetworkRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<UpdateLogicalNetworkResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13478,8 +14725,8 @@ export const UpdateMarketplaceGalleryImage: API.OperationMethod<
   UpdateMarketplaceGalleryImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<UpdateMarketplaceGalleryImageRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<UpdateMarketplaceGalleryImageResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateMarketplaceGalleryImageRequest>,
+  output: __S(3297, __c103, 1) as any as S.Schema<UpdateMarketplaceGalleryImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13496,8 +14743,8 @@ export const UpdateNetworkInterface: API.OperationMethod<
   UpdateNetworkInterfaceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<UpdateNetworkInterfaceRequest>,
-  output: __S(2657, __c83, 1) as any as S.Schema<UpdateNetworkInterfaceResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateNetworkInterfaceRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<UpdateNetworkInterfaceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13514,8 +14761,8 @@ export const UpdatesPrepare: API.OperationMethod<
   UpdatesPrepareError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<UpdatesPrepareRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<UpdatesPrepareResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdatesPrepareRequest>,
+  output: __S(4704, __c147, 0) as any as S.Schema<UpdatesPrepareResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13532,8 +14779,8 @@ export const UpdateStorageContainer: API.OperationMethod<
   UpdateStorageContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateStorageContainerRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<UpdateStorageContainerResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<UpdateStorageContainerRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<UpdateStorageContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13550,8 +14797,8 @@ export const UpdateVirtualHardDisk: API.OperationMethod<
   UpdateVirtualHardDiskError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UpdateVirtualHardDiskRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<UpdateVirtualHardDiskResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateVirtualHardDiskRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<UpdateVirtualHardDiskResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13568,8 +14815,8 @@ export const UpdateVirtualMachineInstance: API.OperationMethod<
   UpdateVirtualMachineInstanceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2821, __c88, 5) as any as S.Schema<UpdateVirtualMachineInstanceRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<UpdateVirtualMachineInstanceResponse>,
+  input: __S(3461, __c108, 5) as any as S.Schema<UpdateVirtualMachineInstanceRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<UpdateVirtualMachineInstanceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13592,7 +14839,7 @@ export const UploadClusterCertificate: API.OperationMethod<
   UploadClusterCertificateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2881, __c90, 1) as any as S.Schema<UploadClusterCertificateRequest>,
+  input: __S(3521, __c110, 1) as any as S.Schema<UploadClusterCertificateRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<UploadClusterCertificateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13610,8 +14857,8 @@ export const ValidateEdgeDevice: API.OperationMethod<
   ValidateEdgeDeviceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ValidateEdgeDeviceRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<ValidateResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ValidateEdgeDeviceRequest>,
+  output: __S(3584, __c112, 0) as any as S.Schema<ValidateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13634,8 +14881,8 @@ export const ValidateEdgeMachine: API.OperationMethod<
   ValidateEdgeMachineError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ValidateEdgeMachineRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<EdgeMachineValidateResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ValidateEdgeMachineRequest>,
+  output: __S(3584, __c112, 0) as any as S.Schema<EdgeMachineValidateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13652,8 +14899,8 @@ export const ValidateOwnershipVoucher: API.OperationMethod<
   ValidateOwnershipVoucherError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3009, __c94, 1) as any as S.Schema<ValidateOwnershipVoucherRequest>,
-  output: __S(3011, __c94, 3) as any as S.Schema<ValidateOwnershipVouchersResponse>,
+  input: __S(3649, __c114, 1) as any as S.Schema<ValidateOwnershipVoucherRequest>,
+  output: __S(3651, __c114, 3) as any as S.Schema<ValidateOwnershipVouchersResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13670,8 +14917,8 @@ export const VirtualHardDisksCreateOrUpdate: API.OperationMethod<
   VirtualHardDisksCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3041, __c95, 1) as any as S.Schema<VirtualHardDisksCreateOrUpdateRequest>,
-  output: __S(8288, __c259, 0) as any as S.Schema<VirtualHardDisksCreateOrUpdateResponse>,
+  input: __S(3713, __c116, 1) as any as S.Schema<VirtualHardDisksCreateOrUpdateRequest>,
+  output: __S(9472, __c296, 0) as any as S.Schema<VirtualHardDisksCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13688,8 +14935,8 @@ export const VirtualMachineInstancesCreateOrUpdate: API.OperationMethod<
   VirtualMachineInstancesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3073, __c96, 1) as any as S.Schema<VirtualMachineInstancesCreateOrUpdateRequest>,
-  output: __S(8544, __c267, 0) as any as S.Schema<VirtualMachineInstancesCreateOrUpdateResponse>,
+  input: __S(3745, __c117, 1) as any as S.Schema<VirtualMachineInstancesCreateOrUpdateRequest>,
+  output: __S(9568, __c299, 0) as any as S.Schema<VirtualMachineInstancesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13719,7 +14966,7 @@ function __c0(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/consentAndInstallDefaultExtensions",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ArcSettingsConsentAndInstallDefaultExtensionsRequest" });
@@ -13823,7 +15070,7 @@ function __c4(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/initializeDisableProcess",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ArcSettingsInitializeDisableProcessRequest" });
@@ -13846,6 +15093,374 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cloudManagementEndpoint: S.optional(S.String),
+          aadClientId: S.optional(S.String),
+          aadTenantId: S.optional(S.String),
+          aadApplicationObjectId: S.optional(S.String),
+          aadServicePrincipalObjectId: S.optional(S.String),
+          softwareAssuranceProperties: S.optional(__S(288, __c9, 0)),
+          logCollectionProperties: S.optional(__S(224, __c7, 0)),
+          remoteSupportProperties: S.optional(__S(224, __c7, 0)),
+          desiredProperties: S.optional(__S(7210, __c225, 10)),
+          secretsLocations: S.optional(__S(7218, __c225, 18)),
+          localAvailabilityZones: S.optional(__S(7105, __c222, 1)),
+        }),
+      ).annotate({ identifier: "ClusterPropertiesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          tags: S.optional(__S(7136, __c223, 0)),
+          location: S.String,
+          properties: S.optional(__S(192, __c6, 0)),
+          identity: S.optional(__S(257, __c8, 1)),
+          kind: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CreateClusterRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "LogCollectionPropertiesInput" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(224, __c7, 0)));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          userAssignedIdentities: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "CreateClusterRequestIdentity" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          softwareAssuranceIntent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SoftwareAssurancePropertiesInput" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
+          location: S.String,
+          properties: S.optional(__S(7221, __c225, 21)),
+          identity: S.optional(__S(7170, __c224, 2)),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateClusterResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListArcSettingsByClusterRequest" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(353, __c11, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ArcSettingList" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/capacitySettings",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListCapacitySettingsByClustersRequest" });
+    case 1:
+      return S.Array(__S(6816, __c213, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(385, __c12, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacitySettingListResult" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListClusterByResourceGroupRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(320, __c10, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(448, __c14, 0),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterList" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/clusters",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListClusterBySubscriptionRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListClusterJobsRequest" });
+    case 1:
+      return S.Array(__S(6912, __c216, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(513, __c16, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterJobListResult" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListDeploymentSettingsByClustersRequest" });
+    case 1:
+      return S.Array(__S(6976, __c218, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(545, __c17, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeploymentSettingListResult" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          edgeDeviceName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeDeviceJobByEdgeDeviceRequest" });
+    case 1:
+      return S.Array(__S(5155, __c161, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(577, __c18, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeDeviceJobListResult" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeDevicesRequest" });
+    case 1:
+      return S.Array(__S(5290, __c165, 10));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(609, __c19, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeDeviceListResult" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeMachineByResourceGroupRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(7296, __c228, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(672, __c21, 0),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeMachineListResult" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/edgeMachines",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeMachineBySubscriptionRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
@@ -13854,7 +15469,7 @@ function __c6(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/createClusterIdentity",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "CreateClusterIdentityRequest" });
@@ -13870,7 +15485,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(193, __c6, 1)),
+          properties: S.optional(__S(737, __c23, 1)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
@@ -13878,7 +15493,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ClusterIdentityResponse" });
   }
 }
-function __c7(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13892,23 +15507,23 @@ function __c7(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/deploymentSettings",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineDeploymentSettingsByEdgeMachineRequest" });
     case 1:
-      return S.Array(__S(6304, __c197, 0));
+      return S.Array(__S(7360, __c230, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(225, __c7, 1),
+          value: __S(769, __c24, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentSettingListResult" });
   }
 }
-function __c8(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13923,23 +15538,23 @@ function __c8(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/jobs",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineDiskJobsRequest" });
     case 1:
-      return S.Array(__S(6432, __c201, 0));
+      return S.Array(__S(7488, __c234, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(257, __c8, 1),
+          value: __S(801, __c25, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineDiskJobListResult" });
   }
 }
-function __c9(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13954,23 +15569,23 @@ function __c9(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/privilegedJobs",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineDiskPrivilegedJobsRequest" });
     case 1:
-      return S.Array(__S(6496, __c203, 0));
+      return S.Array(__S(7552, __c236, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(289, __c9, 1),
+          value: __S(833, __c26, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineDiskPrivilegedJobListResult" });
   }
 }
-function __c10(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13984,23 +15599,84 @@ function __c10(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineDisksRequest" });
     case 1:
-      return S.Array(__S(6368, __c199, 0));
+      return S.Array(__S(7424, __c232, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(321, __c10, 1),
+          value: __S(865, __c27, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineDiskListResult" });
   }
 }
-function __c11(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}/jobs",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeMachineGpuJobsRequest" });
+    case 1:
+      return S.Array(__S(7616, __c238, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(897, __c28, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeMachineGpuJobListResult" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeMachineGpusRequest" });
+    case 1:
+      return S.Array(__S(7680, __c240, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(929, __c29, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GpuList" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14014,23 +15690,23 @@ function __c11(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/jobs",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineJobsRequest" });
     case 1:
-      return S.Array(__S(6560, __c205, 0));
+      return S.Array(__S(7744, __c242, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(353, __c11, 1),
+          value: __S(961, __c30, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineJobListResult" });
   }
 }
-function __c12(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14045,23 +15721,23 @@ function __c12(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}/jobs",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineNetworkAdapterJobsRequest" });
     case 1:
-      return S.Array(__S(6752, __c211, 0));
+      return S.Array(__S(7904, __c247, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(385, __c12, 1),
+          value: __S(993, __c31, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineNetworkAdapterJobListResult" });
   }
 }
-function __c13(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14075,23 +15751,23 @@ function __c13(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineNetworkAdaptersRequest" });
     case 1:
-      return S.Array(__S(6627, __c207, 3));
+      return S.Array(__S(7811, __c244, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(417, __c13, 1),
+          value: __S(1025, __c32, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineNetworkAdapterListResult" });
   }
 }
-function __c14(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14105,89 +15781,28 @@ function __c14(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/securitySettings",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListEdgeMachineSecuritySettingsOperationByEdgeMachineRequest" });
     case 1:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(8000, __c250, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(449, __c14, 1),
+          value: __S(1057, __c33, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineSecuritySettingsListResult" });
   }
 }
-function __c15(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          edgeMachineName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/volumes",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListEdgeMachineVolumesRequest" });
-    case 1:
-      return S.Array(__S(6880, __c215, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(481, __c15, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EdgeMachineVolumeListResult" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          arcSettingName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListExtensionByArcSettingRequest" });
-    case 1:
-      return S.Array(__S(6944, __c217, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(513, __c16, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtensionList" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          extensionParameters: S.optional(__S(608, __c19, 0)),
+          extensionParameters: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "ExtensionPropertiesInput" });
     case 1:
@@ -14198,19 +15813,19 @@ function __c17(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           arcSettingName: S.String.pipe(T.Label()),
           extensionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(544, __c17, 0)),
+          properties: S.optional(__S(1088, __c34, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions/{extensionName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "CreateExtensionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14219,14 +15834,14 @@ function __c18(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(612, __c19, 4)),
+          properties: S.optional(__S(1156, __c36, 4)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "CreateExtensionResponse" });
   }
 }
-function __c19(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14247,7 +15862,7 @@ function __c19(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           typeHandlerVersion: S.optional(S.String),
-          status: S.optional(__S(640, __c20, 0)),
+          status: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "ExtensionInstanceView" });
     case 2:
@@ -14257,24 +15872,24 @@ function __c19(j: number): any {
           extension: S.optional(S.String),
           typeHandlerVersion: S.optional(S.String),
           state: S.optional(S.String),
-          instanceView: S.optional(__S(609, __c19, 1)),
+          instanceView: S.optional(__S(1153, __c36, 1)),
         }),
       ).annotate({ identifier: "PerNodeExtensionState" });
     case 3:
-      return S.Array(__S(610, __c19, 2));
+      return S.Array(__S(1154, __c36, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
-          extensionParameters: S.optional(__S(608, __c19, 0)),
+          extensionParameters: S.optional(__S(1152, __c36, 0)),
           aggregateState: S.optional(S.String),
-          perNodeExtensionDetails: S.optional(__S(611, __c19, 3)),
+          perNodeExtensionDetails: S.optional(__S(1155, __c36, 3)),
           managedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtensionProperties" });
   }
 }
-function __c20(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14288,7 +15903,68 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ExtensionInstanceViewStatus" });
   }
 }
-function __c21(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/volumes",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListEdgeMachineVolumesRequest" });
+    case 1:
+      return S.Array(__S(8064, __c252, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(1217, __c38, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeMachineVolumeListResult" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          arcSettingName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions",
+            code: 200,
+            apiVersion: "2027-01-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListExtensionByArcSettingRequest" });
+    case 1:
+      return S.Array(__S(8128, __c254, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(1249, __c39, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExtensionList" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14307,20 +15983,20 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListGalleryImageAllRequest" });
   }
 }
-function __c22(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5600, __c175, 0));
+      return S.Array(__S(6592, __c206, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(704, __c22, 0),
+          value: __S(1312, __c41, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "GalleryImagesListResult" });
   }
 }
-function __c23(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14340,7 +16016,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListGalleryImagesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14358,17 +16034,17 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListGuestAgentsRequest" });
     case 1:
-      return S.Array(__S(1154, __c36, 2));
+      return S.Array(__S(1666, __c52, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextLink: S.optional(S.String),
-          value: __S(769, __c24, 1),
+          value: __S(1377, __c43, 1),
         }),
       ).annotate({ identifier: "GuestAgentList" });
   }
 }
-function __c25(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14386,17 +16062,17 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListHybridIdentityMetadataRequest" });
     case 1:
-      return S.Array(__S(7073, __c221, 1));
+      return S.Array(__S(8257, __c258, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextLink: S.optional(S.String),
-          value: __S(801, __c25, 1),
+          value: __S(1409, __c44, 1),
         }),
       ).annotate({ identifier: "HybridIdentityMetadataList" });
   }
 }
-function __c26(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14415,20 +16091,20 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ListLogicalNetworkAllRequest" });
   }
 }
-function __c27(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7168, __c224, 0));
+      return S.Array(__S(8352, __c261, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(864, __c27, 0),
+          value: __S(1472, __c46, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogicalNetworksListResult" });
   }
 }
-function __c28(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14448,7 +16124,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ListLogicalNetworksRequest" });
   }
 }
-function __c29(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14467,20 +16143,20 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListMarketplaceGalleryImageAllRequest" });
   }
 }
-function __c30(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(8480, __c265, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(960, __c30, 0),
+          value: __S(1568, __c49, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "MarketplaceGalleryImagesListResult" });
   }
 }
-function __c31(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14500,7 +16176,62 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListMarketplaceGalleryImagesRequest" });
   }
 }
-function __c32(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: S.optional(__S(1664, __c52, 0)),
+          provisioningAction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuestAgentPropertiesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          properties: __S(1632, __c51, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/virtualMachineInstances/default/guestAgents/default",
+            code: 200,
+            apiVersion: "2024-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CreateGuestAgentRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GuestCredential" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: S.optional(__S(1664, __c52, 0)),
+          provisioningAction: S.optional(S.String),
+          status: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuestAgentProperties" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: __S(1665, __c52, 1),
+        }),
+      ).annotate({ identifier: "CreateGuestAgentResponse" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14519,20 +16250,20 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ListNetworkInterfaceAllRequest" });
   }
 }
-function __c33(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7392, __c231, 0));
+      return S.Array(__S(8576, __c268, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1056, __c33, 0),
+          value: __S(1728, __c54, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkInterfacesListResult" });
   }
 }
-function __c34(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14552,62 +16283,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ListNetworkInterfacesRequest" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          credentials: S.optional(__S(1152, __c36, 0)),
-          provisioningAction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GuestAgentPropertiesInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          properties: __S(1120, __c35, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/virtualMachineInstances/default/guestAgents/default",
-            code: 200,
-            apiVersion: "2024-01-01",
-          }),
-        ),
-      ).annotate({ identifier: "CreateGuestAgentRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GuestCredential" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          credentials: S.optional(__S(1152, __c36, 0)),
-          provisioningAction: S.optional(S.String),
-          status: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GuestAgentProperties" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(1153, __c36, 1),
-        }),
-      ).annotate({ identifier: "CreateGuestAgentResponse" });
-  }
-}
-function __c37(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14622,27 +16298,27 @@ function __c37(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/offers",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListOfferByClusterRequest" });
   }
 }
-function __c38(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7553, __c236, 1));
+      return S.Array(__S(8705, __c272, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1216, __c38, 0),
+          value: __S(1824, __c57, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "OfferList" });
   }
 }
-function __c39(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14658,14 +16334,14 @@ function __c39(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/publishers/{publisherName}/offers",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListOfferByPublisherRequest" });
   }
 }
-function __c40(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14676,7 +16352,7 @@ function __c40(j: number): any {
             method: "GET",
             uri: "/providers/Microsoft.AzureStackHCI/operations",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14695,23 +16371,23 @@ function __c40(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           isDataAction: S.optional(S.Boolean),
-          display: S.optional(__S(1281, __c40, 1)),
+          display: S.optional(__S(1889, __c59, 1)),
           origin: S.optional(S.String),
           actionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
+      return S.Array(__S(1890, __c59, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1283, __c40, 3),
+          value: __S(1891, __c59, 3),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14724,23 +16400,23 @@ function __c41(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/locations/{location}/osImages",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListOsImageBySubscriptionLocationResourceRequest" });
     case 1:
-      return S.Array(__S(7649, __c239, 1));
+      return S.Array(__S(8833, __c276, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1313, __c41, 1),
+          value: __S(1921, __c60, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "OsImageListResult" });
   }
 }
-function __c42(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14754,23 +16430,23 @@ function __c42(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/securitySettings",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListSecuritySettingsByClustersRequest" });
     case 1:
-      return S.Array(__S(7712, __c241, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1345, __c42, 1),
+          value: __S(1953, __c61, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecuritySettingListResult" });
   }
 }
-function __c43(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14787,23 +16463,23 @@ function __c43(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/publishers/{publisherName}/offers/{offerName}/skus",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListSkusByOfferRequest" });
     case 1:
-      return S.Array(__S(7809, __c244, 1));
+      return S.Array(__S(8993, __c281, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1377, __c43, 1),
+          value: __S(1985, __c62, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkuList" });
   }
 }
-function __c44(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14822,20 +16498,20 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListStorageContainerAllRequest" });
   }
 }
-function __c45(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7872, __c246, 0));
+      return S.Array(__S(9056, __c283, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1440, __c45, 0),
+          value: __S(2048, __c64, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageContainersListResult" });
   }
 }
-function __c46(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14855,7 +16531,38 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ListStorageContainersRequest" });
   }
 }
-function __c47(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          arcSettingName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteArcSettingsRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "DeleteArcSettingsResponse" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14870,23 +16577,23 @@ function __c47(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/updateRuns",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListUpdateRunsRequest" });
     case 1:
-      return S.Array(__S(8067, __c252, 3));
+      return S.Array(__S(9251, __c289, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1505, __c47, 1),
+          value: __S(2177, __c68, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateRunList" });
   }
 }
-function __c48(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14900,54 +16607,23 @@ function __c48(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListUpdatesRequest" });
     case 1:
-      return S.Array(__S(7972, __c249, 4));
+      return S.Array(__S(9156, __c286, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1537, __c48, 1),
+          value: __S(2209, __c69, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateList" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          arcSettingName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteArcSettingsRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
-          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
-        }),
-      ).annotate({ identifier: "DeleteArcSettingsResponse" });
-  }
-}
-function __c51(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14961,23 +16637,23 @@ function __c51(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListUpdateSummariesRequest" });
     case 1:
-      return S.Array(__S(8129, __c254, 1));
+      return S.Array(__S(9313, __c291, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1633, __c51, 1),
+          value: __S(2241, __c70, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSummariesList" });
   }
 }
-function __c52(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14990,7 +16666,7 @@ function __c52(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/locations/{location}/validatedSolutionRecipes",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14998,17 +16674,17 @@ function __c52(j: number): any {
         identifier: "ListValidatedSolutionRecipeBySubscriptionLocationResourceRequest",
       });
     case 1:
-      return S.Array(__S(8203, __c256, 11));
+      return S.Array(__S(9387, __c293, 11));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1665, __c52, 1),
+          value: __S(2273, __c71, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeListResult" });
   }
 }
-function __c53(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15027,20 +16703,20 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ListVirtualHardDiskAllRequest" });
   }
 }
-function __c54(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8288, __c259, 0));
+      return S.Array(__S(9472, __c296, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1728, __c54, 0),
+          value: __S(2336, __c73, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualHardDisksListResult" });
   }
 }
-function __c55(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15060,7 +16736,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ListVirtualHardDisksRequest" });
   }
 }
-function __c56(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15078,22 +16754,22 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualMachineInstancesRequest" });
     case 1:
-      return S.Array(__S(8544, __c267, 0));
+      return S.Array(__S(9568, __c299, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1793, __c56, 1),
+          value: __S(2401, __c75, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceListResult" });
   }
 }
-function __c57(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(7205, __c225, 5)),
+          properties: S.optional(__S(8389, __c262, 5)),
         }),
       ).annotate({ identifier: "RouteTableInput" });
     case 1:
@@ -15103,37 +16779,37 @@ function __c57(j: number): any {
           ipPoolType: S.optional(S.String),
           start: S.optional(S.String),
           end: S.optional(S.String),
-          info: S.optional(__S(8352, __c261, 0)),
+          info: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "IPPoolInput" });
     case 2:
-      return S.Array(__S(1825, __c57, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           addressPrefix: S.optional(S.String),
-          addressPrefixes: S.optional(__S(3232, __c101, 0)),
+          addressPrefixes: S.optional(__S(3840, __c120, 0)),
           ipAllocationMethod: S.optional(S.String),
-          ipConfigurationReferences: S.optional(__S(7201, __c225, 1)),
-          routeTable: S.optional(__S(1824, __c57, 0)),
-          ipPools: S.optional(__S(1826, __c57, 2)),
+          ipConfigurationReferences: S.optional(__S(8385, __c262, 1)),
+          routeTable: S.optional(__S(2432, __c76, 0)),
+          ipPools: S.optional(__S(2434, __c76, 2)),
           vlan: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SubnetPropertiesFormatInput" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(1827, __c57, 3)),
+          properties: S.optional(__S(2435, __c76, 3)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubnetInput" });
     case 5:
-      return S.Array(__S(1828, __c57, 4));
+      return S.Array(__S(2436, __c76, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dhcpOptions: S.optional(__S(7232, __c226, 0)),
-          subnets: S.optional(__S(1829, __c57, 5)),
+          dhcpOptions: S.optional(__S(8416, __c263, 0)),
+          subnets: S.optional(__S(2437, __c76, 5)),
           vmSwitchName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogicalNetworkPropertiesInput" });
@@ -15143,10 +16819,10 @@ function __c57(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           logicalNetworkName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(1830, __c57, 6)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(2438, __c76, 6)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -15158,7 +16834,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "LogicalNetworksCreateOrUpdateRequest" });
   }
 }
-function __c58(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15167,8 +16843,8 @@ function __c58(j: number): any {
           osType: S.String,
           cloudInitDataSource: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
-          identifier: S.optional(__S(5696, __c178, 0)),
-          version: S.optional(__S(5538, __c173, 2)),
+          identifier: S.optional(__S(6688, __c209, 0)),
+          version: S.optional(__S(6530, __c204, 2)),
         }),
       ).annotate({ identifier: "MarketplaceGalleryImagePropertiesInput" });
     case 1:
@@ -15177,10 +16853,10 @@ function __c58(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           marketplaceGalleryImageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(1856, __c58, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(2464, __c77, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -15192,30 +16868,30 @@ function __c58(j: number): any {
       ).annotate({ identifier: "MarketplaceGalleryImagesCreateOrUpdateRequest" });
   }
 }
-function __c59(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           privateIPAddress: S.optional(S.String),
-          subnet: S.optional(__S(7456, __c233, 0)),
+          subnet: S.optional(__S(8640, __c270, 0)),
         }),
       ).annotate({ identifier: "IPConfigurationInputProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          properties: S.optional(__S(1888, __c59, 0)),
+          properties: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "IPConfigurationInput" });
     case 2:
-      return S.Array(__S(1889, __c59, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipConfigurations: S.optional(__S(1890, __c59, 2)),
+          ipConfigurations: S.optional(__S(2498, __c78, 2)),
           macAddress: S.optional(S.String),
-          dnsSettings: S.optional(__S(7232, __c226, 0)),
+          dnsSettings: S.optional(__S(8416, __c263, 0)),
         }),
       ).annotate({ identifier: "NetworkInterfacePropertiesInput" });
     case 4:
@@ -15224,10 +16900,10 @@ function __c59(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           networkInterfaceName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(1891, __c59, 3)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(2499, __c78, 3)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -15239,7 +16915,27 @@ function __c59(j: number): any {
       ).annotate({ identifier: "NetworkInterfacesCreateOrUpdateRequest" });
   }
 }
-function __c60(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          capacitySettingsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/capacitySettings/{capacitySettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteCapacitySettingsRequest" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15253,13 +16949,13 @@ function __c60(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/apply",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "PostUpdateRequest" });
   }
 }
-function __c61(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15268,11 +16964,11 @@ function __c61(j: number): any {
           description: S.optional(S.String),
           minSbeVersionRequired: S.optional(S.String),
           state: S.optional(S.String),
-          prerequisites: S.optional(__S(7969, __c249, 1)),
-          componentVersions: S.optional(__S(8001, __c250, 1)),
+          prerequisites: S.optional(__S(9153, __c286, 1)),
+          componentVersions: S.optional(__S(9185, __c287, 1)),
           rebootRequired: S.optional(S.String),
           healthState: S.optional(S.String),
-          healthCheckResult: S.optional(__S(8004, __c250, 4)),
+          healthCheckResult: S.optional(__S(9188, __c287, 4)),
           healthCheckDate: S.optional(S.String),
           packagePath: S.optional(S.String),
           packageSizeInMb: S.optional(S.Number),
@@ -15283,7 +16979,7 @@ function __c61(j: number): any {
           availabilityType: S.optional(S.String),
           packageType: S.optional(S.String),
           additionalProperties: S.optional(S.String),
-          updateStateProperties: S.optional(__S(7970, __c249, 2)),
+          updateStateProperties: S.optional(__S(9154, __c286, 2)),
         }),
       ).annotate({ identifier: "UpdatePropertiesInput" });
     case 1:
@@ -15293,39 +16989,20 @@ function __c61(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           updateName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(1952, __c61, 0)),
+          properties: S.optional(__S(2592, __c81, 0)),
           location: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "PutUpdateRequest" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClusterRequest" });
-  }
-}
-function __c63(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15333,7 +17010,7 @@ function __c63(j: number): any {
           timeStarted: S.optional(S.String),
           lastUpdatedTime: S.optional(S.String),
           duration: S.optional(S.String),
-          progress: S.optional(__S(8065, __c252, 1)),
+          progress: S.optional(__S(9249, __c289, 1)),
         }),
       ).annotate({ identifier: "UpdateRunPropertiesInput" });
     case 1:
@@ -15344,20 +17021,20 @@ function __c63(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           updateName: S.String.pipe(T.Label()),
           updateRunName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2016, __c63, 0)),
+          properties: S.optional(__S(2624, __c82, 0)),
           location: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/updateRuns/{updateRunName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "PutUpdateRunRequest" });
   }
 }
-function __c64(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15365,13 +17042,13 @@ function __c64(j: number): any {
           oemFamily: S.optional(S.String),
           currentOemVersion: S.optional(S.String),
           hardwareModel: S.optional(S.String),
-          packageVersions: S.optional(__S(8001, __c250, 1)),
+          packageVersions: S.optional(__S(9185, __c287, 1)),
           currentVersion: S.optional(S.String),
           currentSbeVersion: S.optional(S.String),
           lastUpdated: S.optional(S.String),
           lastChecked: S.optional(S.String),
           healthState: S.optional(S.String),
-          healthCheckResult: S.optional(__S(8004, __c250, 4)),
+          healthCheckResult: S.optional(__S(9188, __c287, 4)),
           healthCheckDate: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -15382,20 +17059,20 @@ function __c64(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2048, __c64, 0)),
+          properties: S.optional(__S(2656, __c83, 0)),
           location: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "PutUpdateSummaryRequest" });
   }
 }
-function __c65(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15408,13 +17085,13 @@ function __c65(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/refreshApplicableUpdates",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "RefreshEdgeMachineApplicableUpdatesRequest" });
   }
 }
-function __c66(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15427,13 +17104,13 @@ function __c66(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/refreshSecuritySettings",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "RefreshEdgeMachineSecuritySettingsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15450,7 +17127,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "RestartVirtualMachineInstanceRequest" });
   }
 }
-function __c68(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15459,15 +17136,15 @@ function __c68(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(8533, __c266, 21)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
-          identity: S.optional(__S(7104, __c222, 0)),
+          properties: S.optional(__S(9557, __c298, 21)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
+          identity: S.optional(__S(8288, __c259, 0)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "RestartVirtualMachineInstanceResponse" });
   }
 }
-function __c69(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15484,13 +17161,13 @@ function __c69(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           securitySettingsName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2208, __c69, 0)),
+          properties: S.optional(__S(2816, __c88, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "SecuritySettingsCreateOrUpdateRequest" });
@@ -15501,14 +17178,14 @@ function __c69(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7745, __c242, 1)),
+          properties: S.optional(__S(8929, __c279, 1)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "SecuritySettingsCreateOrUpdateResponse" });
   }
 }
-function __c70(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15525,7 +17202,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "StartVirtualMachineInstanceRequest" });
   }
 }
-function __c71(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15542,7 +17219,26 @@ function __c71(j: number): any {
       ).annotate({ identifier: "StopVirtualMachineInstanceRequest" });
   }
 }
-function __c72(j: number): any {
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClusterRequest" });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15556,10 +17252,10 @@ function __c72(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           storageContainerName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(2304, __c72, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(2944, __c92, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -15571,7 +17267,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "StorageContainersCreateOrUpdateRequest" });
   }
 }
-function __c73(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15586,39 +17282,19 @@ function __c73(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2336, __c73, 0)),
+          properties: S.optional(__S(2976, __c93, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/triggerLogCollection",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "TriggerClusterLogCollectionRequest" });
   }
 }
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          jobsName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs/{jobsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClusterJobRequest" });
-  }
-}
-function __c75(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15633,20 +17309,41 @@ function __c75(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           arcSettingName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
-          properties: S.optional(__S(2400, __c75, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
+          properties: S.optional(__S(3008, __c94, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdateArcSettingsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          capacitySettingsName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(4224, __c132, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/capacitySettings/{capacitySettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCapacitySettingsRequest" });
+  }
+}
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15654,7 +17351,7 @@ function __c76(j: number): any {
           cloudManagementEndpoint: S.optional(S.String),
           aadClientId: S.optional(S.String),
           aadTenantId: S.optional(S.String),
-          desiredProperties: S.optional(__S(6058, __c189, 10)),
+          desiredProperties: S.optional(__S(7210, __c225, 10)),
         }),
       ).annotate({ identifier: "ClusterPatchProperties" });
     case 1:
@@ -15663,21 +17360,21 @@ function __c76(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
-          identity: S.optional(__S(8385, __c262, 1)),
-          properties: S.optional(__S(2432, __c76, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
+          identity: S.optional(__S(257, __c8, 1)),
+          properties: S.optional(__S(3072, __c96, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdateClusterRequest" });
   }
 }
-function __c77(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15685,19 +17382,19 @@ function __c77(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(6066, __c189, 18)),
+          properties: S.optional(__S(7218, __c225, 18)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSecretsLocations",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdateClusterSecretsLocationsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15705,14 +17402,14 @@ function __c78(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
-          identity: S.optional(__S(8385, __c262, 1)),
+          tags: S.optional(__S(7136, __c223, 0)),
+          identity: S.optional(__S(257, __c8, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdateEdgeMachineRequest" });
@@ -15723,17 +17420,17 @@ function __c78(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5266, __c164, 18)),
-          identity: S.optional(__S(6018, __c188, 2)),
+          properties: S.optional(__S(6066, __c189, 18)),
+          identity: S.optional(__S(7170, __c224, 2)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "UpdateEdgeMachineResponse" });
   }
 }
-function __c79(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15747,7 +17444,7 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          extensionParameters: S.optional(__S(2528, __c79, 0)),
+          extensionParameters: S.optional(__S(3168, __c99, 0)),
         }),
       ).annotate({ identifier: "ExtensionPatchProperties" });
     case 2:
@@ -15758,19 +17455,19 @@ function __c79(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           arcSettingName: S.String.pipe(T.Label()),
           extensionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2529, __c79, 1)),
+          properties: S.optional(__S(3169, __c99, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions/{extensionName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdateExtensionRequest" });
   }
 }
-function __c80(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15778,7 +17475,7 @@ function __c80(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           galleryImageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15795,16 +17492,16 @@ function __c80(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5632, __c176, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(6624, __c207, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateGalleryImageResponse" });
   }
 }
-function __c81(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15812,7 +17509,7 @@ function __c81(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           logicalNetworkName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15829,16 +17526,36 @@ function __c81(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7213, __c225, 13)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8397, __c262, 13)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateLogicalNetworkResponse" });
   }
 }
-function __c82(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClusterJobRequest" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15846,7 +17563,7 @@ function __c82(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           marketplaceGalleryImageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15863,16 +17580,16 @@ function __c82(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7328, __c229, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8512, __c266, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateMarketplaceGalleryImageResponse" });
   }
 }
-function __c83(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15880,7 +17597,7 @@ function __c83(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           networkInterfaceName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15897,16 +17614,16 @@ function __c83(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7427, __c232, 3)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8611, __c269, 3)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateNetworkInterfaceResponse" });
   }
 }
-function __c84(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15920,33 +17637,13 @@ function __c84(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/prepare",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UpdatesPrepareRequest" });
   }
 }
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          deploymentSettingsName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteDeploymentSettingsRequest" });
-  }
-}
-function __c86(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15954,7 +17651,7 @@ function __c86(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           storageContainerName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15971,16 +17668,16 @@ function __c86(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7905, __c247, 1)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(9089, __c284, 1)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateStorageContainerResponse" });
   }
 }
-function __c87(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15988,7 +17685,7 @@ function __c87(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           virtualHardDiskName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -16005,16 +17702,16 @@ function __c87(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(8256, __c258, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "UpdateVirtualHardDiskResponse" });
   }
 }
-function __c88(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16027,7 +17724,7 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataDisks: S.optional(__S(8514, __c266, 2)),
+          dataDisks: S.optional(__S(9538, __c298, 2)),
         }),
       ).annotate({ identifier: "StorageProfileUpdate" });
     case 2:
@@ -16041,25 +17738,25 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computerName: S.optional(S.String),
-          linuxConfiguration: S.optional(__S(2818, __c88, 2)),
-          windowsConfiguration: S.optional(__S(2818, __c88, 2)),
+          linuxConfiguration: S.optional(__S(3458, __c108, 2)),
+          windowsConfiguration: S.optional(__S(3458, __c108, 2)),
         }),
       ).annotate({ identifier: "OsProfileUpdate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          hardwareProfile: S.optional(__S(2816, __c88, 0)),
-          storageProfile: S.optional(__S(2817, __c88, 1)),
-          networkProfile: S.optional(__S(8515, __c266, 3)),
-          osProfile: S.optional(__S(2819, __c88, 3)),
+          hardwareProfile: S.optional(__S(3456, __c108, 0)),
+          storageProfile: S.optional(__S(3457, __c108, 1)),
+          networkProfile: S.optional(__S(9539, __c298, 3)),
+          osProfile: S.optional(__S(3459, __c108, 3)),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceUpdateProperties" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           resourceUri: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2820, __c88, 4)),
-          identity: S.optional(__S(2848, __c89, 0)),
+          properties: S.optional(__S(3460, __c108, 4)),
+          identity: S.optional(__S(3488, __c109, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -16071,7 +17768,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateVirtualMachineInstanceRequest" });
   }
 }
-function __c89(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16081,12 +17778,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateVirtualMachineInstanceRequestIdentity" });
   }
 }
-function __c90(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(3232, __c101, 0)),
+          certificates: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "RawCertificateData" });
     case 1:
@@ -16095,39 +17792,39 @@ function __c90(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(2880, __c90, 0)),
+          properties: S.optional(__S(3520, __c110, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/uploadCertificate",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "UploadClusterCertificateRequest" });
   }
 }
-function __c91(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceUri: S.String.pipe(T.Label()),
           edgeDeviceName: S.String.pipe(T.Label()),
-          edgeDeviceIds: __S(3232, __c101, 0),
+          edgeDeviceIds: __S(3840, __c120, 0),
           additionalInfo: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/validate",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ValidateEdgeDeviceRequest" });
   }
 }
-function __c92(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16139,7 +17836,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ValidateResponse" });
   }
 }
-function __c93(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16147,50 +17844,70 @@ function __c93(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
-          edgeMachineIds: __S(3232, __c101, 0),
+          edgeMachineIds: __S(3840, __c120, 0),
           additionalInfo: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/validate",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ValidateEdgeMachineRequest" });
   }
 }
-function __c94(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5216, __c163, 0));
+      return S.Array(__S(6016, __c188, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
-          ownershipVoucherDetails: __S(3008, __c94, 0),
+          ownershipVoucherDetails: __S(3648, __c114, 0),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/locations/{location}/validateOwnershipVouchers",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ValidateOwnershipVoucherRequest" });
     case 2:
-      return S.Array(__S(5280, __c165, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ownershipVoucherValidationDetails: __S(3010, __c94, 2),
+          ownershipVoucherValidationDetails: __S(3650, __c114, 2),
         }),
       ).annotate({ identifier: "ValidateOwnershipVouchersResponse" });
   }
 }
-function __c95(j: number): any {
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          deploymentSettingsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDeploymentSettingsRequest" });
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16211,10 +17928,10 @@ function __c95(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           virtualHardDiskName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(3040, __c95, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(3712, __c116, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16226,18 +17943,18 @@ function __c95(j: number): any {
       ).annotate({ identifier: "VirtualHardDisksCreateOrUpdateRequest" });
   }
 }
-function __c96(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hardwareProfile: S.optional(__S(8513, __c266, 1)),
-          networkProfile: S.optional(__S(8515, __c266, 3)),
-          osProfile: S.optional(__S(8521, __c266, 9)),
-          securityProfile: S.optional(__S(8523, __c266, 11)),
-          storageProfile: S.optional(__S(8525, __c266, 13)),
-          httpProxyConfig: S.optional(__S(8526, __c266, 14)),
-          guestAgentInstallStatus: S.optional(__S(8352, __c261, 0)),
+          hardwareProfile: S.optional(__S(9537, __c298, 1)),
+          networkProfile: S.optional(__S(9539, __c298, 3)),
+          osProfile: S.optional(__S(9545, __c298, 9)),
+          securityProfile: S.optional(__S(9547, __c298, 11)),
+          storageProfile: S.optional(__S(9549, __c298, 13)),
+          httpProxyConfig: S.optional(__S(9550, __c298, 14)),
+          guestAgentInstallStatus: S.optional(__S(224, __c7, 0)),
           resourceUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesInput" });
@@ -16245,9 +17962,9 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceUri: S.String.pipe(T.Label()),
-          properties: S.optional(__S(3072, __c96, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
-          identity: S.optional(__S(2848, __c89, 0)),
+          properties: S.optional(__S(3744, __c117, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
+          identity: S.optional(__S(3488, __c109, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16259,7 +17976,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "VirtualMachineInstancesCreateOrUpdateRequest" });
   }
 }
-function __c97(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16271,56 +17988,18 @@ function __c97(j: number): any {
             method: "DELETE",
             uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeDeviceRequest" });
   }
 }
-function __c98(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          edgeDeviceName: S.String.pipe(T.Label()),
-          jobsName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs/{jobsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteEdgeDeviceJobRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          edgeMachineName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteEdgeMachineRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clusterNodes: S.optional(__S(3232, __c101, 0)),
+          clusterNodes: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "ReconcileArcSettingsRequestProperties" });
     case 1:
@@ -16330,13 +18009,13 @@ function __c100(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           arcSettingName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(3200, __c100, 0)),
+          properties: S.optional(__S(3808, __c119, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/reconcile",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ArcSettingsReconcileRequest" });
@@ -16355,13 +18034,51 @@ function __c100(j: number): any {
       ).annotate({ identifier: "ArcSettingsReconcileResponse" });
   }
 }
-function __c101(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c102(j: number): any {
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          edgeDeviceName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEdgeDeviceJobRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEdgeMachineRequest" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16375,13 +18092,13 @@ function __c102(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/deploymentSettings/{deploymentSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineDeploymentSettingsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16395,13 +18112,13 @@ function __c103(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineDiskRequest" });
   }
 }
-function __c104(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16416,13 +18133,13 @@ function __c104(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/jobs/{jobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineDiskJobRequest" });
   }
 }
-function __c105(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16437,13 +18154,54 @@ function __c105(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/privilegedJobs/{privilegedJobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineDiskPrivilegedJobRequest" });
   }
 }
-function __c106(j: number): any {
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEdgeMachineGpuJobRequest" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEdgeMachineGpusRequest" });
+  }
+}
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16457,13 +18215,13 @@ function __c106(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/jobs/{jobsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineJobRequest" });
   }
 }
-function __c107(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16478,13 +18236,252 @@ function __c107(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}/jobs/{jobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineNetworkAdapterJobRequest" });
   }
 }
-function __c108(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          capacitySettingsName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(4224, __c132, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/capacitySettings/{capacitySettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CapacitySettingsCreateOrUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(4305, __c134, 17)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "CapacitySettingsCreateOrUpdateResponse" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appliedPolicy: S.optional(__S(4256, __c133, 0)),
+        }),
+      ).annotate({ identifier: "CapacitySettingPropertiesInput" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cpuOvercommitRatio: S.optional(S.Number),
+          systemReservationRatio: S.optional(S.Number),
+          failureDomainReservationCount: S.optional(S.Number),
+          reservedNodes: S.optional(__S(3840, __c120, 0)),
+        }),
+      ).annotate({ identifier: "AppliedCapacityPolicy" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          path: S.optional(S.String),
+          sizeInBytes: S.optional(S.String),
+          sizeRemainingInBytes: S.optional(S.String),
+          sizeConsumedInBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityVolumeSnapshot" });
+    case 1:
+      return S.Array(__S(4288, __c134, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          totalBytes: S.optional(S.Number),
+          consumedBytes: S.optional(S.Number),
+          effectiveAvailableBytes: S.optional(S.Number),
+          volumes: S.optional(__S(4289, __c134, 1)),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityStorageSnapshot" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          physicalCoreCount: S.optional(S.Number),
+          logicalCoreCount: S.optional(S.Number),
+          processorCount: S.optional(S.Number),
+          socketCount: S.optional(S.Number),
+          cpuOvercommitRatio: S.optional(S.Number),
+          totalEffectiveVirtualCpuCapacity: S.optional(S.Number),
+          workloadAllocatedVirtualCpu: S.optional(S.Number),
+          policyReservedVirtualCpu: S.optional(S.Number),
+          systemReservedVirtualCpu: S.optional(S.Number),
+          aggregateAvailableVirtualCpu: S.optional(S.Number),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityCpuSnapshot" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          totalBytes: S.optional(S.Number),
+          workloadAllocatedBytes: S.optional(S.Number),
+          policyReservedBytes: S.optional(S.Number),
+          systemReservedBytes: S.optional(S.Number),
+          aggregateAvailableBytes: S.optional(S.Number),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityMemorySnapshot" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          mode: S.optional(S.String),
+          partitionSizeInMB: S.optional(S.String),
+          totalAssignableGpuCount: S.optional(S.String),
+          reservedAssignableGpuCount: S.optional(S.String),
+          consumedAssignableGpuCount: S.optional(S.String),
+          totalPartitionableGpuCount: S.optional(S.String),
+          reservedPartitionableGpuCount: S.optional(S.String),
+          consumedPartitionableGpuCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityGpuGroup" });
+    case 6:
+      return S.Array(__S(4293, __c134, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          totalGpuCount: S.optional(S.Number),
+          assignableGpuCount: S.optional(S.Number),
+          consumedGpuCount: S.optional(S.Number),
+          totalPartitionCount: S.optional(S.Number),
+          consumedPartitionCount: S.optional(S.Number),
+          effectiveAvailablePartitionCount: S.optional(S.Number),
+          groups: S.optional(__S(4294, __c134, 6)),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityGpuSnapshot" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          totalLogicalNetworkCount: S.optional(S.Number),
+          availableLogicalNetworkCount: S.optional(S.Number),
+          staticLogicalNetworkCount: S.optional(S.Number),
+          dhcpLogicalNetworkCount: S.optional(S.Number),
+          totalStaticIpAddressCount: S.optional(S.Number),
+          allocatedStaticIpAddressCount: S.optional(S.Number),
+          effectiveAvailableStaticIpAddressCount: S.optional(S.Number),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacityNetworkingSnapshot" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          physicalCoreCount: S.optional(S.Number),
+          logicalCoreCount: S.optional(S.Number),
+          processorCount: S.optional(S.Number),
+          socketCount: S.optional(S.Number),
+          effectiveVirtualCpuCapacity: S.optional(S.Number),
+          systemReservedVirtualCpu: S.optional(S.Number),
+          workloadAllocatedVirtualCpu: S.optional(S.Number),
+          policyReservedVirtualCpu: S.optional(S.Number),
+          availableVirtualCpu: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MachineCpuCapacity" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          totalBytes: S.optional(S.Number),
+          systemReservedBytes: S.optional(S.Number),
+          workloadAllocatedBytes: S.optional(S.Number),
+          policyReservedBytes: S.optional(S.Number),
+          availableBytes: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MachineMemoryCapacity" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          totalGpuCount: S.optional(S.Number),
+          assignableGpuCount: S.optional(S.Number),
+          consumedGpuCount: S.optional(S.Number),
+          totalPartitionCount: S.optional(S.Number),
+          consumedPartitionCount: S.optional(S.Number),
+          effectiveAvailablePartitionCount: S.optional(S.Number),
+          groups: S.optional(__S(4294, __c134, 6)),
+        }),
+      ).annotate({ identifier: "MachineGpuCapacity" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          machineName: S.optional(S.String),
+          edgeMachineResourceId: S.optional(S.String),
+          arcMachineResourceId: S.optional(S.String),
+          machineState: S.optional(S.String),
+          connectivityStatus: S.optional(S.String),
+          cpu: S.optional(__S(4297, __c134, 9)),
+          memory: S.optional(__S(4298, __c134, 10)),
+          gpu: S.optional(__S(4299, __c134, 11)),
+        }),
+      ).annotate({ identifier: "CapacityMachineSnapshot" });
+    case 13:
+      return S.Array(__S(4300, __c134, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          workloadId: S.optional(S.String),
+          workloadName: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          workloadType: S.optional(S.String),
+          machineName: S.optional(S.String),
+          workloadState: S.optional(S.String),
+          virtualCpu: S.optional(S.Number),
+          memoryBytes: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CapacityWorkloadConsumption" });
+    case 15:
+      return S.Array(__S(4302, __c134, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          lastUpdated: S.optional(S.String),
+          storage: S.optional(__S(4290, __c134, 2)),
+          cpu: S.optional(__S(4291, __c134, 3)),
+          memory: S.optional(__S(4292, __c134, 4)),
+          gpu: S.optional(__S(4295, __c134, 7)),
+          networking: S.optional(__S(4296, __c134, 8)),
+          machines: S.optional(__S(4301, __c134, 13)),
+          workloads: S.optional(__S(4303, __c134, 15)),
+        }),
+      ).annotate({ identifier: "ReportedCapacitySnapshot" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          appliedPolicy: S.optional(__S(4256, __c133, 0)),
+          reportedCapacity: S.optional(__S(4304, __c134, 16)),
+          provisioningState: S.optional(S.String),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CapacitySettingProperties" });
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16498,13 +18495,13 @@ function __c108(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineSecuritySettingsOperationRequest" });
   }
 }
-function __c109(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16518,13 +18515,13 @@ function __c109(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/volumes/{volumeName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEdgeMachineVolumeRequest" });
   }
 }
-function __c110(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16539,13 +18536,13 @@ function __c110(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions/{extensionName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteExtensionRequest" });
   }
 }
-function __c111(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16564,7 +18561,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeleteGalleryImageRequest" });
   }
 }
-function __c112(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16574,37 +18571,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DeleteGalleryImageResponse" });
   }
 }
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default/checkHealth",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupHealthRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String.pipe(T.Header("Location"))),
-          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
-        }),
-      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupHealthResponse" });
-  }
-}
-function __c115(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16621,7 +18588,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "DeleteGuestAgentRequest" });
   }
 }
-function __c116(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16640,7 +18607,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeleteLogicalNetworkRequest" });
   }
 }
-function __c117(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16659,7 +18626,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DeleteMarketplaceGalleryImageRequest" });
   }
 }
-function __c118(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16678,7 +18645,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DeleteNetworkInterfaceRequest" });
   }
 }
-function __c119(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16692,13 +18659,13 @@ function __c119(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteSecuritySettingsRequest" });
   }
 }
-function __c120(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16717,7 +18684,37 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteStorageContainerRequest" });
   }
 }
-function __c121(j: number): any {
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default/checkHealth",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupHealthRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupHealthResponse" });
+  }
+}
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16731,13 +18728,13 @@ function __c121(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteUpdateRequest" });
   }
 }
-function __c122(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16752,13 +18749,13 @@ function __c122(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/updateRuns/{updateRunName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteUpdateRunRequest" });
   }
 }
-function __c123(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16771,13 +18768,13 @@ function __c123(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeleteUpdateSummaryRequest" });
   }
 }
-function __c124(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16796,27 +18793,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteVirtualHardDiskRequest" });
   }
 }
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          updateName: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default/checkUpdates",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupUpdatesRequest" });
-  }
-}
-function __c126(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16833,7 +18810,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeleteVirtualMachineInstanceRequest" });
   }
 }
-function __c127(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16844,54 +18821,56 @@ function __c127(j: number): any {
           cloudAccountName: S.optional(S.String),
           azureServiceEndpoint: S.optional(S.String),
           clusterPattern: S.optional(S.String),
+          witnessLunId: S.optional(S.String),
+          useManagedIdentityForWitness: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeploymentClusterInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          securitySettings: S.optional(__S(4160, __c130, 0)),
-          observability: S.optional(__S(4161, __c130, 1)),
-          cluster: S.optional(__S(4064, __c127, 0)),
+          securitySettings: S.optional(__S(4992, __c156, 0)),
+          observability: S.optional(__S(4993, __c156, 1)),
+          cluster: S.optional(__S(4896, __c153, 0)),
           identityProvider: S.optional(S.String),
-          storage: S.optional(__S(4164, __c130, 4)),
+          storage: S.optional(__S(4996, __c156, 4)),
           namingPrefix: S.optional(S.String),
           domainFqdn: S.optional(S.String),
-          infrastructureNetwork: S.optional(__S(4170, __c130, 10)),
-          physicalNodes: S.optional(__S(4172, __c130, 12)),
-          hostNetwork: S.optional(__S(4182, __c130, 22)),
-          sdnIntegration: S.optional(__S(4184, __c130, 24)),
+          infrastructureNetwork: S.optional(__S(5002, __c156, 10)),
+          physicalNodes: S.optional(__S(5004, __c156, 12)),
+          hostNetwork: S.optional(__S(5014, __c156, 22)),
+          sdnIntegration: S.optional(__S(5016, __c156, 24)),
           isManagementCluster: S.optional(S.Boolean),
           adouPath: S.optional(S.String),
           secretsLocation: S.optional(S.String),
-          secrets: S.optional(__S(5089, __c159, 1)),
-          optionalServices: S.optional(__S(4185, __c130, 25)),
-          localAvailabilityZones: S.optional(__S(5953, __c186, 1)),
-          assemblyInfo: S.optional(__S(8352, __c261, 0)),
+          secrets: S.optional(__S(6369, __c199, 1)),
+          optionalServices: S.optional(__S(5017, __c156, 25)),
+          localAvailabilityZones: S.optional(__S(7105, __c222, 1)),
+          assemblyInfo: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "DeploymentDataInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deploymentData: __S(4065, __c127, 1),
-          sbePartnerInfo: S.optional(__S(4191, __c130, 31)),
+          deploymentData: __S(4897, __c153, 1),
+          sbePartnerInfo: S.optional(__S(5023, __c156, 31)),
         }),
       ).annotate({ identifier: "ScaleUnitsInput" });
     case 3:
-      return S.Array(__S(4066, __c127, 2));
+      return S.Array(__S(4898, __c153, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          scaleUnits: __S(4067, __c127, 3),
+          scaleUnits: __S(4899, __c153, 3),
         }),
       ).annotate({ identifier: "DeploymentConfigurationInput" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          arcNodeResourceIds: __S(3232, __c101, 0),
+          arcNodeResourceIds: __S(3840, __c120, 0),
           deploymentMode: S.String,
           operationType: S.optional(S.String),
-          deploymentConfiguration: __S(4068, __c127, 4),
+          deploymentConfiguration: __S(4900, __c153, 4),
         }),
       ).annotate({ identifier: "DeploymentSettingsPropertiesInput" });
     case 6:
@@ -16901,13 +18880,13 @@ function __c127(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           deploymentSettingsName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4069, __c127, 5)),
+          properties: S.optional(__S(4901, __c153, 5)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "DeploymentSettingsCreateOrUpdateRequest" });
@@ -16918,14 +18897,14 @@ function __c127(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4200, __c131, 8)),
+          properties: S.optional(__S(5032, __c157, 8)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "DeploymentSettingsCreateOrUpdateResponse" });
   }
 }
-function __c128(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16959,21 +18938,21 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentSettingStorageAdapterIPInfo" });
     case 4:
-      return S.Array(__S(4099, __c128, 3));
+      return S.Array(__S(4931, __c154, 3));
   }
 }
-function __c129(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validationStatus: S.optional(__S(5061, __c158, 5)),
-          deploymentStatus: S.optional(__S(5061, __c158, 5)),
+          validationStatus: S.optional(__S(6341, __c198, 5)),
+          deploymentStatus: S.optional(__S(6341, __c198, 5)),
         }),
       ).annotate({ identifier: "EceReportedProperties" });
   }
 }
-function __c130(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17017,8 +18996,8 @@ function __c130(j: number): any {
         S.Struct({
           configurationMode: S.optional(S.String),
           storageType: S.optional(S.String),
-          s2d: S.optional(__S(4162, __c130, 2)),
-          san: S.optional(__S(4163, __c130, 3)),
+          s2d: S.optional(__S(4994, __c156, 2)),
+          san: S.optional(__S(4995, __c156, 3)),
         }),
       ).annotate({ identifier: "Storage" });
     case 5:
@@ -17029,30 +19008,30 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "IpPools" });
     case 6:
-      return S.Array(__S(4165, __c130, 5));
+      return S.Array(__S(4997, __c156, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           dnsZoneName: S.optional(S.String),
-          dnsForwarder: S.optional(__S(3232, __c101, 0)),
+          dnsForwarder: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "DnsZones" });
     case 8:
-      return S.Array(__S(4167, __c130, 7));
+      return S.Array(__S(4999, __c156, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           subnetMask: S.optional(S.String),
           gateway: S.optional(S.String),
-          ipPools: S.optional(__S(4166, __c130, 6)),
+          ipPools: S.optional(__S(4998, __c156, 6)),
           dnsServerConfig: S.optional(S.String),
-          dnsZones: S.optional(__S(4168, __c130, 8)),
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsZones: S.optional(__S(5000, __c156, 8)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
           useDhcp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InfrastructureNetwork" });
     case 10:
-      return S.Array(__S(4169, __c130, 9));
+      return S.Array(__S(5001, __c156, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -17061,34 +19040,34 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "PhysicalNodes" });
     case 12:
-      return S.Array(__S(4171, __c130, 11));
+      return S.Array(__S(5003, __c156, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          trafficType: S.optional(__S(3232, __c101, 0)),
-          adapter: S.optional(__S(3232, __c101, 0)),
+          trafficType: S.optional(__S(3840, __c120, 0)),
+          adapter: S.optional(__S(3840, __c120, 0)),
           overrideVirtualSwitchConfiguration: S.optional(S.Boolean),
-          virtualSwitchConfigurationOverrides: S.optional(__S(4096, __c128, 0)),
+          virtualSwitchConfigurationOverrides: S.optional(__S(4928, __c154, 0)),
           overrideQosPolicy: S.optional(S.Boolean),
-          qosPolicyOverrides: S.optional(__S(4097, __c128, 1)),
+          qosPolicyOverrides: S.optional(__S(4929, __c154, 1)),
           overrideAdapterProperty: S.optional(S.Boolean),
-          adapterPropertyOverrides: S.optional(__S(4098, __c128, 2)),
+          adapterPropertyOverrides: S.optional(__S(4930, __c154, 2)),
         }),
       ).annotate({ identifier: "DeploymentSettingIntents" });
     case 14:
-      return S.Array(__S(4173, __c130, 13));
+      return S.Array(__S(5005, __c156, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           networkAdapterName: S.optional(S.String),
           vlanId: S.optional(S.String),
-          storageAdapterIPInfo: S.optional(__S(4100, __c128, 4)),
+          storageAdapterIPInfo: S.optional(__S(4932, __c154, 4)),
         }),
       ).annotate({ identifier: "DeploymentSettingStorageNetworks" });
     case 16:
-      return S.Array(__S(4175, __c130, 15));
+      return S.Array(__S(5007, __c156, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -17108,26 +19087,26 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SanAdapterIPConfig" });
     case 19:
-      return S.Array(__S(4178, __c130, 18));
+      return S.Array(__S(5010, __c156, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          adapterProperties: S.optional(__S(4177, __c130, 17)),
-          adapterIPConfig: S.optional(__S(4179, __c130, 19)),
+          adapterProperties: S.optional(__S(5009, __c156, 17)),
+          adapterIPConfig: S.optional(__S(5011, __c156, 19)),
         }),
       ).annotate({ identifier: "SanClusterNetworkConfig" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          clusterNetworkConfig: S.optional(__S(4180, __c130, 20)),
+          clusterNetworkConfig: S.optional(__S(5012, __c156, 20)),
         }),
       ).annotate({ identifier: "SanNetworks" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          intents: S.optional(__S(4174, __c130, 14)),
-          storageNetworks: S.optional(__S(4176, __c130, 16)),
-          sanNetworks: S.optional(__S(4181, __c130, 21)),
+          intents: S.optional(__S(5006, __c156, 14)),
+          storageNetworks: S.optional(__S(5008, __c156, 16)),
+          sanNetworks: S.optional(__S(5013, __c156, 21)),
           storageConnectivitySwitchless: S.optional(S.Boolean),
           enableStorageAutoIp: S.optional(S.Boolean),
         }),
@@ -17143,13 +19122,15 @@ function __c130(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          networkController: S.optional(__S(4183, __c130, 23)),
+          networkController: S.optional(__S(5015, __c156, 23)),
         }),
       ).annotate({ identifier: "SdnIntegration" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           customLocation: S.optional(S.String),
+          capacityPolicy: S.optional(__S(4256, __c133, 0)),
+          confidentialVmIntent: S.optional(S.String),
         }),
       ).annotate({ identifier: "OptionalServices" });
     case 26:
@@ -17170,7 +19151,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SbePartnerProperties" });
     case 28:
-      return S.Array(__S(4187, __c130, 27));
+      return S.Array(__S(5019, __c156, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -17180,18 +19161,18 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SbeCredentials" });
     case 30:
-      return S.Array(__S(4189, __c130, 29));
+      return S.Array(__S(5021, __c156, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          sbeDeploymentInfo: S.optional(__S(4186, __c130, 26)),
-          partnerProperties: S.optional(__S(4188, __c130, 28)),
-          credentialList: S.optional(__S(4190, __c130, 30)),
+          sbeDeploymentInfo: S.optional(__S(5018, __c156, 26)),
+          partnerProperties: S.optional(__S(5020, __c156, 28)),
+          credentialList: S.optional(__S(5022, __c156, 30)),
         }),
       ).annotate({ identifier: "SbePartnerInfo" });
   }
 }
-function __c131(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17203,6 +19184,8 @@ function __c131(j: number): any {
           azureServiceEndpoint: S.optional(S.String),
           hardwareClass: S.optional(S.String),
           clusterPattern: S.optional(S.String),
+          witnessLunId: S.optional(S.String),
+          useManagedIdentityForWitness: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeploymentCluster" });
     case 1:
@@ -17215,67 +19198,67 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "AssemblyInfoPayload" });
     case 2:
-      return S.Array(__S(4193, __c131, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           packageVersion: S.optional(S.String),
-          payload: S.optional(__S(4194, __c131, 2)),
+          payload: S.optional(__S(5026, __c157, 2)),
         }),
       ).annotate({ identifier: "AssemblyInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          securitySettings: S.optional(__S(4160, __c130, 0)),
-          observability: S.optional(__S(4161, __c130, 1)),
-          cluster: S.optional(__S(4192, __c131, 0)),
+          securitySettings: S.optional(__S(4992, __c156, 0)),
+          observability: S.optional(__S(4993, __c156, 1)),
+          cluster: S.optional(__S(5024, __c157, 0)),
           identityProvider: S.optional(S.String),
-          storage: S.optional(__S(4164, __c130, 4)),
+          storage: S.optional(__S(4996, __c156, 4)),
           namingPrefix: S.optional(S.String),
           domainFqdn: S.optional(S.String),
-          infrastructureNetwork: S.optional(__S(4170, __c130, 10)),
-          physicalNodes: S.optional(__S(4172, __c130, 12)),
-          hostNetwork: S.optional(__S(4182, __c130, 22)),
-          sdnIntegration: S.optional(__S(4184, __c130, 24)),
+          infrastructureNetwork: S.optional(__S(5002, __c156, 10)),
+          physicalNodes: S.optional(__S(5004, __c156, 12)),
+          hostNetwork: S.optional(__S(5014, __c156, 22)),
+          sdnIntegration: S.optional(__S(5016, __c156, 24)),
           isManagementCluster: S.optional(S.Boolean),
           adouPath: S.optional(S.String),
           secretsLocation: S.optional(S.String),
-          secrets: S.optional(__S(5089, __c159, 1)),
-          optionalServices: S.optional(__S(4185, __c130, 25)),
-          localAvailabilityZones: S.optional(__S(5953, __c186, 1)),
-          assemblyInfo: S.optional(__S(4195, __c131, 3)),
+          secrets: S.optional(__S(6369, __c199, 1)),
+          optionalServices: S.optional(__S(5017, __c156, 25)),
+          localAvailabilityZones: S.optional(__S(7105, __c222, 1)),
+          assemblyInfo: S.optional(__S(5027, __c157, 3)),
         }),
       ).annotate({ identifier: "DeploymentData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deploymentData: __S(4196, __c131, 4),
-          sbePartnerInfo: S.optional(__S(4191, __c130, 31)),
+          deploymentData: __S(5028, __c157, 4),
+          sbePartnerInfo: S.optional(__S(5023, __c156, 31)),
         }),
       ).annotate({ identifier: "ScaleUnits" });
     case 6:
-      return S.Array(__S(4197, __c131, 5));
+      return S.Array(__S(5029, __c157, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          scaleUnits: __S(4198, __c131, 6),
+          scaleUnits: __S(5030, __c157, 6),
         }),
       ).annotate({ identifier: "DeploymentConfiguration" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
-          arcNodeResourceIds: __S(3232, __c101, 0),
+          arcNodeResourceIds: __S(3840, __c120, 0),
           deploymentMode: S.String,
           operationType: S.optional(S.String),
-          deploymentConfiguration: __S(4199, __c131, 7),
-          reportedProperties: S.optional(__S(4128, __c129, 0)),
+          deploymentConfiguration: __S(5031, __c157, 7),
+          reportedProperties: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "DeploymentSettingsProperties" });
   }
 }
-function __c132(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17297,12 +19280,12 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "HciRemoteSupportJobPropertiesInput" });
     case 2:
-      return S.Union([__S(4224, __c132, 0), __S(4225, __c132, 1)]);
+      return S.Union([__S(5056, __c158, 0), __S(5057, __c158, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          properties: __S(4226, __c132, 2),
+          properties: __S(5058, __c158, 2),
         }),
       ).annotate({ identifier: "HciEdgeDeviceJobInput" });
     case 4:
@@ -17311,19 +19294,19 @@ function __c132(j: number): any {
           resourceUri: S.String.pipe(T.Label()),
           edgeDeviceName: S.String.pipe(T.Label()),
           jobsName: S.String.pipe(T.Label()),
-          body: __S(4227, __c132, 3).pipe(T.HttpBody()),
+          body: __S(5059, __c158, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs/{jobsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeDeviceJobsCreateOrUpdateRequest" });
   }
 }
-function __c133(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17337,14 +19320,14 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "LogCollectionJobSession" });
     case 1:
-      return S.Array(__S(4256, __c133, 0));
+      return S.Array(__S(5088, __c159, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           percentComplete: S.optional(S.Number),
-          validationStatus: S.optional(__S(5061, __c158, 5)),
-          deploymentStatus: S.optional(__S(5061, __c158, 5)),
-          logCollectionSessionDetails: S.optional(__S(4257, __c133, 1)),
+          validationStatus: S.optional(__S(6341, __c198, 5)),
+          deploymentStatus: S.optional(__S(6341, __c198, 5)),
+          logCollectionSessionDetails: S.optional(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "LogCollectionReportedProperties" });
     case 3:
@@ -17368,28 +19351,28 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "RemoteSupportSession" });
     case 5:
-      return S.Array(__S(4260, __c133, 4));
+      return S.Array(__S(5092, __c159, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           percentComplete: S.optional(S.Number),
-          validationStatus: S.optional(__S(5061, __c158, 5)),
-          deploymentStatus: S.optional(__S(5061, __c158, 5)),
-          nodeSettings: S.optional(__S(4259, __c133, 3)),
-          sessionDetails: S.optional(__S(4261, __c133, 5)),
+          validationStatus: S.optional(__S(6341, __c198, 5)),
+          deploymentStatus: S.optional(__S(6341, __c198, 5)),
+          nodeSettings: S.optional(__S(5091, __c159, 3)),
+          sessionDetails: S.optional(__S(5093, __c159, 5)),
         }),
       ).annotate({ identifier: "RemoteSupportJobReportedProperties" });
   }
 }
-function __c134(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(4323, __c135, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5155, __c161, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "EdgeDeviceJobsCreateOrUpdateResponse",
       });
   }
 }
-function __c135(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17404,7 +19387,7 @@ function __c135(j: number): any {
           fromDate: S.String,
           toDate: S.String,
           lastLogGenerated: S.optional(S.String),
-          reportedProperties: S.optional(__S(4258, __c133, 2)),
+          reportedProperties: S.optional(__S(5090, __c159, 2)),
         }),
       ).annotate({ identifier: "HciCollectLogJobProperties" });
     case 1:
@@ -17420,11 +19403,11 @@ function __c135(j: number): any {
           accessLevel: S.String,
           expirationTimestamp: S.String,
           type: S.String,
-          reportedProperties: S.optional(__S(4262, __c133, 6)),
+          reportedProperties: S.optional(__S(5094, __c159, 6)),
         }),
       ).annotate({ identifier: "HciRemoteSupportJobProperties" });
     case 2:
-      return S.Union([__S(4320, __c135, 0), __S(4321, __c135, 1)]);
+      return S.Union([__S(5152, __c161, 0), __S(5153, __c161, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -17433,24 +19416,24 @@ function __c135(j: number): any {
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
           kind: S.String,
-          properties: __S(4322, __c135, 2),
+          properties: __S(5154, __c161, 2),
         }),
       ).annotate({ identifier: "HciEdgeDeviceJob" });
   }
 }
-function __c136(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceConfiguration: S.optional(__S(4450, __c139, 2)),
+          deviceConfiguration: S.optional(__S(5282, __c165, 2)),
         }),
       ).annotate({ identifier: "HciEdgeDevicePropertiesInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          properties: S.optional(__S(4352, __c136, 0)),
+          properties: S.optional(__S(5184, __c162, 0)),
         }),
       ).annotate({ identifier: "HciEdgeDeviceInput" });
     case 2:
@@ -17458,19 +19441,19 @@ function __c136(j: number): any {
         S.Struct({
           resourceUri: S.String.pipe(T.Label()),
           edgeDeviceName: S.String.pipe(T.Label()),
-          body: __S(4353, __c136, 1).pipe(T.HttpBody()),
+          body: __S(5185, __c162, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeDevicesCreateOrUpdateRequest" });
   }
 }
-function __c137(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17479,27 +19462,43 @@ function __c137(j: number): any {
         }),
       ).annotate({ identifier: "HciValidationFailureDetail" });
     case 1:
-      return S.Array(__S(4384, __c137, 0));
+      return S.Array(__S(5216, __c163, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           extensionName: S.optional(S.String),
           state: S.optional(S.String),
-          errorDetails: S.optional(__S(4385, __c137, 1)),
+          errorDetails: S.optional(__S(5217, __c163, 1)),
           extensionResourceId: S.optional(S.String),
           typeHandlerVersion: S.optional(S.String),
           managedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "HciEdgeDeviceArcExtension" });
     case 3:
-      return S.Array(__S(4386, __c137, 2));
+      return S.Array(__S(5218, __c163, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          extensions: S.optional(__S(4387, __c137, 3)),
+          extensions: S.optional(__S(5219, __c163, 3)),
         }),
       ).annotate({ identifier: "ExtensionProfile" });
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IgvmStatusDetail" });
+    case 6:
+      return S.Array(__S(5221, __c163, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          igvmStatus: S.optional(S.String),
+          statusDetails: S.optional(__S(5222, __c163, 6)),
+        }),
+      ).annotate({ identifier: "ConfidentialVmProfile" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           adapterName: S.optional(S.String),
@@ -17509,7 +19508,7 @@ function __c137(j: number): any {
           ip4Address: S.optional(S.String),
           subnetMask: S.optional(S.String),
           defaultGateway: S.optional(S.String),
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
           defaultIsolationId: S.optional(S.String),
           macAddress: S.optional(S.String),
           slot: S.optional(S.String),
@@ -17520,9 +19519,9 @@ function __c137(j: number): any {
           rdmaCapability: S.optional(S.String),
         }),
       ).annotate({ identifier: "HciNicDetail" });
-    case 6:
-      return S.Array(__S(4389, __c137, 5));
-    case 7:
+    case 9:
+      return S.Array(__S(5224, __c163, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           switchId: S.optional(S.String),
@@ -17530,19 +19529,19 @@ function __c137(j: number): any {
           extensionEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SwitchExtension" });
-    case 8:
-      return S.Array(__S(4391, __c137, 7));
-    case 9:
+    case 11:
+      return S.Array(__S(5226, __c163, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           switchName: S.optional(S.String),
           switchType: S.optional(S.String),
-          extensions: S.optional(__S(4392, __c137, 8)),
+          extensions: S.optional(__S(5227, __c163, 11)),
         }),
       ).annotate({ identifier: "SwitchDetail" });
-    case 10:
-      return S.Array(__S(4393, __c137, 9));
-    case 11:
+    case 13:
+      return S.Array(__S(5228, __c163, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.Number),
@@ -17555,38 +19554,38 @@ function __c137(j: number): any {
           isOnlyStretch: S.optional(S.Boolean),
           isNetworkIntentType: S.optional(S.Boolean),
           intentName: S.optional(S.String),
-          intentAdapters: S.optional(__S(3232, __c101, 0)),
+          intentAdapters: S.optional(__S(3840, __c120, 0)),
           overrideVirtualSwitchConfiguration: S.optional(S.Boolean),
-          virtualSwitchConfigurationOverrides: S.optional(__S(4096, __c128, 0)),
+          virtualSwitchConfigurationOverrides: S.optional(__S(4928, __c154, 0)),
           overrideQosPolicy: S.optional(S.Boolean),
-          qosPolicyOverrides: S.optional(__S(4097, __c128, 1)),
+          qosPolicyOverrides: S.optional(__S(4929, __c154, 1)),
           overrideAdapterProperty: S.optional(S.Boolean),
-          adapterPropertyOverrides: S.optional(__S(4098, __c128, 2)),
+          adapterPropertyOverrides: S.optional(__S(4930, __c154, 2)),
         }),
       ).annotate({ identifier: "HciEdgeDeviceIntents" });
-    case 12:
-      return S.Array(__S(4395, __c137, 11));
-    case 13:
+    case 15:
+      return S.Array(__S(5230, __c163, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           networkAdapterName: S.optional(S.String),
           storageVlanId: S.optional(S.String),
-          storageAdapterIPInfo: S.optional(__S(4100, __c128, 4)),
+          storageAdapterIPInfo: S.optional(__S(4932, __c154, 4)),
         }),
       ).annotate({ identifier: "HciEdgeDeviceStorageNetworks" });
-    case 14:
-      return S.Array(__S(4397, __c137, 13));
-    case 15:
+    case 17:
+      return S.Array(__S(5232, __c163, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          intents: S.optional(__S(4396, __c137, 12)),
-          storageNetworks: S.optional(__S(4398, __c137, 14)),
+          intents: S.optional(__S(5231, __c163, 15)),
+          storageNetworks: S.optional(__S(5233, __c163, 17)),
           storageConnectivitySwitchless: S.optional(S.Boolean),
           enableStorageAutoIp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HciEdgeDeviceHostNetwork" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           sdnStatus: S.optional(S.String),
@@ -17594,16 +19593,16 @@ function __c137(j: number): any {
           sdnApiAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "SdnProperties" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          nicDetails: S.optional(__S(4390, __c137, 6)),
-          switchDetails: S.optional(__S(4394, __c137, 10)),
-          hostNetwork: S.optional(__S(4399, __c137, 15)),
-          sdnProperties: S.optional(__S(4400, __c137, 16)),
+          nicDetails: S.optional(__S(5225, __c163, 9)),
+          switchDetails: S.optional(__S(5229, __c163, 13)),
+          hostNetwork: S.optional(__S(5234, __c163, 18)),
+          sdnProperties: S.optional(__S(5235, __c163, 19)),
         }),
       ).annotate({ identifier: "HciNetworkProfile" });
-    case 18:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
@@ -17613,15 +19612,15 @@ function __c137(j: number): any {
       ).annotate({ identifier: "SbeDeploymentPackageInfo" });
   }
 }
-function __c138(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(4458, __c139, 10).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5290, __c165, 10).pipe(T.RawResponseRoot())).annotate({
         identifier: "EdgeDevicesCreateOrUpdateResponse",
       });
   }
 }
-function __c139(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17633,16 +19632,16 @@ function __c139(j: number): any {
           ip4Address: S.optional(S.String),
           subnetMask: S.optional(S.String),
           defaultGateway: S.optional(S.String),
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
           defaultIsolationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "NicDetail" });
     case 1:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(5280, __c165, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nicDetails: S.optional(__S(4449, __c139, 1)),
+          nicDetails: S.optional(__S(5281, __c165, 1)),
           deviceMetadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceConfiguration" });
@@ -17665,12 +19664,12 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "EdgeDeviceDisks" });
     case 5:
-      return S.Array(__S(4452, __c139, 4));
+      return S.Array(__S(5284, __c165, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           poolableDisksCount: S.optional(S.Number),
-          disks: S.optional(__S(4453, __c139, 5)),
+          disks: S.optional(__S(5285, __c165, 5)),
         }),
       ).annotate({ identifier: "HciStorageProfile" });
     case 7:
@@ -17683,21 +19682,22 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceState: S.optional(S.String),
-          extensionProfile: S.optional(__S(4388, __c137, 4)),
+          extensionProfile: S.optional(__S(5220, __c163, 4)),
           lastSyncTimestamp: S.optional(S.String),
-          networkProfile: S.optional(__S(4401, __c137, 17)),
-          osProfile: S.optional(__S(4451, __c139, 3)),
-          sbeDeploymentPackageInfo: S.optional(__S(4402, __c137, 18)),
-          storageProfile: S.optional(__S(4454, __c139, 6)),
-          hardwareProfile: S.optional(__S(4455, __c139, 7)),
+          confidentialVmProfile: S.optional(__S(5223, __c163, 7)),
+          networkProfile: S.optional(__S(5236, __c163, 20)),
+          osProfile: S.optional(__S(5283, __c165, 3)),
+          sbeDeploymentPackageInfo: S.optional(__S(5237, __c163, 21)),
+          storageProfile: S.optional(__S(5286, __c165, 6)),
+          hardwareProfile: S.optional(__S(5287, __c165, 7)),
         }),
       ).annotate({ identifier: "HciReportedProperties" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deviceConfiguration: S.optional(__S(4450, __c139, 2)),
+          deviceConfiguration: S.optional(__S(5282, __c165, 2)),
           provisioningState: S.optional(S.String),
-          reportedProperties: S.optional(__S(4456, __c139, 8)),
+          reportedProperties: S.optional(__S(5288, __c165, 8)),
         }),
       ).annotate({ identifier: "HciEdgeDeviceProperties" });
     case 10:
@@ -17708,17 +19708,17 @@ function __c139(j: number): any {
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
           kind: S.String,
-          properties: S.optional(__S(4457, __c139, 9)),
+          properties: S.optional(__S(5289, __c165, 9)),
         }),
       ).annotate({ identifier: "HciEdgeDevice" });
   }
 }
-function __c140(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentConfiguration: __S(4523, __c141, 11),
+          deploymentConfiguration: __S(5355, __c167, 11),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentSettingPropertiesInput" });
     case 1:
@@ -17728,13 +19728,13 @@ function __c140(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
           deploymentSettingName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4480, __c140, 0)),
+          properties: S.optional(__S(5312, __c166, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/deploymentSettings/{deploymentSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineDeploymentSettingsCreateOrUpdateRequest" });
@@ -17745,14 +19745,14 @@ function __c140(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4524, __c141, 12)),
+          properties: S.optional(__S(5356, __c167, 12)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentSettingsCreateOrUpdateResponse" });
   }
 }
-function __c141(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17770,23 +19770,23 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "IscsiTargetPortalAddress" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(5345, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           networkAdapterName: S.optional(S.String),
           vlanId: S.optional(S.Number),
           addressPrefix: S.optional(S.String),
-          targetPortalAddresses: S.optional(__S(4514, __c141, 2)),
+          targetPortalAddresses: S.optional(__S(5346, __c167, 2)),
         }),
       ).annotate({ identifier: "IscsiAdapterIPConfig" });
     case 4:
-      return S.Array(__S(4515, __c141, 3));
+      return S.Array(__S(5347, __c167, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          adapterProperties: S.optional(__S(4512, __c141, 0)),
-          adapterIPConfig: S.optional(__S(4516, __c141, 4)),
+          adapterProperties: S.optional(__S(5344, __c167, 0)),
+          adapterIPConfig: S.optional(__S(5348, __c167, 4)),
         }),
       ).annotate({ identifier: "IscsiNetworkConfig" });
     case 6:
@@ -17798,8 +19798,8 @@ function __c141(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          iScsiNetworkConfig: S.optional(__S(4517, __c141, 5)),
-          chapSettings: S.optional(__S(4518, __c141, 6)),
+          iScsiNetworkConfig: S.optional(__S(5349, __c167, 5)),
+          chapSettings: S.optional(__S(5350, __c167, 6)),
           initiatorIqn: S.optional(S.String),
         }),
       ).annotate({ identifier: "IscsiConfig" });
@@ -17807,50 +19807,50 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           storageType: S.String,
-          iScsiConfig: S.optional(__S(4519, __c141, 7)),
-          secrets: S.optional(__S(5089, __c159, 1)),
+          iScsiConfig: S.optional(__S(5351, __c167, 7)),
+          secrets: S.optional(__S(6369, __c199, 1)),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deploymentData: __S(4520, __c141, 8),
+          deploymentData: __S(5352, __c167, 8),
         }),
       ).annotate({ identifier: "EdgeMachineScaleUnits" });
     case 10:
-      return S.Array(__S(4521, __c141, 9));
+      return S.Array(__S(5353, __c167, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          scaleUnits: __S(4522, __c141, 10),
+          scaleUnits: __S(5354, __c167, 10),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentConfiguration" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
-          deploymentConfiguration: __S(4523, __c141, 11),
-          reportedProperties: S.optional(__S(4128, __c129, 0)),
+          deploymentConfiguration: __S(5355, __c167, 11),
+          reportedProperties: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "EdgeMachineDeploymentSettingProperties" });
   }
 }
-function __c142(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
           sizeInBytes: S.String,
           path: S.String,
           fileSystem: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateVolumeJobPropertiesInput" });
     case 1:
-      return S.Union([__S(4544, __c142, 0), __S(4608, __c144, 0)]);
+      return S.Union([__S(5376, __c168, 0), __S(5440, __c170, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17859,13 +19859,13 @@ function __c142(j: number): any {
           edgeMachineName: S.String.pipe(T.Label()),
           diskName: S.String.pipe(T.Label()),
           jobName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4545, __c142, 1)),
+          properties: S.optional(__S(5377, __c168, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/jobs/{jobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineDiskJobsCreateOrUpdateRequest" });
@@ -17876,17 +19876,17 @@ function __c142(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4642, __c145, 2)),
+          properties: S.optional(__S(5474, __c171, 2)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineDiskJobsCreateOrUpdateResponse" });
   }
 }
-function __c143(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4577, __c143, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5409, __c169, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17896,43 +19896,43 @@ function __c143(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(4576, __c143, 0)),
-          exception: S.optional(__S(3232, __c101, 0)),
+          steps: S.optional(__S(5408, __c169, 0)),
+          exception: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "DiskDeploymentStep" });
     case 2:
-      return S.Array(__S(4577, __c143, 1));
+      return S.Array(__S(5409, __c169, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          steps: S.optional(__S(4578, __c143, 2)),
+          steps: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "DiskActionStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           percentComplete: S.optional(S.Number),
-          validationStatus: S.optional(__S(4579, __c143, 3)),
-          deploymentStatus: S.optional(__S(4579, __c143, 3)),
+          validationStatus: S.optional(__S(5411, __c169, 3)),
+          deploymentStatus: S.optional(__S(5411, __c169, 3)),
         }),
       ).annotate({ identifier: "DiskJobReportedProperties" });
   }
 }
-function __c144(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
           resolutionStrategy: S.String,
         }),
       ).annotate({ identifier: "SyncConfigurationJobPropertiesInput" });
   }
 }
-function __c145(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17944,8 +19944,8 @@ function __c145(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4580, __c143, 4)),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5412, __c169, 4)),
           sizeInBytes: S.String,
           path: S.String,
           fileSystem: S.optional(S.String),
@@ -17962,23 +19962,43 @@ function __c145(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4580, __c143, 4)),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5412, __c169, 4)),
           resolutionStrategy: S.String,
         }),
       ).annotate({ identifier: "SyncConfigurationJobProperties" });
     case 2:
-      return S.Union([__S(4640, __c145, 0), __S(4641, __c145, 1)]);
+      return S.Union([__S(5472, __c171, 0), __S(5473, __c171, 1)]);
   }
 }
-function __c146(j: number): any {
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          updateName: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default/checkUpdates",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CheckUpdateSummariesOperationGroupUpdatesRequest" });
+  }
+}
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
           volumePath: S.String,
           confirmDeletion: S.optional(S.Boolean),
         }),
@@ -17991,13 +20011,13 @@ function __c146(j: number): any {
           edgeMachineName: S.String.pipe(T.Label()),
           diskName: S.String.pipe(T.Label()),
           privilegedJobName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4672, __c146, 0)),
+          properties: S.optional(__S(5536, __c173, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/privilegedJobs/{privilegedJobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineDiskPrivilegedJobsCreateOrUpdateRequest" });
@@ -18008,14 +20028,14 @@ function __c146(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4704, __c147, 0)),
+          properties: S.optional(__S(5568, __c174, 0)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineDiskPrivilegedJobsCreateOrUpdateResponse" });
   }
 }
-function __c147(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18027,20 +20047,20 @@ function __c147(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4580, __c143, 4)),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5412, __c169, 4)),
           volumePath: S.String,
           confirmDeletion: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeleteVolumeJobProperties" });
   }
 }
-function __c148(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          diskConfiguration: S.optional(__S(4770, __c149, 2)),
+          diskConfiguration: S.optional(__S(5634, __c176, 2)),
         }),
       ).annotate({ identifier: "EdgeMachineDiskPropertiesInput" });
     case 1:
@@ -18050,13 +20070,13 @@ function __c148(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
           diskName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4736, __c148, 0)),
+          properties: S.optional(__S(5600, __c175, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineDisksCreateOrUpdateRequest" });
@@ -18067,14 +20087,14 @@ function __c148(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4774, __c149, 6)),
+          properties: S.optional(__S(5638, __c176, 6)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineDisksCreateOrUpdateResponse" });
   }
 }
-function __c149(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18085,11 +20105,11 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "DiskVolumeConfiguration" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5632, __c176, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumes: S.optional(__S(4769, __c149, 1)),
+          volumes: S.optional(__S(5633, __c176, 1)),
         }),
       ).annotate({ identifier: "DiskConfiguration" });
     case 3:
@@ -18108,7 +20128,7 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "DiskVolumeReportedProperties" });
     case 4:
-      return S.Array(__S(4771, __c149, 3));
+      return S.Array(__S(5635, __c176, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -18124,29 +20144,196 @@ function __c149(j: number): any {
           busLocation: S.optional(S.String),
           unallocatedSizeInBytes: S.optional(S.String),
           state: S.optional(S.String),
-          volumes: S.optional(__S(4772, __c149, 4)),
+          volumes: S.optional(__S(5636, __c176, 4)),
         }),
       ).annotate({ identifier: "DiskReportedProperties" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          diskConfiguration: S.optional(__S(4770, __c149, 2)),
-          reportedProperties: S.optional(__S(4773, __c149, 5)),
+          diskConfiguration: S.optional(__S(5634, __c176, 2)),
+          reportedProperties: S.optional(__S(5637, __c176, 5)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineDiskProperties" });
   }
 }
-function __c150(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
-          downloadRequest: __S(4865, __c152, 1),
-          reportedProperties: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
+          partitionCount: S.Number,
+        }),
+      ).annotate({ identifier: "CreatePartitionGpuJobPropertiesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(5664, __c177, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "EdgeMachineGpuJobsCreateOrUpdateRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5696, __c178, 0)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "EdgeMachineGpuJobsCreateOrUpdateResponse" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          gpuId: S.optional(S.String),
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          partitionCount: S.Number,
+        }),
+      ).annotate({ identifier: "CreatePartitionGpuJobProperties" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(224, __c7, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "EdgeMachineGpusCreateOrUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5765, __c180, 5)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "EdgeMachineGpusCreateOrUpdateResponse" });
+  }
+}
+function __c180(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workloadId: S.optional(S.String),
+          workloadName: S.optional(S.String),
+          workloadStatus: S.optional(S.String),
+          workloadType: S.optional(S.String),
+          slotLocation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ddaPool: S.optional(S.String),
+          workloadDetail: S.optional(__S(5760, __c180, 0)),
+        }),
+      ).annotate({ identifier: "DdaDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          uniqueId: S.optional(S.String),
+          partitionId: S.optional(S.Number),
+          currentVram: S.optional(S.String),
+          currentEncode: S.optional(S.String),
+          currentDecode: S.optional(S.String),
+          workloadDetail: S.optional(__S(5760, __c180, 0)),
+        }),
+      ).annotate({ identifier: "PartitionDetails" });
+    case 3:
+      return S.Array(__S(5762, __c180, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          partitionableGpuName: S.optional(S.String),
+          partitionSizeMb: S.optional(S.String),
+          totalPartitions: S.optional(S.Number),
+          availablePartitions: S.optional(S.Number),
+          assignedPartitions: S.optional(S.Number),
+          availableEncode: S.optional(S.String),
+          availableDecode: S.optional(S.String),
+          availableVram: S.optional(S.String),
+          totalVram: S.optional(S.String),
+          validPartitionCount: S.optional(__S(3840, __c120, 0)),
+          partitions: S.optional(__S(5763, __c180, 3)),
+        }),
+      ).annotate({ identifier: "GpuPartitionDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          provisioningState: S.optional(S.String),
+          gpuId: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          model: S.optional(S.String),
+          status: S.optional(S.String),
+          pciLocation: S.optional(S.String),
+          assignable: S.optional(S.Boolean),
+          partitionable: S.optional(S.Boolean),
+          hostDriverVersion: S.optional(S.String),
+          assignmentStatus: S.optional(S.String),
+          gpuMode: S.optional(S.String),
+          ddaDetails: S.optional(__S(5761, __c180, 1)),
+          partitionDetails: S.optional(__S(5764, __c180, 4)),
+          acceleratorType: S.optional(S.String),
+          memoryModel: S.optional(S.String),
+          totalMemoryInBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EdgeMachineGpuProperties" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          error: S.optional(__S(224, __c7, 0)),
+          downloadRequest: __S(5857, __c183, 1),
+          reportedProperties: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "DownloadOsJobPropertiesInput" });
     case 1:
@@ -18154,7 +20341,7 @@ function __c150(j: number): any {
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
           fromDate: S.String,
           toDate: S.String,
         }),
@@ -18164,7 +20351,7 @@ function __c150(j: number): any {
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
           accessLevel: S.String,
           expirationTimestamp: S.String,
           type: S.String,
@@ -18175,17 +20362,17 @@ function __c150(j: number): any {
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
-          provisioningRequest: __S(4867, __c152, 3),
-          reportedProperties: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
+          provisioningRequest: __S(5859, __c183, 3),
+          reportedProperties: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "ProvisionOsJobPropertiesInput" });
     case 4:
       return S.Union([
-        __S(4800, __c150, 0),
-        __S(4801, __c150, 1),
-        __S(4802, __c150, 2),
-        __S(4803, __c150, 3),
+        __S(5792, __c181, 0),
+        __S(5793, __c181, 1),
+        __S(5794, __c181, 2),
+        __S(5795, __c181, 3),
       ]);
     case 5:
       return S.suspend(() =>
@@ -18194,13 +20381,13 @@ function __c150(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
           jobsName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4804, __c150, 4)),
+          properties: S.optional(__S(5796, __c181, 4)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/jobs/{jobsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineJobsCreateOrUpdateRequest" });
@@ -18211,14 +20398,14 @@ function __c150(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4872, __c152, 8)),
+          properties: S.optional(__S(5864, __c183, 8)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineJobsCreateOrUpdateResponse" });
   }
 }
-function __c151(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18239,11 +20426,11 @@ function __c151(j: number): any {
           userName: S.String,
           secretType: S.String,
           secretLocation: S.optional(S.String),
-          sshPubKey: S.optional(__S(3232, __c101, 0)),
+          sshPubKey: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "UserDetails" });
     case 2:
-      return S.Array(__S(4833, __c151, 1));
+      return S.Array(__S(5825, __c182, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18258,19 +20445,19 @@ function __c151(j: number): any {
           ipAddress: S.optional(S.String),
           adapterName: S.optional(S.String),
           macAddress: S.optional(S.String),
-          ipAddressRange: S.optional(__S(4835, __c151, 3)),
+          ipAddressRange: S.optional(__S(5827, __c182, 3)),
           gateway: S.optional(S.String),
           subnetMask: S.optional(S.String),
-          dnsAddressArray: S.optional(__S(3232, __c101, 0)),
+          dnsAddressArray: S.optional(__S(3840, __c120, 0)),
           vlanId: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkAdapter" });
     case 5:
-      return S.Array(__S(4836, __c151, 4));
+      return S.Array(__S(5828, __c182, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          networkAdapters: S.optional(__S(4837, __c151, 5)),
+          networkAdapters: S.optional(__S(5829, __c182, 5)),
         }),
       ).annotate({ identifier: "NetworkConfiguration" });
     case 7:
@@ -18278,7 +20465,7 @@ function __c151(j: number): any {
         S.Struct({
           connectionUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
           port: S.optional(S.String),
-          bypassList: S.optional(__S(3232, __c101, 0)),
+          bypassList: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "WebProxyConfiguration" });
     case 8:
@@ -18298,16 +20485,16 @@ function __c151(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(__S(4838, __c151, 6)),
+          network: S.optional(__S(5830, __c182, 6)),
           hostName: S.optional(S.String),
-          webProxy: S.optional(__S(4839, __c151, 7)),
-          time: S.optional(__S(4840, __c151, 8)),
-          storage: S.optional(__S(4841, __c151, 9)),
+          webProxy: S.optional(__S(5831, __c182, 7)),
+          time: S.optional(__S(5832, __c182, 8)),
+          storage: S.optional(__S(5833, __c182, 9)),
         }),
       ).annotate({ identifier: "TargetDeviceConfiguration" });
   }
 }
-function __c152(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18325,7 +20512,7 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           target: S.String,
-          osProfile: __S(4864, __c152, 0),
+          osProfile: __S(5856, __c183, 0),
         }),
       ).annotate({ identifier: "DownloadRequest" });
     case 2:
@@ -18342,10 +20529,10 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           target: S.String,
-          osProfile: __S(4832, __c151, 0),
-          userDetails: S.optional(__S(4834, __c151, 2)),
-          onboardingConfiguration: S.optional(__S(4866, __c152, 2)),
-          deviceConfiguration: S.optional(__S(4842, __c151, 10)),
+          osProfile: __S(5824, __c182, 0),
+          userDetails: S.optional(__S(5826, __c182, 2)),
+          onboardingConfiguration: S.optional(__S(5858, __c183, 2)),
+          deviceConfiguration: S.optional(__S(5834, __c182, 10)),
           customConfiguration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProvisioningRequest" });
@@ -18359,9 +20546,9 @@ function __c152(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          downloadRequest: __S(4865, __c152, 1),
-          reportedProperties: S.optional(__S(5120, __c160, 0)),
+          error: S.optional(__S(6309, __c197, 5)),
+          downloadRequest: __S(5857, __c183, 1),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
         }),
       ).annotate({ identifier: "DownloadOsJobProperties" });
     case 5:
@@ -18374,11 +20561,11 @@ function __c152(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
+          error: S.optional(__S(6309, __c197, 5)),
           fromDate: S.String,
           toDate: S.String,
           lastLogGenerated: S.optional(S.String),
-          reportedProperties: S.optional(__S(4258, __c133, 2)),
+          reportedProperties: S.optional(__S(5090, __c159, 2)),
         }),
       ).annotate({ identifier: "EdgeMachineCollectLogJobProperties" });
     case 6:
@@ -18391,11 +20578,11 @@ function __c152(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
+          error: S.optional(__S(6309, __c197, 5)),
           accessLevel: S.String,
           expirationTimestamp: S.String,
           type: S.String,
-          reportedProperties: S.optional(__S(4262, __c133, 6)),
+          reportedProperties: S.optional(__S(5094, __c159, 6)),
         }),
       ).annotate({ identifier: "EdgeMachineRemoteSupportJobProperties" });
     case 7:
@@ -18408,29 +20595,29 @@ function __c152(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          provisioningRequest: __S(4867, __c152, 3),
-          reportedProperties: S.optional(__S(5120, __c160, 0)),
+          error: S.optional(__S(6309, __c197, 5)),
+          provisioningRequest: __S(5859, __c183, 3),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
         }),
       ).annotate({ identifier: "ProvisionOsJobProperties" });
     case 8:
       return S.Union([
-        __S(4868, __c152, 4),
-        __S(4869, __c152, 5),
-        __S(4870, __c152, 6),
-        __S(4871, __c152, 7),
+        __S(5860, __c183, 4),
+        __S(5861, __c183, 5),
+        __S(5862, __c183, 6),
+        __S(5863, __c183, 7),
       ]);
   }
 }
-function __c153(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
-          targetConfiguration: __S(4930, __c154, 2),
+          error: S.optional(__S(224, __c7, 0)),
+          targetConfiguration: __S(5922, __c185, 2),
         }),
       ).annotate({ identifier: "ApplyConfigurationNetworkAdapterJobPropertiesInput" });
     case 1:
@@ -18438,11 +20625,11 @@ function __c153(j: number): any {
         S.Struct({
           jobType: S.String,
           deploymentMode: S.optional(S.String),
-          error: S.optional(__S(8352, __c261, 0)),
+          error: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "ForcePushNetworkAdapterJobPropertiesInput" });
     case 2:
-      return S.Union([__S(4896, __c153, 0), __S(4897, __c153, 1), __S(4608, __c144, 0)]);
+      return S.Union([__S(5888, __c184, 0), __S(5889, __c184, 1), __S(5440, __c170, 0)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18451,13 +20638,13 @@ function __c153(j: number): any {
           edgeMachineName: S.String.pipe(T.Label()),
           networkAdapterName: S.String.pipe(T.Label()),
           jobName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4898, __c153, 2)),
+          properties: S.optional(__S(5890, __c184, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}/jobs/{jobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineNetworkAdapterJobsCreateOrUpdateRequest" });
@@ -18468,14 +20655,14 @@ function __c153(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4968, __c155, 8)),
+          properties: S.optional(__S(5960, __c186, 8)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineNetworkAdapterJobsCreateOrUpdateResponse" });
   }
 }
-function __c154(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18492,7 +20679,7 @@ function __c154(j: number): any {
           authenticationType: S.optional(S.String),
           eapMethod: S.optional(S.String),
           username: S.optional(S.String),
-          wifiSecret: S.optional(__S(4928, __c154, 0)),
+          wifiSecret: S.optional(__S(5920, __c185, 0)),
         }),
       ).annotate({ identifier: "WifiConfigurationDesiredProperties" });
     case 2:
@@ -18502,19 +20689,19 @@ function __c154(j: number): any {
           ip4Address: S.optional(S.String),
           subnetMask: S.optional(S.String),
           defaultGateway: S.optional(S.String),
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
           ipInterfaceType: S.optional(S.String),
           vlanId: S.optional(S.Number),
           interfaceState: S.optional(S.String),
-          wifiConfiguration: S.optional(__S(4929, __c154, 1)),
+          wifiConfiguration: S.optional(__S(5921, __c185, 1)),
         }),
       ).annotate({ identifier: "NetworkAdapterConfiguration" });
   }
 }
-function __c155(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4961, __c155, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5953, __c186, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -18524,25 +20711,25 @@ function __c155(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(4960, __c155, 0)),
-          exception: S.optional(__S(3232, __c101, 0)),
+          steps: S.optional(__S(5952, __c186, 0)),
+          exception: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "NetworkAdapterDeploymentStep" });
     case 2:
-      return S.Array(__S(4961, __c155, 1));
+      return S.Array(__S(5953, __c186, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          steps: S.optional(__S(4962, __c155, 2)),
+          steps: S.optional(__S(5954, __c186, 2)),
         }),
       ).annotate({ identifier: "NetworkAdapterActionStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           percentComplete: S.optional(S.Number),
-          validationStatus: S.optional(__S(4963, __c155, 3)),
-          deploymentStatus: S.optional(__S(4963, __c155, 3)),
+          validationStatus: S.optional(__S(5955, __c186, 3)),
+          deploymentStatus: S.optional(__S(5955, __c186, 3)),
         }),
       ).annotate({ identifier: "NetworkAdapterJobReportedProperties" });
     case 5:
@@ -18555,9 +20742,9 @@ function __c155(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4964, __c155, 4)),
-          targetConfiguration: __S(4930, __c154, 2),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5956, __c186, 4)),
+          targetConfiguration: __S(5922, __c185, 2),
         }),
       ).annotate({ identifier: "ApplyConfigurationNetworkAdapterJobProperties" });
     case 6:
@@ -18570,8 +20757,8 @@ function __c155(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4964, __c155, 4)),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5956, __c186, 4)),
         }),
       ).annotate({ identifier: "ForcePushNetworkAdapterJobProperties" });
     case 7:
@@ -18584,253 +20771,16 @@ function __c155(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          reportedProperties: S.optional(__S(4964, __c155, 4)),
+          error: S.optional(__S(6309, __c197, 5)),
+          reportedProperties: S.optional(__S(5956, __c186, 4)),
           resolutionStrategy: S.String,
         }),
       ).annotate({ identifier: "SyncConfigurationNetworkAdapterJobProperties" });
     case 8:
-      return S.Union([__S(4965, __c155, 5), __S(4966, __c155, 6), __S(4967, __c155, 7)]);
+      return S.Union([__S(5957, __c186, 5), __S(5958, __c186, 6), __S(5959, __c186, 7)]);
   }
 }
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          addServerJobServerDetails: __S(5153, __c161, 1),
-          secrets: S.optional(__S(5089, __c159, 1)),
-        }),
-      ).annotate({ identifier: "HciAddServerJobPropertiesInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          sdnIntegrationIntent: S.String,
-          sdnPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HciConfigureSdnIntegrationJobPropertiesInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          repairServerJobServerDetails: __S(5155, __c161, 3),
-          secrets: S.optional(__S(5089, __c159, 1)),
-        }),
-      ).annotate({ identifier: "HciRepairServerJobPropertiesInput" });
-    case 3:
-      return S.Union([__S(4992, __c156, 0), __S(4993, __c156, 1), __S(4994, __c156, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          jobsName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(4995, __c156, 3)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs/{jobsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "ClusterJobsCreateOrUpdateRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5159, __c161, 7)),
-          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
-          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
-        }),
-      ).annotate({ identifier: "ClusterJobsCreateOrUpdateResponse" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5027, __c157, 3)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          info: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ErrorAdditionalInfo" });
-    case 2:
-      return S.Array(__S(5025, __c157, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-          target: S.optional(S.String),
-          details: S.optional(__S(5024, __c157, 0)),
-          additionalInfo: S.optional(__S(5026, __c157, 2)),
-        }),
-      ).annotate({ identifier: "ErrorDetail" });
-    case 4:
-      return S.Array(__S(5027, __c157, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-          target: S.optional(S.String),
-          details: S.optional(__S(5028, __c157, 4)),
-          additionalInfo: S.optional(__S(5026, __c157, 2)),
-        }),
-      ).annotate({ identifier: "DeploymentStepError" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5059, __c158, 3)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "Metadata" });
-    case 2:
-      return S.Array(__S(5057, __c158, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          fullStepIndex: S.optional(S.String),
-          startTimeUtc: S.optional(S.String),
-          endTimeUtc: S.optional(S.String),
-          status: S.optional(S.String),
-          steps: S.optional(__S(5056, __c158, 0)),
-          exception: S.optional(__S(3232, __c101, 0)),
-          error: S.optional(__S(5029, __c157, 5)),
-          percentComplete: S.optional(S.Number),
-          additionalData: S.optional(__S(5058, __c158, 2)),
-          recommendedSteps: S.optional(__S(3232, __c101, 0)),
-        }),
-      ).annotate({ identifier: "DeploymentStep" });
-    case 4:
-      return S.Array(__S(5059, __c158, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.String),
-          steps: S.optional(__S(5060, __c158, 4)),
-        }),
-      ).annotate({ identifier: "EceActionStatus" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          secretName: S.optional(S.String),
-          eceSecretName: S.optional(S.String),
-          secretLocation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EceDeploymentSecrets" });
-    case 1:
-      return S.Array(__S(5088, __c159, 0));
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          percentComplete: S.optional(S.Number),
-          validationStatus: S.optional(__S(5061, __c158, 5)),
-          deploymentStatus: S.optional(__S(5061, __c158, 5)),
-        }),
-      ).annotate({ identifier: "JobReportedProperties" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serverName: S.String,
-          hostIpv4Address: S.String,
-          localAvailabilityZoneName: S.optional(S.String),
-          serverResourceId: S.String,
-        }),
-      ).annotate({ identifier: "AddServerJobServerDetails" });
-    case 1:
-      return S.Array(__S(5152, __c161, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          serverName: S.String,
-          serverResourceId: S.String,
-        }),
-      ).annotate({ identifier: "RepairServerJobServerDetails" });
-    case 3:
-      return S.Array(__S(5154, __c161, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-          jobId: S.optional(S.String),
-          startTimeUtc: S.optional(S.String),
-          endTimeUtc: S.optional(S.String),
-          status: S.optional(S.String),
-          reportedProperties: S.optional(__S(5120, __c160, 0)),
-          addServerJobServerDetails: __S(5153, __c161, 1),
-          secrets: S.optional(__S(5089, __c159, 1)),
-        }),
-      ).annotate({ identifier: "HciAddServerJobProperties" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-          jobId: S.optional(S.String),
-          startTimeUtc: S.optional(S.String),
-          endTimeUtc: S.optional(S.String),
-          status: S.optional(S.String),
-          reportedProperties: S.optional(__S(5120, __c160, 0)),
-          sdnIntegrationIntent: S.String,
-          sdnPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HciConfigureSdnIntegrationJobProperties" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          jobType: S.String,
-          deploymentMode: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-          jobId: S.optional(S.String),
-          startTimeUtc: S.optional(S.String),
-          endTimeUtc: S.optional(S.String),
-          status: S.optional(S.String),
-          reportedProperties: S.optional(__S(5120, __c160, 0)),
-          repairServerJobServerDetails: __S(5155, __c161, 3),
-          secrets: S.optional(__S(5089, __c159, 1)),
-        }),
-      ).annotate({ identifier: "HciRepairServerJobProperties" });
-    case 7:
-      return S.Union([__S(5156, __c161, 4), __S(5157, __c161, 5), __S(5158, __c161, 6)]);
-  }
-}
-function __c162(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18839,9 +20789,9 @@ function __c162(j: number): any {
           arcMachineResourceGroupId: S.optional(S.String),
           arcMachineResourceId: S.optional(S.String),
           arcGatewayResourceId: S.optional(S.String),
-          siteDetails: S.optional(__S(5248, __c164, 0)),
-          ownershipVoucherDetails: S.optional(__S(5216, __c163, 0)),
-          provisioningDetails: S.optional(__S(5249, __c164, 1)),
+          siteDetails: S.optional(__S(6048, __c189, 0)),
+          ownershipVoucherDetails: S.optional(__S(6016, __c188, 0)),
+          provisioningDetails: S.optional(__S(6049, __c189, 1)),
         }),
       ).annotate({ identifier: "EdgeMachinePropertiesInput" });
     case 1:
@@ -18850,16 +20800,16 @@ function __c162(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5184, __c162, 0)),
-          identity: S.optional(__S(8385, __c262, 1)),
+          properties: S.optional(__S(5984, __c187, 0)),
+          identity: S.optional(__S(257, __c8, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachinesCreateOrUpdateRequest" });
@@ -18870,17 +20820,17 @@ function __c162(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5266, __c164, 18)),
-          identity: S.optional(__S(6018, __c188, 2)),
+          properties: S.optional(__S(6066, __c189, 18)),
+          identity: S.optional(__S(7170, __c224, 2)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachinesCreateOrUpdateResponse" });
   }
 }
-function __c163(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18891,20 +20841,20 @@ function __c163(j: number): any {
       ).annotate({ identifier: "OwnershipVoucherDetailsInput" });
   }
 }
-function __c164(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           siteResourceId: S.String,
-          deviceConfiguration: S.optional(__S(4842, __c151, 10)),
+          deviceConfiguration: S.optional(__S(5834, __c182, 10)),
         }),
       ).annotate({ identifier: "SiteDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          osProfile: __S(4832, __c151, 0),
-          userDetails: S.optional(__S(4834, __c151, 2)),
+          osProfile: __S(5824, __c182, 0),
+          userDetails: S.optional(__S(5826, __c182, 2)),
         }),
       ).annotate({ identifier: "ProvisioningDetails" });
     case 2:
@@ -18914,11 +20864,11 @@ function __c164(j: number): any {
           stage: S.optional(S.String),
           lastUpdatedUtc: S.String,
           message: S.optional(S.String),
-          recommendedSteps: S.optional(__S(3232, __c101, 0)),
+          recommendedSteps: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "LifecycleStatus" });
     case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5252, __c164, 4)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6052, __c189, 4)));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -18928,17 +20878,17 @@ function __c164(j: number): any {
           startTimeUtc: S.optional(S.String),
           endTimeUtc: S.optional(S.String),
           lastUpdatedUtc: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
-          subStages: S.optional(__S(5251, __c164, 3)),
+          error: S.optional(__S(6309, __c197, 5)),
+          subStages: S.optional(__S(6051, __c189, 3)),
         }),
       ).annotate({ identifier: "LifecycleStage" });
     case 5:
-      return S.Array(__S(5252, __c164, 4));
+      return S.Array(__S(6052, __c189, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          lifecycleStatus: S.optional(__S(5250, __c164, 2)),
-          lifecycleStages: __S(5253, __c164, 5),
+          lifecycleStatus: S.optional(__S(6050, __c189, 2)),
+          lifecycleStages: __S(6053, __c189, 5),
         }),
       ).annotate({ identifier: "LifecycleDetails" });
     case 7:
@@ -18946,7 +20896,7 @@ function __c164(j: number): any {
         S.Struct({
           ownershipVoucher: S.String.pipe(T.SensitiveValue({})),
           ownerKeyType: S.String,
-          validationDetails: S.optional(__S(5280, __c165, 0)),
+          validationDetails: S.optional(__S(6080, __c190, 0)),
         }),
       ).annotate({ identifier: "OwnershipVoucherDetails" });
     case 8:
@@ -18973,12 +20923,14 @@ function __c164(j: number): any {
           serialNumber: S.optional(S.String),
           processorType: S.optional(S.String),
           architecture: S.optional(S.String),
+          logicalCoreCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HardwareProfile" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           poolableDisksCount: S.optional(S.Number),
+          localAvailabilityZoneName: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageProfile" });
     case 11:
@@ -18994,7 +20946,7 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "EdgeMachineWorkloadInventoryItem" });
     case 12:
-      return S.Array(__S(5259, __c164, 11));
+      return S.Array(__S(6059, __c189, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -19007,20 +20959,21 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "StorageInitiator" });
     case 14:
-      return S.Array(__S(5261, __c164, 13));
+      return S.Array(__S(6061, __c189, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           lastUpdated: S.optional(S.String),
-          networkProfile: S.optional(__S(4401, __c137, 17)),
-          osProfile: S.optional(__S(5256, __c164, 8)),
-          hardwareProfile: S.optional(__S(5257, __c164, 9)),
-          storageProfile: S.optional(__S(5258, __c164, 10)),
-          sbeDeploymentPackageInfo: S.optional(__S(4402, __c137, 18)),
-          extensionProfile: S.optional(__S(4388, __c137, 4)),
-          workloadInventory: S.optional(__S(5260, __c164, 12)),
+          networkProfile: S.optional(__S(5236, __c163, 20)),
+          osProfile: S.optional(__S(6056, __c189, 8)),
+          hardwareProfile: S.optional(__S(6057, __c189, 9)),
+          storageProfile: S.optional(__S(6058, __c189, 10)),
+          sbeDeploymentPackageInfo: S.optional(__S(5237, __c163, 21)),
+          extensionProfile: S.optional(__S(5220, __c163, 4)),
+          confidentialVmProfile: S.optional(__S(5223, __c163, 7)),
+          workloadInventory: S.optional(__S(6060, __c189, 12)),
           workloadInventoryLastUpdated: S.optional(S.String),
-          storageInitiators: S.optional(__S(5262, __c164, 14)),
+          storageInitiators: S.optional(__S(6062, __c189, 14)),
         }),
       ).annotate({ identifier: "EdgeMachineReportedProperties" });
     case 16:
@@ -19032,11 +20985,11 @@ function __c164(j: number): any {
           resourceId: S.optional(S.String),
           description: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
+          error: S.optional(__S(6309, __c197, 5)),
         }),
       ).annotate({ identifier: "OperationDetail" });
     case 17:
-      return S.Array(__S(5264, __c164, 16));
+      return S.Array(__S(6064, __c189, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -19045,23 +20998,23 @@ function __c164(j: number): any {
           cloudId: S.optional(S.String),
           arcMachineResourceGroupId: S.optional(S.String),
           arcMachineResourceId: S.optional(S.String),
-          lifecycleDetails: S.optional(__S(5254, __c164, 6)),
+          lifecycleDetails: S.optional(__S(6054, __c189, 6)),
           arcGatewayResourceId: S.optional(S.String),
-          siteDetails: S.optional(__S(5248, __c164, 0)),
-          ownershipVoucherDetails: S.optional(__S(5255, __c164, 7)),
-          provisioningDetails: S.optional(__S(5249, __c164, 1)),
+          siteDetails: S.optional(__S(6048, __c189, 0)),
+          ownershipVoucherDetails: S.optional(__S(6055, __c189, 7)),
+          provisioningDetails: S.optional(__S(6049, __c189, 1)),
           devicePoolResourceId: S.optional(S.String),
           machineState: S.optional(S.String),
           connectivityStatus: S.optional(S.String),
           claimedBy: S.optional(S.String),
-          reportedProperties: S.optional(__S(5263, __c164, 15)),
-          operationDetails: S.optional(__S(5265, __c164, 17)),
+          reportedProperties: S.optional(__S(6063, __c189, 15)),
+          operationDetails: S.optional(__S(6065, __c189, 17)),
           lastSyncTimestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineProperties" });
   }
 }
-function __c165(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19074,12 +21027,12 @@ function __c165(j: number): any {
           version: S.optional(S.String),
           azureMachineId: S.optional(S.String),
           architecture: S.optional(S.String),
-          error: S.optional(__S(5029, __c157, 5)),
+          error: S.optional(__S(6309, __c197, 5)),
         }),
       ).annotate({ identifier: "OwnershipVoucherValidationDetails" });
   }
 }
-function __c166(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19088,13 +21041,13 @@ function __c166(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
           securitySettingsName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(8352, __c261, 0)),
+          properties: S.optional(__S(224, __c7, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineSecuritySettingsOperationsCreateOrUpdateRequest" });
@@ -19105,14 +21058,14 @@ function __c166(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5345, __c167, 1)),
+          properties: S.optional(__S(6145, __c192, 1)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineSecuritySettingsOperationsCreateOrUpdateResponse" });
   }
 }
-function __c167(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19128,19 +21081,19 @@ function __c167(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
-          securityComplianceStatus: S.optional(__S(5344, __c167, 0)),
+          securityComplianceStatus: S.optional(__S(6144, __c192, 0)),
           registrationTimestamp: S.optional(S.String),
           lastSyncTimestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineSecurityProperties" });
   }
 }
-function __c168(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          volumeConfiguration: S.optional(__S(5408, __c169, 0)),
+          volumeConfiguration: S.optional(__S(6208, __c194, 0)),
         }),
       ).annotate({ identifier: "EdgeMachineVolumePropertiesInput" });
     case 1:
@@ -19150,13 +21103,13 @@ function __c168(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           edgeMachineName: S.String.pipe(T.Label()),
           volumeName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(5376, __c168, 0)),
+          properties: S.optional(__S(6176, __c193, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/volumes/{volumeName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "EdgeMachineVolumesCreateOrUpdateRequest" });
@@ -19167,14 +21120,14 @@ function __c168(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5410, __c169, 2)),
+          properties: S.optional(__S(6210, __c194, 2)),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "EdgeMachineVolumesCreateOrUpdateResponse" });
   }
 }
-function __c169(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19199,14 +21152,14 @@ function __c169(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumeConfiguration: S.optional(__S(5408, __c169, 0)),
-          reportedProperties: S.optional(__S(5409, __c169, 1)),
+          volumeConfiguration: S.optional(__S(6208, __c194, 0)),
+          reportedProperties: S.optional(__S(6209, __c194, 1)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineVolumeProperties" });
   }
 }
-function __c170(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19214,19 +21167,351 @@ function __c170(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(8416, __c263, 0)),
+          properties: S.optional(__S(288, __c9, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/extendSoftwareAssuranceBenefit",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ExtendClusterSoftwareAssuranceBenefitRequest" });
   }
 }
-function __c171(j: number): any {
+function __c196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          partitionCount: S.Number,
+        }),
+      ).annotate({ identifier: "GpuCreatePartitionJobPropertiesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          addServerJobServerDetails: __S(6433, __c201, 1),
+          secrets: S.optional(__S(6369, __c199, 1)),
+        }),
+      ).annotate({ identifier: "HciAddServerJobPropertiesInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          confidentialVmIntent: S.String,
+        }),
+      ).annotate({ identifier: "HciConfigureCvmJobPropertiesInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          localAvailabilityZoneConfiguration: __S(6436, __c201, 4),
+        }),
+      ).annotate({ identifier: "HciConfigureLocalAvailabilityZoneJobPropertiesInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          sdnIntegrationIntent: S.String,
+          sdnPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HciConfigureSdnIntegrationJobPropertiesInput" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          repairServerJobServerDetails: __S(6438, __c201, 6),
+          secrets: S.optional(__S(6369, __c199, 1)),
+        }),
+      ).annotate({ identifier: "HciRepairServerJobPropertiesInput" });
+    case 6:
+      return S.Union([
+        __S(6272, __c196, 0),
+        __S(6273, __c196, 1),
+        __S(6274, __c196, 2),
+        __S(6275, __c196, 3),
+        __S(6276, __c196, 4),
+        __S(6277, __c196, 5),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(6278, __c196, 6)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "ClusterJobsCreateOrUpdateRequest" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(6445, __c201, 13)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "ClusterJobsCreateOrUpdateResponse" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6307, __c197, 3)));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          info: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorAdditionalInfo" });
+    case 2:
+      return S.Array(__S(6305, __c197, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          target: S.optional(S.String),
+          details: S.optional(__S(6304, __c197, 0)),
+          additionalInfo: S.optional(__S(6306, __c197, 2)),
+        }),
+      ).annotate({ identifier: "ErrorDetail" });
+    case 4:
+      return S.Array(__S(6307, __c197, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          target: S.optional(S.String),
+          details: S.optional(__S(6308, __c197, 4)),
+          additionalInfo: S.optional(__S(6306, __c197, 2)),
+        }),
+      ).annotate({ identifier: "DeploymentStepError" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6339, __c198, 3)));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "Metadata" });
+    case 2:
+      return S.Array(__S(6337, __c198, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          fullStepIndex: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          steps: S.optional(__S(6336, __c198, 0)),
+          exception: S.optional(__S(3840, __c120, 0)),
+          error: S.optional(__S(6309, __c197, 5)),
+          percentComplete: S.optional(S.Number),
+          additionalData: S.optional(__S(6338, __c198, 2)),
+          recommendedSteps: S.optional(__S(3840, __c120, 0)),
+        }),
+      ).annotate({ identifier: "DeploymentStep" });
+    case 4:
+      return S.Array(__S(6339, __c198, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          steps: S.optional(__S(6340, __c198, 4)),
+        }),
+      ).annotate({ identifier: "EceActionStatus" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          secretName: S.optional(S.String),
+          eceSecretName: S.optional(S.String),
+          secretLocation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EceDeploymentSecrets" });
+    case 1:
+      return S.Array(__S(6368, __c199, 0));
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          percentComplete: S.optional(S.Number),
+          validationStatus: S.optional(__S(6341, __c198, 5)),
+          deploymentStatus: S.optional(__S(6341, __c198, 5)),
+        }),
+      ).annotate({ identifier: "JobReportedProperties" });
+  }
+}
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String,
+          hostIpv4Address: S.String,
+          localAvailabilityZoneName: S.optional(S.String),
+          serverResourceId: S.String,
+        }),
+      ).annotate({ identifier: "AddServerJobServerDetails" });
+    case 1:
+      return S.Array(__S(6432, __c201, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nodes: __S(3840, __c120, 0),
+        }),
+      ).annotate({ identifier: "LocalAvailabilityZoneEntry" });
+    case 3:
+      return S.Array(__S(6434, __c201, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.String,
+          zones: __S(6435, __c201, 3),
+        }),
+      ).annotate({ identifier: "LocalAvailabilityZoneConfiguration" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String,
+          serverResourceId: S.String,
+        }),
+      ).annotate({ identifier: "RepairServerJobServerDetails" });
+    case 6:
+      return S.Array(__S(6437, __c201, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          partitionCount: S.Number,
+        }),
+      ).annotate({ identifier: "GpuCreatePartitionJobProperties" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          addServerJobServerDetails: __S(6433, __c201, 1),
+          secrets: S.optional(__S(6369, __c199, 1)),
+        }),
+      ).annotate({ identifier: "HciAddServerJobProperties" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          confidentialVmIntent: S.String,
+        }),
+      ).annotate({ identifier: "HciConfigureCvmJobProperties" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          localAvailabilityZoneConfiguration: __S(6436, __c201, 4),
+        }),
+      ).annotate({ identifier: "HciConfigureLocalAvailabilityZoneJobProperties" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          sdnIntegrationIntent: S.String,
+          sdnPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HciConfigureSdnIntegrationJobProperties" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          jobType: S.String,
+          deploymentMode: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          jobId: S.optional(S.String),
+          startTimeUtc: S.optional(S.String),
+          endTimeUtc: S.optional(S.String),
+          status: S.optional(S.String),
+          reportedProperties: S.optional(__S(6400, __c200, 0)),
+          repairServerJobServerDetails: __S(6438, __c201, 6),
+          secrets: S.optional(__S(6369, __c199, 1)),
+        }),
+      ).annotate({ identifier: "HciRepairServerJobProperties" });
+    case 13:
+      return S.Union([
+        __S(6439, __c201, 7),
+        __S(6440, __c201, 8),
+        __S(6441, __c201, 9),
+        __S(6442, __c201, 10),
+        __S(6443, __c201, 11),
+        __S(6444, __c201, 12),
+      ]);
+  }
+}
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19242,13 +21527,13 @@ function __c171(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions/{extensionName}/upgrade",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ExtensionsUpgradeRequest" });
   }
 }
-function __c172(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19258,8 +21543,8 @@ function __c172(j: number): any {
           osType: S.String,
           cloudInitDataSource: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
-          identifier: S.optional(__S(5696, __c178, 0)),
-          version: S.optional(__S(5538, __c173, 2)),
+          identifier: S.optional(__S(6688, __c209, 0)),
+          version: S.optional(__S(6530, __c204, 2)),
         }),
       ).annotate({ identifier: "GalleryImagePropertiesInput" });
     case 1:
@@ -19268,10 +21553,10 @@ function __c172(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           galleryImageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5504, __c172, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(6496, __c203, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -19283,30 +21568,30 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GalleryImagesCreateOrUpdateRequest" });
   }
 }
-function __c173(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          osDiskImage: S.optional(__S(8352, __c261, 0)),
+          osDiskImage: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GalleryImageVersionStorageProfileInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          storageProfile: __S(5536, __c173, 0),
+          storageProfile: __S(6528, __c204, 0),
         }),
       ).annotate({ identifier: "GalleryImageVersionPropertiesInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          properties: S.optional(__S(5537, __c173, 1)),
+          properties: S.optional(__S(6529, __c204, 1)),
         }),
       ).annotate({ identifier: "GalleryImageVersionInput" });
   }
 }
-function __c174(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19317,7 +21602,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GalleryImageStatusProvisioningStatus" });
   }
 }
-function __c175(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19326,15 +21611,15 @@ function __c175(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5632, __c176, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(6624, __c207, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GalleryImagesCreateOrUpdateResponse" });
   }
 }
-function __c176(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19344,15 +21629,15 @@ function __c176(j: number): any {
           osType: S.String,
           cloudInitDataSource: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
-          identifier: S.optional(__S(5696, __c178, 0)),
-          version: S.optional(__S(5700, __c178, 4)),
+          identifier: S.optional(__S(6688, __c209, 0)),
+          version: S.optional(__S(6692, __c209, 4)),
           provisioningState: S.optional(S.String),
-          status: S.optional(__S(5702, __c178, 6)),
+          status: S.optional(__S(6694, __c209, 6)),
         }),
       ).annotate({ identifier: "GalleryImageProperties" });
   }
 }
-function __c177(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19363,7 +21648,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GalleryImagesCreateOrUpdateRequestExtendedLocation" });
   }
 }
-function __c178(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19382,20 +21667,20 @@ function __c178(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          osDiskImage: S.optional(__S(5697, __c178, 1)),
+          osDiskImage: S.optional(__S(6689, __c209, 1)),
         }),
       ).annotate({ identifier: "GalleryImageVersionStorageProfile" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          storageProfile: __S(5698, __c178, 2),
+          storageProfile: __S(6690, __c209, 2),
         }),
       ).annotate({ identifier: "GalleryImageVersionProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          properties: S.optional(__S(5699, __c178, 3)),
+          properties: S.optional(__S(6691, __c209, 3)),
         }),
       ).annotate({ identifier: "GalleryImageVersion" });
     case 5:
@@ -19409,14 +21694,14 @@ function __c178(j: number): any {
         S.Struct({
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          provisioningStatus: S.optional(__S(5568, __c174, 0)),
-          downloadStatus: S.optional(__S(5701, __c178, 5)),
+          provisioningStatus: S.optional(__S(6560, __c205, 0)),
+          downloadStatus: S.optional(__S(6693, __c209, 5)),
           progressPercentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GalleryImageStatus" });
   }
 }
-function __c179(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19430,7 +21715,7 @@ function __c179(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/generatePassword",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GenerateArcSettingsPasswordRequest" });
@@ -19445,7 +21730,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "PasswordCredential" });
   }
 }
-function __c180(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19459,13 +21744,47 @@ function __c180(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetArcSettingsRequest" });
   }
 }
-function __c181(j: number): any {
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          capacitySettingsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/capacitySettings/{capacitySettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetCapacitySettingsRequest" });
+  }
+}
+function __c213(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(4305, __c134, 17)),
+        }),
+      ).annotate({ identifier: "GetCapacitySettingsResponse" });
+  }
+}
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19478,13 +21797,13 @@ function __c181(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetClusterRequest" });
   }
 }
-function __c182(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19498,13 +21817,13 @@ function __c182(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs/{jobsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetClusterJobRequest" });
   }
 }
-function __c183(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19513,12 +21832,83 @@ function __c183(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5159, __c161, 7)),
+          properties: S.optional(__S(6445, __c201, 13)),
         }),
       ).annotate({ identifier: "GetClusterJobResponse" });
   }
 }
-function __c184(j: number): any {
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          deploymentSettingsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetDeploymentSettingsRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5032, __c157, 8)),
+        }),
+      ).annotate({ identifier: "GetDeploymentSettingsResponse" });
+  }
+}
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          edgeDeviceName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetEdgeDeviceRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceUri: S.String.pipe(T.Label()),
+          edgeDeviceName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetEdgeDeviceJobRequest" });
+  }
+}
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19533,58 +21923,38 @@ function __c184(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(5888, __c184, 0)),
+          properties: S.optional(__S(7072, __c221, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/configureRemoteSupport",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "ClustersConfigureRemoteSupportRequest" });
   }
 }
-function __c185(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
-          location: S.String,
-          properties: S.optional(__S(6068, __c189, 20)),
-          identity: S.optional(__S(6018, __c188, 2)),
-          kind: S.optional(S.String),
-          locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
-          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
-        }),
-      ).annotate({ identifier: "ClustersConfigureRemoteSupportResponse" });
-  }
-}
-function __c186(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           localAvailabilityZoneName: S.optional(S.String),
-          nodes: S.optional(__S(3232, __c101, 0)),
+          nodes: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "LocalAvailabilityZones" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(7104, __c222, 0));
   }
 }
-function __c187(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c188(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19594,19 +21964,19 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "UserAssignedIdentity" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(6016, __c188, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(7168, __c224, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
           principalId: S.optional(S.String),
           tenantId: S.optional(S.String),
           type: S.String,
-          userAssignedIdentities: S.optional(__S(6017, __c188, 1)),
+          userAssignedIdentities: S.optional(__S(7169, __c224, 1)),
         }),
       ).annotate({ identifier: "ClustersConfigureRemoteSupportResponseIdentity" });
   }
 }
-function __c189(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19634,18 +22004,18 @@ function __c189(j: number): any {
           correlationId: S.optional(S.String),
           logCollectionJobType: S.optional(S.String),
           endTimeCollected: S.optional(S.String),
-          logCollectionError: S.optional(__S(6049, __c189, 1)),
+          logCollectionError: S.optional(__S(7201, __c225, 1)),
         }),
       ).annotate({ identifier: "LogCollectionSession" });
     case 3:
-      return S.Array(__S(6050, __c189, 2));
+      return S.Array(__S(7202, __c225, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           fromDate: S.optional(S.String),
           toDate: S.optional(S.String),
           lastLogGenerated: S.optional(S.String),
-          logCollectionSessionDetails: S.optional(__S(6051, __c189, 3)),
+          logCollectionSessionDetails: S.optional(__S(7203, __c225, 3)),
         }),
       ).annotate({ identifier: "LogCollectionProperties" });
     case 5:
@@ -19661,7 +22031,7 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "RemoteSupportNodeSettings" });
     case 6:
-      return S.Array(__S(6053, __c189, 5));
+      return S.Array(__S(7205, __c225, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -19674,15 +22044,15 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "PerNodeRemoteSupportSession" });
     case 8:
-      return S.Array(__S(6055, __c189, 7));
+      return S.Array(__S(7207, __c225, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           accessLevel: S.optional(S.String),
           expirationTimeStamp: S.optional(S.String),
           remoteSupportType: S.optional(S.String),
-          remoteSupportNodeSettings: S.optional(__S(6054, __c189, 6)),
-          remoteSupportSessionDetails: S.optional(__S(6056, __c189, 8)),
+          remoteSupportNodeSettings: S.optional(__S(7206, __c225, 6)),
+          remoteSupportSessionDetails: S.optional(__S(7208, __c225, 8)),
           remoteSupportProvisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemoteSupportProperties" });
@@ -19711,26 +22081,28 @@ function __c189(j: number): any {
           memoryInGiB: S.optional(S.Number),
           lastLicensingTimestamp: S.optional(S.String),
           oemActivation: S.optional(S.String),
+          nodeState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterNode" });
     case 12:
-      return S.Array(__S(6059, __c189, 11));
+      return S.Array(__S(7211, __c225, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           clusterName: S.optional(S.String),
           clusterId: S.optional(S.String),
           clusterVersion: S.optional(S.String),
-          nodes: S.optional(__S(6060, __c189, 12)),
+          nodes: S.optional(__S(7212, __c225, 12)),
           lastUpdated: S.optional(S.String),
           msiExpirationTimeStamp: S.optional(S.String),
           imdsAttestation: S.optional(S.String),
           diagnosticLevel: S.optional(S.String),
-          supportedCapabilities: S.optional(__S(3232, __c101, 0)),
+          supportedCapabilities: S.optional(__S(3840, __c120, 0)),
           clusterType: S.optional(S.String),
           manufacturer: S.optional(S.String),
           oemActivation: S.optional(S.String),
           hardwareClass: S.optional(S.String),
+          localAvailabilityZoneCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClusterReportedProperties" });
     case 14:
@@ -19745,14 +22117,14 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           billingModel: S.optional(S.String),
-          capabilitiesEnabled: S.optional(__S(3232, __c101, 0)),
+          capabilitiesEnabled: S.optional(__S(3840, __c120, 0)),
           trialDaysRemaining: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NextBillingModel" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          nextBillingModel: S.optional(__S(6063, __c189, 15)),
+          nextBillingModel: S.optional(__S(7215, __c225, 15)),
         }),
       ).annotate({ identifier: "ClusterBillingProperties" });
     case 17:
@@ -19763,8 +22135,16 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "SecretsLocationDetails" });
     case 18:
-      return S.Array(__S(6065, __c189, 17));
+      return S.Array(__S(7217, __c225, 17));
     case 19:
+      return S.suspend(() =>
+        S.Struct({
+          confidentialVmIntent: S.optional(S.String),
+          confidentialVmStatus: S.optional(S.String),
+          confidentialVmStatusSummary: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfidentialVmProperties" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           sdnStatus: S.optional(S.String),
@@ -19773,7 +22153,7 @@ function __c189(j: number): any {
           sdnIntegrationIntent: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterSdnProperties" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           provisioningState: S.optional(S.String),
@@ -19785,52 +22165,34 @@ function __c189(j: number): any {
           aadTenantId: S.optional(S.String),
           aadApplicationObjectId: S.optional(S.String),
           aadServicePrincipalObjectId: S.optional(S.String),
-          softwareAssuranceProperties: S.optional(__S(6048, __c189, 0)),
+          softwareAssuranceProperties: S.optional(__S(7200, __c225, 0)),
           isManagementCluster: S.optional(S.Boolean),
-          logCollectionProperties: S.optional(__S(6052, __c189, 4)),
-          remoteSupportProperties: S.optional(__S(6057, __c189, 9)),
-          desiredProperties: S.optional(__S(6058, __c189, 10)),
-          reportedProperties: S.optional(__S(6061, __c189, 13)),
-          isolatedVmAttestationConfiguration: S.optional(__S(6062, __c189, 14)),
+          logCollectionProperties: S.optional(__S(7204, __c225, 4)),
+          remoteSupportProperties: S.optional(__S(7209, __c225, 9)),
+          desiredProperties: S.optional(__S(7210, __c225, 10)),
+          reportedProperties: S.optional(__S(7213, __c225, 13)),
+          isolatedVmAttestationConfiguration: S.optional(__S(7214, __c225, 14)),
           trialDaysRemaining: S.optional(S.Number),
           billingModel: S.optional(S.String),
-          billingProperties: S.optional(__S(6064, __c189, 16)),
+          billingProperties: S.optional(__S(7216, __c225, 16)),
           registrationTimestamp: S.optional(S.String),
           lastSyncTimestamp: S.optional(S.String),
           lastBillingTimestamp: S.optional(S.String),
           serviceEndpoint: S.optional(S.String),
           resourceProviderObjectId: S.optional(S.String),
-          secretsLocations: S.optional(__S(6066, __c189, 18)),
+          secretsLocations: S.optional(__S(7218, __c225, 18)),
           clusterPattern: S.optional(S.String),
-          sdnProperties: S.optional(__S(6067, __c189, 19)),
-          localAvailabilityZones: S.optional(__S(5953, __c186, 1)),
+          confidentialVmProperties: S.optional(__S(7219, __c225, 19)),
+          sdnProperties: S.optional(__S(7220, __c225, 20)),
+          localAvailabilityZones: S.optional(__S(7105, __c222, 1)),
           identityProvider: S.optional(S.String),
           storageType: S.optional(S.String),
+          useManagedIdentityForWitness: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClusterProperties" });
   }
 }
-function __c190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          deploymentSettingsName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings/{deploymentSettingsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "GetDeploymentSettingsRequest" });
-  }
-}
-function __c191(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19839,49 +22201,18 @@ function __c191(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4200, __c131, 8)),
+          tags: S.optional(__S(7136, __c223, 0)),
+          location: S.String,
+          properties: S.optional(__S(7221, __c225, 21)),
+          identity: S.optional(__S(7170, __c224, 2)),
+          kind: S.optional(S.String),
+          locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
-      ).annotate({ identifier: "GetDeploymentSettingsResponse" });
+      ).annotate({ identifier: "ClustersConfigureRemoteSupportResponse" });
   }
 }
-function __c192(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          edgeDeviceName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "GetEdgeDeviceRequest" });
-  }
-}
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          edgeDeviceName: S.String.pipe(T.Label()),
-          jobsName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs/{jobsName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "GetEdgeDeviceJobRequest" });
-  }
-}
-function __c194(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19894,13 +22225,13 @@ function __c194(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineRequest" });
   }
 }
-function __c195(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19909,15 +22240,15 @@ function __c195(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(5266, __c164, 18)),
-          identity: S.optional(__S(6018, __c188, 2)),
+          properties: S.optional(__S(6066, __c189, 18)),
+          identity: S.optional(__S(7170, __c224, 2)),
         }),
       ).annotate({ identifier: "GetEdgeMachineResponse" });
   }
 }
-function __c196(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19931,13 +22262,13 @@ function __c196(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/deploymentSettings/{deploymentSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineDeploymentSettingsRequest" });
   }
 }
-function __c197(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19946,12 +22277,12 @@ function __c197(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4524, __c141, 12)),
+          properties: S.optional(__S(5356, __c167, 12)),
         }),
       ).annotate({ identifier: "GetEdgeMachineDeploymentSettingsResponse" });
   }
 }
-function __c198(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19965,13 +22296,13 @@ function __c198(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineDiskRequest" });
   }
 }
-function __c199(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19980,12 +22311,12 @@ function __c199(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4774, __c149, 6)),
+          properties: S.optional(__S(5638, __c176, 6)),
         }),
       ).annotate({ identifier: "GetEdgeMachineDiskResponse" });
   }
 }
-function __c200(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20000,13 +22331,13 @@ function __c200(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/jobs/{jobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineDiskJobRequest" });
   }
 }
-function __c201(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20015,12 +22346,12 @@ function __c201(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4642, __c145, 2)),
+          properties: S.optional(__S(5474, __c171, 2)),
         }),
       ).annotate({ identifier: "GetEdgeMachineDiskJobResponse" });
   }
 }
-function __c202(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20035,13 +22366,13 @@ function __c202(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/disks/{diskName}/privilegedJobs/{privilegedJobName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineDiskPrivilegedJobRequest" });
   }
 }
-function __c203(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20050,12 +22381,81 @@ function __c203(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4704, __c147, 0)),
+          properties: S.optional(__S(5568, __c174, 0)),
         }),
       ).annotate({ identifier: "GetEdgeMachineDiskPrivilegedJobResponse" });
   }
 }
-function __c204(j: number): any {
+function __c237(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+          jobsName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}/jobs/{jobsName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetEdgeMachineGpuJobRequest" });
+  }
+}
+function __c238(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5696, __c178, 0)),
+        }),
+      ).annotate({ identifier: "GetEdgeMachineGpuJobResponse" });
+  }
+}
+function __c239(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          gpuName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetEdgeMachineGpusRequest" });
+  }
+}
+function __c240(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5765, __c180, 5)),
+        }),
+      ).annotate({ identifier: "GetEdgeMachineGpusResponse" });
+  }
+}
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20069,13 +22469,13 @@ function __c204(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/jobs/{jobsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineJobRequest" });
   }
 }
-function __c205(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20084,12 +22484,12 @@ function __c205(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4872, __c152, 8)),
+          properties: S.optional(__S(5864, __c183, 8)),
         }),
       ).annotate({ identifier: "GetEdgeMachineJobResponse" });
   }
 }
-function __c206(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20103,13 +22503,13 @@ function __c206(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineNetworkAdapterRequest" });
   }
 }
-function __c207(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20130,7 +22530,7 @@ function __c207(j: number): any {
           ip4Address: S.optional(S.String),
           subnetMask: S.optional(S.String),
           defaultGateway: S.optional(S.String),
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
           interfaceDescription: S.optional(S.String),
           componentId: S.optional(S.String),
           driverVersion: S.optional(S.String),
@@ -20147,15 +22547,15 @@ function __c207(j: number): any {
           vlanId: S.optional(S.Number),
           managementInterface: S.optional(S.Boolean),
           rdmaCapability: S.optional(S.String),
-          networkAdapterStatus: S.optional(__S(6656, __c208, 0)),
-          wifiConfiguration: S.optional(__S(6624, __c207, 0)),
+          networkAdapterStatus: S.optional(__S(7840, __c245, 0)),
+          wifiConfiguration: S.optional(__S(7808, __c244, 0)),
         }),
       ).annotate({ identifier: "NetworkAdapterReportedProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networkConfiguration: S.optional(__S(4930, __c154, 2)),
-          reportedProperties: S.optional(__S(6625, __c207, 1)),
+          networkConfiguration: S.optional(__S(5922, __c185, 2)),
+          reportedProperties: S.optional(__S(7809, __c244, 1)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "EdgeMachineNetworkAdapterProperties" });
@@ -20166,24 +22566,59 @@ function __c207(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(6626, __c207, 2)),
+          properties: S.optional(__S(7810, __c244, 2)),
         }),
       ).annotate({ identifier: "GetEdgeMachineNetworkAdapterResponse" });
   }
 }
-function __c208(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          provisioningStatus: S.optional(__S(5568, __c174, 0)),
+          provisioningStatus: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({ identifier: "NetworkAdapterStatus" });
   }
 }
-function __c209(j: number): any {
+function __c246(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          edgeMachineName: S.String.pipe(T.Label()),
+          networkAdapterName: S.String.pipe(T.Label()),
+          jobName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}/jobs/{jobName}",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetEdgeMachineNetworkAdapterJobRequest" });
+  }
+}
+function __c247(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(32, __c1, 0)),
+          properties: S.optional(__S(5960, __c186, 8)),
+        }),
+      ).annotate({ identifier: "GetEdgeMachineNetworkAdapterJobResponse" });
+  }
+}
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20203,54 +22638,19 @@ function __c209(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           arcSettingName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(6688, __c209, 0)),
+          properties: S.optional(__S(7936, __c248, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "CreateArcSettingsRequest" });
   }
 }
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          edgeMachineName: S.String.pipe(T.Label()),
-          networkAdapterName: S.String.pipe(T.Label()),
-          jobName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/networkAdapters/{networkAdapterName}/jobs/{jobName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "GetEdgeMachineNetworkAdapterJobRequest" });
-  }
-}
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(4968, __c155, 8)),
-        }),
-      ).annotate({ identifier: "GetEdgeMachineNetworkAdapterJobResponse" });
-  }
-}
-function __c212(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20264,13 +22664,13 @@ function __c212(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineSecuritySettingsOperationRequest" });
   }
 }
-function __c213(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20279,12 +22679,12 @@ function __c213(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5345, __c167, 1)),
+          properties: S.optional(__S(6145, __c192, 1)),
         }),
       ).annotate({ identifier: "GetEdgeMachineSecuritySettingsOperationResponse" });
   }
 }
-function __c214(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20298,13 +22698,13 @@ function __c214(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/volumes/{volumeName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetEdgeMachineVolumeRequest" });
   }
 }
-function __c215(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20313,12 +22713,12 @@ function __c215(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(5410, __c169, 2)),
+          properties: S.optional(__S(6210, __c194, 2)),
         }),
       ).annotate({ identifier: "GetEdgeMachineVolumeResponse" });
   }
 }
-function __c216(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20333,13 +22733,13 @@ function __c216(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/extensions/{extensionName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetExtensionRequest" });
   }
 }
-function __c217(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20348,12 +22748,12 @@ function __c217(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(612, __c19, 4)),
+          properties: S.optional(__S(1156, __c36, 4)),
         }),
       ).annotate({ identifier: "GetExtensionResponse" });
   }
 }
-function __c218(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20372,7 +22772,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "GetGalleryImageRequest" });
   }
 }
-function __c219(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20389,7 +22789,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "GetGuestAgentRequest" });
   }
 }
-function __c220(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20406,14 +22806,14 @@ function __c220(j: number): any {
       ).annotate({ identifier: "GetHybridIdentityMetadataRequest" });
   }
 }
-function __c221(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceUid: S.optional(S.String),
           publicKey: S.optional(S.String),
-          identity: S.optional(__S(7104, __c222, 0)),
+          identity: S.optional(__S(8288, __c259, 0)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "HybridIdentityMetadataProperties" });
@@ -20424,12 +22824,12 @@ function __c221(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7072, __c221, 0),
+          properties: __S(8256, __c258, 0),
         }),
       ).annotate({ identifier: "GetHybridIdentityMetadataResponse" });
   }
 }
-function __c222(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20441,7 +22841,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "HybridIdentityMetadataPropertiesIdentity" });
   }
 }
-function __c223(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20460,7 +22860,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "GetLogicalNetworkRequest" });
   }
 }
-function __c224(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20469,15 +22869,15 @@ function __c224(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7213, __c225, 13)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8397, __c262, 13)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GetLogicalNetworkResponse" });
   }
 }
-function __c225(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20486,7 +22886,7 @@ function __c225(j: number): any {
         }),
       ).annotate({ identifier: "SubnetPropertiesFormatIpConfigurationReferencesItem" });
     case 1:
-      return S.Array(__S(7200, __c225, 0));
+      return S.Array(__S(8384, __c262, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20497,16 +22897,16 @@ function __c225(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(7202, __c225, 2)),
+          properties: S.optional(__S(8386, __c262, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Route" });
     case 4:
-      return S.Array(__S(7203, __c225, 3));
+      return S.Array(__S(8387, __c262, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          routes: S.optional(__S(7204, __c225, 4)),
+          routes: S.optional(__S(8388, __c262, 4)),
         }),
       ).annotate({ identifier: "RouteTablePropertiesFormat" });
     case 6:
@@ -20515,7 +22915,7 @@ function __c225(j: number): any {
           etag: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(7205, __c225, 5)),
+          properties: S.optional(__S(8389, __c262, 5)),
         }),
       ).annotate({ identifier: "RouteTable" });
     case 7:
@@ -20532,55 +22932,55 @@ function __c225(j: number): any {
           ipPoolType: S.optional(S.String),
           start: S.optional(S.String),
           end: S.optional(S.String),
-          info: S.optional(__S(7207, __c225, 7)),
+          info: S.optional(__S(8391, __c262, 7)),
         }),
       ).annotate({ identifier: "IPPool" });
     case 9:
-      return S.Array(__S(7208, __c225, 8));
+      return S.Array(__S(8392, __c262, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           addressPrefix: S.optional(S.String),
-          addressPrefixes: S.optional(__S(3232, __c101, 0)),
+          addressPrefixes: S.optional(__S(3840, __c120, 0)),
           ipAllocationMethod: S.optional(S.String),
-          ipConfigurationReferences: S.optional(__S(7201, __c225, 1)),
-          routeTable: S.optional(__S(7206, __c225, 6)),
-          ipPools: S.optional(__S(7209, __c225, 9)),
+          ipConfigurationReferences: S.optional(__S(8385, __c262, 1)),
+          routeTable: S.optional(__S(8390, __c262, 6)),
+          ipPools: S.optional(__S(8393, __c262, 9)),
           vlan: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SubnetPropertiesFormat" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(7210, __c225, 10)),
+          properties: S.optional(__S(8394, __c262, 10)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subnet" });
     case 12:
-      return S.Array(__S(7211, __c225, 11));
+      return S.Array(__S(8395, __c262, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          dhcpOptions: S.optional(__S(7232, __c226, 0)),
-          subnets: S.optional(__S(7212, __c225, 12)),
+          dhcpOptions: S.optional(__S(8416, __c263, 0)),
+          subnets: S.optional(__S(8396, __c262, 12)),
           provisioningState: S.optional(S.String),
           vmSwitchName: S.optional(S.String),
-          status: S.optional(__S(6656, __c208, 0)),
+          status: S.optional(__S(7840, __c245, 0)),
         }),
       ).annotate({ identifier: "LogicalNetworkProperties" });
   }
 }
-function __c226(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dnsServers: S.optional(__S(3232, __c101, 0)),
+          dnsServers: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "LogicalNetworkPropertiesDhcpOptions" });
   }
 }
-function __c227(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20599,7 +22999,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetMarketplaceGalleryImageRequest" });
   }
 }
-function __c228(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20608,15 +23008,15 @@ function __c228(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7328, __c229, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8512, __c266, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GetMarketplaceGalleryImageResponse" });
   }
 }
-function __c229(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20625,15 +23025,15 @@ function __c229(j: number): any {
           osType: S.String,
           cloudInitDataSource: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
-          identifier: S.optional(__S(5696, __c178, 0)),
-          version: S.optional(__S(5700, __c178, 4)),
+          identifier: S.optional(__S(6688, __c209, 0)),
+          version: S.optional(__S(6692, __c209, 4)),
           provisioningState: S.optional(S.String),
-          status: S.optional(__S(5702, __c178, 6)),
+          status: S.optional(__S(6694, __c209, 6)),
         }),
       ).annotate({ identifier: "MarketplaceGalleryImageProperties" });
   }
 }
-function __c230(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20652,7 +23052,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetNetworkInterfaceRequest" });
   }
 }
-function __c231(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20661,15 +23061,15 @@ function __c231(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7427, __c232, 3)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(8611, __c269, 3)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GetNetworkInterfaceResponse" });
   }
 }
-function __c232(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20677,31 +23077,31 @@ function __c232(j: number): any {
           gateway: S.optional(S.String),
           prefixLength: S.optional(S.String),
           privateIPAddress: S.optional(S.String),
-          subnet: S.optional(__S(7456, __c233, 0)),
+          subnet: S.optional(__S(8640, __c270, 0)),
         }),
       ).annotate({ identifier: "IPConfigurationProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          properties: S.optional(__S(7424, __c232, 0)),
+          properties: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "IPConfiguration" });
     case 2:
-      return S.Array(__S(7425, __c232, 1));
+      return S.Array(__S(8609, __c269, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipConfigurations: S.optional(__S(7426, __c232, 2)),
+          ipConfigurations: S.optional(__S(8610, __c269, 2)),
           macAddress: S.optional(S.String),
-          dnsSettings: S.optional(__S(7232, __c226, 0)),
+          dnsSettings: S.optional(__S(8416, __c263, 0)),
           provisioningState: S.optional(S.String),
-          status: S.optional(__S(6656, __c208, 0)),
+          status: S.optional(__S(7840, __c245, 0)),
         }),
       ).annotate({ identifier: "NetworkInterfaceProperties" });
   }
 }
-function __c233(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20711,45 +23111,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "IPConfigurationPropertiesSubnet" });
   }
 }
-function __c234(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          arcSettingName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/createArcIdentity",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "CreateArcSettingsIdentityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          arcApplicationClientId: S.optional(S.String),
-          arcApplicationTenantId: S.optional(S.String),
-          arcServicePrincipalObjectId: S.optional(S.String),
-          arcApplicationObjectId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ArcIdentityResponseProperties" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(7489, __c234, 1)),
-          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
-          location: S.optional(S.String.pipe(T.Header("Location"))),
-          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
-        }),
-      ).annotate({ identifier: "ArcIdentityResponse" });
-  }
-}
-function __c235(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20765,13 +23127,13 @@ function __c235(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/publishers/{publisherName}/offers/{offerName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetOfferRequest" });
   }
 }
-function __c236(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20780,7 +23142,7 @@ function __c236(j: number): any {
           publisherId: S.optional(S.String),
           content: S.optional(S.String),
           contentVersion: S.optional(S.String),
-          skuMappings: S.optional(__S(7585, __c237, 1)),
+          skuMappings: S.optional(__S(8737, __c273, 1)),
         }),
       ).annotate({ identifier: "OfferProperties" });
     case 1:
@@ -20790,26 +23152,64 @@ function __c236(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7552, __c236, 0)),
+          properties: S.optional(__S(8704, __c272, 0)),
         }),
       ).annotate({ identifier: "GetOfferResponse" });
   }
 }
-function __c237(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           catalogPlanId: S.optional(S.String),
           marketplaceSkuId: S.optional(S.String),
-          marketplaceSkuVersions: S.optional(__S(3232, __c101, 0)),
+          marketplaceSkuVersions: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "SkuMappings" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(8736, __c273, 0));
   }
 }
-function __c238(j: number): any {
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          clusterName: S.String.pipe(T.Label()),
+          arcSettingName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings/{arcSettingName}/createArcIdentity",
+            code: 200,
+            apiVersion: "2027-01-01",
+          }),
+        ),
+      ).annotate({ identifier: "CreateArcSettingsIdentityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          arcApplicationClientId: S.optional(S.String),
+          arcApplicationTenantId: S.optional(S.String),
+          arcServicePrincipalObjectId: S.optional(S.String),
+          arcApplicationObjectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ArcIdentityResponseProperties" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(8769, __c274, 1)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          location: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "ArcIdentityResponse" });
+  }
+}
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20822,13 +23222,13 @@ function __c238(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/locations/{location}/osImages/{osImageName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetOsImageRequest" });
   }
 }
-function __c239(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20848,12 +23248,12 @@ function __c239(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7648, __c239, 0)),
+          properties: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({ identifier: "GetOsImageResponse" });
   }
 }
-function __c240(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20867,13 +23267,13 @@ function __c240(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/securitySettings/{securitySettingsName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetSecuritySettingsRequest" });
   }
 }
-function __c241(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20882,12 +23282,12 @@ function __c241(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7745, __c242, 1)),
+          properties: S.optional(__S(8929, __c279, 1)),
         }),
       ).annotate({ identifier: "GetSecuritySettingsResponse" });
   }
 }
-function __c242(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20905,13 +23305,13 @@ function __c242(j: number): any {
           securedCoreComplianceAssignment: S.optional(S.String),
           wdacComplianceAssignment: S.optional(S.String),
           smbEncryptionForIntraClusterTrafficComplianceAssignment: S.optional(S.String),
-          securityComplianceStatus: S.optional(__S(7744, __c242, 0)),
+          securityComplianceStatus: S.optional(__S(8928, __c279, 0)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityProperties" });
   }
 }
-function __c243(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20928,13 +23328,13 @@ function __c243(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/publishers/{publisherName}/offers/{offerName}/skus/{skuName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetSkusRequest" });
   }
 }
-function __c244(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20944,7 +23344,7 @@ function __c244(j: number): any {
           offerId: S.optional(S.String),
           content: S.optional(S.String),
           contentVersion: S.optional(S.String),
-          skuMappings: S.optional(__S(7585, __c237, 1)),
+          skuMappings: S.optional(__S(8737, __c273, 1)),
         }),
       ).annotate({ identifier: "SkuProperties" });
     case 1:
@@ -20954,12 +23354,12 @@ function __c244(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7808, __c244, 0)),
+          properties: S.optional(__S(8992, __c281, 0)),
         }),
       ).annotate({ identifier: "GetSkusResponse" });
   }
 }
-function __c245(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20978,7 +23378,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "GetStorageContainerRequest" });
   }
 }
-function __c246(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20987,15 +23387,15 @@ function __c246(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(7905, __c247, 1)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(9089, __c284, 1)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GetStorageContainerResponse" });
   }
 }
-function __c247(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21004,7 +23404,7 @@ function __c247(j: number): any {
           errorMessage: S.optional(S.String),
           availableSizeMB: S.optional(S.Number),
           containerSizeMB: S.optional(S.Number),
-          provisioningStatus: S.optional(__S(5568, __c174, 0)),
+          provisioningStatus: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({ identifier: "StorageContainerStatus" });
     case 1:
@@ -21012,12 +23412,12 @@ function __c247(j: number): any {
         S.Struct({
           path: S.String,
           provisioningState: S.optional(S.String),
-          status: S.optional(__S(7904, __c247, 0)),
+          status: S.optional(__S(9088, __c284, 0)),
         }),
       ).annotate({ identifier: "StorageContainerProperties" });
   }
 }
-function __c248(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21031,13 +23431,13 @@ function __c248(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetUpdateRequest" });
   }
 }
-function __c249(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21048,7 +23448,7 @@ function __c249(j: number): any {
         }),
       ).annotate({ identifier: "UpdatePrerequisite" });
     case 1:
-      return S.Array(__S(7968, __c249, 0));
+      return S.Array(__S(9152, __c286, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21064,11 +23464,11 @@ function __c249(j: number): any {
           description: S.optional(S.String),
           minSbeVersionRequired: S.optional(S.String),
           state: S.optional(S.String),
-          prerequisites: S.optional(__S(7969, __c249, 1)),
-          componentVersions: S.optional(__S(8001, __c250, 1)),
+          prerequisites: S.optional(__S(9153, __c286, 1)),
+          componentVersions: S.optional(__S(9185, __c287, 1)),
           rebootRequired: S.optional(S.String),
           healthState: S.optional(S.String),
-          healthCheckResult: S.optional(__S(8004, __c250, 4)),
+          healthCheckResult: S.optional(__S(9188, __c287, 4)),
           healthCheckDate: S.optional(S.String),
           packagePath: S.optional(S.String),
           packageSizeInMb: S.optional(S.Number),
@@ -21079,7 +23479,7 @@ function __c249(j: number): any {
           availabilityType: S.optional(S.String),
           packageType: S.optional(S.String),
           additionalProperties: S.optional(S.String),
-          updateStateProperties: S.optional(__S(7970, __c249, 2)),
+          updateStateProperties: S.optional(__S(9154, __c286, 2)),
         }),
       ).annotate({ identifier: "UpdateProperties" });
     case 4:
@@ -21089,13 +23489,13 @@ function __c249(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(7971, __c249, 3)),
+          properties: S.optional(__S(9155, __c286, 3)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetUpdateResponse" });
   }
 }
-function __c250(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21106,7 +23506,7 @@ function __c250(j: number): any {
         }),
       ).annotate({ identifier: "PackageVersionInfo" });
     case 1:
-      return S.Array(__S(8000, __c250, 0));
+      return S.Array(__S(9184, __c287, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21119,7 +23519,7 @@ function __c250(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          tags: S.optional(__S(8002, __c250, 2)),
+          tags: S.optional(__S(9186, __c287, 2)),
           healthCheckTags: S.optional(S.Unknown),
           title: S.optional(S.String),
           status: S.optional(S.String),
@@ -21135,10 +23535,10 @@ function __c250(j: number): any {
         }),
       ).annotate({ identifier: "PrecheckResult" });
     case 4:
-      return S.Array(__S(8003, __c250, 3));
+      return S.Array(__S(9187, __c287, 3));
   }
 }
-function __c251(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21153,16 +23553,16 @@ function __c251(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updates/{updateName}/updateRuns/{updateRunName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetUpdateRunRequest" });
   }
 }
-function __c252(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(8065, __c252, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(9249, __c289, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -21174,7 +23574,7 @@ function __c252(j: number): any {
           endTimeUtc: S.optional(S.String),
           lastUpdatedTimeUtc: S.optional(S.String),
           expectedExecutionTime: S.optional(S.String),
-          steps: S.optional(__S(8064, __c252, 0)),
+          steps: S.optional(__S(9248, __c289, 0)),
         }),
       ).annotate({ identifier: "Step" });
     case 2:
@@ -21185,7 +23585,7 @@ function __c252(j: number): any {
           lastUpdatedTime: S.optional(S.String),
           duration: S.optional(S.String),
           state: S.optional(S.String),
-          progress: S.optional(__S(8065, __c252, 1)),
+          progress: S.optional(__S(9249, __c289, 1)),
         }),
       ).annotate({ identifier: "UpdateRunProperties" });
     case 3:
@@ -21195,13 +23595,13 @@ function __c252(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(8066, __c252, 2)),
+          properties: S.optional(__S(9250, __c289, 2)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetUpdateRunResponse" });
   }
 }
-function __c253(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21214,13 +23614,13 @@ function __c253(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/updateSummaries/default",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetUpdateSummaryRequest" });
   }
 }
-function __c254(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21229,13 +23629,13 @@ function __c254(j: number): any {
           oemFamily: S.optional(S.String),
           currentOemVersion: S.optional(S.String),
           hardwareModel: S.optional(S.String),
-          packageVersions: S.optional(__S(8001, __c250, 1)),
+          packageVersions: S.optional(__S(9185, __c287, 1)),
           currentVersion: S.optional(S.String),
           currentSbeVersion: S.optional(S.String),
           lastUpdated: S.optional(S.String),
           lastChecked: S.optional(S.String),
           healthState: S.optional(S.String),
-          healthCheckResult: S.optional(__S(8004, __c250, 4)),
+          healthCheckResult: S.optional(__S(9188, __c287, 4)),
           healthCheckDate: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -21247,13 +23647,13 @@ function __c254(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(8128, __c254, 0)),
+          properties: S.optional(__S(9312, __c291, 0)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetUpdateSummaryResponse" });
   }
 }
-function __c255(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21266,13 +23666,13 @@ function __c255(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/locations/{location}/validatedSolutionRecipes/{validatedSolutionRecipeName}",
             code: 200,
-            apiVersion: "2026-10-01",
+            apiVersion: "2027-01-01",
           }),
         ),
       ).annotate({ identifier: "GetValidatedSolutionRecipeRequest" });
   }
 }
-function __c256(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21288,12 +23688,12 @@ function __c256(j: number): any {
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeCapability" });
     case 2:
-      return S.Array(__S(8193, __c256, 1));
+      return S.Array(__S(9377, __c293, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusterCapabilities: __S(8194, __c256, 2),
-          nodeCapabilities: __S(8194, __c256, 2),
+          clusterCapabilities: __S(9378, __c293, 2),
+          nodeCapabilities: __S(9378, __c293, 2),
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeCapabilities" });
     case 4:
@@ -21306,7 +23706,7 @@ function __c256(j: number): any {
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeComponentPayload" });
     case 5:
-      return S.Array(__S(8196, __c256, 4));
+      return S.Array(__S(9380, __c293, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -21330,25 +23730,25 @@ function __c256(j: number): any {
           type: S.String,
           requiredVersion: S.optional(S.String),
           installOrder: S.optional(S.Number),
-          tags: __S(3232, __c101, 0),
-          payloads: S.optional(__S(8197, __c256, 5)),
-          metadata: S.optional(__S(8198, __c256, 6)),
+          tags: __S(3840, __c120, 0),
+          payloads: S.optional(__S(9381, __c293, 5)),
+          metadata: S.optional(__S(9382, __c293, 6)),
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeComponent" });
     case 8:
-      return S.Array(__S(8199, __c256, 7));
+      return S.Array(__S(9383, __c293, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          info: __S(8192, __c256, 0),
-          capabilities: S.optional(__S(8195, __c256, 3)),
-          components: __S(8200, __c256, 8),
+          info: __S(9376, __c293, 0),
+          capabilities: S.optional(__S(9379, __c293, 3)),
+          components: __S(9384, __c293, 8),
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeContent" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          recipeContent: __S(8201, __c256, 9),
+          recipeContent: __S(9385, __c293, 9),
           signature: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidatedSolutionRecipeProperties" });
@@ -21359,12 +23759,12 @@ function __c256(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(8202, __c256, 10)),
+          properties: S.optional(__S(9386, __c293, 10)),
         }),
       ).annotate({ identifier: "GetValidatedSolutionRecipeResponse" });
   }
 }
-function __c257(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21383,7 +23783,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "GetVirtualHardDiskRequest" });
   }
 }
-function __c258(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21397,12 +23797,12 @@ function __c258(j: number): any {
           diskFileFormat: S.optional(S.String),
           provisioningState: S.optional(S.String),
           containerId: S.optional(S.String),
-          status: S.optional(__S(6656, __c208, 0)),
+          status: S.optional(__S(7840, __c245, 0)),
         }),
       ).annotate({ identifier: "VirtualHardDiskProperties" });
   }
 }
-function __c259(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21411,102 +23811,15 @@ function __c259(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(7136, __c223, 0)),
           location: S.String,
-          properties: S.optional(__S(8256, __c258, 0)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
         }),
       ).annotate({ identifier: "GetVirtualHardDiskResponse" });
   }
 }
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cloudManagementEndpoint: S.optional(S.String),
-          aadClientId: S.optional(S.String),
-          aadTenantId: S.optional(S.String),
-          aadApplicationObjectId: S.optional(S.String),
-          aadServicePrincipalObjectId: S.optional(S.String),
-          softwareAssuranceProperties: S.optional(__S(8416, __c263, 0)),
-          logCollectionProperties: S.optional(__S(8352, __c261, 0)),
-          remoteSupportProperties: S.optional(__S(8352, __c261, 0)),
-          desiredProperties: S.optional(__S(6058, __c189, 10)),
-          secretsLocations: S.optional(__S(6066, __c189, 18)),
-          localAvailabilityZones: S.optional(__S(5953, __c186, 1)),
-        }),
-      ).annotate({ identifier: "ClusterPropertiesInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(5984, __c187, 0)),
-          location: S.String,
-          properties: S.optional(__S(8320, __c260, 0)),
-          identity: S.optional(__S(8385, __c262, 1)),
-          kind: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}",
-            code: 200,
-            apiVersion: "2026-10-01",
-          }),
-        ),
-      ).annotate({ identifier: "CreateClusterRequest" });
-  }
-}
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "LogCollectionPropertiesInput" });
-  }
-}
-function __c262(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8352, __c261, 0)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          userAssignedIdentities: S.optional(__S(8384, __c262, 0)),
-        }),
-      ).annotate({ identifier: "CreateClusterRequestIdentity" });
-  }
-}
-function __c263(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          softwareAssuranceIntent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SoftwareAssurancePropertiesInput" });
-  }
-}
-function __c264(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(32, __c1, 0)),
-          tags: S.optional(__S(5984, __c187, 0)),
-          location: S.String,
-          properties: S.optional(__S(6068, __c189, 20)),
-          identity: S.optional(__S(6018, __c188, 2)),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateClusterResponse" });
-  }
-}
-function __c265(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21523,7 +23836,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineInstanceRequest" });
   }
 }
-function __c266(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21541,15 +23854,15 @@ function __c266(j: number): any {
           vmSize: S.optional(S.String),
           processors: S.optional(S.Number),
           memoryMB: S.optional(S.Number),
-          dynamicMemoryConfig: S.optional(__S(8512, __c266, 0)),
+          dynamicMemoryConfig: S.optional(__S(9536, __c298, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesHardwareProfile" });
     case 2:
-      return S.Array(__S(7456, __c233, 0));
+      return S.Array(__S(8640, __c270, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          networkInterfaces: S.optional(__S(8514, __c266, 2)),
+          networkInterfaces: S.optional(__S(9538, __c298, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesNetworkProfile" });
     case 4:
@@ -21560,18 +23873,18 @@ function __c266(j: number): any {
         }),
       ).annotate({ identifier: "SshPublicKey" });
     case 5:
-      return S.Array(__S(8516, __c266, 4));
+      return S.Array(__S(9540, __c298, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          publicKeys: S.optional(__S(8517, __c266, 5)),
+          publicKeys: S.optional(__S(9541, __c298, 5)),
         }),
       ).annotate({ identifier: "SshConfiguration" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           disablePasswordAuthentication: S.optional(S.Boolean),
-          ssh: S.optional(__S(8518, __c266, 6)),
+          ssh: S.optional(__S(9542, __c298, 6)),
           provisionVMAgent: S.optional(S.Boolean),
           provisionVMConfigAgent: S.optional(S.Boolean),
         }),
@@ -21580,7 +23893,7 @@ function __c266(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableAutomaticUpdates: S.optional(S.Boolean),
-          ssh: S.optional(__S(8518, __c266, 6)),
+          ssh: S.optional(__S(9542, __c298, 6)),
           timeZone: S.optional(S.String),
           provisionVMAgent: S.optional(S.Boolean),
           provisionVMConfigAgent: S.optional(S.Boolean),
@@ -21592,8 +23905,8 @@ function __c266(j: number): any {
           adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           adminUsername: S.optional(S.String),
           computerName: S.optional(S.String),
-          linuxConfiguration: S.optional(__S(8519, __c266, 7)),
-          windowsConfiguration: S.optional(__S(8520, __c266, 8)),
+          linuxConfiguration: S.optional(__S(9543, __c298, 7)),
+          windowsConfiguration: S.optional(__S(9544, __c298, 8)),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesOsProfile" });
     case 10:
@@ -21606,7 +23919,7 @@ function __c266(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableTPM: S.optional(S.Boolean),
-          uefiSettings: S.optional(__S(8522, __c266, 10)),
+          uefiSettings: S.optional(__S(9546, __c298, 10)),
           securityType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesSecurityProfile" });
@@ -21620,9 +23933,9 @@ function __c266(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          dataDisks: S.optional(__S(8514, __c266, 2)),
-          imageReference: S.optional(__S(7456, __c233, 0)),
-          osDisk: S.optional(__S(8524, __c266, 12)),
+          dataDisks: S.optional(__S(9538, __c298, 2)),
+          imageReference: S.optional(__S(8640, __c270, 0)),
+          osDisk: S.optional(__S(9548, __c298, 12)),
           vmConfigStoragePathId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstancePropertiesStorageProfile" });
@@ -21631,23 +23944,23 @@ function __c266(j: number): any {
         S.Struct({
           httpProxy: S.optional(S.String.pipe(T.SensitiveValue({}))),
           httpsProxy: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          noProxy: S.optional(__S(3232, __c101, 0)),
+          noProxy: S.optional(__S(3840, __c120, 0)),
           trustedCa: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpProxyConfiguration" });
     case 15:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(1184, __c37, 0));
     case 16:
       return S.suspend(() =>
         S.Struct({
           vmConfigAgentVersion: S.optional(S.String),
-          statuses: S.optional(__S(8527, __c266, 15)),
+          statuses: S.optional(__S(9551, __c298, 15)),
         }),
       ).annotate({ identifier: "VirtualMachineConfigAgentInstanceView" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          vmAgent: S.optional(__S(8528, __c266, 16)),
+          vmAgent: S.optional(__S(9552, __c298, 16)),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceView" });
     case 18:
@@ -21656,11 +23969,11 @@ function __c266(j: number): any {
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
           powerState: S.optional(S.String),
-          provisioningStatus: S.optional(__S(5568, __c174, 0)),
+          provisioningStatus: S.optional(__S(6560, __c205, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceStatus" });
     case 19:
-      return S.Array(__S(5029, __c157, 5));
+      return S.Array(__S(6309, __c197, 5));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -21668,29 +23981,29 @@ function __c266(j: number): any {
           status: S.optional(S.String),
           lastStatusChange: S.optional(S.String),
           agentVersion: S.optional(S.String),
-          errorDetails: S.optional(__S(8531, __c266, 19)),
+          errorDetails: S.optional(__S(9555, __c298, 19)),
         }),
       ).annotate({ identifier: "GuestAgentInstallStatus" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          hardwareProfile: S.optional(__S(8513, __c266, 1)),
-          networkProfile: S.optional(__S(8515, __c266, 3)),
-          osProfile: S.optional(__S(8521, __c266, 9)),
-          securityProfile: S.optional(__S(8523, __c266, 11)),
-          storageProfile: S.optional(__S(8525, __c266, 13)),
-          httpProxyConfig: S.optional(__S(8526, __c266, 14)),
+          hardwareProfile: S.optional(__S(9537, __c298, 1)),
+          networkProfile: S.optional(__S(9539, __c298, 3)),
+          osProfile: S.optional(__S(9545, __c298, 9)),
+          securityProfile: S.optional(__S(9547, __c298, 11)),
+          storageProfile: S.optional(__S(9549, __c298, 13)),
+          httpProxyConfig: S.optional(__S(9550, __c298, 14)),
           provisioningState: S.optional(S.String),
-          instanceView: S.optional(__S(8529, __c266, 17)),
-          status: S.optional(__S(8530, __c266, 18)),
-          guestAgentInstallStatus: S.optional(__S(8532, __c266, 20)),
+          instanceView: S.optional(__S(9553, __c298, 17)),
+          status: S.optional(__S(9554, __c298, 18)),
+          guestAgentInstallStatus: S.optional(__S(9556, __c298, 20)),
           vmId: S.optional(S.String),
           resourceUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceProperties" });
   }
 }
-function __c267(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21699,262 +24012,11 @@ function __c267(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(8533, __c266, 21)),
-          extendedLocation: S.optional(__S(5664, __c177, 0)),
-          identity: S.optional(__S(7104, __c222, 0)),
+          properties: S.optional(__S(9557, __c298, 21)),
+          extendedLocation: S.optional(__S(6656, __c208, 0)),
+          identity: S.optional(__S(8288, __c259, 0)),
         }),
       ).annotate({ identifier: "GetVirtualMachineInstanceResponse" });
-  }
-}
-function __c268(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/arcSettings",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListArcSettingsByClusterRequest" });
-    case 1:
-      return S.Array(__S(96, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8577, __c268, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ArcSettingList" });
-  }
-}
-function __c269(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListClusterByResourceGroupRequest" });
-  }
-}
-function __c270(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(8448, __c264, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8640, __c270, 0),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterList" });
-  }
-}
-function __c271(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/clusters",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListClusterBySubscriptionRequest" });
-  }
-}
-function __c272(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/jobs",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListClusterJobsRequest" });
-    case 1:
-      return S.Array(__S(5856, __c183, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8705, __c272, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterJobListResult" });
-  }
-}
-function __c273(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          clusterName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/clusters/{clusterName}/deploymentSettings",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListDeploymentSettingsByClustersRequest" });
-    case 1:
-      return S.Array(__S(6112, __c191, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8737, __c273, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeploymentSettingListResult" });
-  }
-}
-function __c274(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          edgeDeviceName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices/{edgeDeviceName}/jobs",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListEdgeDeviceJobByEdgeDeviceRequest" });
-    case 1:
-      return S.Array(__S(4323, __c135, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8769, __c274, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EdgeDeviceJobListResult" });
-  }
-}
-function __c275(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{resourceUri+}/providers/Microsoft.AzureStackHCI/edgeDevices",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListEdgeDevicesRequest" });
-    case 1:
-      return S.Array(__S(4458, __c139, 10));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8801, __c275, 1),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EdgeDeviceListResult" });
-  }
-}
-function __c276(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListEdgeMachineByResourceGroupRequest" });
-  }
-}
-function __c277(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6240, __c195, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(8864, __c277, 0),
-          nextLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EdgeMachineListResult" });
-  }
-}
-function __c278(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/edgeMachines",
-            code: 200,
-            apiVersion: "2026-10-01",
-            nextLink: "nextLink",
-          }),
-        ),
-      ).annotate({ identifier: "ListEdgeMachineBySubscriptionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
