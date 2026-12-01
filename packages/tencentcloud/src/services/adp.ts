@@ -368,10 +368,12 @@ export interface AppTriggerGongfengWebhookConfig {
   ProjectId: string;
   BranchRuleList?: StringList | undefined;
   MRActionList?: StringList | undefined;
+  ProjectName?: string | undefined;
 }
 export interface AppTriggerTAPDWebhookConfig {
   EventList: StringList;
   ProjectId: string;
+  ProjectName?: string | undefined;
 }
 export interface AppTriggerWebhookConfigExt {
   CredentialId: string;
@@ -10782,6 +10784,7 @@ function __c143(j: number): any {
           ProjectId: S.String,
           BranchRuleList: S.optional(__S(64, __c2, 0)),
           MRActionList: S.optional(__S(64, __c2, 0)),
+          ProjectName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppTriggerGongfengWebhookConfig" });
     case 22:
@@ -10789,6 +10792,7 @@ function __c143(j: number): any {
         S.Struct({
           EventList: __S(64, __c2, 0),
           ProjectId: S.String,
+          ProjectName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppTriggerTAPDWebhookConfig" });
     case 23:

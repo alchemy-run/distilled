@@ -190,6 +190,7 @@ export interface AddNodeResourceConfigRequest {
   ResourceBaseType?: string | undefined;
   ComputeResourceId?: string | undefined;
   HardwareResourceType?: string | undefined;
+  NodeType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2918,6 +2919,7 @@ export interface InquiryPriceScaleOutInstanceRequest {
   ComputeResourceId?: string | undefined;
   HardwareResourceType?: string | undefined;
   NodeGroupId?: string | undefined;
+  NodeType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5750,6 +5752,7 @@ function __c7(j: number): any {
           ResourceBaseType: S.optional(S.String),
           ComputeResourceId: S.optional(S.String),
           HardwareResourceType: S.optional(S.String),
+          NodeType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "emr", version: "2019-01-03", action: "AddNodeResourceConfig" }),
@@ -9790,6 +9793,7 @@ function __c106(j: number): any {
           ComputeResourceId: S.optional(S.String),
           HardwareResourceType: S.optional(S.String),
           NodeGroupId: S.optional(S.String),
+          NodeType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
