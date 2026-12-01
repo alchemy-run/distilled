@@ -209,6 +209,115 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
+export type UserId = string;
+export type PaymentAgentName = string;
+export type PaymentManagerArn = string;
+export type PaymentIntentId = string;
+export type PartnerCallbackResult = string | redacted.Redacted<string>;
+export type ClientToken = string;
+export interface AuthorizePaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+  partnerCallbackResult?: string | redacted.Redacted<string> | undefined;
+  clientToken?: string | undefined;
+}
+export type PaymentIntentVersion = number;
+export type BuyerApprovalStatus =
+  | "BUYER_APPROVAL_REQUIRED"
+  | "BUYER_APPROVAL_IN_PROGRESS"
+  | "BUYER_APPROVAL_CONFIRMED"
+  | "BUYER_APPROVAL_REJECTED"
+  | "BUYER_APPROVAL_EXPIRED"
+  | (string & {});
+export type PaymentConnectorId = string;
+export type Sku = string;
+export type AmountValue = string;
+export type PaymentIntentCurrency = "USD" | "EUR" | (string & {});
+export interface PaymentIntentAmount {
+  value: string;
+  currency: PaymentIntentCurrency;
+}
+export interface PaymentLineItem {
+  sku: string;
+  quantity: number;
+  amount: PaymentIntentAmount;
+}
+export type PaymentLineItems = PaymentLineItem[];
+export interface PaymentIntentAmountBreakdown {
+  shipping?: PaymentIntentAmount | undefined;
+  tax?: PaymentIntentAmount | undefined;
+  discount?: PaymentIntentAmount | undefined;
+}
+export type AmountMode = "EXACT" | "UPTO" | (string & {});
+export type ReturnUrl = string;
+export type ReferenceId = string;
+export type MerchantName = string;
+export type MerchantWebsite = string;
+export interface Merchant {
+  name: string;
+  website?: string | undefined;
+}
+export interface PaymentIntentCheckoutDetails {
+  lineItems?: PaymentLineItem[] | undefined;
+  totalAmount: PaymentIntentAmount;
+  amountBreakdown?: PaymentIntentAmountBreakdown | undefined;
+  amountMode?: AmountMode | undefined;
+  returnUrl?: string | undefined;
+  referenceId?: string | undefined;
+  merchant: Merchant;
+}
+export type PaymentIntentStatus =
+  | "CREATED"
+  | "INITIATED"
+  | "AUTHORIZED"
+  | "PARTIALLY_CAPTURED"
+  | "CAPTURED"
+  | "FAILED"
+  | "CANCELLED"
+  | "SAVE_PENDING"
+  | "SAVED"
+  | "SAVE_FAILED"
+  | "REAUTH_REQUIRED"
+  | "PAYMENT_DECLINED"
+  | (string & {});
+export type CaptureStrategy = "INSTANT" | "FUTURE" | "SETUP" | (string & {});
+export type PartnerIntentReference = string;
+export type PartnerAuthorizationReference = string;
+export type CaptureId = string;
+export type CaptureStatus = "CAPTURE_PENDING" | "CAPTURED" | "FAILED" | (string & {});
+export type PartnerCaptureReference = string;
+export interface Capture {
+  captureId: string;
+  captureAmount: PaymentIntentAmount;
+  status: CaptureStatus;
+  partnerCaptureReference?: string | undefined;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export type CaptureList = Capture[];
+export interface PaymentIntent {
+  paymentIntentId: string;
+  paymentManagerArn: string;
+  version: number;
+  buyerApprovalStatus: BuyerApprovalStatus;
+  paymentConnectorId: string;
+  checkoutDetails: PaymentIntentCheckoutDetails;
+  status: PaymentIntentStatus;
+  captureStrategy?: CaptureStrategy | undefined;
+  authorizedAmount?: PaymentIntentAmount | undefined;
+  capturedAmount?: PaymentIntentAmount | undefined;
+  partnerIntentReference?: string | undefined;
+  partnerAuthorizationReference?: string | undefined;
+  captures?: Capture[] | undefined;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export interface AuthorizePaymentIntentResponse {
+  paymentIntent: PaymentIntent;
+  capture?: Capture | undefined;
+}
 export type MemoryId = string;
 export type RequestIdentifier = string;
 export type Namespace = string;
@@ -312,6 +421,28 @@ export interface BatchUpdateMemoryRecordsOutput {
   successfulRecords: MemoryRecordOutput[];
   failedRecords: MemoryRecordOutput[];
 }
+export interface CancelPaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+  clientToken?: string | undefined;
+}
+export interface CancelPaymentIntentResponse {
+  paymentIntent: PaymentIntent;
+}
+export interface CapturePaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+  captureAmount?: PaymentIntentAmount | undefined;
+  clientToken?: string | undefined;
+}
+export interface CapturePaymentIntentResponse {
+  paymentIntent: PaymentIntent;
+  capture: Capture;
+}
 export type UserTokenType = string | redacted.Redacted<string>;
 export type UserIdType = string;
 export type UserIdentifier =
@@ -365,7 +496,6 @@ export type ABTestEvaluationConfig =
       perVariantOnlineEvaluationConfig: PerVariantOnlineEvaluationConfig[];
     };
 export type RoleArn = string;
-export type ClientToken = string;
 export type TagKey = string;
 export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
@@ -406,6 +536,22 @@ export interface CreateABTestResponse {
   status: ABTestStatus;
   executionStatus: ABTestExecutionStatus;
   createdAt: Date;
+}
+export type BuyerApprovalParentOrigin = string;
+export interface CreateBuyerApprovalUrlRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+  parentOrigin: string;
+  clientToken?: string | undefined;
+}
+export type BuyerApprovalUrl = string | redacted.Redacted<string>;
+export interface CreateBuyerApprovalUrlResponse {
+  paymentIntentId: string;
+  paymentIntentVersion: number;
+  buyerApprovalUrl: string | redacted.Redacted<string>;
+  expiresAt: Date;
 }
 export type ActorId = string;
 export type SessionId = string;
@@ -465,10 +611,6 @@ export interface Event {
 export interface CreateEventOutput {
   event: Event;
 }
-export type UserId = string;
-export type PaymentAgentName = string;
-export type PaymentManagerArn = string;
-export type PaymentConnectorId = string;
 export type PaymentInstrumentType = "EMBEDDED_CRYPTO_WALLET" | (string & {});
 export type CryptoWalletNetwork = "ETHEREUM" | "SOLANA" | (string & {});
 export type Email = string | redacted.Redacted<string>;
@@ -574,6 +716,18 @@ export interface PaymentInstrument {
 }
 export interface CreatePaymentInstrumentResponse {
   paymentInstrument: PaymentInstrument;
+}
+export interface CreatePaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentConnectorId: string;
+  checkoutDetails: PaymentIntentCheckoutDetails;
+  captureStrategy: CaptureStrategy;
+  clientToken?: string | undefined;
+}
+export interface CreatePaymentIntentResponse {
+  paymentIntent: PaymentIntent;
 }
 export type Currency = "USD" | (string & {});
 export interface Amount {
@@ -1619,6 +1773,15 @@ export interface GetPaymentInstrumentBalanceResponse {
   paymentInstrumentId: string;
   tokenBalance: TokenBalance;
 }
+export interface GetPaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+}
+export interface GetPaymentIntentResponse {
+  paymentIntent: PaymentIntent;
+}
 export interface GetPaymentSessionRequest {
   userId?: string | undefined;
   agentName?: string | undefined;
@@ -1880,9 +2043,33 @@ export interface StripePrivyTokenRequestInput {
   requestBody: string | redacted.Redacted<string>;
   includeAuthorizationSignature?: boolean | undefined;
 }
+export interface StripeTokenRequestInput {}
+export interface PayPalTokenRequestInput {}
 export type PaymentTokenRequestInput =
-  | { coinbaseCdpTokenRequest: CoinbaseCdpTokenRequestInput; stripePrivyTokenRequest?: undefined }
-  | { coinbaseCdpTokenRequest?: undefined; stripePrivyTokenRequest: StripePrivyTokenRequestInput };
+  | {
+      coinbaseCdpTokenRequest: CoinbaseCdpTokenRequestInput;
+      stripePrivyTokenRequest?: undefined;
+      stripeTokenRequest?: undefined;
+      payPalTokenRequest?: undefined;
+    }
+  | {
+      coinbaseCdpTokenRequest?: undefined;
+      stripePrivyTokenRequest: StripePrivyTokenRequestInput;
+      stripeTokenRequest?: undefined;
+      payPalTokenRequest?: undefined;
+    }
+  | {
+      coinbaseCdpTokenRequest?: undefined;
+      stripePrivyTokenRequest?: undefined;
+      stripeTokenRequest: StripeTokenRequestInput;
+      payPalTokenRequest?: undefined;
+    }
+  | {
+      coinbaseCdpTokenRequest?: undefined;
+      stripePrivyTokenRequest?: undefined;
+      stripeTokenRequest?: undefined;
+      payPalTokenRequest: PayPalTokenRequestInput;
+    };
 export interface GetResourcePaymentTokenRequest {
   workloadIdentityToken: string | redacted.Redacted<string>;
   resourceCredentialProviderName: string;
@@ -1902,14 +2089,45 @@ export interface StripePrivyTokenResponseOutput {
   appId: string;
   basicAuthToken: string | redacted.Redacted<string>;
 }
+export type StripeBearerTokenType = string | redacted.Redacted<string>;
+export type StripePublishableKeyType = string;
+export interface StripeTokenResponseOutput {
+  bearerToken: string | redacted.Redacted<string>;
+  publishableKey?: string | undefined;
+}
+export type PayPalBearerTokenType = string | redacted.Redacted<string>;
+export type PayPalScopeType = string;
+export type PayPalEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
+export interface PayPalTokenResponseOutput {
+  bearerToken: string | redacted.Redacted<string>;
+  tokenExpiry?: number | undefined;
+  scope?: string | undefined;
+  environment?: PayPalEnvironmentType | undefined;
+}
 export type PaymentTokenResponseOutput =
   | {
       coinbaseCdpTokenResponse: CoinbaseCdpTokenResponseOutput;
       stripePrivyTokenResponse?: undefined;
+      stripeTokenResponse?: undefined;
+      payPalTokenResponse?: undefined;
     }
   | {
       coinbaseCdpTokenResponse?: undefined;
       stripePrivyTokenResponse: StripePrivyTokenResponseOutput;
+      stripeTokenResponse?: undefined;
+      payPalTokenResponse?: undefined;
+    }
+  | {
+      coinbaseCdpTokenResponse?: undefined;
+      stripePrivyTokenResponse?: undefined;
+      stripeTokenResponse: StripeTokenResponseOutput;
+      payPalTokenResponse?: undefined;
+    }
+  | {
+      coinbaseCdpTokenResponse?: undefined;
+      stripePrivyTokenResponse?: undefined;
+      stripeTokenResponse?: undefined;
+      payPalTokenResponse: PayPalTokenResponseOutput;
     };
 export interface GetResourcePaymentTokenResponse {
   paymentTokenResponse: PaymentTokenResponseOutput;
@@ -1955,6 +2173,21 @@ export interface IngestDataInput {
 }
 export interface IngestDataOutput {
   sessionId: string;
+}
+export interface InitiatePaymentIntentRequest {
+  userId?: string | undefined;
+  agentName?: string | undefined;
+  paymentManagerArn: string;
+  paymentIntentId: string;
+  clientToken?: string | undefined;
+}
+export type PartnerIntentData = unknown;
+export interface InitiatePaymentIntentResponse {
+  paymentManagerArn: string;
+  paymentConnectorId: string;
+  paymentIntentId: string;
+  partnerIntentReference: string;
+  partnerIntentData: any;
 }
 export type MimeType = string;
 export type StringType = string;
@@ -3896,6 +4129,53 @@ export interface UpdateBrowserStreamResponse {
   streams: BrowserSessionStream;
   updatedAt: Date;
 }
+export type AuthorizePaymentIntentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Authorize a payment intent with its stored payment connector.
+ *
+ * Completes provider authorization and transitions the intent to AUTHORIZED
+ * (captureStrategy=FUTURE -- funds held) or CAPTURED (captureStrategy=INSTANT -- funds captured).
+ * For Stripe this is a server-side verify of the browser-confirmed authorization; for
+ * PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.
+ *
+ * The partnerCallbackResult varies by partner:
+ * - Stripe: not required (confirmed client-side)
+ * - PayPal: not required
+ * - Amazon Pay: amazonCheckoutSessionId (required)
+ *
+ * Authentication: IAM or OAuth
+ */
+export const authorizePaymentIntent: API.OperationMethod<
+  AuthorizePaymentIntentRequest & RegionInput,
+  AuthorizePaymentIntentResponse,
+  AuthorizePaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c1, 0) as any as S.Schema<AuthorizePaymentIntentRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<AuthorizePaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AuthorizePaymentIntent",
+  telemetry: TELEMETRY,
+  span: "AuthorizePaymentIntent",
+}));
+
 export type BatchCreateMemoryRecordsError =
   | AccessDeniedException
   | ResourceNotFoundException
@@ -3913,8 +4193,8 @@ export const batchCreateMemoryRecords: API.OperationMethod<
   BatchCreateMemoryRecordsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c1, 2) as any as S.Schema<BatchCreateMemoryRecordsInput>,
-  output: __S(66, __c2, 2) as any as S.Schema<BatchCreateMemoryRecordsOutput>,
+  input: __S(130, __c4, 2) as any as S.Schema<BatchCreateMemoryRecordsInput>,
+  output: __S(162, __c5, 2) as any as S.Schema<BatchCreateMemoryRecordsOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -3948,8 +4228,8 @@ export const batchDeleteMemoryRecords: API.OperationMethod<
   BatchDeleteMemoryRecordsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c7, 2) as any as S.Schema<BatchDeleteMemoryRecordsInput>,
-  output: __S(66, __c2, 2) as any as S.Schema<BatchDeleteMemoryRecordsOutput>,
+  input: __S(322, __c10, 2) as any as S.Schema<BatchDeleteMemoryRecordsInput>,
+  output: __S(162, __c5, 2) as any as S.Schema<BatchDeleteMemoryRecordsOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -3983,8 +4263,8 @@ export const batchUpdateMemoryRecords: API.OperationMethod<
   BatchUpdateMemoryRecordsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(258, __c8, 2) as any as S.Schema<BatchUpdateMemoryRecordsInput>,
-  output: __S(66, __c2, 2) as any as S.Schema<BatchUpdateMemoryRecordsOutput>,
+  input: __S(354, __c11, 2) as any as S.Schema<BatchUpdateMemoryRecordsInput>,
+  output: __S(162, __c5, 2) as any as S.Schema<BatchUpdateMemoryRecordsOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -3999,6 +4279,94 @@ export const batchUpdateMemoryRecords: API.OperationMethod<
   operationName: "BatchUpdateMemoryRecords",
   telemetry: TELEMETRY,
   span: "BatchUpdateMemoryRecords",
+}));
+
+export type CancelPaymentIntentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Cancel a payment intent.
+ *
+ * Cancels an intent that has not been captured: a pre-authorization intent is abandoned
+ * (CANCELLED), and an authorized (held) intent has its authorization released / voided.
+ * Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const cancelPaymentIntent: API.OperationMethod<
+  CancelPaymentIntentRequest & RegionInput,
+  CancelPaymentIntentResponse,
+  CancelPaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<CancelPaymentIntentRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CancelPaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CancelPaymentIntent",
+  telemetry: TELEMETRY,
+  span: "CancelPaymentIntent",
+}));
+
+export type CapturePaymentIntentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+ *
+ * Settles funds held at Authorize using the intent's partnerAuthorizationReference.
+ * Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
+ * INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
+ *
+ * If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status
+ * PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's
+ * capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the
+ * capture already exists at the provider. Any later CapturePaymentIntent call first refreshes
+ * pending captures, and GetPaymentIntent lists them.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const capturePaymentIntent: API.OperationMethod<
+  CapturePaymentIntentRequest & RegionInput,
+  CapturePaymentIntentResponse,
+  CapturePaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<CapturePaymentIntentRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<CapturePaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CapturePaymentIntent",
+  telemetry: TELEMETRY,
+  span: "CapturePaymentIntent",
 }));
 
 export type CompleteResourceTokenAuthError =
@@ -4018,8 +4386,8 @@ export const completeResourceTokenAuth: API.OperationMethod<
   CompleteResourceTokenAuthError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<CompleteResourceTokenAuthRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<CompleteResourceTokenAuthResponse>,
+  input: __S(481, __c15, 1) as any as S.Schema<CompleteResourceTokenAuthRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CompleteResourceTokenAuthResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4054,8 +4422,8 @@ export const createABTest: API.OperationMethod<
   CreateABTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateABTestRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<CreateABTestResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateABTestRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<CreateABTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4071,6 +4439,43 @@ export const createABTest: API.OperationMethod<
   operationName: "CreateABTest",
   telemetry: TELEMETRY,
   span: "CreateABTest",
+}));
+
+export type CreateBuyerApprovalUrlError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const createBuyerApprovalUrl: API.OperationMethod<
+  CreateBuyerApprovalUrlRequest & RegionInput,
+  CreateBuyerApprovalUrlResponse,
+  CreateBuyerApprovalUrlError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<CreateBuyerApprovalUrlRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<CreateBuyerApprovalUrlResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateBuyerApprovalUrl",
+  telemetry: TELEMETRY,
+  span: "CreateBuyerApprovalUrl",
 }));
 
 export type CreateEventError =
@@ -4096,8 +4501,8 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateEventInput>,
-  output: __S(480, __c15, 0) as any as S.Schema<CreateEventOutput>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateEventInput>,
+  output: __S(704, __c22, 0) as any as S.Schema<CreateEventOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -4135,8 +4540,8 @@ export const createPaymentInstrument: API.OperationMethod<
   CreatePaymentInstrumentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreatePaymentInstrumentRequest>,
-  output: __S(650, __c20, 10) as any as S.Schema<CreatePaymentInstrumentResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreatePaymentInstrumentRequest>,
+  output: __S(874, __c27, 10) as any as S.Schema<CreatePaymentInstrumentResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4153,6 +4558,49 @@ export const createPaymentInstrument: API.OperationMethod<
   operationName: "CreatePaymentInstrument",
   telemetry: TELEMETRY,
   span: "CreatePaymentInstrument",
+}));
+
+export type CreatePaymentIntentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Create a new payment intent.
+ *
+ * A payment intent represents a customer's intention to make a payment. It captures the
+ * checkout details (line items, total amount, return URL) and serves as the entry point
+ * for the traditional payment flow before a specific connector is selected.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const createPaymentIntent: API.OperationMethod<
+  CreatePaymentIntentRequest & RegionInput,
+  CreatePaymentIntentResponse,
+  CreatePaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<CreatePaymentIntentRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreatePaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreatePaymentIntent",
+  telemetry: TELEMETRY,
+  span: "CreatePaymentIntent",
 }));
 
 export type CreatePaymentSessionError =
@@ -4173,8 +4621,8 @@ export const createPaymentSession: API.OperationMethod<
   CreatePaymentSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<CreatePaymentSessionRequest>,
-  output: __S(708, __c22, 4) as any as S.Schema<CreatePaymentSessionResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreatePaymentSessionRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<CreatePaymentSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4210,8 +4658,8 @@ export const deleteABTest: API.OperationMethod<
   DeleteABTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteABTestRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<DeleteABTestResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteABTestRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<DeleteABTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4247,8 +4695,8 @@ export const deleteBatchEvaluation: API.OperationMethod<
   DeleteBatchEvaluationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteBatchEvaluationRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<DeleteBatchEvaluationResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteBatchEvaluationRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<DeleteBatchEvaluationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4282,8 +4730,8 @@ export const deleteCapacityProviderSession: API.OperationMethod<
   DeleteCapacityProviderSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteCapacityProviderSessionRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DeleteCapacityProviderSessionResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteCapacityProviderSessionRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<DeleteCapacityProviderSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4317,8 +4765,8 @@ export const deleteDatasetGeneration: API.OperationMethod<
   DeleteDatasetGenerationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteDatasetGenerationRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<DeleteDatasetGenerationResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteDatasetGenerationRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<DeleteDatasetGenerationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4356,8 +4804,8 @@ export const deleteEvent: API.OperationMethod<
   DeleteEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteEventInput>,
-  output: __S(865, __c27, 1) as any as S.Schema<DeleteEventOutput>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteEventInput>,
+  output: __S(1121, __c35, 1) as any as S.Schema<DeleteEventOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -4395,8 +4843,8 @@ export const deleteMemoryRecord: API.OperationMethod<
   DeleteMemoryRecordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteMemoryRecordInput>,
-  output: __S(897, __c28, 1) as any as S.Schema<DeleteMemoryRecordOutput>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteMemoryRecordInput>,
+  output: __S(1153, __c36, 1) as any as S.Schema<DeleteMemoryRecordOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -4430,8 +4878,8 @@ export const deletePaymentInstrument: API.OperationMethod<
   DeletePaymentInstrumentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeletePaymentInstrumentRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<DeletePaymentInstrumentResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeletePaymentInstrumentRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeletePaymentInstrumentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4463,8 +4911,8 @@ export const deletePaymentSession: API.OperationMethod<
   DeletePaymentSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeletePaymentSessionRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<DeletePaymentSessionResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeletePaymentSessionRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeletePaymentSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4497,8 +4945,8 @@ export const deleteRecommendation: API.OperationMethod<
   DeleteRecommendationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteRecommendationRequest>,
-  output: __S(1025, __c32, 1) as any as S.Schema<DeleteRecommendationResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteRecommendationRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<DeleteRecommendationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4535,8 +4983,8 @@ export const evaluate: API.OperationMethod<
   EvaluateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1062, __c33, 6) as any as S.Schema<EvaluateRequest>,
-  output: __S(1066, __c33, 10) as any as S.Schema<EvaluateResponse>,
+  input: __S(1318, __c41, 6) as any as S.Schema<EvaluateRequest>,
+  output: __S(1322, __c41, 10) as any as S.Schema<EvaluateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4573,8 +5021,8 @@ export const getABTest: API.OperationMethod<
   GetABTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetABTestRequest>,
-  output: __S(1160, __c36, 8) as any as S.Schema<GetABTestResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetABTestRequest>,
+  output: __S(1416, __c44, 8) as any as S.Schema<GetABTestResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4610,8 +5058,8 @@ export const getAgentCard: API.OperationMethod<
   GetAgentCardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetAgentCardRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<GetAgentCardResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetAgentCardRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetAgentCardResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4648,8 +5096,8 @@ export const getAgentInsight: API.OperationMethod<
   GetAgentInsightError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetAgentInsightRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<GetAgentInsightResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetAgentInsightRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<GetAgentInsightResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4682,8 +5130,8 @@ export const getBatchEvaluation: API.OperationMethod<
   GetBatchEvaluationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetBatchEvaluationRequest>,
-  output: __S(1310, __c40, 30) as any as S.Schema<GetBatchEvaluationResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetBatchEvaluationRequest>,
+  output: __S(1566, __c48, 30) as any as S.Schema<GetBatchEvaluationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4726,8 +5174,8 @@ export const getBrowserSession: API.OperationMethod<
   GetBrowserSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetBrowserSessionRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<GetBrowserSessionResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetBrowserSessionRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<GetBrowserSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4769,8 +5217,8 @@ export const getCodeInterpreterSession: API.OperationMethod<
   GetCodeInterpreterSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetCodeInterpreterSessionRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<GetCodeInterpreterSessionResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetCodeInterpreterSessionRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetCodeInterpreterSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4803,8 +5251,8 @@ export const getDatasetGeneration: API.OperationMethod<
   GetDatasetGenerationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetDatasetGenerationRequest>,
-  output: __S(1578, __c49, 10) as any as S.Schema<GetDatasetGenerationResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetDatasetGenerationRequest>,
+  output: __S(1834, __c57, 10) as any as S.Schema<GetDatasetGenerationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4841,8 +5289,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetEventInput>,
-  output: __S(480, __c15, 0) as any as S.Schema<GetEventOutput>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetEventInput>,
+  output: __S(704, __c22, 0) as any as S.Schema<GetEventOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -4880,8 +5328,8 @@ export const getMemoryRecord: API.OperationMethod<
   GetMemoryRecordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetMemoryRecordInput>,
-  output: __S(1698, __c53, 2) as any as S.Schema<GetMemoryRecordOutput>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetMemoryRecordInput>,
+  output: __S(1954, __c61, 2) as any as S.Schema<GetMemoryRecordOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -4915,8 +5363,8 @@ export const getPaymentInstrument: API.OperationMethod<
   GetPaymentInstrumentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetPaymentInstrumentRequest>,
-  output: __S(650, __c20, 10) as any as S.Schema<GetPaymentInstrumentResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetPaymentInstrumentRequest>,
+  output: __S(874, __c27, 10) as any as S.Schema<GetPaymentInstrumentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4948,8 +5396,8 @@ export const getPaymentInstrumentBalance: API.OperationMethod<
   GetPaymentInstrumentBalanceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetPaymentInstrumentBalanceRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<GetPaymentInstrumentBalanceResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetPaymentInstrumentBalanceRequest>,
+  output: __S(2018, __c63, 2) as any as S.Schema<GetPaymentInstrumentBalanceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4963,6 +5411,43 @@ export const getPaymentInstrumentBalance: API.OperationMethod<
   operationName: "GetPaymentInstrumentBalance",
   telemetry: TELEMETRY,
   span: "GetPaymentInstrumentBalance",
+}));
+
+export type GetPaymentIntentError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Get a payment intent by ID.
+ *
+ * Returns the full payment intent record from the database.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const getPaymentIntent: API.OperationMethod<
+  GetPaymentIntentRequest & RegionInput,
+  GetPaymentIntentResponse,
+  GetPaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2048, __c64, 0) as any as S.Schema<GetPaymentIntentRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetPaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetPaymentIntent",
+  telemetry: TELEMETRY,
+  span: "GetPaymentIntent",
 }));
 
 export type GetPaymentSessionError =
@@ -4981,8 +5466,8 @@ export const getPaymentSession: API.OperationMethod<
   GetPaymentSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetPaymentSessionRequest>,
-  output: __S(708, __c22, 4) as any as S.Schema<GetPaymentSessionResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetPaymentSessionRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<GetPaymentSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5014,8 +5499,8 @@ export const getRecommendation: API.OperationMethod<
   GetRecommendationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetRecommendationRequest>,
-  output: __S(1831, __c57, 7) as any as S.Schema<GetRecommendationResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetRecommendationRequest>,
+  output: __S(2119, __c66, 7) as any as S.Schema<GetRecommendationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5048,8 +5533,8 @@ export const getResourceApiKey: API.OperationMethod<
   GetResourceApiKeyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetResourceApiKeyRequest>,
-  output: __S(1889, __c59, 1) as any as S.Schema<GetResourceApiKeyResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetResourceApiKeyRequest>,
+  output: __S(2177, __c68, 1) as any as S.Schema<GetResourceApiKeyResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5083,8 +5568,8 @@ export const getResourceOauth2Token: API.OperationMethod<
   GetResourceOauth2TokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetResourceOauth2TokenRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetResourceOauth2TokenResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetResourceOauth2TokenRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<GetResourceOauth2TokenResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5118,8 +5603,8 @@ export const getResourcePaymentToken: API.OperationMethod<
   GetResourcePaymentTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1987, __c62, 3) as any as S.Schema<GetResourcePaymentTokenRequest>,
-  output: __S(1991, __c62, 7) as any as S.Schema<GetResourcePaymentTokenResponse>,
+  input: __S(2275, __c71, 3) as any as S.Schema<GetResourcePaymentTokenRequest>,
+  output: __S(2281, __c71, 9) as any as S.Schema<GetResourcePaymentTokenResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5153,8 +5638,8 @@ export const getWorkloadAccessToken: API.OperationMethod<
   GetWorkloadAccessTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetWorkloadAccessTokenRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GetWorkloadAccessTokenResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetWorkloadAccessTokenRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<GetWorkloadAccessTokenResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5188,8 +5673,8 @@ export const getWorkloadAccessTokenForJWT: API.OperationMethod<
   GetWorkloadAccessTokenForJWTError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetWorkloadAccessTokenForJWTRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GetWorkloadAccessTokenForJWTResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetWorkloadAccessTokenForJWTRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<GetWorkloadAccessTokenForJWTResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5223,8 +5708,8 @@ export const getWorkloadAccessTokenForUserId: API.OperationMethod<
   GetWorkloadAccessTokenForUserIdError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetWorkloadAccessTokenForUserIdRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GetWorkloadAccessTokenForUserIdResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetWorkloadAccessTokenForUserIdRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<GetWorkloadAccessTokenForUserIdResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5260,8 +5745,8 @@ export const ingestData: API.OperationMethod<
   IngestDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2148, __c67, 4) as any as S.Schema<IngestDataInput>,
-  output: __S(2149, __c67, 5) as any as S.Schema<IngestDataOutput>,
+  input: __S(2436, __c76, 4) as any as S.Schema<IngestDataInput>,
+  output: __S(2437, __c76, 5) as any as S.Schema<IngestDataOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -5276,6 +5761,46 @@ export const ingestData: API.OperationMethod<
   operationName: "IngestData",
   telemetry: TELEMETRY,
   span: "IngestData",
+}));
+
+export type InitiatePaymentIntentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Initiate the approved payment intent with its stored payment connector.
+ *
+ * Creates a partner-side payment session only after Buyer Approval is confirmed for the current
+ * PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.
+ *
+ * Authentication: IAM or OAuth
+ */
+export const initiatePaymentIntent: API.OperationMethod<
+  InitiatePaymentIntentRequest & RegionInput,
+  InitiatePaymentIntentResponse,
+  InitiatePaymentIntentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2464, __c77, 0) as any as S.Schema<InitiatePaymentIntentRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<InitiatePaymentIntentResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "InitiatePaymentIntent",
+  telemetry: TELEMETRY,
+  span: "InitiatePaymentIntent",
 }));
 
 export type InvokeAgentRuntimeError =
@@ -5307,8 +5832,8 @@ export const invokeAgentRuntime: API.OperationMethod<
   InvokeAgentRuntimeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<InvokeAgentRuntimeRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<InvokeAgentRuntimeResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<InvokeAgentRuntimeRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<InvokeAgentRuntimeResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5350,8 +5875,8 @@ export const invokeAgentRuntimeCommand: API.OperationMethod<
   InvokeAgentRuntimeCommandError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2209, __c69, 1) as any as S.Schema<InvokeAgentRuntimeCommandRequest>,
-  output: __S(2214, __c69, 6) as any as S.Schema<InvokeAgentRuntimeCommandResponse>,
+  input: __S(2529, __c79, 1) as any as S.Schema<InvokeAgentRuntimeCommandRequest>,
+  output: __S(2534, __c79, 6) as any as S.Schema<InvokeAgentRuntimeCommandResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5397,8 +5922,8 @@ export const invokeBrowser: API.OperationMethod<
   InvokeBrowserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2249, __c70, 9) as any as S.Schema<InvokeBrowserRequest>,
-  output: __S(2253, __c70, 13) as any as S.Schema<InvokeBrowserResponse>,
+  input: __S(2569, __c80, 9) as any as S.Schema<InvokeBrowserRequest>,
+  output: __S(2573, __c80, 13) as any as S.Schema<InvokeBrowserResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5443,8 +5968,8 @@ export const invokeCodeInterpreter: API.OperationMethod<
   InvokeCodeInterpreterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2275, __c71, 3) as any as S.Schema<InvokeCodeInterpreterRequest>,
-  output: __S(2282, __c71, 10) as any as S.Schema<InvokeCodeInterpreterResponse>,
+  input: __S(2595, __c81, 3) as any as S.Schema<InvokeCodeInterpreterRequest>,
+  output: __S(2602, __c81, 10) as any as S.Schema<InvokeCodeInterpreterResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5480,8 +6005,8 @@ export const invokeHarness: API.OperationMethod<
   InvokeHarnessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2338, __c73, 2) as any as S.Schema<InvokeHarnessRequest>,
-  output: __S(2356, __c73, 20) as any as S.Schema<InvokeHarnessResponse>,
+  input: __S(2658, __c83, 2) as any as S.Schema<InvokeHarnessRequest>,
+  output: __S(2676, __c83, 20) as any as S.Schema<InvokeHarnessResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5520,8 +6045,8 @@ export const invokeWebSearch: API.OperationMethod<
   InvokeWebSearchError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2372, __c74, 4) as any as S.Schema<InvokeWebSearchInput>,
-  output: __S(2375, __c74, 7) as any as S.Schema<InvokeWebSearchOutput>,
+  input: __S(2692, __c84, 4) as any as S.Schema<InvokeWebSearchInput>,
+  output: __S(2695, __c84, 7) as any as S.Schema<InvokeWebSearchOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5555,8 +6080,8 @@ export const listABTests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ABTestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListABTestsRequest>,
-  output: __S(2403, __c75, 3) as any as S.Schema<ListABTestsResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListABTestsRequest>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ListABTestsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5599,8 +6124,8 @@ export const listActors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ActorSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ListActorsInput>,
-  output: __S(2435, __c76, 3) as any as S.Schema<ListActorsOutput>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ListActorsInput>,
+  output: __S(2755, __c86, 3) as any as S.Schema<ListActorsOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -5640,8 +6165,8 @@ export const listAgentInsights: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgentInsightSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ListAgentInsightsRequest>,
-  output: __S(2467, __c77, 3) as any as S.Schema<ListAgentInsightsResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListAgentInsightsRequest>,
+  output: __S(2787, __c87, 3) as any as S.Schema<ListAgentInsightsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5679,8 +6204,8 @@ export const listBatchEvaluations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   BatchEvaluationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ListBatchEvaluationsRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<ListBatchEvaluationsResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListBatchEvaluationsRequest>,
+  output: __S(2819, __c88, 3) as any as S.Schema<ListBatchEvaluationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5728,8 +6253,8 @@ export const listBrowserSessions: API.OperationMethod<
   ListBrowserSessionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ListBrowserSessionsRequest>,
-  output: __S(2531, __c79, 3) as any as S.Schema<ListBrowserSessionsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListBrowserSessionsRequest>,
+  output: __S(2851, __c89, 3) as any as S.Schema<ListBrowserSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5771,8 +6296,8 @@ export const listCodeInterpreterSessions: API.OperationMethod<
   ListCodeInterpreterSessionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ListCodeInterpreterSessionsRequest>,
-  output: __S(2563, __c80, 3) as any as S.Schema<ListCodeInterpreterSessionsResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListCodeInterpreterSessionsRequest>,
+  output: __S(2883, __c90, 3) as any as S.Schema<ListCodeInterpreterSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5806,8 +6331,8 @@ export const listDatasetGenerations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DatasetGenerationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListDatasetGenerationsRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<ListDatasetGenerationsResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<ListDatasetGenerationsRequest>,
+  output: __S(2915, __c91, 3) as any as S.Schema<ListDatasetGenerationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5851,8 +6376,8 @@ export const listEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Event
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2629, __c82, 5) as any as S.Schema<ListEventsInput>,
-  output: __S(2631, __c82, 7) as any as S.Schema<ListEventsOutput>,
+  input: __S(2949, __c92, 5) as any as S.Schema<ListEventsInput>,
+  output: __S(2951, __c92, 7) as any as S.Schema<ListEventsOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -5896,8 +6421,8 @@ export const listMemoryExtractionJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ExtractionJobMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2689, __c84, 1) as any as S.Schema<ListMemoryExtractionJobsInput>,
-  output: __S(2695, __c84, 7) as any as S.Schema<ListMemoryExtractionJobsOutput>,
+  input: __S(3009, __c94, 1) as any as S.Schema<ListMemoryExtractionJobsInput>,
+  output: __S(3015, __c94, 7) as any as S.Schema<ListMemoryExtractionJobsOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -5941,8 +6466,8 @@ export const listMemoryRecords: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MemoryRecordSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListMemoryRecordsInput>,
-  output: __S(2757, __c86, 5) as any as S.Schema<ListMemoryRecordsOutput>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ListMemoryRecordsInput>,
+  output: __S(3077, __c96, 5) as any as S.Schema<ListMemoryRecordsOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -5982,8 +6507,8 @@ export const listPaymentInstruments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PaymentInstrumentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ListPaymentInstrumentsRequest>,
-  output: __S(2787, __c87, 3) as any as S.Schema<ListPaymentInstrumentsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListPaymentInstrumentsRequest>,
+  output: __S(3107, __c97, 3) as any as S.Schema<ListPaymentInstrumentsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6020,8 +6545,8 @@ export const listPaymentSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PaymentSessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListPaymentSessionsRequest>,
-  output: __S(2819, __c88, 3) as any as S.Schema<ListPaymentSessionsResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListPaymentSessionsRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<ListPaymentSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6058,8 +6583,8 @@ export const listRecommendations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RecommendationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListRecommendationsRequest>,
-  output: __S(2851, __c89, 3) as any as S.Schema<ListRecommendationsResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ListRecommendationsRequest>,
+  output: __S(3171, __c99, 3) as any as S.Schema<ListRecommendationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6103,8 +6628,8 @@ export const listSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2881, __c90, 1) as any as S.Schema<ListSessionsInput>,
-  output: __S(2884, __c90, 4) as any as S.Schema<ListSessionsOutput>,
+  input: __S(3201, __c100, 1) as any as S.Schema<ListSessionsInput>,
+  output: __S(3204, __c100, 4) as any as S.Schema<ListSessionsOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -6147,8 +6672,8 @@ export const processPayment: API.OperationMethod<
   ProcessPaymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2918, __c91, 6) as any as S.Schema<ProcessPaymentRequest>,
-  output: __S(2923, __c91, 11) as any as S.Schema<ProcessPaymentResponse>,
+  input: __S(3238, __c101, 6) as any as S.Schema<ProcessPaymentRequest>,
+  output: __S(3243, __c101, 11) as any as S.Schema<ProcessPaymentResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6188,8 +6713,8 @@ export const retrieveMemoryRecords: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MemoryRecordSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2945, __c92, 1) as any as S.Schema<RetrieveMemoryRecordsInput>,
-  output: __S(2757, __c86, 5) as any as S.Schema<RetrieveMemoryRecordsOutput>,
+  input: __S(3265, __c102, 1) as any as S.Schema<RetrieveMemoryRecordsInput>,
+  output: __S(3077, __c96, 5) as any as S.Schema<RetrieveMemoryRecordsOutput>,
   errors: [
     AccessDeniedException,
     InvalidInputException,
@@ -6240,8 +6765,8 @@ export const saveBrowserSessionProfile: API.OperationMethod<
   SaveBrowserSessionProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<SaveBrowserSessionProfileRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<SaveBrowserSessionProfileResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<SaveBrowserSessionProfileRequest>,
+  output: __S(3297, __c103, 1) as any as S.Schema<SaveBrowserSessionProfileResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6275,8 +6800,8 @@ export const searchRegistryRecords: API.OperationMethod<
   SearchRegistryRecordsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<SearchRegistryRecordsRequest>,
-  output: __S(3018, __c94, 10) as any as S.Schema<SearchRegistryRecordsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<SearchRegistryRecordsRequest>,
+  output: __S(3338, __c104, 10) as any as S.Schema<SearchRegistryRecordsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6311,8 +6836,8 @@ export const startBatchEvaluation: API.OperationMethod<
   StartBatchEvaluationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3052, __c95, 12) as any as S.Schema<StartBatchEvaluationRequest>,
-  output: __S(3053, __c95, 13) as any as S.Schema<StartBatchEvaluationResponse>,
+  input: __S(3372, __c105, 12) as any as S.Schema<StartBatchEvaluationRequest>,
+  output: __S(3373, __c105, 13) as any as S.Schema<StartBatchEvaluationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6362,8 +6887,8 @@ export const startBrowserSession: API.OperationMethod<
   StartBrowserSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<StartBrowserSessionRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<StartBrowserSessionResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<StartBrowserSessionRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<StartBrowserSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6409,8 +6934,8 @@ export const startCodeInterpreterSession: API.OperationMethod<
   StartCodeInterpreterSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<StartCodeInterpreterSessionRequest>,
-  output: __S(3105, __c97, 1) as any as S.Schema<StartCodeInterpreterSessionResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<StartCodeInterpreterSessionRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<StartCodeInterpreterSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6453,8 +6978,8 @@ export const startDatasetGeneration: API.OperationMethod<
   StartDatasetGenerationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3140, __c98, 4) as any as S.Schema<StartDatasetGenerationRequest>,
-  output: __S(3141, __c98, 5) as any as S.Schema<StartDatasetGenerationResponse>,
+  input: __S(3460, __c108, 4) as any as S.Schema<StartDatasetGenerationRequest>,
+  output: __S(3461, __c108, 5) as any as S.Schema<StartDatasetGenerationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6492,8 +7017,8 @@ export const startMemoryExtractionJob: API.OperationMethod<
   StartMemoryExtractionJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3169, __c99, 1) as any as S.Schema<StartMemoryExtractionJobInput>,
-  output: __S(3168, __c99, 0) as any as S.Schema<StartMemoryExtractionJobOutput>,
+  input: __S(3489, __c109, 1) as any as S.Schema<StartMemoryExtractionJobInput>,
+  output: __S(3488, __c109, 0) as any as S.Schema<StartMemoryExtractionJobOutput>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -6527,8 +7052,8 @@ export const startRecommendation: API.OperationMethod<
   StartRecommendationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<StartRecommendationRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<StartRecommendationResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<StartRecommendationRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<StartRecommendationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6563,8 +7088,8 @@ export const stopBatchEvaluation: API.OperationMethod<
   StopBatchEvaluationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<StopBatchEvaluationRequest>,
-  output: __S(3233, __c101, 1) as any as S.Schema<StopBatchEvaluationResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<StopBatchEvaluationRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<StopBatchEvaluationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6608,8 +7133,8 @@ export const stopBrowserSession: API.OperationMethod<
   StopBrowserSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<StopBrowserSessionRequest>,
-  output: __S(3265, __c102, 1) as any as S.Schema<StopBrowserSessionResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<StopBrowserSessionRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<StopBrowserSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6653,8 +7178,8 @@ export const stopCodeInterpreterSession: API.OperationMethod<
   StopCodeInterpreterSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<StopCodeInterpreterSessionRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<StopCodeInterpreterSessionResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<StopCodeInterpreterSessionRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<StopCodeInterpreterSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6693,8 +7218,8 @@ export const stopRuntimeSession: API.OperationMethod<
   StopRuntimeSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<StopRuntimeSessionRequest>,
-  output: __S(3329, __c104, 1) as any as S.Schema<StopRuntimeSessionResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<StopRuntimeSessionRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<StopRuntimeSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6734,8 +7259,8 @@ export const updateABTest: API.OperationMethod<
   UpdateABTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateABTestRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<UpdateABTestResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<UpdateABTestRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<UpdateABTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6771,8 +7296,8 @@ export const updateAgentInsight: API.OperationMethod<
   UpdateAgentInsightError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAgentInsightRequest>,
-  output: __S(3393, __c106, 1) as any as S.Schema<UpdateAgentInsightResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<UpdateAgentInsightRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<UpdateAgentInsightResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6807,8 +7332,8 @@ export const updateBrowserStream: API.OperationMethod<
   UpdateBrowserStreamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3426, __c107, 2) as any as S.Schema<UpdateBrowserStreamRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<UpdateBrowserStreamResponse>,
+  input: __S(3746, __c117, 2) as any as S.Schema<UpdateBrowserStreamRequest>,
+  output: __S(3747, __c117, 3) as any as S.Schema<UpdateBrowserStreamResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -6842,23 +7367,130 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+          partnerCallbackResult: S.optional(SensitiveString),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/authorizePaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "AuthorizePaymentIntentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ paymentIntent: __S(103, __c3, 7), capture: S.optional(__S(101, __c3, 5)) }),
+      ).annotate({ identifier: "AuthorizePaymentIntentResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ value: S.String, currency: S.String })).annotate({
+        identifier: "PaymentIntentAmount",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ sku: S.String, quantity: S.Number, amount: __S(64, __c2, 0) }),
+      ).annotate({ identifier: "PaymentLineItem" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          shipping: S.optional(__S(64, __c2, 0)),
+          tax: S.optional(__S(64, __c2, 0)),
+          discount: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "PaymentIntentAmountBreakdown" });
+    case 3:
+      return S.suspend(() => S.Struct({ name: S.String, website: S.optional(S.String) })).annotate({
+        identifier: "Merchant",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          lineItems: S.optional(__S(97, __c3, 1)),
+          totalAmount: __S(64, __c2, 0),
+          amountBreakdown: S.optional(__S(98, __c3, 2)),
+          amountMode: S.optional(S.String),
+          returnUrl: S.optional(S.String),
+          referenceId: S.optional(S.String),
+          merchant: __S(99, __c3, 3),
+        }),
+      ).annotate({ identifier: "PaymentIntentCheckoutDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          captureId: S.String,
+          captureAmount: __S(64, __c2, 0),
+          status: S.String,
+          partnerCaptureReference: S.optional(S.String),
+          createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+          updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+        }),
+      ).annotate({ identifier: "Capture" });
+    case 6:
+      return S.Array(__S(101, __c3, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          paymentIntentId: S.String,
+          paymentManagerArn: S.String,
+          version: S.Number,
+          buyerApprovalStatus: S.String,
+          paymentConnectorId: S.String,
+          checkoutDetails: __S(100, __c3, 4),
+          status: S.String,
+          captureStrategy: S.optional(S.String),
+          authorizedAmount: S.optional(__S(64, __c2, 0)),
+          capturedAmount: S.optional(__S(64, __c2, 0)),
+          partnerIntentReference: S.optional(S.String),
+          partnerAuthorizationReference: S.optional(S.String),
+          captures: S.optional(__S(102, __c3, 6)),
+          createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+          updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+        }),
+      ).annotate({ identifier: "PaymentIntent" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           requestIdentifier: S.String,
-          namespaces: __S(128, __c4, 0),
-          content: __S(160, __c5, 0),
+          namespaces: __S(224, __c7, 0),
+          content: __S(256, __c8, 0),
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           memoryStrategyId: S.optional(S.String),
-          metadata: S.optional(__S(193, __c6, 1)),
+          metadata: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "MemoryRecordCreateInput" });
     case 1:
-      return S.Array(__S(32, __c1, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
-          records: __S(33, __c1, 1),
+          records: __S(129, __c4, 1),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          recordExpirySpecification: S.optional(__S(96, __c3, 0)),
+          recordExpirySpecification: S.optional(__S(192, __c6, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/memoryRecords/batchCreate" }),
@@ -6872,7 +7504,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "BatchCreateMemoryRecordsInput" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6885,14 +7517,14 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "MemoryRecordOutput" });
     case 1:
-      return S.Array(__S(64, __c2, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ successfulRecords: __S(65, __c2, 1), failedRecords: __S(65, __c2, 1) }),
+        S.Struct({ successfulRecords: __S(161, __c5, 1), failedRecords: __S(161, __c5, 1) }),
       ).annotate({ identifier: "BatchCreateMemoryRecordsOutput" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -6901,24 +7533,24 @@ function __c3(j: number): any {
       ]);
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ text: SensitiveString })]);
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ stringValue: S.String }),
-        /*@__PURE__*/ S.Struct({ stringListValue: __S(128, __c4, 0) }),
+        /*@__PURE__*/ S.Struct({ stringListValue: __S(224, __c7, 0) }),
         /*@__PURE__*/ S.Struct({ numberValue: S.Number }),
         /*@__PURE__*/ S.Struct({
           dateTimeValue: /*@__PURE__*/ S.Date.pipe(
@@ -6927,22 +7559,22 @@ function __c6(j: number): any {
         }),
       ]);
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(192, __c6, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(288, __c9, 0).pipe(S.optional));
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ memoryRecordId: S.String, namespace: S.optional(S.String) }),
       ).annotate({ identifier: "MemoryRecordDeleteInput" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
-          records: __S(225, __c7, 1),
+          records: __S(321, __c10, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/memoryRecords/batchDelete" }),
@@ -6956,28 +7588,28 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BatchDeleteMemoryRecordsInput" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           memoryRecordId: S.String,
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          content: S.optional(__S(160, __c5, 0)),
-          namespaces: S.optional(__S(128, __c4, 0)),
-          sourceNamespaces: S.optional(__S(128, __c4, 0)),
+          content: S.optional(__S(256, __c8, 0)),
+          namespaces: S.optional(__S(224, __c7, 0)),
+          sourceNamespaces: S.optional(__S(224, __c7, 0)),
           memoryStrategyId: S.optional(S.String),
-          metadata: S.optional(__S(193, __c6, 1)),
+          metadata: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "MemoryRecordUpdateInput" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
-          records: __S(257, __c8, 1),
-          recordExpirySpecification: S.optional(__S(96, __c3, 0)),
+          records: __S(353, __c11, 1),
+          recordExpirySpecification: S.optional(__S(192, __c6, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/memoryRecords/batchUpdate" }),
@@ -6991,7 +7623,74 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BatchUpdateMemoryRecordsInput" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/cancelPaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CancelPaymentIntentRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ paymentIntent: __S(103, __c3, 7) })).annotate({
+        identifier: "CancelPaymentIntentResponse",
+      });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+          captureAmount: S.optional(__S(64, __c2, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/capturePaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CapturePaymentIntentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ paymentIntent: __S(103, __c3, 7), capture: __S(101, __c3, 5) }),
+      ).annotate({ identifier: "CapturePaymentIntentResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -7000,7 +7699,7 @@ function __c9(j: number): any {
       ]);
     case 1:
       return S.suspend(() =>
-        S.Struct({ userIdentifier: __S(288, __c9, 0), sessionUri: S.String }).pipe(
+        S.Struct({ userIdentifier: __S(480, __c15, 0), sessionUri: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/CompleteResourceTokenAuth" }),
             svc,
@@ -7013,7 +7712,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CompleteResourceTokenAuthRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -7021,7 +7720,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7029,13 +7728,13 @@ function __c11(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           gatewayArn: S.String,
-          variants: __S(420, __c13, 4),
-          gatewayFilter: S.optional(__S(421, __c13, 5)),
-          evaluationConfig: __S(424, __c13, 8),
+          variants: __S(612, __c19, 4),
+          gatewayFilter: S.optional(__S(613, __c19, 5)),
+          evaluationConfig: __S(616, __c19, 8),
           roleArn: S.String,
           enableOnCreate: S.optional(S.Boolean),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(384, __c12, 0)),
+          tags: S.optional(__S(576, __c18, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/ab-tests" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateABTestRequest" });
     case 1:
@@ -7051,13 +7750,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateABTestResponse" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ bundleArn: S.String, bundleVersion: S.String })).annotate({
@@ -7068,18 +7767,18 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          configurationBundle: S.optional(__S(416, __c13, 0)),
-          target: S.optional(__S(417, __c13, 1)),
+          configurationBundle: S.optional(__S(608, __c19, 0)),
+          target: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "VariantConfiguration" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ name: S.String, weight: S.Number, variantConfiguration: __S(418, __c13, 2) }),
+        S.Struct({ name: S.String, weight: S.Number, variantConfiguration: __S(610, __c19, 2) }),
       ).annotate({ identifier: "Variant" });
     case 4:
-      return S.Array(__S(419, __c13, 3));
+      return S.Array(__S(611, __c19, 3));
     case 5:
-      return S.suspend(() => S.Struct({ targetPaths: S.optional(__S(128, __c4, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ targetPaths: S.optional(__S(224, __c7, 0)) })).annotate({
         identifier: "GatewayFilter",
       });
     case 6:
@@ -7087,15 +7786,52 @@ function __c13(j: number): any {
         S.Struct({ name: S.String, onlineEvaluationConfigArn: S.String }),
       ).annotate({ identifier: "PerVariantOnlineEvaluationConfig" });
     case 7:
-      return S.Array(__S(422, __c13, 6));
+      return S.Array(__S(614, __c19, 6));
     case 8:
       return S.Union([
         /*@__PURE__*/ S.Struct({ onlineEvaluationConfigArn: S.String }),
-        /*@__PURE__*/ S.Struct({ perVariantOnlineEvaluationConfig: __S(423, __c13, 7) }),
+        /*@__PURE__*/ S.Struct({ perVariantOnlineEvaluationConfig: __S(615, __c19, 7) }),
       ]);
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+          parentOrigin: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/createBuyerApprovalUrl" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateBuyerApprovalUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paymentIntentId: S.String,
+          paymentIntentVersion: S.Number,
+          buyerApprovalUrl: SensitiveString,
+          expiresAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+        }),
+      ).annotate({ identifier: "CreateBuyerApprovalUrlResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7104,12 +7840,12 @@ function __c14(j: number): any {
           actorId: S.String,
           sessionId: S.optional(S.String),
           eventTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          payload: __S(545, __c17, 1),
-          branch: S.optional(__S(546, __c17, 2)),
+          payload: __S(769, __c24, 1),
+          branch: S.optional(__S(770, __c24, 2)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          metadata: S.optional(__S(515, __c16, 3)),
+          metadata: S.optional(__S(739, __c23, 3)),
           extractionMode: S.optional(S.String),
-          extractionConfig: S.optional(__S(576, __c18, 0)),
+          extractionConfig: S.optional(__S(800, __c25, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/events" }),
@@ -7123,18 +7859,18 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateEventInput" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ event: __S(547, __c17, 3) })).annotate({
+      return S.suspend(() => S.Struct({ event: __S(771, __c24, 3) })).annotate({
         identifier: "CreateEventOutput",
       });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ content: __S(160, __c5, 0), role: S.String })).annotate({
+      return S.suspend(() => S.Struct({ content: __S(256, __c8, 0), role: S.String })).annotate({
         identifier: "Conversational",
       });
     case 1:
@@ -7144,19 +7880,19 @@ function __c16(j: number): any {
     case 2:
       return S.Union([/*@__PURE__*/ S.Struct({ stringValue: S.String })]);
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(514, __c16, 2).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(738, __c23, 2).pipe(S.optional));
   }
 }
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ conversational: __S(512, __c16, 0) }),
+        /*@__PURE__*/ S.Struct({ conversational: __S(736, __c23, 0) }),
         /*@__PURE__*/ S.Struct({ blob: S.Any }),
-        /*@__PURE__*/ S.Struct({ json: __S(513, __c16, 1) }),
+        /*@__PURE__*/ S.Struct({ json: __S(737, __c23, 1) }),
       ]);
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ rootEventId: S.optional(S.String), name: S.String }),
@@ -7169,22 +7905,22 @@ function __c17(j: number): any {
           sessionId: S.String,
           eventId: S.String,
           eventTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          payload: S.optional(__S(545, __c17, 1)),
-          branch: S.optional(__S(546, __c17, 2)),
-          metadata: S.optional(__S(515, __c16, 3)),
+          payload: S.optional(__S(769, __c24, 1)),
+          branch: S.optional(__S(770, __c24, 2)),
+          metadata: S.optional(__S(739, __c23, 3)),
         }),
       ).annotate({ identifier: "Event" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ namespaceVariables: S.optional(__S(384, __c12, 0)) }),
+        S.Struct({ namespaceVariables: S.optional(__S(576, __c18, 0)) }),
       ).annotate({ identifier: "ExtractionConfig" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7198,7 +7934,7 @@ function __c19(j: number): any {
           paymentManagerArn: S.String,
           paymentConnectorId: S.String,
           paymentInstrumentType: S.String,
-          paymentInstrumentDetails: __S(648, __c20, 8),
+          paymentInstrumentDetails: __S(872, __c27, 8),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -7213,7 +7949,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreatePaymentInstrumentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ emailAddress: SensitiveString })).annotate({
@@ -7238,32 +7974,32 @@ function __c20(j: number): any {
       ).annotate({ identifier: "OAuth2Authentication" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ google: __S(643, __c20, 3) }),
-        /*@__PURE__*/ S.Struct({ apple: __S(643, __c20, 3) }),
-        /*@__PURE__*/ S.Struct({ x: __S(643, __c20, 3) }),
-        /*@__PURE__*/ S.Struct({ telegram: __S(643, __c20, 3) }),
-        /*@__PURE__*/ S.Struct({ github: __S(643, __c20, 3) }),
+        /*@__PURE__*/ S.Struct({ google: __S(867, __c27, 3) }),
+        /*@__PURE__*/ S.Struct({ apple: __S(867, __c27, 3) }),
+        /*@__PURE__*/ S.Struct({ x: __S(867, __c27, 3) }),
+        /*@__PURE__*/ S.Struct({ telegram: __S(867, __c27, 3) }),
+        /*@__PURE__*/ S.Struct({ github: __S(867, __c27, 3) }),
       ]);
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ email: __S(640, __c20, 0) }),
-        /*@__PURE__*/ S.Struct({ sms: __S(641, __c20, 1) }),
-        /*@__PURE__*/ S.Struct({ developerJwt: __S(642, __c20, 2) }),
-        /*@__PURE__*/ S.Struct({ oAuth2: __S(644, __c20, 4) }),
+        /*@__PURE__*/ S.Struct({ email: __S(864, __c27, 0) }),
+        /*@__PURE__*/ S.Struct({ sms: __S(865, __c27, 1) }),
+        /*@__PURE__*/ S.Struct({ developerJwt: __S(866, __c27, 2) }),
+        /*@__PURE__*/ S.Struct({ oAuth2: __S(868, __c27, 4) }),
       ]);
     case 6:
-      return S.Array(__S(645, __c20, 5));
+      return S.Array(__S(869, __c27, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           network: S.String,
-          linkedAccounts: __S(646, __c20, 6),
+          linkedAccounts: __S(870, __c27, 6),
           walletAddress: S.optional(S.String),
           redirectUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "EmbeddedCryptoWallet" });
     case 8:
-      return S.Union([/*@__PURE__*/ S.Struct({ embeddedCryptoWallet: __S(647, __c20, 7) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ embeddedCryptoWallet: __S(871, __c27, 7) })]);
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -7272,19 +8008,19 @@ function __c20(j: number): any {
           paymentConnectorId: S.String,
           userId: S.String,
           paymentInstrumentType: S.String,
-          paymentInstrumentDetails: __S(648, __c20, 8),
+          paymentInstrumentDetails: __S(872, __c27, 8),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           status: S.String,
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "PaymentInstrument" });
     case 10:
-      return S.suspend(() => S.Struct({ paymentInstrument: __S(649, __c20, 9) })).annotate({
+      return S.suspend(() => S.Struct({ paymentInstrument: __S(873, __c27, 9) })).annotate({
         identifier: "CreatePaymentInstrumentResponse",
       });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7296,7 +8032,36 @@ function __c21(j: number): any {
             T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
           ),
           paymentManagerArn: S.String,
-          limits: S.optional(__S(705, __c22, 1)),
+          paymentConnectorId: S.String,
+          checkoutDetails: __S(100, __c3, 4),
+          captureStrategy: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/createPaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreatePaymentIntentRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          limits: S.optional(__S(960, __c30, 0)),
           expiryTimeInMinutes: S.Number,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -7312,43 +8077,39 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreatePaymentSessionRequest" });
   }
 }
-function __c22(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ value: S.String, currency: S.String })).annotate({
-        identifier: "Amount",
-      });
-    case 1:
-      return S.suspend(() => S.Struct({ maxSpendAmount: __S(704, __c22, 0) })).annotate({
+      return S.suspend(() => S.Struct({ maxSpendAmount: __S(64, __c2, 0) })).annotate({
         identifier: "SessionLimits",
       });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          availableSpendAmount: S.optional(__S(704, __c22, 0)),
+          availableSpendAmount: S.optional(__S(64, __c2, 0)),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "AvailableLimits" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String,
           paymentManagerArn: S.String,
-          limits: S.optional(__S(705, __c22, 1)),
+          limits: S.optional(__S(960, __c30, 0)),
           userId: S.String,
           expiryTimeInMinutes: S.Number,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          availableLimits: S.optional(__S(706, __c22, 2)),
+          availableLimits: S.optional(__S(961, __c30, 1)),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "PaymentSession" });
-    case 4:
-      return S.suspend(() => S.Struct({ paymentSession: __S(707, __c22, 3) })).annotate({
+    case 3:
+      return S.suspend(() => S.Struct({ paymentSession: __S(962, __c30, 2) })).annotate({
         identifier: "CreatePaymentSessionResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7369,7 +8130,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteABTestResponse" });
   }
 }
-function __c24(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7390,7 +8151,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteBatchEvaluationResponse" });
   }
 }
-function __c25(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7417,7 +8178,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteCapacityProviderSessionResponse" });
   }
 }
-function __c26(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7441,7 +8202,7 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,7 +8231,7 @@ function __c27(j: number): any {
       });
   }
 }
-function __c28(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7498,7 +8259,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7522,7 +8283,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeletePaymentInstrumentRequest" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ status: S.String })).annotate({
@@ -7530,7 +8291,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7553,7 +8314,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeletePaymentSessionRequest" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7574,14 +8335,14 @@ function __c32(j: number): any {
       });
   }
 }
-function __c33(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ sessionSpans: __S(1088, __c34, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ sessionSpans: __S(1344, __c42, 0) })]);
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ spanIds: __S(128, __c4, 0) }),
-        /*@__PURE__*/ S.Struct({ traceIds: __S(128, __c4, 0) }),
+        /*@__PURE__*/ S.Struct({ spanIds: __S(224, __c7, 0) }),
+        /*@__PURE__*/ S.Struct({ traceIds: __S(224, __c7, 0) }),
       ]);
     case 2:
       return S.suspend(() =>
@@ -7592,25 +8353,25 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "SpanContext" });
     case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ spanContext: __S(1058, __c33, 2) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ spanContext: __S(1314, __c41, 2) })]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1059, __c33, 3),
-          expectedResponse: S.optional(__S(1120, __c35, 0)),
-          assertions: S.optional(__S(1121, __c35, 1)),
-          expectedTrajectory: S.optional(__S(1122, __c35, 2)),
+          context: __S(1315, __c41, 3),
+          expectedResponse: S.optional(__S(1376, __c43, 0)),
+          assertions: S.optional(__S(1377, __c43, 1)),
+          expectedTrajectory: S.optional(__S(1378, __c43, 2)),
         }),
       ).annotate({ identifier: "EvaluationReferenceInput" });
     case 5:
-      return S.Array(__S(1060, __c33, 4));
+      return S.Array(__S(1316, __c41, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           evaluatorId: S.String.pipe(T.HttpLabel("evaluatorId")),
-          evaluationInput: __S(1056, __c33, 0),
-          evaluationTarget: S.optional(__S(1057, __c33, 1)),
-          evaluationReferenceInputs: S.optional(__S(1061, __c33, 5)),
+          evaluationInput: __S(1312, __c41, 0),
+          evaluationTarget: S.optional(__S(1313, __c41, 1)),
+          evaluationReferenceInputs: S.optional(__S(1317, __c41, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/evaluations/evaluate/{evaluatorId}" }),
@@ -7638,42 +8399,42 @@ function __c33(j: number): any {
           evaluatorName: S.String,
           evaluationDimensionName: S.optional(S.String),
           explanation: S.optional(SensitiveString),
-          context: __S(1059, __c33, 3),
+          context: __S(1315, __c41, 3),
           value: S.optional(S.Number),
           label: S.optional(S.String),
-          tokenUsage: S.optional(__S(1063, __c33, 7)),
+          tokenUsage: S.optional(__S(1319, __c41, 7)),
           errorMessage: S.optional(S.String),
           errorCode: S.optional(S.String),
-          ignoredReferenceInputFields: S.optional(__S(128, __c4, 0)),
+          ignoredReferenceInputFields: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "EvaluationResultContent" });
     case 9:
-      return S.Array(__S(1064, __c33, 8));
+      return S.Array(__S(1320, __c41, 8));
     case 10:
-      return S.suspend(() => S.Struct({ evaluationResults: __S(1065, __c33, 9) })).annotate({
+      return S.suspend(() => S.Struct({ evaluationResults: __S(1321, __c41, 9) })).annotate({
         identifier: "EvaluateResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Any);
   }
 }
-function __c35(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ text: S.String })]);
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.Array(__S(1376, __c43, 0));
     case 2:
-      return S.suspend(() => S.Struct({ toolNames: S.optional(__S(128, __c4, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ toolNames: S.optional(__S(224, __c7, 0)) })).annotate({
         identifier: "EvaluationExpectedTrajectory",
       });
   }
 }
-function __c36(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7705,27 +8466,27 @@ function __c36(j: number): any {
           absoluteChange: S.optional(S.Number),
           percentChange: S.optional(S.Number),
           pValue: S.optional(S.Number),
-          confidenceInterval: S.optional(__S(1154, __c36, 2)),
+          confidenceInterval: S.optional(__S(1410, __c44, 2)),
           isSignificant: S.Boolean,
         }),
       ).annotate({ identifier: "VariantResult" });
     case 4:
-      return S.Array(__S(1155, __c36, 3));
+      return S.Array(__S(1411, __c44, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           evaluatorArn: S.String,
-          controlStats: __S(1153, __c36, 1),
-          variantResults: __S(1156, __c36, 4),
+          controlStats: __S(1409, __c44, 1),
+          variantResults: __S(1412, __c44, 4),
         }),
       ).annotate({ identifier: "EvaluatorMetric" });
     case 6:
-      return S.Array(__S(1157, __c36, 5));
+      return S.Array(__S(1413, __c44, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           analysisTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          evaluatorMetrics: __S(1158, __c36, 6),
+          evaluatorMetrics: __S(1414, __c44, 6),
         }),
       ).annotate({ identifier: "ABTestResults" });
     case 8:
@@ -7738,23 +8499,23 @@ function __c36(j: number): any {
           status: S.String,
           executionStatus: S.String,
           gatewayArn: S.String,
-          variants: __S(420, __c13, 4),
-          gatewayFilter: S.optional(__S(421, __c13, 5)),
-          evaluationConfig: __S(424, __c13, 8),
+          variants: __S(612, __c19, 4),
+          gatewayFilter: S.optional(__S(613, __c19, 5)),
+          evaluationConfig: __S(616, __c19, 8),
           roleArn: S.optional(S.String),
           currentRunId: S.optional(S.String),
-          errorDetails: S.optional(__S(128, __c4, 0)),
+          errorDetails: S.optional(__S(224, __c7, 0)),
           startedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           stoppedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           maxDurationExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          results: S.optional(__S(1159, __c36, 7)),
+          results: S.optional(__S(1415, __c44, 7)),
         }),
       ).annotate({ identifier: "GetABTestResponse" });
   }
 }
-function __c37(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7791,7 +8552,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetAgentCardResponse" });
   }
 }
-function __c38(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7817,8 +8578,8 @@ function __c38(j: number): any {
           description: SensitiveString,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           affectedSessionCount: S.optional(S.Number),
-          sampleSessions: S.optional(__S(1251, __c39, 3)),
-          rootCauses: S.optional(__S(1253, __c39, 5)),
+          sampleSessions: S.optional(__S(1507, __c47, 3)),
+          rootCauses: S.optional(__S(1509, __c47, 5)),
           agentInsightId: S.String,
           applicationName: S.String,
           batchEvaluationId: S.optional(S.String),
@@ -7830,7 +8591,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetAgentInsightResponse" });
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7843,17 +8604,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "SessionFinding" });
     case 1:
-      return S.Array(__S(1248, __c39, 0));
+      return S.Array(__S(1504, __c47, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           lastSeenAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          findings: S.optional(__S(1249, __c39, 1)),
+          findings: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "SampleSession" });
     case 3:
-      return S.Array(__S(1250, __c39, 2));
+      return S.Array(__S(1506, __c47, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7861,14 +8622,14 @@ function __c39(j: number): any {
           explanation: SensitiveString,
           affectedSessionCount: S.optional(S.Number),
           suggestedFix: S.optional(SensitiveString),
-          sampleSessions: S.optional(__S(1251, __c39, 3)),
+          sampleSessions: S.optional(__S(1507, __c47, 3)),
         }),
       ).annotate({ identifier: "InsightRootCause" });
     case 5:
-      return S.Array(__S(1252, __c39, 4));
+      return S.Array(__S(1508, __c47, 4));
   }
 }
-function __c40(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7891,24 +8652,24 @@ function __c40(j: number): any {
           description: SensitiveString,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           affectedSessionCount: S.optional(S.Number),
-          sampleSessions: S.optional(__S(1251, __c39, 3)),
-          rootCauses: S.optional(__S(1253, __c39, 5)),
+          sampleSessions: S.optional(__S(1507, __c47, 3)),
+          rootCauses: S.optional(__S(1509, __c47, 5)),
         }),
       ).annotate({ identifier: "InsightResult" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ category: S.String, evidence: S.String, confidence: S.Number }),
       ).annotate({ identifier: "InsightsFailureSignal" });
     case 4:
-      return S.Array(__S(1283, __c40, 3));
+      return S.Array(__S(1539, __c48, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ spanId: S.String, traceId: S.String, signals: __S(1284, __c40, 4) }),
+        S.Struct({ spanId: S.String, traceId: S.String, signals: __S(1540, __c48, 4) }),
       ).annotate({ identifier: "FailureSpanDetail" });
     case 6:
-      return S.Array(__S(1285, __c40, 5));
+      return S.Array(__S(1541, __c48, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -7916,11 +8677,11 @@ function __c40(j: number): any {
           explanation: S.String,
           fixType: S.String,
           recommendation: S.String,
-          failureSpans: __S(1286, __c40, 6),
+          failureSpans: __S(1542, __c48, 6),
         }),
       ).annotate({ identifier: "AffectedSession" });
     case 8:
-      return S.Array(__S(1287, __c40, 7));
+      return S.Array(__S(1543, __c48, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -7929,11 +8690,11 @@ function __c40(j: number): any {
           rootCause: S.String,
           recommendation: S.String,
           affectedSessionCount: S.Number,
-          affectedSessions: __S(1288, __c40, 8),
+          affectedSessions: __S(1544, __c48, 8),
         }),
       ).annotate({ identifier: "RootCauseCluster" });
     case 10:
-      return S.Array(__S(1289, __c40, 9));
+      return S.Array(__S(1545, __c48, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -7941,11 +8702,11 @@ function __c40(j: number): any {
           name: S.String,
           description: S.String,
           affectedSessionCount: S.Number,
-          rootCauses: __S(1290, __c40, 10),
+          rootCauses: __S(1546, __c48, 10),
         }),
       ).annotate({ identifier: "FailureSubCategoryCluster" });
     case 12:
-      return S.Array(__S(1291, __c40, 11));
+      return S.Array(__S(1547, __c48, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -7953,21 +8714,21 @@ function __c40(j: number): any {
           name: S.String,
           description: S.String,
           affectedSessionCount: S.Number,
-          subCategories: __S(1292, __c40, 12),
+          subCategories: __S(1548, __c48, 12),
         }),
       ).annotate({ identifier: "FailureCategoryCluster" });
     case 14:
-      return S.Array(__S(1293, __c40, 13));
+      return S.Array(__S(1549, __c48, 13));
     case 15:
-      return S.suspend(() => S.Struct({ failures: __S(1294, __c40, 14) })).annotate({
+      return S.suspend(() => S.Struct({ failures: __S(1550, __c48, 14) })).annotate({
         identifier: "FailureAnalysisResultContent",
       });
     case 16:
       return S.suspend(() =>
-        S.Struct({ sessionId: S.String, userMessages: __S(128, __c4, 0) }),
+        S.Struct({ sessionId: S.String, userMessages: __S(224, __c7, 0) }),
       ).annotate({ identifier: "UserIntentAffectedSession" });
     case 17:
-      return S.Array(__S(1296, __c40, 16));
+      return S.Array(__S(1552, __c48, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -7975,13 +8736,13 @@ function __c40(j: number): any {
           name: S.String,
           description: S.String,
           affectedSessionCount: S.Number,
-          affectedSessions: __S(1297, __c40, 17),
+          affectedSessions: __S(1553, __c48, 17),
         }),
       ).annotate({ identifier: "UserIntentCluster" });
     case 19:
-      return S.Array(__S(1298, __c40, 18));
+      return S.Array(__S(1554, __c48, 18));
     case 20:
-      return S.suspend(() => S.Struct({ userIntents: __S(1299, __c40, 19) })).annotate({
+      return S.suspend(() => S.Struct({ userIntents: __S(1555, __c48, 19) })).annotate({
         identifier: "UserIntentClusteringResultContent",
       });
     case 21:
@@ -7989,7 +8750,7 @@ function __c40(j: number): any {
         S.Struct({ sessionId: S.String, approachTaken: S.String, finalOutcome: S.String }),
       ).annotate({ identifier: "ExecutionSummaryAffectedSession" });
     case 22:
-      return S.Array(__S(1301, __c40, 21));
+      return S.Array(__S(1557, __c48, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -7997,13 +8758,13 @@ function __c40(j: number): any {
           name: S.String,
           description: S.String,
           affectedSessionCount: S.Number,
-          affectedSessions: __S(1302, __c40, 22),
+          affectedSessions: __S(1558, __c48, 22),
         }),
       ).annotate({ identifier: "ExecutionSummaryCluster" });
     case 24:
-      return S.Array(__S(1303, __c40, 23));
+      return S.Array(__S(1559, __c48, 23));
     case 25:
-      return S.suspend(() => S.Struct({ executionSummaries: __S(1304, __c40, 24) })).annotate({
+      return S.suspend(() => S.Struct({ executionSummaries: __S(1560, __c48, 24) })).annotate({
         identifier: "ExecutionSummaryClusteringResultContent",
       });
     case 26:
@@ -8019,10 +8780,10 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "AgentCoreRuntimeInvocationDetails" });
     case 28:
-      return S.Union([/*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(1307, __c40, 27) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(1563, __c48, 27) })]);
     case 29:
       return S.suspend(() =>
-        S.Struct({ dataset: __S(1306, __c40, 26), agentInvocation: __S(1308, __c40, 28) }),
+        S.Struct({ dataset: __S(1562, __c48, 26), agentInvocation: __S(1564, __c48, 28) }),
       ).annotate({ identifier: "DatasetExecutionDetails" });
     case 30:
       return S.suspend(() =>
@@ -8032,25 +8793,25 @@ function __c40(j: number): any {
           batchEvaluationName: S.String,
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          evaluators: S.optional(__S(1345, __c42, 1)),
-          insights: S.optional(__S(1347, __c42, 3)),
-          dataSourceConfig: S.optional(__S(1382, __c43, 6)),
-          outputConfig: S.optional(__S(1384, __c43, 8)),
-          evaluationResults: S.optional(__S(1315, __c41, 3)),
-          insightResults: S.optional(__S(1282, __c40, 2)),
-          failureAnalysisResult: S.optional(__S(1295, __c40, 15)),
-          userIntentResult: S.optional(__S(1300, __c40, 20)),
-          executionSummaryResult: S.optional(__S(1305, __c40, 25)),
-          errorDetails: S.optional(__S(128, __c4, 0)),
+          evaluators: S.optional(__S(1601, __c50, 1)),
+          insights: S.optional(__S(1603, __c50, 3)),
+          dataSourceConfig: S.optional(__S(1638, __c51, 6)),
+          outputConfig: S.optional(__S(1640, __c51, 8)),
+          evaluationResults: S.optional(__S(1571, __c49, 3)),
+          insightResults: S.optional(__S(1538, __c48, 2)),
+          failureAnalysisResult: S.optional(__S(1551, __c48, 15)),
+          userIntentResult: S.optional(__S(1556, __c48, 20)),
+          executionSummaryResult: S.optional(__S(1561, __c48, 25)),
+          errorDetails: S.optional(__S(224, __c7, 0)),
           description: S.optional(S.String),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           kmsKeyArn: S.optional(S.String),
-          datasetExecutionDetails: S.optional(__S(1309, __c40, 29)),
+          datasetExecutionDetails: S.optional(__S(1565, __c48, 29)),
         }),
       ).annotate({ identifier: "GetBatchEvaluationResponse" });
   }
 }
-function __c41(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ averageScore: S.optional(S.Number) })).annotate({
@@ -8061,13 +8822,13 @@ function __c41(j: number): any {
         S.Struct({
           evaluatorId: S.optional(S.String),
           evaluationDimensionName: S.optional(S.String),
-          statistics: S.optional(__S(1312, __c41, 0)),
+          statistics: S.optional(__S(1568, __c49, 0)),
           totalEvaluated: S.optional(S.Number),
           totalFailed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EvaluatorSummary" });
     case 2:
-      return S.Array(__S(1313, __c41, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8076,26 +8837,26 @@ function __c41(j: number): any {
           numberOfSessionsFailed: S.optional(S.Number),
           totalNumberOfSessions: S.optional(S.Number),
           numberOfSessionsIgnored: S.optional(S.Number),
-          evaluatorSummaries: S.optional(__S(1314, __c41, 2)),
+          evaluatorSummaries: S.optional(__S(1570, __c49, 2)),
         }),
       ).annotate({ identifier: "EvaluationJobResults" });
   }
 }
-function __c42(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ evaluatorId: S.String })).annotate({
         identifier: "Evaluator",
       });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 2:
       return S.suspend(() => S.Struct({ insightId: S.String })).annotate({ identifier: "Insight" });
     case 3:
-      return S.Array(__S(1346, __c42, 2));
+      return S.Array(__S(1602, __c50, 2));
   }
 }
-function __c43(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8106,38 +8867,38 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SessionFilterConfig" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ sessionId: S.String, traceIds: __S(128, __c4, 0) }),
+        S.Struct({ sessionId: S.String, traceIds: __S(224, __c7, 0) }),
       ).annotate({ identifier: "SessionTraceIds" });
     case 2:
-      return S.Array(__S(1377, __c43, 1));
+      return S.Array(__S(1633, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessionIds: S.optional(__S(128, __c4, 0)),
-          timeRange: S.optional(__S(1376, __c43, 0)),
-          sessionTraceIds: S.optional(__S(1378, __c43, 2)),
+          sessionIds: S.optional(__S(224, __c7, 0)),
+          timeRange: S.optional(__S(1632, __c51, 0)),
+          sessionTraceIds: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "CloudWatchFilterConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serviceNames: __S(128, __c4, 0),
-          logGroupNames: S.optional(__S(128, __c4, 0)),
-          logGroupNamePrefixes: S.optional(__S(128, __c4, 0)),
-          filterConfig: S.optional(__S(1379, __c43, 3)),
+          serviceNames: __S(224, __c7, 0),
+          logGroupNames: S.optional(__S(224, __c7, 0)),
+          logGroupNamePrefixes: S.optional(__S(224, __c7, 0)),
+          filterConfig: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "CloudWatchLogsSource" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           onlineEvaluationConfigArn: S.String,
-          timeRange: S.optional(__S(1376, __c43, 0)),
+          timeRange: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "OnlineEvaluationConfigSource" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cloudWatchLogs: __S(1380, __c43, 4) }),
-        /*@__PURE__*/ S.Struct({ onlineEvaluationConfigSource: __S(1381, __c43, 5) }),
+        /*@__PURE__*/ S.Struct({ cloudWatchLogs: __S(1636, __c51, 4) }),
+        /*@__PURE__*/ S.Struct({ onlineEvaluationConfigSource: __S(1637, __c51, 5) }),
       ]);
     case 7:
       return S.suspend(() =>
@@ -8149,10 +8910,10 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "CloudWatchOutputConfig" });
     case 8:
-      return S.Union([/*@__PURE__*/ S.Struct({ cloudWatchConfig: __S(1383, __c43, 7) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ cloudWatchConfig: __S(1639, __c51, 7) })]);
   }
 }
-function __c44(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8177,50 +8938,50 @@ function __c44(j: number): any {
           sessionId: S.String,
           name: S.optional(S.String),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          viewPort: S.optional(__S(1472, __c46, 0)),
-          extensions: S.optional(__S(1476, __c46, 4)),
-          enterprisePolicies: S.optional(__S(1478, __c46, 6)),
-          profileConfiguration: S.optional(__S(1479, __c46, 7)),
+          viewPort: S.optional(__S(1728, __c54, 0)),
+          extensions: S.optional(__S(1732, __c54, 4)),
+          enterprisePolicies: S.optional(__S(1734, __c54, 6)),
+          profileConfiguration: S.optional(__S(1735, __c54, 7)),
           sessionTimeoutSeconds: S.optional(S.Number),
           status: S.optional(S.String),
-          streams: S.optional(__S(1506, __c47, 2)),
-          proxyConfiguration: S.optional(__S(1485, __c46, 13)),
-          certificates: S.optional(__S(1443, __c45, 3)),
-          filesystemConfigurations: S.optional(__S(1446, __c45, 6)),
+          streams: S.optional(__S(1762, __c55, 2)),
+          proxyConfiguration: S.optional(__S(1741, __c54, 13)),
+          certificates: S.optional(__S(1699, __c53, 3)),
+          filesystemConfigurations: S.optional(__S(1702, __c53, 6)),
           sessionReplayArtifact: S.optional(S.String),
           lastUpdatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "GetBrowserSessionResponse" });
   }
 }
-function __c45(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ secretArn: S.String })).annotate({
         identifier: "BasicAuth",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ secretsManager: __S(1440, __c45, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ secretsManager: __S(1696, __c53, 0) })]);
     case 2:
-      return S.suspend(() => S.Struct({ location: __S(1441, __c45, 1) })).annotate({
+      return S.suspend(() => S.Struct({ location: __S(1697, __c53, 1) })).annotate({
         identifier: "Certificate",
       });
     case 3:
-      return S.Array(__S(1442, __c45, 2));
+      return S.Array(__S(1698, __c53, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({ accessPointArn: S.String, mountPath: S.String, fileSystemArn: S.String }),
       ).annotate({ identifier: "S3FilesConfiguration" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ s3FilesConfiguration: __S(1444, __c45, 4) }),
-        /*@__PURE__*/ S.Struct({ efsConfiguration: __S(1444, __c45, 4) }),
+        /*@__PURE__*/ S.Struct({ s3FilesConfiguration: __S(1700, __c53, 4) }),
+        /*@__PURE__*/ S.Struct({ efsConfiguration: __S(1700, __c53, 4) }),
       ]);
     case 6:
-      return S.Array(__S(1445, __c45, 5));
+      return S.Array(__S(1701, __c53, 5));
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ width: S.Number, height: S.Number })).annotate({
@@ -8231,49 +8992,49 @@ function __c46(j: number): any {
         S.Struct({ bucket: S.String, prefix: S.String, versionId: S.optional(S.String) }),
       ).annotate({ identifier: "S3Location" });
     case 2:
-      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(1473, __c46, 1) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(1729, __c54, 1) })]);
     case 3:
-      return S.suspend(() => S.Struct({ location: __S(1474, __c46, 2) })).annotate({
+      return S.suspend(() => S.Struct({ location: __S(1730, __c54, 2) })).annotate({
         identifier: "BrowserExtension",
       });
     case 4:
-      return S.Array(__S(1475, __c46, 3));
+      return S.Array(__S(1731, __c54, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ location: __S(1474, __c46, 2), type: S.optional(S.String) }),
+        S.Struct({ location: __S(1730, __c54, 2), type: S.optional(S.String) }),
       ).annotate({ identifier: "BrowserEnterprisePolicy" });
     case 6:
-      return S.Array(__S(1477, __c46, 5));
+      return S.Array(__S(1733, __c54, 5));
     case 7:
       return S.suspend(() => S.Struct({ profileIdentifier: S.String })).annotate({
         identifier: "BrowserProfileConfiguration",
       });
     case 8:
-      return S.Union([/*@__PURE__*/ S.Struct({ basicAuth: __S(1440, __c45, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ basicAuth: __S(1696, __c53, 0) })]);
     case 9:
       return S.suspend(() =>
         S.Struct({
           server: S.String,
           port: S.Number,
-          domainPatterns: S.optional(__S(128, __c4, 0)),
-          credentials: S.optional(__S(1480, __c46, 8)),
+          domainPatterns: S.optional(__S(224, __c7, 0)),
+          credentials: S.optional(__S(1736, __c54, 8)),
         }),
       ).annotate({ identifier: "ExternalProxy" });
     case 10:
-      return S.Union([/*@__PURE__*/ S.Struct({ externalProxy: __S(1481, __c46, 9) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ externalProxy: __S(1737, __c54, 9) })]);
     case 11:
-      return S.Array(__S(1482, __c46, 10));
+      return S.Array(__S(1738, __c54, 10));
     case 12:
-      return S.suspend(() => S.Struct({ domainPatterns: S.optional(__S(128, __c4, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ domainPatterns: S.optional(__S(224, __c7, 0)) })).annotate({
         identifier: "ProxyBypass",
       });
     case 13:
       return S.suspend(() =>
-        S.Struct({ proxies: __S(1483, __c46, 11), bypass: S.optional(__S(1484, __c46, 12)) }),
+        S.Struct({ proxies: __S(1739, __c54, 11), bypass: S.optional(__S(1740, __c54, 12)) }),
       ).annotate({ identifier: "ProxyConfiguration" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8286,13 +9047,13 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          automationStream: __S(1504, __c47, 0),
-          liveViewStream: S.optional(__S(1505, __c47, 1)),
+          automationStream: __S(1760, __c55, 0),
+          liveViewStream: S.optional(__S(1761, __c55, 1)),
         }),
       ).annotate({ identifier: "BrowserSessionStream" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8322,13 +9083,13 @@ function __c48(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           sessionTimeoutSeconds: S.optional(S.Number),
           status: S.optional(S.String),
-          certificates: S.optional(__S(1443, __c45, 3)),
-          filesystemConfigurations: S.optional(__S(1446, __c45, 6)),
+          certificates: S.optional(__S(1699, __c53, 3)),
+          filesystemConfigurations: S.optional(__S(1702, __c53, 6)),
         }),
       ).annotate({ identifier: "GetCodeInterpreterSessionResponse" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8352,21 +9113,21 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GenerationIdentifierCounts" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ filters: __S(1638, __c51, 6) }),
-        /*@__PURE__*/ S.Struct({ identifiers: __S(1569, __c49, 1) }),
+        /*@__PURE__*/ S.Struct({ filters: __S(1894, __c59, 6) }),
+        /*@__PURE__*/ S.Struct({ identifiers: __S(1825, __c57, 1) }),
       ]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sourceConfig: S.optional(__S(1634, __c51, 2)),
-          selection: S.optional(__S(1570, __c49, 2)),
-          sampling: S.optional(__S(1639, __c51, 7)),
-          groundTruth: S.optional(__S(1641, __c51, 9)),
-          redactionConfiguration: S.optional(__S(1644, __c51, 12)),
+          sourceConfig: S.optional(__S(1890, __c59, 2)),
+          selection: S.optional(__S(1826, __c57, 2)),
+          sampling: S.optional(__S(1895, __c59, 7)),
+          groundTruth: S.optional(__S(1897, __c59, 9)),
+          redactionConfiguration: S.optional(__S(1900, __c59, 12)),
         }),
       ).annotate({ identifier: "TraceGenerationRecord" });
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ traceGeneration: __S(1571, __c49, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ traceGeneration: __S(1827, __c57, 3) })]);
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -8386,7 +9147,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scenariosScanned: S.optional(S.Number),
-          findingCounts: S.optional(__S(1574, __c49, 6)),
+          findingCounts: S.optional(__S(1830, __c57, 6)),
         }),
       ).annotate({ identifier: "RedactionSummary" });
     case 8:
@@ -8395,11 +9156,11 @@ function __c49(j: number): any {
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
           count: S.optional(S.Number),
-          sessionIds: S.optional(__S(128, __c4, 0)),
+          sessionIds: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GenerationErrorDetail" });
     case 9:
-      return S.Array(__S(1576, __c49, 8));
+      return S.Array(__S(1832, __c57, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -8413,15 +9174,15 @@ function __c49(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           completedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          source: S.optional(__S(1572, __c49, 4)),
-          generationResults: S.optional(__S(1573, __c49, 5)),
-          redactionSummary: S.optional(__S(1575, __c49, 7)),
-          errorDetails: S.optional(__S(1577, __c49, 9)),
+          source: S.optional(__S(1828, __c57, 4)),
+          generationResults: S.optional(__S(1829, __c57, 5)),
+          redactionSummary: S.optional(__S(1831, __c57, 7)),
+          errorDetails: S.optional(__S(1833, __c57, 9)),
         }),
       ).annotate({ identifier: "GetDatasetGenerationResponse" });
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ batchEvaluationArn: S.String })).annotate({
@@ -8435,20 +9196,20 @@ function __c50(j: number): any {
       ]);
     case 2:
       return S.suspend(() =>
-        S.Struct({ key: S.String, operator: S.String, value: __S(1601, __c50, 1) }),
+        S.Struct({ key: S.String, operator: S.String, value: __S(1857, __c58, 1) }),
       ).annotate({ identifier: "GenerationAttributeFilter" });
     case 3:
-      return S.Array(__S(1602, __c50, 2));
+      return S.Array(__S(1858, __c58, 2));
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logGroupNames: S.optional(__S(128, __c4, 0)),
-          logGroupNamePrefixes: S.optional(__S(128, __c4, 0)),
-          serviceNames: __S(128, __c4, 0),
+          logGroupNames: S.optional(__S(224, __c7, 0)),
+          logGroupNamePrefixes: S.optional(__S(224, __c7, 0)),
+          serviceNames: __S(224, __c7, 0),
           startTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
@@ -8463,9 +9224,9 @@ function __c51(j: number): any {
       ).annotate({ identifier: "OnlineEvaluationSourceConfig" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cloudWatchLogs: __S(1632, __c51, 0) }),
-        /*@__PURE__*/ S.Struct({ onlineEvaluation: __S(1633, __c51, 1) }),
-        /*@__PURE__*/ S.Struct({ batchEvaluation: __S(1600, __c50, 0) }),
+        /*@__PURE__*/ S.Struct({ cloudWatchLogs: __S(1888, __c59, 0) }),
+        /*@__PURE__*/ S.Struct({ onlineEvaluation: __S(1889, __c59, 1) }),
+        /*@__PURE__*/ S.Struct({ batchEvaluation: __S(1856, __c58, 0) }),
       ]);
     case 3:
       return S.suspend(() =>
@@ -8477,18 +9238,18 @@ function __c51(j: number): any {
           evaluatorId: S.String,
           evaluationDimensionName: S.optional(S.String),
           operator: S.String,
-          value: __S(1601, __c50, 1),
+          value: __S(1857, __c58, 1),
           aggregation: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluatorFilter" });
     case 5:
-      return S.Array(__S(1636, __c51, 4));
+      return S.Array(__S(1892, __c59, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          attributeFilters: S.optional(__S(1603, __c50, 3)),
-          turnCount: S.optional(__S(1635, __c51, 3)),
-          evaluatorFilters: S.optional(__S(1637, __c51, 5)),
+          attributeFilters: S.optional(__S(1859, __c58, 3)),
+          turnCount: S.optional(__S(1891, __c59, 3)),
+          evaluatorFilters: S.optional(__S(1893, __c59, 5)),
         }),
       ).annotate({ identifier: "GenerationFilters" });
     case 7:
@@ -8499,24 +9260,24 @@ function __c51(j: number): any {
       return S.Array(S.String);
     case 9:
       return S.suspend(() =>
-        S.Struct({ fields: __S(1640, __c51, 8), qualityFilters: S.optional(__S(1637, __c51, 5)) }),
+        S.Struct({ fields: __S(1896, __c59, 8), qualityFilters: S.optional(__S(1893, __c59, 5)) }),
       ).annotate({ identifier: "GroundTruthConfig" });
     case 10:
       return S.suspend(() => S.Struct({ name: S.String, regex: S.String })).annotate({
         identifier: "CustomDataIdentifier",
       });
     case 11:
-      return S.Array(__S(1642, __c51, 10));
+      return S.Array(__S(1898, __c59, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          identifiers: S.optional(__S(1640, __c51, 8)),
-          customDataIdentifiers: S.optional(__S(1643, __c51, 11)),
+          identifiers: S.optional(__S(1896, __c59, 8)),
+          customDataIdentifiers: S.optional(__S(1899, __c59, 11)),
         }),
       ).annotate({ identifier: "RedactionConfiguration" });
   }
 }
-function __c52(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8541,7 +9302,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetEventInput" });
   }
 }
-function __c53(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8564,22 +9325,22 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           memoryRecordId: S.String,
-          content: __S(160, __c5, 0),
+          content: __S(256, __c8, 0),
           memoryStrategyId: S.optional(S.String),
-          namespaces: __S(128, __c4, 0),
+          namespaces: __S(224, __c7, 0),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           timestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          metadata: S.optional(__S(193, __c6, 1)),
+          metadata: S.optional(__S(289, __c9, 1)),
           expiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "MemoryRecord" });
     case 2:
-      return S.suspend(() => S.Struct({ memoryRecord: __S(1697, __c53, 1) })).annotate({
+      return S.suspend(() => S.Struct({ memoryRecord: __S(1953, __c61, 1) })).annotate({
         identifier: "GetMemoryRecordOutput",
       });
   }
 }
-function __c54(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8606,7 +9367,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetPaymentInstrumentRequest" });
   }
 }
-function __c55(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8645,11 +9406,37 @@ function __c55(j: number): any {
       ).annotate({ identifier: "TokenBalance" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ paymentInstrumentId: S.String, tokenBalance: __S(1761, __c55, 1) }),
+        S.Struct({ paymentInstrumentId: S.String, tokenBalance: __S(2017, __c63, 1) }),
       ).annotate({ identifier: "GetPaymentInstrumentBalanceResponse" });
   }
 }
-function __c56(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/getPaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetPaymentIntentRequest" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8675,7 +9462,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionRequest" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8698,7 +9485,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           recommendedSystemPrompt: S.optional(SensitiveString),
-          configurationBundle: S.optional(__S(1825, __c57, 1)),
+          configurationBundle: S.optional(__S(2113, __c66, 1)),
           explanation: S.optional(S.String),
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
@@ -8713,20 +9500,20 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ToolDescriptionOutput" });
     case 4:
-      return S.Array(__S(1827, __c57, 3));
+      return S.Array(__S(2115, __c66, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tools: S.optional(__S(1828, __c57, 4)),
-          configurationBundle: S.optional(__S(1825, __c57, 1)),
+          tools: S.optional(__S(2116, __c66, 4)),
+          configurationBundle: S.optional(__S(2113, __c66, 1)),
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolDescriptionRecommendationResult" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ systemPromptRecommendationResult: __S(1826, __c57, 2) }),
-        /*@__PURE__*/ S.Struct({ toolDescriptionRecommendationResult: __S(1829, __c57, 5) }),
+        /*@__PURE__*/ S.Struct({ systemPromptRecommendationResult: __S(2114, __c66, 2) }),
+        /*@__PURE__*/ S.Struct({ toolDescriptionRecommendationResult: __S(2117, __c66, 5) }),
       ]);
     case 7:
       return S.suspend(() =>
@@ -8736,17 +9523,17 @@ function __c57(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           type: S.String,
-          recommendationConfig: __S(1874, __c58, 18),
+          recommendationConfig: __S(2162, __c67, 18),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          recommendationResult: S.optional(__S(1830, __c57, 6)),
+          recommendationResult: S.optional(__S(2118, __c66, 6)),
           kmsKeyArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetRecommendationResponse" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8755,20 +9542,20 @@ function __c58(j: number): any {
     case 1:
       return S.Union([
         /*@__PURE__*/ S.Struct({ text: SensitiveString }),
-        /*@__PURE__*/ S.Struct({ configurationBundle: __S(1856, __c58, 0) }),
+        /*@__PURE__*/ S.Struct({ configurationBundle: __S(2144, __c67, 0) }),
       ]);
     case 2:
-      return S.suspend(() => S.Struct({ filters: S.optional(__S(1603, __c50, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ filters: S.optional(__S(1859, __c58, 3)) })).annotate({
         identifier: "CloudWatchLogsRule",
       });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logGroupArns: __S(128, __c4, 0),
-          serviceNames: __S(128, __c4, 0),
+          logGroupArns: __S(224, __c7, 0),
+          serviceNames: __S(224, __c7, 0),
           startTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           endTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          rule: S.optional(__S(1858, __c58, 2)),
+          rule: S.optional(__S(2146, __c67, 2)),
         }),
       ).annotate({ identifier: "CloudWatchLogsTraceConfig" });
     case 4:
@@ -8781,37 +9568,37 @@ function __c58(j: number): any {
       ).annotate({ identifier: "OnlineEvaluationTraceConfig" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ sessionSpans: __S(1088, __c34, 0) }),
-        /*@__PURE__*/ S.Struct({ cloudwatchLogs: __S(1859, __c58, 3) }),
-        /*@__PURE__*/ S.Struct({ batchEvaluation: __S(1600, __c50, 0) }),
-        /*@__PURE__*/ S.Struct({ onlineEvaluation: __S(1860, __c58, 4) }),
+        /*@__PURE__*/ S.Struct({ sessionSpans: __S(1344, __c42, 0) }),
+        /*@__PURE__*/ S.Struct({ cloudwatchLogs: __S(2147, __c67, 3) }),
+        /*@__PURE__*/ S.Struct({ batchEvaluation: __S(1856, __c58, 0) }),
+        /*@__PURE__*/ S.Struct({ onlineEvaluation: __S(2148, __c67, 4) }),
       ]);
     case 6:
       return S.suspend(() => S.Struct({ evaluatorArn: S.String })).annotate({
         identifier: "RecommendationEvaluatorReference",
       });
     case 7:
-      return S.Array(__S(1862, __c58, 6));
+      return S.Array(__S(2150, __c67, 6));
     case 8:
-      return S.suspend(() => S.Struct({ evaluators: __S(1863, __c58, 7) })).annotate({
+      return S.suspend(() => S.Struct({ evaluators: __S(2151, __c67, 7) })).annotate({
         identifier: "RecommendationEvaluationConfig",
       });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          systemPrompt: __S(1857, __c58, 1),
-          agentTraces: __S(1861, __c58, 5),
-          evaluationConfig: S.optional(__S(1864, __c58, 8)),
+          systemPrompt: __S(2145, __c67, 1),
+          agentTraces: __S(2149, __c67, 5),
+          evaluationConfig: S.optional(__S(2152, __c67, 8)),
         }),
       ).annotate({ identifier: "SystemPromptRecommendationConfig" });
     case 10:
       return S.suspend(() =>
-        S.Struct({ toolName: S.String, toolDescription: __S(160, __c5, 0) }),
+        S.Struct({ toolName: S.String, toolDescription: __S(256, __c8, 0) }),
       ).annotate({ identifier: "ToolDescriptionInput" });
     case 11:
-      return S.Array(__S(1866, __c58, 10));
+      return S.Array(__S(2154, __c67, 10));
     case 12:
-      return S.suspend(() => S.Struct({ tools: __S(1867, __c58, 11) })).annotate({
+      return S.suspend(() => S.Struct({ tools: __S(2155, __c67, 11) })).annotate({
         identifier: "ToolDescriptionTextInput",
       });
     case 13:
@@ -8819,28 +9606,28 @@ function __c58(j: number): any {
         S.Struct({ toolName: S.String, toolDescriptionJsonPath: S.String }),
       ).annotate({ identifier: "ConfigurationBundleToolEntry" });
     case 14:
-      return S.Array(__S(1869, __c58, 13));
+      return S.Array(__S(2157, __c67, 13));
     case 15:
       return S.suspend(() =>
-        S.Struct({ bundleArn: S.String, versionId: S.String, tools: __S(1870, __c58, 14) }),
+        S.Struct({ bundleArn: S.String, versionId: S.String, tools: __S(2158, __c67, 14) }),
       ).annotate({ identifier: "ToolDescriptionConfigurationBundle" });
     case 16:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ toolDescriptionText: __S(1868, __c58, 12) }),
-        /*@__PURE__*/ S.Struct({ configurationBundle: __S(1871, __c58, 15) }),
+        /*@__PURE__*/ S.Struct({ toolDescriptionText: __S(2156, __c67, 12) }),
+        /*@__PURE__*/ S.Struct({ configurationBundle: __S(2159, __c67, 15) }),
       ]);
     case 17:
       return S.suspend(() =>
-        S.Struct({ toolDescription: __S(1872, __c58, 16), agentTraces: __S(1861, __c58, 5) }),
+        S.Struct({ toolDescription: __S(2160, __c67, 16), agentTraces: __S(2149, __c67, 5) }),
       ).annotate({ identifier: "ToolDescriptionRecommendationConfig" });
     case 18:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ systemPromptRecommendationConfig: __S(1865, __c58, 9) }),
-        /*@__PURE__*/ S.Struct({ toolDescriptionRecommendationConfig: __S(1873, __c58, 17) }),
+        /*@__PURE__*/ S.Struct({ systemPromptRecommendationConfig: __S(2153, __c67, 9) }),
+        /*@__PURE__*/ S.Struct({ toolDescriptionRecommendationConfig: __S(2161, __c67, 17) }),
       ]);
   }
 }
-function __c59(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8864,22 +9651,22 @@ function __c59(j: number): any {
       });
   }
 }
-function __c60(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           workloadIdentityToken: SensitiveString,
           resourceCredentialProviderName: S.String,
-          scopes: __S(128, __c4, 0),
+          scopes: __S(224, __c7, 0),
           oauth2Flow: S.String,
           sessionUri: S.optional(S.String),
           resourceOauth2ReturnUrl: S.optional(S.String),
           forceAuthentication: S.optional(S.Boolean),
-          customParameters: S.optional(__S(1952, __c61, 0)),
+          customParameters: S.optional(__S(2240, __c70, 0)),
           customState: S.optional(SensitiveString),
-          resources: S.optional(__S(128, __c4, 0)),
-          audiences: S.optional(__S(128, __c4, 0)),
+          resources: S.optional(__S(224, __c7, 0)),
+          audiences: S.optional(__S(224, __c7, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/oauth2/token" }),
@@ -8902,13 +9689,13 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetResourceOauth2TokenResponse" });
   }
 }
-function __c61(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
-function __c62(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8931,15 +9718,17 @@ function __c62(j: number): any {
       ).annotate({ identifier: "StripePrivyTokenRequestInput" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ coinbaseCdpTokenRequest: __S(1984, __c62, 0) }),
-        /*@__PURE__*/ S.Struct({ stripePrivyTokenRequest: __S(1985, __c62, 1) }),
+        /*@__PURE__*/ S.Struct({ coinbaseCdpTokenRequest: __S(2272, __c71, 0) }),
+        /*@__PURE__*/ S.Struct({ stripePrivyTokenRequest: __S(2273, __c71, 1) }),
+        /*@__PURE__*/ S.Struct({ stripeTokenRequest: __S(512, __c16, 0) }),
+        /*@__PURE__*/ S.Struct({ payPalTokenRequest: __S(512, __c16, 0) }),
       ]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           workloadIdentityToken: SensitiveString,
           resourceCredentialProviderName: S.String,
-          paymentTokenRequest: __S(1986, __c62, 2),
+          paymentTokenRequest: __S(2274, __c71, 2),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/payment/token" }),
@@ -8965,17 +9754,32 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "StripePrivyTokenResponseOutput" });
     case 6:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ coinbaseCdpTokenResponse: __S(1988, __c62, 4) }),
-        /*@__PURE__*/ S.Struct({ stripePrivyTokenResponse: __S(1989, __c62, 5) }),
-      ]);
+      return S.suspend(() =>
+        S.Struct({ bearerToken: SensitiveString, publishableKey: S.optional(S.String) }),
+      ).annotate({ identifier: "StripeTokenResponseOutput" });
     case 7:
-      return S.suspend(() => S.Struct({ paymentTokenResponse: __S(1990, __c62, 6) })).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          bearerToken: SensitiveString,
+          tokenExpiry: S.optional(S.Number),
+          scope: S.optional(S.String),
+          environment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PayPalTokenResponseOutput" });
+    case 8:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ coinbaseCdpTokenResponse: __S(2276, __c71, 4) }),
+        /*@__PURE__*/ S.Struct({ stripePrivyTokenResponse: __S(2277, __c71, 5) }),
+        /*@__PURE__*/ S.Struct({ stripeTokenResponse: __S(2278, __c71, 6) }),
+        /*@__PURE__*/ S.Struct({ payPalTokenResponse: __S(2279, __c71, 7) }),
+      ]);
+    case 9:
+      return S.suspend(() => S.Struct({ paymentTokenResponse: __S(2280, __c71, 8) })).annotate({
         identifier: "GetResourcePaymentTokenResponse",
       });
   }
 }
-function __c63(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8992,7 +9796,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetWorkloadAccessTokenRequest" });
   }
 }
-function __c64(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ workloadAccessToken: SensitiveString })).annotate({
@@ -9000,7 +9804,7 @@ function __c64(j: number): any {
       });
   }
 }
-function __c65(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9017,7 +9821,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetWorkloadAccessTokenForJWTRequest" });
   }
 }
-function __c66(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9034,31 +9838,31 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetWorkloadAccessTokenForUserIdRequest" });
   }
 }
-function __c67(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ conversational: __S(512, __c16, 0) }),
-        /*@__PURE__*/ S.Struct({ json: __S(513, __c16, 1) }),
+        /*@__PURE__*/ S.Struct({ conversational: __S(736, __c23, 0) }),
+        /*@__PURE__*/ S.Struct({ json: __S(737, __c23, 1) }),
       ]);
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2432, __c76, 0));
     case 2:
-      return S.suspend(() => S.Struct({ payload: __S(2145, __c67, 1) })).annotate({
+      return S.suspend(() => S.Struct({ payload: __S(2433, __c76, 1) })).annotate({
         identifier: "InlineMemoryContent",
       });
     case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ inline: __S(2146, __c67, 2) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ inline: __S(2434, __c76, 2) })]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
-          source: __S(2147, __c67, 3),
+          source: __S(2435, __c76, 3),
           contentTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           actorId: S.String,
           sessionId: S.optional(S.String),
-          extractionConfig: S.optional(__S(576, __c18, 0)),
-          metadata: S.optional(__S(515, __c16, 3)),
+          extractionConfig: S.optional(__S(800, __c25, 0)),
+          metadata: S.optional(__S(739, __c23, 3)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -9077,7 +9881,44 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-User-Id"),
+          ),
+          agentName: S.optional(S.String).pipe(
+            T.HttpHeader("X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"),
+          ),
+          paymentManagerArn: S.String,
+          paymentIntentId: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/payments/initiatePaymentIntent" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "InitiatePaymentIntentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paymentManagerArn: S.String,
+          paymentConnectorId: S.String,
+          paymentIntentId: S.String,
+          partnerIntentReference: S.String,
+          partnerIntentData: S.Any,
+        }),
+      ).annotate({ identifier: "InitiatePaymentIntentResponse" });
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9136,7 +9977,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "InvokeAgentRuntimeResponse" });
   }
 }
-function __c69(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9158,7 +9999,7 @@ function __c69(j: number): any {
           agentRuntimeArn: S.String.pipe(T.HttpLabel("agentRuntimeArn")),
           qualifier: S.optional(S.String).pipe(T.HttpQuery("qualifier")),
           accountId: S.optional(S.String).pipe(T.HttpQuery("accountId")),
-          body: __S(2208, __c69, 0)
+          body: __S(2528, __c79, 0)
             .pipe(T.HttpPayload())
             .annotate({ identifier: "InvokeAgentRuntimeCommandRequestBody" }),
         }).pipe(
@@ -9183,15 +10024,15 @@ function __c69(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          contentStart: S.optional(__S(320, __c10, 0)),
-          contentDelta: S.optional(__S(2210, __c69, 2)),
-          contentStop: S.optional(__S(2211, __c69, 3)),
+          contentStart: S.optional(__S(512, __c16, 0)),
+          contentDelta: S.optional(__S(2530, __c79, 2)),
+          contentStop: S.optional(__S(2531, __c79, 3)),
         }),
       ).annotate({ identifier: "ResponseChunk" });
     case 5:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ chunk: __S(2212, __c69, 4) }),
+          /*@__PURE__*/ S.Struct({ chunk: __S(2532, __c79, 4) }),
           /*@__PURE__*/ S.Struct({
             accessDeniedException: /*@__PURE__*/ S.suspend(() => AccessDeniedException).annotate({
               identifier: "AccessDeniedException",
@@ -9241,12 +10082,12 @@ function __c69(j: number): any {
           baggage: S.optional(S.String).pipe(T.HttpHeader("baggage")),
           contentType: S.String.pipe(T.HttpHeader("Content-Type")),
           statusCode: S.optional(S.Number).pipe(T.HttpResponseCode()),
-          stream: __S(2213, __c69, 5).pipe(T.HttpPayload()),
+          stream: __S(2533, __c79, 5).pipe(T.HttpPayload()),
         }),
       ).annotate({ identifier: "InvokeAgentRuntimeCommandResponse" });
   }
 }
-function __c70(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9289,7 +10130,7 @@ function __c70(j: number): any {
         identifier: "KeyPressArguments",
       });
     case 6:
-      return S.suspend(() => S.Struct({ keys: __S(128, __c4, 0) })).annotate({
+      return S.suspend(() => S.Struct({ keys: __S(224, __c7, 0) })).annotate({
         identifier: "KeyShortcutArguments",
       });
     case 7:
@@ -9298,21 +10139,21 @@ function __c70(j: number): any {
       });
     case 8:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ mouseClick: __S(2240, __c70, 0) }),
-        /*@__PURE__*/ S.Struct({ mouseMove: __S(2241, __c70, 1) }),
-        /*@__PURE__*/ S.Struct({ mouseDrag: __S(2242, __c70, 2) }),
-        /*@__PURE__*/ S.Struct({ mouseScroll: __S(2243, __c70, 3) }),
-        /*@__PURE__*/ S.Struct({ keyType: __S(2244, __c70, 4) }),
-        /*@__PURE__*/ S.Struct({ keyPress: __S(2245, __c70, 5) }),
-        /*@__PURE__*/ S.Struct({ keyShortcut: __S(2246, __c70, 6) }),
-        /*@__PURE__*/ S.Struct({ screenshot: __S(2247, __c70, 7) }),
+        /*@__PURE__*/ S.Struct({ mouseClick: __S(2560, __c80, 0) }),
+        /*@__PURE__*/ S.Struct({ mouseMove: __S(2561, __c80, 1) }),
+        /*@__PURE__*/ S.Struct({ mouseDrag: __S(2562, __c80, 2) }),
+        /*@__PURE__*/ S.Struct({ mouseScroll: __S(2563, __c80, 3) }),
+        /*@__PURE__*/ S.Struct({ keyType: __S(2564, __c80, 4) }),
+        /*@__PURE__*/ S.Struct({ keyPress: __S(2565, __c80, 5) }),
+        /*@__PURE__*/ S.Struct({ keyShortcut: __S(2566, __c80, 6) }),
+        /*@__PURE__*/ S.Struct({ screenshot: __S(2567, __c80, 7) }),
       ]);
     case 9:
       return S.suspend(() =>
         S.Struct({
           browserIdentifier: S.String.pipe(T.HttpLabel("browserIdentifier")),
           sessionId: S.String.pipe(T.HttpHeader("x-amzn-browser-session-id")),
-          action: __S(2248, __c70, 8),
+          action: __S(2568, __c80, 8),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/browsers/{browserIdentifier}/sessions/invoke" }),
@@ -9334,32 +10175,32 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ScreenshotResult" });
     case 12:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ mouseClick: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ mouseMove: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ mouseDrag: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ mouseScroll: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ keyType: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ keyPress: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ keyShortcut: __S(2250, __c70, 10) }),
-        /*@__PURE__*/ S.Struct({ screenshot: __S(2251, __c70, 11) }),
+        /*@__PURE__*/ S.Struct({ mouseClick: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ mouseMove: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ mouseDrag: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ mouseScroll: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ keyType: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ keyPress: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ keyShortcut: __S(2570, __c80, 10) }),
+        /*@__PURE__*/ S.Struct({ screenshot: __S(2571, __c80, 11) }),
       ]);
     case 13:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2252, __c70, 12),
+          result: __S(2572, __c80, 12),
           sessionId: S.String.pipe(T.HttpHeader("x-amzn-browser-session-id")),
         }),
       ).annotate({ identifier: "InvokeBrowserResponse" });
   }
 }
-function __c71(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ path: S.String, text: S.optional(S.String), blob: S.optional(SensitiveBlob) }),
       ).annotate({ identifier: "InputContentBlock" });
     case 1:
-      return S.Array(__S(2272, __c71, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9368,8 +10209,8 @@ function __c71(j: number): any {
           clearContext: S.optional(S.Boolean),
           command: S.optional(S.String),
           path: S.optional(S.String),
-          paths: S.optional(__S(128, __c4, 0)),
-          content: S.optional(__S(2273, __c71, 1)),
+          paths: S.optional(__S(224, __c7, 0)),
+          content: S.optional(__S(2593, __c81, 1)),
           directoryPath: S.optional(S.String),
           taskId: S.optional(S.String),
           runtime: S.optional(S.String),
@@ -9383,7 +10224,7 @@ function __c71(j: number): any {
           traceId: S.optional(S.String).pipe(T.HttpHeader("X-Amzn-Trace-Id")),
           traceParent: S.optional(S.String).pipe(T.HttpHeader("traceparent")),
           name: S.String,
-          arguments: S.optional(__S(2274, __c71, 2)),
+          arguments: S.optional(__S(2594, __c81, 2)),
         }).pipe(
           T.all(
             T.Http({
@@ -9419,11 +10260,11 @@ function __c71(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           size: S.optional(S.Number),
-          resource: S.optional(__S(2276, __c71, 4)),
+          resource: S.optional(__S(2596, __c81, 4)),
         }),
       ).annotate({ identifier: "ContentBlock" });
     case 6:
-      return S.Array(__S(2277, __c71, 5));
+      return S.Array(__S(2597, __c81, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -9438,15 +10279,15 @@ function __c71(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          content: __S(2278, __c71, 6),
-          structuredContent: S.optional(__S(2279, __c71, 7)),
+          content: __S(2598, __c81, 6),
+          structuredContent: S.optional(__S(2599, __c81, 7)),
           isError: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CodeInterpreterResult" });
     case 9:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ result: __S(2280, __c71, 8) }),
+          /*@__PURE__*/ S.Struct({ result: __S(2600, __c81, 8) }),
           /*@__PURE__*/ S.Struct({
             accessDeniedException: /*@__PURE__*/ S.suspend(() => AccessDeniedException).annotate({
               identifier: "AccessDeniedException",
@@ -9488,12 +10329,12 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String).pipe(T.HttpHeader("x-amzn-code-interpreter-session-id")),
-          stream: __S(2281, __c71, 9).pipe(T.HttpPayload()),
+          stream: __S(2601, __c81, 9).pipe(T.HttpPayload()),
         }),
       ).annotate({ identifier: "InvokeCodeInterpreterResponse" });
   }
 }
-function __c72(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9511,12 +10352,12 @@ function __c72(j: number): any {
         /*@__PURE__*/ S.Struct({ json: S.Any }),
       ]);
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           toolUseId: S.String,
-          content: __S(2306, __c72, 2),
+          content: __S(2626, __c82, 2),
           status: S.optional(S.String),
           type: S.optional(S.String),
         }),
@@ -9527,24 +10368,24 @@ function __c72(j: number): any {
       ).annotate({ identifier: "HarnessReasoningTextBlock" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ reasoningText: __S(2308, __c72, 4) }),
+        /*@__PURE__*/ S.Struct({ reasoningText: __S(2628, __c82, 4) }),
         /*@__PURE__*/ S.Struct({ redactedContent: T.Blob }),
       ]);
     case 6:
       return S.Union([
         /*@__PURE__*/ S.Struct({ text: SensitiveString }),
-        /*@__PURE__*/ S.Struct({ toolUse: __S(2304, __c72, 0) }),
-        /*@__PURE__*/ S.Struct({ toolResult: __S(2307, __c72, 3) }),
-        /*@__PURE__*/ S.Struct({ reasoningContent: __S(2309, __c72, 5) }),
+        /*@__PURE__*/ S.Struct({ toolUse: __S(2624, __c82, 0) }),
+        /*@__PURE__*/ S.Struct({ toolResult: __S(2627, __c82, 3) }),
+        /*@__PURE__*/ S.Struct({ reasoningContent: __S(2629, __c82, 5) }),
       ]);
     case 7:
-      return S.Array(__S(2310, __c72, 6));
+      return S.Array(__S(2630, __c82, 6));
     case 8:
-      return S.suspend(() => S.Struct({ role: S.String, content: __S(2311, __c72, 7) })).annotate({
+      return S.suspend(() => S.Struct({ role: S.String, content: __S(2631, __c82, 7) })).annotate({
         identifier: "HarnessMessage",
       });
     case 9:
-      return S.Array(__S(2312, __c72, 8));
+      return S.Array(__S(2632, __c82, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -9595,28 +10436,28 @@ function __c72(j: number): any {
       ).annotate({ identifier: "HarnessLiteLlmModelConfig" });
     case 14:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ bedrockModelConfig: __S(2314, __c72, 10) }),
-        /*@__PURE__*/ S.Struct({ openAiModelConfig: __S(2315, __c72, 11) }),
-        /*@__PURE__*/ S.Struct({ geminiModelConfig: __S(2316, __c72, 12) }),
-        /*@__PURE__*/ S.Struct({ liteLlmModelConfig: __S(2317, __c72, 13) }),
+        /*@__PURE__*/ S.Struct({ bedrockModelConfig: __S(2634, __c82, 10) }),
+        /*@__PURE__*/ S.Struct({ openAiModelConfig: __S(2635, __c82, 11) }),
+        /*@__PURE__*/ S.Struct({ geminiModelConfig: __S(2636, __c82, 12) }),
+        /*@__PURE__*/ S.Struct({ liteLlmModelConfig: __S(2637, __c82, 13) }),
       ]);
     case 15:
-      return S.Array(__S(160, __c5, 0));
+      return S.Array(__S(256, __c8, 0));
     case 16:
       return S.suspend(() =>
         S.Struct({ service: S.String, region: S.optional(S.String) }),
       ).annotate({ identifier: "IamCredentialProvider" });
     case 17:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ awsIam: __S(2320, __c72, 16) }),
+        /*@__PURE__*/ S.Struct({ awsIam: __S(2640, __c82, 16) }),
         /*@__PURE__*/ S.Struct({ none: /*@__PURE__*/ S.Struct({}) }),
       ]);
     case 18:
       return S.suspend(() =>
         S.Struct({
           url: SensitiveString,
-          headers: S.optional(__S(384, __c12, 0)),
-          outboundAuth: S.optional(__S(2321, __c72, 17)),
+          headers: S.optional(__S(576, __c18, 0)),
+          outboundAuth: S.optional(__S(2641, __c82, 17)),
         }),
       ).annotate({ identifier: "HarnessRemoteMcpConfig" });
     case 19:
@@ -9627,8 +10468,8 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           providerArn: S.String,
-          scopes: __S(128, __c4, 0),
-          customParameters: S.optional(__S(1952, __c61, 0)),
+          scopes: __S(224, __c7, 0),
+          customParameters: S.optional(__S(2240, __c70, 0)),
           grantType: S.optional(S.String),
           defaultReturnUrl: S.optional(S.String),
         }),
@@ -9637,11 +10478,11 @@ function __c72(j: number): any {
       return S.Union([
         /*@__PURE__*/ S.Struct({ awsIam: /*@__PURE__*/ S.Struct({}) }),
         /*@__PURE__*/ S.Struct({ none: /*@__PURE__*/ S.Struct({}) }),
-        /*@__PURE__*/ S.Struct({ oauth: __S(2324, __c72, 20) }),
+        /*@__PURE__*/ S.Struct({ oauth: __S(2644, __c82, 20) }),
       ]);
     case 22:
       return S.suspend(() =>
-        S.Struct({ gatewayArn: S.String, outboundAuth: S.optional(__S(2325, __c72, 21)) }),
+        S.Struct({ gatewayArn: S.String, outboundAuth: S.optional(__S(2645, __c82, 21)) }),
       ).annotate({ identifier: "HarnessAgentCoreGatewayConfig" });
     case 23:
       return S.suspend(() =>
@@ -9653,22 +10494,22 @@ function __c72(j: number): any {
       });
     case 25:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ remoteMcp: __S(2322, __c72, 18) }),
-        /*@__PURE__*/ S.Struct({ agentCoreBrowser: __S(2323, __c72, 19) }),
-        /*@__PURE__*/ S.Struct({ agentCoreGateway: __S(2326, __c72, 22) }),
-        /*@__PURE__*/ S.Struct({ inlineFunction: __S(2327, __c72, 23) }),
-        /*@__PURE__*/ S.Struct({ agentCoreCodeInterpreter: __S(2328, __c72, 24) }),
+        /*@__PURE__*/ S.Struct({ remoteMcp: __S(2642, __c82, 18) }),
+        /*@__PURE__*/ S.Struct({ agentCoreBrowser: __S(2643, __c82, 19) }),
+        /*@__PURE__*/ S.Struct({ agentCoreGateway: __S(2646, __c82, 22) }),
+        /*@__PURE__*/ S.Struct({ inlineFunction: __S(2647, __c82, 23) }),
+        /*@__PURE__*/ S.Struct({ agentCoreCodeInterpreter: __S(2648, __c82, 24) }),
       ]);
     case 26:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.optional(S.String),
-          config: S.optional(__S(2329, __c72, 25)),
+          config: S.optional(__S(2649, __c82, 25)),
         }),
       ).annotate({ identifier: "HarnessTool" });
     case 27:
-      return S.Array(__S(2330, __c72, 26));
+      return S.Array(__S(2650, __c82, 26));
     case 28:
       return S.suspend(() => S.Struct({ uri: S.String })).annotate({
         identifier: "HarnessSkillS3Source",
@@ -9682,26 +10523,26 @@ function __c72(j: number): any {
         S.Struct({
           url: S.String,
           path: S.optional(S.String),
-          auth: S.optional(__S(2333, __c72, 29)),
+          auth: S.optional(__S(2653, __c82, 29)),
         }),
       ).annotate({ identifier: "HarnessSkillGitSource" });
     case 31:
-      return S.suspend(() => S.Struct({ paths: S.optional(__S(128, __c4, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ paths: S.optional(__S(224, __c7, 0)) })).annotate({
         identifier: "HarnessSkillAwsSkillsSource",
       });
   }
 }
-function __c73(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ path: S.String }),
-        /*@__PURE__*/ S.Struct({ s3: __S(2332, __c72, 28) }),
-        /*@__PURE__*/ S.Struct({ git: __S(2334, __c72, 30) }),
-        /*@__PURE__*/ S.Struct({ awsSkills: __S(2335, __c72, 31) }),
+        /*@__PURE__*/ S.Struct({ s3: __S(2652, __c82, 28) }),
+        /*@__PURE__*/ S.Struct({ git: __S(2654, __c82, 30) }),
+        /*@__PURE__*/ S.Struct({ awsSkills: __S(2655, __c82, 31) }),
       ]);
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2656, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9717,12 +10558,12 @@ function __c73(j: number): any {
           traceState: S.optional(S.String).pipe(T.HttpHeader("tracestate")),
           traceId: S.optional(S.String).pipe(T.HttpHeader("X-Amzn-Trace-Id")),
           baggage: S.optional(S.String).pipe(T.HttpHeader("baggage")),
-          messages: __S(2313, __c72, 9),
-          model: S.optional(__S(2318, __c72, 14)),
-          systemPrompt: S.optional(__S(2319, __c72, 15)),
-          tools: S.optional(__S(2331, __c72, 27)),
-          skills: S.optional(__S(2337, __c73, 1)),
-          allowedTools: S.optional(__S(128, __c4, 0)),
+          messages: __S(2633, __c82, 9),
+          model: S.optional(__S(2638, __c82, 14)),
+          systemPrompt: S.optional(__S(2639, __c82, 15)),
+          tools: S.optional(__S(2651, __c82, 27)),
+          skills: S.optional(__S(2657, __c83, 1)),
+          allowedTools: S.optional(__S(224, __c7, 0)),
           maxIterations: S.optional(S.Number),
           maxTokens: S.optional(S.Number),
           timeoutSeconds: S.optional(S.Number),
@@ -9750,12 +10591,12 @@ function __c73(j: number): any {
       ).annotate({ identifier: "HarnessToolResultBlockStart" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ toolUse: __S(2340, __c73, 4) }),
-        /*@__PURE__*/ S.Struct({ toolResult: __S(2341, __c73, 5) }),
+        /*@__PURE__*/ S.Struct({ toolUse: __S(2660, __c83, 4) }),
+        /*@__PURE__*/ S.Struct({ toolResult: __S(2661, __c83, 5) }),
       ]);
     case 7:
       return S.suspend(() =>
-        S.Struct({ contentBlockIndex: S.Number, start: __S(2342, __c73, 6) }),
+        S.Struct({ contentBlockIndex: S.Number, start: __S(2662, __c83, 6) }),
       ).annotate({ identifier: "HarnessContentBlockStartEvent" });
     case 8:
       return S.suspend(() => S.Struct({ input: SensitiveString })).annotate({
@@ -9774,14 +10615,14 @@ function __c73(j: number): any {
     case 11:
       return S.Union([
         /*@__PURE__*/ S.Struct({ text: SensitiveString }),
-        /*@__PURE__*/ S.Struct({ toolUse: __S(2344, __c73, 8) }),
-        /*@__PURE__*/ S.Struct({ toolResult: __S(2306, __c72, 2) }),
-        /*@__PURE__*/ S.Struct({ reasoningContent: __S(2345, __c73, 9) }),
-        /*@__PURE__*/ S.Struct({ toolResultMetadata: __S(2346, __c73, 10) }),
+        /*@__PURE__*/ S.Struct({ toolUse: __S(2664, __c83, 8) }),
+        /*@__PURE__*/ S.Struct({ toolResult: __S(2626, __c82, 2) }),
+        /*@__PURE__*/ S.Struct({ reasoningContent: __S(2665, __c83, 9) }),
+        /*@__PURE__*/ S.Struct({ toolResultMetadata: __S(2666, __c83, 10) }),
       ]);
     case 12:
       return S.suspend(() =>
-        S.Struct({ contentBlockIndex: S.Number, delta: __S(2347, __c73, 11) }),
+        S.Struct({ contentBlockIndex: S.Number, delta: __S(2667, __c83, 11) }),
       ).annotate({ identifier: "HarnessContentBlockDeltaEvent" });
     case 13:
       return S.suspend(() => S.Struct({ contentBlockIndex: S.Number })).annotate({
@@ -9807,7 +10648,7 @@ function __c73(j: number): any {
       });
     case 17:
       return S.suspend(() =>
-        S.Struct({ usage: __S(2351, __c73, 15), metrics: __S(2352, __c73, 16) }),
+        S.Struct({ usage: __S(2671, __c83, 15), metrics: __S(2672, __c83, 16) }),
       ).annotate({ identifier: "HarnessMetadataEvent" });
     case 18:
       return S.suspend(() =>
@@ -9822,12 +10663,12 @@ function __c73(j: number): any {
     case 19:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ messageStart: __S(2339, __c73, 3) }),
-          /*@__PURE__*/ S.Struct({ contentBlockStart: __S(2343, __c73, 7) }),
-          /*@__PURE__*/ S.Struct({ contentBlockDelta: __S(2348, __c73, 12) }),
-          /*@__PURE__*/ S.Struct({ contentBlockStop: __S(2349, __c73, 13) }),
-          /*@__PURE__*/ S.Struct({ messageStop: __S(2350, __c73, 14) }),
-          /*@__PURE__*/ S.Struct({ metadata: __S(2353, __c73, 17) }),
+          /*@__PURE__*/ S.Struct({ messageStart: __S(2659, __c83, 3) }),
+          /*@__PURE__*/ S.Struct({ contentBlockStart: __S(2663, __c83, 7) }),
+          /*@__PURE__*/ S.Struct({ contentBlockDelta: __S(2668, __c83, 12) }),
+          /*@__PURE__*/ S.Struct({ contentBlockStop: __S(2669, __c83, 13) }),
+          /*@__PURE__*/ S.Struct({ messageStop: __S(2670, __c83, 14) }),
+          /*@__PURE__*/ S.Struct({ metadata: __S(2673, __c83, 17) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -9843,22 +10684,22 @@ function __c73(j: number): any {
               identifier: "RuntimeClientError",
             }),
           }),
-          /*@__PURE__*/ S.Struct({ hookEvent: __S(2354, __c73, 18) }),
+          /*@__PURE__*/ S.Struct({ hookEvent: __S(2674, __c83, 18) }),
         ]),
       );
     case 20:
       return S.suspend(() =>
-        S.Struct({ stream: __S(2355, __c73, 19).pipe(T.HttpPayload()) }),
+        S.Struct({ stream: __S(2675, __c83, 19).pipe(T.HttpPayload()) }),
       ).annotate({ identifier: "InvokeHarnessResponse" });
   }
 }
-function __c74(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(128, __c4, 0)),
-          exclude: S.optional(__S(128, __c4, 0)),
+          include: S.optional(__S(224, __c7, 0)),
+          exclude: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "DomainFilter" });
     case 1:
@@ -9871,8 +10712,8 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domainFilter: S.optional(__S(2368, __c74, 0)),
-          publishedDateFilter: S.optional(__S(2369, __c74, 1)),
+          domainFilter: S.optional(__S(2688, __c84, 0)),
+          publishedDateFilter: S.optional(__S(2689, __c84, 1)),
         }),
       ).annotate({ identifier: "WebSearchFilters" });
     case 3:
@@ -9885,8 +10726,8 @@ function __c74(j: number): any {
           webSearchId: S.String.pipe(T.HttpLabel("webSearchId")),
           searchQuery: S.String,
           maxResults: S.optional(S.Number),
-          filters: S.optional(__S(2370, __c74, 2)),
-          userLocation: S.optional(__S(2371, __c74, 3)),
+          filters: S.optional(__S(2690, __c84, 2)),
+          userLocation: S.optional(__S(2691, __c84, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/web-search/{webSearchId}/invoke" }),
@@ -9908,14 +10749,14 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "WebSearchResult" });
     case 6:
-      return S.Array(__S(2373, __c74, 5));
+      return S.Array(__S(2693, __c84, 5));
     case 7:
-      return S.suspend(() => S.Struct({ results: __S(2374, __c74, 6) })).annotate({
+      return S.suspend(() => S.Struct({ results: __S(2694, __c84, 6) })).annotate({
         identifier: "InvokeWebSearchOutput",
       });
   }
 }
-function __c75(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9939,14 +10780,14 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "ABTestSummary" });
     case 2:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2721, __c85, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ abTests: __S(2402, __c75, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ abTests: __S(2722, __c85, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListABTestsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9970,14 +10811,14 @@ function __c76(j: number): any {
         identifier: "ActorSummary",
       });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2753, __c86, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ actorSummaries: __S(2434, __c76, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ actorSummaries: __S(2754, __c86, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListActorsOutput" });
   }
 }
-function __c77(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10009,14 +10850,14 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "AgentInsightSummary" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2785, __c87, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ agentInsights: __S(2466, __c77, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ agentInsights: __S(2786, __c87, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAgentInsightsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10043,23 +10884,23 @@ function __c78(j: number): any {
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           description: S.optional(S.String),
-          evaluators: S.optional(__S(1345, __c42, 1)),
-          insights: S.optional(__S(1347, __c42, 3)),
-          evaluationResults: S.optional(__S(1315, __c41, 3)),
-          errorDetails: S.optional(__S(128, __c4, 0)),
+          evaluators: S.optional(__S(1601, __c50, 1)),
+          insights: S.optional(__S(1603, __c50, 3)),
+          evaluationResults: S.optional(__S(1571, __c49, 3)),
+          errorDetails: S.optional(__S(224, __c7, 0)),
           kmsKeyArn: S.optional(S.String),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "BatchEvaluationSummary" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2817, __c88, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ batchEvaluations: __S(2498, __c78, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ batchEvaluations: __S(2818, __c88, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListBatchEvaluationsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10091,14 +10932,14 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "BrowserSessionSummary" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2849, __c89, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(2530, __c79, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2850, __c89, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListBrowserSessionsResponse" });
   }
 }
-function __c80(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10133,14 +10974,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "CodeInterpreterSessionSummary" });
     case 2:
-      return S.Array(__S(2561, __c80, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(2562, __c80, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2882, __c90, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCodeInterpreterSessionsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10173,36 +11014,36 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "DatasetGenerationSummary" });
     case 2:
-      return S.Array(__S(2593, __c81, 1));
+      return S.Array(__S(2913, __c91, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ datasetGenerations: __S(2594, __c81, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ datasetGenerations: __S(2914, __c91, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDatasetGenerationsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ name: S.String, includeParentBranches: S.optional(S.Boolean) }),
       ).annotate({ identifier: "BranchFilter" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ metadataValue: __S(514, __c16, 2) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ metadataValue: __S(738, __c23, 2) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          left: __S(2656, __c83, 0),
+          left: __S(2976, __c93, 0),
           operator: S.String,
-          right: S.optional(__S(2625, __c82, 1)),
+          right: S.optional(__S(2945, __c92, 1)),
         }),
       ).annotate({ identifier: "EventMetadataFilterExpression" });
     case 3:
-      return S.Array(__S(2626, __c82, 2));
+      return S.Array(__S(2946, __c92, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          branch: S.optional(__S(2624, __c82, 0)),
-          eventMetadata: S.optional(__S(2627, __c82, 3)),
+          branch: S.optional(__S(2944, __c92, 0)),
+          eventMetadata: S.optional(__S(2947, __c92, 3)),
         }),
       ).annotate({ identifier: "FilterInput" });
     case 5:
@@ -10212,7 +11053,7 @@ function __c82(j: number): any {
           sessionId: S.String.pipe(T.HttpLabel("sessionId")),
           actorId: S.String.pipe(T.HttpLabel("actorId")),
           includePayloads: S.optional(S.Boolean),
-          filter: S.optional(__S(2628, __c82, 4)),
+          filter: S.optional(__S(2948, __c92, 4)),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
         }).pipe(
@@ -10230,20 +11071,20 @@ function __c82(j: number): any {
         ),
       ).annotate({ identifier: "ListEventsInput" });
     case 6:
-      return S.Array(__S(547, __c17, 3));
+      return S.Array(__S(771, __c24, 3));
     case 7:
       return S.suspend(() =>
-        S.Struct({ events: __S(2630, __c82, 6), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2950, __c92, 6), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListEventsOutput" });
   }
 }
-function __c83(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ metadataKey: S.String })]);
   }
 }
-function __c84(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10259,7 +11100,7 @@ function __c84(j: number): any {
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
           maxResults: S.optional(S.Number),
-          filter: S.optional(__S(2688, __c84, 0)),
+          filter: S.optional(__S(3008, __c94, 0)),
           nextToken: S.optional(S.String),
         }).pipe(
           T.all(
@@ -10277,14 +11118,14 @@ function __c84(j: number): any {
         identifier: "MessageMetadata",
       });
     case 3:
-      return S.Array(__S(2690, __c84, 2));
+      return S.Array(__S(3010, __c94, 2));
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ messagesList: __S(2691, __c84, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ messagesList: __S(3011, __c94, 3) })]);
     case 5:
       return S.suspend(() =>
         S.Struct({
           jobID: S.String,
-          messages: __S(2692, __c84, 4),
+          messages: __S(3012, __c94, 4),
           status: S.optional(S.String),
           failureReason: S.optional(S.String),
           strategyId: S.optional(S.String),
@@ -10293,14 +11134,14 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "ExtractionJobMetadata" });
     case 6:
-      return S.Array(__S(2693, __c84, 5));
+      return S.Array(__S(3013, __c94, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ jobs: __S(2694, __c84, 6), nextToken: S.optional(S.String) }),
+        S.Struct({ jobs: __S(3014, __c94, 6), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListMemoryExtractionJobsOutput" });
   }
 }
-function __c85(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10311,7 +11152,7 @@ function __c85(j: number): any {
           memoryStrategyId: S.optional(S.String),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
-          metadataFilters: S.optional(__S(2754, __c86, 2)),
+          metadataFilters: S.optional(__S(3074, __c96, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/memoryRecords" }),
@@ -10325,42 +11166,42 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ListMemoryRecordsInput" });
   }
 }
-function __c86(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ metadataValue: __S(192, __c6, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ metadataValue: __S(288, __c9, 0) })]);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          left: __S(2656, __c83, 0),
+          left: __S(2976, __c93, 0),
           operator: S.String,
-          right: S.optional(__S(2752, __c86, 0)),
+          right: S.optional(__S(3072, __c96, 0)),
         }),
       ).annotate({ identifier: "MemoryMetadataFilterExpression" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           memoryRecordId: S.String,
-          content: __S(160, __c5, 0),
+          content: __S(256, __c8, 0),
           memoryStrategyId: S.optional(S.String),
-          namespaces: __S(128, __c4, 0),
+          namespaces: __S(224, __c7, 0),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           score: S.optional(S.Number),
           timestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          metadata: S.optional(__S(193, __c6, 1)),
+          metadata: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "MemoryRecordSummary" });
     case 4:
-      return S.Array(__S(2755, __c86, 3));
+      return S.Array(__S(3075, __c96, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ memoryRecordSummaries: __S(2756, __c86, 4), nextToken: S.optional(S.String) }),
+        S.Struct({ memoryRecordSummaries: __S(3076, __c96, 4), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListMemoryRecordsOutput" });
   }
 }
-function __c87(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10400,14 +11241,14 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "PaymentInstrumentSummary" });
     case 2:
-      return S.Array(__S(2785, __c87, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ paymentInstruments: __S(2786, __c87, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ paymentInstruments: __S(3106, __c97, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPaymentInstrumentsResponse" });
   }
 }
-function __c88(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10444,14 +11285,14 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "PaymentSessionSummary" });
     case 2:
-      return S.Array(__S(2817, __c88, 1));
+      return S.Array(__S(3137, __c98, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ paymentSessions: __S(2818, __c88, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ paymentSessions: __S(3138, __c98, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPaymentSessionsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10477,14 +11318,14 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "RecommendationSummary" });
     case 2:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(3169, __c99, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ recommendationSummaries: __S(2850, __c89, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ recommendationSummaries: __S(3170, __c99, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRecommendationsResponse" });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ eventFilter: S.optional(S.String) })).annotate({
@@ -10497,7 +11338,7 @@ function __c90(j: number): any {
           actorId: S.String.pipe(T.HttpLabel("actorId")),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
-          filter: S.optional(__S(2880, __c90, 0)),
+          filter: S.optional(__S(3200, __c100, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/memories/{memoryId}/actor/{actorId}/sessions" }),
@@ -10518,14 +11359,14 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "SessionSummary" });
     case 3:
-      return S.Array(__S(2882, __c90, 2));
+      return S.Array(__S(3202, __c100, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ sessionSummaries: __S(2883, __c90, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ sessionSummaries: __S(3203, __c100, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSessionsOutput" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10539,7 +11380,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.String,
-          wwwAuthenticateHeaders: __S(128, __c4, 0),
+          wwwAuthenticateHeaders: __S(224, __c7, 0),
           buyerPaysGasFees: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MppPaymentInput" });
@@ -10548,18 +11389,18 @@ function __c91(j: number): any {
         S.Struct({ kty: S.String, crv: S.String, x: S.String, y: S.String }),
       ).annotate({ identifier: "DpopJwk" });
     case 3:
-      return S.suspend(() => S.Struct({ dpopJwk: S.optional(__S(2914, __c91, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ dpopJwk: S.optional(__S(3234, __c101, 2)) })).annotate({
         identifier: "AwsBillingPaymentOptions",
       });
     case 4:
       return S.suspend(() =>
-        S.Struct({ version: S.String, payload: S.Any, options: S.optional(__S(2915, __c91, 3)) }),
+        S.Struct({ version: S.String, payload: S.Any, options: S.optional(__S(3235, __c101, 3)) }),
       ).annotate({ identifier: "AwsBillingX402PaymentInput" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cryptoX402: __S(2912, __c91, 0) }),
-        /*@__PURE__*/ S.Struct({ mpp: __S(2913, __c91, 1) }),
-        /*@__PURE__*/ S.Struct({ awsBillingX402: __S(2916, __c91, 4) }),
+        /*@__PURE__*/ S.Struct({ cryptoX402: __S(3232, __c101, 0) }),
+        /*@__PURE__*/ S.Struct({ mpp: __S(3233, __c101, 1) }),
+        /*@__PURE__*/ S.Struct({ awsBillingX402: __S(3236, __c101, 4) }),
       ]);
     case 6:
       return S.suspend(() =>
@@ -10574,7 +11415,7 @@ function __c91(j: number): any {
           paymentSessionId: S.String,
           paymentInstrumentId: S.String,
           paymentType: S.String,
-          paymentInput: __S(2917, __c91, 5),
+          paymentInput: __S(3237, __c101, 5),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10605,9 +11446,9 @@ function __c91(j: number): any {
       ).annotate({ identifier: "AwsBillingX402PaymentOutput" });
     case 10:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cryptoX402: __S(2919, __c91, 7) }),
-        /*@__PURE__*/ S.Struct({ mpp: __S(2920, __c91, 8) }),
-        /*@__PURE__*/ S.Struct({ awsBillingX402: __S(2921, __c91, 9) }),
+        /*@__PURE__*/ S.Struct({ cryptoX402: __S(3239, __c101, 7) }),
+        /*@__PURE__*/ S.Struct({ mpp: __S(3240, __c101, 8) }),
+        /*@__PURE__*/ S.Struct({ awsBillingX402: __S(3241, __c101, 9) }),
       ]);
     case 11:
       return S.suspend(() =>
@@ -10618,14 +11459,14 @@ function __c91(j: number): any {
           paymentInstrumentId: S.String,
           paymentType: S.String,
           status: S.String,
-          paymentOutput: __S(2922, __c91, 10),
+          paymentOutput: __S(3242, __c101, 10),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "ProcessPaymentResponse" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10633,7 +11474,7 @@ function __c92(j: number): any {
           searchQuery: SensitiveString,
           memoryStrategyId: S.optional(S.String),
           topK: S.optional(S.Number),
-          metadataFilters: S.optional(__S(2754, __c86, 2)),
+          metadataFilters: S.optional(__S(3074, __c96, 2)),
         }),
       ).annotate({ identifier: "SearchCriteria" });
     case 1:
@@ -10642,7 +11483,7 @@ function __c92(j: number): any {
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
           namespace: S.optional(S.String),
           namespacePath: S.optional(S.String),
-          searchCriteria: __S(2944, __c92, 0),
+          searchCriteria: __S(3264, __c102, 0),
           nextToken: S.optional(S.String),
           maxResults: S.optional(S.Number),
         }).pipe(
@@ -10658,7 +11499,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "RetrieveMemoryRecordsInput" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10691,13 +11532,13 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SaveBrowserSessionProfileResponse" });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           searchQuery: S.String,
-          registryIds: __S(128, __c4, 0),
+          registryIds: __S(224, __c7, 0),
           maxResults: S.optional(S.Number),
           filters: S.optional(S.Any),
         }).pipe(
@@ -10721,10 +11562,10 @@ function __c94(j: number): any {
       ).annotate({ identifier: "ToolsDefinition" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ server: __S(3009, __c94, 1), tools: __S(3010, __c94, 2) }),
+        S.Struct({ server: __S(3329, __c104, 1), tools: __S(3330, __c104, 2) }),
       ).annotate({ identifier: "McpDescriptor" });
     case 4:
-      return S.suspend(() => S.Struct({ agentCard: __S(3009, __c94, 1) })).annotate({
+      return S.suspend(() => S.Struct({ agentCard: __S(3329, __c104, 1) })).annotate({
         identifier: "A2aDescriptor",
       });
     case 5:
@@ -10734,17 +11575,17 @@ function __c94(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          skillMd: __S(3013, __c94, 5),
-          skillDefinition: S.optional(__S(3009, __c94, 1)),
+          skillMd: __S(3333, __c104, 5),
+          skillDefinition: S.optional(__S(3329, __c104, 1)),
         }),
       ).annotate({ identifier: "AgentSkillsDescriptor" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          mcp: S.optional(__S(3011, __c94, 3)),
-          a2a: S.optional(__S(3012, __c94, 4)),
-          custom: S.optional(__S(3013, __c94, 5)),
-          agentSkills: S.optional(__S(3014, __c94, 6)),
+          mcp: S.optional(__S(3331, __c104, 3)),
+          a2a: S.optional(__S(3332, __c104, 4)),
+          custom: S.optional(__S(3333, __c104, 5)),
+          agentSkills: S.optional(__S(3334, __c104, 6)),
         }),
       ).annotate({ identifier: "Descriptors" });
     case 8:
@@ -10756,7 +11597,7 @@ function __c94(j: number): any {
           name: S.String,
           description: S.optional(SensitiveString),
           descriptorType: S.String,
-          descriptors: __S(3015, __c94, 7),
+          descriptors: __S(3335, __c104, 7),
           version: S.String,
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -10764,49 +11605,49 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "RegistryRecordSummary" });
     case 9:
-      return S.Array(__S(3016, __c94, 8));
+      return S.Array(__S(3336, __c104, 8));
     case 10:
-      return S.suspend(() => S.Struct({ registryRecords: __S(3017, __c94, 9) })).annotate({
+      return S.suspend(() => S.Struct({ registryRecords: __S(3337, __c104, 9) })).annotate({
         identifier: "SearchRegistryRecordsResponse",
       });
   }
 }
-function __c95(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ prompt: S.String })]);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          input: S.optional(__S(3040, __c95, 0)),
-          expectedResponse: S.optional(__S(1120, __c35, 0)),
+          input: S.optional(__S(3360, __c105, 0)),
+          expectedResponse: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "GroundTruthTurn" });
     case 2:
-      return S.Array(__S(3041, __c95, 1));
+      return S.Array(__S(3361, __c105, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          assertions: S.optional(__S(1121, __c35, 1)),
-          expectedTrajectory: S.optional(__S(1122, __c35, 2)),
-          turns: S.optional(__S(3042, __c95, 2)),
+          assertions: S.optional(__S(1377, __c43, 1)),
+          expectedTrajectory: S.optional(__S(1378, __c43, 2)),
+          turns: S.optional(__S(3362, __c105, 2)),
         }),
       ).annotate({ identifier: "InlineGroundTruth" });
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ inline: __S(3043, __c95, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ inline: __S(3363, __c105, 3) })]);
     case 5:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           testScenarioId: S.optional(S.String),
-          groundTruth: S.optional(__S(3044, __c95, 4)),
-          metadata: S.optional(__S(384, __c12, 0)),
+          groundTruth: S.optional(__S(3364, __c105, 4)),
+          metadata: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "SessionMetadataShape" });
     case 6:
-      return S.Array(__S(3045, __c95, 5));
+      return S.Array(__S(3365, __c105, 5));
     case 7:
-      return S.Union([/*@__PURE__*/ S.Struct({ sessionMetadata: __S(3046, __c95, 6) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ sessionMetadata: __S(3366, __c105, 6) })]);
     case 8:
       return S.suspend(() =>
         S.Struct({ datasetId: S.String, datasetVersion: S.optional(S.String) }),
@@ -10816,25 +11657,25 @@ function __c95(j: number): any {
         S.Struct({ agentRuntimeEndpointArn: S.String, requestTemplate: S.optional(S.String) }),
       ).annotate({ identifier: "AgentCoreRuntimeInvocation" });
     case 10:
-      return S.Union([/*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(3049, __c95, 9) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(3369, __c105, 9) })]);
     case 11:
       return S.suspend(() =>
-        S.Struct({ dataset: __S(3048, __c95, 8), agentInvocation: __S(3050, __c95, 10) }),
+        S.Struct({ dataset: __S(3368, __c105, 8), agentInvocation: __S(3370, __c105, 10) }),
       ).annotate({ identifier: "DatasetExecutionConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           batchEvaluationName: S.String,
-          evaluators: S.optional(__S(1345, __c42, 1)),
-          insights: S.optional(__S(1347, __c42, 3)),
-          dataSourceConfig: __S(1382, __c43, 6),
+          evaluators: S.optional(__S(1601, __c50, 1)),
+          insights: S.optional(__S(1603, __c50, 3)),
+          dataSourceConfig: __S(1638, __c51, 6),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          evaluationMetadata: S.optional(__S(3047, __c95, 7)),
-          tags: S.optional(__S(384, __c12, 0)),
+          evaluationMetadata: S.optional(__S(3367, __c105, 7)),
+          tags: S.optional(__S(576, __c18, 0)),
           kmsKeyArn: S.optional(S.String),
           description: S.optional(S.String),
-          outputConfig: S.optional(__S(1384, __c43, 8)),
-          datasetExecutionConfig: S.optional(__S(3051, __c95, 11)),
+          outputConfig: S.optional(__S(1640, __c51, 8)),
+          datasetExecutionConfig: S.optional(__S(3371, __c105, 11)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/evaluations/batch-evaluate" }),
@@ -10852,19 +11693,19 @@ function __c95(j: number): any {
           batchEvaluationId: S.String,
           batchEvaluationArn: S.String,
           batchEvaluationName: S.String,
-          evaluators: S.optional(__S(1345, __c42, 1)),
-          insights: S.optional(__S(1347, __c42, 3)),
+          evaluators: S.optional(__S(1601, __c50, 1)),
+          insights: S.optional(__S(1603, __c50, 3)),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          outputConfig: S.optional(__S(1384, __c43, 8)),
-          tags: S.optional(__S(384, __c12, 0)),
+          outputConfig: S.optional(__S(1640, __c51, 8)),
+          tags: S.optional(__S(576, __c18, 0)),
           kmsKeyArn: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartBatchEvaluationResponse" });
   }
 }
-function __c96(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10874,13 +11715,13 @@ function __c96(j: number): any {
           browserIdentifier: S.String.pipe(T.HttpLabel("browserIdentifier")),
           name: S.optional(S.String),
           sessionTimeoutSeconds: S.optional(S.Number),
-          viewPort: S.optional(__S(1472, __c46, 0)),
-          extensions: S.optional(__S(1476, __c46, 4)),
-          profileConfiguration: S.optional(__S(1479, __c46, 7)),
-          proxyConfiguration: S.optional(__S(1485, __c46, 13)),
-          enterprisePolicies: S.optional(__S(1478, __c46, 6)),
-          certificates: S.optional(__S(1443, __c45, 3)),
-          filesystemConfigurations: S.optional(__S(1446, __c45, 6)),
+          viewPort: S.optional(__S(1728, __c54, 0)),
+          extensions: S.optional(__S(1732, __c54, 4)),
+          profileConfiguration: S.optional(__S(1735, __c54, 7)),
+          proxyConfiguration: S.optional(__S(1741, __c54, 13)),
+          enterprisePolicies: S.optional(__S(1734, __c54, 6)),
+          certificates: S.optional(__S(1699, __c53, 3)),
+          filesystemConfigurations: S.optional(__S(1702, __c53, 6)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10899,12 +11740,12 @@ function __c96(j: number): any {
           browserIdentifier: S.String,
           sessionId: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          streams: S.optional(__S(1506, __c47, 2)),
+          streams: S.optional(__S(1762, __c55, 2)),
         }),
       ).annotate({ identifier: "StartBrowserSessionResponse" });
   }
 }
-function __c97(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10914,8 +11755,8 @@ function __c97(j: number): any {
           codeInterpreterIdentifier: S.String.pipe(T.HttpLabel("codeInterpreterIdentifier")),
           name: S.optional(S.String),
           sessionTimeoutSeconds: S.optional(S.Number),
-          certificates: S.optional(__S(1443, __c45, 3)),
-          filesystemConfigurations: S.optional(__S(1446, __c45, 6)),
+          certificates: S.optional(__S(1699, __c53, 3)),
+          filesystemConfigurations: S.optional(__S(1702, __c53, 6)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10941,32 +11782,32 @@ function __c97(j: number): any {
       ).annotate({ identifier: "StartCodeInterpreterSessionResponse" });
   }
 }
-function __c98(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionIds: S.optional(__S(128, __c4, 0)),
-          traceIds: S.optional(__S(128, __c4, 0)),
+          sessionIds: S.optional(__S(224, __c7, 0)),
+          traceIds: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GenerationIdentifiers" });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ filters: __S(1638, __c51, 6) }),
-        /*@__PURE__*/ S.Struct({ identifiers: __S(3136, __c98, 0) }),
+        /*@__PURE__*/ S.Struct({ filters: __S(1894, __c59, 6) }),
+        /*@__PURE__*/ S.Struct({ identifiers: __S(3456, __c108, 0) }),
       ]);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceConfig: __S(1634, __c51, 2),
-          selection: S.optional(__S(3137, __c98, 1)),
-          sampling: S.optional(__S(1639, __c51, 7)),
-          groundTruth: S.optional(__S(1641, __c51, 9)),
-          redactionConfiguration: S.optional(__S(1644, __c51, 12)),
+          sourceConfig: __S(1890, __c59, 2),
+          selection: S.optional(__S(3457, __c108, 1)),
+          sampling: S.optional(__S(1895, __c59, 7)),
+          groundTruth: S.optional(__S(1897, __c59, 9)),
+          redactionConfiguration: S.optional(__S(1900, __c59, 12)),
         }),
       ).annotate({ identifier: "TraceGenerationSource" });
     case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ traceGeneration: __S(3138, __c98, 2) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ traceGeneration: __S(3458, __c108, 2) })]);
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10974,7 +11815,7 @@ function __c98(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           scenarioType: S.optional(S.String),
-          source: __S(3139, __c98, 3),
+          source: __S(3459, __c108, 3),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10999,7 +11840,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "StartDatasetGenerationResponse" });
   }
 }
-function __c99(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ jobId: S.String })).annotate({
@@ -11009,7 +11850,7 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           memoryId: S.String.pipe(T.HttpLabel("memoryId")),
-          extractionJob: __S(3168, __c99, 0),
+          extractionJob: __S(3488, __c109, 0),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -11024,7 +11865,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "StartMemoryExtractionJobInput" });
   }
 }
-function __c100(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11032,10 +11873,10 @@ function __c100(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           type: S.String,
-          recommendationConfig: __S(1874, __c58, 18),
+          recommendationConfig: __S(2162, __c67, 18),
           kmsKeyArn: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(384, __c12, 0)),
+          tags: S.optional(__S(576, __c18, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/recommendations" }), svc, auth, proto, ver, rules),
         ),
@@ -11048,7 +11889,7 @@ function __c100(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           type: S.String,
-          recommendationConfig: __S(1874, __c58, 18),
+          recommendationConfig: __S(2162, __c67, 18),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -11056,7 +11897,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "StartRecommendationResponse" });
   }
 }
-function __c101(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11082,7 +11923,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "StopBatchEvaluationResponse" });
   }
 }
-function __c102(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11113,7 +11954,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "StopBrowserSessionResponse" });
   }
 }
-function __c103(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11147,7 +11988,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "StopCodeInterpreterSessionResponse" });
   }
 }
-function __c104(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11180,7 +12021,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "StopRuntimeSessionResponse" });
   }
 }
-function __c105(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11189,9 +12030,9 @@ function __c105(j: number): any {
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          variants: S.optional(__S(420, __c13, 4)),
-          gatewayFilter: S.optional(__S(421, __c13, 5)),
-          evaluationConfig: S.optional(__S(424, __c13, 8)),
+          variants: S.optional(__S(612, __c19, 4)),
+          gatewayFilter: S.optional(__S(613, __c19, 5)),
+          evaluationConfig: S.optional(__S(616, __c19, 8)),
           roleArn: S.optional(S.String),
           executionStatus: S.optional(S.String),
         }).pipe(
@@ -11217,7 +12058,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateABTestResponse" });
   }
 }
-function __c106(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11246,20 +12087,20 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateAgentInsightResponse" });
   }
 }
-function __c107(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ streamStatus: S.optional(S.String) })).annotate({
         identifier: "AutomationStreamUpdate",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ automationStreamUpdate: __S(3424, __c107, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ automationStreamUpdate: __S(3744, __c117, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           browserIdentifier: S.String.pipe(T.HttpLabel("browserIdentifier")),
           sessionId: S.String.pipe(T.HttpQuery("sessionId")),
-          streamUpdate: __S(3425, __c107, 1),
+          streamUpdate: __S(3745, __c117, 1),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -11277,7 +12118,7 @@ function __c107(j: number): any {
         S.Struct({
           browserIdentifier: S.String,
           sessionId: S.String,
-          streams: __S(1506, __c47, 2),
+          streams: __S(1762, __c55, 2),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "UpdateBrowserStreamResponse" });

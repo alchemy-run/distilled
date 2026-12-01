@@ -292,6 +292,21 @@ export type IamRoleArnList = string[];
 export type LogExport = string;
 export type LogExportList = string[];
 export type RedshiftIdcApplicationArn = string;
+export type IdentityFederationMode = string;
+export interface IdentityFederationSetting {
+  mode?: string | undefined;
+  inherited?: boolean | undefined;
+}
+export type SystemRoleName = string;
+export type SystemRoleNameList = string[];
+export interface SystemRolesFederationSetting {
+  roles?: string[] | undefined;
+  inherited?: boolean | undefined;
+}
+export interface IdentityConfiguration {
+  identityFederation?: IdentityFederationSetting | undefined;
+  systemRolesFederation?: SystemRolesFederationSetting | undefined;
+}
 export interface CreateNamespaceRequest {
   namespaceName: string;
   adminUsername?: string | redacted.Redacted<string> | undefined;
@@ -305,6 +320,7 @@ export interface CreateNamespaceRequest {
   manageAdminPassword?: boolean | undefined;
   adminPasswordSecretKmsKeyId?: string | undefined;
   redshiftIdcApplicationArn?: string | undefined;
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 export type NamespaceStatus = string;
 export type S3TableName = string;
@@ -335,6 +351,7 @@ export interface Namespace {
   lakehouseRegistrationStatus?: string | undefined;
   catalogArn?: string | undefined;
   s3TablePublishStatus?: S3TablePublishStatus | undefined;
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 export interface CreateNamespaceResponse {
   namespace?: Namespace | undefined;
@@ -1038,6 +1055,7 @@ export interface UpdateNamespaceRequest {
   s3TableNames?: string[] | undefined;
   s3TableKmsKeyId?: string | undefined;
   s3TableGranularity?: string | undefined;
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 export interface UpdateNamespaceResponse {
   namespace: Namespace;
@@ -3399,10 +3417,11 @@ function __c11(j: number): any {
           manageAdminPassword: S.optional(S.Boolean),
           adminPasswordSecretKmsKeyId: S.optional(S.String),
           redshiftIdcApplicationArn: S.optional(S.String),
+          identityConfiguration: S.optional(__S(98, __c12, 2)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateNamespaceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ namespace: S.optional(__S(98, __c12, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ namespace: S.optional(__S(101, __c12, 5)) })).annotate({
         identifier: "CreateNamespaceResponse",
       });
   }
@@ -3410,18 +3429,33 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.suspend(() =>
+        S.Struct({ mode: S.optional(S.String), inherited: S.optional(S.Boolean) }),
+      ).annotate({ identifier: "IdentityFederationSetting" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({ roles: S.optional(__S(16, __c2, 0)), inherited: S.optional(S.Boolean) }),
+      ).annotate({ identifier: "SystemRolesFederationSetting" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          identityFederation: S.optional(__S(96, __c12, 0)),
+          systemRolesFederation: S.optional(__S(97, __c12, 1)),
+        }),
+      ).annotate({ identifier: "IdentityConfiguration" });
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           s3Tables: S.optional(__S(16, __c2, 0)),
           s3TableNamespace: S.optional(S.String),
           s3TableGranularity: S.optional(S.String),
           enabledAll: S.optional(S.Boolean),
-          lastIngestionTimes: S.optional(__S(96, __c12, 0)),
+          lastIngestionTimes: S.optional(__S(99, __c12, 3)),
         }),
       ).annotate({ identifier: "S3TablePublishStatus" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           namespaceArn: S.optional(S.String),
@@ -3439,7 +3473,8 @@ function __c12(j: number): any {
           adminPasswordSecretKmsKeyId: S.optional(S.String),
           lakehouseRegistrationStatus: S.optional(S.String),
           catalogArn: S.optional(S.String),
-          s3TablePublishStatus: S.optional(__S(97, __c12, 1)),
+          s3TablePublishStatus: S.optional(__S(100, __c12, 4)),
+          identityConfiguration: S.optional(__S(98, __c12, 2)),
         }),
       ).annotate({ identifier: "Namespace" });
   }
@@ -3758,7 +3793,7 @@ function __c30(j: number): any {
 function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ namespace: __S(98, __c12, 2) })).annotate({
+      return S.suspend(() => S.Struct({ namespace: __S(101, __c12, 5) })).annotate({
         identifier: "DeleteNamespaceResponse",
       });
   }
@@ -4189,7 +4224,7 @@ function __c62(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListNamespacesRequest" });
     case 1:
-      return S.Array(__S(98, __c12, 2));
+      return S.Array(__S(101, __c12, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), namespaces: __S(497, __c62, 1) }),
@@ -4440,7 +4475,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           recoveryPointId: S.optional(S.String),
-          namespace: S.optional(__S(98, __c12, 2)),
+          namespace: S.optional(__S(101, __c12, 5)),
         }),
       ).annotate({ identifier: "RestoreFromRecoveryPointResponse" });
   }
@@ -4465,7 +4500,7 @@ function __c76(j: number): any {
         S.Struct({
           snapshotName: S.optional(S.String),
           ownerAccount: S.optional(S.String),
-          namespace: S.optional(__S(98, __c12, 2)),
+          namespace: S.optional(__S(101, __c12, 5)),
         }),
       ).annotate({ identifier: "RestoreFromSnapshotResponse" });
   }
@@ -4594,6 +4629,7 @@ function __c84(j: number): any {
           s3TableNames: S.optional(__S(16, __c2, 0)),
           s3TableKmsKeyId: S.optional(S.String),
           s3TableGranularity: S.optional(S.String),
+          identityConfiguration: S.optional(__S(98, __c12, 2)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateNamespaceRequest" });
   }
