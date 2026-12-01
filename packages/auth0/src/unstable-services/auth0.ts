@@ -1084,6 +1084,35 @@ export interface CreateVariationResponseContent {
   created_at: string;
   updated_at: string;
 }
+/** A claim mapping in a request body. Unknown properties are ignored. */
+export interface WorkloadIdentityIssuerRequestMapping {
+  /** The name of the claim in the token that the workload presents. */
+  source_claim: string;
+  /** The name the claim takes in Auth0. The rules of a client refer to this name. */
+  target_claim: string;
+}
+/** Claim mappings. target_claim is unique across mappings. When no mapping has target_claim set to subject, a mapping from sub to subject is added automatically, and it counts toward the 10-mapping limit. */
+export type WorkloadIdentityIssuerRequestMappings = Array<WorkloadIdentityIssuerRequestMapping>;
+export interface CreateWorkloadIdentityIssuerRequest {
+  display_name?: string | undefined;
+  issuer: string;
+  jwks_uri: string;
+  mappings?: WorkloadIdentityIssuerRequestMappings | undefined;
+}
+export type WorkloadIdentityIssuerMapping = WorkloadIdentityIssuerRequestMapping;
+/** The issuer's claim mappings. */
+export type WorkloadIdentityIssuerMappings = Array<WorkloadIdentityIssuerRequestMapping>;
+export interface WorkloadIdentityIssuer {
+  id: string;
+  display_name?: string | undefined;
+  issuer: string;
+  jwks_uri: string;
+  mappings: WorkloadIdentityIssuerMappings;
+  /** Timestamp of creation. */
+  created_at: string;
+  /** Timestamp of last update. */
+  updated_at: string;
+}
 export interface DeleteActionModuleRequest {
   /** The ID of the Actions Module to delete. */
   id: string;
@@ -1163,6 +1192,11 @@ export interface DeleteVariationRequest {
   vid: string;
 }
 export interface DeleteVariationResponse {}
+export interface DeleteWorkloadIdentityIssuerRequest {
+  /** ID of the workload identity issuer. */
+  issuer_id: string;
+}
+export interface DeleteWorkloadIdentityIssuerResponse {}
 export interface GetActionModuleRequest {
   /** The ID of the action module to retrieve. */
   id: string;
@@ -1777,11 +1811,27 @@ export type ClientAuthenticationMethodSelfSignedTLSClientAuthCredentials = Array
 export interface ClientAuthenticationMethodSelfSignedTLSClientAuth {
   credentials: ClientAuthenticationMethodSelfSignedTLSClientAuthCredentials;
 }
+export interface ClientAuthenticationMethodWorkloadFederationRule {
+  /** The claim this rule checks. Must be a claim the referenced issuer maps. */
+  claim: string;
+  /** The value the claim must match. An exact value, or a prefix ending in `*`. */
+  pattern: string;
+}
+/** The rules an incoming token must match to authenticate as this client. Every rule must match. A claim may be used by at most one rule. Requires `issuer_id`. */
+export type ClientAuthenticationMethodWorkloadFederationRules =
+  Array<ClientAuthenticationMethodWorkloadFederationRule>;
+/** Defines the workload_federation client authentication method. If this property is defined, the client is enabled to use the Workload Federation authentication method. It can only be set when the client is created, and the authentication method cannot be changed afterwards. Its issuer_id and rules can be updated, provided that rules are not set without an issuer_id and all rule claims are mapped by the referenced issuer */
+export interface ClientAuthenticationMethodWorkloadFederation {
+  /** The ID of the workload identity issuer this client trusts. Must reference an existing workload identity issuer in the tenant. */
+  issuer_id?: string | undefined;
+  rules?: ClientAuthenticationMethodWorkloadFederationRules | undefined;
+}
 /** Defines client authentication methods. */
 export interface ClientAuthenticationMethod {
   private_key_jwt?: ClientAuthenticationMethodPrivateKeyJWT | undefined;
   tls_client_auth?: ClientAuthenticationMethodTLSClientAuth | undefined;
   self_signed_tls_client_auth?: ClientAuthenticationMethodSelfSignedTLSClientAuth | undefined;
+  workload_federation?: ClientAuthenticationMethodWorkloadFederation | undefined;
 }
 export type ClientSignedRequestObjectWithCredentialIdCredentialsList = Array<CredentialId>;
 /** JWT-secured Authorization Requests (JAR) settings. */
@@ -2914,6 +2964,24 @@ export type ListVariationsResponseContentVariationsList = Array<Variation>;
 export interface ListVariationsResponseContent {
   variations: ListVariationsResponseContentVariationsList;
 }
+export interface GetWorkloadIdentityIssuerRequest {
+  /** ID of the workload identity issuer. */
+  issuer_id: string;
+}
+export interface GetWorkloadIdentityIssuersRequest {
+  /** Optional Id from which to start selection. */
+  from?: string | undefined;
+  /** Number of results per page. Defaults to 50; values that are not a positive integer fall back to 50 and values above 100 are capped at 100. */
+  take?: number | undefined;
+}
+export type ListWorkloadIdentityIssuersPaginatedResponseContentWorkloadIdentityIssuersList =
+  Array<WorkloadIdentityIssuer>;
+/** Checkpoint paginated list of workload identity issuers, newest first. */
+export interface ListWorkloadIdentityIssuersPaginatedResponseContent {
+  /** A cursor to be used as the "from" query parameter for the next page of results. */
+  next?: string | undefined;
+  workload_identity_issuers: ListWorkloadIdentityIssuersPaginatedResponseContentWorkloadIdentityIssuersList;
+}
 export interface ListPortalsRequest {}
 export interface PortalSummary {
   id: string;
@@ -3263,6 +3331,14 @@ export interface UpdateVariationResponseContent {
   created_at: string;
   updated_at: string;
 }
+export interface UpdateWorkloadIdentityIssuerRequest {
+  /** ID of the workload identity issuer. */
+  issuer_id: string;
+  display_name?: string | null | undefined;
+  issuer?: string | undefined;
+  jwks_uri?: string | undefined;
+  mappings?: WorkloadIdentityIssuerRequestMappings | null | undefined;
+}
 export interface ValidateExperimentRequest {
   /** The ID of the experiment to validate. */
   id: string;
@@ -3307,8 +3383,8 @@ export const advanceExperimentRamp: API.OperationMethod<
   AdvanceExperimentRampError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<AdvanceExperimentRampRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<AdvanceRampResponseContent>,
+  input: __S(2016, __c63, 0) as any as S.Schema<AdvanceExperimentRampRequest>,
+  output: __S(2017, __c63, 1) as any as S.Schema<AdvanceRampResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3325,8 +3401,8 @@ export const createActionModule: API.OperationMethod<
   CreateActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateActionModuleRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<CreateActionModuleResponseContent>,
+  input: __S(2368, __c74, 0) as any as S.Schema<CreateActionModuleRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<CreateActionModuleResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3349,7 +3425,7 @@ export const createActionModuleRollback: API.OperationMethod<
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<CreateActionModuleRollbackRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<RollbackActionModuleResponseContent>,
+  output: __S(2401, __c75, 1) as any as S.Schema<RollbackActionModuleResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3371,8 +3447,8 @@ export const createActionModuleVersion: API.OperationMethod<
   CreateActionModuleVersionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<CreateActionModuleVersionRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<CreateActionModuleVersionResponseContent>,
+  input: __S(3264, __c102, 0) as any as S.Schema<CreateActionModuleVersionRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<CreateActionModuleVersionResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3389,8 +3465,8 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<AgentResponseContent>,
+  input: __S(3648, __c114, 0) as any as S.Schema<CreateAgentRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3618,6 +3694,24 @@ export const createVariation: API.OperationMethod<
   span: "CreateVariation",
 }));
 
+export type CreateWorkloadIdentityIssuerError = BadRequest | Forbidden | Conflict | Auth0OpError;
+/** Create a workload identity issuer Create a workload identity issuer for the tenant. A tenant may hold at most 10 issuers, and the <code>issuer</code> URL is unique per tenant, so a duplicate returns <code>409 Conflict</code>. */
+export const createWorkloadIdentityIssuer: API.OperationMethod<
+  CreateWorkloadIdentityIssuerRequest,
+  WorkloadIdentityIssuer,
+  CreateWorkloadIdentityIssuerError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<CreateWorkloadIdentityIssuerRequest>,
+  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWorkloadIdentityIssuer",
+}));
+
 export type DeleteActionModuleError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Delete a specific Actions Module by ID Permanently delete an Actions Module. This will fail if the module is still in use by any actions. */
 export const deleteActionModule: API.OperationMethod<
@@ -3626,8 +3720,8 @@ export const deleteActionModule: API.OperationMethod<
   DeleteActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteActionModuleRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteActionModuleResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteActionModuleRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteActionModuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3644,8 +3738,8 @@ export const deleteAgent: API.OperationMethod<
   DeleteAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteAgentRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteAgentResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteAgentRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteAgentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3662,8 +3756,8 @@ export const deleteClientProfile: API.OperationMethod<
   DeleteClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteClientProfileRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteClientProfileResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteClientProfileRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteClientProfileResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3680,8 +3774,8 @@ export const deleteExperiment: API.OperationMethod<
   DeleteExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteExperimentRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteExperimentResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteExperimentRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteExperimentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3698,8 +3792,8 @@ export const deleteFeatureFlag: API.OperationMethod<
   DeleteFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteFeatureFlagResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteFeatureFlagResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3716,8 +3810,8 @@ export const deleteKeysNetworkAcls: API.OperationMethod<
   DeleteKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteKeysNetworkAclsRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteKeysNetworkAclsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeleteKeysNetworkAclsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteKeysNetworkAclsResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3734,8 +3828,8 @@ export const deleteOrganizationClients: API.OperationMethod<
   DeleteOrganizationClientsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteOrganizationClientsRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteOrganizationClientsResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteOrganizationClientsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteOrganizationClientsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3752,8 +3846,8 @@ export const deleteOrganizationConnection: API.OperationMethod<
   DeleteOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteOrganizationConnectionRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteOrganizationConnectionResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteOrganizationConnectionRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteOrganizationConnectionResponse>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3770,8 +3864,8 @@ export const deletePortal: API.OperationMethod<
   DeletePortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeletePortalRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeletePortalResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeletePortalRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeletePortalResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3788,8 +3882,8 @@ export const deleteRateLimitPolicy: API.OperationMethod<
   DeleteRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteRateLimitPolicyRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteRateLimitPolicyResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteRateLimitPolicyRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteRateLimitPolicyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3806,8 +3900,8 @@ export const deleteSegment: API.OperationMethod<
   DeleteSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteSegmentRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteSegmentResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteSegmentRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteSegmentResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3824,8 +3918,8 @@ export const deleteUserAttributeProfile: API.OperationMethod<
   DeleteUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DeleteUserAttributeProfileRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteUserAttributeProfileResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteUserAttributeProfileRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteUserAttributeProfileResponse>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3842,8 +3936,8 @@ export const deleteUserConsentSigningKey: API.OperationMethod<
   DeleteUserConsentSigningKeyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteUserConsentSigningKeyRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteUserConsentSigningKeyResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteUserConsentSigningKeyRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteUserConsentSigningKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3860,14 +3954,32 @@ export const deleteVariation: API.OperationMethod<
   DeleteVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteVariationRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<DeleteVariationResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteVariationRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteVariationResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteVariation",
+}));
+
+export type DeleteWorkloadIdentityIssuerError = BadRequest | Forbidden | Conflict | Auth0OpError;
+/** Delete a workload identity issuer Delete a workload identity issuer. Idempotent: returns <code>204 No Content</code> whether or not an issuer with the given ID existed. Deleting an issuer that a client is still associated with returns <code>409 Conflict</code>. */
+export const deleteWorkloadIdentityIssuer: API.OperationMethod<
+  DeleteWorkloadIdentityIssuerRequest,
+  DeleteWorkloadIdentityIssuerResponse,
+  DeleteWorkloadIdentityIssuerError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteWorkloadIdentityIssuer",
 }));
 
 export type GetActionModuleError = BadRequest | Forbidden | NotFound | Auth0OpError;
@@ -3878,8 +3990,8 @@ export const getActionModule: API.OperationMethod<
   GetActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetActionModuleRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<GetActionModuleResponseContent>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetActionModuleRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<GetActionModuleResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3896,8 +4008,8 @@ export const getActionModuleActions: API.OperationMethod<
   GetActionModuleActionsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetActionModuleActionsRequest>,
-  output: __S(1479, __c46, 7) as any as S.Schema<GetActionModuleActionsResponseContent>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetActionModuleActionsRequest>,
+  output: __S(1575, __c49, 7) as any as S.Schema<GetActionModuleActionsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3914,8 +4026,8 @@ export const getActionModules: API.OperationMethod<
   GetActionModulesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetActionModulesRequest>,
-  output: __S(1507, __c47, 3) as any as S.Schema<GetActionModulesResponseContent>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetActionModulesRequest>,
+  output: __S(1603, __c50, 3) as any as S.Schema<GetActionModulesResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3932,8 +4044,8 @@ export const getActionModuleVersion: API.OperationMethod<
   GetActionModuleVersionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetActionModuleVersionRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<GetActionModuleVersionResponseContent>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetActionModuleVersionRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<GetActionModuleVersionResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3950,8 +4062,8 @@ export const getActionModuleVersions: API.OperationMethod<
   GetActionModuleVersionsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetActionModuleVersionsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<GetActionModuleVersionsResponseContent>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetActionModuleVersionsRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<GetActionModuleVersionsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3968,8 +4080,8 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<AgentResponseContent>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3986,8 +4098,8 @@ export const getAgents: API.OperationMethod<
   GetAgentsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetAgentsRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListAgentsResponseContent>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetAgentsRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListAgentsResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4004,8 +4116,8 @@ export const getAllKeysNetworkAcls: API.OperationMethod<
   GetAllKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetAllKeysNetworkAclsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<GetAllKeysNetworkAclsResponseContent>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetAllKeysNetworkAclsRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<GetAllKeysNetworkAclsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4022,8 +4134,8 @@ export const getClientGrantsSearch: API.OperationMethod<
   GetClientGrantsSearchError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetClientGrantsSearchRequest>,
-  output: __S(1699, __c53, 3) as any as S.Schema<SearchClientGrantsResponseContent>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetClientGrantsSearchRequest>,
+  output: __S(1795, __c56, 3) as any as S.Schema<SearchClientGrantsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4040,7 +4152,7 @@ export const getClientProfile: API.OperationMethod<
   GetClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetClientProfileRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetClientProfileRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ClientProfile>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4058,8 +4170,8 @@ export const getClientProfiles: API.OperationMethod<
   GetClientProfilesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetClientProfilesRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListClientProfilesPaginatedResponseContent>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetClientProfilesRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ListClientProfilesPaginatedResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4076,8 +4188,8 @@ export const getClientsSearch: API.OperationMethod<
   GetClientsSearchError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetClientsSearchRequest>,
-  output: __S(1830, __c57, 6) as any as S.Schema<SearchClientsResponseContent>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetClientsSearchRequest>,
+  output: __S(1929, __c60, 9) as any as S.Schema<SearchClientsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4094,7 +4206,7 @@ export const getExperiment: API.OperationMethod<
   GetExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetExperimentRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetExperimentRequest>,
   output: __S(195, __c6, 3) as any as S.Schema<GetExperimentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4112,8 +4224,8 @@ export const getExperiments: API.OperationMethod<
   GetExperimentsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetExperimentsRequest>,
-  output: __S(1922, __c60, 2) as any as S.Schema<ListExperimentsResponseContent>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetExperimentsRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<ListExperimentsResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4130,7 +4242,7 @@ export const getFeatureFlag: API.OperationMethod<
   GetFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetFeatureFlagRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetFeatureFlagRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GetFeatureFlagResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4148,8 +4260,8 @@ export const getFeatureFlags: API.OperationMethod<
   GetFeatureFlagsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetFeatureFlagsRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<ListFeatureFlagsResponseContent>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetFeatureFlagsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<ListFeatureFlagsResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4166,7 +4278,7 @@ export const getKeysNetworkAcls: API.OperationMethod<
   GetKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetKeysNetworkAclsRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetKeysNetworkAclsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<NetworkAclKey>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4184,7 +4296,7 @@ export const getOrganizationClient: API.OperationMethod<
   GetOrganizationClientError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetOrganizationClientRequest>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetOrganizationClientRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<GetOrganizationClientResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4202,8 +4314,8 @@ export const getOrganizationClients: API.OperationMethod<
   GetOrganizationClientsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetOrganizationClientsRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<ListOrganizationClientsResponseContent>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetOrganizationClientsRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<ListOrganizationClientsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4220,7 +4332,7 @@ export const getOrganizationConnection: API.OperationMethod<
   GetOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetOrganizationConnectionRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetOrganizationConnectionRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<GetOrganizationAllConnectionResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4238,8 +4350,8 @@ export const getOrganizationConnections: API.OperationMethod<
   GetOrganizationConnectionsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetOrganizationConnectionsRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<GetOrganizationConnectionsResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetOrganizationConnectionsRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<GetOrganizationConnectionsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4256,8 +4368,8 @@ export const getOrganizationRoleGroups: API.OperationMethod<
   GetOrganizationRoleGroupsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetOrganizationRoleGroupsRequest>,
-  output: __S(2211, __c69, 3) as any as S.Schema<ListOrganizationRoleGroupsResponseContent>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetOrganizationRoleGroupsRequest>,
+  output: __S(2307, __c72, 3) as any as S.Schema<ListOrganizationRoleGroupsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4274,8 +4386,8 @@ export const getOrganizationRoleMembers: API.OperationMethod<
   GetOrganizationRoleMembersError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetOrganizationRoleMembersRequest>,
-  output: __S(2243, __c70, 3) as any as S.Schema<ListOrganizationRoleMembersResponseContent>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetOrganizationRoleMembersRequest>,
+  output: __S(2339, __c73, 3) as any as S.Schema<ListOrganizationRoleMembersResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4292,7 +4404,7 @@ export const getPortal: API.OperationMethod<
   GetPortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetPortalRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetPortalRequest>,
   output: __S(617, __c19, 9) as any as S.Schema<Portal>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4310,8 +4422,8 @@ export const getRateLimitPolicies: API.OperationMethod<
   GetRateLimitPoliciesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetRateLimitPoliciesRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<ListRateLimitPoliciesPaginatedResponseContent>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetRateLimitPoliciesRequest>,
+  output: __S(2530, __c79, 2) as any as S.Schema<ListRateLimitPoliciesPaginatedResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4328,7 +4440,7 @@ export const getRateLimitPolicy: API.OperationMethod<
   GetRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetRateLimitPolicyRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetRateLimitPolicyRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<GetRateLimitPolicyResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4346,8 +4458,8 @@ export const getRefreshTokens: API.OperationMethod<
   GetRefreshTokensError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetRefreshTokensRequest>,
-  output: __S(2502, __c78, 6) as any as S.Schema<GetRefreshTokensPaginatedResponseContent>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetRefreshTokensRequest>,
+  output: __S(2598, __c81, 6) as any as S.Schema<GetRefreshTokensPaginatedResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4364,8 +4476,8 @@ export const getResourceServersSearch: API.OperationMethod<
   GetResourceServersSearchError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetResourceServersSearchRequest>,
-  output: __S(2544, __c79, 16) as any as S.Schema<SearchResourceServersResponseContent>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetResourceServersSearchRequest>,
+  output: __S(2640, __c82, 16) as any as S.Schema<SearchResourceServersResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4382,8 +4494,8 @@ export const getSearch: API.OperationMethod<
   GetSearchError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetSearchRequest>,
-  output: __S(2565, __c80, 5) as any as S.Schema<SearchOrganizationsPaginatedResponseContent>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetSearchRequest>,
+  output: __S(2661, __c83, 5) as any as S.Schema<SearchOrganizationsPaginatedResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4400,7 +4512,7 @@ export const getSegment: API.OperationMethod<
   GetSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetSegmentRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetSegmentRequest>,
   output: __S(771, __c24, 3) as any as S.Schema<GetSegmentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4418,8 +4530,8 @@ export const getSegments: API.OperationMethod<
   GetSegmentsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetSegmentsRequest>,
-  output: __S(2626, __c82, 2) as any as S.Schema<ListSegmentsResponseContent>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetSegmentsRequest>,
+  output: __S(2722, __c85, 2) as any as S.Schema<ListSegmentsResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4436,8 +4548,8 @@ export const getSupplementalSignals: API.OperationMethod<
   GetSupplementalSignalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetSupplementalSignalsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<GetSupplementalSignalsResponseContent>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetSupplementalSignalsRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<GetSupplementalSignalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4454,7 +4566,7 @@ export const getUserAttributeProfile: API.OperationMethod<
   GetUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetUserAttributeProfileRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetUserAttributeProfileRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<GetUserAttributeProfileResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4472,8 +4584,8 @@ export const getUserAttributeProfiles: API.OperationMethod<
   GetUserAttributeProfilesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<GetUserAttributeProfilesRequest>,
-  output: __S(2754, __c86, 2) as any as S.Schema<ListUserAttributeProfilesPaginatedResponseContent>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetUserAttributeProfilesRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<ListUserAttributeProfilesPaginatedResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4490,8 +4602,8 @@ export const getUserAttributeProfileTemplate: API.OperationMethod<
   GetUserAttributeProfileTemplateError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetUserAttributeProfileTemplateRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<GetUserAttributeProfileTemplateResponseContent>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetUserAttributeProfileTemplateRequest>,
+  output: __S(2945, __c92, 1) as any as S.Schema<GetUserAttributeProfileTemplateResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4508,8 +4620,8 @@ export const getUserAttributeProfileTemplates: API.OperationMethod<
   GetUserAttributeProfileTemplatesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetUserAttributeProfileTemplatesRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<ListUserAttributeProfileTemplateResponseContent>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetUserAttributeProfileTemplatesRequest>,
+  output: __S(2978, __c93, 2) as any as S.Schema<ListUserAttributeProfileTemplateResponseContent>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4526,8 +4638,8 @@ export const getUserConsentSigningKey: API.OperationMethod<
   GetUserConsentSigningKeyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetUserConsentSigningKeyRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<ConsentSigningKey>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetUserConsentSigningKeyRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<ConsentSigningKey>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4544,8 +4656,8 @@ export const getUserConsentSigningKeys: API.OperationMethod<
   GetUserConsentSigningKeysError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetUserConsentSigningKeysRequest>,
-  output: __S(2978, __c93, 2) as any as S.Schema<ListUserConsentSigningKeysResponseContent>,
+  input: __S(3072, __c96, 0) as any as S.Schema<GetUserConsentSigningKeysRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<ListUserConsentSigningKeysResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4562,7 +4674,7 @@ export const getVariation: API.OperationMethod<
   GetVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetVariationRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetVariationRequest>,
   output: __S(928, __c29, 0) as any as S.Schema<GetVariationResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4580,14 +4692,54 @@ export const getVariations: API.OperationMethod<
   GetVariationsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetVariationsRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<ListVariationsResponseContent>,
+  input: __S(3136, __c98, 0) as any as S.Schema<GetVariationsRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<ListVariationsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVariations",
+}));
+
+export type GetWorkloadIdentityIssuerError = BadRequest | Forbidden | NotFound | Auth0OpError;
+/** Get a workload identity issuer Retrieve a single workload identity issuer by its identifier. Returns <code>404</code> if no issuer with the given ID exists for the tenant. */
+export const getWorkloadIdentityIssuer: API.OperationMethod<
+  GetWorkloadIdentityIssuerRequest,
+  WorkloadIdentityIssuer,
+  GetWorkloadIdentityIssuerError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3168, __c99, 0) as any as S.Schema<GetWorkloadIdentityIssuerRequest>,
+  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWorkloadIdentityIssuer",
+}));
+
+export type GetWorkloadIdentityIssuersError = BadRequest | Forbidden | Auth0OpError;
+/** List workload identity issuers List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page. */
+export const getWorkloadIdentityIssuers: API.OperationMethod<
+  GetWorkloadIdentityIssuersRequest,
+  ListWorkloadIdentityIssuersPaginatedResponseContent,
+  GetWorkloadIdentityIssuersError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3200, __c100, 0) as any as S.Schema<GetWorkloadIdentityIssuersRequest>,
+  output: __S(
+    3202,
+    __c100,
+    2,
+  ) as any as S.Schema<ListWorkloadIdentityIssuersPaginatedResponseContent>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWorkloadIdentityIssuers",
 }));
 
 export type ListPortalsError = Forbidden | NotFound | Auth0OpError;
@@ -4598,8 +4750,8 @@ export const listPortals: API.OperationMethod<
   ListPortalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListPortalsRequest>,
-  output: __S(3075, __c96, 3) as any as S.Schema<ListPortalsResponseContent>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListPortalsRequest>,
+  output: __S(3235, __c101, 3) as any as S.Schema<ListPortalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4616,8 +4768,8 @@ export const revokeRefreshTokens: API.OperationMethod<
   RevokeRefreshTokensError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<RevokeRefreshTokensRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<RevokeRefreshTokensResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<RevokeRefreshTokensRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<RevokeRefreshTokensResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4634,8 +4786,8 @@ export const updateActionModule: API.OperationMethod<
   UpdateActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpdateActionModuleRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<UpdateActionModuleResponseContent>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdateActionModuleRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<UpdateActionModuleResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4652,8 +4804,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<AgentResponseContent>,
+  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4670,7 +4822,7 @@ export const updateClientProfile: API.OperationMethod<
   UpdateClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<UpdateClientProfileRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateClientProfileRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ClientProfile>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4694,7 +4846,7 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<UpdateExperimentRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateExperimentRequest>,
   output: __S(195, __c6, 3) as any as S.Schema<UpdateExperimentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
@@ -4712,7 +4864,7 @@ export const updateFeatureFlag: API.OperationMethod<
   UpdateFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<UpdateFeatureFlagResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
@@ -4730,8 +4882,8 @@ export const updateOrganizationClient: API.OperationMethod<
   UpdateOrganizationClientError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateOrganizationClientRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<UpdateOrganizationClientResponseContent>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateOrganizationClientRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<UpdateOrganizationClientResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4748,7 +4900,7 @@ export const updateOrganizationConnection: API.OperationMethod<
   UpdateOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateOrganizationConnectionRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UpdateOrganizationConnectionRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<UpdateOrganizationAllConnectionResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
@@ -4766,7 +4918,7 @@ export const updatePortal: API.OperationMethod<
   UpdatePortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdatePortalRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdatePortalRequest>,
   output: __S(617, __c19, 9) as any as S.Schema<Portal>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
@@ -4784,7 +4936,7 @@ export const updateRateLimitPolicy: API.OperationMethod<
   UpdateRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<UpdateRateLimitPolicyRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdateRateLimitPolicyRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<UpdateRateLimitPolicyResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4808,7 +4960,7 @@ export const updateSegment: API.OperationMethod<
   UpdateSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateSegmentRequest>,
+  input: __S(3744, __c117, 0) as any as S.Schema<UpdateSegmentRequest>,
   output: __S(771, __c24, 3) as any as S.Schema<UpdateSegmentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
@@ -4826,8 +4978,8 @@ export const updateSupplementalSignals: API.OperationMethod<
   UpdateSupplementalSignalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateSupplementalSignalsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<PatchSupplementalSignalsResponseContent>,
+  input: __S(3776, __c118, 0) as any as S.Schema<UpdateSupplementalSignalsRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<PatchSupplementalSignalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4844,7 +4996,7 @@ export const updateUserAttributeProfile: API.OperationMethod<
   UpdateUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateUserAttributeProfileRequest>,
+  input: __S(3808, __c119, 0) as any as S.Schema<UpdateUserAttributeProfileRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<UpdateUserAttributeProfileResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
@@ -4862,7 +5014,7 @@ export const updateVariation: API.OperationMethod<
   UpdateVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateVariationRequest>,
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdateVariationRequest>,
   output: __S(928, __c29, 0) as any as S.Schema<UpdateVariationResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
@@ -4870,6 +5022,29 @@ export const updateVariation: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateVariation",
+}));
+
+export type UpdateWorkloadIdentityIssuerError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | Auth0OpError;
+/** Update a workload identity issuer Update a workload identity issuer. Omitted top-level fields remain unchanged, and a supplied <code>mappings</code> replaces the stored array. <code>issuer</code> and <code>jwks_uri</code> cannot be cleared. */
+export const updateWorkloadIdentityIssuer: API.OperationMethod<
+  UpdateWorkloadIdentityIssuerRequest,
+  WorkloadIdentityIssuer,
+  UpdateWorkloadIdentityIssuerError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<UpdateWorkloadIdentityIssuerRequest>,
+  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateWorkloadIdentityIssuer",
 }));
 
 export type ValidateExperimentError = Forbidden | NotFound | Auth0OpError;
@@ -4880,8 +5055,8 @@ export const validateExperiment: API.OperationMethod<
   ValidateExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ValidateExperimentRequest>,
-  output: __S(3715, __c116, 3) as any as S.Schema<ValidateExperimentResponseContent>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ValidateExperimentRequest>,
+  output: __S(3907, __c122, 3) as any as S.Schema<ValidateExperimentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -5040,8 +5215,8 @@ function __c6(j: number): any {
           priority: S.optional(S.Number),
           is_control: S.optional(S.Boolean),
           is_fallback: S.optional(S.Boolean),
-          variation_snapshot: S.optional(S.NullOr(__S(3648, __c114, 0))),
-          segment_snapshot: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          variation_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
+          segment_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
         }),
       ).annotate({ identifier: "AllocationItem" });
     case 2:
@@ -5059,7 +5234,7 @@ function __c6(j: number): any {
           status: S.String,
           is_valid: S.Boolean,
           default_config: S.optional(S.String),
-          feature_flag_snapshot: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          feature_flag_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
           allocations: __S(194, __c6, 2),
           editable_fields: __S(160, __c5, 0),
           levels: S.optional(__S(192, __c6, 0)),
@@ -5545,7 +5720,7 @@ function __c28(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          overrides: __S(3648, __c114, 0),
+          overrides: __S(3680, __c115, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5565,7 +5740,7 @@ function __c29(j: number): any {
           feature_flag_id: S.String,
           name: S.String,
           description: S.optional(S.String),
-          overrides: __S(3648, __c114, 0),
+          overrides: __S(3680, __c115, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -5577,18 +5752,56 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/actions/modules/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteActionModuleRequest" });
+          display_name: S.optional(S.String),
+          issuer: S.String,
+          jwks_uri: S.String,
+          mappings: S.optional(__S(993, __c31, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/workload-identity-issuers", code: 200 })),
+      ).annotate({ identifier: "CreateWorkloadIdentityIssuerRequest" });
   }
 }
 function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteActionModuleResponse" });
+      return S.suspend(() =>
+        S.Struct({
+          source_claim: S.String,
+          target_claim: S.String,
+        }),
+      ).annotate({ identifier: "WorkloadIdentityIssuerRequestMapping" });
+    case 1:
+      return S.Array(__S(992, __c31, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.optional(S.String),
+          issuer: S.String,
+          jwks_uri: S.String,
+          mappings: __S(993, __c31, 1),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "WorkloadIdentityIssuer" });
   }
 }
 function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/actions/modules/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteActionModuleRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteActionModuleResponse" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5598,7 +5811,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteAgentRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5608,7 +5821,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteClientProfileRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5618,7 +5831,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteExperimentRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5630,7 +5843,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteFeatureFlagRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5640,7 +5853,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteKeysNetworkAclsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5651,7 +5864,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationClientsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5668,7 +5881,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationConnectionRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5678,7 +5891,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeletePortalRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5688,7 +5901,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteRateLimitPolicyRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5698,7 +5911,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteSegmentRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5708,7 +5921,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteUserAttributeProfileRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5721,7 +5934,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteUserConsentSigningKeyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5738,7 +5951,19 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteVariationRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issuer_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteWorkloadIdentityIssuerRequest" });
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5748,7 +5973,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetActionModuleRequest" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5769,7 +5994,7 @@ function __c46(j: number): any {
         ),
       ).annotate({ identifier: "ActionTriggerCompatibleTrigger" });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5778,12 +6003,12 @@ function __c46(j: number): any {
           status: S.optional(S.String),
           runtimes: S.optional(__S(160, __c5, 0)),
           default_runtime: S.optional(S.String),
-          compatible_triggers: S.optional(__S(1474, __c46, 2)),
+          compatible_triggers: S.optional(__S(1570, __c49, 2)),
           binding_policy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActionTrigger" });
     case 4:
-      return S.Array(__S(1475, __c46, 3));
+      return S.Array(__S(1571, __c49, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5791,15 +6016,15 @@ function __c46(j: number): any {
           action_name: S.optional(S.String),
           module_version_id: S.optional(S.String),
           module_version_number: S.optional(S.Number),
-          supported_triggers: S.optional(__S(1476, __c46, 4)),
+          supported_triggers: S.optional(__S(1572, __c49, 4)),
         }),
       ).annotate({ identifier: "ActionModuleAction" });
     case 6:
-      return S.Array(__S(1477, __c46, 5));
+      return S.Array(__S(1573, __c49, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(1478, __c46, 6)),
+          actions: S.optional(__S(1574, __c49, 6)),
           total: S.optional(S.Number),
           page: S.optional(S.Number),
           per_page: S.optional(S.Number),
@@ -5807,7 +6032,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetActionModuleActionsResponseContent" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5822,8 +6047,8 @@ function __c47(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           code: S.optional(S.String),
-          dependencies: S.optional(__S(2401, __c75, 1)),
-          secrets: S.optional(__S(2403, __c75, 3)),
+          dependencies: S.optional(__S(2433, __c76, 1)),
+          secrets: S.optional(__S(2435, __c76, 3)),
           actions_using_module_total: S.optional(S.Number),
           all_changes_published: S.optional(S.Boolean),
           latest_version_number: S.optional(S.Number),
@@ -5832,11 +6057,11 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "ActionModuleListItem" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          modules: S.optional(__S(1506, __c47, 2)),
+          modules: S.optional(__S(1602, __c50, 2)),
           total: S.optional(S.Number),
           page: S.optional(S.Number),
           per_page: S.optional(S.Number),
@@ -5844,7 +6069,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetActionModulesResponseContent" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5857,7 +6082,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetActionModuleVersionRequest" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5868,11 +6093,11 @@ function __c49(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}/versions", code: 200 })),
       ).annotate({ identifier: "GetActionModuleVersionsRequest" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(__S(1569, __c49, 1)),
+          versions: S.optional(__S(1665, __c52, 1)),
           total: S.optional(S.Number),
           page: S.optional(S.Number),
           per_page: S.optional(S.Number),
@@ -5880,7 +6105,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetActionModuleVersionsResponseContent" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5890,7 +6115,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetAgentRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5900,17 +6125,17 @@ function __c51(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/agents", code: 200 })),
       ).annotate({ identifier: "GetAgentsRequest" });
     case 1:
-      return S.Array(__S(3680, __c115, 0));
+      return S.Array(__S(3712, __c116, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(1633, __c51, 1),
+          agents: __S(1729, __c54, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAgentsResponseContent" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5921,12 +6146,12 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(1665, __c52, 1),
+          keys: __S(1761, __c55, 1),
         }),
       ).annotate({ identifier: "GetAllKeysNetworkAclsResponseContent" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5957,17 +6182,17 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "ClientGrantResponseContent" });
     case 2:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(1793, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          client_grants: __S(1698, __c53, 2),
+          client_grants: __S(1794, __c56, 2),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchClientGrantsResponseContent" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5977,7 +6202,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetClientProfileRequest" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5992,12 +6217,12 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           next: S.optional(S.String),
-          client_profiles: __S(1761, __c55, 1),
+          client_profiles: __S(1857, __c58, 1),
         }),
       ).annotate({ identifier: "ListClientProfilesPaginatedResponseContent" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6027,7 +6252,7 @@ function __c56(j: number): any {
           enforce_device_binding: S.optional(S.String),
           allow_refresh_token: S.optional(S.Boolean),
           enforce_online_refresh_tokens: S.optional(S.Boolean),
-          delegation: S.optional(S.NullOr(__S(1793, __c56, 1))),
+          delegation: S.optional(S.NullOr(__S(1889, __c59, 1))),
         }),
       ).annotate({ identifier: "ClientSessionTransferConfiguration" });
     case 3:
@@ -6054,8 +6279,8 @@ function __c56(j: number): any {
         S.StructWithRest(
           S.Struct({
             backchannel_logout_urls: S.optional(__S(160, __c5, 0)),
-            backchannel_logout_initiators: S.optional(__S(1795, __c56, 3)),
-            backchannel_logout_session_metadata: S.optional(S.NullOr(__S(1796, __c56, 4))),
+            backchannel_logout_initiators: S.optional(__S(1891, __c59, 3)),
+            backchannel_logout_session_metadata: S.optional(S.NullOr(__S(1892, __c59, 4))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -6066,7 +6291,7 @@ function __c56(j: number): any {
           S.Struct({
             lifetime_in_seconds: S.optional(S.Number),
             secret_encoded: S.optional(S.Boolean),
-            scopes: S.optional(__S(3648, __c114, 0)),
+            scopes: S.optional(__S(3680, __c115, 0)),
             alg: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -6096,8 +6321,8 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            android: S.optional(__S(1799, __c56, 7)),
-            ios: S.optional(__S(1800, __c56, 8)),
+            android: S.optional(__S(1895, __c59, 7)),
+            ios: S.optional(__S(1896, __c59, 8)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -6111,9 +6336,9 @@ function __c56(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          apple: S.optional(__S(1802, __c56, 10)),
-          facebook: S.optional(__S(1802, __c56, 10)),
-          google: S.optional(__S(1802, __c56, 10)),
+          apple: S.optional(__S(1898, __c59, 10)),
+          facebook: S.optional(__S(1898, __c59, 10)),
+          google: S.optional(__S(1898, __c59, 10)),
         }),
       ).annotate({ identifier: "NativeSocialLogin" });
     case 12:
@@ -6125,7 +6350,7 @@ function __c56(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          google: S.optional(__S(1804, __c56, 12)),
+          google: S.optional(__S(1900, __c59, 12)),
         }),
       ).annotate({ identifier: "FedCMLogin" });
     case 14:
@@ -6136,7 +6361,7 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "ClientRefreshTokenPolicy" });
     case 15:
-      return S.Array(__S(1806, __c56, 14));
+      return S.Array(__S(1902, __c59, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -6147,7 +6372,7 @@ function __c56(j: number): any {
           infinite_token_lifetime: S.optional(S.Boolean),
           idle_token_lifetime: S.optional(S.Number),
           infinite_idle_token_lifetime: S.optional(S.Boolean),
-          policies: S.optional(S.NullOr(__S(1807, __c56, 15))),
+          policies: S.optional(S.NullOr(__S(1903, __c59, 15))),
         }),
       ).annotate({ identifier: "ClientRefreshTokenConfiguration" });
     case 17:
@@ -6164,60 +6389,81 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "CredentialId" });
     case 19:
-      return S.Array(__S(1810, __c56, 18));
+      return S.Array(__S(1906, __c59, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          credentials: __S(1811, __c56, 19),
+          credentials: __S(1907, __c59, 19),
         }),
       ).annotate({ identifier: "ClientAuthenticationMethodPrivateKeyJWT" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          private_key_jwt: S.optional(__S(1812, __c56, 20)),
-          tls_client_auth: S.optional(__S(1812, __c56, 20)),
-          self_signed_tls_client_auth: S.optional(__S(1812, __c56, 20)),
+          claim: S.String,
+          pattern: S.String,
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederationRule" });
+    case 22:
+      return S.Array(__S(1909, __c59, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          issuer_id: S.optional(S.String),
+          rules: S.optional(__S(1910, __c59, 22)),
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederation" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          private_key_jwt: S.optional(__S(1908, __c59, 20)),
+          tls_client_auth: S.optional(__S(1908, __c59, 20)),
+          self_signed_tls_client_auth: S.optional(__S(1908, __c59, 20)),
+          workload_federation: S.optional(__S(1911, __c59, 23)),
         }),
       ).annotate({ identifier: "ClientAuthenticationMethod" });
-    case 22:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           required: S.optional(S.Boolean),
-          credentials: S.optional(__S(1811, __c56, 19)),
+          credentials: S.optional(__S(1907, __c59, 19)),
         }),
       ).annotate({ identifier: "ClientSignedRequestObjectWithCredentialId" });
-    case 23:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           connection: S.String,
           scopes: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "TokenVaultPrivilegedAccessGrant" });
-    case 24:
-      return S.Array(__S(1815, __c56, 23));
-    case 25:
+    case 27:
+      return S.Array(__S(1914, __c59, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          credentials: __S(1811, __c56, 19),
+          credentials: __S(1907, __c59, 19),
           ip_allowlist: S.optional(__S(160, __c5, 0)),
-          grants: S.optional(__S(1816, __c56, 24)),
+          grants: S.optional(__S(1915, __c59, 27)),
         }),
       ).annotate({ identifier: "ClientTokenVaultPrivilegedAccessWithCredentialId" });
-    case 26:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           allow_any_profile_of_type: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ClientTokenExchangeConfiguration" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           client_id: S.String,
         }),
       ).annotate({ identifier: "LinkedClientConfiguration" });
-    case 28:
-      return S.Array(__S(1819, __c56, 27));
-    case 29:
+    case 31:
+      return S.Array(__S(1918, __c59, 30));
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           initiate_login_uri_template: S.String,
@@ -6225,57 +6471,53 @@ function __c56(j: number): any {
           connection_profile_id: S.String,
           enable_client: S.Boolean,
           enable_organization: S.Boolean,
-          linked_clients: S.optional(__S(1820, __c56, 28)),
+          linked_clients: S.optional(__S(1919, __c59, 31)),
           okta_oin_client_id: S.String,
           admin_login_domain: S.String,
           oin_submission_id: S.optional(S.String),
           okta_oin_listing_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExpressConfiguration" });
-    case 30:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           sso_profiles: S.optional(__S(160, __c5, 0)),
           integration_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "B2bIntegrationConfiguration" });
-    case 31:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           default_value: S.String,
           allowed_values: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "ClientMyOrganizationThirdPartyClientAccessConfiguration" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           connection_profile_id: S.optional(S.String),
           user_attribute_profile_id: S.optional(S.String),
           allowed_strategies: __S(64, __c2, 0),
-          third_party_client_access: S.optional(__S(1823, __c56, 31)),
+          third_party_client_access: S.optional(__S(1922, __c60, 2)),
           connection_deletion_behavior: S.String,
           invitation_landing_client_id: S.optional(S.String),
           enforce_permission_ceiling: S.optional(S.Boolean),
           enforce_self_assignment_restriction: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClientMyOrganizationResponseConfiguration" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           allow_streamlined_linking: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAccountLinkingConfiguration" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           active: S.Boolean,
         }),
       ).annotate({ identifier: "IdentityAssertionAuthorizationGrant" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -6286,7 +6528,7 @@ function __c57(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ClientOidcSupport" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -6307,10 +6549,10 @@ function __c57(j: number): any {
             client_aliases: S.optional(__S(160, __c5, 0)),
             allowed_clients: S.optional(__S(160, __c5, 0)),
             allowed_logout_urls: S.optional(__S(160, __c5, 0)),
-            session_transfer: S.optional(S.NullOr(__S(1794, __c56, 2))),
-            oidc_logout: S.optional(__S(1797, __c56, 5)),
+            session_transfer: S.optional(S.NullOr(__S(1890, __c59, 2))),
+            oidc_logout: S.optional(__S(1893, __c59, 5)),
             grant_types: S.optional(__S(160, __c5, 0)),
-            jwt_configuration: S.optional(__S(1798, __c56, 6)),
+            jwt_configuration: S.optional(__S(1894, __c59, 6)),
             sso: S.optional(S.Boolean),
             sso_disabled: S.optional(S.Boolean),
             cross_origin_authentication: S.optional(S.Boolean),
@@ -6321,36 +6563,36 @@ function __c57(j: number): any {
             form_template: S.optional(S.String),
             token_endpoint_auth_method: S.optional(S.String),
             is_token_endpoint_ip_header_trusted: S.optional(S.Boolean),
-            client_metadata: S.optional(__S(3648, __c114, 0)),
-            mobile: S.optional(__S(1801, __c56, 9)),
+            client_metadata: S.optional(__S(3680, __c115, 0)),
+            mobile: S.optional(__S(1897, __c59, 9)),
             initiate_login_uri: S.optional(S.String),
-            native_social_login: S.optional(__S(1803, __c56, 11)),
-            fedcm_login: S.optional(__S(1805, __c56, 13)),
-            refresh_token: S.optional(S.NullOr(__S(1808, __c56, 16))),
-            default_organization: S.optional(S.NullOr(__S(1809, __c56, 17))),
+            native_social_login: S.optional(__S(1899, __c59, 11)),
+            fedcm_login: S.optional(__S(1901, __c59, 13)),
+            refresh_token: S.optional(S.NullOr(__S(1904, __c59, 16))),
+            default_organization: S.optional(S.NullOr(__S(1905, __c59, 17))),
             organization_usage: S.optional(S.String),
             organization_require_behavior: S.optional(S.String),
             organization_discovery_methods: S.optional(__S(64, __c2, 0)),
-            client_authentication_methods: S.optional(S.NullOr(__S(1813, __c56, 21))),
+            client_authentication_methods: S.optional(S.NullOr(__S(1912, __c59, 24))),
             require_pushed_authorization_requests: S.optional(S.Boolean),
             require_proof_of_possession: S.optional(S.Boolean),
             allow_personal_agent_browser_join: S.optional(S.Boolean),
-            signed_request_object: S.optional(__S(1814, __c56, 22)),
-            token_vault_privileged_access: S.optional(__S(1817, __c56, 25)),
+            signed_request_object: S.optional(__S(1913, __c59, 25)),
+            token_vault_privileged_access: S.optional(__S(1916, __c59, 28)),
             compliance_level: S.optional(S.NullOr(S.String)),
             skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.Boolean),
-            token_exchange: S.optional(__S(1818, __c56, 26)),
+            token_exchange: S.optional(__S(1917, __c59, 29)),
             par_request_expiry: S.optional(S.NullOr(S.Number)),
-            token_quota: S.optional(__S(1857, __c58, 1)),
-            express_configuration: S.optional(__S(1821, __c56, 29)),
-            b2b_integration_configuration: S.optional(__S(1822, __c56, 30)),
-            my_organization_configuration: S.optional(__S(1824, __c57, 0)),
-            google_account_linking: S.optional(__S(1825, __c57, 1)),
-            identity_assertion_authorization_grant: S.optional(__S(1826, __c57, 2)),
-            anonymous_sessions: S.optional(__S(1826, __c57, 2)),
+            token_quota: S.optional(__S(1953, __c61, 1)),
+            express_configuration: S.optional(__S(1920, __c60, 0)),
+            b2b_integration_configuration: S.optional(__S(1921, __c60, 1)),
+            my_organization_configuration: S.optional(__S(1923, __c60, 3)),
+            google_account_linking: S.optional(__S(1924, __c60, 4)),
+            identity_assertion_authorization_grant: S.optional(__S(1925, __c60, 5)),
+            anonymous_sessions: S.optional(__S(1925, __c60, 5)),
             enforce_anon_session_transfer_network_binding: S.optional(S.String),
             third_party_security_mode: S.optional(S.String),
-            oidc_support: S.optional(__S(1827, __c57, 3)),
+            oidc_support: S.optional(__S(1926, __c60, 6)),
             redirection_policy: S.optional(S.String),
             resource_server_identifier: S.optional(S.String),
             async_approval_notification_channels: S.optional(__S(64, __c2, 0)),
@@ -6364,18 +6606,18 @@ function __c57(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ClientSearchResponse" });
-    case 5:
-      return S.Array(__S(1828, __c57, 4));
-    case 6:
+    case 8:
+      return S.Array(__S(1927, __c60, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          clients: __S(1829, __c57, 5),
+          clients: __S(1928, __c60, 8),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchClientsResponseContent" });
   }
 }
-function __c58(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6388,12 +6630,12 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          client_credentials: __S(1856, __c58, 0),
+          client_credentials: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "TokenQuota" });
   }
 }
-function __c59(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6403,40 +6645,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetExperimentRequest" });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          authentication_flow: S.optional(S.String.pipe(T.Query())),
-          feature_flag_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/experimentation/experiments", code: 200 })),
-      ).annotate({ identifier: "GetExperimentsRequest" });
-    case 1:
-      return S.Array(__S(195, __c6, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          experiments: __S(1921, __c60, 1),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListExperimentsResponseContent" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/experimentation/feature-flags/{id}", code: 200 })),
-      ).annotate({ identifier: "GetFeatureFlagRequest" });
-  }
-}
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6462,7 +6671,40 @@ function __c62(j: number): any {
       ).annotate({ identifier: "AdvanceRampResponseContent" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          authentication_flow: S.optional(S.String.pipe(T.Query())),
+          feature_flag_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/experimentation/experiments", code: 200 })),
+      ).annotate({ identifier: "GetExperimentsRequest" });
+    case 1:
+      return S.Array(__S(195, __c6, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          experiments: __S(2049, __c64, 1),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListExperimentsResponseContent" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/experimentation/feature-flags/{id}", code: 200 })),
+      ).annotate({ identifier: "GetFeatureFlagRequest" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6478,13 +6720,13 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          feature_flags: __S(2017, __c63, 1),
+          feature_flags: __S(2113, __c66, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFeatureFlagsResponseContent" });
   }
 }
-function __c64(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6494,7 +6736,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetKeysNetworkAclsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6507,7 +6749,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetOrganizationClientRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6526,7 +6768,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ListOrganizationClientsResponseContent" });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6543,7 +6785,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetOrganizationConnectionRequest" });
   }
 }
-function __c68(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6561,7 +6803,7 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6593,17 +6835,17 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "RoleGroup" });
     case 2:
-      return S.Array(__S(2209, __c69, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(2210, __c69, 2),
+          groups: __S(2306, __c72, 2),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationRoleGroupsResponseContent" });
   }
 }
-function __c70(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6628,17 +6870,107 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "RoleMember" });
     case 2:
-      return S.Array(__S(2241, __c70, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(2242, __c70, 2),
+          members: __S(2338, __c73, 2),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationRoleMembersResponseContent" });
   }
 }
-function __c71(j: number): any {
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          code: S.String,
+          secrets: S.optional(__S(2465, __c77, 1)),
+          dependencies: S.optional(__S(2467, __c77, 3)),
+          api_version: S.optional(S.String),
+          publish: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/actions/modules", code: 200 })),
+      ).annotate({ identifier: "CreateActionModuleRequest" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          version_number: S.optional(S.Number),
+          code: S.optional(S.String),
+          dependencies: S.optional(__S(2433, __c76, 1)),
+          secrets: S.optional(__S(2435, __c76, 3)),
+          created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleVersionReference" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          code: S.optional(S.String),
+          dependencies: S.optional(__S(2433, __c76, 1)),
+          secrets: S.optional(__S(2435, __c76, 3)),
+          actions_using_module_total: S.optional(S.Number),
+          all_changes_published: S.optional(S.Boolean),
+          latest_version_number: S.optional(S.Number),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          latest_version: S.optional(__S(2400, __c75, 0)),
+        }),
+      ).annotate({ identifier: "CreateActionModuleResponseContent" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleDependency" });
+    case 1:
+      return S.Array(__S(2432, __c76, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleSecret" });
+    case 3:
+      return S.Array(__S(2434, __c76, 2));
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ActionModuleSecretRequest" });
+    case 1:
+      return S.Array(__S(2464, __c77, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ActionModuleDependencyRequest" });
+    case 3:
+      return S.Array(__S(2466, __c77, 2));
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6648,7 +6980,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetPortalRequest" });
   }
 }
-function __c72(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6665,103 +6997,13 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rate_limit_policies: S.optional(__S(2305, __c72, 1)),
+          rate_limit_policies: S.optional(__S(2529, __c79, 1)),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRateLimitPoliciesPaginatedResponseContent" });
   }
 }
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          code: S.String,
-          secrets: S.optional(__S(2433, __c76, 1)),
-          dependencies: S.optional(__S(2435, __c76, 3)),
-          api_version: S.optional(S.String),
-          publish: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/actions/modules", code: 200 })),
-      ).annotate({ identifier: "CreateActionModuleRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          version_number: S.optional(S.Number),
-          code: S.optional(S.String),
-          dependencies: S.optional(__S(2401, __c75, 1)),
-          secrets: S.optional(__S(2403, __c75, 3)),
-          created_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleVersionReference" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          code: S.optional(S.String),
-          dependencies: S.optional(__S(2401, __c75, 1)),
-          secrets: S.optional(__S(2403, __c75, 3)),
-          actions_using_module_total: S.optional(S.Number),
-          all_changes_published: S.optional(S.Boolean),
-          latest_version_number: S.optional(S.Number),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          latest_version: S.optional(__S(2368, __c74, 0)),
-        }),
-      ).annotate({ identifier: "CreateActionModuleResponseContent" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleDependency" });
-    case 1:
-      return S.Array(__S(2400, __c75, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleSecret" });
-    case 3:
-      return S.Array(__S(2402, __c75, 2));
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ActionModuleSecretRequest" });
-    case 1:
-      return S.Array(__S(2432, __c76, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "ActionModuleDependencyRequest" });
-    case 3:
-      return S.Array(__S(2434, __c76, 2));
-  }
-}
-function __c77(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6771,7 +7013,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetRateLimitPolicyRequest" });
   }
 }
-function __c78(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6809,7 +7051,7 @@ function __c78(j: number): any {
         ),
       ).annotate({ identifier: "RefreshTokenResourceServer" });
     case 3:
-      return S.Array(__S(2498, __c78, 2));
+      return S.Array(__S(2594, __c81, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -6819,24 +7061,24 @@ function __c78(j: number): any {
             created_at: S.optional(S.NullOr(S.Unknown)),
             idle_expires_at: S.optional(S.NullOr(S.Unknown)),
             expires_at: S.optional(S.NullOr(S.Unknown)),
-            device: S.optional(__S(2497, __c78, 1)),
+            device: S.optional(__S(2593, __c81, 1)),
             client_id: S.optional(S.String),
             session_id: S.optional(S.NullOr(S.String)),
             rotating: S.optional(S.Boolean),
-            resource_servers: S.optional(__S(2499, __c78, 3)),
-            refresh_token_metadata: S.optional(S.NullOr(__S(3648, __c114, 0))),
+            resource_servers: S.optional(__S(2595, __c81, 3)),
+            refresh_token_metadata: S.optional(S.NullOr(__S(3680, __c115, 0))),
             last_exchanged_at: S.optional(S.NullOr(S.Unknown)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RefreshTokenResponseContent" });
     case 5:
-      return S.Array(__S(2500, __c78, 4));
+      return S.Array(__S(2596, __c81, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            refresh_tokens: S.optional(__S(2501, __c78, 5)),
+            refresh_tokens: S.optional(__S(2597, __c81, 5)),
             next: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -6844,7 +7086,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetRefreshTokensPaginatedResponseContent" });
   }
 }
-function __c79(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6866,7 +7108,7 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerScope" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6875,17 +7117,17 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerAccessTokenCustomClaimsMappingRule" });
     case 4:
-      return S.Array(__S(2531, __c79, 3));
+      return S.Array(__S(2627, __c82, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          custom_claims: S.optional(__S(2532, __c79, 4)),
+          custom_claims: S.optional(__S(2628, __c82, 4)),
         }),
       ).annotate({ identifier: "ResourceServerAccessTokenClaimsMapping" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          claims_mapping: S.optional(__S(2533, __c79, 5)),
+          claims_mapping: S.optional(__S(2629, __c82, 5)),
         }),
       ).annotate({ identifier: "ResourceServerAccessToken" });
     case 7:
@@ -6901,7 +7143,7 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           format: S.String,
-          encryption_key: __S(2535, __c79, 7),
+          encryption_key: __S(2631, __c82, 7),
         }),
       ).annotate({ identifier: "ResourceServerTokenEncryption" });
     case 9:
@@ -6926,9 +7168,9 @@ function __c79(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(2539, __c79, 11)),
-          client: S.optional(__S(2539, __c79, 11)),
-          anonymous_user: S.optional(__S(2539, __c79, 11)),
+          user: S.optional(__S(2635, __c82, 11)),
+          client: S.optional(__S(2635, __c82, 11)),
+          anonymous_user: S.optional(__S(2635, __c82, 11)),
         }),
       ).annotate({ identifier: "ResourceServerSubjectTypeAuthorization" });
     case 13:
@@ -6944,7 +7186,7 @@ function __c79(j: number): any {
           name: S.optional(S.String),
           is_system: S.optional(S.Boolean),
           identifier: S.optional(S.String),
-          scopes: S.optional(__S(2530, __c79, 2)),
+          scopes: S.optional(__S(2626, __c82, 2)),
           signing_alg: S.optional(S.String),
           allow_offline_access: S.optional(S.Boolean),
           allow_online_access: S.optional(S.Boolean),
@@ -6955,14 +7197,14 @@ function __c79(j: number): any {
           enforce_policies: S.optional(S.Boolean),
           token_lifetime_for_anonymous_access_tokens: S.optional(S.Number),
           token_dialect: S.optional(S.String),
-          access_token: S.optional(S.NullOr(__S(2534, __c79, 6))),
-          token_encryption: S.optional(S.NullOr(__S(2536, __c79, 8))),
+          access_token: S.optional(S.NullOr(__S(2630, __c82, 6))),
+          token_encryption: S.optional(S.NullOr(__S(2632, __c82, 8))),
           consent_policy: S.optional(S.NullOr(S.String)),
           require_consent_non_repudiation: S.optional(S.Boolean),
-          authorization_details: S.optional(S.NullOr(__S(2537, __c79, 9))),
-          proof_of_possession: S.optional(S.NullOr(__S(2538, __c79, 10))),
-          subject_type_authorization: S.optional(__S(2540, __c79, 12)),
-          authorization_policy: S.optional(S.NullOr(__S(2541, __c79, 13))),
+          authorization_details: S.optional(S.NullOr(__S(2633, __c82, 9))),
+          proof_of_possession: S.optional(S.NullOr(__S(2634, __c82, 10))),
+          subject_type_authorization: S.optional(__S(2636, __c82, 12)),
+          authorization_policy: S.optional(S.NullOr(__S(2637, __c82, 13))),
           client_id: S.optional(S.String),
           agent_subject_claims: S.optional(S.String),
           use_for_personal_agent_protocol: S.optional(S.Boolean),
@@ -6970,17 +7212,17 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerSearchResponse" });
     case 15:
-      return S.Array(__S(2542, __c79, 14));
+      return S.Array(__S(2638, __c82, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          resource_servers: __S(2543, __c79, 15),
+          resource_servers: __S(2639, __c82, 15),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchResourceServersResponseContent" });
   }
 }
-function __c80(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7003,7 +7245,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           logo_url: S.optional(S.String),
-          colors: S.optional(__S(2561, __c80, 1)),
+          colors: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "OrganizationBranding" });
     case 3:
@@ -7013,8 +7255,8 @@ function __c80(j: number): any {
             id: S.optional(S.String),
             name: S.optional(S.String),
             display_name: S.optional(S.String),
-            branding: S.optional(__S(2562, __c80, 2)),
-            token_quota: S.optional(__S(1857, __c58, 1)),
+            branding: S.optional(__S(2658, __c83, 2)),
+            token_quota: S.optional(__S(1953, __c61, 1)),
             third_party_client_access: S.optional(S.String),
             is_app_entitlement_active: S.optional(S.Boolean),
           }),
@@ -7022,17 +7264,17 @@ function __c80(j: number): any {
         ),
       ).annotate({ identifier: "SearchOrganization" });
     case 4:
-      return S.Array(__S(2563, __c80, 3));
+      return S.Array(__S(2659, __c83, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(2564, __c80, 4),
+          organizations: __S(2660, __c83, 4),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchOrganizationsPaginatedResponseContent" });
   }
 }
-function __c81(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7042,7 +7284,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetSegmentRequest" });
   }
 }
-function __c82(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7058,13 +7300,13 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          segments: __S(2625, __c82, 1),
+          segments: __S(2721, __c85, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSegmentsResponseContent" });
   }
 }
-function __c83(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7072,7 +7314,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "GetSupplementalSignalsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7085,7 +7327,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetSupplementalSignalsResponseContent" });
   }
 }
-function __c85(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7093,58 +7335,6 @@ function __c85(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/user-attribute-profiles/{id}", code: 200 })),
       ).annotate({ identifier: "GetUserAttributeProfileRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/user-attribute-profiles", code: 200 })),
-      ).annotate({ identifier: "GetUserAttributeProfilesRequest" });
-    case 1:
-      return S.Array(__S(864, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next: S.optional(S.String),
-          user_attribute_profiles: S.optional(__S(2753, __c86, 1)),
-        }),
-      ).annotate({ identifier: "ListUserAttributeProfilesPaginatedResponseContent" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/user-attribute-profiles/templates/{id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetUserAttributeProfileTemplateRequest" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          user_id: S.optional(__S(834, __c26, 2)),
-          user_attributes: S.optional(__S(839, __c26, 7)),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileTemplate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          display_name: S.optional(S.String),
-          template: S.optional(__S(2816, __c88, 0)),
-        }),
-      ).annotate({ identifier: "GetUserAttributeProfileTemplateResponseContent" });
   }
 }
 function __c89(j: number): any {
@@ -7162,21 +7352,73 @@ function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/user-attribute-profiles", code: 200 })),
+      ).annotate({ identifier: "GetUserAttributeProfilesRequest" });
+    case 1:
+      return S.Array(__S(864, __c27, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.optional(S.String),
+          user_attribute_profiles: S.optional(__S(2881, __c90, 1)),
+        }),
+      ).annotate({ identifier: "ListUserAttributeProfilesPaginatedResponseContent" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/user-attribute-profiles/templates/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetUserAttributeProfileTemplateRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          user_id: S.optional(__S(834, __c26, 2)),
+          user_attributes: S.optional(__S(839, __c26, 7)),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileTemplate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          display_name: S.optional(S.String),
+          template: S.optional(__S(2944, __c92, 0)),
+        }),
+      ).annotate({ identifier: "GetUserAttributeProfileTemplateResponseContent" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/user-attribute-profiles/templates", code: 200 }),
         ),
       ).annotate({ identifier: "GetUserAttributeProfileTemplatesRequest" });
     case 1:
-      return S.Array(__S(2817, __c88, 1));
+      return S.Array(__S(2945, __c92, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          user_attribute_profile_templates: S.optional(__S(2881, __c90, 1)),
+          user_attribute_profile_templates: S.optional(__S(2977, __c93, 1)),
         }),
       ).annotate({ identifier: "ListUserAttributeProfileTemplateResponseContent" });
   }
 }
-function __c91(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7189,7 +7431,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetUserConsentSigningKeyRequest" });
   }
 }
-function __c92(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7202,7 +7444,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ConsentSigningKey" });
   }
 }
-function __c93(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7211,16 +7453,16 @@ function __c93(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users/{id}/consent-signing-keys", code: 200 })),
       ).annotate({ identifier: "GetUserConsentSigningKeysRequest" });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(2977, __c93, 1),
+          keys: __S(3073, __c96, 1),
         }),
       ).annotate({ identifier: "ListUserConsentSigningKeysResponseContent" });
   }
 }
-function __c94(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7237,7 +7479,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetVariationRequest" });
   }
 }
-function __c95(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7256,12 +7498,44 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          variations: __S(3041, __c95, 1),
+          variations: __S(3137, __c98, 1),
         }),
       ).annotate({ identifier: "ListVariationsResponseContent" });
   }
 }
-function __c96(j: number): any {
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issuer_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetWorkloadIdentityIssuerRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/workload-identity-issuers", code: 200 })),
+      ).annotate({ identifier: "GetWorkloadIdentityIssuersRequest" });
+    case 1:
+      return S.Array(__S(994, __c31, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.optional(S.String),
+          workload_identity_issuers: __S(3201, __c100, 1),
+        }),
+      ).annotate({ identifier: "ListWorkloadIdentityIssuersPaginatedResponseContent" });
+  }
+}
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7278,16 +7552,42 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "PortalSummary" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3233, __c101, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          portals: __S(3074, __c96, 2),
+          portals: __S(3234, __c101, 2),
         }),
       ).annotate({ identifier: "ListPortalsResponseContent" });
   }
 }
-function __c97(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/versions", code: 200 })),
+      ).annotate({ identifier: "CreateActionModuleVersionRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          module_id: S.optional(S.String),
+          version_number: S.optional(S.Number),
+          code: S.optional(S.String),
+          secrets: S.optional(__S(2435, __c76, 3)),
+          dependencies: S.optional(__S(2433, __c76, 1)),
+          created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateActionModuleVersionResponseContent" });
+  }
+}
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7300,32 +7600,32 @@ function __c97(j: number): any {
       ).annotate({ identifier: "RevokeRefreshTokensRequest" });
   }
 }
-function __c98(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           code: S.optional(S.String),
-          secrets: S.optional(__S(2433, __c76, 1)),
-          dependencies: S.optional(__S(2435, __c76, 3)),
+          secrets: S.optional(__S(2465, __c77, 1)),
+          dependencies: S.optional(__S(2467, __c77, 3)),
         }).pipe(T.Http({ method: "PATCH", uri: "/actions/modules/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateActionModuleRequest" });
   }
 }
-function __c99(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          metadata: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          metadata: S.optional(S.NullOr(__S(3680, __c115, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/agents/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAgentRequest" });
   }
 }
-function __c100(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7339,33 +7639,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateClientProfileRequest" });
   }
 }
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/versions", code: 200 })),
-      ).annotate({ identifier: "CreateActionModuleVersionRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          module_id: S.optional(S.String),
-          version_number: S.optional(S.Number),
-          code: S.optional(S.String),
-          secrets: S.optional(__S(2403, __c75, 3)),
-          dependencies: S.optional(__S(2401, __c75, 1)),
-          created_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateActionModuleVersionResponseContent" });
-  }
-}
-function __c103(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7382,7 +7656,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateExperimentRequest" });
   }
 }
-function __c104(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7396,7 +7670,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateFeatureFlagRequest" });
   }
 }
-function __c105(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7418,7 +7692,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationClientResponseContent" });
   }
 }
-function __c106(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7442,7 +7716,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationConnectionRequest" });
   }
 }
-function __c107(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7458,7 +7732,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdatePortalRequest" });
   }
 }
-function __c108(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7469,7 +7743,41 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateRateLimitPolicyRequest" });
   }
 }
-function __c109(j: number): any {
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          client_id: S.optional(S.String),
+          external_agent_id: S.optional(S.String),
+          metadata: S.optional(__S(3680, __c115, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRequest" });
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agent_id: S.String,
+          name: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          external_agent_id: S.optional(S.String),
+          metadata: __S(3680, __c115, 0),
+        }),
+      ).annotate({ identifier: "AgentResponseContent" });
+  }
+}
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7483,7 +7791,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateSegmentRequest" });
   }
 }
-function __c110(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7493,7 +7801,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateSupplementalSignalsRequest" });
   }
 }
-function __c111(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7506,7 +7814,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateUserAttributeProfileRequest" });
   }
 }
-function __c112(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7515,7 +7823,7 @@ function __c112(j: number): any {
           vid: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          overrides: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          overrides: S.optional(S.NullOr(__S(3680, __c115, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -7526,41 +7834,23 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateVariationRequest" });
   }
 }
-function __c113(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          client_id: S.optional(S.String),
-          external_agent_id: S.optional(S.String),
-          metadata: S.optional(__S(3648, __c114, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
-      ).annotate({ identifier: "CreateAgentRequest" });
+          issuer_id: S.String.pipe(T.Label()),
+          display_name: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.String),
+          jwks_uri: S.optional(S.String),
+          mappings: S.optional(S.NullOr(__S(993, __c31, 1))),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateWorkloadIdentityIssuerRequest" });
   }
 }
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agent_id: S.String,
-          name: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-          external_agent_id: S.optional(S.String),
-          metadata: __S(3648, __c114, 0),
-        }),
-      ).annotate({ identifier: "AgentResponseContent" });
-  }
-}
-function __c116(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7578,12 +7868,12 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentValidationError" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           is_valid: S.Boolean,
-          errors: __S(3714, __c116, 2),
+          errors: __S(3906, __c122, 2),
         }),
       ).annotate({ identifier: "ValidateExperimentResponseContent" });
   }
