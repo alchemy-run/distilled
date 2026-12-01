@@ -1,0 +1,75 @@
+{
+  "description": "DynamoDB: Errors operations return that the model does not list.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#GetItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#PutItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#UpdateItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#DeleteItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#BatchGetItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#BatchWriteItem/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#Query/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#Scan/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#TransactGetItems/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#TransactWriteItems/errors/-",
+      "value": {
+        "target": "com.amazonaws.dynamodb#DocumentApiAccessDenied"
+      }
+    }
+  ]
+}

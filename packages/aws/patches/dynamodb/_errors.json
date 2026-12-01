@@ -1,6 +1,28 @@
 {
-  "description": "DynamoDB: Categories (distilled.errors#categories) the error traits do not express.",
+  "description": "DynamoDB: Error shapes the model does not declare, for the errors operations.json list (a shape with aws.codegen#synthetic matches its base wire error by message); categories (distilled.errors#categories) the error traits do not express.",
   "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#DocumentApiAccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#documentation": "YDB Document API (Yandex Cloud's DynamoDB-compatible API): the caller's IAM token lacks the role on the database. It arrives as a TransactionConflictException whose message names the scheme error `status: AccessDenied`.",
+          "aws.codegen#synthetic": {
+            "from": "TransactionConflictException",
+            "message": {
+              "includes": "status: AccessDenied"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.dynamodb#DocumentApiAccessDenied/traits/distilled.errors#categories",
+      "value": ["AuthError"]
+    },
     {
       "op": "add",
       "path": "/shapes/com.amazonaws.dynamodb#ThrottlingException/traits/distilled.errors#categories",
