@@ -2876,7 +2876,7 @@ export type AccessApplicationsCreateRequestDestinationsAccessEndUserPropsItemAcc
 export type AccessApplicationsCreateRequestDestinationsAccessEndUserPropsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsCreateRequestDestinationsAccessEndUserPropsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -3006,7 +3006,7 @@ export interface AccessApplicationsCreateRequestDestinationsSelfHostedApplicatio
     | AccessApplicationsCreateRequestDestinationsSelfHostedApplicationItemPublicDestinationType
     | (string & {})
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | undefined;
 }
 export type AccessApplicationsCreateRequestDestinationsSelfHostedApplicationItemPrivateDestinationL4Protocol =
@@ -5096,7 +5096,7 @@ export type AccessApplicationsCreateResultEndUserApplicationDestinationsItemAcce
 export type AccessApplicationsCreateResultEndUserApplicationDestinationsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsCreateResultEndUserApplicationDestinationsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -5316,7 +5316,7 @@ export interface AccessApplicationsCreateResultSelfHostedApplicationDestinations
     | AccessApplicationsCreateResultSelfHostedApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultSelfHostedApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -7338,7 +7338,7 @@ export interface AccessApplicationsCreateResultBrowserSSHApplicationDestinations
     | AccessApplicationsCreateResultBrowserSSHApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultBrowserSSHApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -8401,7 +8401,7 @@ export interface AccessApplicationsCreateResultBrowserVNCApplicationDestinations
     | AccessApplicationsCreateResultBrowserVNCApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultBrowserVNCApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -13326,7 +13326,7 @@ export interface AccessApplicationsCreateResultBrowserRDPApplicationDestinations
     | AccessApplicationsCreateResultBrowserRDPApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultBrowserRDPApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -14347,7 +14347,7 @@ export interface AccessApplicationsCreateResultMcpServerApplicationDestinationsI
     | AccessApplicationsCreateResultMcpServerApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultMcpServerApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -15320,7 +15320,7 @@ export interface AccessApplicationsCreateResultMcpServerPortalApplicationDestina
     | AccessApplicationsCreateResultMcpServerPortalApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsCreateResultMcpServerPortalApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -29364,7 +29364,7 @@ export type AccessApplicationsGetResultEndUserApplicationDestinationsItemAccessE
 export type AccessApplicationsGetResultEndUserApplicationDestinationsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsGetResultEndUserApplicationDestinationsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -29581,7 +29581,7 @@ export interface AccessApplicationsGetResultSelfHostedApplicationDestinationsIte
     | AccessApplicationsGetResultSelfHostedApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultSelfHostedApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -31558,7 +31558,7 @@ export interface AccessApplicationsGetResultBrowserSSHApplicationDestinationsIte
     | AccessApplicationsGetResultBrowserSSHApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultBrowserSSHApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -32614,7 +32614,7 @@ export interface AccessApplicationsGetResultBrowserVNCApplicationDestinationsIte
     | AccessApplicationsGetResultBrowserVNCApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultBrowserVNCApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -37506,7 +37506,7 @@ export interface AccessApplicationsGetResultBrowserRDPApplicationDestinationsIte
     | AccessApplicationsGetResultBrowserRDPApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultBrowserRDPApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -38520,7 +38520,7 @@ export interface AccessApplicationsGetResultMcpServerApplicationDestinationsItem
     | AccessApplicationsGetResultMcpServerApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultMcpServerApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -39481,7 +39481,7 @@ export interface AccessApplicationsGetResultMcpServerPortalApplicationDestinatio
     | AccessApplicationsGetResultMcpServerPortalApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsGetResultMcpServerPortalApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -53135,6 +53135,7 @@ export interface ListAccessApplicationPolicyTestUsersRequest {
   policyTestId: string;
   /** Page number of results. */
   page?: number | undefined;
+  /** Number of results per page. */
   perPage?: number | undefined;
   /** Filter users by their policy evaluation status. */
   status?: AccessApplicationsPolicyTestsUsersListRequestStatus | (string & {}) | undefined;
@@ -53243,7 +53244,7 @@ export type AccessApplicationsListResultItemEndUserApplicationDestinationsItemAc
 export type AccessApplicationsListResultItemEndUserApplicationDestinationsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsListResultItemEndUserApplicationDestinationsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -53466,7 +53467,7 @@ export interface AccessApplicationsListResultItemSelfHostedApplicationDestinatio
     | AccessApplicationsListResultItemSelfHostedApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemSelfHostedApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -55472,7 +55473,7 @@ export interface AccessApplicationsListResultItemBrowserSSHApplicationDestinatio
     | AccessApplicationsListResultItemBrowserSSHApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemBrowserSSHApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -56535,7 +56536,7 @@ export interface AccessApplicationsListResultItemBrowserVNCApplicationDestinatio
     | AccessApplicationsListResultItemBrowserVNCApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemBrowserVNCApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -61456,7 +61457,7 @@ export interface AccessApplicationsListResultItemBrowserRDPApplicationDestinatio
     | AccessApplicationsListResultItemBrowserRDPApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemBrowserRDPApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -62477,7 +62478,7 @@ export interface AccessApplicationsListResultItemMcpServerApplicationDestination
     | AccessApplicationsListResultItemMcpServerApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemMcpServerApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -63452,7 +63453,7 @@ export interface AccessApplicationsListResultItemMcpServerPortalApplicationDesti
     | AccessApplicationsListResultItemMcpServerPortalApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsListResultItemMcpServerPortalApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -79052,7 +79053,7 @@ export type AccessApplicationsUpdateRequestDestinationsAccessEndUserPropsItemAcc
 export type AccessApplicationsUpdateRequestDestinationsAccessEndUserPropsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsUpdateRequestDestinationsAccessEndUserPropsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -79182,7 +79183,7 @@ export interface AccessApplicationsUpdateRequestDestinationsSelfHostedApplicatio
     | AccessApplicationsUpdateRequestDestinationsSelfHostedApplicationItemPublicDestinationType
     | (string & {})
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | undefined;
 }
 export type AccessApplicationsUpdateRequestDestinationsSelfHostedApplicationItemPrivateDestinationL4Protocol =
@@ -80673,7 +80674,7 @@ export type AccessApplicationsUpdateResultEndUserApplicationDestinationsItemAcce
 export type AccessApplicationsUpdateResultEndUserApplicationDestinationsItemAccessEndUserPublicDestinationType =
   "public";
 export interface AccessApplicationsUpdateResultEndUserApplicationDestinationsItemAccessEndUserPublicDestination {
-  /** The public hostname and optional path to secure. */
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
   uri: string;
   /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
   overrides?:
@@ -80893,7 +80894,7 @@ export interface AccessApplicationsUpdateResultSelfHostedApplicationDestinations
     | AccessApplicationsUpdateResultSelfHostedApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultSelfHostedApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -82884,7 +82885,7 @@ export interface AccessApplicationsUpdateResultBrowserSSHApplicationDestinations
     | AccessApplicationsUpdateResultBrowserSSHApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultBrowserSSHApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -83947,7 +83948,7 @@ export interface AccessApplicationsUpdateResultBrowserVNCApplicationDestinations
     | AccessApplicationsUpdateResultBrowserVNCApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultBrowserVNCApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -88862,7 +88863,7 @@ export interface AccessApplicationsUpdateResultBrowserRDPApplicationDestinations
     | AccessApplicationsUpdateResultBrowserRDPApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultBrowserRDPApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -89883,7 +89884,7 @@ export interface AccessApplicationsUpdateResultMcpServerApplicationDestinationsI
     | AccessApplicationsUpdateResultMcpServerApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultMcpServerApplicationDestinationsItemPrivateDestinationL4Protocol =
@@ -90856,7 +90857,7 @@ export interface AccessApplicationsUpdateResultMcpServerPortalApplicationDestina
     | AccessApplicationsUpdateResultMcpServerPortalApplicationDestinationsItemPublicDestinationType
     | null
     | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
   uri?: string | null | undefined;
 }
 export type AccessApplicationsUpdateResultMcpServerPortalApplicationDestinationsItemPrivateDestinationL4Protocol =
