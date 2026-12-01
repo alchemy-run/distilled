@@ -111,7 +111,10 @@ export class RailwayOperationInProgress extends S.TaggedError<RailwayOperationIn
 const RailwayOperationInProgressSpec: ErrorSpec<RailwayOperationInProgress> = errorSpec(
   RailwayOperationInProgress,
   "RailwayOperationInProgress",
-  [{ code: "INTERNAL_SERVER_ERROR", messageIncludes: "operation is already in progress" }],
+  [
+    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "operation is already in progress" },
+    { messageIncludes: "an operation is already in progress" },
+  ],
   { retryable: true },
 );
 
@@ -14579,9 +14582,10 @@ export const Railway = {
     ),
   customDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
     rootLeaf("mutation", "customDomainDelete", false, args, { id: "String!" }, [
       RailwayNotFoundSpec,
+      RailwayOperationInProgressSpec,
       ...globalErrors,
     ]),
   customDomainIssueCertificate: (args: {
