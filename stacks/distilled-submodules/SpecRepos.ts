@@ -167,6 +167,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },
   { package: "turbopuffer" },

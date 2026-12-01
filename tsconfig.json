@@ -576,6 +576,12 @@
       "path": "./packages/tencentcloud/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/tiktok-business/tsconfig.json"
+    },
+    {
+      "path": "./packages/tiktok-business/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/trigger-dev/tsconfig.json"
     },
     {
