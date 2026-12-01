@@ -1376,6 +1376,8 @@ export interface ScoreBreakdownEntry {
 /** Overall inherent score, dimensions, and nested factors, ordered parents before children and linked by `parentId`. `null` when Flexible Risk Scoring is off or the scenario has no score or matching config. Closed beta. */
 export type RiskScenarioScoreBreakdownList = Array<ScoreBreakdownEntry>;
 export interface RiskScenario {
+  /** The risk scenario's object ID, assigned by Vanta. */
+  id: string;
   /** The unique ID of the risk specified by the user. Used to reference and update existing risks. */
   riskId: string;
   /** This describes an actual or potential risk to your organization's people, processes, technology, data, and facilities. Document actual issues or likely scenarios based on your specific environment or a potential vulnerability. Naming note: in the UI, `description` is labelled "Title" and `detailedDescription` is labelled "Description". The field names are preserved for backwards compatibility with the public REST API and existing data. */
@@ -19130,6 +19132,7 @@ function __c216(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           riskId: S.String,
           description: S.String,
           detailedDescription: S.optional(S.NullOr(S.String)),
