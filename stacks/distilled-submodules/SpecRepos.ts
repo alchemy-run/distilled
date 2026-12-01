@@ -106,6 +106,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "meilisearch" },
   { package: "mercury" },
   { package: "meta-business" },
+  // Markdown twins of the developers.facebook.com/documentation/threads pages.
+  { package: "meta-threads" },
   { package: "metabase" },
   { package: "microsoft-graph" },
   { package: "mongodb-atlas" },
