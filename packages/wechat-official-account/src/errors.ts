@@ -9,17 +9,17 @@
  *     shared classes, so one `catchTag` handles them across the SDK
  *     (https://developers.weixin.qq.com/doc/oplatform/developers/errCode/README.html):
  *       -1     "system error", "the system is busy, try again later"
- *                                                    → ServiceUnavailable (retried)
+ *                                                    -> ServiceUnavailable (retried)
  *       40001  "invalid credential, access_token is invalid or not latest"
  *       40014  "invalid access_token"
  *       41001  "access_token missing"
- *       42001  "access_token expired"               → Unauthorized
+ *       42001  "access_token expired"               -> Unauthorized
  *       48001  "api unauthorized"
  *       48004  "api forbidden for irregularities"
  *       40164  "invalid ip, not in whitelist"
- *       61004  "access clientip is not registered"  → Forbidden
+ *       61004  "access clientip is not registered"  -> Forbidden
  *       45011  "api minute-quota reach limit, must slower, retry next minute"
- *                                                    → TooManyRequests (retried)
+ *                                                    -> TooManyRequests (retried)
  *   - every other code is a {@link WeChatError}, with the code and `errmsg`.
  *     Each API page lists its own codes.
  */
