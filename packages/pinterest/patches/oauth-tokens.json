@@ -1,0 +1,31 @@
+{
+  "description": "POST /oauth/token (oauth/token: code exchange and refresh) and POST /oauth/token/revoke (token/revoke) are the OAuth app's token exchange. The spec secures both with `basic` (HTTP Basic with the app's client id and secret) and every other route with a bearer token (`pinterest_oauth2`, `client_credentials`, `conversion_token`). The shared REST protocol sends the same headers on every call, so it would send the bearer token here and Pinterest would refuse it. Remove both operations; an app runs this exchange with its OAuth client, then passes the access token to the SDK. Same as Mollie's patches/oauth-tokens.json.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.pinterest#Pinterest/operations/272",
+      "value": { "target": "com.pinterest#TokenRevoke" }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.pinterest#Pinterest/operations/272"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.pinterest#TokenRevoke"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.pinterest#Pinterest/operations/271",
+      "value": { "target": "com.pinterest#OauthToken" }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.pinterest#Pinterest/operations/271"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.pinterest#OauthToken"
+    }
+  ]
+}

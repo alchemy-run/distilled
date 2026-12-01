@@ -153,6 +153,11 @@
 	url = https://github.com/distilled-mirror/spec-mirror-paypal.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/pinterest/specs/spec-mirror-pinterest"]
+	path = packages/pinterest/specs/spec-mirror-pinterest
+	url = https://github.com/distilled-mirror/spec-mirror-pinterest.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/plaid/specs/spec-mirror-plaid"]
 	path = packages/plaid/specs/spec-mirror-plaid
 	url = https://github.com/distilled-mirror/spec-mirror-plaid.git

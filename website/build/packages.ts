@@ -171,6 +171,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "twitch",
       "x",
       "meta-threads",
+      "pinterest",
       "resend",
       "whatsapp",
       "intercom",
@@ -220,6 +221,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
+  pinterest: "pins boards social media ads analytics catalogs",
   whatsapp: "meta messaging cloud api business templates chat",
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
