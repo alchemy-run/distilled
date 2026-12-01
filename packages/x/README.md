@@ -87,6 +87,22 @@ to refresh it, provide your own `X.Credentials` layer, whose effect runs on
 every request. OAuth 1.0a request signing is not supported: every operation
 also accepts one of the two bearer tokens.
 
+`@distilled.cloud/x/OAuth` calls the token routes X's description leaves
+out: `exchangeAuthorizationCode` trades the authorize redirect's `code` for
+a user access token, `refreshUserAccessToken` trades a refresh token for a
+new pair, and `revokeToken` invalidates either. Pass `client_secret` for a
+confidential client (HTTP Basic); leave it out for a public one.
+
+```ts
+import * as OAuth from "@distilled.cloud/x/OAuth";
+
+const token = yield* OAuth.refreshUserAccessToken({
+  client_id,
+  client_secret: Redacted.make(secret),
+  refresh_token: stored.refresh_token,
+}).pipe(Effect.catchTag("InvalidRefreshToken", () => askTheUserToReconnect));
+```
+
 ## Pagination
 
 Lists that answer `meta.next_token` are paginated: `.pages(input)` streams
