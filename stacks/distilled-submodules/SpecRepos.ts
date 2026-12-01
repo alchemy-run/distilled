@@ -179,6 +179,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "unkey" },
   { package: "vanta" },
   { package: "vercel" },
+  // Viber publishes no API description: the mirror transcribes the REST Bot
+  // API and Channels Post API reference pages.
+  { package: "viber" },
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
