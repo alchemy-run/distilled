@@ -10,9 +10,11 @@
  *               `reference/` page, with its `### Parameters` table and the
  *               page's `## Common parameters` that its "also uses these
  *               common parameters: ..." line names. A guide section that says
- *               "Use the `GET /access_token` endpoint" and has a
- *               `### Parameters` table adds the endpoints the reference
- *               leaves out (the token exchange and refresh).
+ *               "Use the `GET /access_token` endpoint", or that shows the
+ *               request line alone in a code block
+ *               (`POST https://graph.threads.com/oauth/access_token`), and
+ *               has a `### Parameters` table adds the endpoints the
+ *               reference leaves out (the token exchanges and the refresh).
  *   parameters  a row reads `` `name`<br><br>type `` | `**Required.**` or
  *               `**Optional.**`, a description, and `**Values:**` (an enum
  *               for a string, the items of a comma-separated list). A
@@ -396,6 +398,9 @@ interface Endpoint {
 
 const ENDPOINT_HEADING = /^`(GET|POST|DELETE) (\/[^`?\s]*)[^`]*`/;
 const USE_ENDPOINT = /\bUse the `(GET|POST|DELETE) (\/[^`?\s]*)[^`]*` endpoint\b/;
+/** A code block that holds only a request line: `POST https://graph.threads.com/oauth/access_token`. */
+const REQUEST_LINE =
+  /^(GET|POST|DELETE) https:\/\/graph\.threads\.(?:com|net)(?:\/v\d+\.\d+)?(\/[^?\s]*)\s*$/;
 
 const label = (name: string): string => name.replace(/-/g, "_");
 
@@ -515,7 +520,10 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
   // Endpoints only a guide describes.
   for (const section of sections) {
     if (section.page.startsWith("reference/")) continue;
-    const m = USE_ENDPOINT.exec(section.prose);
+    const m =
+      USE_ENDPOINT.exec(section.prose) ??
+      section.code.map((block) => REQUEST_LINE.exec(block.text.trim())).find((r) => r !== null) ??
+      null;
     if (m === null || !section.tables.some((t) => t.under === "Parameters")) continue;
     const route = m[2]!.replace(/\{([^}]+)\}/g, (_, name: string) => `{${label(name)}}`);
     if (endpoints.has(`${m[1]} ${route}`)) continue;

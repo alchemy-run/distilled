@@ -1,0 +1,30 @@
+{
+  "description": "`POST /oauth/access_token` (exchange the authorization code for a short-lived token) takes its parameters in the request body, where the converter puts every Threads parameter in the query string: \"Include the following parameters in your `POST` request body\" (https://developers.facebook.com/documentation/threads/get-started/get-access-tokens-and-permissions). Meta's sample app sends them as an `application/x-www-form-urlencoded` body (`axios.post(uri, new URLSearchParams({ client_id, client_secret, grant_type, redirect_uri, code }).toString(), { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })` in the `/callback` route of https://github.com/fbsamples/threads_api/blob/main/src/index.js). Each member leaves the query, and the operation sends a form-urlencoded body, so the app secret and the code stay out of the URL.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/client_id/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/client_secret/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/code/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/grant_type/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/redirect_uri/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessToken/traits/smithy.api#http/contentType",
+      "value": "form-urlencoded"
+    }
+  ]
+}

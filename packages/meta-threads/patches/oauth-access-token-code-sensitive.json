@@ -1,0 +1,10 @@
+{
+  "description": "`POST /oauth/access_token` takes `code`, the authorization code Threads passed to the app's `redirect_uri` (https://developers.facebook.com/documentation/threads/get-started/get-access-tokens-and-permissions). With the app's credentials it buys the user's access token, so it is a credential like the `client_secret` beside it: sensitive, a `Redacted` value is accepted and never logged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.threads#CreateOauthAccessTokenRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
