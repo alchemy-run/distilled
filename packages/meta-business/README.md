@@ -125,3 +125,31 @@ Params that the specs type as `file` (`source` on `createAdAccountAdvideos`,
 for example) make the call a multipart form; pass a `File` or `Blob`. Meta's
 SDKs send video uploads to `graph-video.facebook.com`; this SDK sends them to
 the configured base URL. For large videos, pass `file_url` instead.
+
+### Resumable uploads
+
+A Page reel and an Instagram video send their bytes to
+`rupload.facebook.com`, between a start call and a publish call on the
+Graph API. `@distilled.cloud/meta-business/Upload` makes that middle call
+with the `Credentials` layer's token (as `Authorization: OAuth …`) and
+version: `uploadPageVideo` for a reel's `video_id`, `uploadInstagramVideo`
+for a container created with `upload_type: "resumable"`. Pass the bytes as
+`data`, or a public `file_url`. To resume, pass the rest of the file as
+`data` and the `bytes_transferred` the status reports as `offset`.
+
+```ts
+import * as Upload from "@distilled.cloud/meta-business/Upload";
+
+const { video_id } = yield* MetaBusiness.createPageVideoReels({ page_id, upload_phase: "start" });
+yield* Upload.uploadPageVideo({ video_id: video_id!, data: file }); // a Blob is streamed
+const { status } = yield* MetaBusiness.getAdVideo({ ad_video_id: video_id!, fields: ["status"] });
+yield* MetaBusiness.createPageVideoReels({
+  page_id,
+  upload_phase: "finish",
+  video_id,
+  video_state: "PUBLISHED",
+});
+```
+
+A refused upload fails with `MetaUploadError`, with rupload's `type` and
+`retriable`.

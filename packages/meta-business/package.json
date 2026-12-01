@@ -58,6 +58,12 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Upload": {
+      "types": "./lib/upload.d.ts",
+      "bun": "./src/upload.ts",
+      "worker": "./src/upload.ts",
+      "default": "./lib/upload.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
