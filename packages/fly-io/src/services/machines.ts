@@ -186,6 +186,7 @@ export interface FlyioAccess {
   machine?: string | undefined;
   machine_feature?: string | undefined;
   mutation?: string | undefined;
+  network_name?: string | undefined;
   orgid?: number | undefined;
   sourceApp?: string | undefined;
   sourceMachine?: string | undefined;
@@ -2181,7 +2182,7 @@ export interface ListMachinesRequest {
   include_leases?: boolean | undefined;
   /** Region filter */
   region?: string | undefined;
-  /** comma separated list of states to filter (created, started, stopped, suspended) */
+  /** Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted. */
   state?: string | undefined;
   /** Only return summary info about machines (omit config, checks, events, host_status, nonce, etc.) */
   summary?: boolean | undefined;
@@ -2201,7 +2202,7 @@ export interface ListMachinesOrgRequest {
   include_deleted?: boolean | undefined;
   /** Region filter */
   region?: string | undefined;
-  /** Comma separated list of states to filter (created, started, stopped, suspended) */
+  /** Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted. */
   state?: string | undefined;
   /** Omit config from responses */
   summary?: boolean | undefined;
@@ -7612,6 +7613,7 @@ function __c109(j: number): any {
           machine: S.optional(S.String),
           machine_feature: S.optional(S.String),
           mutation: S.optional(S.String),
+          network_name: S.optional(S.String),
           orgid: S.optional(S.Number),
           sourceApp: S.optional(S.String),
           sourceMachine: S.optional(S.String),
