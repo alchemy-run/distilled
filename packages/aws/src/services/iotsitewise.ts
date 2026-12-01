@@ -15233,12 +15233,8 @@ function __c220(j: number): any {
           aggregateTypes: __S(1280, __c80, 0).pipe(T.HttpQuery("aggregateTypes")),
           resolution: S.String.pipe(T.HttpQuery("resolution")),
           qualities: S.optional(__S(1280, __c80, 0)).pipe(T.HttpQuery("qualities")),
-          startDate: T.DateFromString.pipe(T.TimestampFormat("date-time")).pipe(
-            T.HttpQuery("startDate"),
-          ),
-          endDate: T.DateFromString.pipe(T.TimestampFormat("date-time")).pipe(
-            T.HttpQuery("endDate"),
-          ),
+          startDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")).pipe(T.HttpQuery("startDate")),
+          endDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")).pipe(T.HttpQuery("endDate")),
           timeOrdering: S.optional(S.String).pipe(T.HttpQuery("timeOrdering")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -15285,10 +15281,10 @@ function __c222(j: number): any {
           assetId: S.optional(S.String).pipe(T.HttpQuery("assetId")),
           propertyId: S.optional(S.String).pipe(T.HttpQuery("propertyId")),
           propertyAlias: S.optional(S.String).pipe(T.HttpQuery("propertyAlias")),
-          startDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
+          startDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))).pipe(
             T.HttpQuery("startDate"),
           ),
-          endDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
+          endDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))).pipe(
             T.HttpQuery("endDate"),
           ),
           qualities: S.optional(__S(1280, __c80, 0)).pipe(T.HttpQuery("qualities")),
