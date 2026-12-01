@@ -1,0 +1,32 @@
+{
+  "description": "Send uploaded media as a base64 string. The three upload bodies (`POST /2/media/upload`, `POST /2/media/upload/{id}/append`, `POST /2/chat/media/upload/{id}/append`) document `media` as `anyOf: [binary, byte]`, one schema for both of their media types: \"base64-encoded in JSON bodies, raw bytes in multipart bodies\" (the spec's own member description). The SDK sends JSON, so the member is the base64 string; the converted union of a Blob and a string generated as an untyped `string | string` with an `Unknown` schema.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#MediaUploadRequest/members/media/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.x#MediaUploadRequestMedia"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#AppendMediaUploadRequest/members/media/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.x#AppendMediaUploadRequestMedia"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#ChatMediaUploadAppendRequest/members/media/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.x#ChatMediaUploadAppendRequestMedia"
+    }
+  ]
+}

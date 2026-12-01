@@ -100,12 +100,12 @@ export interface Bucket {
 export interface DefaultBucket {
   /** Required. Immutable. Location of the default bucket. */
   location?: string | undefined;
+  /** Output only. Underlying bucket resource. */
+  bucket?: Bucket | undefined;
   /** Identifier. Resource name of the default bucket. */
   name?: string | undefined;
   /** Immutable. Storage class of the default bucket. Supported values are available at https://cloud.google.com/storage/docs/storage-classes#classes. */
   storageClass?: string | undefined;
-  /** Output only. Underlying bucket resource. */
-  bucket?: Bucket | undefined;
 }
 export interface CreateProjectsDefaultBucketRequest extends DefaultBucket {
   /** Required. The parent resource where the default bucket will be created, `projects/{project_id_or_number}`. */
@@ -373,9 +373,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: S.optional(S.String),
+          bucket: S.optional(__S(8, __c2, 0)),
           name: S.optional(S.String),
           storageClass: S.optional(S.String),
-          bucket: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "DefaultBucket" });
   }

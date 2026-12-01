@@ -86,10 +86,10 @@ export class NotFound
 export interface GoogleCloudPolicytroubleshooterV1betaAccessTuple {
   /** Required. The member, or principal, whose access you want to check, in the form of the email address that represents that member. For example, `alice@example.com` or `my-service-account@my-project.iam.gserviceaccount.com`. The member must be a Google Account or a service account. Other types of members are not supported. */
   principal?: string | undefined;
-  /** Required. The IAM permission to check for the specified member and resource. For a complete list of IAM permissions, see https://cloud.google.com/iam/help/permissions/reference. For a complete list of predefined IAM roles and the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
-  permission?: string | undefined;
   /** Required. The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
   fullResourceName?: string | undefined;
+  /** Required. The IAM permission to check for the specified member and resource. For a complete list of IAM permissions, see https://cloud.google.com/iam/help/permissions/reference. For a complete list of predefined IAM roles and the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
+  permission?: string | undefined;
 }
 /** Request for TroubleshootIamPolicy. */
 export interface GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyRequest {
@@ -97,45 +97,7 @@ export interface GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyReque
   accessTuple?: GoogleCloudPolicytroubleshooterV1betaAccessTuple | undefined;
 }
 export interface TroubleshootIamRequest extends GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyRequest {}
-export type GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponseAccessEnum =
-  | "ACCESS_STATE_UNSPECIFIED"
-  | "GRANTED"
-  | "NOT_GRANTED"
-  | "UNKNOWN_CONDITIONAL"
-  | "UNKNOWN_INFO_DENIED";
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipRelevanceEnum =
-  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
-  | "NORMAL"
-  | "HIGH";
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMembershipEnum =
-  | "MEMBERSHIP_UNSPECIFIED"
-  | "MEMBERSHIP_INCLUDED"
-  | "MEMBERSHIP_NOT_INCLUDED"
-  | "MEMBERSHIP_UNKNOWN_INFO_DENIED"
-  | "MEMBERSHIP_UNKNOWN_UNSUPPORTED";
-/** Details about whether the binding includes the member. */
-export interface GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembership {
-  /** The relevance of the member's status to the overall determination for the binding. */
-  relevance?:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipRelevanceEnum
-    | undefined;
-  /** Indicates whether the binding includes the member. */
-  membership?:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMembershipEnum
-    | undefined;
-}
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMap = {
-  [key: string]:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembership
-    | undefined;
-};
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAccessEnum =
-  | "ACCESS_STATE_UNSPECIFIED"
-  | "GRANTED"
-  | "NOT_GRANTED"
-  | "UNKNOWN_CONDITIONAL"
-  | "UNKNOWN_INFO_DENIED";
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionRelevanceEnum =
+export type GoogleCloudPolicytroubleshooterV1betaExplainedPolicyRelevanceEnum =
   | "HEURISTIC_RELEVANCE_UNSPECIFIED"
   | "NORMAL"
   | "HIGH";
@@ -143,57 +105,83 @@ export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationRelevanceEnum
   | "HEURISTIC_RELEVANCE_UNSPECIFIED"
   | "NORMAL"
   | "HIGH";
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface GoogleTypeExpr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-}
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionEnum =
-  | "ROLE_PERMISSION_UNSPECIFIED"
-  | "ROLE_PERMISSION_INCLUDED"
-  | "ROLE_PERMISSION_NOT_INCLUDED"
-  | "ROLE_PERMISSION_UNKNOWN_INFO_DENIED";
-/** Details about how a binding in a policy affects a member's ability to use a permission. */
-export interface GoogleCloudPolicytroubleshooterV1betaBindingExplanation {
-  /** Indicates whether each member in the binding includes the member specified in the request, either directly or indirectly. Each key identifies a member in the binding, and each value indicates whether the member in the binding includes the member in the request. For example, suppose that a binding includes the following members: * `user:alice@example.com` * `group:product-eng@example.com` You want to troubleshoot access for `user:bob@example.com`. This user is a member of the group `group:product-eng@example.com`. For the first member in the binding, the key is `user:alice@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_NOT_INCLUDED`. For the second member in the binding, the key is `group:product-eng@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_INCLUDED`. */
-  memberships?:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMap
-    | undefined;
-  /** Indicates whether _this binding_ provides the specified permission to the specified member for the specified resource. This field does _not_ indicate whether the member actually has the permission for the resource. There might be another binding that overrides this binding. To determine whether the member actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
-  access?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationAccessEnum | undefined;
-  /** The role that this binding grants. For example, `roles/compute.serviceAgent`. For a complete list of predefined IAM roles, as well as the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
-  role?: string | undefined;
-  /** The relevance of the permission's existence, or nonexistence, in the role to the overall determination for the entire policy. */
-  rolePermissionRelevance?:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionRelevanceEnum
-    | undefined;
-  /** The relevance of this binding to the overall determination for the entire policy. */
-  relevance?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationRelevanceEnum | undefined;
-  /** A condition expression that prevents access unless the expression evaluates to `true`. To learn about IAM Conditions, see https://cloud.google.com/iam/help/conditions/overview. */
-  condition?: GoogleTypeExpr | undefined;
-  /** Indicates whether the role granted by this binding contains the specified permission. */
-  rolePermission?:
-    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionEnum
-    | undefined;
-}
-export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationList =
-  Array<GoogleCloudPolicytroubleshooterV1betaBindingExplanation>;
-export type GoogleCloudPolicytroubleshooterV1betaExplainedPolicyRelevanceEnum =
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionRelevanceEnum =
   | "HEURISTIC_RELEVANCE_UNSPECIFIED"
   | "NORMAL"
   | "HIGH";
-export type GoogleCloudPolicytroubleshooterV1betaExplainedPolicyAccessEnum =
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAccessEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "GRANTED"
   | "NOT_GRANTED"
   | "UNKNOWN_CONDITIONAL"
   | "UNKNOWN_INFO_DENIED";
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMembershipEnum =
+  | "MEMBERSHIP_UNSPECIFIED"
+  | "MEMBERSHIP_INCLUDED"
+  | "MEMBERSHIP_NOT_INCLUDED"
+  | "MEMBERSHIP_UNKNOWN_INFO_DENIED"
+  | "MEMBERSHIP_UNKNOWN_UNSUPPORTED";
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipRelevanceEnum =
+  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
+  | "NORMAL"
+  | "HIGH";
+/** Details about whether the binding includes the member. */
+export interface GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembership {
+  /** Indicates whether the binding includes the member. */
+  membership?:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMembershipEnum
+    | undefined;
+  /** The relevance of the member's status to the overall determination for the binding. */
+  relevance?:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipRelevanceEnum
+    | undefined;
+}
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMap = {
+  [key: string]:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembership
+    | undefined;
+};
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionEnum =
+  | "ROLE_PERMISSION_UNSPECIFIED"
+  | "ROLE_PERMISSION_INCLUDED"
+  | "ROLE_PERMISSION_NOT_INCLUDED"
+  | "ROLE_PERMISSION_UNKNOWN_INFO_DENIED";
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface GoogleTypeExpr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+/** Details about how a binding in a policy affects a member's ability to use a permission. */
+export interface GoogleCloudPolicytroubleshooterV1betaBindingExplanation {
+  /** The relevance of this binding to the overall determination for the entire policy. */
+  relevance?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationRelevanceEnum | undefined;
+  /** The relevance of the permission's existence, or nonexistence, in the role to the overall determination for the entire policy. */
+  rolePermissionRelevance?:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionRelevanceEnum
+    | undefined;
+  /** Indicates whether _this binding_ provides the specified permission to the specified member for the specified resource. This field does _not_ indicate whether the member actually has the permission for the resource. There might be another binding that overrides this binding. To determine whether the member actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
+  access?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationAccessEnum | undefined;
+  /** Indicates whether each member in the binding includes the member specified in the request, either directly or indirectly. Each key identifies a member in the binding, and each value indicates whether the member in the binding includes the member in the request. For example, suppose that a binding includes the following members: * `user:alice@example.com` * `group:product-eng@example.com` You want to troubleshoot access for `user:bob@example.com`. This user is a member of the group `group:product-eng@example.com`. For the first member in the binding, the key is `user:alice@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_NOT_INCLUDED`. For the second member in the binding, the key is `group:product-eng@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_INCLUDED`. */
+  memberships?:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembershipMap
+    | undefined;
+  /** Indicates whether the role granted by this binding contains the specified permission. */
+  rolePermission?:
+    | GoogleCloudPolicytroubleshooterV1betaBindingExplanationRolePermissionEnum
+    | undefined;
+  /** A condition expression that prevents access unless the expression evaluates to `true`. To learn about IAM Conditions, see https://cloud.google.com/iam/help/conditions/overview. */
+  condition?: GoogleTypeExpr | undefined;
+  /** The role that this binding grants. For example, `roles/compute.serviceAgent`. For a complete list of predefined IAM roles, as well as the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
+  role?: string | undefined;
+}
+export type GoogleCloudPolicytroubleshooterV1betaBindingExplanationList =
+  Array<GoogleCloudPolicytroubleshooterV1betaBindingExplanation>;
 export type StringList = Array<string>;
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
@@ -228,36 +216,48 @@ export interface GoogleIamV1Binding {
 export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: GoogleIamV1BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
+export type GoogleCloudPolicytroubleshooterV1betaExplainedPolicyAccessEnum =
+  | "ACCESS_STATE_UNSPECIFIED"
+  | "GRANTED"
+  | "NOT_GRANTED"
+  | "UNKNOWN_CONDITIONAL"
+  | "UNKNOWN_INFO_DENIED";
 /** Details about how a specific IAM Policy contributed to the access check. */
 export interface GoogleCloudPolicytroubleshooterV1betaExplainedPolicy {
-  /** Details about how each binding in the policy affects the member's ability, or inability, to use the permission for the resource. If the sender of the request does not have access to the policy, this field is omitted. */
-  bindingExplanations?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationList | undefined;
   /** The relevance of this policy to the overall determination in the TroubleshootIamPolicyResponse. If the sender of the request does not have access to the policy, this field is omitted. */
   relevance?: GoogleCloudPolicytroubleshooterV1betaExplainedPolicyRelevanceEnum | undefined;
-  /** Indicates whether _this policy_ provides the specified permission to the specified member for the specified resource. This field does _not_ indicate whether the member actually has the permission for the resource. There might be another policy that overrides this policy. To determine whether the member actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
-  access?: GoogleCloudPolicytroubleshooterV1betaExplainedPolicyAccessEnum | undefined;
-  /** The IAM policy attached to the resource. If the sender of the request does not have access to the policy, this field is empty. */
-  policy?: GoogleIamV1Policy | undefined;
   /** The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. If the sender of the request does not have access to the policy, this field is omitted. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
   fullResourceName?: string | undefined;
+  /** Details about how each binding in the policy affects the member's ability, or inability, to use the permission for the resource. If the sender of the request does not have access to the policy, this field is omitted. */
+  bindingExplanations?: GoogleCloudPolicytroubleshooterV1betaBindingExplanationList | undefined;
+  /** The IAM policy attached to the resource. If the sender of the request does not have access to the policy, this field is empty. */
+  policy?: GoogleIamV1Policy | undefined;
+  /** Indicates whether _this policy_ provides the specified permission to the specified member for the specified resource. This field does _not_ indicate whether the member actually has the permission for the resource. There might be another policy that overrides this policy. To determine whether the member actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
+  access?: GoogleCloudPolicytroubleshooterV1betaExplainedPolicyAccessEnum | undefined;
 }
 export type GoogleCloudPolicytroubleshooterV1betaExplainedPolicyList =
   Array<GoogleCloudPolicytroubleshooterV1betaExplainedPolicy>;
+export type GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponseAccessEnum =
+  | "ACCESS_STATE_UNSPECIFIED"
+  | "GRANTED"
+  | "NOT_GRANTED"
+  | "UNKNOWN_CONDITIONAL"
+  | "UNKNOWN_INFO_DENIED";
 /** Response for TroubleshootIamPolicy. */
 export interface GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponse {
-  /** Indicates whether the member has the specified permission for the specified resource, based on evaluating all of the applicable policies. */
-  access?: GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponseAccessEnum | undefined;
   /** List of IAM policies that were evaluated to check the member's permissions, with annotations to indicate how each policy contributed to the final result. The list of policies can include the policy for the resource itself. It can also include policies that are inherited from higher levels of the resource hierarchy, including the organization, the folder, and the project. To learn more about the resource hierarchy, see https://cloud.google.com/iam/help/resource-hierarchy. */
   explainedPolicies?: GoogleCloudPolicytroubleshooterV1betaExplainedPolicyList | undefined;
+  /** Indicates whether the member has the specified permission for the specified resource, based on evaluating all of the applicable policies. */
+  access?: GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponseAccessEnum | undefined;
 }
 export type TroubleshootIamError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Checks whether a member has a specific permission for a specific resource, and explains why the member does or does not have that permission. */
@@ -288,8 +288,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           principal: S.optional(S.String),
-          permission: S.optional(S.String),
           fullResourceName: S.optional(S.String),
+          permission: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterV1betaAccessTuple" });
     case 1:
@@ -313,8 +313,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          relevance: S.optional(S.String),
           membership: S.optional(S.String),
+          relevance: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudPolicytroubleshooterV1betaBindingExplanationAnnotatedMembership",
@@ -324,8 +324,8 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           expression: S.optional(S.String),
+          title: S.optional(S.String),
           location: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -333,13 +333,13 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          memberships: S.optional(__S(4, __c0, 4)),
-          access: S.optional(S.String),
-          role: S.optional(S.String),
-          rolePermissionRelevance: S.optional(S.String),
           relevance: S.optional(S.String),
-          condition: S.optional(__S(5, __c0, 5)),
+          rolePermissionRelevance: S.optional(S.String),
+          access: S.optional(S.String),
+          memberships: S.optional(__S(4, __c0, 4)),
           rolePermission: S.optional(S.String),
+          condition: S.optional(__S(5, __c0, 5)),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterV1betaBindingExplanation" });
     case 7:
@@ -377,20 +377,20 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          auditConfigs: S.optional(__S(12, __c0, 12)),
           etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(12, __c0, 12)),
           bindings: S.optional(__S(14, __c0, 14)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          bindingExplanations: S.optional(__S(7, __c0, 7)),
           relevance: S.optional(S.String),
-          access: S.optional(S.String),
-          policy: S.optional(__S(15, __c0, 15)),
           fullResourceName: S.optional(S.String),
+          bindingExplanations: S.optional(__S(7, __c0, 7)),
+          policy: S.optional(__S(15, __c0, 15)),
+          access: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicytroubleshooterV1betaExplainedPolicy" });
     case 17:
@@ -398,8 +398,8 @@ function __c0(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          access: S.optional(S.String),
           explainedPolicies: S.optional(__S(17, __c0, 17)),
+          access: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudPolicytroubleshooterV1betaTroubleshootIamPolicyResponse",

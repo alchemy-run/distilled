@@ -25737,6 +25737,8 @@ export interface NodesInfoNodeInfoDiscovery {
   type?: string | undefined;
   /** The configured seed hosts for node discovery. */
   seed_hosts?: CommonStringOrStringArray | undefined;
+  /** A timeout for connection to the cluster manager node. */
+  initial_state_timeout?: string | undefined;
 }
 /** The action-related configuration settings. */
 export interface NodesInfoNodeInfoAction {
@@ -25771,11 +25773,15 @@ export interface NodesInfoNodeInfoSettingsHttp {
   publish_host?: CommonStringOrStringArray | undefined;
   /** The port the HTTP server publishes to clients. */
   publish_port?: CommonStringifiedInteger | undefined;
+  /** The HTTP CORS settings. */
+  cors?: unknown | undefined;
 }
 /** The bootstrap configuration settings for the node. */
 export interface NodesInfoNodeInfoBootstrap {
   /** The memory lock setting for the bootstrap process. */
-  memory_lock: string;
+  memory_lock?: CommonStringifiedBoolean | undefined;
+  /** The serial filter setting for the bootstrap process. */
+  serial_filter?: CommonStringifiedBoolean | undefined;
 }
 /** The detailed transport type configuration. */
 export interface NodesInfoNodeInfoSettingsTransportTypeConfig {
@@ -25789,6 +25795,8 @@ export type NodesInfoNodeInfoSettingsTransportType =
 /** The transport layer configuration settings. */
 export interface NodesInfoNodeInfoSettingsTransport {
   type: NodesInfoNodeInfoSettingsTransportType;
+  /** The transport-layer TCP settings. */
+  tcp?: unknown | undefined;
   /** The default transport type. */
   type_default?: string | undefined;
   /** The transport-layer SSL settings. */
@@ -61669,6 +61677,7 @@ function __c436(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           seed_hosts: S.optional(S.Unknown),
+          initial_state_timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoDiscovery" });
     case 21:
@@ -61694,18 +61703,21 @@ function __c436(j: number): any {
           bind_host: S.optional(S.Unknown),
           publish_host: S.optional(S.Unknown),
           publish_port: S.optional(S.Unknown),
+          cors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoSettingsHttp" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          memory_lock: S.String,
+          memory_lock: S.optional(S.Unknown),
+          serial_filter: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoBootstrap" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           type: S.Unknown,
+          tcp: S.optional(S.Unknown),
           type_default: S.optional(S.String.pipe(T.Body("type.default"))),
           ssl: S.optional(S.Unknown),
           host: S.optional(S.Unknown),

@@ -53,6 +53,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "axiom" },
   { package: "azure" },
   { package: "bitbucket" },
+  // Lexicon files from bluesky-social/atproto and bluesky-social/bsky.
+  { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
   { package: "browserbase" },
@@ -103,6 +105,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "mailchimp" },
   { package: "meilisearch" },
   { package: "mercury" },
+  { package: "meta-business" },
+  // Markdown twins of the developers.facebook.com/documentation/threads pages.
+  { package: "meta-threads" },
   { package: "metabase" },
   { package: "microsoft-graph" },
   { package: "mongodb-atlas" },
@@ -157,6 +162,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "surrealdb" },
   { package: "tailscale" },
   { package: "technitium" },
+  // Telegram publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the core.telegram.org/bots/api reference pages.
+  { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
   { package: "tinybird" },
@@ -172,7 +180,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
+  { package: "x" },
   { package: "xata" },
+  { package: "yandex-cloud" },
   { package: "zendesk" },
   { package: "zerossl" },
 ];

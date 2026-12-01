@@ -94,22 +94,22 @@ export class UnprocessableEntity
   declare readonly body?: Error422Body | string;
 }
 
-export interface AddResourceGroupRequest {
+export interface AssignResourceGroupRequest {
   namespace: string;
   repo: string;
-  /** The resource group to add the repository to, if null, the repository will be removed from the resource group */
+  /** The resource group to assign the repository to. If null, the repository is removed from any resource group. */
   resourceGroupId: string | null;
 }
-export type AddResourceGroupResponseType =
+export type AssignResourceGroupResponseType =
   | "dataset"
   | "model"
   | "space"
   | "bucket"
   | "kernel"
   | "container";
-export interface AddResourceGroupResponse {
+export interface AssignResourceGroupResponse {
   name: string;
-  type: AddResourceGroupResponseType;
+  type: AssignResourceGroupResponseType;
   private: boolean;
   addedBy: string;
 }
@@ -246,6 +246,12 @@ export interface GetFileMetadataResponse {
   contentType?: string | undefined;
   /** ISO 8601 timestamp of when the file was added to the bucket */
   uploadedAt: string;
+  /** ISO 8601 original file modification time, when set by the uploader */
+  mtime?: string | undefined;
+  /** Sub-millisecond remainder of mtime, in nanoseconds (0-999_999) */
+  mtimeNanos?: number | undefined;
+  /** POSIX st_mode of the file, when set by the uploader */
+  mode?: number | undefined;
 }
 export interface GetResourceGroupRequest {
   namespace: string;
@@ -284,6 +290,8 @@ export interface ListFilesResponseBodyItem {
   mtimeNanos?: number | undefined;
   uploadedAt: string;
   contentType?: string | undefined;
+  /** POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target */
+  mode?: number | undefined;
 }
 export type ListFilesResponseBodyList = Array<ListFilesResponseBodyItem>;
 export type ListFilesResponse = ListFilesResponseBodyList;
@@ -347,6 +355,8 @@ export interface ListPathsInfoResponseBodyItem {
   mtimeNanos?: number | undefined;
   uploadedAt: string;
   contentType?: string | undefined;
+  /** POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target */
+  mode?: number | undefined;
 }
 export type ListPathsInfoResponseBodyList = Array<ListPathsInfoResponseBodyItem>;
 export type ListPathsInfoResponse = ListPathsInfoResponseBodyList;
@@ -433,26 +443,26 @@ export interface Error422Body {
   /** List of failed operations */
   failed: Error422BodyFailedList;
 }
-export type AddResourceGroupError = HuggingFaceOpError;
-/** Add resource group Add the repository to a resource group */
-export const addResourceGroup: API.OperationMethod<
-  AddResourceGroupRequest,
-  AddResourceGroupResponse,
-  AddResourceGroupError,
+export type AssignResourceGroupError = HuggingFaceOpError;
+/** Assign resource group Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible. */
+export const assignResourceGroup: API.OperationMethod<
+  AssignResourceGroupRequest,
+  AssignResourceGroupResponse,
+  AssignResourceGroupError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<AddResourceGroupRequest>,
-  output: __S(57, __c14, 1) as any as S.Schema<AddResourceGroupResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<AssignResourceGroupRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<AssignResourceGroupResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AddResourceGroup",
+  span: "AssignResourceGroup",
 }));
 
 export type BatchFileOperationsError = UnprocessableEntity | HuggingFaceOpError;
-/** Batch file operations Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile instruction. All add/copy operations must come before all delete operations. JSON-lines payload: ```json '{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' + '{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' + '{"type":"deleteFile","path":"..."}' ``` */
+/** Batch file operations Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or deleteFile instruction. All add/copy/update operations must come before all delete operations. addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted. updateMetadata only changes the metadata it is given, on an existing file, without touching its content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type bits, the file is a symlink whose content is the target. JSON-lines payload: ```json '{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' + '{"type":"deleteFile","path":"..."}' ``` */
 export const batchFileOperations: API.OperationMethod<
   BatchFileOperationsRequest,
   BatchFileOperationsResponse,
@@ -755,6 +765,9 @@ function __c2(j: number): any {
           size: S.Number,
           contentType: S.optional(S.String),
           uploadedAt: S.String,
+          mtime: S.optional(S.String),
+          mtimeNanos: S.optional(S.Number),
+          mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetFileMetadataResponse" });
   }
@@ -813,6 +826,7 @@ function __c5(j: number): any {
           mtimeNanos: S.optional(S.Number),
           uploadedAt: S.String,
           contentType: S.optional(S.String),
+          mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListFilesResponseBodyItem" });
     case 1:
@@ -983,7 +997,7 @@ function __c14(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "AddResourceGroupRequest" });
+      ).annotate({ identifier: "AssignResourceGroupRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -992,7 +1006,7 @@ function __c14(j: number): any {
           private: S.Boolean,
           addedBy: S.String,
         }),
-      ).annotate({ identifier: "AddResourceGroupResponse" });
+      ).annotate({ identifier: "AssignResourceGroupResponse" });
   }
 }
 function __c15(j: number): any {

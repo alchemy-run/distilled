@@ -99,6 +99,12 @@ export interface CancelProjectsLocationsOperationsRequest {
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
+export type AuditScheduleReportExportFormatsItemEnum =
+  | "REPORT_EXPORT_FORMAT_UNSPECIFIED"
+  | "REPORT_EXPORT_FORMAT_PDF";
+export type AuditScheduleReportExportFormatsItemEnumList = Array<
+  AuditScheduleReportExportFormatsItemEnum | (string & {})
+>;
 export type AuditScheduleStateEnum =
   | "SCHEDULE_STATE_UNSPECIFIED"
   | "SCHEDULE_STATE_ACTIVE"
@@ -107,24 +113,6 @@ export type AuditScheduleStateEnum =
   | "SCHEDULE_STATE_FAILED_SETUP"
   | "SCHEDULE_STATE_ERROR"
   | "SCHEDULE_STATE_DELETED";
-export type ScheduleConfigFrequencyEnum =
-  | "FREQUENCY_UNSPECIFIED"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "ANNUALLY";
-/** Timing and frequency parameters for recurring audit runs. */
-export interface ScheduleConfig {
-  /** Required. Date and time when the first audit run is triggered. Subsequent runs are based on this time and the chosen frequency. */
-  startTime?: string | undefined;
-  /** Required. Frequency of audit runs. */
-  frequency?: ScheduleConfigFrequencyEnum | (string & {}) | undefined;
-  /** Optional. Time zone for the audit schedule in IANA format (for example, `America/New_York`). The time zone is used to interpret the `start_time` and the `end_time`, and to calculate subsequent run dates. If not specified, the time zone default is UTC. */
-  timeZone?: string | undefined;
-  /** Optional. Date that the schedule stops. If not specified, the schedule runs indefinitely. */
-  endTime?: string | undefined;
-}
 export type StringList_ = Array<string>;
 /** A list of strings for the parameter value. */
 export interface StringList {
@@ -133,16 +121,16 @@ export interface StringList {
 }
 /** The possible parameter value types. */
 export interface ParamValue {
+  /** Optional. A repeated string. */
+  stringListValue?: StringList | undefined;
+  /** Optional. A double value. */
+  numberValue?: number | undefined;
   /** Optional. A string value. */
   stringValue?: string | undefined;
   /** Optional. A boolean value. */
   boolValue?: boolean | undefined;
   /** Optional. Sub-parameter values. */
   oneofValue?: Parameter | undefined;
-  /** Optional. A double value. */
-  numberValue?: number | undefined;
-  /** Optional. A repeated string. */
-  stringListValue?: StringList | undefined;
 }
 /** Parameters are key-value pairs that let you provide your custom location requirements, environment requirements, or other settings that are relevant to the cloud control. */
 export interface Parameter {
@@ -158,67 +146,79 @@ export interface ParameterOverrides {
   parameters?: ParameterList | undefined;
 }
 export type ParameterOverridesMap = { [key: string]: ParameterOverrides | undefined };
-export type AuditScheduleReportExportFormatsItemEnum =
-  | "REPORT_EXPORT_FORMAT_UNSPECIFIED"
-  | "REPORT_EXPORT_FORMAT_PDF";
-export type AuditScheduleReportExportFormatsItemEnumList = Array<
-  AuditScheduleReportExportFormatsItemEnum | (string & {})
->;
+export type ScheduleConfigFrequencyEnum =
+  | "FREQUENCY_UNSPECIFIED"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "ANNUALLY";
+/** Timing and frequency parameters for recurring audit runs. */
+export interface ScheduleConfig {
+  /** Required. Frequency of audit runs. */
+  frequency?: ScheduleConfigFrequencyEnum | (string & {}) | undefined;
+  /** Optional. Date that the schedule stops. If not specified, the schedule runs indefinitely. */
+  endTime?: string | undefined;
+  /** Required. Date and time when the first audit run is triggered. Subsequent runs are based on this time and the chosen frequency. */
+  startTime?: string | undefined;
+  /** Optional. Time zone for the audit schedule in IANA format (for example, `America/New_York`). The time zone is used to interpret the `start_time` and the `end_time`, and to calculate subsequent run dates. If not specified, the time zone default is UTC. */
+  timeZone?: string | undefined;
+}
 export type AuditScheduleReportFormatEnum =
   | "AUDIT_REPORT_FORMAT_UNSPECIFIED"
   | "AUDIT_REPORT_FORMAT_ODF";
 /** An audit schedule, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` */
 export interface AuditSchedule {
+  /** Optional. Formats in which to export each scheduled audit report, in addition to the ODF report. Each format can be listed only once. */
+  reportExportFormats?: AuditScheduleReportExportFormatsItemEnumList | undefined;
   /** Optional. State of the audit schedule. While most states are managed by the system, you can use UpdateAuditSchedule to start, pause, or delete the schedule. */
   state?: AuditScheduleStateEnum | (string & {}) | undefined;
-  /** Required. Configuration that defines when and how often audit runs are automatically triggered for this schedule. */
-  scheduleConfig?: ScheduleConfig | undefined;
-  /** Output only. Describes the error if the schedule is in an error state. */
-  errorMessage?: string | undefined;
+  /** Output only. Timestamp when the schedule was last updated. */
+  updateTime?: string | undefined;
   /** Output only. Timestamp when the schedule was created. */
   createTime?: string | undefined;
   /** Optional. Maps dynamic parameter overrides by Cloud Control resource name at execution time. For example, `{"organizations/123/locations/global/cloudControls/control-1": {parameters: [...]}}` */
   parameterOverrides?: ParameterOverridesMap | undefined;
-  /** Required. Cloud Storage bucket where Audit Manager can upload the audit report and evidence. The format is `gs://{bucket_name}`. */
-  gcsUri?: string | undefined;
-  /** Required. Framework (set of controls) that the audit scope report is generated against. For example, `NIST_800_53`. */
-  complianceFramework?: string | undefined;
+  /** Required. Configuration that defines when and how often audit runs are automatically triggered for this schedule. */
+  scheduleConfig?: ScheduleConfig | undefined;
   /** Output only. Timestamp when the audit run was last triggered. */
   lastTriggerTime?: string | undefined;
-  /** Output only. Calculated timestamp for the next scheduled run. */
-  nextRunTime?: string | undefined;
-  /** Optional. Formats in which to export each scheduled audit report, in addition to the ODF report. Each format can be listed only once. */
-  reportExportFormats?: AuditScheduleReportExportFormatsItemEnumList | undefined;
   /** Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} */
   name?: string | undefined;
-  /** Output only. Timestamp when the schedule was last updated. */
-  updateTime?: string | undefined;
+  /** Required. Cloud Storage bucket where Audit Manager can upload the audit report and evidence. The format is `gs://{bucket_name}`. */
+  gcsUri?: string | undefined;
   /** Optional. Display name for the audit schedule. */
   displayName?: string | undefined;
+  /** Output only. Describes the error if the schedule is in an error state. */
+  errorMessage?: string | undefined;
+  /** Required. Framework (set of controls) that the audit scope report is generated against. For example, `NIST_800_53`. */
+  complianceFramework?: string | undefined;
   /** Required. Format for the audit report. */
   reportFormat?: AuditScheduleReportFormatEnum | (string & {}) | undefined;
+  /** Output only. Calculated timestamp for the next scheduled run. */
+  nextRunTime?: string | undefined;
 }
 export interface CreateFoldersLocationsAuditSchedulesRequest extends AuditSchedule {
-  /** Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name. */
-  auditScheduleId?: string | undefined;
   /** Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` */
   parent: string;
   /** Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
-}
-export interface CreateOrganizationsLocationsAuditSchedulesRequest extends AuditSchedule {
-  /** Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` */
-  parent: string;
   /** Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name. */
   auditScheduleId?: string | undefined;
+}
+export interface CreateOrganizationsLocationsAuditSchedulesRequest extends AuditSchedule {
+  /** Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name. */
+  auditScheduleId?: string | undefined;
+  /** Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` */
+  parent: string;
   /** Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
 }
 export interface CreateProjectsLocationsAuditSchedulesRequest extends AuditSchedule {
-  /** Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name. */
-  auditScheduleId?: string | undefined;
   /** Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
+  /** Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name. */
+  auditScheduleId?: string | undefined;
   /** Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` */
   parent: string;
 }
@@ -268,31 +268,31 @@ export interface EnrollResourceProjectsLocationsRequest extends EnrollResourceRe
   /** Required. Organization, folder, or project to enroll in Audit Manager, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   scope: string;
 }
+export type GenerateAuditReportRequestReportFormatEnum =
+  | "AUDIT_REPORT_FORMAT_UNSPECIFIED"
+  | "AUDIT_REPORT_FORMAT_ODF";
 export type GenerateAuditReportRequestReportExportFormatsItemEnum =
   | "REPORT_EXPORT_FORMAT_UNSPECIFIED"
   | "REPORT_EXPORT_FORMAT_PDF";
 export type GenerateAuditReportRequestReportExportFormatsItemEnumList = Array<
   GenerateAuditReportRequestReportExportFormatsItemEnum | (string & {})
 >;
-export type GenerateAuditReportRequestReportFormatEnum =
-  | "AUDIT_REPORT_FORMAT_UNSPECIFIED"
-  | "AUDIT_REPORT_FORMAT_ODF";
 /** Request message for GenerateAuditReport. */
 export interface GenerateAuditReportRequest {
-  /** Optional. Deprecated. Compliance standard for the audit report. Use the `compliance_framework` field instead. */
-  complianceStandard?: string | undefined;
-  /** URL for the Cloud Storage bucket where the report and evidence is uploaded. You must select a bucket that was provided during the enrollment process. */
-  gcsUri?: string | undefined;
-  /** Optional. Formats in which to export the audit report, in addition to the ODF report. Each format can be listed only once. */
-  reportExportFormats?: GenerateAuditReportRequestReportExportFormatsItemEnumList | undefined;
-  /** Optional. If `true`, only validates the request and does not generate the audit report. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without triggering expensive Long-Running Operations (LROs) or consuming resource quotas. */
-  validateOnly?: boolean | undefined;
-  /** Required. The framework that's used for the audit report. For example, `NIST_800_53`. */
-  complianceFramework?: string | undefined;
   /** Required. Format for the audit report. */
   reportFormat?: GenerateAuditReportRequestReportFormatEnum | (string & {}) | undefined;
+  /** Optional. If `true`, only validates the request and does not generate the audit report. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without triggering expensive Long-Running Operations (LROs) or consuming resource quotas. */
+  validateOnly?: boolean | undefined;
+  /** URL for the Cloud Storage bucket where the report and evidence is uploaded. You must select a bucket that was provided during the enrollment process. */
+  gcsUri?: string | undefined;
+  /** Optional. Deprecated. Compliance standard for the audit report. Use the `compliance_framework` field instead. */
+  complianceStandard?: string | undefined;
   /** Optional. Maps dynamic parameter overrides by Cloud Control resource name at execution time. For example, `{"organizations/123/locations/global/cloudControls/control-1": {parameters: [...]}}` */
   parameterOverrides?: ParameterOverridesMap | undefined;
+  /** Required. The framework that's used for the audit report. For example, `NIST_800_53`. */
+  complianceFramework?: string | undefined;
+  /** Optional. Formats in which to export the audit report, in addition to the ODF report. Each format can be listed only once. */
+  reportExportFormats?: GenerateAuditReportRequestReportExportFormatsItemEnumList | undefined;
 }
 export interface GenerateFoldersLocationsAuditReportsRequest extends GenerateAuditReportRequest {
   /** Required. Organization, folder, or project that the audit applies to, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
@@ -302,39 +302,39 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export type GenerateAuditScopeReportRequestReportFormatEnum =
   | "AUDIT_SCOPE_REPORT_FORMAT_UNSPECIFIED"
   | "AUDIT_SCOPE_REPORT_FORMAT_ODF";
 /** Request message for GenerateAuditScopeReport. */
 export interface GenerateAuditScopeReportRequest {
-  /** Optional. Deprecated. The standard (industry or regulatory requirements) that the audit scope report is run against. Use the `compliance_framework` field instead. */
-  complianceStandard?: string | undefined;
   /** Required. Framework (set of controls) that the audit scope report is generated against. For example, `NIST_800_53`. */
   complianceFramework?: string | undefined;
   /** Required. Format for the audit scope report. */
   reportFormat?: GenerateAuditScopeReportRequestReportFormatEnum | (string & {}) | undefined;
   /** Optional. If `true`, only validates the request and does not generate the audit scope report. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
+  /** Optional. Deprecated. The standard (industry or regulatory requirements) that the audit scope report is run against. Use the `compliance_framework` field instead. */
+  complianceStandard?: string | undefined;
   /** Optional. Maps dynamic parameter overrides by Cloud Control resource name at execution time. For example, `{"organizations/123/locations/global/cloudControls/control-1": {parameters: [...]}}` */
   parameterOverrides?: ParameterOverridesMap | undefined;
 }
@@ -344,10 +344,10 @@ export interface GenerateFoldersLocationsAuditScopeReportsRequest extends Genera
 }
 /** Audit scope report. */
 export interface AuditScopeReport {
-  /** Identifier. Name for the audit scope report, in one of the following formats: * `projects/{project}/locations/{location}/auditScopeReports/{audit_scope_report}` * `folders/{folder}/locations/{location}/auditScopeReports/{audit_scope_report}` * `organizations/{organization}/locations/{location}/auditScopeReports/{audit_scope_report}` */
-  name?: string | undefined;
   /** Audit scope report content in byte format. */
   scopeReportContents?: string | undefined;
+  /** Identifier. Name for the audit scope report, in one of the following formats: * `projects/{project}/locations/{location}/auditScopeReports/{audit_scope_report}` * `folders/{folder}/locations/{location}/auditScopeReports/{audit_scope_report}` * `organizations/{organization}/locations/{location}/auditScopeReports/{audit_scope_report}` */
+  name?: string | undefined;
 }
 export interface GenerateOrganizationsLocationsAuditReportsRequest extends GenerateAuditReportRequest {
   /** Required. Organization, folder, or project that the audit applies to, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
@@ -371,10 +371,10 @@ export interface GetFoldersLocationsAuditReportsRequest {
 }
 /** State of a parameter for a cloud control. */
 export interface ParameterState {
-  /** Output only. Whether this parameter was overridden by the user. */
-  isOverridden?: boolean | undefined;
   /** Output only. The parameter key and value. */
   parameter?: Parameter | undefined;
+  /** Output only. Whether this parameter was overridden by the user. */
+  isOverridden?: boolean | undefined;
 }
 export type ParameterStateList = Array<ParameterState>;
 /** Collection of parameter states for a cloud control. */
@@ -385,20 +385,13 @@ export interface CloudControlParameterStates {
 export type CloudControlParameterStatesMap = {
   [key: string]: CloudControlParameterStates | undefined;
 };
-export type AuditReportReportGenerationStateEnum =
-  | "REPORT_GENERATION_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "FAILED"
-  | "SUMMARY_UNKNOWN"
-  | "DONE_WITH_ERRORS";
-/** Regulatory family of the control. */
-export interface ControlFamily {
-  /** ID of the regulatory control family. To find the list of supported control families, use the ListControls method and review the `control_family` field in the response. */
-  familyId?: string | undefined;
-  /** Display name of the regulatory control family. */
-  displayName?: string | undefined;
-}
+export type ControlDetailsComplianceStateEnum =
+  | "COMPLIANCE_STATE_UNSPECIFIED"
+  | "COMPLIANT"
+  | "VIOLATION"
+  | "MANUAL_REVIEW_NEEDED"
+  | "ERROR"
+  | "AUDIT_NOT_SUPPORTED";
 export type ControlFamilyEnum =
   | "FAMILY_UNSPECIFIED"
   | "AC"
@@ -419,59 +412,66 @@ export type ControlFamilyEnum =
   | "SC"
   | "SI"
   | "SR";
+/** Regulatory family of the control. */
+export interface ControlFamily {
+  /** Display name of the regulatory control family. */
+  displayName?: string | undefined;
+  /** ID of the regulatory control family. To find the list of supported control families, use the ListControls method and review the `control_family` field in the response. */
+  familyId?: string | undefined;
+}
 /** A control. */
 export interface Control {
-  /** Output only. Control identifier that's used to fetch the findings. The identifier is the same as the control report name. */
-  id?: string | undefined;
+  /** Output only. Display name of the control. */
+  displayName?: string | undefined;
+  /** Output only. A description of how you can implement your responsibility for this control. */
+  customerResponsibilityImplementation?: string | undefined;
+  /** Output only. A description of how Google implements its responsibility for this control. */
+  googleResponsibilityImplementation?: string | undefined;
+  /** Output only. Category that the control belongs to. */
+  family?: ControlFamilyEnum | undefined;
   /** Output only. A description of your responsibility for this control. */
   customerResponsibilityDescription?: string | undefined;
   /** Output only. Who is responsible for implementing this control. Set to one of the following values: `GOOGLE`, `CUSTOMER`, or `SHARED`. */
   responsibilityType?: string | undefined;
-  /** Output only. A description of how you can implement your responsibility for this control. */
-  customerResponsibilityImplementation?: string | undefined;
-  /** Output only. Regulatory family of the control. */
-  controlFamily?: ControlFamily | undefined;
-  /** Output only. Category that the control belongs to. */
-  family?: ControlFamilyEnum | undefined;
-  /** Output only. Display name of the control. */
-  displayName?: string | undefined;
-  /** Output only. Description of the control. */
-  description?: string | undefined;
-  /** Output only. A description of how Google implements its responsibility for this control. */
-  googleResponsibilityImplementation?: string | undefined;
   /** Output only. A description of Google's responsibility for this control. */
   googleResponsibilityDescription?: string | undefined;
+  /** Output only. Regulatory family of the control. */
+  controlFamily?: ControlFamily | undefined;
+  /** Output only. Description of the control. */
+  description?: string | undefined;
+  /** Output only. Control identifier that's used to fetch the findings. The identifier is the same as the control report name. */
+  id?: string | undefined;
 }
-export type ControlDetailsComplianceStateEnum =
-  | "COMPLIANCE_STATE_UNSPECIFIED"
-  | "COMPLIANT"
-  | "VIOLATION"
-  | "MANUAL_REVIEW_NEEDED"
-  | "ERROR"
-  | "AUDIT_NOT_SUPPORTED";
 /** Additional information about the number of checks that were made during an audit operation. */
 export interface ReportSummary {
-  /** Number of checks that require a manual review. */
-  manualReviewNeededCount?: number | undefined;
-  /** Number of checks that can't be performed due to errors. */
-  errorCount?: number | undefined;
   /** Number of checks with violations. */
   violationCount?: number | undefined;
   /** Total number of evaluated checks. */
   totalCount?: number | undefined;
   /** Number of compliant checks. */
   compliantCount?: number | undefined;
+  /** Number of checks that require a manual review. */
+  manualReviewNeededCount?: number | undefined;
+  /** Number of checks that can't be performed due to errors. */
+  errorCount?: number | undefined;
 }
 /** Evaluation details for a control. */
 export interface ControlDetails {
-  /** Control that the findings are being reported for. */
-  control?: Control | undefined;
   /** Output only. Overall status of the findings for the control. */
   complianceState?: ControlDetailsComplianceStateEnum | undefined;
+  /** Control that the findings are being reported for. */
+  control?: Control | undefined;
   /** A control report summary that provides a high-level overview of the compliance controls and the assessment status. */
   controlReportSummary?: ReportSummary | undefined;
 }
 export type ControlDetailsList = Array<ControlDetails>;
+export type AuditReportReportGenerationStateEnum =
+  | "REPORT_GENERATION_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "FAILED"
+  | "SUMMARY_UNKNOWN"
+  | "DONE_WITH_ERRORS";
 export type AuditReportReportExportFormatsItemEnum =
   | "REPORT_EXPORT_FORMAT_UNSPECIFIED"
   | "REPORT_EXPORT_FORMAT_PDF";
@@ -479,32 +479,32 @@ export type AuditReportReportExportFormatsItemEnumList =
   Array<AuditReportReportExportFormatsItemEnum>;
 /** An audit report. */
 export interface AuditReport {
+  /** Output only. Project number, folder ID, or organization ID that the audit report was generated for. */
+  scopeId?: string | undefined;
   /** Output only. Parameter values provided by the user and values for tunable parameters, stored in the DB, keyed by control name. */
   cloudControlParameterStates?: CloudControlParameterStatesMap | undefined;
-  /** Output only. State of audit report generation. */
-  reportGenerationState?: AuditReportReportGenerationStateEnum | undefined;
-  /** Output only. Overall status of the controls. */
-  controlDetails?: ControlDetailsList | undefined;
-  /** Output only. Deprecated. Compliance standard to be audited against. Use the `compliance_framework` field instead. */
-  complianceStandard?: string | undefined;
   /** Output only. Organization, folder, or project that the report is generated for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   scope?: string | undefined;
-  /** Output only. Report summary that includes information about compliance and violation counts. */
-  reportSummary?: ReportSummary | undefined;
-  /** Output only. Compliance framework to use for the audit report. For example, `CIS_GCP_FOUNDATIONS_V1_2_0`. */
-  complianceFramework?: string | undefined;
-  /** Output only. Additional formats in which the audit report was requested to be exported. */
-  reportExportFormats?: AuditReportReportExportFormatsItemEnumList | undefined;
   /** Identifier. Name of the audit report, in one of the following formats: * `projects/{project}/locations/{location}/auditReports/{audit_report}` * `folders/{folder}/locations/{location}/auditReports/{audit_report}` * `organizations/{organization}/locations/{location}/auditReports/{audit_report}` */
   name?: string | undefined;
+  /** Output only. Compliance framework to use for the audit report. For example, `CIS_GCP_FOUNDATIONS_V1_2_0`. */
+  complianceFramework?: string | undefined;
+  /** Output only. Overall status of the controls. */
+  controlDetails?: ControlDetailsList | undefined;
+  /** Output only. State of audit report generation. */
+  reportGenerationState?: AuditReportReportGenerationStateEnum | undefined;
+  /** Output only. Additional formats in which the audit report was requested to be exported. */
+  reportExportFormats?: AuditReportReportExportFormatsItemEnumList | undefined;
+  /** Output only. Client operation ID for the audit report. */
+  operationId?: string | undefined;
+  /** Output only. Deprecated. Compliance standard to be audited against. Use the `compliance_framework` field instead. */
+  complianceStandard?: string | undefined;
+  /** Output only. Report summary that includes information about compliance and violation counts. */
+  reportSummary?: ReportSummary | undefined;
   /** Output only. Creation time of the audit report. */
   createTime?: string | undefined;
   /** Output only. Cloud Storage bucket where the audit report is uploaded to. */
   destinationDetails?: DestinationDetails | undefined;
-  /** Output only. Client operation ID for the audit report. */
-  operationId?: string | undefined;
-  /** Output only. Project number, folder ID, or organization ID that the audit report was generated for. */
-  scopeId?: string | undefined;
 }
 export interface GetFoldersLocationsAuditSchedulesRequest {
   /** Required. Name of the audit schedule to retrieve, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}` */
@@ -535,10 +535,10 @@ export interface ResourceEnrollmentStatus {
   enrollmentState?: ResourceEnrollmentStatusEnrollmentStateEnum | undefined;
   /** Output only. Deprecated. Whether the organization, folder, or project is enrolled. Use `enrollment_state` instead. */
   enrolled?: boolean | undefined;
-  /** Output only. Enrolled destination details for the organization, folder, or project. */
-  enrollment?: Enrollment | undefined;
   /** Output only. Display name for the organization, folder, or project. */
   displayName?: string | undefined;
+  /** Output only. Enrolled destination details for the organization, folder, or project. */
+  enrollment?: Enrollment | undefined;
 }
 export interface GetOrganizationsLocationsAuditReportsRequest {
   /** Required. Name of the audit report, in one of the following formats: * `projects/{project}/locations/{location}/auditReports/{audit_report}` * `folders/{folder}/locations/{location}/auditReports/{audit_report}` * `organizations/{organization}/locations/{location}/auditReports/{audit_report}` */
@@ -571,16 +571,16 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsAuditReportsRequest {
   /** Required. Name of the audit report, in one of the following formats: * `projects/{project}/locations/{location}/auditReports/{audit_report}` * `folders/{folder}/locations/{location}/auditReports/{audit_report}` * `organizations/{organization}/locations/{location}/auditReports/{audit_report}` */
@@ -607,10 +607,10 @@ export interface GetProjectsLocationsResourceEnrollmentStatusesRequest {
   name: string;
 }
 export interface ListFoldersLocationsAuditReportsRequest {
-  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
+  pageToken?: string | undefined;
   /** Required. Parent organization, folder, or project to list reports for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   parent: string;
 }
@@ -623,46 +623,46 @@ export interface ListAuditReportsResponse {
   auditReports?: AuditReportList | undefined;
 }
 export interface ListFoldersLocationsAuditSchedulesRequest {
+  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
   pageToken?: string | undefined;
   /** Required. Parent for the audit schedule, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   parent: string;
-  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
-  pageSize?: number | undefined;
 }
 export type AuditScheduleList = Array<AuditSchedule>;
 /** Response message for ListAuditSchedules. */
 export interface ListAuditSchedulesResponse {
-  /** List of audit schedules. */
-  auditSchedules?: AuditScheduleList | undefined;
-  /** A token that you can send as the `page_token` in a subsequent request to retrieve the next page of results. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that can't be reached. */
   unreachable?: StringList_ | undefined;
+  /** A token that you can send as the `page_token` in a subsequent request to retrieve the next page of results. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** List of audit schedules. */
+  auditSchedules?: AuditScheduleList | undefined;
 }
 export interface ListFoldersLocationsResourceEnrollmentStatusesRequest {
-  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
   pageToken?: string | undefined;
   /** Required. Parent organization or folder to list enrollment statuses for, in one of the following formats: * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   parent: string;
+  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
+  pageSize?: number | undefined;
 }
 export type ResourceEnrollmentStatusList = Array<ResourceEnrollmentStatus>;
 /** Response message for ListResourceEnrollmentStatuses. */
 export interface ListResourceEnrollmentStatusesResponse {
-  /** Resources with their enrollment status. */
-  resourceEnrollmentStatuses?: ResourceEnrollmentStatusList | undefined;
   /** Output only. A token that you can send as the `page_token` in a subsequent request to retrieve the next page of results. If this field is empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Resources with their enrollment status. */
+  resourceEnrollmentStatuses?: ResourceEnrollmentStatusList | undefined;
 }
 export interface ListFoldersLocationsStandardsControlsRequest {
   /** Required. Standard to list controls for, in one of the following formats: * `projects/{project}/locations/{location}/standards/{standard}` * `folders/{folder}/locations/{location}/standards/{standard}` * `organizations/{organization}/locations/{location}/standards/{standard}` */
   parent: string;
-  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
+  pageSize?: number | undefined;
 }
 export type ControlList = Array<Control>;
 /** Response message for ListControls. */
@@ -673,50 +673,50 @@ export interface ListControlsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsAuditReportsRequest {
-  /** Required. Parent organization, folder, or project to list reports for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
-  parent: string;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
+  /** Required. Parent organization, folder, or project to list reports for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
+  parent: string;
   /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsAuditSchedulesRequest {
+  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
+  pageToken?: string | undefined;
   /** Required. Parent for the audit schedule, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   parent: string;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
-  pageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList_ | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
 }
 export interface ListOrganizationsLocationsResourceEnrollmentStatusesRequest {
-  /** Required. Parent organization or folder to list enrollment statuses for, in one of the following formats: * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
-  parent: string;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
   pageToken?: string | undefined;
+  /** Required. Parent organization or folder to list enrollment statuses for, in one of the following formats: * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
+  parent: string;
 }
 export interface ListOrganizationsLocationsStandardsControlsRequest {
   /** Required. Standard to list controls for, in one of the following formats: * `projects/{project}/locations/{location}/standards/{standard}` * `folders/{folder}/locations/{location}/standards/{standard}` * `organizations/{organization}/locations/{location}/standards/{standard}` */
@@ -727,32 +727,32 @@ export interface ListOrganizationsLocationsStandardsControlsRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList_ | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList_ | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuditReportsRequest {
-  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
   /** Required. Parent organization, folder, or project to list reports for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}` */
   parent: string;
+  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuditSchedulesRequest {
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
@@ -763,32 +763,32 @@ export interface ListProjectsLocationsAuditSchedulesRequest {
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsStandardsControlsRequest {
+  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of items to return in a single page. The service might return fewer items than this value. If unspecified, the service picks an appropriate default. The maximum value is 100; values above 100 are reduced to 100. */
   pageSize?: number | undefined;
   /** Required. Standard to list controls for, in one of the following formats: * `projects/{project}/locations/{location}/standards/{standard}` * `folders/{folder}/locations/{location}/standards/{standard}` * `organizations/{organization}/locations/{location}/standards/{standard}` */
   parent: string;
-  /** Optional. A page token, received from a previous call, to retrieve the next page of results. */
-  pageToken?: string | undefined;
 }
 export interface PatchFoldersLocationsAuditSchedulesRequest extends Omit<AuditSchedule, "name"> {
   /** Optional. If `true`, only validates the request and does not update the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
-  /** Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} */
-  name: string;
   /** Optional. List of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} */
+  name: string;
 }
 export interface PatchOrganizationsLocationsAuditSchedulesRequest extends Omit<
   AuditSchedule,
@@ -804,10 +804,10 @@ export interface PatchOrganizationsLocationsAuditSchedulesRequest extends Omit<
 export interface PatchProjectsLocationsAuditSchedulesRequest extends Omit<AuditSchedule, "name"> {
   /** Optional. List of fields to update. */
   updateMask?: string | undefined;
-  /** Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} */
-  name: string;
   /** Optional. If `true`, only validates the request and does not update the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas. */
   validateOnly?: boolean | undefined;
+  /** Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} */
+  name: string;
 }
 export type CancelOrganizationsLocationsOperationsError =
   | NotFound
@@ -2035,13 +2035,13 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          complianceStandard: S.optional(S.String),
-          gcsUri: S.optional(S.String),
-          reportExportFormats: S.optional(__S(544, __c68, 0)),
-          validateOnly: S.optional(S.Boolean),
-          complianceFramework: S.optional(S.String),
           reportFormat: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
+          gcsUri: S.optional(S.String),
+          complianceStandard: S.optional(S.String),
           parameterOverrides: S.optional(__S(538, __c67, 2)),
+          complianceFramework: S.optional(S.String),
+          reportExportFormats: S.optional(__S(544, __c68, 0)),
         }),
       ).annotate({ identifier: "GenerateAuditReportRequest" });
   }
@@ -2059,19 +2059,19 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           details: S.optional(__S(80, __c10, 0)),
+          message: S.optional(S.String),
           code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(81, __c10, 1)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
           metadata: S.optional(__S(72, __c9, 0)),
+          done: S.optional(S.Boolean),
           response: S.optional(__S(72, __c9, 0)),
+          error: S.optional(__S(81, __c10, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2100,18 +2100,18 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          complianceStandard: S.optional(S.String),
           complianceFramework: S.optional(S.String),
           reportFormat: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          complianceStandard: S.optional(S.String),
           parameterOverrides: S.optional(__S(538, __c67, 2)),
         }),
       ).annotate({ identifier: "GenerateAuditScopeReportRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           scopeReportContents: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditScopeReport" });
   }
@@ -2213,23 +2213,23 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          familyId: S.optional(S.String),
           displayName: S.optional(S.String),
+          familyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ControlFamily" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          customerResponsibilityImplementation: S.optional(S.String),
+          googleResponsibilityImplementation: S.optional(S.String),
+          family: S.optional(S.String),
           customerResponsibilityDescription: S.optional(S.String),
           responsibilityType: S.optional(S.String),
-          customerResponsibilityImplementation: S.optional(S.String),
-          controlFamily: S.optional(__S(144, __c18, 0)),
-          family: S.optional(S.String),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          googleResponsibilityImplementation: S.optional(S.String),
           googleResponsibilityDescription: S.optional(S.String),
+          controlFamily: S.optional(__S(144, __c18, 0)),
+          description: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Control" });
   }
@@ -2239,8 +2239,8 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          isOverridden: S.optional(S.Boolean),
           parameter: S.optional(__S(530, __c66, 2)),
+          isOverridden: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ParameterState" });
     case 1:
@@ -2256,18 +2256,18 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          manualReviewNeededCount: S.optional(S.Number),
-          errorCount: S.optional(S.Number),
           violationCount: S.optional(S.Number),
           totalCount: S.optional(S.Number),
           compliantCount: S.optional(S.Number),
+          manualReviewNeededCount: S.optional(S.Number),
+          errorCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ReportSummary" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          control: S.optional(__S(145, __c18, 1)),
           complianceState: S.optional(S.String),
+          control: S.optional(__S(145, __c18, 1)),
           controlReportSummary: S.optional(__S(156, __c19, 4)),
         }),
       ).annotate({ identifier: "ControlDetails" });
@@ -2276,19 +2276,19 @@ function __c19(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          scopeId: S.optional(S.String),
           cloudControlParameterStates: S.optional(__S(155, __c19, 3)),
-          reportGenerationState: S.optional(S.String),
-          controlDetails: S.optional(__S(158, __c19, 6)),
-          complianceStandard: S.optional(S.String),
           scope: S.optional(S.String),
-          reportSummary: S.optional(__S(156, __c19, 4)),
-          complianceFramework: S.optional(S.String),
-          reportExportFormats: S.optional(__S(544, __c68, 0)),
           name: S.optional(S.String),
+          complianceFramework: S.optional(S.String),
+          controlDetails: S.optional(__S(158, __c19, 6)),
+          reportGenerationState: S.optional(S.String),
+          reportExportFormats: S.optional(__S(544, __c68, 0)),
+          operationId: S.optional(S.String),
+          complianceStandard: S.optional(S.String),
+          reportSummary: S.optional(__S(156, __c19, 4)),
           createTime: S.optional(S.String),
           destinationDetails: S.optional(__S(24, __c3, 0)),
-          operationId: S.optional(S.String),
-          scopeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditReport" });
   }
@@ -2365,8 +2365,8 @@ function __c24(j: number): any {
           name: S.optional(S.String),
           enrollmentState: S.optional(S.String),
           enrolled: S.optional(S.Boolean),
-          enrollment: S.optional(__S(33, __c4, 1)),
           displayName: S.optional(S.String),
+          enrollment: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "ResourceEnrollmentStatus" });
   }
@@ -2490,11 +2490,11 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(256, __c32, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
           metadata: S.optional(__S(72, __c9, 0)),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(256, __c32, 0)),
+          locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2600,8 +2600,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2631,9 +2631,9 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2651,9 +2651,9 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          auditSchedules: S.optional(__S(336, __c42, 0)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(520, __c65, 0)),
+          nextPageToken: S.optional(S.String),
+          auditSchedules: S.optional(__S(336, __c42, 0)),
         }),
       ).annotate({ identifier: "ListAuditSchedulesResponse" });
   }
@@ -2686,9 +2686,9 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2706,8 +2706,8 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resourceEnrollmentStatuses: S.optional(__S(368, __c46, 0)),
           nextPageToken: S.optional(S.String),
+          resourceEnrollmentStatuses: S.optional(__S(368, __c46, 0)),
         }),
       ).annotate({ identifier: "ListResourceEnrollmentStatusesResponse" });
   }
@@ -2718,8 +2718,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2748,8 +2748,8 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2766,9 +2766,9 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2784,10 +2784,10 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2806,8 +2806,8 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(520, __c65, 0)),
+          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(416, __c52, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -2818,9 +2818,9 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2854,11 +2854,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(520, __c65, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(520, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2872,8 +2872,8 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(441, __c55, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -2883,9 +2883,9 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2936,11 +2936,11 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2956,9 +2956,9 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2977,8 +2977,8 @@ function __c61(j: number): any {
           __S(553, __c69, 1),
           S.Struct({
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3019,8 +3019,8 @@ function __c63(j: number): any {
           __S(553, __c69, 1),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3039,9 +3039,9 @@ function __c64(j: number): any {
         S.Extend(
           __S(553, __c69, 1),
           S.Struct({
-            auditScheduleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            auditScheduleId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3070,11 +3070,11 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          stringListValue: S.optional(__S(528, __c66, 0)),
+          numberValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
           oneofValue: S.optional(S.suspend(() => __S(530, __c66, 2))),
-          numberValue: S.optional(S.Number),
-          stringListValue: S.optional(__S(528, __c66, 0)),
         }),
       ).annotate({ identifier: "ParamValue" });
     case 2:
@@ -3111,29 +3111,29 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           frequency: S.optional(S.String),
-          timeZone: S.optional(S.String),
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          timeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduleConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          reportExportFormats: S.optional(__S(544, __c68, 0)),
           state: S.optional(S.String),
-          scheduleConfig: S.optional(__S(552, __c69, 0)),
-          errorMessage: S.optional(S.String),
+          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           parameterOverrides: S.optional(__S(538, __c67, 2)),
-          gcsUri: S.optional(S.String),
-          complianceFramework: S.optional(S.String),
+          scheduleConfig: S.optional(__S(552, __c69, 0)),
           lastTriggerTime: S.optional(S.String),
-          nextRunTime: S.optional(S.String),
-          reportExportFormats: S.optional(__S(544, __c68, 0)),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          gcsUri: S.optional(S.String),
           displayName: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          complianceFramework: S.optional(S.String),
           reportFormat: S.optional(S.String),
+          nextRunTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditSchedule" });
   }
@@ -3145,8 +3145,8 @@ function __c70(j: number): any {
         S.Extend(
           __S(553, __c69, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             auditScheduleId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -3166,8 +3166,8 @@ function __c71(j: number): any {
         S.Extend(
           __S(553, __c69, 1),
           S.Struct({
-            auditScheduleId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            auditScheduleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

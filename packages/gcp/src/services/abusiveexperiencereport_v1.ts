@@ -65,10 +65,10 @@ export type SiteSummaryResponseFilterStatusEnum = "UNKNOWN" | "ON" | "OFF" | "PA
 export type SiteSummaryResponseAbusiveStatusEnum = "UNKNOWN" | "PASSING" | "FAILING";
 /** Response message for GetSiteSummary. */
 export interface SiteSummaryResponse {
-  /** A link to the full Abusive Experience Report for the site. Not set in ViolatingSitesResponse. Note that you must complete the [Search Console verification process](https://support.google.com/webmasters/answer/9008080) for the site before you can access the full report. */
-  reportUrl?: string | undefined;
   /** The name of the reviewed site, e.g. `google.com`. */
   reviewedSite?: string | undefined;
+  /** A link to the full Abusive Experience Report for the site. Not set in ViolatingSitesResponse. Note that you must complete the [Search Console verification process](https://support.google.com/webmasters/answer/9008080) for the site before you can access the full report. */
+  reportUrl?: string | undefined;
   /** The time at which the site's status last changed. */
   lastChangeTime?: string | undefined;
   /** Whether the site is currently under review. */
@@ -145,8 +145,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reportUrl: S.optional(S.String),
           reviewedSite: S.optional(S.String),
+          reportUrl: S.optional(S.String),
           lastChangeTime: S.optional(S.String),
           underReview: S.optional(S.Boolean),
           filterStatus: S.optional(S.String),

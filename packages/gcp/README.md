@@ -151,3 +151,58 @@ const program = createUsersSettingsSendAs({
 Each layer caches its own token, so keep one layer per user. Without
 `subject`, `fromImpersonatedServiceAccount` returns the service account's own
 token.
+
+## Google Ads
+
+`googleads_v26` is the Google Ads API: accounts, GAQL reporting, campaigns,
+ad groups, ads, keywords, assets, recommendations and conversions. Request the
+`adwords` scope; a user login needs it at login time
+(`gcloud auth application-default login --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform`).
+Google no longer needs a developer token: the access level belongs to the
+Google Cloud project of your OAuth client or service account.
+
+```ts
+import { Effect, Layer } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import { fromApplicationDefault } from "@distilled.cloud/gcp";
+import * as Ads from "@distilled.cloud/gcp/googleads_v26";
+
+const Live = Layer.mergeAll(
+  FetchHttpClient.layer,
+  fromApplicationDefault({ scopes: ["https://www.googleapis.com/auth/adwords"] }),
+);
+
+const program = Effect.gen(function* () {
+  // Accounts these credentials can reach: ["customers/1234567890", ...]
+  const { resourceNames } = yield* Ads.listAccessibleCustomersCustomers({});
+
+  // Reporting: any GAQL query, 10,000 rows per page.
+  const report = yield* Ads.searchCustomersGoogleAds({
+    customerId: "1234567890",
+    loginCustomerId: "9876543210", // only when a manager account calls a client account
+    query:
+      "SELECT campaign.id, campaign.name, metrics.clicks FROM campaign WHERE segments.date DURING LAST_7_DAYS",
+  });
+
+  // Writes: pause a campaign. `validateOnly: true` checks it without applying it.
+  yield* Ads.mutateCustomersCampaigns({
+    customerId: "1234567890",
+    loginCustomerId: "9876543210",
+    operations: [
+      {
+        update: { resourceName: "customers/1234567890/campaigns/111", status: "PAUSED" },
+        updateMask: "status",
+      },
+    ],
+  });
+
+  return { resourceNames, rows: report.results ?? [] };
+});
+
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+Every operation takes `loginCustomerId` and `linkedCustomerId`, sent as the
+`login-customer-id` and `linked-customer-id` headers. Use
+`searchCustomersGoogleAds` for reports: `searchStreamCustomersGoogleAds`
+returns a JSON array, and its type describes one element.

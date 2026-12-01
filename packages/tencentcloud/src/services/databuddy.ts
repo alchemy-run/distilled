@@ -67,6 +67,99 @@ export interface AddWorkspaceUsersResponse {
   Data?: PlatformStatusRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface AttachTagInfo {
+  TagId: number | null;
+  TagName: string | null;
+  TagValueId: number | null;
+  TagValue: string | null;
+  Type: number | null;
+  CreateCustomTag: boolean | null;
+}
+export type AttachTagInfoList = Array<AttachTagInfo>;
+export interface AssetFieldTagInfo {
+  TagId?: number | undefined;
+  TagName?: string | undefined;
+  Type?: number | undefined;
+  FieldName?: string | undefined;
+  FieldType?: string | undefined;
+  TagValueId?: number | undefined;
+  TagValue?: string | undefined;
+}
+export type AssetFieldTagInfoList = Array<AssetFieldTagInfo>;
+export interface AttachAssetTagItem {
+  AssetType: string;
+  AssetGuid: string;
+  Tags?: AttachTagInfoList | undefined;
+  FieldTags?: AssetFieldTagInfoList | undefined;
+}
+export type AttachAssetTagItemList = Array<AttachAssetTagItem>;
+export interface BatchAttachAssetTagRequest {
+  WorkspaceId: string;
+  Items?: AttachAssetTagItemList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AttachAssetTagResult {
+  Success?: boolean | undefined;
+  Message?: string | undefined;
+}
+export type AttachAssetTagResultList = Array<AttachAssetTagResult>;
+export interface BatchAttachAssetTagRsp {
+  SuccessCount?: number | undefined;
+  FailureCount?: number | undefined;
+  Results?: AttachAssetTagResultList | undefined;
+}
+export interface BatchAttachAssetTagResponse {
+  Data?: BatchAttachAssetTagRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface AnalysisSpaceResourceItem {
+  ResourceType: string;
+  ResourceId: string;
+  ConnectionId?: string | undefined;
+  IsExternal?: boolean | undefined;
+  CatalogSource?: string | undefined;
+}
+export type AnalysisSpaceResourceItemList = Array<AnalysisSpaceResourceItem>;
+export interface CreateAnalysisSpaceRequest {
+  WorkspaceId: string;
+  Name: string;
+  Description?: string | undefined;
+  Resources?: AnalysisSpaceResourceItemList | undefined;
+  ExampleQuestions?: StringList | undefined;
+  SpaceType?: number | undefined;
+  ComputeResourceId?: string | undefined;
+  ClusterType?: string | undefined;
+  HomepageImage?: string | undefined;
+  WelcomeMessage?: string | undefined;
+  Avatar?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateAnalysisSpaceRsp {
+  AnalysisSpaceId?: string | undefined;
+}
+export interface CreateAnalysisSpaceResponse {
+  Data?: CreateAnalysisSpaceRsp | undefined;
+  RequestId?: string | undefined;
+}
+export type LongList = Array<number>;
+export interface MetaCollectTriggerConfig {
+  CycleType: string;
+  ConfigMode?: string | null | undefined;
+  CrontabExpression?: string | null | undefined;
+  SchedulerTimeZone?: string | null | undefined;
+  StartTime?: string | null | undefined;
+  EndTime?: string | null | undefined;
+  Minute?: number | null | undefined;
+  Hour?: number | null | undefined;
+  WeekDays?: LongList | null | undefined;
+  MonthDays?: LongList | null | undefined;
+}
+export interface CatalogAutoCollectConfig {
+  ResourceGroupId: string;
+  TriggerConfig: MetaCollectTriggerConfig;
+}
 export interface CreateCatalogRequest {
   Name: string;
   Type: string;
@@ -75,11 +168,13 @@ export interface CreateCatalogRequest {
   ConnectionId?: string | undefined;
   CatalogSource?: string | undefined;
   ConnectionCatalogName?: string | undefined;
+  AutoCollectConfig?: CatalogAutoCollectConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface CreateCatalogRsp {
   CatalogId?: string | null | undefined;
+  MetaCollectTaskConfigured?: boolean | undefined;
 }
 export interface CreateCatalogResponse {
   Data?: CreateCatalogRsp | null | undefined;
@@ -359,6 +454,101 @@ export interface CreateModelVersionResponse {
   Data?: CreateModelVersionRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface CreateQueryRequest {
+  QueryName: string;
+  WorkspaceId: string;
+  ParentFolderId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface QueryConfig {
+  AdvanceConfig?: string | null | undefined;
+  DefaultCatalog?: string | null | undefined;
+  DefaultSchema?: string | null | undefined;
+  ExtraParams?: string | null | undefined;
+  Params?: string | null | undefined;
+  ResourceId?: string | null | undefined;
+  SqlSyntax?: string | null | undefined;
+  ClusterId?: string | null | undefined;
+  DefaultCatalogSource?: string | null | undefined;
+}
+export interface QueryStorage {
+  Content?: string | undefined;
+  StoragePath?: string | undefined;
+  StorageType?: number | undefined;
+}
+export interface QueryRsp {
+  AppId?: string | undefined;
+  CreateTime?: string | undefined;
+  CreateUserUin?: string | undefined;
+  InchargeUserUin?: string | undefined;
+  ParentFolderId?: string | undefined;
+  Path?: string | undefined;
+  Permissions?: string | undefined;
+  QueryConfig?: QueryConfig | null | undefined;
+  QueryId?: string | undefined;
+  QueryName?: string | undefined;
+  ReleaseStatus?: boolean | undefined;
+  Status?: string | undefined;
+  Storage?: QueryStorage | null | undefined;
+  UpdateTime?: string | undefined;
+  UpdateUserUin?: string | undefined;
+  WorkspaceId?: string | undefined;
+}
+export interface CreateQueryResponse {
+  Data?: QueryRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ScheduledTaskFile {
+  FileId?: string | undefined;
+  Name?: string | undefined;
+  CosUrl?: string | undefined;
+}
+export type ScheduledTaskFileList = Array<ScheduledTaskFile>;
+export interface CreateScheduledTaskRequest {
+  WorkspaceId: string;
+  Name: string;
+  Prompt: string;
+  Schedule: string;
+  SessionType: number;
+  ScheduleType: number;
+  AnalysisSpaceId?: string | undefined;
+  SkillIds?: string | undefined;
+  ModelId?: string | undefined;
+  StartTime?: string | undefined;
+  EndTime?: string | undefined;
+  MCPIds?: string | undefined;
+  Files?: ScheduledTaskFileList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ScheduledTaskDetail {
+  ScheduledTaskId?: string | undefined;
+  Name?: string | undefined;
+  Prompt?: string | undefined;
+  Schedule?: string | undefined;
+  Status?: number | undefined;
+  SessionType?: number | undefined;
+  AnalysisSpaceId?: string | undefined;
+  WorkspaceId?: string | undefined;
+  CreateUserUin?: string | undefined;
+  CreateTime?: string | undefined;
+  ModifyTime?: string | undefined;
+  StartTime?: string | undefined;
+  EndTime?: string | undefined;
+  SkillIds?: string | undefined;
+  ModelId?: string | undefined;
+  ScheduleType?: number | undefined;
+  UpdateUserUin?: string | undefined;
+  MCPIds?: string | undefined;
+}
+export interface CreateScheduledTaskRsp {
+  Task?: ScheduledTaskDetail | undefined;
+}
+export interface CreateScheduledTaskResponse {
+  Data?: CreateScheduledTaskRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface CreateSchemaRequest {
   CatalogName: string;
   Name: string;
@@ -384,6 +574,65 @@ export interface CreateSchemaRsp {
 }
 export interface CreateSchemaResponse {
   Data?: CreateSchemaRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateTagValueInfo {
+  TagValue: string;
+  Weight?: number | undefined;
+}
+export type CreateTagValueInfoList = Array<CreateTagValueInfo>;
+export interface CreateTagInfo {
+  Name: string;
+  Description?: string | undefined;
+  Control?: number | undefined;
+  TagValues?: CreateTagValueInfoList | undefined;
+  Type?: number | undefined;
+  SourceType?: number | undefined;
+  SecurityTypes?: StringList | undefined;
+  PolicyId?: string | undefined;
+  PolicyBindingWorkspaceId?: string | undefined;
+}
+export type CreateTagInfoList = Array<CreateTagInfo>;
+export interface CreateTagsRequest {
+  WorkspaceId: string;
+  Tags: CreateTagInfoList;
+  Source?: string | undefined;
+  Shared?: boolean | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface TagIdRelation {
+  TagId?: string | undefined;
+  TagValueIds?: StringList | undefined;
+}
+export type TagIdRelationList = Array<TagIdRelation>;
+export interface CreateTagValueResultItem {
+  TagValue?: string | undefined;
+  TagValueId?: string | undefined;
+  Result?: number | undefined;
+  IsNewAdd?: boolean | undefined;
+  ErrorCode?: string | undefined;
+  ErrorMessage?: string | undefined;
+}
+export type CreateTagValueResultItemList = Array<CreateTagValueResultItem>;
+export interface CreateTagResultItem {
+  TagName?: string | undefined;
+  TagId?: string | undefined;
+  Result?: number | undefined;
+  IsNewAdd?: boolean | undefined;
+  ErrorCode?: string | undefined;
+  ErrorMessage?: string | undefined;
+  TagValues?: CreateTagValueResultItemList | undefined;
+}
+export type CreateTagResultItemList = Array<CreateTagResultItem>;
+export interface CreateTagsRsp {
+  Message?: string | undefined;
+  TagIds?: StringList | undefined;
+  Tags?: TagIdRelationList | undefined;
+  Items?: CreateTagResultItemList | null | undefined;
+}
+export interface CreateTagsResponse {
+  Data?: CreateTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateVolumeRequest {
@@ -617,6 +866,20 @@ export interface CreateWorkspaceRoleResponse {
   Data?: CreateWorkspaceRoleResult | undefined;
   RequestId?: string | undefined;
 }
+export interface DeleteAnalysisSpaceRequest {
+  AnalysisSpaceId: string;
+  WorkspaceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteAnalysisSpaceRsp {
+  AnalysisSpaceId?: string | undefined;
+  Status?: boolean | undefined;
+}
+export interface DeleteAnalysisSpaceResponse {
+  Data?: DeleteAnalysisSpaceRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface DeleteCatalogRequest {
   CatalogName: string;
   WorkspaceId: string;
@@ -630,6 +893,22 @@ export interface DeleteCatalogRsp {
 }
 export interface DeleteCatalogResponse {
   Data?: DeleteCatalogRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface DeleteComputeRequest {
+  WorkspaceId: string;
+  ComputeResourceId?: string | undefined;
+  ResourceId?: string | undefined;
+  ForceDelete?: boolean | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteComputeRsp {
+  HasRunningTasks?: boolean | undefined;
+  Status?: boolean | undefined;
+}
+export interface DeleteComputeResponse {
+  Data?: DeleteComputeRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteConsoleGroupsRequest {
@@ -697,6 +976,31 @@ export interface DeleteModelResponse {
   Data?: DeleteModelRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface DeleteQueryRequest {
+  QueryId: string;
+  WorkspaceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteQueryRsp {
+  QueryId?: string | undefined;
+  Status?: boolean | undefined;
+}
+export interface DeleteQueryResponse {
+  Data?: DeleteQueryRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface DeleteScheduledTaskRequest {
+  WorkspaceId: string;
+  ScheduledTaskId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type DeleteScheduledTaskRsp = AddConsoleUsersRsp;
+export interface DeleteScheduledTaskResponse {
+  Data?: AddConsoleUsersRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface DeleteSchemaRequest {
   CatalogName: string;
   SchemaName: string;
@@ -724,6 +1028,20 @@ export interface DeleteTableRequest {
 export type DeleteTableRsp = DeleteCatalogRsp;
 export interface DeleteTableResponse {
   Data?: DeleteCatalogRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface DeleteTagsRequest {
+  WorkspaceId: string;
+  TagIds: StringList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteTagsRsp {
+  Message?: string | undefined;
+  TagIds?: StringList | undefined;
+}
+export interface DeleteTagsResponse {
+  Data?: DeleteTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteViewRequest {
@@ -782,6 +1100,74 @@ export interface DeleteWorkspaceRoleRequest {
 export type DeleteWorkspaceRoleResult = AddConsoleUsersRsp;
 export interface DeleteWorkspaceRoleResponse {
   Data?: AddConsoleUsersRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface GetAnalysisSpaceRequest {
+  AnalysisSpaceId: string;
+  WorkspaceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AnalysisSpacePermissionInfo {
+  Permission?: string | undefined;
+  AuthList?: StringList | undefined;
+}
+export interface GetAnalysisSpaceRsp {
+  AnalysisSpaceId?: string | undefined;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  CreateUserUin?: string | undefined;
+  CreateTime?: string | undefined;
+  UpdateUserUin?: string | undefined;
+  ModifyTime?: string | undefined;
+  ExampleQuestions?: StringList | undefined;
+  PermissionInfo?: AnalysisSpacePermissionInfo | undefined;
+  KbId?: string | undefined;
+  SpaceType?: number | undefined;
+  ComputeResourceId?: string | undefined;
+  ClusterType?: string | undefined;
+  HomepageImage?: string | null | undefined;
+  WelcomeMessage?: string | null | undefined;
+  ShowSql?: number | null | undefined;
+  OwnerName?: string | null | undefined;
+  Avatar?: string | null | undefined;
+}
+export interface GetAnalysisSpaceResponse {
+  Data?: GetAnalysisSpaceRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface AssetItem {
+  AssetType: string;
+  AssetGuid: string;
+}
+export type AssetItemList = Array<AssetItem>;
+export interface GetAssetTagsRequest {
+  WorkspaceId: string;
+  QueryItems: AssetItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AssetTagInfo {
+  TagId?: string | undefined;
+  TagName?: string | undefined;
+  TagValueId?: string | undefined;
+  TagValue?: string | undefined;
+  IsDeleted?: boolean | undefined;
+  Type?: number | undefined;
+}
+export type AssetTagInfoList = Array<AssetTagInfo>;
+export interface AssetTagsResult {
+  AssetType?: string | undefined;
+  AssetGuid?: string | undefined;
+  Tags?: AssetTagInfoList | undefined;
+}
+export type AssetTagsResultList = Array<AssetTagsResult>;
+export interface GetAssetTagsRsp {
+  Items?: AssetTagsResultList | undefined;
+  TotalCount?: number | undefined;
+}
+export interface GetAssetTagsResponse {
+  Data?: GetAssetTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface FetchOption {
@@ -985,6 +1371,46 @@ export interface GetModelVersionResponse {
   Data?: GetModelVersionRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface GetQueryRequest {
+  WorkspaceId: string;
+  IncludeContent?: boolean | undefined;
+  QueryId?: string | undefined;
+  QueryPath?: string | undefined;
+  VersionId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface GetQueryResponse {
+  Data?: QueryRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface GetQueryRunRequest {
+  ExecutionId: string;
+  RunId: string;
+  WorkspaceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface QueryResultColumn {
+  ColumnName?: string | undefined;
+  ColumnType?: string | undefined;
+  Comment?: string | undefined;
+}
+export type QueryResultColumnList = Array<QueryResultColumn>;
+export interface GetQueryRunRsp {
+  Content?: string | undefined;
+  CostTime?: string | undefined;
+  CreateTime?: string | undefined;
+  DashBoardConf?: string | undefined;
+  Data?: string | undefined;
+  ResultFilePath?: string | undefined;
+  ResultSchema?: QueryResultColumnList | undefined;
+  TotalCount?: string | undefined;
+}
+export interface GetQueryRunResponse {
+  Data?: GetQueryRunRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface GetSchemaRequest {
   CatalogName: string;
   SchemaName: string;
@@ -1183,6 +1609,36 @@ export interface GetTablesRsp {
 }
 export interface GetTablesResponse {
   Data?: GetTablesRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface TagValueQueryItem {
+  TagId: string;
+  TagValueIds?: StringList | undefined;
+}
+export type TagValueQueryItemList = Array<TagValueQueryItem>;
+export interface GetTagsRequest {
+  WorkspaceId: string;
+  QueryItems: TagValueQueryItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface TagValueResultItem {
+  TagValueId?: string | undefined;
+  TagValue?: string | undefined;
+}
+export type TagValueResultItemList = Array<TagValueResultItem>;
+export interface TagInfoResult {
+  TagId?: string | undefined;
+  TagName?: string | undefined;
+  TagValues?: TagValueResultItemList | undefined;
+}
+export type TagInfoResultList = Array<TagInfoResult>;
+export interface GetTagsRsp {
+  Message?: string | undefined;
+  Items?: TagInfoResultList | undefined;
+}
+export interface GetTagsResponse {
+  Data?: GetTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface GetViewRequest {
@@ -1447,6 +1903,33 @@ export interface GetWorkspaceResponse {
   Data?: GetWorkspaceRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface PermissionGrantItem {
+  PrincipalUin?: string | undefined;
+  PrincipalType?: string | undefined;
+  EntityId?: string | undefined;
+  EntityType?: string | undefined;
+  Permission?: string | undefined;
+}
+export type PermissionGrantItemList = Array<PermissionGrantItem>;
+export interface GrantEntityPermissionRequest {
+  WorkspaceId: string;
+  Grants: PermissionGrantItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface PermissionFailItem {
+  Grant?: PermissionGrantItem | undefined;
+  FailReason?: string | undefined;
+}
+export type PermissionFailItemList = Array<PermissionFailItem>;
+export interface GrantEntityPermissionRsp {
+  AllSuccess?: boolean | undefined;
+  FailedItems?: PermissionFailItemList | undefined;
+}
+export interface GrantEntityPermissionResponse {
+  Data?: GrantEntityPermissionRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface KillWorkflowRunRequest {
   WorkspaceId: string;
   WorkflowId: string;
@@ -1470,6 +1953,43 @@ export interface AsyncActionRsp {
 }
 export interface KillWorkflowRunResponse {
   Data?: AsyncActionRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListAnalysisSpacesRequest {
+  WorkspaceId: string;
+  SpaceType?: number | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  Keyword?: string | undefined;
+  AnalysisSpaceIds?: StringList | undefined;
+  StartUpdateTime?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface AnalysisSpaceListItem {
+  AnalysisSpaceId?: string | undefined;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  CreateUserUin?: string | undefined;
+  CreateTime?: string | undefined;
+  SpaceType?: number | undefined;
+  ComputeResourceId?: string | null | undefined;
+  ClusterType?: string | null | undefined;
+  OwnerName?: string | null | undefined;
+  Avatar?: string | null | undefined;
+  UpdateUserUin?: string | null | undefined;
+  ModifyTime?: string | null | undefined;
+}
+export type AnalysisSpaceListItemList = Array<AnalysisSpaceListItem>;
+export interface ListAnalysisSpacesRsp {
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalCount?: number | undefined;
+  TotalPageNumber?: number | undefined;
+  Items?: AnalysisSpaceListItemList | undefined;
+}
+export interface ListAnalysisSpacesResponse {
+  Data?: ListAnalysisSpacesRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface ListCatalogNamesRequest {
@@ -1648,6 +2168,67 @@ export interface ListConsoleUsersResponse {
   Data?: ListConsoleUsersRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface ListEntityPermissionsRequest {
+  WorkspaceId: string;
+  EntityId: string;
+  EntityType: string;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface PermissionGrant {
+  PrincipalUin?: string | undefined;
+  PrincipalType?: string | undefined;
+  PrincipalName?: string | undefined;
+  Permission?: string | undefined;
+  IsInherit?: boolean | undefined;
+  IsOwner?: boolean | undefined;
+  IsAdmin?: boolean | undefined;
+}
+export type PermissionGrantList = Array<PermissionGrant>;
+export interface ListEntityPermissionsRsp {
+  Items?: PermissionGrantList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalCount?: number | undefined;
+  TotalPageNumber?: number | undefined;
+}
+export interface ListEntityPermissionsResponse {
+  Data?: ListEntityPermissionsRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListEntityPermissionScopesRequest {
+  EntityType: string;
+  WorkspaceId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ListEntityPermissionScopesRsp {
+  Permissions?: StringList | undefined;
+}
+export interface ListEntityPermissionScopesResponse {
+  Data?: ListEntityPermissionScopesRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListEntityTypeMetasRequest {
+  WorkspaceId: string;
+  SceneType?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface EntityTypeMeta {
+  EntityType?: string | undefined;
+  DisplayName?: string | undefined;
+}
+export type EntityTypeMetaList = Array<EntityTypeMeta>;
+export interface ListEntityTypeMetasRsp {
+  Items?: EntityTypeMetaList | undefined;
+}
+export interface ListEntityTypeMetasResponse {
+  Data?: ListEntityTypeMetasRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface ListFeatureTablesRequest {
   WorkspaceId: string;
   Keyword?: string | undefined;
@@ -1761,30 +2342,115 @@ export interface ListModelsResponse {
   Data?: ListModelsRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface ListQueriesRequest {
+  WorkspaceId: string;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  StartUpdateTime?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface QueryBrief {
+  QueryId?: string | undefined;
+  UpdateTime?: string | undefined;
+}
+export type QueryBriefList = Array<QueryBrief>;
+export interface ListQueriesRsp {
+  Items?: QueryBriefList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalCount?: string | undefined;
+  TotalPageNumber?: string | undefined;
+}
+export interface ListQueriesResponse {
+  Data?: ListQueriesRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListQueryRunsRequest {
+  QueryId: string;
+  WorkspaceId: string;
+  EndTime?: number | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  RunIds?: StringList | undefined;
+  StartTime?: number | undefined;
+  VersionId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface QueryRunExecution {
+  Content?: string | undefined;
+  EndTime?: string | undefined;
+  ErrorMessage?: string | undefined;
+  ExecutionId?: string | undefined;
+  ExecutionName?: string | undefined;
+  StartTime?: string | undefined;
+  Status?: string | undefined;
+  TimeCost?: string | undefined;
+}
+export type QueryRunExecutionList = Array<QueryRunExecution>;
+export interface QueryRun {
+  EndTime?: string | undefined;
+  ErrorMessage?: string | undefined;
+  Executions?: QueryRunExecutionList | undefined;
+  QueryId?: string | undefined;
+  RunId?: string | undefined;
+  RunName?: string | undefined;
+  StartTime?: string | undefined;
+  Status?: string | undefined;
+  TimeCost?: string | undefined;
+  SqlSyntax?: string | null | undefined;
+}
+export type QueryRunList = Array<QueryRun>;
+export interface ListQueryRunsRsp {
+  Items?: QueryRunList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalCount?: string | undefined;
+  TotalPageNumber?: string | undefined;
+}
+export interface ListQueryRunsResponse {
+  Data?: ListQueryRunsRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListReleasedQueriesRequest {
+  WorkspaceId: string;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  QueryName?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ReleasedQuery {
+  NodePath?: string | undefined;
+  QueryConfig?: QueryConfig | null | undefined;
+  QueryId?: string | undefined;
+  QueryName?: string | undefined;
+  VersionId?: string | undefined;
+}
+export type ReleasedQueryList = Array<ReleasedQuery>;
+export interface ListReleasedQueriesRsp {
+  Items?: ReleasedQueryList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalCount?: string | undefined;
+  TotalPageNumber?: string | undefined;
+}
+export interface ListReleasedQueriesResponse {
+  Data?: ListReleasedQueriesRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListScheduledTaskLogsRequest {
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ListScheduledTaskLogsResponse {
+  RequestId?: string | undefined;
+}
 export interface ListScheduledTasksRequest {
   WorkspaceId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
-}
-export interface ScheduledTaskDetail {
-  ScheduledTaskId?: string | undefined;
-  Name?: string | undefined;
-  Prompt?: string | undefined;
-  Schedule?: string | undefined;
-  Status?: number | undefined;
-  SessionType?: number | undefined;
-  AnalysisSpaceId?: string | undefined;
-  WorkspaceId?: string | undefined;
-  CreateUserUin?: string | undefined;
-  CreateTime?: string | undefined;
-  ModifyTime?: string | undefined;
-  StartTime?: string | undefined;
-  EndTime?: string | undefined;
-  SkillIds?: string | undefined;
-  ModelId?: string | undefined;
-  ScheduleType?: number | undefined;
-  UpdateUserUin?: string | undefined;
-  MCPIds?: string | undefined;
 }
 export type ScheduledTaskDetailList = Array<ScheduledTaskDetail>;
 export interface ListScheduledTasksRsp {
@@ -1866,6 +2532,68 @@ export interface ListTablesRsp {
 }
 export interface ListTablesResponse {
   Data?: ListTablesRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface ListTagsRequest {
+  WorkspaceId: string;
+  TagIds?: StringList | undefined;
+  TagNames?: StringList | undefined;
+  Control?: number | undefined;
+  Types?: LongList | undefined;
+  KeyWord?: string | undefined;
+  OrderBy?: StringList | undefined;
+  SourceTypes?: LongList | undefined;
+  SecurityTypes?: StringList | undefined;
+  PolicyBindStatus?: number | undefined;
+  Shared?: boolean | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface TagValueItem {
+  TagValueId?: string | undefined;
+  TagId?: string | undefined;
+  TagValue?: string | undefined;
+  Weight?: number | undefined;
+  CreateUserUin?: string | undefined;
+  UpdateUserUin?: string | undefined;
+  CreateTime?: string | undefined;
+  ModifyTime?: string | undefined;
+}
+export type TagValueItemList = Array<TagValueItem>;
+export interface TagMaskPolicyBrief {
+  PolicyId?: string | undefined;
+  PolicyName?: string | undefined;
+  BindTime?: string | undefined;
+}
+export interface TagItem {
+  TagId?: string | undefined;
+  TagName?: string | undefined;
+  Description?: string | undefined;
+  WorkspaceId?: string | undefined;
+  Control?: number | undefined;
+  CreateUserUin?: string | undefined;
+  UpdateUserUin?: string | undefined;
+  CreateTime?: string | undefined;
+  ModifyTime?: string | undefined;
+  TagValues?: TagValueItemList | undefined;
+  Type?: number | undefined;
+  SourceType?: number | undefined;
+  SecurityTypes?: StringList | undefined;
+  MaskPolicy?: TagMaskPolicyBrief | undefined;
+}
+export type TagItemList = Array<TagItem>;
+export interface ListTagsRsp {
+  Message?: string | undefined;
+  Items?: TagItemList | undefined;
+  TotalCount?: number | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
+  TotalPageNumber?: number | undefined;
+}
+export interface ListTagsResponse {
+  Data?: ListTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface ListViewNamesRequest {
@@ -2193,7 +2921,6 @@ export interface ListWorkspaceRolesResponse {
   Data?: ListWorkspaceRolesRsp | undefined;
   RequestId?: string | undefined;
 }
-export type LongList = Array<number>;
 export interface ListWorkspacesRequest {
   WorkspaceId?: string | undefined;
   WorkspaceKeyword?: string | undefined;
@@ -2255,6 +2982,19 @@ export interface ListWorkspaceUsersRsp {
 }
 export interface ListWorkspaceUsersResponse {
   Data?: ListWorkspaceUsersRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface PublishQueryRequest {
+  QueryId: string;
+  WorkspaceId: string;
+  QueryConfig?: QueryConfig | undefined;
+  Storage?: QueryStorage | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type PublishQueryRsp = AddConsoleUsersRsp;
+export interface PublishQueryResponse {
+  Data?: AddConsoleUsersRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface ReadProductJsonRequest {
@@ -2337,6 +3077,17 @@ export interface RerunWorkflowRunRequest {
 }
 export interface RerunWorkflowRunResponse {
   Data?: AsyncActionRsp | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface RevokeEntityPermissionRequest {
+  WorkspaceId: string;
+  Grants: PermissionGrantItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type RevokeEntityPermissionRsp = GrantEntityPermissionRsp;
+export interface RevokeEntityPermissionResponse {
+  Data?: GrantEntityPermissionRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface RunWorkflowRequest {
@@ -2498,6 +3249,26 @@ export interface UnbindWorkflowBundleResponse {
   Data?: PlatformStatusRsp | null | undefined;
   RequestId?: string | undefined;
 }
+export interface UpdateAnalysisSpaceRequest {
+  AnalysisSpaceId: string;
+  WorkspaceId: string;
+  ExampleQuestions: StringList;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  ComputeResourceId?: string | undefined;
+  ClusterType?: string | undefined;
+  HomepageImage?: string | undefined;
+  WelcomeMessage?: string | undefined;
+  ShowSql?: number | undefined;
+  Avatar?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type UpdateAnalysisSpaceRsp = CreateAnalysisSpaceRsp;
+export interface UpdateAnalysisSpaceResponse {
+  Data?: CreateAnalysisSpaceRsp | undefined;
+  RequestId?: string | undefined;
+}
 export interface UpdateCatalogRequest {
   CatalogName: string;
   WorkspaceId: string;
@@ -2536,6 +3307,17 @@ export interface UpdateConsoleUsersRequest {
 export type UpdateConsoleUsersRsp = AddConsoleUsersRsp;
 export interface UpdateConsoleUsersResponse {
   Data?: AddConsoleUsersRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface UpdateEntityPermissionRequest {
+  WorkspaceId: string;
+  Grants: PermissionGrantItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type UpdateEntityPermissionRsp = GrantEntityPermissionRsp;
+export interface UpdateEntityPermissionResponse {
+  Data?: GrantEntityPermissionRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface UpdateFileRequest {
@@ -2659,6 +3441,32 @@ export interface UpdateModelVersionResponse {
   Data?: GetModelVersionRsp | undefined;
   RequestId?: string | undefined;
 }
+export interface UpdateQueryRequest {
+  QueryId: string;
+  WorkspaceId: string;
+  QueryConfig?: QueryConfig | undefined;
+  Storage?: QueryStorage | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateQueryResponse {
+  Data?: QueryRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface UpdateScheduledTaskRequest {
+  WorkspaceId: string;
+  ScheduledTaskId: string;
+  Files?: ScheduledTaskFileList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateScheduledTaskRsp {
+  Task?: ScheduledTaskDetail | null | undefined;
+}
+export interface UpdateScheduledTaskResponse {
+  Data?: UpdateScheduledTaskRsp | null | undefined;
+  RequestId?: string | undefined;
+}
 export interface UpdateSchemaRequest {
   CatalogName: string;
   SchemaName: string;
@@ -2723,6 +3531,41 @@ export interface UpdateTableColumnRsp {
 }
 export interface UpdateTableColumnResponse {
   Data?: UpdateTableColumnRsp | undefined;
+  RequestId?: string | undefined;
+}
+export interface UpdateTagValueInfo {
+  TagValueId: number;
+  TagValue?: string | undefined;
+  Weight?: number | undefined;
+  DeleteFlag?: boolean | undefined;
+}
+export type UpdateTagValueInfoList = Array<UpdateTagValueInfo>;
+export interface UpdateSecurityTypes {
+  SecurityTypes?: StringList | undefined;
+}
+export interface UpdatePolicyAttaching {
+  PolicyId?: string | undefined;
+  WorkspaceId?: string | undefined;
+}
+export interface UpdateTagInfo {
+  TagId: number;
+  Name?: string | undefined;
+  Description?: string | undefined;
+  Control?: number | undefined;
+  TagValues?: UpdateTagValueInfoList | undefined;
+  SecurityTypes?: UpdateSecurityTypes | undefined;
+  Policy?: UpdatePolicyAttaching | undefined;
+}
+export type UpdateTagInfoList = Array<UpdateTagInfo>;
+export interface UpdateTagsRequest {
+  WorkspaceId: string;
+  Tags: UpdateTagInfoList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export type UpdateTagsRsp = DeleteTagsRsp;
+export interface UpdateTagsResponse {
+  Data?: DeleteTagsRsp | undefined;
   RequestId?: string | undefined;
 }
 export interface UpdateViewRequest {
@@ -2880,7 +3723,7 @@ export const addWorkspaceGroups: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<AddWorkspaceGroupsRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<AddWorkspaceGroupsResponse>,
+  output: __S(128, __c4, 0) as any as S.Schema<AddWorkspaceGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2896,14 +3739,48 @@ export const addWorkspaceUsers: API.OperationMethod<
   AddWorkspaceUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<AddWorkspaceUsersRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<AddWorkspaceUsersResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<AddWorkspaceUsersRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<AddWorkspaceUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddWorkspaceUsers",
+}));
+
+export type BatchAttachAssetTagError = TencentCloudOpError;
+export const batchAttachAssetTag: API.OperationMethod<
+  BatchAttachAssetTagRequest,
+  BatchAttachAssetTagResponse,
+  BatchAttachAssetTagError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2918, __c91, 6) as any as S.Schema<BatchAttachAssetTagRequest>,
+  output: __S(2922, __c91, 10) as any as S.Schema<BatchAttachAssetTagResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchAttachAssetTag",
+}));
+
+export type CreateAnalysisSpaceError = TencentCloudOpError;
+export const createAnalysisSpace: API.OperationMethod<
+  CreateAnalysisSpaceRequest,
+  CreateAnalysisSpaceResponse,
+  CreateAnalysisSpaceError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3330, __c104, 2) as any as S.Schema<CreateAnalysisSpaceRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<CreateAnalysisSpaceResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAnalysisSpace",
 }));
 
 export type CreateCatalogError = TencentCloudOpError;
@@ -2913,8 +3790,8 @@ export const createCatalog: API.OperationMethod<
   CreateCatalogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<CreateCatalogRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<CreateCatalogResponse>,
+  input: __S(3938, __c123, 2) as any as S.Schema<CreateCatalogRequest>,
+  output: __S(3940, __c123, 4) as any as S.Schema<CreateCatalogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2930,8 +3807,8 @@ export const createConsoleGroup: API.OperationMethod<
   CreateConsoleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<CreateConsoleGroupRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<CreateConsoleGroupResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<CreateConsoleGroupRequest>,
+  output: __S(4578, __c143, 2) as any as S.Schema<CreateConsoleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2947,8 +3824,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2822, __c88, 6) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(2824, __c88, 8) as any as S.Schema<CreateExperimentResponse>,
+  input: __S(5158, __c161, 6) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(5160, __c161, 8) as any as S.Schema<CreateExperimentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2964,8 +3841,8 @@ export const createFile: API.OperationMethod<
   CreateFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<CreateFileRequest>,
-  output: __S(3302, __c103, 6) as any as S.Schema<CreateFileResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<CreateFileRequest>,
+  output: __S(5606, __c175, 6) as any as S.Schema<CreateFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2981,8 +3858,8 @@ export const createFolder: API.OperationMethod<
   CreateFolderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<CreateFolderRequest>,
-  output: __S(3682, __c115, 2) as any as S.Schema<CreateFolderResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<CreateFolderRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<CreateFolderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2998,8 +3875,8 @@ export const createLocation: API.OperationMethod<
   CreateLocationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateLocationRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<CreateLocationResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateLocationRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateLocationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3015,8 +3892,8 @@ export const createModel: API.OperationMethod<
   CreateModelError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<CreateModelRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<CreateModelResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateModelRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<CreateModelResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3032,14 +3909,48 @@ export const createModelVersion: API.OperationMethod<
   CreateModelVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateModelVersionRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<CreateModelVersionResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<CreateModelVersionRequest>,
+  output: __S(1186, __c37, 2) as any as S.Schema<CreateModelVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateModelVersion",
+}));
+
+export type CreateQueryError = TencentCloudOpError;
+export const createQuery: API.OperationMethod<
+  CreateQueryRequest,
+  CreateQueryResponse,
+  CreateQueryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1536, __c48, 0) as any as S.Schema<CreateQueryRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<CreateQueryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuery",
+}));
+
+export type CreateScheduledTaskError = TencentCloudOpError;
+export const createScheduledTask: API.OperationMethod<
+  CreateScheduledTaskRequest,
+  CreateScheduledTaskResponse,
+  CreateScheduledTaskError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<CreateScheduledTaskRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<CreateScheduledTaskResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateScheduledTask",
 }));
 
 export type CreateSchemaError = TencentCloudOpError;
@@ -3049,14 +3960,31 @@ export const createSchema: API.OperationMethod<
   CreateSchemaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateSchemaRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<CreateSchemaResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<CreateSchemaRequest>,
+  output: __S(1985, __c62, 1) as any as S.Schema<CreateSchemaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSchema",
+}));
+
+export type CreateTagsError = TencentCloudOpError;
+export const createTags: API.OperationMethod<
+  CreateTagsRequest,
+  CreateTagsResponse,
+  CreateTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2052, __c64, 4) as any as S.Schema<CreateTagsRequest>,
+  output: __S(2060, __c64, 12) as any as S.Schema<CreateTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTags",
 }));
 
 export type CreateVolumeError = TencentCloudOpError;
@@ -3066,8 +3994,8 @@ export const createVolume: API.OperationMethod<
   CreateVolumeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateVolumeRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<CreateVolumeResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateVolumeRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<CreateVolumeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3083,8 +4011,8 @@ export const createWorkflow: API.OperationMethod<
   CreateWorkflowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateWorkflowRequest>,
-  output: __S(546, __c17, 2) as any as S.Schema<CreateWorkflowResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<CreateWorkflowRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<CreateWorkflowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3100,8 +4028,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<CreateWorkspaceResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<CreateWorkspaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3117,14 +4045,31 @@ export const createWorkspaceRole: API.OperationMethod<
   CreateWorkspaceRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<CreateWorkspaceRoleRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<CreateWorkspaceRoleResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<CreateWorkspaceRoleRequest>,
+  output: __S(2466, __c77, 2) as any as S.Schema<CreateWorkspaceRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWorkspaceRole",
+}));
+
+export type DeleteAnalysisSpaceError = TencentCloudOpError;
+export const deleteAnalysisSpace: API.OperationMethod<
+  DeleteAnalysisSpaceRequest,
+  DeleteAnalysisSpaceResponse,
+  DeleteAnalysisSpaceError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2560, __c80, 0) as any as S.Schema<DeleteAnalysisSpaceRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<DeleteAnalysisSpaceResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAnalysisSpace",
 }));
 
 export type DeleteCatalogError = TencentCloudOpError;
@@ -3134,14 +4079,31 @@ export const deleteCatalog: API.OperationMethod<
   DeleteCatalogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteCatalogRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteCatalogResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<DeleteCatalogRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<DeleteCatalogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCatalog",
+}));
+
+export type DeleteComputeError = TencentCloudOpError;
+export const deleteCompute: API.OperationMethod<
+  DeleteComputeRequest,
+  DeleteComputeResponse,
+  DeleteComputeError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2656, __c83, 0) as any as S.Schema<DeleteComputeRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<DeleteComputeResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCompute",
 }));
 
 export type DeleteConsoleGroupsError = TencentCloudOpError;
@@ -3151,7 +4113,7 @@ export const deleteConsoleGroups: API.OperationMethod<
   DeleteConsoleGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteConsoleGroupsRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<DeleteConsoleGroupsRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<DeleteConsoleGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3168,8 +4130,8 @@ export const deleteFile: API.OperationMethod<
   DeleteFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteFileRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<DeleteFileResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<DeleteFileRequest>,
+  output: __S(2722, __c85, 2) as any as S.Schema<DeleteFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3185,7 +4147,7 @@ export const deleteFolder: API.OperationMethod<
   DeleteFolderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteFolderRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<DeleteFolderRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<DeleteFolderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3202,8 +4164,8 @@ export const deleteLocation: API.OperationMethod<
   DeleteLocationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteLocationRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<DeleteLocationResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<DeleteLocationRequest>,
+  output: __S(2786, __c87, 2) as any as S.Schema<DeleteLocationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3219,14 +4181,48 @@ export const deleteModel: API.OperationMethod<
   DeleteModelError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteModelRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<DeleteModelResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<DeleteModelRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<DeleteModelResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteModel",
+}));
+
+export type DeleteQueryError = TencentCloudOpError;
+export const deleteQuery: API.OperationMethod<
+  DeleteQueryRequest,
+  DeleteQueryResponse,
+  DeleteQueryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2880, __c90, 0) as any as S.Schema<DeleteQueryRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<DeleteQueryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteQuery",
+}));
+
+export type DeleteScheduledTaskError = TencentCloudOpError;
+export const deleteScheduledTask: API.OperationMethod<
+  DeleteScheduledTaskRequest,
+  DeleteScheduledTaskResponse,
+  DeleteScheduledTaskError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2944, __c92, 0) as any as S.Schema<DeleteScheduledTaskRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<DeleteScheduledTaskResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteScheduledTask",
 }));
 
 export type DeleteSchemaError = TencentCloudOpError;
@@ -3236,8 +4232,8 @@ export const deleteSchema: API.OperationMethod<
   DeleteSchemaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteSchemaRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteSchemaResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DeleteSchemaRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<DeleteSchemaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3253,14 +4249,31 @@ export const deleteTable: API.OperationMethod<
   DeleteTableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteTableRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteTableResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<DeleteTableRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<DeleteTableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTable",
+}));
+
+export type DeleteTagsError = TencentCloudOpError;
+export const deleteTags: API.OperationMethod<
+  DeleteTagsRequest,
+  DeleteTagsResponse,
+  DeleteTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<DeleteTagsRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<DeleteTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTags",
 }));
 
 export type DeleteViewError = TencentCloudOpError;
@@ -3270,8 +4283,8 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteViewRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteViewResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeleteViewRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<DeleteViewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3287,8 +4300,8 @@ export const deleteVolume: API.OperationMethod<
   DeleteVolumeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteVolumeRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<DeleteVolumeResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DeleteVolumeRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<DeleteVolumeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3304,8 +4317,8 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteWorkflowRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<DeleteWorkflowResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<DeleteWorkflowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3321,7 +4334,7 @@ export const deleteWorkspace: API.OperationMethod<
   DeleteWorkspaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteWorkspaceRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<DeleteWorkspaceRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<DeleteWorkspaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3338,7 +4351,7 @@ export const deleteWorkspaceRole: API.OperationMethod<
   DeleteWorkspaceRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteWorkspaceRoleRequest>,
+  input: __S(3264, __c102, 0) as any as S.Schema<DeleteWorkspaceRoleRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<DeleteWorkspaceRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3348,6 +4361,40 @@ export const deleteWorkspaceRole: API.OperationMethod<
   span: "DeleteWorkspaceRole",
 }));
 
+export type GetAnalysisSpaceError = TencentCloudOpError;
+export const getAnalysisSpace: API.OperationMethod<
+  GetAnalysisSpaceRequest,
+  GetAnalysisSpaceResponse,
+  GetAnalysisSpaceError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3296, __c103, 0) as any as S.Schema<GetAnalysisSpaceRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<GetAnalysisSpaceResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAnalysisSpace",
+}));
+
+export type GetAssetTagsError = TencentCloudOpError;
+export const getAssetTags: API.OperationMethod<
+  GetAssetTagsRequest,
+  GetAssetTagsResponse,
+  GetAssetTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3394, __c106, 2) as any as S.Schema<GetAssetTagsRequest>,
+  output: __S(3400, __c106, 8) as any as S.Schema<GetAssetTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAssetTags",
+}));
+
 export type GetCatalogError = TencentCloudOpError;
 export const getCatalog: API.OperationMethod<
   GetCatalogRequest,
@@ -3355,8 +4402,8 @@ export const getCatalog: API.OperationMethod<
   GetCatalogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetCatalogRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<GetCatalogResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<GetCatalogRequest>,
+  output: __S(3426, __c107, 2) as any as S.Schema<GetCatalogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3372,8 +4419,8 @@ export const getFile: API.OperationMethod<
   GetFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetFileRequest>,
-  output: __S(3302, __c103, 6) as any as S.Schema<GetFileResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<GetFileRequest>,
+  output: __S(5606, __c175, 6) as any as S.Schema<GetFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3389,8 +4436,8 @@ export const getFileContent: API.OperationMethod<
   GetFileContentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetFileContentRequest>,
-  output: __S(1602, __c50, 2) as any as S.Schema<GetFileContentResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetFileContentRequest>,
+  output: __S(3554, __c111, 2) as any as S.Schema<GetFileContentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3406,8 +4453,8 @@ export const getFolder: API.OperationMethod<
   GetFolderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetFolderRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<GetFolderResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<GetFolderRequest>,
+  output: __S(3586, __c112, 2) as any as S.Schema<GetFolderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3423,8 +4470,8 @@ export const getLocation: API.OperationMethod<
   GetLocationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetLocationRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetLocationResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<GetLocationRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<GetLocationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3440,8 +4487,8 @@ export const getModel: API.OperationMethod<
   GetModelError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetModelRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<GetModelResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetModelRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<GetModelResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3457,14 +4504,48 @@ export const getModelVersion: API.OperationMethod<
   GetModelVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetModelVersionRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<GetModelVersionResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetModelVersionRequest>,
+  output: __S(3844, __c120, 4) as any as S.Schema<GetModelVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetModelVersion",
+}));
+
+export type GetQueryError = TencentCloudOpError;
+export const getQuery: API.OperationMethod<
+  GetQueryRequest,
+  GetQueryResponse,
+  GetQueryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<GetQueryRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<GetQueryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetQuery",
+}));
+
+export type GetQueryRunError = TencentCloudOpError;
+export const getQueryRun: API.OperationMethod<
+  GetQueryRunRequest,
+  GetQueryRunResponse,
+  GetQueryRunError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3904, __c122, 0) as any as S.Schema<GetQueryRunRequest>,
+  output: __S(3908, __c122, 4) as any as S.Schema<GetQueryRunResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetQueryRun",
 }));
 
 export type GetSchemaError = TencentCloudOpError;
@@ -3474,8 +4555,8 @@ export const getSchema: API.OperationMethod<
   GetSchemaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetSchemaRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetSchemaResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetSchemaRequest>,
+  output: __S(1985, __c62, 1) as any as S.Schema<GetSchemaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3491,8 +4572,8 @@ export const getSessionStatus: API.OperationMethod<
   GetSessionStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1954, __c61, 2) as any as S.Schema<GetSessionStatusRequest>,
-  output: __S(1958, __c61, 6) as any as S.Schema<GetSessionStatusResponse>,
+  input: __S(4034, __c126, 2) as any as S.Schema<GetSessionStatusRequest>,
+  output: __S(4038, __c126, 6) as any as S.Schema<GetSessionStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3508,8 +4589,8 @@ export const getTable: API.OperationMethod<
   GetTableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetTableRequest>,
-  output: __S(1986, __c62, 2) as any as S.Schema<GetTableResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetTableRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<GetTableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3525,14 +4606,31 @@ export const getTables: API.OperationMethod<
   GetTablesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetTablesRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<GetTablesResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetTablesRequest>,
+  output: __S(4162, __c130, 2) as any as S.Schema<GetTablesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTables",
+}));
+
+export type GetTagsError = TencentCloudOpError;
+export const getTags: API.OperationMethod<
+  GetTagsRequest,
+  GetTagsResponse,
+  GetTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4226, __c132, 2) as any as S.Schema<GetTagsRequest>,
+  output: __S(4232, __c132, 8) as any as S.Schema<GetTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTags",
 }));
 
 export type GetViewError = TencentCloudOpError;
@@ -3542,8 +4640,8 @@ export const getView: API.OperationMethod<
   GetViewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetViewRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<GetViewResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetViewRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<GetViewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3559,8 +4657,8 @@ export const getVolume: API.OperationMethod<
   GetVolumeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetVolumeRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<GetVolumeResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetVolumeRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<GetVolumeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3576,8 +4674,8 @@ export const getWorkflow: API.OperationMethod<
   GetWorkflowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(2275, __c71, 3) as any as S.Schema<GetWorkflowResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(4355, __c136, 3) as any as S.Schema<GetWorkflowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3593,8 +4691,8 @@ export const getWorkflowRun: API.OperationMethod<
   GetWorkflowRunError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetWorkflowRunRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<GetWorkflowRunResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetWorkflowRunRequest>,
+  output: __S(4386, __c137, 2) as any as S.Schema<GetWorkflowRunResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3610,8 +4708,8 @@ export const getWorkflowTaskRun: API.OperationMethod<
   GetWorkflowTaskRunError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2433, __c76, 1) as any as S.Schema<GetWorkflowTaskRunRequest>,
-  output: __S(2439, __c76, 7) as any as S.Schema<GetWorkflowTaskRunResponse>,
+  input: __S(4513, __c141, 1) as any as S.Schema<GetWorkflowTaskRunRequest>,
+  output: __S(4519, __c141, 7) as any as S.Schema<GetWorkflowTaskRunResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3627,14 +4725,31 @@ export const getWorkspace: API.OperationMethod<
   GetWorkspaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetWorkspaceRequest>,
-  output: __S(2498, __c78, 2) as any as S.Schema<GetWorkspaceResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<GetWorkspaceRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<GetWorkspaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWorkspace",
+}));
+
+export type GrantEntityPermissionError = TencentCloudOpError;
+export const grantEntityPermission: API.OperationMethod<
+  GrantEntityPermissionRequest,
+  GrantEntityPermissionResponse,
+  GrantEntityPermissionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4672, __c146, 0) as any as S.Schema<GrantEntityPermissionRequest>,
+  output: __S(4709, __c147, 5) as any as S.Schema<GrantEntityPermissionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GrantEntityPermission",
 }));
 
 export type KillWorkflowRunError = TencentCloudOpError;
@@ -3644,14 +4759,31 @@ export const killWorkflowRun: API.OperationMethod<
   KillWorkflowRunError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<KillWorkflowRunRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<KillWorkflowRunResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<KillWorkflowRunRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<KillWorkflowRunResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KillWorkflowRun",
+}));
+
+export type ListAnalysisSpacesError = TencentCloudOpError;
+export const listAnalysisSpaces: API.OperationMethod<
+  ListAnalysisSpacesRequest,
+  ListAnalysisSpacesResponse,
+  ListAnalysisSpacesError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4800, __c150, 0) as any as S.Schema<ListAnalysisSpacesRequest>,
+  output: __S(4804, __c150, 4) as any as S.Schema<ListAnalysisSpacesResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAnalysisSpaces",
 }));
 
 export type ListCatalogNamesError = TencentCloudOpError;
@@ -3661,8 +4793,8 @@ export const listCatalogNames: API.OperationMethod<
   ListCatalogNamesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ListCatalogNamesRequest>,
-  output: __S(2659, __c83, 3) as any as S.Schema<ListCatalogNamesResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListCatalogNamesRequest>,
+  output: __S(4867, __c152, 3) as any as S.Schema<ListCatalogNamesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3678,8 +4810,8 @@ export const listCatalogs: API.OperationMethod<
   ListCatalogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ListCatalogsRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<ListCatalogsResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ListCatalogsRequest>,
+  output: __S(4899, __c153, 3) as any as S.Schema<ListCatalogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3695,8 +4827,8 @@ export const listConsoleGroups: API.OperationMethod<
   ListConsoleGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListConsoleGroupsRequest>,
-  output: __S(2724, __c85, 4) as any as S.Schema<ListConsoleGroupsResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListConsoleGroupsRequest>,
+  output: __S(4932, __c154, 4) as any as S.Schema<ListConsoleGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3712,8 +4844,8 @@ export const listConsoleGroupUsers: API.OperationMethod<
   ListConsoleGroupUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ListConsoleGroupUsersRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<ListConsoleGroupUsersResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<ListConsoleGroupUsersRequest>,
+  output: __S(5026, __c157, 2) as any as S.Schema<ListConsoleGroupUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3729,8 +4861,8 @@ export const listConsoleRoles: API.OperationMethod<
   ListConsoleRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListConsoleRolesRequest>,
-  output: __S(2949, __c92, 5) as any as S.Schema<ListConsoleRolesResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ListConsoleRolesRequest>,
+  output: __S(5093, __c159, 5) as any as S.Schema<ListConsoleRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3746,14 +4878,65 @@ export const listConsoleUsers: API.OperationMethod<
   ListConsoleUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ListConsoleUsersRequest>,
-  output: __S(2980, __c93, 4) as any as S.Schema<ListConsoleUsersResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<ListConsoleUsersRequest>,
+  output: __S(5124, __c160, 4) as any as S.Schema<ListConsoleUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConsoleUsers",
+}));
+
+export type ListEntityPermissionsError = TencentCloudOpError;
+export const listEntityPermissions: API.OperationMethod<
+  ListEntityPermissionsRequest,
+  ListEntityPermissionsResponse,
+  ListEntityPermissionsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5216, __c163, 0) as any as S.Schema<ListEntityPermissionsRequest>,
+  output: __S(5220, __c163, 4) as any as S.Schema<ListEntityPermissionsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEntityPermissions",
+}));
+
+export type ListEntityPermissionScopesError = TencentCloudOpError;
+export const listEntityPermissionScopes: API.OperationMethod<
+  ListEntityPermissionScopesRequest,
+  ListEntityPermissionScopesResponse,
+  ListEntityPermissionScopesError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5248, __c164, 0) as any as S.Schema<ListEntityPermissionScopesRequest>,
+  output: __S(5250, __c164, 2) as any as S.Schema<ListEntityPermissionScopesResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEntityPermissionScopes",
+}));
+
+export type ListEntityTypeMetasError = TencentCloudOpError;
+export const listEntityTypeMetas: API.OperationMethod<
+  ListEntityTypeMetasRequest,
+  ListEntityTypeMetasResponse,
+  ListEntityTypeMetasError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5280, __c165, 0) as any as S.Schema<ListEntityTypeMetasRequest>,
+  output: __S(5284, __c165, 4) as any as S.Schema<ListEntityTypeMetasResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEntityTypeMetas",
 }));
 
 export type ListFeatureTablesError = TencentCloudOpError;
@@ -3763,8 +4946,8 @@ export const listFeatureTables: API.OperationMethod<
   ListFeatureTablesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ListFeatureTablesRequest>,
-  output: __S(3014, __c94, 6) as any as S.Schema<ListFeatureTablesResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<ListFeatureTablesRequest>,
+  output: __S(5318, __c166, 6) as any as S.Schema<ListFeatureTablesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3780,8 +4963,8 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(3075, __c96, 3) as any as S.Schema<ListFilesResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(5379, __c168, 3) as any as S.Schema<ListFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3797,8 +4980,8 @@ export const listLocations: API.OperationMethod<
   ListLocationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ListLocationsRequest>,
-  output: __S(3108, __c97, 4) as any as S.Schema<ListLocationsResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<ListLocationsRequest>,
+  output: __S(5412, __c169, 4) as any as S.Schema<ListLocationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3814,14 +4997,82 @@ export const listModels: API.OperationMethod<
   ListModelsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<ListModelsRequest>,
-  output: __S(3139, __c98, 3) as any as S.Schema<ListModelsResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ListModelsRequest>,
+  output: __S(5443, __c170, 3) as any as S.Schema<ListModelsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListModels",
+}));
+
+export type ListQueriesError = TencentCloudOpError;
+export const listQueries: API.OperationMethod<
+  ListQueriesRequest,
+  ListQueriesResponse,
+  ListQueriesError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5472, __c171, 0) as any as S.Schema<ListQueriesRequest>,
+  output: __S(5476, __c171, 4) as any as S.Schema<ListQueriesResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListQueries",
+}));
+
+export type ListQueryRunsError = TencentCloudOpError;
+export const listQueryRuns: API.OperationMethod<
+  ListQueryRunsRequest,
+  ListQueryRunsResponse,
+  ListQueryRunsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5504, __c172, 0) as any as S.Schema<ListQueryRunsRequest>,
+  output: __S(5510, __c172, 6) as any as S.Schema<ListQueryRunsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListQueryRuns",
+}));
+
+export type ListReleasedQueriesError = TencentCloudOpError;
+export const listReleasedQueries: API.OperationMethod<
+  ListReleasedQueriesRequest,
+  ListReleasedQueriesResponse,
+  ListReleasedQueriesError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5536, __c173, 0) as any as S.Schema<ListReleasedQueriesRequest>,
+  output: __S(5540, __c173, 4) as any as S.Schema<ListReleasedQueriesResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListReleasedQueries",
+}));
+
+export type ListScheduledTaskLogsError = TencentCloudOpError;
+export const listScheduledTaskLogs: API.OperationMethod<
+  ListScheduledTaskLogsRequest,
+  ListScheduledTaskLogsResponse,
+  ListScheduledTaskLogsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5632, __c176, 0) as any as S.Schema<ListScheduledTaskLogsRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<ListScheduledTaskLogsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListScheduledTaskLogs",
 }));
 
 export type ListScheduledTasksError = TencentCloudOpError;
@@ -3831,8 +5082,8 @@ export const listScheduledTasks: API.OperationMethod<
   ListScheduledTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ListScheduledTasksRequest>,
-  output: __S(3172, __c99, 4) as any as S.Schema<ListScheduledTasksResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<ListScheduledTasksRequest>,
+  output: __S(5667, __c177, 3) as any as S.Schema<ListScheduledTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3848,8 +5099,8 @@ export const listSchemaNames: API.OperationMethod<
   ListSchemaNamesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<ListSchemaNamesRequest>,
-  output: __S(2659, __c83, 3) as any as S.Schema<ListSchemaNamesResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<ListSchemaNamesRequest>,
+  output: __S(4867, __c152, 3) as any as S.Schema<ListSchemaNamesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3865,8 +5116,8 @@ export const listSchemas: API.OperationMethod<
   ListSchemasError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ListSchemasRequest>,
-  output: __S(3235, __c101, 3) as any as S.Schema<ListSchemasResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<ListSchemasRequest>,
+  output: __S(5731, __c179, 3) as any as S.Schema<ListSchemasResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3882,8 +5133,8 @@ export const listTableNames: API.OperationMethod<
   ListTableNamesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ListTableNamesRequest>,
-  output: __S(2659, __c83, 3) as any as S.Schema<ListTableNamesResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListTableNamesRequest>,
+  output: __S(4867, __c152, 3) as any as S.Schema<ListTableNamesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3899,14 +5150,31 @@ export const listTables: API.OperationMethod<
   ListTablesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<ListTablesRequest>,
-  output: __S(3362, __c105, 2) as any as S.Schema<ListTablesResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ListTablesRequest>,
+  output: __S(5794, __c181, 2) as any as S.Schema<ListTablesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTables",
+}));
+
+export type ListTagsError = TencentCloudOpError;
+export const listTags: API.OperationMethod<
+  ListTagsRequest,
+  ListTagsResponse,
+  ListTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5824, __c182, 0) as any as S.Schema<ListTagsRequest>,
+  output: __S(5831, __c182, 7) as any as S.Schema<ListTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTags",
 }));
 
 export type ListViewNamesError = TencentCloudOpError;
@@ -3916,8 +5184,8 @@ export const listViewNames: API.OperationMethod<
   ListViewNamesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<ListViewNamesRequest>,
-  output: __S(2659, __c83, 3) as any as S.Schema<ListViewNamesResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<ListViewNamesRequest>,
+  output: __S(4867, __c152, 3) as any as S.Schema<ListViewNamesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3933,8 +5201,8 @@ export const listViews: API.OperationMethod<
   ListViewsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<ListViewsRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<ListViewsResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<ListViewsRequest>,
+  output: __S(5891, __c184, 3) as any as S.Schema<ListViewsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3950,8 +5218,8 @@ export const listVolumes: API.OperationMethod<
   ListVolumesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<ListVolumesRequest>,
-  output: __S(3459, __c108, 3) as any as S.Schema<ListVolumesResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<ListVolumesRequest>,
+  output: __S(5923, __c185, 3) as any as S.Schema<ListVolumesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3967,8 +5235,8 @@ export const listWorkflowRuns: API.OperationMethod<
   ListWorkflowRunsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<ListWorkflowRunsRequest>,
-  output: __S(3491, __c109, 3) as any as S.Schema<ListWorkflowRunsResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<ListWorkflowRunsRequest>,
+  output: __S(6051, __c189, 3) as any as S.Schema<ListWorkflowRunsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3984,8 +5252,8 @@ export const listWorkflows: API.OperationMethod<
   ListWorkflowsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<ListWorkflowsRequest>,
-  output: __S(3528, __c110, 8) as any as S.Schema<ListWorkflowsResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<ListWorkflowsRequest>,
+  output: __S(6088, __c190, 8) as any as S.Schema<ListWorkflowsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4001,8 +5269,8 @@ export const listWorkflowTaskRuns: API.OperationMethod<
   ListWorkflowTaskRunsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListWorkflowTaskRunsRequest>,
-  output: __S(3557, __c111, 5) as any as S.Schema<ListWorkflowTaskRunsResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ListWorkflowTaskRunsRequest>,
+  output: __S(6117, __c191, 5) as any as S.Schema<ListWorkflowTaskRunsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4018,8 +5286,8 @@ export const listWorkspaceGroups: API.OperationMethod<
   ListWorkspaceGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ListWorkspaceGroupsRequest>,
-  output: __S(3588, __c112, 4) as any as S.Schema<ListWorkspaceGroupsResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<ListWorkspaceGroupsRequest>,
+  output: __S(6148, __c192, 4) as any as S.Schema<ListWorkspaceGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4035,8 +5303,8 @@ export const listWorkspaceGroupUsers: API.OperationMethod<
   ListWorkspaceGroupUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ListWorkspaceGroupUsersRequest>,
-  output: __S(3650, __c114, 2) as any as S.Schema<ListWorkspaceGroupUsersResponse>,
+  input: __S(6208, __c194, 0) as any as S.Schema<ListWorkspaceGroupUsersRequest>,
+  output: __S(6210, __c194, 2) as any as S.Schema<ListWorkspaceGroupUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4052,8 +5320,8 @@ export const listWorkspaceRoles: API.OperationMethod<
   ListWorkspaceRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListWorkspaceRolesRequest>,
-  output: __S(3780, __c118, 4) as any as S.Schema<ListWorkspaceRolesResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<ListWorkspaceRolesRequest>,
+  output: __S(6244, __c195, 4) as any as S.Schema<ListWorkspaceRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4069,8 +5337,8 @@ export const listWorkspaces: API.OperationMethod<
   ListWorkspacesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListWorkspacesRequest>,
-  output: __S(3811, __c119, 3) as any as S.Schema<ListWorkspacesResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<ListWorkspacesRequest>,
+  output: __S(6275, __c196, 3) as any as S.Schema<ListWorkspacesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4086,14 +5354,31 @@ export const listWorkspaceUsers: API.OperationMethod<
   ListWorkspaceUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<ListWorkspaceUsersRequest>,
-  output: __S(3876, __c121, 4) as any as S.Schema<ListWorkspaceUsersResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<ListWorkspaceUsersRequest>,
+  output: __S(6308, __c197, 4) as any as S.Schema<ListWorkspaceUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListWorkspaceUsers",
+}));
+
+export type PublishQueryError = TencentCloudOpError;
+export const publishQuery: API.OperationMethod<
+  PublishQueryRequest,
+  PublishQueryResponse,
+  PublishQueryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6336, __c198, 0) as any as S.Schema<PublishQueryRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<PublishQueryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PublishQuery",
 }));
 
 export type ReadProductJsonError = TencentCloudOpError;
@@ -4103,8 +5388,8 @@ export const readProductJson: API.OperationMethod<
   ReadProductJsonError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ReadProductJsonRequest>,
-  output: __S(3906, __c122, 2) as any as S.Schema<ReadProductJsonResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<ReadProductJsonRequest>,
+  output: __S(6370, __c199, 2) as any as S.Schema<ReadProductJsonResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4120,8 +5405,8 @@ export const removeConsoleUsers: API.OperationMethod<
   RemoveConsoleUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RemoveConsoleUsersRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<RemoveConsoleUsersResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<RemoveConsoleUsersRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<RemoveConsoleUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4137,8 +5422,8 @@ export const removeWorkspaceGroups: API.OperationMethod<
   RemoveWorkspaceGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<RemoveWorkspaceGroupsRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<RemoveWorkspaceGroupsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<RemoveWorkspaceGroupsRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<RemoveWorkspaceGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4154,8 +5439,8 @@ export const removeWorkspaceUsers: API.OperationMethod<
   RemoveWorkspaceUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<RemoveWorkspaceUsersRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<RemoveWorkspaceUsersResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<RemoveWorkspaceUsersRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<RemoveWorkspaceUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4171,14 +5456,31 @@ export const rerunWorkflowRun: API.OperationMethod<
   RerunWorkflowRunError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<RerunWorkflowRunRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<RerunWorkflowRunResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<RerunWorkflowRunRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<RerunWorkflowRunResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RerunWorkflowRun",
+}));
+
+export type RevokeEntityPermissionError = TencentCloudOpError;
+export const revokeEntityPermission: API.OperationMethod<
+  RevokeEntityPermissionRequest,
+  RevokeEntityPermissionResponse,
+  RevokeEntityPermissionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<RevokeEntityPermissionRequest>,
+  output: __S(4709, __c147, 5) as any as S.Schema<RevokeEntityPermissionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeEntityPermission",
 }));
 
 export type RunWorkflowError = TencentCloudOpError;
@@ -4188,8 +5490,8 @@ export const runWorkflow: API.OperationMethod<
   RunWorkflowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<RunWorkflowRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<RunWorkflowResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<RunWorkflowRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<RunWorkflowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4205,8 +5507,8 @@ export const searchAsset: API.OperationMethod<
   SearchAssetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<SearchAssetRequest>,
-  output: __S(4176, __c130, 16) as any as S.Schema<SearchAssetResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<SearchAssetRequest>,
+  output: __S(560, __c17, 16) as any as S.Schema<SearchAssetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4222,7 +5524,7 @@ export const startCompute: API.OperationMethod<
   StartComputeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<StartComputeRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<StartComputeRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<StartComputeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4239,7 +5541,7 @@ export const stopCompute: API.OperationMethod<
   StopComputeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<StopComputeRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<StopComputeRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<StopComputeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4256,14 +5558,31 @@ export const unbindWorkflowBundle: API.OperationMethod<
   UnbindWorkflowBundleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UnbindWorkflowBundleRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<UnbindWorkflowBundleResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<UnbindWorkflowBundleRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<UnbindWorkflowBundleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnbindWorkflowBundle",
+}));
+
+export type UpdateAnalysisSpaceError = TencentCloudOpError;
+export const updateAnalysisSpace: API.OperationMethod<
+  UpdateAnalysisSpaceRequest,
+  UpdateAnalysisSpaceResponse,
+  UpdateAnalysisSpaceError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateAnalysisSpaceRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<UpdateAnalysisSpaceResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAnalysisSpace",
 }));
 
 export type UpdateCatalogError = TencentCloudOpError;
@@ -4273,8 +5592,8 @@ export const updateCatalog: API.OperationMethod<
   UpdateCatalogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateCatalogRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<UpdateCatalogResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateCatalogRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4290,7 +5609,7 @@ export const updateConsoleGroup: API.OperationMethod<
   UpdateConsoleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateConsoleGroupRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<UpdateConsoleGroupRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateConsoleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4307,7 +5626,7 @@ export const updateConsoleUsers: API.OperationMethod<
   UpdateConsoleUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateConsoleUsersRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateConsoleUsersRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateConsoleUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4317,6 +5636,23 @@ export const updateConsoleUsers: API.OperationMethod<
   span: "UpdateConsoleUsers",
 }));
 
+export type UpdateEntityPermissionError = TencentCloudOpError;
+export const updateEntityPermission: API.OperationMethod<
+  UpdateEntityPermissionRequest,
+  UpdateEntityPermissionResponse,
+  UpdateEntityPermissionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<UpdateEntityPermissionRequest>,
+  output: __S(4709, __c147, 5) as any as S.Schema<UpdateEntityPermissionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateEntityPermission",
+}));
+
 export type UpdateFileError = TencentCloudOpError;
 export const updateFile: API.OperationMethod<
   UpdateFileRequest,
@@ -4324,8 +5660,8 @@ export const updateFile: API.OperationMethod<
   UpdateFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateFileRequest>,
-  output: __S(3302, __c103, 6) as any as S.Schema<UpdateFileResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateFileRequest>,
+  output: __S(5606, __c175, 6) as any as S.Schema<UpdateFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4341,7 +5677,7 @@ export const updateFolder: API.OperationMethod<
   UpdateFolderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<UpdateFolderRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateFolderRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateFolderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4358,8 +5694,8 @@ export const updateFunction: API.OperationMethod<
   UpdateFunctionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<UpdateFunctionRequest>,
-  output: __S(4517, __c141, 5) as any as S.Schema<UpdateFunctionResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<UpdateFunctionRequest>,
+  output: __S(1093, __c34, 5) as any as S.Schema<UpdateFunctionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4375,8 +5711,8 @@ export const updateLocation: API.OperationMethod<
   UpdateLocationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4546, __c142, 2) as any as S.Schema<UpdateLocationRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<UpdateLocationResponse>,
+  input: __S(1122, __c35, 2) as any as S.Schema<UpdateLocationRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<UpdateLocationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4392,8 +5728,8 @@ export const updateModel: API.OperationMethod<
   UpdateModelError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<UpdateModelRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<UpdateModelResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<UpdateModelRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<UpdateModelResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4409,14 +5745,48 @@ export const updateModelVersion: API.OperationMethod<
   UpdateModelVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<UpdateModelVersionRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<UpdateModelVersionResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<UpdateModelVersionRequest>,
+  output: __S(3844, __c120, 4) as any as S.Schema<UpdateModelVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateModelVersion",
+}));
+
+export type UpdateQueryError = TencentCloudOpError;
+export const updateQuery: API.OperationMethod<
+  UpdateQueryRequest,
+  UpdateQueryResponse,
+  UpdateQueryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<UpdateQueryRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<UpdateQueryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateQuery",
+}));
+
+export type UpdateScheduledTaskError = TencentCloudOpError;
+export const updateScheduledTask: API.OperationMethod<
+  UpdateScheduledTaskRequest,
+  UpdateScheduledTaskResponse,
+  UpdateScheduledTaskError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1280, __c40, 0) as any as S.Schema<UpdateScheduledTaskRequest>,
+  output: __S(1282, __c40, 2) as any as S.Schema<UpdateScheduledTaskResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateScheduledTask",
 }));
 
 export type UpdateSchemaError = TencentCloudOpError;
@@ -4426,8 +5796,8 @@ export const updateSchema: API.OperationMethod<
   UpdateSchemaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<UpdateSchemaRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<UpdateSchemaResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<UpdateSchemaRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<UpdateSchemaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4443,8 +5813,8 @@ export const updateTable: API.OperationMethod<
   UpdateTableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<UpdateTableRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<UpdateTableResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<UpdateTableRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<UpdateTableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4460,14 +5830,31 @@ export const updateTableColumn: API.OperationMethod<
   UpdateTableColumnError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4898, __c153, 2) as any as S.Schema<UpdateTableColumnRequest>,
-  output: __S(4902, __c153, 6) as any as S.Schema<UpdateTableColumnResponse>,
+  input: __S(1378, __c43, 2) as any as S.Schema<UpdateTableColumnRequest>,
+  output: __S(1382, __c43, 6) as any as S.Schema<UpdateTableColumnResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTableColumn",
+}));
+
+export type UpdateTagsError = TencentCloudOpError;
+export const updateTags: API.OperationMethod<
+  UpdateTagsRequest,
+  UpdateTagsResponse,
+  UpdateTagsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1414, __c44, 6) as any as S.Schema<UpdateTagsRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<UpdateTagsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTags",
 }));
 
 export type UpdateViewError = TencentCloudOpError;
@@ -4477,8 +5864,8 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<UpdateViewRequest>,
-  output: __S(4930, __c154, 2) as any as S.Schema<UpdateViewResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<UpdateViewRequest>,
+  output: __S(1442, __c45, 2) as any as S.Schema<UpdateViewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4494,8 +5881,8 @@ export const updateVolume: API.OperationMethod<
   UpdateVolumeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<UpdateVolumeRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<UpdateVolumeResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<UpdateVolumeRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<UpdateVolumeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4511,8 +5898,8 @@ export const updateWorkflow: API.OperationMethod<
   UpdateWorkflowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4993, __c156, 1) as any as S.Schema<UpdateWorkflowRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<UpdateWorkflowResponse>,
+  input: __S(1505, __c47, 1) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<UpdateWorkflowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4528,7 +5915,7 @@ export const updateWorkspace: API.OperationMethod<
   UpdateWorkspaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<UpdateWorkspaceRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<UpdateWorkspaceRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateWorkspaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4545,8 +5932,8 @@ export const updateWorkspaceGroupsRoles: API.OperationMethod<
   UpdateWorkspaceGroupsRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<UpdateWorkspaceGroupsRolesRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<UpdateWorkspaceGroupsRolesResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<UpdateWorkspaceGroupsRolesRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<UpdateWorkspaceGroupsRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4562,7 +5949,7 @@ export const updateWorkspaceGroupsTags: API.OperationMethod<
   UpdateWorkspaceGroupsTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdateWorkspaceGroupsTagsRequest>,
+  input: __S(1728, __c54, 0) as any as S.Schema<UpdateWorkspaceGroupsTagsRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateWorkspaceGroupsTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4579,7 +5966,7 @@ export const updateWorkspaceRole: API.OperationMethod<
   UpdateWorkspaceRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateWorkspaceRoleRequest>,
+  input: __S(1760, __c55, 0) as any as S.Schema<UpdateWorkspaceRoleRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateWorkspaceRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4596,8 +5983,8 @@ export const updateWorkspaceUsersRoles: API.OperationMethod<
   UpdateWorkspaceUsersRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<UpdateWorkspaceUsersRolesRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<UpdateWorkspaceUsersRolesResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<UpdateWorkspaceUsersRolesRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<UpdateWorkspaceUsersRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4613,7 +6000,7 @@ export const updateWorkspaceUsersTags: API.OperationMethod<
   UpdateWorkspaceUsersTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateWorkspaceUsersTagsRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<UpdateWorkspaceUsersTagsRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<UpdateWorkspaceUsersTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4681,9 +6068,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Status: S.optional(S.NullOr(S.Boolean)),
+          Data: S.optional(__S(160, __c5, 0)),
+          RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PlatformStatusRsp" });
+      ).annotate({ identifier: "AddWorkspaceGroupsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -4691,13 +6079,722 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(128, __c4, 0)),
-          RequestId: S.optional(S.String),
+          Status: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "AddWorkspaceGroupsResponse" });
+      ).annotate({ identifier: "PlatformStatusRsp" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileEventSubscription: S.optional(__S(224, __c7, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateLocation" }),
+        ),
+      ).annotate({ identifier: "CreateLocationRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          TopicName: S.String,
+          RoleArn: S.String,
+          Region: S.String,
+        }),
+      ).annotate({ identifier: "CosEventSubscription" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateLocationResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserUins: __S(32, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "RemoveConsoleUsers" }),
+        ),
+      ).annotate({ identifier: "RemoveConsoleUsersRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Item: S.optional(S.String),
+          FailReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommonFailItem" });
+    case 1:
+      return S.Array(__S(320, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.Boolean),
+          SuccessUins: S.optional(__S(32, __c1, 0)),
+          FailItems: S.optional(__S(321, __c10, 1)),
+        }),
+      ).annotate({ identifier: "RemoveConsoleUsersRsp" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(322, __c10, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemoveConsoleUsersResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupIds: __S(32, __c1, 0),
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "RemoveWorkspaceGroups",
+          }),
+        ),
+      ).annotate({ identifier: "RemoveWorkspaceGroupsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserUins: __S(32, __c1, 0),
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "RemoveWorkspaceUsers" }),
+        ),
+      ).annotate({ identifier: "RemoveWorkspaceUsersRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkflowId: S.String,
+          WorkflowRunId: S.String,
+          RunType: S.Number,
+          AdvancedParams: S.optional(__S(4481, __c140, 1)),
+          TaskIds: S.optional(__S(32, __c1, 0)),
+          ScheduledTimeConfig: S.optional(__S(448, __c14, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "RerunWorkflowRun" }),
+        ),
+      ).annotate({ identifier: "RerunWorkflowRunRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ScheduledTimeZone: S.optional(S.NullOr(S.String)),
+          StartTime: S.optional(S.NullOr(S.String)),
+          EndTime: S.optional(S.NullOr(S.String)),
+          CycleType: S.optional(S.NullOr(S.String)),
+          CycleNum: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ScheduledTimeConfig" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Grants: __S(4705, __c147, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "RevokeEntityPermission",
+          }),
+        ),
+      ).annotate({ identifier: "RevokeEntityPermissionRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkflowId: S.String,
+          RunType: S.Number,
+          AdvancedParams: S.optional(__S(4481, __c140, 1)),
+          TaskIds: S.optional(__S(32, __c1, 0)),
+          IdempotencyToken: S.optional(S.String),
+          ScheduledTimeConfig: S.optional(__S(448, __c14, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "RunWorkflow" })),
+      ).annotate({ identifier: "RunWorkflowRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          MaxResults: S.optional(S.Number),
+          Keyword: S.optional(S.String),
+          AssetTypes: S.optional(__S(32, __c1, 0)),
+          PageToken: S.optional(S.String),
+          Owner: S.optional(__S(32, __c1, 0)),
+          TagIds: S.optional(__S(3968, __c124, 0)),
+          TagValueIds: S.optional(__S(3968, __c124, 0)),
+          ModifiedTime: S.optional(S.String),
+          CatalogNames: S.optional(__S(32, __c1, 0)),
+          WorkspacePaths: S.optional(__S(32, __c1, 0)),
+          EnableHybridSearch: S.optional(S.Boolean),
+          FieldTagIds: S.optional(__S(3968, __c124, 0)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "SearchAsset" })),
+      ).annotate({ identifier: "SearchAssetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IsFavorite: S.optional(S.Boolean),
+          LastViewTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserActivityInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          LabelId: S.optional(S.String),
+          LabelName: S.optional(S.String),
+          Type: S.optional(S.Number),
+          LabelValueId: S.optional(S.String),
+          LabelValue: S.optional(S.String),
+          IsDeleted: S.optional(S.Boolean),
+          CreateCustomLabel: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TagInfo" });
+    case 3:
+      return S.Array(__S(546, __c17, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Type: S.optional(S.String),
+          Comment: S.optional(S.String),
+          Content: S.optional(S.String),
+          Lang: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Fragment" });
+    case 5:
+      return S.Array(__S(548, __c17, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Comment: S.optional(S.String),
+          TextFragments: S.optional(__S(549, __c17, 5)),
+        }),
+      ).annotate({ identifier: "Highlighting" });
+    case 7:
+      return S.Array(__S(550, __c17, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Comment: S.optional(S.String),
+          Type: S.optional(S.String),
+          Lang: S.optional(S.String),
+          Content: S.optional(S.String),
+          SampleValues: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "FieldInfo" });
+    case 9:
+      return S.Array(__S(552, __c17, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          AssetName: S.optional(S.NullOr(S.String)),
+          FullName: S.optional(S.NullOr(S.String)),
+          Comment: S.optional(S.NullOr(S.String)),
+          CodeFragments: S.optional(S.NullOr(__S(549, __c17, 5))),
+          TextFragments: S.optional(S.NullOr(__S(549, __c17, 5))),
+          Tags: S.optional(S.NullOr(__S(547, __c17, 3))),
+          TagFragments: S.optional(S.NullOr(__S(547, __c17, 3))),
+          AliasFragments: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "HighlightingInfo" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          FieldName: S.optional(S.String),
+          LabelId: S.optional(S.String),
+          LabelName: S.optional(S.String),
+          LabelType: S.optional(S.Number),
+          FieldType: S.optional(S.String),
+          LabelValueId: S.optional(S.String),
+          LabelValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldTagInfo" });
+    case 12:
+      return S.Array(__S(555, __c17, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          FullName: S.optional(S.NullOr(S.String)),
+          AssetGuid: S.optional(S.NullOr(S.String)),
+          AssetId: S.optional(S.NullOr(S.String)),
+          AssetName: S.optional(S.NullOr(S.String)),
+          AssetType: S.optional(S.NullOr(S.String)),
+          UserActivityInfo: S.optional(S.NullOr(__S(545, __c17, 1))),
+          Popularity: S.optional(S.NullOr(S.String)),
+          Tags: S.optional(S.NullOr(__S(547, __c17, 3))),
+          Owner: S.optional(S.NullOr(__S(5344, __c167, 0))),
+          ModifiedTime: S.optional(S.NullOr(S.String)),
+          Comment: S.optional(S.NullOr(S.String)),
+          WorkspaceId: S.optional(S.NullOr(S.String)),
+          WorkspaceFolderPath: S.optional(S.NullOr(S.String)),
+          Highlighting: S.optional(S.NullOr(__S(551, __c17, 7))),
+          Properties: S.optional(S.NullOr(__S(705, __c22, 1))),
+          WorkspacePath: S.optional(S.NullOr(S.String)),
+          FieldInfo: S.optional(S.NullOr(__S(553, __c17, 9))),
+          SignalLevel: S.optional(S.NullOr(S.String)),
+          PopularityQuantity: S.optional(S.NullOr(S.String)),
+          HighlightingInfo: S.optional(S.NullOr(__S(554, __c17, 10))),
+          FieldTags: S.optional(S.NullOr(__S(556, __c17, 12))),
+          Aliases: S.optional(S.NullOr(__S(32, __c1, 0))),
+          CatalogSource: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SearchResult" });
+    case 14:
+      return S.Array(__S(557, __c17, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(S.NullOr(__S(558, __c17, 14))),
+          NextPageToken: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SearchAssetRsp" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(S.NullOr(__S(559, __c17, 15))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchAssetResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          ComputeResourceId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StartCompute" })),
+      ).annotate({ identifier: "StartComputeRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          ComputeResourceId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StopCompute" })),
+      ).annotate({ identifier: "StopComputeRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkflowId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UnbindWorkflowBundle" }),
+        ),
+      ).annotate({ identifier: "UnbindWorkflowBundleRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          ModelName: S.String,
+          WorkspaceId: S.String,
+          Comment: S.optional(S.String),
+          Properties: S.optional(__S(705, __c22, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateModel" })),
+      ).annotate({ identifier: "CreateModelRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.optional(S.NullOr(S.String)),
+          Value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "KVPair" });
+    case 1:
+      return S.Array(__S(704, __c22, 0));
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Creator: S.optional(S.NullOr(S.String)),
+          CreatedAt: S.optional(S.NullOr(S.String)),
+          LastModifier: S.optional(S.NullOr(S.String)),
+          LastModifiedAt: S.optional(S.NullOr(S.String)),
+          CreatorName: S.optional(S.NullOr(S.String)),
+          LastModifierName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Audit" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FullName: S.optional(S.NullOr(S.String)),
+          OwnerType: S.optional(S.NullOr(S.String)),
+          Owner: S.optional(S.NullOr(S.String)),
+          OwnerName: S.optional(S.NullOr(S.String)),
+          CatalogSource: S.optional(S.NullOr(S.String)),
+          ConnectionId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MetaOwner" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Permissions: S.optional(__S(32, __c1, 0)),
+          CatalogWorkspacePrivilege: S.optional(S.String),
+          DenyPrivilegeList: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "PermissionDetail" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          LabelId: S.optional(S.String),
+          LabelName: S.optional(S.String),
+          LabelValueId: S.optional(S.NullOr(S.String)),
+          LabelValue: S.optional(S.NullOr(S.String)),
+          Type: S.optional(S.Number),
+          Deleted: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CommonTagInfo" });
+    case 3:
+      return S.Array(__S(770, __c24, 2));
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Model: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "CreateModelRsp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(800, __c25, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateModelResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          CatalogName: S.optional(S.String),
+          SchemaName: S.optional(S.String),
+          Comment: S.optional(S.String),
+          LatestVersion: S.optional(S.String),
+          Properties: S.optional(__S(705, __c22, 1)),
+          Audit: S.optional(__S(736, __c23, 0)),
+          MetaOwner: S.optional(__S(768, __c24, 0)),
+          Id: S.optional(S.String),
+          AssetGuid: S.optional(S.String),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
+        }),
+      ).annotate({ identifier: "ModelInfo" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.String,
+          WorkspaceId: S.String,
+          ExampleQuestions: __S(32, __c1, 0),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          ComputeResourceId: S.optional(S.String),
+          ClusterType: S.optional(S.String),
+          HomepageImage: S.optional(S.String),
+          WelcomeMessage: S.optional(S.String),
+          ShowSql: S.optional(S.Number),
+          Avatar: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateAnalysisSpace" }),
+        ),
+      ).annotate({ identifier: "UpdateAnalysisSpaceRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          WorkspaceId: S.String,
+          NewComment: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateCatalog" })),
+      ).annotate({ identifier: "UpdateCatalogRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupId: S.String,
+          OperType: S.Number,
+          GroupName: S.optional(S.String),
+          GroupNickname: S.optional(S.String),
+          Description: S.optional(S.String),
+          UserUins: S.optional(__S(32, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateConsoleGroup" }),
+        ),
+      ).annotate({ identifier: "UpdateConsoleGroupRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserUins: __S(32, __c1, 0),
+          RoleIds: __S(32, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateConsoleUsers" }),
+        ),
+      ).annotate({ identifier: "UpdateConsoleUsersRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Grants: __S(4705, __c147, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "UpdateEntityPermission",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateEntityPermissionRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          FileId: S.String,
+          FileConfig: S.optional(__S(5602, __c175, 2)),
+          FileType: S.optional(S.String),
+          BundleId: S.optional(S.String),
+          BundleInfo: S.optional(S.String),
+          Storage: S.optional(__S(5603, __c175, 3)),
+          FileName: S.optional(S.String),
+          ParentFolderPath: S.optional(S.String),
+          TargetFileType: S.optional(S.String),
+          UpdateAction: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFile" })),
+      ).annotate({ identifier: "UpdateFileRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Folder: S.optional(__S(5984, __c187, 0)),
+          OperationType: S.optional(S.String),
+          FolderName: S.optional(S.String),
+          TargetParent: S.optional(__S(5984, __c187, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFolder" })),
+      ).annotate({ identifier: "UpdateFolderRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          FunctionName: S.String,
+          WorkspaceId: S.String,
+          NewComment: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFunction" }),
+        ),
+      ).annotate({ identifier: "UpdateFunctionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceType: S.optional(S.String),
+          Uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FunctionResource" });
+    case 2:
+      return S.Array(__S(1089, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          FunctionType: S.optional(S.String),
+          EngineType: S.optional(S.String),
+          ClassName: S.optional(S.String),
+          Resources: S.optional(__S(1090, __c34, 2)),
+          Comment: S.optional(S.String),
+          Properties: S.optional(__S(705, __c22, 1)),
+          Audit: S.optional(__S(736, __c23, 0)),
+          MetaOwner: S.optional(__S(768, __c24, 0)),
+          AssetGuid: S.optional(S.String),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(__S(771, __c24, 3)),
+        }),
+      ).annotate({ identifier: "FunctionInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Function: S.optional(__S(1091, __c34, 3)),
+        }),
+      ).annotate({ identifier: "UpdateFunctionRsp" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1092, __c34, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateFunctionResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UpdateType: S.String,
+          NewComment: S.optional(S.String),
+          SetProperties: S.optional(__S(705, __c22, 1)),
+          RemoveProperties: S.optional(__S(32, __c1, 0)),
+          NewName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocationUpdate" });
+    case 1:
+      return S.Array(__S(1120, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          LocationName: S.String,
+          Updates: __S(1121, __c35, 1),
+          WorkspaceId: S.String,
+          FileEventSubscription: S.optional(__S(224, __c7, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateLocation" }),
+        ),
+      ).annotate({ identifier: "UpdateLocationRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          ModelName: S.String,
+          WorkspaceId: S.String,
+          NewName: S.optional(S.String),
+          NewComment: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateModel" })),
+      ).annotate({ identifier: "UpdateModelRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4709,7 +6806,7 @@ function __c6(j: number): any {
           WorkspaceId: S.String,
           Aliases: S.optional(__S(32, __c1, 0)),
           Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
+          Properties: S.optional(__S(705, __c22, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateModelVersion" }),
@@ -4724,20 +6821,432 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(193, __c6, 1)),
+          Data: S.optional(__S(1185, __c37, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateModelVersionResponse" });
   }
 }
-function __c7(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          ModelName: S.String,
+          ModelVersion: S.Number,
+          WorkspaceId: S.String,
+          AddedAliases: S.optional(__S(32, __c1, 0)),
+          RemovedAliases: S.optional(__S(32, __c1, 0)),
+          NewComment: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateModelVersion" }),
+        ),
+      ).annotate({ identifier: "UpdateModelVersionRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          QueryId: S.String,
+          WorkspaceId: S.String,
+          QueryConfig: S.optional(__S(1600, __c50, 0)),
+          Storage: S.optional(__S(1632, __c51, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateQuery" })),
+      ).annotate({ identifier: "UpdateQueryRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          ScheduledTaskId: S.String,
+          Files: S.optional(__S(1889, __c59, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateScheduledTask" }),
+        ),
+      ).annotate({ identifier: "UpdateScheduledTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Task: S.optional(S.NullOr(__S(1920, __c60, 0))),
+        }),
+      ).annotate({ identifier: "UpdateScheduledTaskRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(S.NullOr(__S(1281, __c40, 1))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateScheduledTaskResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          WorkspaceId: S.String,
+          NewComment: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateSchema" })),
+      ).annotate({ identifier: "UpdateSchemaRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Schema: S.optional(__S(2016, __c63, 0)),
+        }),
+      ).annotate({ identifier: "UpdateSchemaRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1313, __c41, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateSchemaResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          TableName: S.String,
+          WorkspaceId: S.String,
+          NewName: S.optional(S.String),
+          NewComment: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateTable" })),
+      ).annotate({ identifier: "UpdateTableRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Table: S.optional(__S(4144, __c129, 16)),
+        }),
+      ).annotate({ identifier: "UpdateTableRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1345, __c42, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateTableResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Type: S.optional(S.String),
+          Comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ColumnBrief" });
+    case 1:
+      return S.Array(__S(1376, __c43, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          TableName: S.String,
+          WorkspaceId: S.String,
+          Columns: __S(1377, __c43, 1),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateTableColumn" }),
+        ),
+      ).annotate({ identifier: "UpdateTableColumnRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ColumnErrorMessages" });
+    case 4:
+      return S.Array(__S(1379, __c43, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Result: S.optional(S.Boolean),
+          FailedColumns: S.optional(__S(1380, __c43, 4)),
+        }),
+      ).annotate({ identifier: "UpdateTableColumnRsp" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1381, __c43, 5)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateTableColumnResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TagValueId: S.Number,
+          TagValue: S.optional(S.String),
+          Weight: S.optional(S.Number),
+          DeleteFlag: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateTagValueInfo" });
+    case 1:
+      return S.Array(__S(1408, __c44, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          SecurityTypes: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "UpdateSecurityTypes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyId: S.optional(S.String),
+          WorkspaceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdatePolicyAttaching" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.Number,
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          Control: S.optional(S.Number),
+          TagValues: S.optional(__S(1409, __c44, 1)),
+          SecurityTypes: S.optional(__S(1410, __c44, 2)),
+          Policy: S.optional(__S(1411, __c44, 3)),
+        }),
+      ).annotate({ identifier: "UpdateTagInfo" });
+    case 5:
+      return S.Array(__S(1412, __c44, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Tags: __S(1413, __c44, 5),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateTags" })),
+      ).annotate({ identifier: "UpdateTagsRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          ViewName: S.String,
+          WorkspaceId: S.String,
+          NewName: S.optional(S.String),
+          NewComment: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateView" })),
+      ).annotate({ identifier: "UpdateViewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          View: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "UpdateViewRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1441, __c45, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateViewResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          SchemaName: S.String,
+          VolumeName: S.String,
+          WorkspaceId: S.String,
+          NewName: S.optional(S.String),
+          NewComment: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateVolume" })),
+      ).annotate({ identifier: "UpdateVolumeRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.optional(S.NullOr(S.String)),
+          BaseInfo: S.optional(S.NullOr(__S(2208, __c69, 0))),
+          Trigger: S.optional(S.NullOr(__S(2338, __c73, 2))),
+          ParamList: S.optional(S.NullOr(__S(2241, __c70, 1))),
+          LabelList: S.optional(S.NullOr(__S(2305, __c72, 1))),
+          Alarm: S.optional(S.NullOr(__S(2244, __c70, 4))),
+          MonitorMetric: S.optional(S.NullOr(__S(2247, __c70, 7))),
+          AdvanceConfig: S.optional(S.NullOr(__S(2248, __c70, 8))),
+          TaskList: S.optional(S.NullOr(__S(2253, __c70, 13))),
+          BundleId: S.optional(S.NullOr(S.String)),
+          BundleInfo: S.optional(S.NullOr(S.String)),
+          GitConfigId: S.optional(S.NullOr(S.String)),
+          GitBranch: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Workflow" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkflowId: S.String,
+          FieldToRemoveList: S.optional(__S(32, __c1, 0)),
+          NewSetting: S.optional(__S(1504, __c47, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateWorkflow" }),
+        ),
+      ).annotate({ identifier: "UpdateWorkflowRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          QueryName: S.String,
+          WorkspaceId: S.String,
+          ParentFolderId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateQuery" })),
+      ).annotate({ identifier: "CreateQueryRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AppId: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          CreateUserUin: S.optional(S.String),
+          InchargeUserUin: S.optional(S.String),
+          ParentFolderId: S.optional(S.String),
+          Path: S.optional(S.String),
+          Permissions: S.optional(S.String),
+          QueryConfig: S.optional(S.NullOr(__S(1600, __c50, 0))),
+          QueryId: S.optional(S.String),
+          QueryName: S.optional(S.String),
+          ReleaseStatus: S.optional(S.Boolean),
+          Status: S.optional(S.String),
+          Storage: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          UpdateTime: S.optional(S.String),
+          UpdateUserUin: S.optional(S.String),
+          WorkspaceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryRsp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1568, __c49, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateQueryResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AdvanceConfig: S.optional(S.NullOr(S.String)),
+          DefaultCatalog: S.optional(S.NullOr(S.String)),
+          DefaultSchema: S.optional(S.NullOr(S.String)),
+          ExtraParams: S.optional(S.NullOr(S.String)),
+          Params: S.optional(S.NullOr(S.String)),
+          ResourceId: S.optional(S.NullOr(S.String)),
+          SqlSyntax: S.optional(S.NullOr(S.String)),
+          ClusterId: S.optional(S.NullOr(S.String)),
+          DefaultCatalogSource: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "QueryConfig" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Content: S.optional(S.String),
+          StoragePath: S.optional(S.String),
+          StorageType: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QueryStorage" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          WorkspaceName: S.String,
+          Description: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateWorkspace" }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceRequest" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupIds: __S(32, __c1, 0),
           WorkspaceId: S.String,
-          Tags: S.optional(__S(3619, __c113, 3)),
+          RoleIds: __S(32, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "UpdateWorkspaceGroupsRoles",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceGroupsRolesRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupIds: __S(32, __c1, 0),
+          WorkspaceId: S.String,
+          Tags: S.optional(__S(6179, __c193, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4749,14 +7258,14 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceGroupsTagsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          BasicInfo: __S(832, __c26, 0),
-          Permissions: S.optional(__S(865, __c27, 1)),
+          BasicInfo: __S(2496, __c78, 0),
+          Permissions: S.optional(__S(2529, __c79, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateWorkspaceRole" }),
@@ -4764,7 +7273,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceRoleRequest" });
   }
 }
-function __c9(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4783,14 +7292,14 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceUsersRolesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserUins: __S(32, __c1, 0),
           WorkspaceId: S.String,
-          Tags: S.optional(__S(3619, __c113, 3)),
+          Tags: S.optional(__S(6179, __c193, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4802,7 +7311,86 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceUsersTagsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Name: S.String,
+          Prompt: S.String,
+          Schedule: S.String,
+          SessionType: S.Number,
+          ScheduleType: S.Number,
+          AnalysisSpaceId: S.optional(S.String),
+          SkillIds: S.optional(S.String),
+          ModelId: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          MCPIds: S.optional(S.String),
+          Files: S.optional(__S(1889, __c59, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateScheduledTask" }),
+        ),
+      ).annotate({ identifier: "CreateScheduledTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Task: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "CreateScheduledTaskRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(1857, __c58, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateScheduledTaskResponse" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileId: S.optional(S.String),
+          Name: S.optional(S.String),
+          CosUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledTaskFile" });
+    case 1:
+      return S.Array(__S(1888, __c59, 0));
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ScheduledTaskId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Prompt: S.optional(S.String),
+          Schedule: S.optional(S.String),
+          Status: S.optional(S.Number),
+          SessionType: S.optional(S.Number),
+          AnalysisSpaceId: S.optional(S.String),
+          WorkspaceId: S.optional(S.String),
+          CreateUserUin: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          SkillIds: S.optional(S.String),
+          ModelId: S.optional(S.String),
+          ScheduleType: S.optional(S.Number),
+          UpdateUserUin: S.optional(S.String),
+          MCPIds: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledTaskDetail" });
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4818,41 +7406,132 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateSchemaRequest" });
   }
 }
-function __c12(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Schema: S.optional(S.NullOr(__S(416, __c13, 0))),
+          Schema: S.optional(S.NullOr(__S(2016, __c63, 0))),
         }),
       ).annotate({ identifier: "CreateSchemaRsp" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(384, __c12, 0))),
+          Data: S.optional(S.NullOr(__S(1984, __c62, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSchemaResponse" });
   }
 }
-function __c13(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          Audit: S.optional(__S(4640, __c145, 0)),
-          MetaOwner: S.optional(__S(4672, __c146, 0)),
+          Properties: S.optional(__S(705, __c22, 1)),
+          Audit: S.optional(__S(736, __c23, 0)),
+          MetaOwner: S.optional(__S(768, __c24, 0)),
           AssetGuid: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
         }),
       ).annotate({ identifier: "DatabuddySchema" });
   }
 }
-function __c14(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TagValue: S.String,
+          Weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateTagValueInfo" });
+    case 1:
+      return S.Array(__S(2048, __c64, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Description: S.optional(S.String),
+          Control: S.optional(S.Number),
+          TagValues: S.optional(__S(2049, __c64, 1)),
+          Type: S.optional(S.Number),
+          SourceType: S.optional(S.Number),
+          SecurityTypes: S.optional(__S(32, __c1, 0)),
+          PolicyId: S.optional(S.String),
+          PolicyBindingWorkspaceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateTagInfo" });
+    case 3:
+      return S.Array(__S(2050, __c64, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Tags: __S(2051, __c64, 3),
+          Source: S.optional(S.String),
+          Shared: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateTags" })),
+      ).annotate({ identifier: "CreateTagsRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.optional(S.String),
+          TagValueIds: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "TagIdRelation" });
+    case 6:
+      return S.Array(__S(2053, __c64, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          TagValue: S.optional(S.String),
+          TagValueId: S.optional(S.String),
+          Result: S.optional(S.Number),
+          IsNewAdd: S.optional(S.Boolean),
+          ErrorCode: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateTagValueResultItem" });
+    case 8:
+      return S.Array(__S(2055, __c64, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          TagName: S.optional(S.String),
+          TagId: S.optional(S.String),
+          Result: S.optional(S.Number),
+          IsNewAdd: S.optional(S.Boolean),
+          ErrorCode: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+          TagValues: S.optional(__S(2056, __c64, 8)),
+        }),
+      ).annotate({ identifier: "CreateTagResultItem" });
+    case 10:
+      return S.Array(__S(2057, __c64, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          Message: S.optional(S.String),
+          TagIds: S.optional(__S(32, __c1, 0)),
+          Tags: S.optional(__S(2054, __c64, 6)),
+          Items: S.optional(S.NullOr(__S(2058, __c64, 10))),
+        }),
+      ).annotate({ identifier: "CreateTagsRsp" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2059, __c64, 11)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateTagsResponse" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4862,7 +7541,7 @@ function __c14(j: number): any {
           VolumeName: S.String,
           WorkspaceId: S.String,
           Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
+          Properties: S.optional(__S(705, __c22, 1)),
           StorageLocation: S.optional(S.String),
           Type: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -4870,7 +7549,24 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateVolumeRequest" });
   }
 }
-function __c15(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Volume: S.optional(__S(2144, __c67, 0)),
+        }),
+      ).annotate({ identifier: "CreateVolumeRsp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2112, __c66, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateVolumeResponse" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4880,48 +7576,31 @@ function __c15(j: number): any {
           SchemaName: S.optional(S.String),
           Comment: S.optional(S.String),
           StorageLocation: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          Audit: S.optional(__S(4640, __c145, 0)),
+          Properties: S.optional(__S(705, __c22, 1)),
+          Audit: S.optional(__S(736, __c23, 0)),
           Type: S.optional(S.String),
-          MetaOwner: S.optional(__S(4672, __c146, 0)),
+          MetaOwner: S.optional(__S(768, __c24, 0)),
           AssetGuid: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
         }),
       ).annotate({ identifier: "Volume" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Volume: S.optional(__S(480, __c15, 0)),
-        }),
-      ).annotate({ identifier: "CreateVolumeRsp" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(512, __c16, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateVolumeResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          BaseInfo: __S(736, __c23, 0),
-          Trigger: S.optional(__S(674, __c21, 2)),
-          ParamList: S.optional(__S(705, __c22, 1)),
-          LabelList: S.optional(__S(609, __c19, 1)),
-          Alarm: S.optional(__S(708, __c22, 4)),
-          MonitorMetric: S.optional(__S(711, __c22, 7)),
-          AdvanceConfig: S.optional(__S(712, __c22, 8)),
-          TaskList: S.optional(__S(717, __c22, 13)),
+          BaseInfo: __S(2208, __c69, 0),
+          Trigger: S.optional(__S(2338, __c73, 2)),
+          ParamList: S.optional(__S(2241, __c70, 1)),
+          LabelList: S.optional(__S(2305, __c72, 1)),
+          Alarm: S.optional(__S(2244, __c70, 4)),
+          MonitorMetric: S.optional(__S(2247, __c70, 7)),
+          AdvanceConfig: S.optional(__S(2248, __c70, 8)),
+          TaskList: S.optional(__S(2253, __c70, 13)),
           BundleId: S.optional(S.String),
           BundleInfo: S.optional(S.String),
           GitConfigId: S.optional(S.String),
@@ -4940,13 +7619,131 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(545, __c17, 1))),
+          Data: S.optional(S.NullOr(__S(2177, __c68, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkflowResponse" });
   }
 }
-function __c18(j: number): any {
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkflowName: S.optional(S.NullOr(S.String)),
+          WorkflowId: S.optional(S.NullOr(S.String)),
+          RunUserUin: S.optional(S.NullOr(S.String)),
+          Description: S.optional(S.NullOr(S.String)),
+          OwnerUserName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WorkflowBaseInfo" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ParamId: S.optional(S.NullOr(S.String)),
+          ParamKey: S.optional(S.NullOr(S.String)),
+          ParamValue: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ParamInfo" });
+    case 1:
+      return S.Array(__S(2240, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.NullOr(S.String)),
+          ChannelName: S.optional(S.NullOr(S.String)),
+          IsEmailChannel: S.optional(S.NullOr(S.Boolean)),
+          AlarmConditions: S.optional(S.NullOr(__S(32, __c1, 0))),
+          ChannelType: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AlarmGroup" });
+    case 3:
+      return S.Array(__S(2242, __c70, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AlarmId: S.optional(S.NullOr(S.String)),
+          AlarmMonitorType: S.optional(S.NullOr(S.String)),
+          AlarmGroups: S.optional(S.NullOr(__S(2243, __c70, 3))),
+          DoNotDisturbWhenSkipped: S.optional(S.NullOr(S.Boolean)),
+          DoNotDisturbWhenManuallyTerminated: S.optional(S.NullOr(S.Boolean)),
+          DoNotDisturbUntilTheLastRetry: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "AlarmBrief" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          MetricType: S.optional(S.NullOr(S.String)),
+          WarningThreshold: S.optional(S.NullOr(S.String)),
+          TimeoutThreshold: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MonitorMetricItem" });
+    case 6:
+      return S.Array(__S(2245, __c70, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          MonitorMetricId: S.optional(S.NullOr(S.String)),
+          AlarmMonitorType: S.optional(S.NullOr(S.String)),
+          Metrics: S.optional(S.NullOr(__S(2246, __c70, 6))),
+        }),
+      ).annotate({ identifier: "MonitorMetricBrief" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          QueuingMode: S.optional(S.NullOr(S.String)),
+          MaxConcurrentNum: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "WorkflowAdvanceConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          PropertyKey: S.optional(S.NullOr(S.String)),
+          PropertyValue: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TaskTypeProperty" });
+    case 10:
+      return S.Array(__S(2249, __c70, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          TaskTypeName: S.optional(S.NullOr(S.String)),
+          TaskTypePropertyList: S.optional(S.NullOr(__S(2250, __c70, 10))),
+          RuntimePropertyList: S.optional(S.NullOr(__S(2250, __c70, 10))),
+        }),
+      ).annotate({ identifier: "TaskType" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          ParamList: S.optional(S.NullOr(__S(2241, __c70, 1))),
+          DependOnList: S.optional(S.NullOr(__S(2340, __c73, 4))),
+          TaskId: S.optional(S.NullOr(S.String)),
+          TaskName: S.optional(S.NullOr(S.String)),
+          TaskType: S.optional(S.NullOr(__S(2251, __c70, 11))),
+          ResourceGroupId: S.optional(S.NullOr(S.String)),
+          Description: S.optional(S.NullOr(S.String)),
+          Alarm: S.optional(S.NullOr(__S(2244, __c70, 4))),
+          MonitorMetric: S.optional(S.NullOr(__S(2247, __c70, 7))),
+          TaskRetryStrategy: S.optional(S.NullOr(__S(2341, __c73, 5))),
+          DependOnRunCondition: S.optional(S.NullOr(S.String)),
+          LeftCoordinate: S.optional(S.NullOr(S.Number)),
+          TopCoordinate: S.optional(S.NullOr(S.Number)),
+          AdvancedDependencyConfig: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          InnerTask: S.optional(S.NullOr(__S(2252, __c70, 12))),
+          CreateTime: S.optional(S.NullOr(S.String)),
+          UpdateTime: S.optional(S.NullOr(S.String)),
+          CreateUserUin: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WorkflowTask" });
+    case 13:
+      return S.Array(__S(2252, __c70, 12));
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4962,7 +7759,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "FileArrivalConfig" });
   }
 }
-function __c19(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4974,31 +7771,10 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "LabelBrief" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(2304, __c72, 0));
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UpstreamTaskId: S.optional(S.NullOr(S.String)),
-          UpstreamTaskName: S.optional(S.NullOr(S.String)),
-          AllowedStates: S.optional(S.NullOr(__S(32, __c1, 0))),
-        }),
-      ).annotate({ identifier: "TaskRunConditionRule" });
-    case 1:
-      return S.Array(__S(640, __c20, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(S.NullOr(S.String)),
-          Conditions: S.optional(S.NullOr(__S(641, __c20, 1))),
-        }),
-      ).annotate({ identifier: "AdvancedDependencyConfig" });
-  }
-}
-function __c21(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5019,12 +7795,12 @@ function __c21(j: number): any {
           CycleType: S.optional(S.NullOr(S.String)),
           CrontabExpression: S.optional(S.NullOr(S.String)),
           ExtraInfo: S.optional(S.NullOr(S.String)),
-          AdvancedConfig: S.optional(S.NullOr(__S(672, __c21, 0))),
-          FileArrivalConfig: S.optional(S.NullOr(__S(576, __c18, 0))),
+          AdvancedConfig: S.optional(S.NullOr(__S(2336, __c73, 0))),
+          FileArrivalConfig: S.optional(S.NullOr(__S(2272, __c71, 0))),
         }),
       ).annotate({ identifier: "WorkflowTriggerConfiguration" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5033,7 +7809,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DependOnBrief" });
     case 4:
-      return S.Array(__S(675, __c21, 3));
+      return S.Array(__S(2339, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5046,125 +7822,28 @@ function __c21(j: number): any {
       ).annotate({ identifier: "TaskRetryStrategy" });
   }
 }
-function __c22(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ParamId: S.optional(S.NullOr(S.String)),
-          ParamKey: S.optional(S.NullOr(S.String)),
-          ParamValue: S.optional(S.NullOr(S.String)),
+          UpstreamTaskId: S.optional(S.NullOr(S.String)),
+          UpstreamTaskName: S.optional(S.NullOr(S.String)),
+          AllowedStates: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
-      ).annotate({ identifier: "ParamInfo" });
+      ).annotate({ identifier: "TaskRunConditionRule" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ChannelId: S.optional(S.NullOr(S.String)),
-          ChannelName: S.optional(S.NullOr(S.String)),
-          IsEmailChannel: S.optional(S.NullOr(S.Boolean)),
-          AlarmConditions: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ChannelType: S.optional(S.NullOr(S.Number)),
+          Operator: S.optional(S.NullOr(S.String)),
+          Conditions: S.optional(S.NullOr(__S(2369, __c74, 1))),
         }),
-      ).annotate({ identifier: "AlarmGroup" });
-    case 3:
-      return S.Array(__S(706, __c22, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          AlarmId: S.optional(S.NullOr(S.String)),
-          AlarmMonitorType: S.optional(S.NullOr(S.String)),
-          AlarmGroups: S.optional(S.NullOr(__S(707, __c22, 3))),
-          DoNotDisturbWhenSkipped: S.optional(S.NullOr(S.Boolean)),
-          DoNotDisturbWhenManuallyTerminated: S.optional(S.NullOr(S.Boolean)),
-          DoNotDisturbUntilTheLastRetry: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "AlarmBrief" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          MetricType: S.optional(S.NullOr(S.String)),
-          WarningThreshold: S.optional(S.NullOr(S.String)),
-          TimeoutThreshold: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MonitorMetricItem" });
-    case 6:
-      return S.Array(__S(709, __c22, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          MonitorMetricId: S.optional(S.NullOr(S.String)),
-          AlarmMonitorType: S.optional(S.NullOr(S.String)),
-          Metrics: S.optional(S.NullOr(__S(710, __c22, 6))),
-        }),
-      ).annotate({ identifier: "MonitorMetricBrief" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          QueuingMode: S.optional(S.NullOr(S.String)),
-          MaxConcurrentNum: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "WorkflowAdvanceConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          PropertyKey: S.optional(S.NullOr(S.String)),
-          PropertyValue: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TaskTypeProperty" });
-    case 10:
-      return S.Array(__S(713, __c22, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          TaskTypeName: S.optional(S.NullOr(S.String)),
-          TaskTypePropertyList: S.optional(S.NullOr(__S(714, __c22, 10))),
-          RuntimePropertyList: S.optional(S.NullOr(__S(714, __c22, 10))),
-        }),
-      ).annotate({ identifier: "TaskType" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          ParamList: S.optional(S.NullOr(__S(705, __c22, 1))),
-          DependOnList: S.optional(S.NullOr(__S(676, __c21, 4))),
-          TaskId: S.optional(S.NullOr(S.String)),
-          TaskName: S.optional(S.NullOr(S.String)),
-          TaskType: S.optional(S.NullOr(__S(715, __c22, 11))),
-          ResourceGroupId: S.optional(S.NullOr(S.String)),
-          Description: S.optional(S.NullOr(S.String)),
-          Alarm: S.optional(S.NullOr(__S(708, __c22, 4))),
-          MonitorMetric: S.optional(S.NullOr(__S(711, __c22, 7))),
-          TaskRetryStrategy: S.optional(S.NullOr(__S(677, __c21, 5))),
-          DependOnRunCondition: S.optional(S.NullOr(S.String)),
-          LeftCoordinate: S.optional(S.NullOr(S.Number)),
-          TopCoordinate: S.optional(S.NullOr(S.Number)),
-          AdvancedDependencyConfig: S.optional(S.NullOr(__S(642, __c20, 2))),
-          InnerTask: S.optional(S.NullOr(__S(716, __c22, 12))),
-          CreateTime: S.optional(S.NullOr(S.String)),
-          UpdateTime: S.optional(S.NullOr(S.String)),
-          CreateUserUin: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkflowTask" });
-    case 13:
-      return S.Array(__S(716, __c22, 12));
+      ).annotate({ identifier: "AdvancedDependencyConfig" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkflowName: S.optional(S.NullOr(S.String)),
-          WorkflowId: S.optional(S.NullOr(S.String)),
-          RunUserUin: S.optional(S.NullOr(S.String)),
-          Description: S.optional(S.NullOr(S.String)),
-          OwnerUserName: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkflowBaseInfo" });
-  }
-}
-function __c24(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5186,20 +7865,35 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(769, __c24, 1)),
+          Data: S.optional(__S(2401, __c75, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkspaceResponse" });
   }
 }
-function __c25(j: number): any {
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserUins: __S(32, __c1, 0),
+          WorkspaceId: S.String,
+          RoleIds: __S(32, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "AddWorkspaceUsers" }),
+        ),
+      ).annotate({ identifier: "AddWorkspaceUsersRequest" });
+  }
+}
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          BasicInfo: __S(832, __c26, 0),
-          Permissions: S.optional(__S(865, __c27, 1)),
+          BasicInfo: __S(2496, __c78, 0),
+          Permissions: S.optional(__S(2529, __c79, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateWorkspaceRole" }),
@@ -5215,13 +7909,13 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(801, __c25, 1)),
+          Data: S.optional(__S(2465, __c77, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkspaceRoleResponse" });
   }
 }
-function __c26(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5237,7 +7931,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "RoleBasicInfo" });
   }
 }
-function __c27(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5247,10 +7941,38 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "RolePermission" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(2528, __c79, 0));
   }
 }
-function __c28(j: number): any {
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.String,
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteAnalysisSpace" }),
+        ),
+      ).annotate({ identifier: "DeleteAnalysisSpaceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.optional(S.String),
+          Status: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DeleteAnalysisSpaceRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2561, __c80, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteAnalysisSpaceResponse" });
+  }
+}
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5264,7 +7986,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteCatalogRequest" });
   }
 }
-function __c29(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5275,13 +7997,41 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(928, __c29, 0))),
+          Data: S.optional(S.NullOr(__S(2624, __c82, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteCatalogResponse" });
   }
 }
-function __c30(j: number): any {
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          ComputeResourceId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          ForceDelete: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteCompute" })),
+      ).annotate({ identifier: "DeleteComputeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          HasRunningTasks: S.optional(S.Boolean),
+          Status: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DeleteComputeRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2657, __c83, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteComputeResponse" });
+  }
+}
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5294,7 +8044,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteConsoleGroupsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5315,41 +8065,26 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(993, __c31, 1))),
+          Data: S.optional(S.NullOr(__S(2721, __c85, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteFileResponse" });
   }
 }
-function __c32(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          Folder: __S(3712, __c116, 0),
+          Folder: __S(5984, __c187, 0),
           ForceDelete: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteFolder" })),
       ).annotate({ identifier: "DeleteFolderRequest" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserUins: __S(32, __c1, 0),
-          WorkspaceId: S.String,
-          RoleIds: __S(32, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "AddWorkspaceUsers" }),
-        ),
-      ).annotate({ identifier: "AddWorkspaceUsersRequest" });
-  }
-}
-function __c34(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5370,13 +8105,13 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1089, __c34, 1)),
+          Data: S.optional(__S(2785, __c87, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteLocationResponse" });
   }
 }
-function __c35(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5390,7 +8125,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteModelRequest" });
   }
 }
-function __c36(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5401,13 +8136,129 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1152, __c36, 0)),
+          Data: S.optional(__S(2848, __c89, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteModelResponse" });
   }
 }
-function __c37(j: number): any {
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          QueryId: S.String,
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteQuery" })),
+      ).annotate({ identifier: "DeleteQueryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          QueryId: S.optional(S.String),
+          Status: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DeleteQueryRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2881, __c90, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteQueryResponse" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.NullOr(S.Number),
+          TagName: S.NullOr(S.String),
+          TagValueId: S.NullOr(S.Number),
+          TagValue: S.NullOr(S.String),
+          Type: S.NullOr(S.Number),
+          CreateCustomTag: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "AttachTagInfo" });
+    case 1:
+      return S.Array(__S(2912, __c91, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.optional(S.Number),
+          TagName: S.optional(S.String),
+          Type: S.optional(S.Number),
+          FieldName: S.optional(S.String),
+          FieldType: S.optional(S.String),
+          TagValueId: S.optional(S.Number),
+          TagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssetFieldTagInfo" });
+    case 3:
+      return S.Array(__S(2914, __c91, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AssetType: S.String,
+          AssetGuid: S.String,
+          Tags: S.optional(__S(2913, __c91, 1)),
+          FieldTags: S.optional(__S(2915, __c91, 3)),
+        }),
+      ).annotate({ identifier: "AttachAssetTagItem" });
+    case 5:
+      return S.Array(__S(2916, __c91, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Items: S.optional(__S(2917, __c91, 5)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "BatchAttachAssetTag" }),
+        ),
+      ).annotate({ identifier: "BatchAttachAssetTagRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Success: S.optional(S.Boolean),
+          Message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AttachAssetTagResult" });
+    case 8:
+      return S.Array(__S(2919, __c91, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          SuccessCount: S.optional(S.Number),
+          FailureCount: S.optional(S.Number),
+          Results: S.optional(__S(2920, __c91, 8)),
+        }),
+      ).annotate({ identifier: "BatchAttachAssetTagRsp" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(2921, __c91, 9)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchAttachAssetTagResponse" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          ScheduledTaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteScheduledTask" }),
+        ),
+      ).annotate({ identifier: "DeleteScheduledTaskRequest" });
+  }
+}
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5422,7 +8273,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteSchemaRequest" });
   }
 }
-function __c38(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5438,7 +8289,37 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteTableRequest" });
   }
 }
-function __c39(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          TagIds: __S(32, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteTags" })),
+      ).annotate({ identifier: "DeleteTagsRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Message: S.optional(S.String),
+          TagIds: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "DeleteTagsRsp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3072, __c96, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteTagsResponse" });
+  }
+}
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5452,7 +8333,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c40(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5466,7 +8347,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteVolumeRequest" });
   }
 }
-function __c41(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5480,18 +8361,18 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowRequest" });
   }
 }
-function __c42(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(128, __c4, 0))),
+          Data: S.optional(S.NullOr(__S(160, __c5, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteWorkflowResponse" });
   }
 }
-function __c43(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5504,7 +8385,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceRequest" });
   }
 }
-function __c44(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5518,7 +8399,168 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceRoleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.String,
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "GetAnalysisSpace" }),
+        ),
+      ).annotate({ identifier: "GetAnalysisSpaceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Permission: S.optional(S.String),
+          AuthList: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "AnalysisSpacePermissionInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          CreateUserUin: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          UpdateUserUin: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+          ExampleQuestions: S.optional(__S(32, __c1, 0)),
+          PermissionInfo: S.optional(__S(3297, __c103, 1)),
+          KbId: S.optional(S.String),
+          SpaceType: S.optional(S.Number),
+          ComputeResourceId: S.optional(S.String),
+          ClusterType: S.optional(S.String),
+          HomepageImage: S.optional(S.NullOr(S.String)),
+          WelcomeMessage: S.optional(S.NullOr(S.String)),
+          ShowSql: S.optional(S.NullOr(S.Number)),
+          OwnerName: S.optional(S.NullOr(S.String)),
+          Avatar: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetAnalysisSpaceRsp" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3298, __c103, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAnalysisSpaceResponse" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceType: S.String,
+          ResourceId: S.String,
+          ConnectionId: S.optional(S.String),
+          IsExternal: S.optional(S.Boolean),
+          CatalogSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalysisSpaceResourceItem" });
+    case 1:
+      return S.Array(__S(3328, __c104, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          Resources: S.optional(__S(3329, __c104, 1)),
+          ExampleQuestions: S.optional(__S(32, __c1, 0)),
+          SpaceType: S.optional(S.Number),
+          ComputeResourceId: S.optional(S.String),
+          ClusterType: S.optional(S.String),
+          HomepageImage: S.optional(S.String),
+          WelcomeMessage: S.optional(S.String),
+          Avatar: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateAnalysisSpace" }),
+        ),
+      ).annotate({ identifier: "CreateAnalysisSpaceRequest" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAnalysisSpaceRsp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3360, __c105, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAnalysisSpaceResponse" });
+  }
+}
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AssetType: S.String,
+          AssetGuid: S.String,
+        }),
+      ).annotate({ identifier: "AssetItem" });
+    case 1:
+      return S.Array(__S(3392, __c106, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          QueryItems: __S(3393, __c106, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetAssetTags" })),
+      ).annotate({ identifier: "GetAssetTagsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.optional(S.String),
+          TagName: S.optional(S.String),
+          TagValueId: S.optional(S.String),
+          TagValue: S.optional(S.String),
+          IsDeleted: S.optional(S.Boolean),
+          Type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AssetTagInfo" });
+    case 4:
+      return S.Array(__S(3395, __c106, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          AssetType: S.optional(S.String),
+          AssetGuid: S.optional(S.String),
+          Tags: S.optional(__S(3396, __c106, 4)),
+        }),
+      ).annotate({ identifier: "AssetTagsResult" });
+    case 6:
+      return S.Array(__S(3397, __c106, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(3398, __c106, 6)),
+          TotalCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetAssetTagsRsp" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3399, __c106, 7)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAssetTagsResponse" });
+  }
+}
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5526,7 +8568,7 @@ function __c45(j: number): any {
           CatalogName: S.String,
           WorkspaceId: S.String,
           CatalogId: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5535,19 +8577,19 @@ function __c45(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Catalog: S.optional(S.NullOr(__S(1504, __c47, 0))),
+          Catalog: S.optional(S.NullOr(__S(3488, __c109, 0))),
         }),
       ).annotate({ identifier: "GetCatalogRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(1441, __c45, 1))),
+          Data: S.optional(S.NullOr(__S(3425, __c107, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCatalogResponse" });
   }
 }
-function __c46(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5565,7 +8607,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "FetchOption" });
   }
 }
-function __c47(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5575,53 +8617,23 @@ function __c47(j: number): any {
           Type: S.optional(S.NullOr(S.String)),
           Comment: S.optional(S.NullOr(S.String)),
           Status: S.optional(S.NullOr(S.String)),
-          Properties: S.optional(S.NullOr(__S(4609, __c144, 1))),
+          Properties: S.optional(S.NullOr(__S(705, __c22, 1))),
           Operator: S.optional(S.NullOr(S.String)),
-          MetaOwner: S.optional(S.NullOr(__S(4672, __c146, 0))),
-          Audit: S.optional(__S(4640, __c145, 0)),
+          MetaOwner: S.optional(S.NullOr(__S(768, __c24, 0))),
+          Audit: S.optional(__S(736, __c23, 0)),
           AssetGuid: S.optional(S.String),
           CurrentWorkspacePermissionLevel: S.optional(S.Number),
           Identifier: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
           IsExternal: S.optional(S.Boolean),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
           CatalogSource: S.optional(S.NullOr(S.String)),
           ConnectionCatalogName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Catalog" });
   }
 }
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Type: S.String,
-          WorkspaceId: S.String,
-          Comment: S.optional(S.String),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          ConnectionCatalogName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateCatalog" })),
-      ).annotate({ identifier: "CreateCatalogRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateCatalogRsp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(S.NullOr(__S(1537, __c48, 1))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCatalogResponse" });
-  }
-}
-function __c49(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5637,7 +8649,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetFileRequest" });
   }
 }
-function __c50(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5664,38 +8676,38 @@ function __c50(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1601, __c50, 1)),
+          Data: S.optional(__S(3553, __c111, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFileContentResponse" });
   }
 }
-function __c51(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          Folder: __S(3712, __c116, 0),
+          Folder: __S(5984, __c187, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetFolder" })),
       ).annotate({ identifier: "GetFolderRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Folder: S.optional(__S(1697, __c53, 1)),
+          Folder: S.optional(__S(3649, __c114, 1)),
         }),
       ).annotate({ identifier: "GetFolderRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1633, __c51, 1)),
+          Data: S.optional(__S(3585, __c112, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetFolderResponse" });
   }
 }
-function __c52(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5708,7 +8720,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UserInfo" });
   }
 }
-function __c53(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5727,19 +8739,19 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Node: S.optional(__S(1696, __c53, 0)),
-          Parent: S.optional(__S(1696, __c53, 0)),
-          Creator: S.optional(__S(1664, __c52, 0)),
-          Owner: S.optional(__S(1664, __c52, 0)),
+          Node: S.optional(__S(3648, __c114, 0)),
+          Parent: S.optional(__S(3648, __c114, 0)),
+          Creator: S.optional(__S(3616, __c113, 0)),
+          Owner: S.optional(__S(3616, __c113, 0)),
           NodeType: S.optional(S.String),
           OriginPath: S.optional(S.String),
           DeleteTime: S.optional(S.String),
-          GitConfig: S.optional(S.NullOr(__S(3745, __c117, 1))),
+          GitConfig: S.optional(S.NullOr(__S(6017, __c188, 1))),
         }),
       ).annotate({ identifier: "FileNode" });
   }
 }
-function __c54(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5751,7 +8763,18 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetLocationRequest" });
   }
 }
-function __c55(j: number): any {
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3745, __c117, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetLocationResponse" });
+  }
+}
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5759,31 +8782,20 @@ function __c55(j: number): any {
           LocationName: S.optional(S.String),
           LocationUri: S.optional(S.String),
           Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          Audit: S.optional(__S(4640, __c145, 0)),
+          Properties: S.optional(__S(705, __c22, 1)),
+          Audit: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "LocationInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Location: S.optional(__S(1760, __c55, 0)),
-          FileEventSubscription: S.optional(__S(4224, __c132, 0)),
+          Location: S.optional(__S(3744, __c117, 0)),
+          FileEventSubscription: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GetLocationRsp" });
   }
 }
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(1761, __c55, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetLocationResponse" });
-  }
-}
-function __c57(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5792,13 +8804,13 @@ function __c57(j: number): any {
           SchemaName: S.String,
           ModelName: S.String,
           WorkspaceId: S.String,
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetModel" })),
       ).annotate({ identifier: "GetModelRequest" });
   }
 }
-function __c58(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5815,7 +8827,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetModelVersionRequest" });
   }
 }
-function __c59(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5837,39 +8849,157 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "AssetTagVote" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(3840, __c120, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Version: S.optional(S.String),
           Uri: S.optional(S.String),
           Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
+          Properties: S.optional(__S(705, __c22, 1)),
           Aliases: S.optional(__S(32, __c1, 0)),
-          Audit: S.optional(__S(4640, __c145, 0)),
+          Audit: S.optional(__S(736, __c23, 0)),
           CatalogName: S.optional(S.String),
           SchemaName: S.optional(S.String),
           ModelName: S.optional(S.String),
-          Tags: S.optional(__S(1889, __c59, 1)),
+          Tags: S.optional(__S(3841, __c120, 1)),
           AssetGuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelVersionInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelVersion: S.optional(__S(1890, __c59, 2)),
+          ModelVersion: S.optional(__S(3842, __c120, 2)),
         }),
       ).annotate({ identifier: "GetModelVersionRsp" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1891, __c59, 3)),
+          Data: S.optional(__S(3843, __c120, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetModelVersionResponse" });
   }
 }
-function __c60(j: number): any {
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          IncludeContent: S.optional(S.Boolean),
+          QueryId: S.optional(S.String),
+          QueryPath: S.optional(S.String),
+          VersionId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetQuery" })),
+      ).annotate({ identifier: "GetQueryRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ExecutionId: S.String,
+          RunId: S.String,
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetQueryRun" })),
+      ).annotate({ identifier: "GetQueryRunRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ColumnName: S.optional(S.String),
+          ColumnType: S.optional(S.String),
+          Comment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryResultColumn" });
+    case 2:
+      return S.Array(__S(3905, __c122, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Content: S.optional(S.String),
+          CostTime: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          DashBoardConf: S.optional(S.String),
+          Data: S.optional(S.String),
+          ResultFilePath: S.optional(S.String),
+          ResultSchema: S.optional(__S(3906, __c122, 2)),
+          TotalCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetQueryRunRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(3907, __c122, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetQueryRunResponse" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CycleType: S.String,
+          ConfigMode: S.optional(S.NullOr(S.String)),
+          CrontabExpression: S.optional(S.NullOr(S.String)),
+          SchedulerTimeZone: S.optional(S.NullOr(S.String)),
+          StartTime: S.optional(S.NullOr(S.String)),
+          EndTime: S.optional(S.NullOr(S.String)),
+          Minute: S.optional(S.NullOr(S.Number)),
+          Hour: S.optional(S.NullOr(S.Number)),
+          WeekDays: S.optional(S.NullOr(__S(3968, __c124, 0))),
+          MonthDays: S.optional(S.NullOr(__S(3968, __c124, 0))),
+        }),
+      ).annotate({ identifier: "MetaCollectTriggerConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceGroupId: S.String,
+          TriggerConfig: __S(3936, __c123, 0),
+        }),
+      ).annotate({ identifier: "CatalogAutoCollectConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Type: S.String,
+          WorkspaceId: S.String,
+          Comment: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          ConnectionCatalogName: S.optional(S.String),
+          AutoCollectConfig: S.optional(__S(3937, __c123, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateCatalog" })),
+      ).annotate({ identifier: "CreateCatalogRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogId: S.optional(S.NullOr(S.String)),
+          MetaCollectTaskConfigured: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateCatalogRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(S.NullOr(__S(3939, __c123, 3))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCatalogResponse" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5877,7 +9007,7 @@ function __c60(j: number): any {
           CatalogName: S.String,
           SchemaName: S.String,
           WorkspaceId: S.String,
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5885,7 +9015,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetSchemaRequest" });
   }
 }
-function __c61(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5895,12 +9025,12 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "SessionStatusQueryItem" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(4032, __c126, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.optional(S.String),
-          Items: S.optional(__S(1953, __c61, 1)),
+          Items: S.optional(__S(4033, __c126, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "GetSessionStatus" }),
@@ -5915,23 +9045,23 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "SessionStatusItem" });
     case 4:
-      return S.Array(__S(1955, __c61, 3));
+      return S.Array(__S(4035, __c126, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(1956, __c61, 4)),
+          Items: S.optional(__S(4036, __c126, 4)),
         }),
       ).annotate({ identifier: "GetSessionStatusRsp" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1957, __c61, 5)),
+          Data: S.optional(__S(4037, __c126, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSessionStatusResponse" });
   }
 }
-function __c62(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5940,7 +9070,7 @@ function __c62(j: number): any {
           SchemaName: S.String,
           TableName: S.String,
           WorkspaceId: S.String,
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5949,19 +9079,19 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Table: S.optional(S.NullOr(__S(2064, __c64, 16))),
+          Table: S.optional(S.NullOr(__S(4144, __c129, 16))),
         }),
       ).annotate({ identifier: "GetTableRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(1985, __c62, 1))),
+          Data: S.optional(S.NullOr(__S(4065, __c127, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTableResponse" });
   }
 }
-function __c63(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5972,7 +9102,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "DataMaskGroup" });
     case 1:
-      return S.Array(__S(2016, __c63, 0));
+      return S.Array(__S(4096, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5982,23 +9112,23 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "DataMaskLabelInfo" });
     case 3:
-      return S.Array(__S(2018, __c63, 2));
+      return S.Array(__S(4098, __c128, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           StrategyName: S.optional(S.NullOr(S.String)),
-          Groups: S.optional(S.NullOr(__S(2017, __c63, 1))),
+          Groups: S.optional(S.NullOr(__S(4097, __c128, 1))),
           StrategyType: S.optional(S.NullOr(S.String)),
           StrategyDesc: S.optional(S.NullOr(S.String)),
           StrategyId: S.optional(S.String),
-          Labels: S.optional(S.NullOr(__S(2019, __c63, 3))),
+          Labels: S.optional(S.NullOr(__S(4099, __c128, 3))),
         }),
       ).annotate({ identifier: "DataMaskStrategyInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           DictCodeId: S.optional(S.String),
-          DictItems: S.optional(S.NullOr(__S(2849, __c89, 1))),
+          DictItems: S.optional(S.NullOr(__S(5185, __c162, 1))),
         }),
       ).annotate({ identifier: "DictDimensionInfo" });
     case 6:
@@ -6009,16 +9139,16 @@ function __c63(j: number): any {
           Comment: S.optional(S.String),
           FieldSetting: S.optional(S.String),
           IsPrimaryKey: S.optional(S.Boolean),
-          DataMaskStrategyInfo: S.optional(__S(2020, __c63, 4)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
-          DictDimension: S.optional(S.NullOr(__S(2021, __c63, 5))),
+          DataMaskStrategyInfo: S.optional(__S(4100, __c128, 4)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
+          DictDimension: S.optional(S.NullOr(__S(4101, __c128, 5))),
         }),
       ).annotate({ identifier: "ColumnInfo" });
     case 7:
-      return S.Array(__S(2022, __c63, 6));
+      return S.Array(__S(4102, __c128, 6));
   }
 }
-function __c64(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6034,40 +9164,40 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "Literal" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          List: S.optional(__S(2050, __c64, 2)),
-          Properties: S.optional(__S(4609, __c144, 1)),
+          List: S.optional(__S(4130, __c129, 2)),
+          Properties: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "ListPartition" });
     case 4:
-      return S.Array(__S(2051, __c64, 3));
+      return S.Array(__S(4131, __c129, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           FiledNames: S.optional(__S(32, __c1, 0)),
-          Assignments: S.optional(__S(2052, __c64, 4)),
+          Assignments: S.optional(__S(4132, __c129, 4)),
         }),
       ).annotate({ identifier: "ListPartitioning" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Lower: S.optional(__S(2049, __c64, 1)),
-          Upper: S.optional(__S(2049, __c64, 1)),
-          Properties: S.optional(__S(4609, __c144, 1)),
+          Lower: S.optional(__S(4129, __c129, 1)),
+          Upper: S.optional(__S(4129, __c129, 1)),
+          Properties: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "RangePartition" });
     case 7:
-      return S.Array(__S(2054, __c64, 6));
+      return S.Array(__S(4134, __c129, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           FieldName: S.optional(S.String),
-          Assignments: S.optional(__S(2055, __c64, 7)),
+          Assignments: S.optional(__S(4135, __c129, 7)),
         }),
       ).annotate({ identifier: "RangePartitioning" });
     case 9:
@@ -6092,19 +9222,19 @@ function __c64(j: number): any {
           FieldNames: S.optional(__S(32, __c1, 0)),
           Width: S.optional(S.Number),
           FieldName: S.optional(__S(32, __c1, 0)),
-          YearPartitioning: S.optional(__S(2048, __c64, 0)),
-          MonthPartitioning: S.optional(__S(2048, __c64, 0)),
-          DayPartitioning: S.optional(__S(2048, __c64, 0)),
-          HourPartitioning: S.optional(__S(2048, __c64, 0)),
-          IdentityPartitioning: S.optional(__S(2048, __c64, 0)),
-          ListPartitioning: S.optional(__S(2053, __c64, 5)),
-          RangePartitioning: S.optional(__S(2056, __c64, 8)),
-          BucketPartitioning: S.optional(__S(2057, __c64, 9)),
-          TruncatePartitioning: S.optional(__S(2058, __c64, 10)),
+          YearPartitioning: S.optional(__S(4128, __c129, 0)),
+          MonthPartitioning: S.optional(__S(4128, __c129, 0)),
+          DayPartitioning: S.optional(__S(4128, __c129, 0)),
+          HourPartitioning: S.optional(__S(4128, __c129, 0)),
+          IdentityPartitioning: S.optional(__S(4128, __c129, 0)),
+          ListPartitioning: S.optional(__S(4133, __c129, 5)),
+          RangePartitioning: S.optional(__S(4136, __c129, 8)),
+          BucketPartitioning: S.optional(__S(4137, __c129, 9)),
+          TruncatePartitioning: S.optional(__S(4138, __c129, 10)),
         }),
       ).annotate({ identifier: "Partitioning" });
     case 12:
-      return S.Array(__S(2059, __c64, 11));
+      return S.Array(__S(4139, __c129, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -6115,7 +9245,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "Index" });
     case 14:
-      return S.Array(__S(2061, __c64, 13));
+      return S.Array(__S(4141, __c129, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -6133,33 +9263,33 @@ function __c64(j: number): any {
         S.Struct({
           Name: S.optional(S.NullOr(S.String)),
           Comment: S.optional(S.NullOr(S.String)),
-          Columns: S.optional(S.NullOr(__S(2023, __c63, 7))),
-          Properties: S.optional(S.NullOr(__S(4609, __c144, 1))),
-          Partitioning: S.optional(S.NullOr(__S(2060, __c64, 12))),
-          Indexes: S.optional(S.NullOr(__S(2062, __c64, 14))),
-          Audit: S.optional(S.NullOr(__S(4640, __c145, 0))),
+          Columns: S.optional(S.NullOr(__S(4103, __c128, 7))),
+          Properties: S.optional(S.NullOr(__S(705, __c22, 1))),
+          Partitioning: S.optional(S.NullOr(__S(4140, __c129, 12))),
+          Indexes: S.optional(S.NullOr(__S(4142, __c129, 14))),
+          Audit: S.optional(S.NullOr(__S(736, __c23, 0))),
           TableFormat: S.optional(S.NullOr(S.String)),
-          MetaOwner: S.optional(S.NullOr(__S(4672, __c146, 0))),
+          MetaOwner: S.optional(S.NullOr(__S(768, __c24, 0))),
           AssetGuid: S.optional(S.String),
           FilesCount: S.optional(S.NullOr(S.String)),
           FilesSize: S.optional(S.NullOr(S.String)),
           TableType: S.optional(S.NullOr(S.String)),
           FeatureTableType: S.optional(S.String),
-          FeatureTableDetail: S.optional(__S(2063, __c64, 15)),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
+          FeatureTableDetail: S.optional(__S(4143, __c129, 15)),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
         }),
       ).annotate({ identifier: "TableInfo" });
   }
 }
-function __c65(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
           FullNames: __S(32, __c1, 0),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -6168,53 +9298,79 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          Items: S.optional(S.NullOr(__S(4192, __c131, 0))),
         }),
       ).annotate({ identifier: "GetTablesRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2081, __c65, 1)),
+          Data: S.optional(__S(4161, __c130, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTablesResponse" });
   }
 }
-function __c66(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2064, __c64, 16));
+      return S.Array(__S(4144, __c129, 16));
   }
 }
-function __c67(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          GroupName: S.String,
-          GroupNickname: S.optional(S.String),
-          Description: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateConsoleGroup" }),
-        ),
-      ).annotate({ identifier: "CreateConsoleGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          GroupId: S.optional(S.String),
+          TagId: S.String,
+          TagValueIds: S.optional(__S(32, __c1, 0)),
         }),
-      ).annotate({ identifier: "CreateConsoleGroupRsp" });
+      ).annotate({ identifier: "TagValueQueryItem" });
+    case 1:
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2145, __c67, 1)),
+          WorkspaceId: S.String,
+          QueryItems: __S(4225, __c132, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetTags" })),
+      ).annotate({ identifier: "GetTagsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TagValueId: S.optional(S.String),
+          TagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TagValueResultItem" });
+    case 4:
+      return S.Array(__S(4227, __c132, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.optional(S.String),
+          TagName: S.optional(S.String),
+          TagValues: S.optional(__S(4228, __c132, 4)),
+        }),
+      ).annotate({ identifier: "TagInfoResult" });
+    case 6:
+      return S.Array(__S(4229, __c132, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Message: S.optional(S.String),
+          Items: S.optional(__S(4230, __c132, 6)),
+        }),
+      ).annotate({ identifier: "GetTagsRsp" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(4231, __c132, 7)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateConsoleGroupResponse" });
+      ).annotate({ identifier: "GetTagsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6223,44 +9379,44 @@ function __c68(j: number): any {
           SchemaName: S.String,
           ViewName: S.String,
           WorkspaceId: S.String,
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetView" })),
       ).annotate({ identifier: "GetViewRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          View: S.optional(S.NullOr(__S(2208, __c69, 0))),
+          View: S.optional(S.NullOr(__S(4288, __c134, 0))),
         }),
       ).annotate({ identifier: "GetViewRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2177, __c68, 1))),
+          Data: S.optional(S.NullOr(__S(4257, __c133, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetViewResponse" });
   }
 }
-function __c69(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.NullOr(S.String)),
           Comment: S.optional(S.NullOr(S.String)),
-          Columns: S.optional(S.NullOr(__S(2023, __c63, 7))),
-          Properties: S.optional(S.NullOr(__S(4609, __c144, 1))),
-          Audit: S.optional(S.NullOr(__S(4640, __c145, 0))),
-          MetaOwner: S.optional(S.NullOr(__S(4672, __c146, 0))),
+          Columns: S.optional(S.NullOr(__S(4103, __c128, 7))),
+          Properties: S.optional(S.NullOr(__S(705, __c22, 1))),
+          Audit: S.optional(S.NullOr(__S(736, __c23, 0))),
+          MetaOwner: S.optional(S.NullOr(__S(768, __c24, 0))),
           AssetGuid: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
+          PermissionDetail: S.optional(__S(769, __c24, 1)),
+          Tags: S.optional(S.NullOr(__S(771, __c24, 3))),
         }),
       ).annotate({ identifier: "ViewInfo" });
   }
 }
-function __c70(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6269,13 +9425,13 @@ function __c70(j: number): any {
           SchemaName: S.String,
           VolumeName: S.String,
           WorkspaceId: S.String,
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetVolume" })),
       ).annotate({ identifier: "GetVolumeRequest" });
   }
 }
-function __c71(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6304,14 +9460,14 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.optional(S.NullOr(S.String)),
-          BaseInfo: S.optional(S.NullOr(__S(2273, __c71, 1))),
-          Trigger: S.optional(S.NullOr(__S(674, __c21, 2))),
-          ParamList: S.optional(S.NullOr(__S(705, __c22, 1))),
-          LabelList: S.optional(S.NullOr(__S(609, __c19, 1))),
-          Alarm: S.optional(S.NullOr(__S(708, __c22, 4))),
-          MonitorMetric: S.optional(S.NullOr(__S(711, __c22, 7))),
-          AdvanceConfig: S.optional(S.NullOr(__S(712, __c22, 8))),
-          TaskList: S.optional(S.NullOr(__S(717, __c22, 13))),
+          BaseInfo: S.optional(S.NullOr(__S(4353, __c136, 1))),
+          Trigger: S.optional(S.NullOr(__S(2338, __c73, 2))),
+          ParamList: S.optional(S.NullOr(__S(2241, __c70, 1))),
+          LabelList: S.optional(S.NullOr(__S(2305, __c72, 1))),
+          Alarm: S.optional(S.NullOr(__S(2244, __c70, 4))),
+          MonitorMetric: S.optional(S.NullOr(__S(2247, __c70, 7))),
+          AdvanceConfig: S.optional(S.NullOr(__S(2248, __c70, 8))),
+          TaskList: S.optional(S.NullOr(__S(2253, __c70, 13))),
           BundleId: S.optional(S.NullOr(S.String)),
           BundleInfo: S.optional(S.NullOr(S.String)),
           GitConfigId: S.optional(S.NullOr(S.String)),
@@ -6321,13 +9477,13 @@ function __c71(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2274, __c71, 2))),
+          Data: S.optional(S.NullOr(__S(4354, __c136, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowResponse" });
   }
 }
-function __c72(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6342,19 +9498,19 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          WorkflowRun: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          WorkflowRun: S.optional(S.NullOr(__S(4448, __c139, 0))),
         }),
       ).annotate({ identifier: "GetWorkflowRunRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2305, __c72, 1))),
+          Data: S.optional(S.NullOr(__S(4385, __c137, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowRunResponse" });
   }
 }
-function __c73(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6365,10 +9521,10 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "ResourceGroupInfo" });
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(4416, __c138, 0));
   }
 }
-function __c74(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6398,20 +9554,20 @@ function __c74(j: number): any {
           CreateTime: S.optional(S.NullOr(S.String)),
           RerunTimes: S.optional(S.NullOr(S.Number)),
           SelectedTaskIds: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ResourceGroupInfoList: S.optional(S.NullOr(__S(2337, __c73, 1))),
-          LabelList: S.optional(S.NullOr(__S(609, __c19, 1))),
+          ResourceGroupInfoList: S.optional(S.NullOr(__S(4417, __c138, 1))),
+          LabelList: S.optional(S.NullOr(__S(2305, __c72, 1))),
           ParentWorkflowRunId: S.optional(S.NullOr(S.String)),
           ParentWorkflowTaskRunId: S.optional(S.NullOr(S.String)),
           ParentWorkflowTaskRunName: S.optional(S.NullOr(S.String)),
           Permission: S.optional(S.NullOr(S.String)),
-          AdvancedParameters: S.optional(S.NullOr(__S(2401, __c75, 1))),
+          AdvancedParameters: S.optional(S.NullOr(__S(4481, __c140, 1))),
           ScheduledTime: S.optional(S.NullOr(S.String)),
-          FileArrivalConfig: S.optional(S.NullOr(__S(576, __c18, 0))),
+          FileArrivalConfig: S.optional(S.NullOr(__S(2272, __c71, 0))),
         }),
       ).annotate({ identifier: "WorkflowRun" });
   }
 }
-function __c75(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6421,10 +9577,10 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "AdvancedParameter" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(4480, __c140, 0));
   }
 }
-function __c76(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6439,7 +9595,7 @@ function __c76(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           WorkflowTaskRunId: S.String,
-          InnerWorkflowTaskRunListOption: S.optional(__S(2432, __c76, 0)),
+          InnerWorkflowTaskRunListOption: S.optional(__S(4512, __c141, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "GetWorkflowTaskRun" }),
@@ -6469,11 +9625,11 @@ function __c76(j: number): any {
           RunCostTime: S.optional(S.NullOr(S.String)),
           WorkflowParams: S.optional(S.NullOr(S.String)),
           ErrorCodeString: S.optional(S.NullOr(S.String)),
-          InnerTaskRun: S.optional(S.NullOr(__S(2434, __c76, 2))),
+          InnerTaskRun: S.optional(S.NullOr(__S(4514, __c141, 2))),
         }),
       ).annotate({ identifier: "InnerWorkflowTaskRunIteration" });
     case 4:
-      return S.Array(__S(2435, __c76, 3));
+      return S.Array(__S(4515, __c141, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6481,13 +9637,13 @@ function __c76(j: number): any {
           PageSize: S.optional(S.NullOr(S.Number)),
           TotalCount: S.optional(S.NullOr(S.Number)),
           TotalPageNumber: S.optional(S.NullOr(S.Number)),
-          Items: S.optional(S.NullOr(__S(2436, __c76, 4))),
+          Items: S.optional(S.NullOr(__S(4516, __c141, 4))),
           IterationCount: S.optional(S.NullOr(S.Number)),
           FailureCount: S.optional(S.NullOr(S.Number)),
           SuccessCount: S.optional(S.NullOr(S.Number)),
           InnerWorkflowId: S.optional(S.NullOr(S.String)),
           InnerTaskId: S.optional(S.NullOr(S.String)),
-          InnerTaskRunBizEnumInfos: S.optional(S.NullOr(__S(2465, __c77, 1))),
+          InnerTaskRunBizEnumInfos: S.optional(S.NullOr(__S(4545, __c142, 1))),
         }),
       ).annotate({ identifier: "InnerWorkflowTaskRun" });
     case 6:
@@ -6527,24 +9683,24 @@ function __c76(j: number): any {
           WorkflowName: S.optional(S.NullOr(S.String)),
           RerunTimes: S.optional(S.NullOr(S.Number)),
           IsLatestRun: S.optional(S.NullOr(S.Boolean)),
-          ResourceGroupInfoList: S.optional(S.NullOr(__S(2337, __c73, 1))),
+          ResourceGroupInfoList: S.optional(S.NullOr(__S(4417, __c138, 1))),
           ErrorMessage: S.optional(S.NullOr(S.String)),
           RunResult: S.optional(S.NullOr(S.String)),
-          InnerWorkflowTaskRun: S.optional(S.NullOr(__S(2437, __c76, 5))),
+          InnerWorkflowTaskRun: S.optional(S.NullOr(__S(4517, __c141, 5))),
           ScheduledTime: S.optional(S.NullOr(S.String)),
-          FileArrivalConfig: S.optional(S.NullOr(__S(576, __c18, 0))),
+          FileArrivalConfig: S.optional(S.NullOr(__S(2272, __c71, 0))),
         }),
       ).annotate({ identifier: "GetWorkflowTaskRunRsp" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2438, __c76, 6))),
+          Data: S.optional(S.NullOr(__S(4518, __c141, 6))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowTaskRunResponse" });
   }
 }
-function __c77(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6555,10 +9711,38 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "ScheduleBizEnumBrief" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(4544, __c142, 0));
   }
 }
-function __c78(j: number): any {
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupName: S.String,
+          GroupNickname: S.optional(S.String),
+          Description: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateConsoleGroup" }),
+        ),
+      ).annotate({ identifier: "CreateConsoleGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          GroupId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConsoleGroupRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(4577, __c143, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConsoleGroupResponse" });
+  }
+}
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6570,19 +9754,19 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceInfo: S.optional(__S(2528, __c79, 0)),
+          WorkspaceInfo: S.optional(__S(4640, __c145, 0)),
         }),
       ).annotate({ identifier: "GetWorkspaceRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2497, __c78, 1)),
+          Data: S.optional(__S(4609, __c144, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkspaceResponse" });
   }
 }
-function __c79(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6593,7 +9777,7 @@ function __c79(j: number): any {
           WorkspaceRegion: S.optional(S.String),
           Status: S.optional(S.Number),
           ErrorReason: S.optional(S.String),
-          Creator: S.optional(__S(1664, __c52, 0)),
+          Creator: S.optional(__S(3616, __c113, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           HasAccess: S.optional(S.Boolean),
@@ -6601,7 +9785,64 @@ function __c79(j: number): any {
       ).annotate({ identifier: "WorkspaceInfo" });
   }
 }
-function __c80(j: number): any {
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Grants: __S(4705, __c147, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "GrantEntityPermission",
+          }),
+        ),
+      ).annotate({ identifier: "GrantEntityPermissionRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PrincipalUin: S.optional(S.String),
+          PrincipalType: S.optional(S.String),
+          EntityId: S.optional(S.String),
+          EntityType: S.optional(S.String),
+          Permission: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PermissionGrantItem" });
+    case 1:
+      return S.Array(__S(4704, __c147, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Grant: S.optional(__S(4704, __c147, 0)),
+          FailReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PermissionFailItem" });
+    case 3:
+      return S.Array(__S(4706, __c147, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AllSuccess: S.optional(S.Boolean),
+          FailedItems: S.optional(__S(4707, __c147, 3)),
+        }),
+      ).annotate({ identifier: "GrantEntityPermissionRsp" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(4708, __c147, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrantEntityPermissionResponse" });
+  }
+}
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6618,7 +9859,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "KillWorkflowRunRequest" });
   }
 }
-function __c81(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6632,23 +9873,78 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "RunActionBrief" });
     case 1:
-      return S.Array(__S(2592, __c81, 0));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ActionResults: S.optional(S.NullOr(__S(2593, __c81, 1))),
+          ActionResults: S.optional(S.NullOr(__S(4769, __c149, 1))),
         }),
       ).annotate({ identifier: "AsyncActionRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2594, __c81, 2))),
+          Data: S.optional(S.NullOr(__S(4770, __c149, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "KillWorkflowRunResponse" });
   }
 }
-function __c82(j: number): any {
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          SpaceType: S.optional(S.Number),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          Keyword: S.optional(S.String),
+          AnalysisSpaceIds: S.optional(__S(32, __c1, 0)),
+          StartUpdateTime: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListAnalysisSpaces" }),
+        ),
+      ).annotate({ identifier: "ListAnalysisSpacesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AnalysisSpaceId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          CreateUserUin: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          SpaceType: S.optional(S.Number),
+          ComputeResourceId: S.optional(S.NullOr(S.String)),
+          ClusterType: S.optional(S.NullOr(S.String)),
+          OwnerName: S.optional(S.NullOr(S.String)),
+          Avatar: S.optional(S.NullOr(S.String)),
+          UpdateUserUin: S.optional(S.NullOr(S.String)),
+          ModifyTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AnalysisSpaceListItem" });
+    case 2:
+      return S.Array(__S(4801, __c150, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalCount: S.optional(S.Number),
+          TotalPageNumber: S.optional(S.Number),
+          Items: S.optional(__S(4802, __c150, 2)),
+        }),
+      ).annotate({ identifier: "ListAnalysisSpacesRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(4803, __c150, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListAnalysisSpacesResponse" });
+  }
+}
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6666,7 +9962,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "ListCatalogNamesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6680,24 +9976,24 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "NameIdentifier" });
     case 1:
-      return S.Array(__S(2656, __c83, 0));
+      return S.Array(__S(4864, __c152, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2657, __c83, 1))),
+          Items: S.optional(S.NullOr(__S(4865, __c152, 1))),
           NextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListCatalogNamesRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2658, __c83, 2))),
+          Data: S.optional(S.NullOr(__S(4866, __c152, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCatalogNamesResponse" });
   }
 }
-function __c84(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6707,31 +10003,31 @@ function __c84(j: number): any {
           PageToken: S.optional(S.String),
           Types: S.optional(__S(32, __c1, 0)),
           CurrentWorkspaceOnly: S.optional(S.Boolean),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           CatalogSources: S.optional(__S(32, __c1, 0)),
           ConnectionId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListCatalogs" })),
       ).annotate({ identifier: "ListCatalogsRequest" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(3488, __c109, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2689, __c84, 1))),
+          Items: S.optional(S.NullOr(__S(4897, __c153, 1))),
           NextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListCatalogsRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(2690, __c84, 2))),
+          Data: S.optional(S.NullOr(__S(4898, __c153, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCatalogsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6740,7 +10036,7 @@ function __c85(j: number): any {
           PageSize: S.optional(S.Number),
           GroupIds: S.optional(__S(32, __c1, 0)),
           GroupKeyword: S.optional(S.String),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "ListConsoleGroups" }),
@@ -6751,7 +10047,7 @@ function __c85(j: number): any {
         S.Struct({
           GroupId: S.optional(S.String),
           GroupName: S.optional(S.String),
-          Roles: S.optional(S.NullOr(__S(2784, __c87, 0))),
+          Roles: S.optional(S.NullOr(__S(4992, __c156, 0))),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           UserCount: S.optional(S.Number),
@@ -6759,11 +10055,11 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "ConsoleGroupInfo" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(4929, __c154, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2722, __c85, 2))),
+          Items: S.optional(S.NullOr(__S(4930, __c154, 2))),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -6773,13 +10069,13 @@ function __c85(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2723, __c85, 3)),
+          Data: S.optional(__S(4931, __c154, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConsoleGroupsResponse" });
   }
 }
-function __c86(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6789,112 +10085,16 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "OrderBy" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(4960, __c155, 0));
   }
 }
-function __c87(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(2496, __c78, 0));
   }
 }
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EvaluationMetric: S.String,
-          SearchSpace: __S(32, __c1, 0),
-          MaxRuntimeMinutes: S.optional(S.Number),
-          MaxRunCount: S.optional(S.Number),
-          MaxConcurrency: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AutoMlConf" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ColumnName: S.optional(S.String),
-          MissingValueImputation: S.optional(S.String),
-          Format: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Label" });
-    case 2:
-      return S.Array(__S(2817, __c88, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TableName: S.optional(S.String),
-          LookupKey: S.optional(__S(32, __c1, 0)),
-          TimestampLookupKey: S.optional(S.String),
-          FeatureNames: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "FeatureLookup" });
-    case 4:
-      return S.Array(__S(2819, __c88, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Catalog: S.String,
-          Schema: S.String,
-          Table: S.String,
-          TargetLabel: S.optional(__S(2817, __c88, 1)),
-          DiscardedLabels: S.optional(__S(2818, __c88, 2)),
-          PredictionLabel: S.optional(__S(2817, __c88, 1)),
-          EvaluationInterval: S.optional(S.String),
-          ForecastHorizon: S.optional(S.Number),
-          StorageCatalog: S.optional(S.String),
-          StorageSchema: S.optional(S.String),
-          StorageTable: S.optional(S.String),
-          SelectedLabels: S.optional(__S(2818, __c88, 2)),
-          FeatureLookup: S.optional(__S(2820, __c88, 4)),
-        }),
-      ).annotate({ identifier: "TrainingData" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          Name: S.String,
-          Type: S.String,
-          Description: S.optional(S.String),
-          StudioId: S.optional(S.String),
-          Tags: S.optional(__S(2849, __c89, 1)),
-          AutoMlConf: S.optional(__S(2816, __c88, 0)),
-          TrainingData: S.optional(__S(2821, __c88, 5)),
-          ResourceGroupId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateExperiment" }),
-        ),
-      ).annotate({ identifier: "CreateExperimentRequest" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          ExperimentId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateExperimentRsp" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(2823, __c88, 7)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateExperimentResponse" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.optional(S.String),
-          Value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExperimentTag" });
-    case 1:
-      return S.Array(__S(2848, __c89, 0));
-  }
-}
-function __c90(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6902,7 +10102,7 @@ function __c90(j: number): any {
           GroupId: S.String,
           UserKeyword: S.optional(S.String),
           UserUins: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -6917,7 +10117,7 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2913, __c91, 1))),
+          Items: S.optional(S.NullOr(__S(5057, __c158, 1))),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -6927,13 +10127,13 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2881, __c90, 1)),
+          Data: S.optional(__S(5025, __c157, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConsoleGroupUsersResponse" });
   }
 }
-function __c91(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6946,10 +10146,10 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "ConsoleGroupUserInfo" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(5056, __c158, 0));
   }
 }
-function __c92(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6974,17 +10174,17 @@ function __c92(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          BasicInfo: S.optional(S.NullOr(__S(832, __c26, 0))),
-          MetaData: S.optional(S.NullOr(__S(2945, __c92, 1))),
-          Permissions: S.optional(S.NullOr(__S(865, __c27, 1))),
+          BasicInfo: S.optional(S.NullOr(__S(2496, __c78, 0))),
+          MetaData: S.optional(S.NullOr(__S(5089, __c159, 1))),
+          Permissions: S.optional(S.NullOr(__S(2529, __c79, 1))),
         }),
       ).annotate({ identifier: "ConsoleRoleInfo" });
     case 3:
-      return S.Array(__S(2946, __c92, 2));
+      return S.Array(__S(5090, __c159, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2947, __c92, 3))),
+          Items: S.optional(S.NullOr(__S(5091, __c159, 3))),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -6994,13 +10194,13 @@ function __c92(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2948, __c92, 4)),
+          Data: S.optional(__S(5092, __c159, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConsoleRolesResponse" });
   }
 }
-function __c93(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7009,7 +10209,7 @@ function __c93(j: number): any {
           PageSize: S.optional(S.Number),
           UserKeyword: S.optional(S.String),
           RoleIds: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "ListConsoleUsers" }),
@@ -7021,7 +10221,7 @@ function __c93(j: number): any {
           UserUin: S.optional(S.String),
           UserName: S.optional(S.String),
           Nickname: S.optional(S.String),
-          Roles: S.optional(S.NullOr(__S(2784, __c87, 0))),
+          Roles: S.optional(S.NullOr(__S(4992, __c156, 0))),
           UserSource: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -7031,11 +10231,11 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "ConsoleUserInfo" });
     case 2:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(5121, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          Items: S.optional(S.NullOr(__S(5122, __c160, 2))),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -7045,13 +10245,228 @@ function __c93(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(2979, __c93, 3)),
+          Data: S.optional(__S(5123, __c160, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConsoleUsersResponse" });
   }
 }
-function __c94(j: number): any {
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EvaluationMetric: S.String,
+          SearchSpace: __S(32, __c1, 0),
+          MaxRuntimeMinutes: S.optional(S.Number),
+          MaxRunCount: S.optional(S.Number),
+          MaxConcurrency: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AutoMlConf" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ColumnName: S.optional(S.String),
+          MissingValueImputation: S.optional(S.String),
+          Format: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Label" });
+    case 2:
+      return S.Array(__S(5153, __c161, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TableName: S.optional(S.String),
+          LookupKey: S.optional(__S(32, __c1, 0)),
+          TimestampLookupKey: S.optional(S.String),
+          FeatureNames: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "FeatureLookup" });
+    case 4:
+      return S.Array(__S(5155, __c161, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Catalog: S.String,
+          Schema: S.String,
+          Table: S.String,
+          TargetLabel: S.optional(__S(5153, __c161, 1)),
+          DiscardedLabels: S.optional(__S(5154, __c161, 2)),
+          PredictionLabel: S.optional(__S(5153, __c161, 1)),
+          EvaluationInterval: S.optional(S.String),
+          ForecastHorizon: S.optional(S.Number),
+          StorageCatalog: S.optional(S.String),
+          StorageSchema: S.optional(S.String),
+          StorageTable: S.optional(S.String),
+          SelectedLabels: S.optional(__S(5154, __c161, 2)),
+          FeatureLookup: S.optional(__S(5156, __c161, 4)),
+        }),
+      ).annotate({ identifier: "TrainingData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          Name: S.String,
+          Type: S.String,
+          Description: S.optional(S.String),
+          StudioId: S.optional(S.String),
+          Tags: S.optional(__S(5185, __c162, 1)),
+          AutoMlConf: S.optional(__S(5152, __c161, 0)),
+          TrainingData: S.optional(__S(5157, __c161, 5)),
+          ResourceGroupId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateExperiment" }),
+        ),
+      ).annotate({ identifier: "CreateExperimentRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ExperimentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateExperimentRsp" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5159, __c161, 7)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateExperimentResponse" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.optional(S.String),
+          Value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentTag" });
+    case 1:
+      return S.Array(__S(5184, __c162, 0));
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          EntityId: S.String,
+          EntityType: S.String,
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "ListEntityPermissions",
+          }),
+        ),
+      ).annotate({ identifier: "ListEntityPermissionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PrincipalUin: S.optional(S.String),
+          PrincipalType: S.optional(S.String),
+          PrincipalName: S.optional(S.String),
+          Permission: S.optional(S.String),
+          IsInherit: S.optional(S.Boolean),
+          IsOwner: S.optional(S.Boolean),
+          IsAdmin: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PermissionGrant" });
+    case 2:
+      return S.Array(__S(5217, __c163, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(5218, __c163, 2)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalCount: S.optional(S.Number),
+          TotalPageNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListEntityPermissionsRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5219, __c163, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEntityPermissionsResponse" });
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EntityType: S.String,
+          WorkspaceId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "ListEntityPermissionScopes",
+          }),
+        ),
+      ).annotate({ identifier: "ListEntityPermissionScopesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Permissions: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListEntityPermissionScopesRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5249, __c164, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEntityPermissionScopesResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          SceneType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListEntityTypeMetas" }),
+        ),
+      ).annotate({ identifier: "ListEntityTypeMetasRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          EntityType: S.optional(S.String),
+          DisplayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EntityTypeMeta" });
+    case 2:
+      return S.Array(__S(5281, __c165, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(5282, __c165, 2)),
+        }),
+      ).annotate({ identifier: "ListEntityTypeMetasRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5283, __c165, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEntityTypeMetasResponse" });
+  }
+}
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7063,7 +10478,7 @@ function __c94(j: number): any {
           OwnerMe: S.optional(S.Boolean),
           MaxResults: S.optional(S.Number),
           PageToken: S.optional(S.String),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "ListFeatureTables" }),
@@ -7078,7 +10493,7 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "Tag" });
     case 2:
-      return S.Array(__S(3009, __c94, 1));
+      return S.Array(__S(5313, __c166, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7088,32 +10503,32 @@ function __c94(j: number): any {
           DatabaseName: S.optional(S.NullOr(S.String)),
           ModifiedTime: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.String)),
-          Tags: S.optional(S.NullOr(__S(3010, __c94, 2))),
-          Owner: S.optional(S.NullOr(__S(3040, __c95, 0))),
+          Tags: S.optional(S.NullOr(__S(5314, __c166, 2))),
+          Owner: S.optional(S.NullOr(__S(5344, __c167, 0))),
           WorkspaceId: S.optional(S.NullOr(S.String)),
           AssetGuid: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FeatureTable" });
     case 4:
-      return S.Array(__S(3011, __c94, 3));
+      return S.Array(__S(5315, __c166, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.String)),
-          Items: S.optional(S.NullOr(__S(3012, __c94, 4))),
+          Items: S.optional(S.NullOr(__S(5316, __c166, 4))),
           NextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListFeatureTableResp" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3013, __c94, 5))),
+          Data: S.optional(S.NullOr(__S(5317, __c166, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFeatureTablesResponse" });
   }
 }
-function __c95(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7125,29 +10540,29 @@ function __c95(j: number): any {
       ).annotate({ identifier: "Owner" });
   }
 }
-function __c96(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
-          Parent: S.optional(__S(3712, __c116, 0)),
+          Parent: S.optional(__S(5984, __c187, 0)),
           FileTypes: S.optional(__S(32, __c1, 0)),
           NameKeyword: S.optional(S.String),
           OwnerUserUins: S.optional(__S(32, __c1, 0)),
           OnlyFolder: S.optional(S.Boolean),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListFiles" })),
       ).annotate({ identifier: "ListFilesRequest" });
     case 1:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(3649, __c114, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3073, __c96, 1)),
+          Items: S.optional(__S(5377, __c168, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -7157,13 +10572,13 @@ function __c96(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3074, __c96, 2)),
+          Data: S.optional(__S(5378, __c168, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c97(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7178,28 +10593,28 @@ function __c97(j: number): any {
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListLocations" })),
       ).annotate({ identifier: "ListLocationsRequest" });
     case 1:
-      return S.Array(__S(1760, __c55, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 2:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Locations: S.optional(__S(3105, __c97, 1)),
+          Locations: S.optional(__S(5409, __c169, 1)),
           TotalCount: S.optional(S.Number),
           SnapshotId: S.optional(S.String),
-          Items: S.optional(__S(3106, __c97, 2)),
+          Items: S.optional(__S(5410, __c169, 2)),
         }),
       ).annotate({ identifier: "ListLocationsRsp" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3107, __c97, 3)),
+          Data: S.optional(__S(5411, __c169, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c98(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7209,16 +10624,16 @@ function __c98(j: number): any {
           MaxResults: S.Number,
           WorkspaceId: S.String,
           PageToken: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListModels" })),
       ).annotate({ identifier: "ListModelsRequest" });
     case 1:
-      return S.Array(__S(4704, __c147, 0));
+      return S.Array(__S(832, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3137, __c98, 1)),
+          Items: S.optional(__S(5441, __c170, 1)),
           TotalCount: S.optional(S.String),
           NextPageToken: S.optional(S.String),
         }),
@@ -7226,118 +10641,165 @@ function __c98(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3138, __c98, 2)),
+          Data: S.optional(__S(5442, __c170, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListModelsResponse" });
   }
 }
-function __c99(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.String,
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          StartUpdateTime: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListScheduledTasks" }),
-        ),
-      ).annotate({ identifier: "ListScheduledTasksRequest" });
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListQueries" })),
+      ).annotate({ identifier: "ListQueriesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ScheduledTaskId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Prompt: S.optional(S.String),
-          Schedule: S.optional(S.String),
-          Status: S.optional(S.Number),
-          SessionType: S.optional(S.Number),
-          AnalysisSpaceId: S.optional(S.String),
-          WorkspaceId: S.optional(S.String),
-          CreateUserUin: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-          ModifyTime: S.optional(S.String),
-          StartTime: S.optional(S.String),
-          EndTime: S.optional(S.String),
-          SkillIds: S.optional(S.String),
-          ModelId: S.optional(S.String),
-          ScheduleType: S.optional(S.Number),
-          UpdateUserUin: S.optional(S.String),
-          MCPIds: S.optional(S.String),
+          QueryId: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScheduledTaskDetail" });
+      ).annotate({ identifier: "QueryBrief" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(5473, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Tasks: S.optional(S.NullOr(__S(3170, __c99, 2))),
-          Total: S.optional(S.NullOr(S.Number)),
-          Page: S.optional(S.NullOr(S.Number)),
-          PageSize: S.optional(S.NullOr(S.Number)),
+          Items: S.optional(__S(5474, __c171, 2)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalCount: S.optional(S.String),
+          TotalPageNumber: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListScheduledTasksRsp" });
+      ).annotate({ identifier: "ListQueriesRsp" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3171, __c99, 3))),
+          Data: S.optional(__S(5475, __c171, 3)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListScheduledTasksResponse" });
+      ).annotate({ identifier: "ListQueriesResponse" });
   }
 }
-function __c100(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CatalogName: S.String,
+          QueryId: S.String,
           WorkspaceId: S.String,
-          MaxResults: S.optional(S.String),
-          PageToken: S.optional(S.String),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
+          EndTime: S.optional(S.Number),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          RunIds: S.optional(__S(32, __c1, 0)),
+          StartTime: S.optional(S.Number),
+          VersionId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListSchemaNames" }),
-        ),
-      ).annotate({ identifier: "ListSchemaNamesRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          WorkspaceId: S.String,
-          MaxResults: S.optional(S.Number),
-          PageToken: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListSchemas" })),
-      ).annotate({ identifier: "ListSchemasRequest" });
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListQueryRuns" })),
+      ).annotate({ identifier: "ListQueryRunsRequest" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(3233, __c101, 1))),
-          NextPageToken: S.optional(S.NullOr(S.String)),
+          Content: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+          ExecutionId: S.optional(S.String),
+          ExecutionName: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          Status: S.optional(S.String),
+          TimeCost: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListSchemasRsp" });
+      ).annotate({ identifier: "QueryRunExecution" });
+    case 2:
+      return S.Array(__S(5505, __c172, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3234, __c101, 2))),
+          EndTime: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+          Executions: S.optional(__S(5506, __c172, 2)),
+          QueryId: S.optional(S.String),
+          RunId: S.optional(S.String),
+          RunName: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          Status: S.optional(S.String),
+          TimeCost: S.optional(S.String),
+          SqlSyntax: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "QueryRun" });
+    case 4:
+      return S.Array(__S(5507, __c172, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(5508, __c172, 4)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalCount: S.optional(S.String),
+          TotalPageNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListQueryRunsRsp" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5509, __c172, 5)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListSchemasResponse" });
+      ).annotate({ identifier: "ListQueryRunsResponse" });
   }
 }
-function __c102(j: number): any {
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          QueryName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListReleasedQueries" }),
+        ),
+      ).annotate({ identifier: "ListReleasedQueriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          NodePath: S.optional(S.String),
+          QueryConfig: S.optional(S.NullOr(__S(1600, __c50, 0))),
+          QueryId: S.optional(S.String),
+          QueryName: S.optional(S.String),
+          VersionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReleasedQuery" });
+    case 2:
+      return S.Array(__S(5537, __c173, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(__S(5538, __c173, 2)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalCount: S.optional(S.String),
+          TotalPageNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListReleasedQueriesRsp" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5539, __c173, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListReleasedQueriesResponse" });
+  }
+}
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7346,17 +10808,17 @@ function __c102(j: number): any {
           FileName: S.optional(S.String),
           ParentFolderPath: S.optional(S.String),
           FileType: S.optional(S.String),
-          FileConfig: S.optional(__S(3298, __c103, 2)),
+          FileConfig: S.optional(__S(5602, __c175, 2)),
           BundleId: S.optional(S.String),
           BundleInfo: S.optional(S.String),
-          Storage: S.optional(__S(3299, __c103, 3)),
+          Storage: S.optional(__S(5603, __c175, 3)),
           ExtractArchive: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateFile" })),
       ).annotate({ identifier: "CreateFileRequest" });
   }
 }
-function __c103(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7367,7 +10829,7 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "FileOutputConf" });
     case 1:
-      return S.Array(__S(3296, __c103, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7378,7 +10840,7 @@ function __c103(j: number): any {
           AdvanceConfig: S.optional(S.NullOr(S.String)),
           ExtraParams: S.optional(S.NullOr(S.String)),
           Widgets: S.optional(S.NullOr(S.String)),
-          OutputConf: S.optional(__S(3297, __c103, 1)),
+          OutputConf: S.optional(__S(5601, __c175, 1)),
           SqlSyntax: S.optional(S.NullOr(S.String)),
           ClusterId: S.optional(S.NullOr(S.String)),
           DefaultCatalogSource: S.optional(S.NullOr(S.String)),
@@ -7410,7 +10872,7 @@ function __c103(j: number): any {
           FileName: S.optional(S.NullOr(S.String)),
           FileType: S.optional(S.NullOr(S.String)),
           Path: S.optional(S.NullOr(S.String)),
-          FileConfig: S.optional(__S(3298, __c103, 2)),
+          FileConfig: S.optional(__S(5602, __c175, 2)),
           BundleId: S.optional(S.NullOr(S.String)),
           BundleInfo: S.optional(S.NullOr(S.String)),
           Status: S.optional(S.NullOr(S.String)),
@@ -7419,24 +10881,122 @@ function __c103(j: number): any {
           UpdateUserUin: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
-          Storage: S.optional(__S(3299, __c103, 3)),
+          Storage: S.optional(__S(5603, __c175, 3)),
           Permissions: S.optional(S.NullOr(S.String)),
           ReleaseStatus: S.optional(S.NullOr(S.Boolean)),
           ResourceMode: S.optional(S.NullOr(S.Number)),
-          AsyncOperation: S.optional(S.NullOr(__S(3300, __c103, 4))),
+          AsyncOperation: S.optional(S.NullOr(__S(5604, __c175, 4))),
           VersionId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FileInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3301, __c103, 5))),
+          Data: S.optional(S.NullOr(__S(5605, __c175, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateFileResponse" });
   }
 }
-function __c104(j: number): any {
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "databuddy",
+            version: "2026-07-15",
+            action: "ListScheduledTaskLogs",
+          }),
+        ),
+      ).annotate({ identifier: "ListScheduledTaskLogsRequest" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListScheduledTasks" }),
+        ),
+      ).annotate({ identifier: "ListScheduledTasksRequest" });
+    case 1:
+      return S.Array(__S(1920, __c60, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Tasks: S.optional(S.NullOr(__S(5665, __c177, 1))),
+          Total: S.optional(S.NullOr(S.Number)),
+          Page: S.optional(S.NullOr(S.Number)),
+          PageSize: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ListScheduledTasksRsp" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(S.NullOr(__S(5666, __c177, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListScheduledTasksResponse" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          WorkspaceId: S.String,
+          MaxResults: S.optional(S.String),
+          PageToken: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "databuddy", version: "2026-07-15", action: "ListSchemaNames" }),
+        ),
+      ).annotate({ identifier: "ListSchemaNamesRequest" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CatalogName: S.String,
+          WorkspaceId: S.String,
+          MaxResults: S.optional(S.Number),
+          PageToken: S.optional(S.String),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListSchemas" })),
+      ).annotate({ identifier: "ListSchemasRequest" });
+    case 1:
+      return S.Array(__S(2016, __c63, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.optional(S.NullOr(__S(5729, __c179, 1))),
+          NextPageToken: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListSchemasRsp" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(S.NullOr(__S(5730, __c179, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListSchemasResponse" });
+  }
+}
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7455,7 +11015,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ListTableNamesRequest" });
   }
 }
-function __c105(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7465,7 +11025,7 @@ function __c105(j: number): any {
           WorkspaceId: S.String,
           MaxResults: S.optional(S.Number),
           PageToken: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -7474,20 +11034,105 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          Items: S.optional(S.NullOr(__S(4192, __c131, 0))),
           NextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListTablesRsp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3361, __c105, 1))),
+          Data: S.optional(S.NullOr(__S(5793, __c181, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTablesResponse" });
   }
 }
-function __c106(j: number): any {
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          TagIds: S.optional(__S(32, __c1, 0)),
+          TagNames: S.optional(__S(32, __c1, 0)),
+          Control: S.optional(S.Number),
+          Types: S.optional(__S(3968, __c124, 0)),
+          KeyWord: S.optional(S.String),
+          OrderBy: S.optional(__S(32, __c1, 0)),
+          SourceTypes: S.optional(__S(3968, __c124, 0)),
+          SecurityTypes: S.optional(__S(32, __c1, 0)),
+          PolicyBindStatus: S.optional(S.Number),
+          Shared: S.optional(S.Boolean),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListTags" })),
+      ).annotate({ identifier: "ListTagsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TagValueId: S.optional(S.String),
+          TagId: S.optional(S.String),
+          TagValue: S.optional(S.String),
+          Weight: S.optional(S.Number),
+          CreateUserUin: S.optional(S.String),
+          UpdateUserUin: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TagValueItem" });
+    case 2:
+      return S.Array(__S(5825, __c182, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyId: S.optional(S.String),
+          PolicyName: S.optional(S.String),
+          BindTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TagMaskPolicyBrief" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          TagId: S.optional(S.String),
+          TagName: S.optional(S.String),
+          Description: S.optional(S.String),
+          WorkspaceId: S.optional(S.String),
+          Control: S.optional(S.Number),
+          CreateUserUin: S.optional(S.String),
+          UpdateUserUin: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+          TagValues: S.optional(__S(5826, __c182, 2)),
+          Type: S.optional(S.Number),
+          SourceType: S.optional(S.Number),
+          SecurityTypes: S.optional(__S(32, __c1, 0)),
+          MaskPolicy: S.optional(__S(5827, __c182, 3)),
+        }),
+      ).annotate({ identifier: "TagItem" });
+    case 5:
+      return S.Array(__S(5828, __c182, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Message: S.optional(S.String),
+          Items: S.optional(__S(5829, __c182, 5)),
+          TotalCount: S.optional(S.Number),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
+          TotalPageNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListTagsRsp" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5830, __c182, 6)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListTagsResponse" });
+  }
+}
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7504,7 +11149,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "ListViewNamesRequest" });
   }
 }
-function __c107(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7514,31 +11159,31 @@ function __c107(j: number): any {
           WorkspaceId: S.String,
           MaxResults: S.optional(S.Number),
           PageToken: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           ConnectionId: S.optional(S.String),
           CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListViews" })),
       ).annotate({ identifier: "ListViewsRequest" });
     case 1:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(S.NullOr(__S(3425, __c107, 1))),
+          Items: S.optional(S.NullOr(__S(5889, __c184, 1))),
           NextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListViewsRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3426, __c107, 2))),
+          Data: S.optional(S.NullOr(__S(5890, __c184, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListViewsResponse" });
   }
 }
-function __c108(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7548,16 +11193,16 @@ function __c108(j: number): any {
           MaxResults: S.Number,
           WorkspaceId: S.String,
           PageToken: S.optional(S.String),
-          FetchOption: S.optional(__S(1472, __c46, 0)),
+          FetchOption: S.optional(__S(3456, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListVolumes" })),
       ).annotate({ identifier: "ListVolumesRequest" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(2144, __c67, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3457, __c108, 1)),
+          Items: S.optional(__S(5921, __c185, 1)),
           TotalCount: S.optional(S.String),
           NextPageToken: S.optional(S.String),
         }),
@@ -7565,13 +11210,73 @@ function __c108(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3458, __c108, 2)),
+          Data: S.optional(__S(5922, __c185, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVolumesResponse" });
   }
 }
-function __c109(j: number): any {
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkspaceId: S.String,
+          FolderName: S.String,
+          FolderType: S.String,
+          ParentFolder: S.optional(__S(5984, __c187, 0)),
+          GitConfig: S.optional(__S(6017, __c188, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateFolder" })),
+      ).annotate({ identifier: "CreateFolderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FolderId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFolderRsp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Data: S.optional(__S(5953, __c186, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFolderResponse" });
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FolderId: S.optional(S.String),
+          PathName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FolderLocator" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Enabled: S.optional(S.NullOr(S.Boolean)),
+          ConeMode: S.optional(S.NullOr(S.Boolean)),
+          Patterns: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "SparseCheckoutConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SparseCheckout: S.optional(S.NullOr(__S(6016, __c188, 0))),
+          RepoUrl: S.optional(S.String),
+          Branch: S.optional(S.String),
+          AuthConfigName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GitRepoConfig" });
+  }
+}
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7588,14 +11293,14 @@ function __c109(j: number): any {
           RunUserUins: S.optional(__S(32, __c1, 0)),
           LabelKeyIds: S.optional(__S(32, __c1, 0)),
           LabelValueIds: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "ListWorkflowRuns" }),
         ),
       ).annotate({ identifier: "ListWorkflowRunsRequest" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(4448, __c139, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7603,21 +11308,21 @@ function __c109(j: number): any {
           PageSize: S.optional(S.NullOr(S.Number)),
           TotalCount: S.optional(S.NullOr(S.Number)),
           TotalPageNumber: S.optional(S.NullOr(S.Number)),
-          Items: S.optional(S.NullOr(__S(3489, __c109, 1))),
-          BizStateEnumInfos: S.optional(S.NullOr(__S(2465, __c77, 1))),
-          BizErrorCodeEnumInfos: S.optional(S.NullOr(__S(2465, __c77, 1))),
+          Items: S.optional(S.NullOr(__S(6049, __c189, 1))),
+          BizStateEnumInfos: S.optional(S.NullOr(__S(4545, __c142, 1))),
+          BizErrorCodeEnumInfos: S.optional(S.NullOr(__S(4545, __c142, 1))),
         }),
       ).annotate({ identifier: "ListWorkflowRunsRsp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3490, __c109, 2))),
+          Data: S.optional(S.NullOr(__S(6050, __c189, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowRunsResponse" });
   }
 }
-function __c110(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7632,7 +11337,7 @@ function __c110(j: number): any {
           LabelKeyIds: S.optional(__S(32, __c1, 0)),
           LabelValueIds: S.optional(__S(32, __c1, 0)),
           QuickSelectionType: S.optional(S.String),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListWorkflows" })),
       ).annotate({ identifier: "ListWorkflowsRequest" });
@@ -7643,19 +11348,19 @@ function __c110(j: number): any {
           TaskId: S.optional(S.NullOr(S.String)),
           TaskName: S.optional(S.NullOr(S.String)),
           TaskTypeName: S.optional(S.NullOr(S.String)),
-          DependOnList: S.optional(S.NullOr(__S(676, __c21, 4))),
+          DependOnList: S.optional(S.NullOr(__S(2340, __c73, 4))),
           ResourceGroupId: S.optional(S.NullOr(S.String)),
           ResourceGroupName: S.optional(S.NullOr(S.String)),
           LeftCoordinate: S.optional(S.NullOr(S.Number)),
           TopCoordinate: S.optional(S.NullOr(S.Number)),
-          TaskRetryStrategy: S.optional(S.NullOr(__S(677, __c21, 5))),
+          TaskRetryStrategy: S.optional(S.NullOr(__S(2341, __c73, 5))),
           DependOnRunCondition: S.optional(S.NullOr(S.String)),
-          AdvancedDependencyConfig: S.optional(S.NullOr(__S(642, __c20, 2))),
-          InnerTask: S.optional(S.NullOr(__S(3521, __c110, 1))),
+          AdvancedDependencyConfig: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          InnerTask: S.optional(S.NullOr(__S(6081, __c190, 1))),
         }),
       ).annotate({ identifier: "WorkflowTaskNodeBrief" });
     case 2:
-      return S.Array(__S(3521, __c110, 1));
+      return S.Array(__S(6081, __c190, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7666,7 +11371,7 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowRunBrief" });
     case 4:
-      return S.Array(__S(3523, __c110, 3));
+      return S.Array(__S(6083, __c190, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7679,13 +11384,13 @@ function __c110(j: number): any {
           OwnerDisplayName: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
-          LabelList: S.optional(S.NullOr(__S(609, __c19, 1))),
-          Trigger: S.optional(S.NullOr(__S(674, __c21, 2))),
+          LabelList: S.optional(S.NullOr(__S(2305, __c72, 1))),
+          Trigger: S.optional(S.NullOr(__S(2338, __c73, 2))),
           RunUserUin: S.optional(S.NullOr(S.String)),
           RunUserName: S.optional(S.NullOr(S.String)),
-          TaskList: S.optional(S.NullOr(__S(3522, __c110, 2))),
-          WorkflowRunList: S.optional(S.NullOr(__S(3524, __c110, 4))),
-          ResourceGroupInfoList: S.optional(S.NullOr(__S(2337, __c73, 1))),
+          TaskList: S.optional(S.NullOr(__S(6082, __c190, 2))),
+          WorkflowRunList: S.optional(S.NullOr(__S(6084, __c190, 4))),
+          ResourceGroupInfoList: S.optional(S.NullOr(__S(4417, __c138, 1))),
           Permission: S.optional(S.NullOr(S.String)),
           BundleId: S.optional(S.NullOr(S.String)),
           BundleInfo: S.optional(S.NullOr(S.String)),
@@ -7694,7 +11399,7 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowBrief" });
     case 6:
-      return S.Array(__S(3525, __c110, 5));
+      return S.Array(__S(6085, __c190, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -7702,19 +11407,19 @@ function __c110(j: number): any {
           PageSize: S.optional(S.NullOr(S.Number)),
           TotalCount: S.optional(S.NullOr(S.Number)),
           TotalPageNumber: S.optional(S.NullOr(S.Number)),
-          Items: S.optional(S.NullOr(__S(3526, __c110, 6))),
+          Items: S.optional(S.NullOr(__S(6086, __c190, 6))),
         }),
       ).annotate({ identifier: "ListWorkflowsRsp" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3527, __c110, 7))),
+          Data: S.optional(S.NullOr(__S(6087, __c190, 7))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowsResponse" });
   }
 }
-function __c111(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7774,17 +11479,17 @@ function __c111(j: number): any {
           WorkflowName: S.optional(S.NullOr(S.String)),
           RerunTimes: S.optional(S.NullOr(S.Number)),
           IsLatestRun: S.optional(S.NullOr(S.Boolean)),
-          ResourceGroupInfoList: S.optional(S.NullOr(__S(2337, __c73, 1))),
+          ResourceGroupInfoList: S.optional(S.NullOr(__S(4417, __c138, 1))),
           RunResult: S.optional(S.NullOr(S.String)),
           DependOnRunCondition: S.optional(S.NullOr(S.String)),
-          AdvancedDependencyConfig: S.optional(S.NullOr(__S(642, __c20, 2))),
-          InnerTask: S.optional(S.NullOr(__S(3553, __c111, 1))),
+          AdvancedDependencyConfig: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          InnerTask: S.optional(S.NullOr(__S(6113, __c191, 1))),
           ScheduledTime: S.optional(S.NullOr(S.String)),
-          FileArrivalConfig: S.optional(S.NullOr(__S(576, __c18, 0))),
+          FileArrivalConfig: S.optional(S.NullOr(__S(2272, __c71, 0))),
         }),
       ).annotate({ identifier: "WorkflowTaskRun" });
     case 3:
-      return S.Array(__S(3554, __c111, 2));
+      return S.Array(__S(6114, __c191, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7792,19 +11497,19 @@ function __c111(j: number): any {
           PageSize: S.optional(S.NullOr(S.Number)),
           TotalCount: S.optional(S.NullOr(S.Number)),
           TotalPageNumber: S.optional(S.NullOr(S.Number)),
-          Items: S.optional(S.NullOr(__S(3555, __c111, 3))),
+          Items: S.optional(S.NullOr(__S(6115, __c191, 3))),
         }),
       ).annotate({ identifier: "ListWorkflowTaskRunsRsp" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(3556, __c111, 4))),
+          Data: S.optional(S.NullOr(__S(6116, __c191, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowTaskRunsResponse" });
   }
 }
-function __c112(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7813,7 +11518,7 @@ function __c112(j: number): any {
           GroupIds: S.optional(__S(32, __c1, 0)),
           GroupKeyword: S.optional(S.String),
           RoleIds: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           GroupType: S.optional(S.String),
@@ -7827,20 +11532,20 @@ function __c112(j: number): any {
         S.Struct({
           GroupId: S.optional(S.String),
           GroupName: S.optional(S.String),
-          Roles: S.optional(__S(2784, __c87, 0)),
+          Roles: S.optional(__S(4992, __c156, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           UserCount: S.optional(S.Number),
           GroupType: S.optional(S.String),
-          Tags: S.optional(__S(3619, __c113, 3)),
+          Tags: S.optional(__S(6179, __c193, 3)),
         }),
       ).annotate({ identifier: "WorkspaceGroupInfo" });
     case 2:
-      return S.Array(__S(3585, __c112, 1));
+      return S.Array(__S(6145, __c192, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3586, __c112, 2)),
+          Items: S.optional(__S(6146, __c192, 2)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -7850,13 +11555,13 @@ function __c112(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3587, __c112, 3)),
+          Data: S.optional(__S(6147, __c192, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspaceGroupsResponse" });
   }
 }
-function __c113(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7868,20 +11573,20 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "TagValueInfo" });
     case 1:
-      return S.Array(__S(3616, __c113, 0));
+      return S.Array(__S(6176, __c193, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TagId: S.optional(S.String),
           TagName: S.optional(S.String),
-          Values: S.optional(__S(3617, __c113, 1)),
+          Values: S.optional(__S(6177, __c193, 1)),
         }),
       ).annotate({ identifier: "UserTagInfo" });
     case 3:
-      return S.Array(__S(3618, __c113, 2));
+      return S.Array(__S(6178, __c193, 2));
   }
 }
-function __c114(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7890,7 +11595,7 @@ function __c114(j: number): any {
           GroupId: S.String,
           NameKeywords: S.optional(S.String),
           UserUins: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -7905,7 +11610,7 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(2913, __c91, 1)),
+          Items: S.optional(__S(5057, __c158, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -7915,73 +11620,13 @@ function __c114(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3649, __c114, 1)),
+          Data: S.optional(__S(6209, __c194, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspaceGroupUsersResponse" });
   }
 }
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          FolderName: S.String,
-          FolderType: S.String,
-          ParentFolder: S.optional(__S(3712, __c116, 0)),
-          GitConfig: S.optional(__S(3745, __c117, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateFolder" })),
-      ).annotate({ identifier: "CreateFolderRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FolderId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFolderRsp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(3681, __c115, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFolderResponse" });
-  }
-}
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FolderId: S.optional(S.String),
-          PathName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FolderLocator" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Enabled: S.optional(S.NullOr(S.Boolean)),
-          ConeMode: S.optional(S.NullOr(S.Boolean)),
-          Patterns: S.optional(S.NullOr(__S(32, __c1, 0))),
-        }),
-      ).annotate({ identifier: "SparseCheckoutConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SparseCheckout: S.optional(S.NullOr(__S(3744, __c117, 0))),
-          RepoUrl: S.optional(S.String),
-          Branch: S.optional(S.String),
-          AuthConfigName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GitRepoConfig" });
-  }
-}
-function __c118(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7998,16 +11643,16 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          BasicInfo: S.optional(__S(832, __c26, 0)),
-          Permissions: S.optional(__S(865, __c27, 1)),
+          BasicInfo: S.optional(__S(2496, __c78, 0)),
+          Permissions: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "Role" });
     case 2:
-      return S.Array(__S(3777, __c118, 1));
+      return S.Array(__S(6241, __c195, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3778, __c118, 2)),
+          Items: S.optional(__S(6242, __c195, 2)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -8017,21 +11662,21 @@ function __c118(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3779, __c118, 3)),
+          Data: S.optional(__S(6243, __c195, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspaceRolesResponse" });
   }
 }
-function __c119(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkspaceId: S.optional(S.String),
           WorkspaceKeyword: S.optional(S.String),
-          StatusList: S.optional(__S(3840, __c120, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          StatusList: S.optional(__S(3968, __c124, 0)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           WorkspaceRegion: S.optional(__S(32, __c1, 0)),
@@ -8042,11 +11687,11 @@ function __c119(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkspacesRequest" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3809, __c119, 1)),
+          Items: S.optional(__S(6273, __c196, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -8057,19 +11702,13 @@ function __c119(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3810, __c119, 2)),
+          Data: S.optional(__S(6274, __c196, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c121(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8078,7 +11717,7 @@ function __c121(j: number): any {
           UserKeyword: S.optional(S.String),
           RoleIds: S.optional(__S(32, __c1, 0)),
           UserUins: S.optional(__S(32, __c1, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
+          OrderBys: S.optional(__S(4961, __c155, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           ExtendInfo: S.optional(S.String),
@@ -8093,22 +11732,22 @@ function __c121(j: number): any {
           UserUin: S.optional(S.String),
           UserName: S.optional(S.String),
           Nickname: S.optional(S.String),
-          Roles: S.optional(__S(2784, __c87, 0)),
+          Roles: S.optional(__S(4992, __c156, 0)),
           UserSource: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           IsOwner: S.optional(S.Boolean),
           UserTag: S.optional(S.Number),
           IsAdmin: S.optional(S.Boolean),
-          Tags: S.optional(__S(3619, __c113, 3)),
+          Tags: S.optional(__S(6179, __c193, 3)),
         }),
       ).annotate({ identifier: "WorkspaceUserInfo" });
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(6305, __c197, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(3874, __c121, 2)),
+          Items: S.optional(__S(6306, __c197, 2)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
@@ -8119,13 +11758,27 @@ function __c121(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3875, __c121, 3)),
+          Data: S.optional(__S(6307, __c197, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspaceUsersResponse" });
   }
 }
-function __c122(j: number): any {
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          QueryId: S.String,
+          WorkspaceId: S.String,
+          QueryConfig: S.optional(__S(1600, __c50, 0)),
+          Storage: S.optional(__S(1632, __c51, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "PublishQuery" })),
+      ).annotate({ identifier: "PublishQueryRequest" });
+  }
+}
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8151,902 +11804,10 @@ function __c122(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(3905, __c122, 1)),
+          Data: S.optional(__S(6369, __c199, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReadProductJsonResponse" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserUins: __S(32, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "RemoveConsoleUsers" }),
-        ),
-      ).annotate({ identifier: "RemoveConsoleUsersRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Item: S.optional(S.String),
-          FailReason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommonFailItem" });
-    case 1:
-      return S.Array(__S(3968, __c124, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.Boolean),
-          SuccessUins: S.optional(__S(32, __c1, 0)),
-          FailItems: S.optional(__S(3969, __c124, 1)),
-        }),
-      ).annotate({ identifier: "RemoveConsoleUsersRsp" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(3970, __c124, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemoveConsoleUsersResponse" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          GroupIds: __S(32, __c1, 0),
-          WorkspaceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "databuddy",
-            version: "2026-07-15",
-            action: "RemoveWorkspaceGroups",
-          }),
-        ),
-      ).annotate({ identifier: "RemoveWorkspaceGroupsRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserUins: __S(32, __c1, 0),
-          WorkspaceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "RemoveWorkspaceUsers" }),
-        ),
-      ).annotate({ identifier: "RemoveWorkspaceUsersRequest" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkflowId: S.String,
-          WorkflowRunId: S.String,
-          RunType: S.Number,
-          AdvancedParams: S.optional(__S(2401, __c75, 1)),
-          TaskIds: S.optional(__S(32, __c1, 0)),
-          ScheduledTimeConfig: S.optional(__S(4096, __c128, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "RerunWorkflowRun" }),
-        ),
-      ).annotate({ identifier: "RerunWorkflowRunRequest" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ScheduledTimeZone: S.optional(S.NullOr(S.String)),
-          StartTime: S.optional(S.NullOr(S.String)),
-          EndTime: S.optional(S.NullOr(S.String)),
-          CycleType: S.optional(S.NullOr(S.String)),
-          CycleNum: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ScheduledTimeConfig" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkflowId: S.String,
-          RunType: S.Number,
-          AdvancedParams: S.optional(__S(2401, __c75, 1)),
-          TaskIds: S.optional(__S(32, __c1, 0)),
-          IdempotencyToken: S.optional(S.String),
-          ScheduledTimeConfig: S.optional(__S(4096, __c128, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "RunWorkflow" })),
-      ).annotate({ identifier: "RunWorkflowRequest" });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          MaxResults: S.optional(S.Number),
-          Keyword: S.optional(S.String),
-          AssetTypes: S.optional(__S(32, __c1, 0)),
-          PageToken: S.optional(S.String),
-          Owner: S.optional(__S(32, __c1, 0)),
-          TagIds: S.optional(__S(3840, __c120, 0)),
-          TagValueIds: S.optional(__S(3840, __c120, 0)),
-          ModifiedTime: S.optional(S.String),
-          CatalogNames: S.optional(__S(32, __c1, 0)),
-          WorkspacePaths: S.optional(__S(32, __c1, 0)),
-          EnableHybridSearch: S.optional(S.Boolean),
-          FieldTagIds: S.optional(__S(3840, __c120, 0)),
-          OrderBys: S.optional(__S(2753, __c86, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "SearchAsset" })),
-      ).annotate({ identifier: "SearchAssetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IsFavorite: S.optional(S.Boolean),
-          LastViewTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserActivityInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          LabelId: S.optional(S.String),
-          LabelName: S.optional(S.String),
-          Type: S.optional(S.Number),
-          LabelValueId: S.optional(S.String),
-          LabelValue: S.optional(S.String),
-          IsDeleted: S.optional(S.Boolean),
-          CreateCustomLabel: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TagInfo" });
-    case 3:
-      return S.Array(__S(4162, __c130, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Type: S.optional(S.String),
-          Comment: S.optional(S.String),
-          Content: S.optional(S.String),
-          Lang: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Fragment" });
-    case 5:
-      return S.Array(__S(4164, __c130, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Comment: S.optional(S.String),
-          TextFragments: S.optional(__S(4165, __c130, 5)),
-        }),
-      ).annotate({ identifier: "Highlighting" });
-    case 7:
-      return S.Array(__S(4166, __c130, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Comment: S.optional(S.String),
-          Type: S.optional(S.String),
-          Lang: S.optional(S.String),
-          Content: S.optional(S.String),
-          SampleValues: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "FieldInfo" });
-    case 9:
-      return S.Array(__S(4168, __c130, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          AssetName: S.optional(S.NullOr(S.String)),
-          FullName: S.optional(S.NullOr(S.String)),
-          Comment: S.optional(S.NullOr(S.String)),
-          CodeFragments: S.optional(S.NullOr(__S(4165, __c130, 5))),
-          TextFragments: S.optional(S.NullOr(__S(4165, __c130, 5))),
-          Tags: S.optional(S.NullOr(__S(4163, __c130, 3))),
-          TagFragments: S.optional(S.NullOr(__S(4163, __c130, 3))),
-          AliasFragments: S.optional(S.NullOr(__S(32, __c1, 0))),
-        }),
-      ).annotate({ identifier: "HighlightingInfo" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          FieldName: S.optional(S.String),
-          LabelId: S.optional(S.String),
-          LabelName: S.optional(S.String),
-          LabelType: S.optional(S.Number),
-          FieldType: S.optional(S.String),
-          LabelValueId: S.optional(S.String),
-          LabelValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldTagInfo" });
-    case 12:
-      return S.Array(__S(4171, __c130, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          FullName: S.optional(S.NullOr(S.String)),
-          AssetGuid: S.optional(S.NullOr(S.String)),
-          AssetId: S.optional(S.NullOr(S.String)),
-          AssetName: S.optional(S.NullOr(S.String)),
-          AssetType: S.optional(S.NullOr(S.String)),
-          UserActivityInfo: S.optional(S.NullOr(__S(4161, __c130, 1))),
-          Popularity: S.optional(S.NullOr(S.String)),
-          Tags: S.optional(S.NullOr(__S(4163, __c130, 3))),
-          Owner: S.optional(S.NullOr(__S(3040, __c95, 0))),
-          ModifiedTime: S.optional(S.NullOr(S.String)),
-          Comment: S.optional(S.NullOr(S.String)),
-          WorkspaceId: S.optional(S.NullOr(S.String)),
-          WorkspaceFolderPath: S.optional(S.NullOr(S.String)),
-          Highlighting: S.optional(S.NullOr(__S(4167, __c130, 7))),
-          Properties: S.optional(S.NullOr(__S(4609, __c144, 1))),
-          WorkspacePath: S.optional(S.NullOr(S.String)),
-          FieldInfo: S.optional(S.NullOr(__S(4169, __c130, 9))),
-          SignalLevel: S.optional(S.NullOr(S.String)),
-          PopularityQuantity: S.optional(S.NullOr(S.String)),
-          HighlightingInfo: S.optional(S.NullOr(__S(4170, __c130, 10))),
-          FieldTags: S.optional(S.NullOr(__S(4172, __c130, 12))),
-          Aliases: S.optional(S.NullOr(__S(32, __c1, 0))),
-          CatalogSource: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SearchResult" });
-    case 14:
-      return S.Array(__S(4173, __c130, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          Items: S.optional(S.NullOr(__S(4174, __c130, 14))),
-          NextPageToken: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SearchAssetRsp" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(S.NullOr(__S(4175, __c130, 15))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchAssetResponse" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FileEventSubscription: S.optional(__S(4224, __c132, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateLocation" }),
-        ),
-      ).annotate({ identifier: "CreateLocationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateLocationResponse" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          TopicName: S.String,
-          RoleArn: S.String,
-          Region: S.String,
-        }),
-      ).annotate({ identifier: "CosEventSubscription" });
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          ComputeResourceId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StartCompute" })),
-      ).annotate({ identifier: "StartComputeRequest" });
-  }
-}
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          ComputeResourceId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StopCompute" })),
-      ).annotate({ identifier: "StopComputeRequest" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkflowId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UnbindWorkflowBundle" }),
-        ),
-      ).annotate({ identifier: "UnbindWorkflowBundleRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          WorkspaceId: S.String,
-          NewComment: S.optional(S.String),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateCatalog" })),
-      ).annotate({ identifier: "UpdateCatalogRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          GroupId: S.String,
-          OperType: S.Number,
-          GroupName: S.optional(S.String),
-          GroupNickname: S.optional(S.String),
-          Description: S.optional(S.String),
-          UserUins: S.optional(__S(32, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateConsoleGroup" }),
-        ),
-      ).annotate({ identifier: "UpdateConsoleGroupRequest" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserUins: __S(32, __c1, 0),
-          RoleIds: __S(32, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateConsoleUsers" }),
-        ),
-      ).annotate({ identifier: "UpdateConsoleUsersRequest" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          FileId: S.String,
-          FileConfig: S.optional(__S(3298, __c103, 2)),
-          FileType: S.optional(S.String),
-          BundleId: S.optional(S.String),
-          BundleInfo: S.optional(S.String),
-          Storage: S.optional(__S(3299, __c103, 3)),
-          FileName: S.optional(S.String),
-          ParentFolderPath: S.optional(S.String),
-          TargetFileType: S.optional(S.String),
-          UpdateAction: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFile" })),
-      ).annotate({ identifier: "UpdateFileRequest" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          Folder: S.optional(__S(3712, __c116, 0)),
-          OperationType: S.optional(S.String),
-          FolderName: S.optional(S.String),
-          TargetParent: S.optional(__S(3712, __c116, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFolder" })),
-      ).annotate({ identifier: "UpdateFolderRequest" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          FunctionName: S.String,
-          WorkspaceId: S.String,
-          NewComment: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateFunction" }),
-        ),
-      ).annotate({ identifier: "UpdateFunctionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceType: S.optional(S.String),
-          Uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FunctionResource" });
-    case 2:
-      return S.Array(__S(4513, __c141, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          FunctionType: S.optional(S.String),
-          EngineType: S.optional(S.String),
-          ClassName: S.optional(S.String),
-          Resources: S.optional(__S(4514, __c141, 2)),
-          Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          Audit: S.optional(__S(4640, __c145, 0)),
-          MetaOwner: S.optional(__S(4672, __c146, 0)),
-          AssetGuid: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(__S(4675, __c146, 3)),
-        }),
-      ).annotate({ identifier: "FunctionInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Function: S.optional(__S(4515, __c141, 3)),
-        }),
-      ).annotate({ identifier: "UpdateFunctionRsp" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4516, __c141, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateFunctionResponse" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UpdateType: S.String,
-          NewComment: S.optional(S.String),
-          SetProperties: S.optional(__S(4609, __c144, 1)),
-          RemoveProperties: S.optional(__S(32, __c1, 0)),
-          NewName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocationUpdate" });
-    case 1:
-      return S.Array(__S(4544, __c142, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          LocationName: S.String,
-          Updates: __S(4545, __c142, 1),
-          WorkspaceId: S.String,
-          FileEventSubscription: S.optional(__S(4224, __c132, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateLocation" }),
-        ),
-      ).annotate({ identifier: "UpdateLocationRequest" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          ModelName: S.String,
-          WorkspaceId: S.String,
-          Comment: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateModel" })),
-      ).annotate({ identifier: "CreateModelRequest" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.optional(S.NullOr(S.String)),
-          Value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "KVPair" });
-    case 1:
-      return S.Array(__S(4608, __c144, 0));
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Creator: S.optional(S.NullOr(S.String)),
-          CreatedAt: S.optional(S.NullOr(S.String)),
-          LastModifier: S.optional(S.NullOr(S.String)),
-          LastModifiedAt: S.optional(S.NullOr(S.String)),
-          CreatorName: S.optional(S.NullOr(S.String)),
-          LastModifierName: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Audit" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FullName: S.optional(S.NullOr(S.String)),
-          OwnerType: S.optional(S.NullOr(S.String)),
-          Owner: S.optional(S.NullOr(S.String)),
-          OwnerName: S.optional(S.NullOr(S.String)),
-          CatalogSource: S.optional(S.NullOr(S.String)),
-          ConnectionId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MetaOwner" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Permissions: S.optional(__S(32, __c1, 0)),
-          CatalogWorkspacePrivilege: S.optional(S.String),
-          DenyPrivilegeList: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "PermissionDetail" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          LabelId: S.optional(S.String),
-          LabelName: S.optional(S.String),
-          LabelValueId: S.optional(S.NullOr(S.String)),
-          LabelValue: S.optional(S.NullOr(S.String)),
-          Type: S.optional(S.Number),
-          Deleted: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CommonTagInfo" });
-    case 3:
-      return S.Array(__S(4674, __c146, 2));
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          CatalogName: S.optional(S.String),
-          SchemaName: S.optional(S.String),
-          Comment: S.optional(S.String),
-          LatestVersion: S.optional(S.String),
-          Properties: S.optional(__S(4609, __c144, 1)),
-          Audit: S.optional(__S(4640, __c145, 0)),
-          MetaOwner: S.optional(__S(4672, __c146, 0)),
-          Id: S.optional(S.String),
-          AssetGuid: S.optional(S.String),
-          PermissionDetail: S.optional(__S(4673, __c146, 1)),
-          Tags: S.optional(S.NullOr(__S(4675, __c146, 3))),
-        }),
-      ).annotate({ identifier: "ModelInfo" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Model: S.optional(__S(4704, __c147, 0)),
-        }),
-      ).annotate({ identifier: "CreateModelRsp" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4736, __c148, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateModelResponse" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          ModelName: S.String,
-          WorkspaceId: S.String,
-          NewName: S.optional(S.String),
-          NewComment: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateModel" })),
-      ).annotate({ identifier: "UpdateModelRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          ModelName: S.String,
-          ModelVersion: S.Number,
-          WorkspaceId: S.String,
-          AddedAliases: S.optional(__S(32, __c1, 0)),
-          RemovedAliases: S.optional(__S(32, __c1, 0)),
-          NewComment: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateModelVersion" }),
-        ),
-      ).annotate({ identifier: "UpdateModelVersionRequest" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          WorkspaceId: S.String,
-          NewComment: S.optional(S.String),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateSchema" })),
-      ).annotate({ identifier: "UpdateSchemaRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Schema: S.optional(__S(416, __c13, 0)),
-        }),
-      ).annotate({ identifier: "UpdateSchemaRsp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4833, __c151, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateSchemaResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          TableName: S.String,
-          WorkspaceId: S.String,
-          NewName: S.optional(S.String),
-          NewComment: S.optional(S.String),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateTable" })),
-      ).annotate({ identifier: "UpdateTableRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Table: S.optional(__S(2064, __c64, 16)),
-        }),
-      ).annotate({ identifier: "UpdateTableRsp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4865, __c152, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateTableResponse" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Type: S.optional(S.String),
-          Comment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ColumnBrief" });
-    case 1:
-      return S.Array(__S(4896, __c153, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          TableName: S.String,
-          WorkspaceId: S.String,
-          Columns: __S(4897, __c153, 1),
-          ConnectionId: S.optional(S.String),
-          CatalogSource: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateTableColumn" }),
-        ),
-      ).annotate({ identifier: "UpdateTableColumnRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          ErrorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ColumnErrorMessages" });
-    case 4:
-      return S.Array(__S(4899, __c153, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Result: S.optional(S.Boolean),
-          FailedColumns: S.optional(__S(4900, __c153, 4)),
-        }),
-      ).annotate({ identifier: "UpdateTableColumnRsp" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4901, __c153, 5)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateTableColumnResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          ViewName: S.String,
-          WorkspaceId: S.String,
-          NewName: S.optional(S.String),
-          NewComment: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateView" })),
-      ).annotate({ identifier: "UpdateViewRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          View: S.optional(__S(2208, __c69, 0)),
-        }),
-      ).annotate({ identifier: "UpdateViewRsp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Data: S.optional(__S(4929, __c154, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateViewResponse" });
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CatalogName: S.String,
-          SchemaName: S.String,
-          VolumeName: S.String,
-          WorkspaceId: S.String,
-          NewName: S.optional(S.String),
-          NewComment: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateVolume" })),
-      ).annotate({ identifier: "UpdateVolumeRequest" });
-  }
-}
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.optional(S.NullOr(S.String)),
-          BaseInfo: S.optional(S.NullOr(__S(736, __c23, 0))),
-          Trigger: S.optional(S.NullOr(__S(674, __c21, 2))),
-          ParamList: S.optional(S.NullOr(__S(705, __c22, 1))),
-          LabelList: S.optional(S.NullOr(__S(609, __c19, 1))),
-          Alarm: S.optional(S.NullOr(__S(708, __c22, 4))),
-          MonitorMetric: S.optional(S.NullOr(__S(711, __c22, 7))),
-          AdvanceConfig: S.optional(S.NullOr(__S(712, __c22, 8))),
-          TaskList: S.optional(S.NullOr(__S(717, __c22, 13))),
-          BundleId: S.optional(S.NullOr(S.String)),
-          BundleInfo: S.optional(S.NullOr(S.String)),
-          GitConfigId: S.optional(S.NullOr(S.String)),
-          GitBranch: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Workflow" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkflowId: S.String,
-          FieldToRemoveList: S.optional(__S(32, __c1, 0)),
-          NewSetting: S.optional(__S(4992, __c156, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateWorkflow" }),
-        ),
-      ).annotate({ identifier: "UpdateWorkflowRequest" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkspaceId: S.String,
-          WorkspaceName: S.String,
-          Description: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateWorkspace" }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceRequest" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          GroupIds: __S(32, __c1, 0),
-          WorkspaceId: S.String,
-          RoleIds: __S(32, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "databuddy",
-            version: "2026-07-15",
-            action: "UpdateWorkspaceGroupsRoles",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceGroupsRolesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

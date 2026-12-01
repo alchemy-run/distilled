@@ -83,102 +83,102 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** Desktop related attributes to the Dynamic Link. */
-export interface DesktopInfo {
-  /** Link to open on desktop. */
-  desktopFallbackLink?: string | undefined;
-}
 /** iOS related attributes to the Dynamic Link.. */
 export interface IosInfo {
-  /** iOS minimum version. */
-  iosMinimumVersion?: string | undefined;
-  /** Link to open on iOS if the app is not installed. */
-  iosFallbackLink?: string | undefined;
-  /** If specified, this overrides the ios_fallback_link value on iPads. */
-  iosIpadFallbackLink?: string | undefined;
   /** iOS bundle ID of the app. */
   iosBundleId?: string | undefined;
+  /** iOS App Store ID. */
+  iosAppStoreId?: string | undefined;
+  /** iOS minimum version. */
+  iosMinimumVersion?: string | undefined;
   /** Custom (destination) scheme to use for iOS. By default, we'll use the bundle ID as the custom scheme. Developer can override this behavior using this param. */
   iosCustomScheme?: string | undefined;
   /** iPad bundle ID of the app. */
   iosIpadBundleId?: string | undefined;
-  /** iOS App Store ID. */
-  iosAppStoreId?: string | undefined;
+  /** Link to open on iOS if the app is not installed. */
+  iosFallbackLink?: string | undefined;
+  /** If specified, this overrides the ios_fallback_link value on iPads. */
+  iosIpadFallbackLink?: string | undefined;
 }
-/** Parameters for social meta tag params. Used to set meta tag data for link previews on social sites. */
-export interface SocialMetaTagInfo {
-  /** A short description of the link. Optional. */
-  socialDescription?: string | undefined;
-  /** An image url string. Optional. */
-  socialImageLink?: string | undefined;
-  /** Title to be displayed. Optional. */
-  socialTitle?: string | undefined;
+/** Parameters for iTunes Connect App Analytics. */
+export interface ITunesConnectAnalytics {
+  /** iTune media types, including music, podcasts, audiobooks and so on. */
+  mt?: string | undefined;
+  /** Campaign text that developers can optionally add to any link in order to track sales from a specific marketing campaign. */
+  ct?: string | undefined;
+  /** Affiliate token used to create affiliate-coded links. */
+  at?: string | undefined;
+  /** Provider token that enables analytics for Dynamic Links from within iTunes Connect. */
+  pt?: string | undefined;
+}
+/** Parameters for Google Play Campaign Measurements. [Learn more](https://developers.google.com/analytics/devguides/collection/android/v4/campaigns#campaign-params) */
+export interface GooglePlayAnalytics {
+  /** Campaign source; used to identify a search engine, newsletter, or other source. */
+  utmSource?: string | undefined;
+  /** Campaign medium; used to identify a medium such as email or cost-per-click. */
+  utmMedium?: string | undefined;
+  /** Campaign term; used with paid search to supply the keywords for ads. */
+  utmTerm?: string | undefined;
+  /** Deprecated; FDL SDK does not process nor log it. */
+  gclid?: string | undefined;
+  /** Campaign name; used for keyword analysis to identify a specific product promotion or strategic campaign. */
+  utmCampaign?: string | undefined;
+  /** Campaign content; used for A/B testing and content-targeted ads to differentiate ads or links that point to the same URL. */
+  utmContent?: string | undefined;
+}
+/** Tracking parameters supported by Dynamic Link. */
+export interface AnalyticsInfo {
+  /** iTunes Connect App Analytics. */
+  itunesConnectAnalytics?: ITunesConnectAnalytics | undefined;
+  /** Google Play Campaign Measurements. */
+  googlePlayAnalytics?: GooglePlayAnalytics | undefined;
+}
+/** Desktop related attributes to the Dynamic Link. */
+export interface DesktopInfo {
+  /** Link to open on desktop. */
+  desktopFallbackLink?: string | undefined;
 }
 /** Information of navigation behavior. */
 export interface NavigationInfo {
   /** If this option is on, FDL click will be forced to redirect rather than show an interstitial page. */
   enableForcedRedirect?: boolean | undefined;
 }
-/** Parameters for Google Play Campaign Measurements. [Learn more](https://developers.google.com/analytics/devguides/collection/android/v4/campaigns#campaign-params) */
-export interface GooglePlayAnalytics {
-  /** Campaign name; used for keyword analysis to identify a specific product promotion or strategic campaign. */
-  utmCampaign?: string | undefined;
-  /** Deprecated; FDL SDK does not process nor log it. */
-  gclid?: string | undefined;
-  /** Campaign source; used to identify a search engine, newsletter, or other source. */
-  utmSource?: string | undefined;
-  /** Campaign content; used for A/B testing and content-targeted ads to differentiate ads or links that point to the same URL. */
-  utmContent?: string | undefined;
-  /** Campaign term; used with paid search to supply the keywords for ads. */
-  utmTerm?: string | undefined;
-  /** Campaign medium; used to identify a medium such as email or cost-per-click. */
-  utmMedium?: string | undefined;
-}
-/** Parameters for iTunes Connect App Analytics. */
-export interface ITunesConnectAnalytics {
-  /** Affiliate token used to create affiliate-coded links. */
-  at?: string | undefined;
-  /** Provider token that enables analytics for Dynamic Links from within iTunes Connect. */
-  pt?: string | undefined;
-  /** iTune media types, including music, podcasts, audiobooks and so on. */
-  mt?: string | undefined;
-  /** Campaign text that developers can optionally add to any link in order to track sales from a specific marketing campaign. */
-  ct?: string | undefined;
-}
-/** Tracking parameters supported by Dynamic Link. */
-export interface AnalyticsInfo {
-  /** Google Play Campaign Measurements. */
-  googlePlayAnalytics?: GooglePlayAnalytics | undefined;
-  /** iTunes Connect App Analytics. */
-  itunesConnectAnalytics?: ITunesConnectAnalytics | undefined;
+/** Parameters for social meta tag params. Used to set meta tag data for link previews on social sites. */
+export interface SocialMetaTagInfo {
+  /** Title to be displayed. Optional. */
+  socialTitle?: string | undefined;
+  /** A short description of the link. Optional. */
+  socialDescription?: string | undefined;
+  /** An image url string. Optional. */
+  socialImageLink?: string | undefined;
 }
 /** Android related attributes to the Dynamic Link. */
 export interface AndroidInfo {
-  /** Minimum version code for the Android app. If the installed app's version code is lower, then the user is taken to the Play Store. */
-  androidMinPackageVersionCode?: string | undefined;
-  /** Link to open on Android if the app is not installed. */
-  androidFallbackLink?: string | undefined;
   /** If specified, this overrides the 'link' parameter on Android. */
   androidLink?: string | undefined;
   /** Android package name of the app. */
   androidPackageName?: string | undefined;
+  /** Minimum version code for the Android app. If the installed app's version code is lower, then the user is taken to the Play Store. */
+  androidMinPackageVersionCode?: string | undefined;
+  /** Link to open on Android if the app is not installed. */
+  androidFallbackLink?: string | undefined;
 }
 /** Information about a Dynamic Link. */
 export interface DynamicLinkInfo {
-  /** Desktop related information. See desktop related parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
-  desktopInfo?: DesktopInfo | undefined;
   /** iOS related information. See iOS related parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
   iosInfo?: IosInfo | undefined;
-  /** Parameters for social meta tag params. Used to set meta tag data for link previews on social sites. */
-  socialMetaTagInfo?: SocialMetaTagInfo | undefined;
-  /** Information of navigation behavior of a Firebase Dynamic Links. */
-  navigationInfo?: NavigationInfo | undefined;
-  /** Parameters used for tracking. See all tracking parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
-  analyticsInfo?: AnalyticsInfo | undefined;
-  /** The link your app will open, You can specify any URL your app can handle. This link must be a well-formatted URL, be properly URL-encoded, and use the HTTP or HTTPS scheme. See 'link' parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). Required. */
-  link?: string | undefined;
   /** Dynamic Links domain that the project owns, e.g. abcd.app.goo.gl [Learn more](https://firebase.google.com/docs/dynamic-links/android/receive) on how to set up Dynamic Link domain associated with your Firebase project. Required if missing domain_uri_prefix. */
   dynamicLinkDomain?: string | undefined;
+  /** Parameters used for tracking. See all tracking parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
+  analyticsInfo?: AnalyticsInfo | undefined;
+  /** Desktop related information. See desktop related parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
+  desktopInfo?: DesktopInfo | undefined;
+  /** Information of navigation behavior of a Firebase Dynamic Links. */
+  navigationInfo?: NavigationInfo | undefined;
+  /** Parameters for social meta tag params. Used to set meta tag data for link previews on social sites. */
+  socialMetaTagInfo?: SocialMetaTagInfo | undefined;
+  /** The link your app will open, You can specify any URL your app can handle. This link must be a well-formatted URL, be properly URL-encoded, and use the HTTP or HTTPS scheme. See 'link' parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). Required. */
+  link?: string | undefined;
   /** Android related information. See Android related parameters in the [documentation](https://firebase.google.com/docs/dynamic-links/create-manually). */
   androidInfo?: AndroidInfo | undefined;
   /** E.g. https://maps.app.goo.gl, https://maps.page.link, https://g.co/maps More examples can be found in description of getNormalizedUriPrefix in j/c/g/firebase/dynamiclinks/uri/DdlDomain.java Will fallback to dynamic_link_domain is this field is missing */
@@ -194,16 +194,16 @@ export interface Suffix {
 }
 /** Request to create a managed Short Dynamic Link. */
 export interface CreateManagedShortLinkRequest {
-  /** Information about the Dynamic Link to be shortened. [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
-  dynamicLinkInfo?: DynamicLinkInfo | undefined;
-  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
-  sdkVersion?: string | undefined;
   /** Link name to associate with the link. It's used for marketer to identify manually-created links in the Firebase console (https://console.firebase.google.com/). Links must be named to be tracked. */
   name?: string | undefined;
+  /** Information about the Dynamic Link to be shortened. [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
+  dynamicLinkInfo?: DynamicLinkInfo | undefined;
   /** Short Dynamic Link suffix. Optional. */
   suffix?: Suffix | undefined;
   /** Full long Dynamic Link URL with desired query parameters specified. For example, "https://sample.app.goo.gl/?link=http://www.google.com&apn=com.sample", [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
   longDynamicLink?: string | undefined;
+  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
+  sdkVersion?: string | undefined;
 }
 export interface CreateManagedShortLinksRequest extends CreateManagedShortLinkRequest {}
 export type ManagedShortLinkFlaggedAttributeItemEnum = "UNSPECIFIED_ATTRIBUTE" | "SPAM";
@@ -216,18 +216,18 @@ export type ManagedShortLinkVisibilityEnum =
   | "NEVER_SHOWN";
 /** Managed Short Link. */
 export interface ManagedShortLink {
-  /** Short durable link url, for example, "https://sample.app.goo.gl/xyz123". Required. */
-  link?: string | undefined;
+  /** Creation timestamp of the short link. */
+  creationTime?: string | undefined;
+  /** Link name defined by the creator. Required. */
+  linkName?: string | undefined;
+  /** Full Dyamic Link info */
+  info?: DynamicLinkInfo | undefined;
   /** Attributes that have been flagged about this short url. */
   flaggedAttribute?: ManagedShortLinkFlaggedAttributeItemEnumList | undefined;
   /** Visibility status of link. */
   visibility?: ManagedShortLinkVisibilityEnum | undefined;
-  /** Link name defined by the creator. Required. */
-  linkName?: string | undefined;
-  /** Creation timestamp of the short link. */
-  creationTime?: string | undefined;
-  /** Full Dyamic Link info */
-  info?: DynamicLinkInfo | undefined;
+  /** Short durable link url, for example, "https://sample.app.goo.gl/xyz123". Required. */
+  link?: string | undefined;
 }
 export type DynamicLinkWarningWarningCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -281,32 +281,32 @@ export interface CreateManagedShortLinkResponse {
 }
 /** Request to create a short Dynamic Link. */
 export interface CreateShortDynamicLinkRequest {
-  /** Full long Dynamic Link URL with desired query parameters specified. For example, "https://sample.app.goo.gl/?link=http://www.google.com&apn=com.sample", [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
-  longDynamicLink?: string | undefined;
   /** Short Dynamic Link suffix. Optional. */
   suffix?: Suffix | undefined;
-  /** Information about the Dynamic Link to be shortened. [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
-  dynamicLinkInfo?: DynamicLinkInfo | undefined;
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
   sdkVersion?: string | undefined;
+  /** Information about the Dynamic Link to be shortened. [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
+  dynamicLinkInfo?: DynamicLinkInfo | undefined;
+  /** Full long Dynamic Link URL with desired query parameters specified. For example, "https://sample.app.goo.gl/?link=http://www.google.com&apn=com.sample", [Learn more](https://firebase.google.com/docs/reference/dynamic-links/link-shortener). */
+  longDynamicLink?: string | undefined;
 }
 export interface CreateShortLinksRequest extends CreateShortDynamicLinkRequest {}
 /** Response to create a short Dynamic Link. */
 export interface CreateShortDynamicLinkResponse {
   /** Preview link to show the link flow chart. (debug info.) */
   previewLink?: string | undefined;
-  /** Information about potential warnings on link creation. */
-  warning?: DynamicLinkWarningList | undefined;
   /** Short Dynamic Link value. e.g. https://abcd.app.goo.gl/wxyz */
   shortLink?: string | undefined;
+  /** Information about potential warnings on link creation. */
+  warning?: DynamicLinkWarningList | undefined;
 }
 export interface GetLinkStatsV1Request {
   /** The span of time requested in days. */
   durationDays?: string | undefined;
-  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
-  sdkVersion?: string | undefined;
   /** Dynamic Link URL. e.g. https://abcd.app.goo.gl/wxyz */
   dynamicLink: string;
+  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
+  sdkVersion?: string | undefined;
 }
 export type DynamicLinkEventStatPlatformEnum =
   | "DYNAMIC_LINK_PLATFORM_UNSPECIFIED"
@@ -323,10 +323,10 @@ export type DynamicLinkEventStatEventEnum =
   | "APP_RE_OPEN";
 /** Dynamic Link event stat. */
 export interface DynamicLinkEventStat {
-  /** The number of times this event occurred. */
-  count?: string | undefined;
   /** Requested platform. */
   platform?: DynamicLinkEventStatPlatformEnum | undefined;
+  /** The number of times this event occurred. */
+  count?: string | undefined;
   /** Link event. */
   event?: DynamicLinkEventStatEventEnum | undefined;
 }
@@ -338,27 +338,27 @@ export interface DynamicLinkStats {
   /** Dynamic Link event stats. */
   linkEventStats?: DynamicLinkEventStatList | undefined;
 }
-export type GetIosPostInstallAttributionRequestVisualStyleEnum =
-  | "UNKNOWN_VISUAL_STYLE"
-  | "DEFAULT_STYLE"
-  | "CUSTOM_STYLE";
 /** Signals associated with the device making the request. */
 export interface DeviceInfo {
-  /** Device display resolution width. */
-  screenResolutionWidth?: string | undefined;
-  /** Device timezone setting. */
-  timezone?: string | undefined;
-  /** Device display resolution height. */
-  screenResolutionHeight?: string | undefined;
   /** Device language code setting. */
   languageCode?: string | undefined;
+  /** Device display resolution width. */
+  screenResolutionWidth?: string | undefined;
   /** Device language code setting obtained by executing JavaScript code in WebView. */
   languageCodeFromWebview?: string | undefined;
+  /** Device display resolution height. */
+  screenResolutionHeight?: string | undefined;
   /** Device model name. */
   deviceModelName?: string | undefined;
   /** Device language code raw setting. iOS does returns language code in different format than iOS WebView. For example WebView returns en_US, but iOS returns en-US. Field below will return raw value returned by iOS. */
   languageCodeRaw?: string | undefined;
+  /** Device timezone setting. */
+  timezone?: string | undefined;
 }
+export type GetIosPostInstallAttributionRequestVisualStyleEnum =
+  | "UNKNOWN_VISUAL_STYLE"
+  | "DEFAULT_STYLE"
+  | "CUSTOM_STYLE";
 export type GetIosPostInstallAttributionRequestRetrievalMethodEnum =
   | "UNKNOWN_PAYLOAD_RETRIEVAL_METHOD"
   | "IMPLICIT_WEAK_MATCH"
@@ -366,25 +366,25 @@ export type GetIosPostInstallAttributionRequestRetrievalMethodEnum =
   | "EXPLICIT_STRONG_AFTER_WEAK_MATCH";
 /** Request for iSDK to execute strong match flow for post-install attribution. This is meant for iOS requests only. Requests from other platforms will not be honored. */
 export interface GetIosPostInstallAttributionRequest {
-  /** Strong match page information. Disambiguates between default UI and custom page to present when strong match succeeds/fails to find cookie. */
-  visualStyle?: GetIosPostInstallAttributionRequestVisualStyleEnum | (string & {}) | undefined;
-  /** Possible unique matched link that server need to check before performing device heuristics match. If passed link is short server need to expand the link. If link is long server need to vslidate the link. */
-  uniqueMatchLinkToCheck?: string | undefined;
-  /** Device information. */
-  device?: DeviceInfo | undefined;
-  /** iOS version, ie: 9.3.5. Consider adding "build". */
-  iosVersion?: string | undefined;
-  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
-  sdkVersion?: string | undefined;
   /** APP bundle ID. */
   bundleId?: string | undefined;
+  /** Google SDK version. Version takes the form "$major.$minor.$patch" */
+  sdkVersion?: string | undefined;
+  /** Device information. */
+  device?: DeviceInfo | undefined;
+  /** App installation epoch time (https://en.wikipedia.org/wiki/Unix_time). This is a client signal for a more accurate weak match. */
+  appInstallationTime?: string | undefined;
+  /** Strong match page information. Disambiguates between default UI and custom page to present when strong match succeeds/fails to find cookie. */
+  visualStyle?: GetIosPostInstallAttributionRequestVisualStyleEnum | (string & {}) | undefined;
+  /** iOS version, ie: 9.3.5. Consider adding "build". */
+  iosVersion?: string | undefined;
   /** App post install attribution retrieval information. Disambiguates mechanism (iSDK or developer invoked) to retrieve payload from clicked link. */
   retrievalMethod?:
     | GetIosPostInstallAttributionRequestRetrievalMethodEnum
     | (string & {})
     | undefined;
-  /** App installation epoch time (https://en.wikipedia.org/wiki/Unix_time). This is a client signal for a more accurate weak match. */
-  appInstallationTime?: string | undefined;
+  /** Possible unique matched link that server need to check before performing device heuristics match. If passed link is short server need to expand the link. If link is long server need to vslidate the link. */
+  uniqueMatchLinkToCheck?: string | undefined;
 }
 export interface InstallAttributionV1Request extends GetIosPostInstallAttributionRequest {}
 export type GetIosPostInstallAttributionResponseRequestIpVersionEnum =
@@ -398,71 +398,71 @@ export type GetIosPostInstallAttributionResponseAttributionConfidenceEnum =
   | "UNIQUE";
 /** Response for iSDK to execute strong match flow for post-install attribution. Information of the resolved FDL link. */
 export interface GetIosPostInstallAttributionResponse {
-  /** The deep-link attributed post-install via one of several techniques (device heuristics, copy unique). */
-  deepLink?: string | undefined;
-  /** Scion source value to be propagated by iSDK to Scion at post-install. */
-  utmSource?: string | undefined;
-  /** User-agent specific custom-scheme URIs for iSDK to open. This will be set according to the user-agent tha the click was originally made in. There is no Safari-equivalent custom-scheme open URLs. ie: googlechrome://www.example.com ie: firefox://open-url?url=http://www.example.com ie: opera-http://example.com */
-  externalBrowserDestinationLink?: string | undefined;
   /** Which IP version the request was made from. */
   requestIpVersion?: GetIosPostInstallAttributionResponseRequestIpVersionEnum | undefined;
-  /** The link to navigate to update the app if min version is not met. This is either (in order): 1) fallback link (from ?ifl= parameter, if specified by developer) or 2) AppStore URL (from ?isi= parameter, if specified), or 3) the payload link (from required link= parameter). */
-  fallbackLink?: string | undefined;
-  /** Scion content value to be propagated by iSDK to Scion at app-reopen. */
-  utmContent?: string | undefined;
-  /** The confidence of the returned attribution. */
-  attributionConfidence?: GetIosPostInstallAttributionResponseAttributionConfidenceEnum | undefined;
-  /** Scion term value to be propagated by iSDK to Scion at app-reopen. */
-  utmTerm?: string | undefined;
-  /** Invitation ID attributed post-install via one of several techniques (device heuristics, copy unique). */
-  invitationId?: string | undefined;
-  /** The minimum version for app, specified by dev through ?imv= parameter. Return to iSDK to allow app to evaluate if current version meets this. */
-  appMinimumVersion?: string | undefined;
-  /** Describes why match failed, ie: "discarded due to low confidence". This message will be publicly visible. */
-  matchMessage?: string | undefined;
+  /** Scion source value to be propagated by iSDK to Scion at post-install. */
+  utmSource?: string | undefined;
   /** Entire FDL (short or long) attributed post-install via one of several techniques (device heuristics, copy unique). */
   requestedLink?: string | undefined;
-  /** Scion campaign value to be propagated by iSDK to Scion at post-install. */
-  utmCampaign?: string | undefined;
-  /** Instruction for iSDK to attemmpt to perform strong match. For instance, if browser does not support/allow cookie or outside of support browsers, this will be false. */
-  isStrongMatchExecutable?: boolean | undefined;
-  /** The entire FDL, expanded from a short link. It is the same as the requested_link, if it is long. Parameters from this should not be used directly (ie: server can default utm_[campaign|medium|source] to a value when requested_link lack them, server determine the best fallback_link when requested_link specifies >1 fallback links). */
-  resolvedLink?: string | undefined;
+  /** The link to navigate to update the app if min version is not met. This is either (in order): 1) fallback link (from ?ifl= parameter, if specified by developer) or 2) AppStore URL (from ?isi= parameter, if specified), or 3) the payload link (from required link= parameter). */
+  fallbackLink?: string | undefined;
   /** Scion medium value to be propagated by iSDK to Scion at post-install. */
   utmMedium?: string | undefined;
+  /** Scion campaign value to be propagated by iSDK to Scion at post-install. */
+  utmCampaign?: string | undefined;
+  /** The entire FDL, expanded from a short link. It is the same as the requested_link, if it is long. Parameters from this should not be used directly (ie: server can default utm_[campaign|medium|source] to a value when requested_link lack them, server determine the best fallback_link when requested_link specifies >1 fallback links). */
+  resolvedLink?: string | undefined;
+  /** Describes why match failed, ie: "discarded due to low confidence". This message will be publicly visible. */
+  matchMessage?: string | undefined;
+  /** The confidence of the returned attribution. */
+  attributionConfidence?: GetIosPostInstallAttributionResponseAttributionConfidenceEnum | undefined;
+  /** Instruction for iSDK to attemmpt to perform strong match. For instance, if browser does not support/allow cookie or outside of support browsers, this will be false. */
+  isStrongMatchExecutable?: boolean | undefined;
+  /** Invitation ID attributed post-install via one of several techniques (device heuristics, copy unique). */
+  invitationId?: string | undefined;
+  /** User-agent specific custom-scheme URIs for iSDK to open. This will be set according to the user-agent tha the click was originally made in. There is no Safari-equivalent custom-scheme open URLs. ie: googlechrome://www.example.com ie: firefox://open-url?url=http://www.example.com ie: opera-http://example.com */
+  externalBrowserDestinationLink?: string | undefined;
+  /** The deep-link attributed post-install via one of several techniques (device heuristics, copy unique). */
+  deepLink?: string | undefined;
+  /** Scion term value to be propagated by iSDK to Scion at app-reopen. */
+  utmTerm?: string | undefined;
+  /** Scion content value to be propagated by iSDK to Scion at app-reopen. */
+  utmContent?: string | undefined;
+  /** The minimum version for app, specified by dev through ?imv= parameter. Return to iSDK to allow app to evaluate if current version meets this. */
+  appMinimumVersion?: string | undefined;
 }
 /** Request for iSDK to get reopen attribution for app universal link open deeplinking. This endpoint is meant for only iOS requests. */
 export interface GetIosReopenAttributionRequest {
-  /** APP bundle ID. */
-  bundleId?: string | undefined;
-  /** FDL link to be verified from an app universal link open. The FDL link can be one of: 1) short FDL. e.g. .page.link/, or 2) long FDL. e.g. .page.link/?{query params}, or 3) Invite FDL. e.g. .page.link/i/ */
-  requestedLink?: string | undefined;
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
   sdkVersion?: string | undefined;
+  /** FDL link to be verified from an app universal link open. The FDL link can be one of: 1) short FDL. e.g. .page.link/, or 2) long FDL. e.g. .page.link/?{query params}, or 3) Invite FDL. e.g. .page.link/i/ */
+  requestedLink?: string | undefined;
+  /** APP bundle ID. */
+  bundleId?: string | undefined;
 }
 export interface ReopenAttributionV1Request extends GetIosReopenAttributionRequest {}
 /** Response for iSDK to get reopen attribution for app universal link open deeplinking. This endpoint is meant for only iOS requests. */
 export interface GetIosReopenAttributionResponse {
-  /** Scion source value to be propagated by iSDK to Scion at app-reopen. */
-  utmSource?: string | undefined;
-  /** Scion term value to be propagated by iSDK to Scion at app-reopen. */
-  utmTerm?: string | undefined;
-  /** Optional warnings associated this API request. */
-  warning?: DynamicLinkWarningList | undefined;
-  /** Optional invitation ID, for only invite typed requested FDL links. */
-  invitationId?: string | undefined;
   /** Scion campaign value to be propagated by iSDK to Scion at app-reopen. */
   utmCampaign?: string | undefined;
-  /** The entire FDL, expanded from a short link. It is the same as the requested_link, if it is long. */
-  resolvedLink?: string | undefined;
-  /** Scion medium value to be propagated by iSDK to Scion at app-reopen. */
-  utmMedium?: string | undefined;
-  /** FDL input value of the "&imv=" parameter, minimum app version to be returned to Google Firebase SDK running on iOS-9. */
-  iosMinAppVersion?: string | undefined;
   /** The deep-link attributed the app universal link open. For both regular FDL links and invite FDL links. */
   deepLink?: string | undefined;
   /** Scion content value to be propagated by iSDK to Scion at app-reopen. */
   utmContent?: string | undefined;
+  /** Scion source value to be propagated by iSDK to Scion at app-reopen. */
+  utmSource?: string | undefined;
+  /** Scion term value to be propagated by iSDK to Scion at app-reopen. */
+  utmTerm?: string | undefined;
+  /** Optional invitation ID, for only invite typed requested FDL links. */
+  invitationId?: string | undefined;
+  /** FDL input value of the "&imv=" parameter, minimum app version to be returned to Google Firebase SDK running on iOS-9. */
+  iosMinAppVersion?: string | undefined;
+  /** The entire FDL, expanded from a short link. It is the same as the requested_link, if it is long. */
+  resolvedLink?: string | undefined;
+  /** Optional warnings associated this API request. */
+  warning?: DynamicLinkWarningList | undefined;
+  /** Scion medium value to be propagated by iSDK to Scion at app-reopen. */
+  utmMedium?: string | undefined;
 }
 export type CreateManagedShortLinksError =
   | NotFound
@@ -565,11 +565,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dynamicLinkInfo: S.optional(__S(24, __c1, 8)),
-          sdkVersion: S.optional(S.String),
           name: S.optional(S.String),
+          dynamicLinkInfo: S.optional(__S(24, __c1, 8)),
           suffix: S.optional(__S(25, __c1, 9)),
           longDynamicLink: S.optional(S.String),
+          sdkVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateManagedShortLinkRequest" });
     case 1:
@@ -587,12 +587,12 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          link: S.optional(S.String),
+          creationTime: S.optional(S.String),
+          linkName: S.optional(S.String),
+          info: S.optional(__S(24, __c1, 8)),
           flaggedAttribute: S.optional(__S(2, __c0, 2)),
           visibility: S.optional(S.String),
-          linkName: S.optional(S.String),
-          creationTime: S.optional(S.String),
-          info: S.optional(__S(24, __c1, 8)),
+          link: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedShortLink" });
     case 4:
@@ -610,81 +610,81 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          desktopFallbackLink: S.optional(S.String),
+          iosBundleId: S.optional(S.String),
+          iosAppStoreId: S.optional(S.String),
+          iosMinimumVersion: S.optional(S.String),
+          iosCustomScheme: S.optional(S.String),
+          iosIpadBundleId: S.optional(S.String),
+          iosFallbackLink: S.optional(S.String),
+          iosIpadFallbackLink: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DesktopInfo" });
+      ).annotate({ identifier: "IosInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          iosMinimumVersion: S.optional(S.String),
-          iosFallbackLink: S.optional(S.String),
-          iosIpadFallbackLink: S.optional(S.String),
-          iosBundleId: S.optional(S.String),
-          iosCustomScheme: S.optional(S.String),
-          iosIpadBundleId: S.optional(S.String),
-          iosAppStoreId: S.optional(S.String),
+          mt: S.optional(S.String),
+          ct: S.optional(S.String),
+          at: S.optional(S.String),
+          pt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IosInfo" });
+      ).annotate({ identifier: "ITunesConnectAnalytics" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          socialDescription: S.optional(S.String),
-          socialImageLink: S.optional(S.String),
-          socialTitle: S.optional(S.String),
+          utmSource: S.optional(S.String),
+          utmMedium: S.optional(S.String),
+          utmTerm: S.optional(S.String),
+          gclid: S.optional(S.String),
+          utmCampaign: S.optional(S.String),
+          utmContent: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SocialMetaTagInfo" });
+      ).annotate({ identifier: "GooglePlayAnalytics" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          itunesConnectAnalytics: S.optional(__S(17, __c1, 1)),
+          googlePlayAnalytics: S.optional(__S(18, __c1, 2)),
+        }),
+      ).annotate({ identifier: "AnalyticsInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          desktopFallbackLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DesktopInfo" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           enableForcedRedirect: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "NavigationInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          utmCampaign: S.optional(S.String),
-          gclid: S.optional(S.String),
-          utmSource: S.optional(S.String),
-          utmContent: S.optional(S.String),
-          utmTerm: S.optional(S.String),
-          utmMedium: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePlayAnalytics" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          at: S.optional(S.String),
-          pt: S.optional(S.String),
-          mt: S.optional(S.String),
-          ct: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ITunesConnectAnalytics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          googlePlayAnalytics: S.optional(__S(20, __c1, 4)),
-          itunesConnectAnalytics: S.optional(__S(21, __c1, 5)),
+          socialTitle: S.optional(S.String),
+          socialDescription: S.optional(S.String),
+          socialImageLink: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AnalyticsInfo" });
+      ).annotate({ identifier: "SocialMetaTagInfo" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          androidMinPackageVersionCode: S.optional(S.String),
-          androidFallbackLink: S.optional(S.String),
           androidLink: S.optional(S.String),
           androidPackageName: S.optional(S.String),
+          androidMinPackageVersionCode: S.optional(S.String),
+          androidFallbackLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "AndroidInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          desktopInfo: S.optional(__S(16, __c1, 0)),
-          iosInfo: S.optional(__S(17, __c1, 1)),
-          socialMetaTagInfo: S.optional(__S(18, __c1, 2)),
-          navigationInfo: S.optional(__S(19, __c1, 3)),
-          analyticsInfo: S.optional(__S(22, __c1, 6)),
-          link: S.optional(S.String),
+          iosInfo: S.optional(__S(16, __c1, 0)),
           dynamicLinkDomain: S.optional(S.String),
+          analyticsInfo: S.optional(__S(19, __c1, 3)),
+          desktopInfo: S.optional(__S(20, __c1, 4)),
+          navigationInfo: S.optional(__S(21, __c1, 5)),
+          socialMetaTagInfo: S.optional(__S(22, __c1, 6)),
+          link: S.optional(S.String),
           androidInfo: S.optional(__S(23, __c1, 7)),
           domainUriPrefix: S.optional(S.String),
         }),
@@ -717,10 +717,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          longDynamicLink: S.optional(S.String),
           suffix: S.optional(__S(25, __c1, 9)),
-          dynamicLinkInfo: S.optional(__S(24, __c1, 8)),
           sdkVersion: S.optional(S.String),
+          dynamicLinkInfo: S.optional(__S(24, __c1, 8)),
+          longDynamicLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateShortDynamicLinkRequest" });
     case 1:
@@ -737,8 +737,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           previewLink: S.optional(S.String),
-          warning: S.optional(__S(33, __c2, 1)),
           shortLink: S.optional(S.String),
+          warning: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "CreateShortDynamicLinkResponse" });
   }
@@ -749,8 +749,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           durationDays: S.optional(S.String.pipe(T.Query())),
-          sdkVersion: S.optional(S.String.pipe(T.Query())),
           dynamicLink: S.String.pipe(T.Label()),
+          sdkVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -762,8 +762,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
           platform: S.optional(S.String),
+          count: S.optional(S.String),
           event: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicLinkEventStat" });
@@ -783,26 +783,26 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          screenResolutionWidth: S.optional(S.String),
-          timezone: S.optional(S.String),
-          screenResolutionHeight: S.optional(S.String),
           languageCode: S.optional(S.String),
+          screenResolutionWidth: S.optional(S.String),
           languageCodeFromWebview: S.optional(S.String),
+          screenResolutionHeight: S.optional(S.String),
           deviceModelName: S.optional(S.String),
           languageCodeRaw: S.optional(S.String),
+          timezone: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          visualStyle: S.optional(S.String),
-          uniqueMatchLinkToCheck: S.optional(S.String),
-          device: S.optional(__S(80, __c5, 0)),
-          iosVersion: S.optional(S.String),
-          sdkVersion: S.optional(S.String),
           bundleId: S.optional(S.String),
-          retrievalMethod: S.optional(S.String),
+          sdkVersion: S.optional(S.String),
+          device: S.optional(__S(80, __c5, 0)),
           appInstallationTime: S.optional(S.String),
+          visualStyle: S.optional(S.String),
+          iosVersion: S.optional(S.String),
+          retrievalMethod: S.optional(S.String),
+          uniqueMatchLinkToCheck: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIosPostInstallAttributionRequest" });
     case 2:
@@ -818,22 +818,22 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deepLink: S.optional(S.String),
-          utmSource: S.optional(S.String),
-          externalBrowserDestinationLink: S.optional(S.String),
           requestIpVersion: S.optional(S.String),
-          fallbackLink: S.optional(S.String),
-          utmContent: S.optional(S.String),
-          attributionConfidence: S.optional(S.String),
-          utmTerm: S.optional(S.String),
-          invitationId: S.optional(S.String),
-          appMinimumVersion: S.optional(S.String),
-          matchMessage: S.optional(S.String),
+          utmSource: S.optional(S.String),
           requestedLink: S.optional(S.String),
-          utmCampaign: S.optional(S.String),
-          isStrongMatchExecutable: S.optional(S.Boolean),
-          resolvedLink: S.optional(S.String),
+          fallbackLink: S.optional(S.String),
           utmMedium: S.optional(S.String),
+          utmCampaign: S.optional(S.String),
+          resolvedLink: S.optional(S.String),
+          matchMessage: S.optional(S.String),
+          attributionConfidence: S.optional(S.String),
+          isStrongMatchExecutable: S.optional(S.Boolean),
+          invitationId: S.optional(S.String),
+          externalBrowserDestinationLink: S.optional(S.String),
+          deepLink: S.optional(S.String),
+          utmTerm: S.optional(S.String),
+          utmContent: S.optional(S.String),
+          appMinimumVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIosPostInstallAttributionResponse" });
   }
@@ -843,9 +843,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bundleId: S.optional(S.String),
-          requestedLink: S.optional(S.String),
           sdkVersion: S.optional(S.String),
+          requestedLink: S.optional(S.String),
+          bundleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIosReopenAttributionRequest" });
     case 1:
@@ -861,16 +861,16 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          utmSource: S.optional(S.String),
-          utmTerm: S.optional(S.String),
-          warning: S.optional(__S(33, __c2, 1)),
-          invitationId: S.optional(S.String),
           utmCampaign: S.optional(S.String),
-          resolvedLink: S.optional(S.String),
-          utmMedium: S.optional(S.String),
-          iosMinAppVersion: S.optional(S.String),
           deepLink: S.optional(S.String),
           utmContent: S.optional(S.String),
+          utmSource: S.optional(S.String),
+          utmTerm: S.optional(S.String),
+          invitationId: S.optional(S.String),
+          iosMinAppVersion: S.optional(S.String),
+          resolvedLink: S.optional(S.String),
+          warning: S.optional(__S(33, __c2, 1)),
+          utmMedium: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIosReopenAttributionResponse" });
   }

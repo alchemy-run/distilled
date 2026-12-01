@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/argocd",
-  "version": "1.0.0-rc.20",
+  "version": "1.0.0-rc.21",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -85,6 +85,6 @@
   },
   "distilled": {
     "generatedAt": "2026-11-27",
-    "specUpdatedAt": "2026-11-25"
+    "specUpdatedAt": "2026-11-27"
   }
 }

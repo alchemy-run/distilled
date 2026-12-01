@@ -8,7 +8,7 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { invalidHostLabel, type InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
 import * as Telemetry from "@distilled.cloud/core/telemetry";
@@ -78,6 +78,7 @@ import { EndpointError, type ParseError } from "./errors.ts";
 import * as Region from "./region.ts";
 import { dnsSuffix } from "./rules-engine/aws-functions.ts";
 import { makeEndpointResolver } from "./rules-engine/endpoint-resolver.ts";
+import { Signer } from "./signer.ts";
 import * as SigV4 from "./sigv4.ts";
 import {
   type AwsAuthSigv2Trait,
@@ -359,6 +360,20 @@ const toHttpRequest = (
     }
   }
 
+  // A query name or value with a lone UTF-16 surrogate (`"\ud800"`) can't be
+  // percent-encoded: `encodeURIComponent` throws `URIError` on it. The `=`
+  // keeps a surrogate at the end of the name from pairing with the value's.
+  for (const [name, value] of Object.entries(resolvedRequest.query)) {
+    if (!`${name}=${value}`.isWellFormed()) {
+      return Effect.fail(
+        new InvalidInput({
+          member: name,
+          message: `Query parameter ${name} has a lone UTF-16 surrogate, which a URL cannot carry`,
+        }),
+      );
+    }
+  }
+
   // Build full URL with query string
   const queryString = Object.entries(resolvedRequest.query)
     .filter(([, v]) => v !== undefined)
@@ -477,6 +492,25 @@ const toHttpRequest = (
   };
   const toRequest = (signed: SigV4.SignedRequest) =>
     httpRequestOf(signed, resolvedRequest.body, isStreamingBody);
+  // A Signer in context signs in place of the local key (see `signer.ts`).
+  const signer = Context.getOrUndefined(fiber.context as Context.Context<any>, Signer);
+  if (signer !== undefined) {
+    const {
+      accessKeyId: _id,
+      secretAccessKey: _secret,
+      sessionToken: _token,
+      ...unsigned
+    } = options;
+    return Effect.map(
+      Effect.mapError(
+        signer.sign(
+          signingRegionSet === undefined ? unsigned : { ...unsigned, regionSet: signingRegionSet },
+        ),
+        (cause) => new SigV4.CryptoError({ operation: "hmac", cause }),
+      ),
+      toRequest,
+    );
+  }
   if (signingRegionSet !== undefined) {
     const { region: _, ...v4a } = options;
     return Effect.map(SigV4.signV4a({ ...v4a, regionSet: signingRegionSet }), toRequest);
