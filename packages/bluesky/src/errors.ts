@@ -7,7 +7,8 @@
  * An XRPC failure is `{ "error": "<Name>", "message"?: "..." }`
  * (https://atproto.com/specs/xrpc#error-responses). The names a method
  * declares in its Lexicon (`RecordNotFound`, `InvalidSwap`, ...) are
- * generated per operation and matched on `error`; anything else maps to
+ * generated per operation and matched on `error`, and carry the response's
+ * status as their `code` (the name is their tag); anything else maps to
  * core's class for the status, then to {@link UnknownBlueskyError}, whose
  * `code` is the `error` name.
  */

@@ -287,9 +287,11 @@ export interface RestProtocolOptions<
   /**
    * Extract `{ code?, message? }` from a parsed non-2xx JSON body. Default:
    * lenient `{ code?, message? | error? }` (covers the common REST error
-   * envelopes).
+   * envelopes). `status` is the response's, for a provider whose failures
+   * carry a name rather than a number, so its typed errors can take the
+   * status as their `code`.
    */
-  readonly errorEnvelope?: (body: unknown) => RestErrorEnvelope | undefined;
+  readonly errorEnvelope?: (body: unknown, status: number) => RestErrorEnvelope | undefined;
   /**
    * JSON pointer to the object that holds a failure's fields when the
    * provider nests them, e.g. `"/error"` for `{ error: { status, details } }`.
@@ -651,7 +653,7 @@ export const restProtocolMethods = <
     }
 
     if (status >= 400) {
-      const env = (nonJson ? undefined : errorEnvelope(json)) ?? {};
+      const env = (nonJson ? undefined : errorEnvelope(json, status)) ?? {};
       const message = env.message ?? (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
 
       // 0. The provider's own reading of the failure.

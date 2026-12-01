@@ -101,7 +101,8 @@ pages.
 
 An XRPC failure is `{ error, message }`. The errors a method declares in its
 Lexicon are typed per operation (`RecordNotFound`, `InvalidSwap`,
-`BlockedActor`, ...; a declared `NotFound` is `XrpcNotFound`). Anything else
+`BlockedActor`, ...; a declared `NotFound` is `XrpcNotFound`), with the
+response's status as `code` (`RecordNotFound { code: 400 }`). Anything else
 is core's class for the status (`BadRequest`, `Unauthorized`,
 `TooManyRequests`, ...) or `UnknownBlueskyError` with the `error` name as
 `code`.

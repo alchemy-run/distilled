@@ -15,8 +15,9 @@ import {
  *
  *   response: 2xx JSON is the payload (bytes for `getBlob`, `getRepo`, ...);
  *             a failure `{ error, message? }` maps to the operation's typed
- *             error named `error`, then the shared HTTP-status classes, then
- *             {@link UnknownBlueskyError}.
+ *             error named `error` (its `code` is the status), then the
+ *             shared HTTP-status classes, then {@link UnknownBlueskyError}
+ *             (its `code` is the name).
  */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
@@ -39,13 +40,22 @@ export type BlueskyOpContext = Credentials | HttpClient.HttpClient;
 
 const str = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
-/** `{ error: "<Name>", message? }`: the name is the code. */
-const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
+/** The XRPC error name of a failed response's `{ error: "<Name>", message? }`. */
+const errorName = (body: unknown): string | undefined =>
+  body === null || typeof body !== "object"
+    ? undefined
+    : str((body as Record<string, unknown>).error);
+
+/**
+ * `{ error: "<Name>", message? }`. The typed errors are matched on the
+ * name (a body matcher), so their numeric `code` is the response's status;
+ * {@link UnknownBlueskyError} takes the name as its `code`.
+ */
+const errorEnvelope = (body: unknown, status: number): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
-  const rec = body as Record<string, unknown>;
-  const code = str(rec.error);
-  const message = str(rec.message) ?? code;
-  return code === undefined && message === undefined ? undefined : { code, message };
+  const name = errorName(body);
+  const message = str((body as Record<string, unknown>).message) ?? name;
+  return name === undefined && message === undefined ? undefined : { code: status, message };
 };
 
 interface Resolved {
@@ -75,7 +85,8 @@ const protocolFor = (defaultProxy: string | undefined) =>
       ...(proxy === undefined ? {} : { "atproto-proxy": proxy }),
     }),
     errorEnvelope,
-    unknownError: (info) => new UnknownBlueskyError(unknownErrorProps(info)),
+    unknownError: (info) =>
+      new UnknownBlueskyError({ ...unknownErrorProps(info), code: errorName(info.body) }),
     parseError: ({ body, cause }) => new BlueskyParseError({ body, cause }),
   });
 
