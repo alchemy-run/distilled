@@ -329,7 +329,6 @@ export type AccessGroupSource = "MANUAL";
 export type ActiveFeatureFlag =
   | "AGENT_BYOK"
   | "AGENT_BYOK_FIREWORKS"
-  | "AGENT_FORK_TASKS"
   | "CHAT_SANDBOX"
   | "CLEARANCE"
   | "CLOUD_AGENTS"
@@ -338,8 +337,6 @@ export type ActiveFeatureFlag =
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
-  | "DATABASE_AGENT_TOOLS"
-  | "HA_FOR_MONGO"
   | "MAGIC_CONFIG"
   | "MANAGED_DATABASE_EDIT_WARNING"
   | "MANAGED_DATABASE_SETUP"
@@ -438,10 +435,13 @@ export type ActiveProjectFeatureFlag =
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
   | "TRACING_AUTO_INSTRUMENTATION"
+  | "VERIFIERS"
   | "VM_CRON"
   | "VM_NEW_SERVICES"
+  | "VM_PRE_DEPLOY"
   | "VM_VOLUMES"
   | "VOLUME_AUTO_GROW"
+  | "VULN_PATCH_VOLUME_GROW"
   | "WEBSITES";
 
 export type ActiveServiceFeatureFlag =
@@ -1420,7 +1420,6 @@ export interface FeatureFlagToggleInput {
   readonly flag:
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -1429,8 +1428,6 @@ export interface FeatureFlagToggleInput {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -1616,10 +1613,13 @@ export interface ProjectFeatureFlagToggleInput {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VERIFIERS"
     | "VM_CRON"
     | "VM_NEW_SERVICES"
+    | "VM_PRE_DEPLOY"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
+    | "VULN_PATCH_VOLUME_GROW"
     | "WEBSITES";
   readonly projectId: string;
 }
@@ -4308,10 +4308,13 @@ export interface Project {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VERIFIERS"
     | "VM_CRON"
     | "VM_NEW_SERVICES"
+    | "VM_PRE_DEPLOY"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
+    | "VULN_PATCH_VOLUME_GROW"
     | "WEBSITES"
   >;
   readonly focusedPrEnvironments: boolean;
@@ -5377,7 +5380,6 @@ export interface TeamMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -5386,8 +5388,6 @@ export interface TeamMember {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -5634,7 +5634,6 @@ export interface User {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -5643,8 +5642,6 @@ export interface User {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -6047,7 +6044,6 @@ export interface WorkspaceMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -6056,8 +6052,6 @@ export interface WorkspaceMember {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
