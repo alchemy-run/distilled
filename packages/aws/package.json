@@ -28,6 +28,12 @@
       "worker": "./src/index.ts",
       "default": "./lib/index.js"
     },
+    "./unstable/*": {
+      "types": "./lib/unstable-services/*.d.ts",
+      "bun": "./src/unstable-services/*.ts",
+      "worker": "./src/unstable-services/*.ts",
+      "default": "./lib/unstable-services/*.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -164,6 +170,6 @@
   },
   "distilled": {
     "generatedAt": "2026-11-30",
-    "specUpdatedAt": "2026-11-28"
+    "specUpdatedAt": "2026-11-30"
   }
 }

@@ -558,6 +558,9 @@ export type VirtualClusterState =
   | "TERMINATING"
   | "TERMINATED"
   | "ARRESTED"
+  | "SUBMITTED"
+  | "BOOTSTRAPPING"
+  | "TERMINATED_WITH_ERRORS"
   | (string & {});
 export type NonNegativeInteger = number;
 export interface SchedulerStatus {
@@ -576,6 +579,8 @@ export interface VirtualCluster {
   sessionEnabled?: boolean | undefined;
   schedulerConfiguration?: SchedulerConfiguration | undefined;
   schedulerStatus?: SchedulerStatus | undefined;
+  stateDetails?: string | undefined;
+  failureReason?: FailureReason | undefined;
 }
 export interface DescribeVirtualClusterResponse {
   virtualCluster?: VirtualCluster | undefined;
@@ -1981,6 +1986,8 @@ function __c22(j: number): any {
           sessionEnabled: S.optional(S.Boolean),
           schedulerConfiguration: S.optional(__S(112, __c7, 0)),
           schedulerStatus: S.optional(__S(352, __c22, 0)),
+          stateDetails: S.optional(S.String),
+          failureReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualCluster" });
   }

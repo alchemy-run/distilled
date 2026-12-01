@@ -387,6 +387,7 @@ export type ExportableVolumeField =
   | "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts"
   | "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts"
   | "EffectiveRecommendationPreferencesLookBackPeriod"
+  | "UtilizationMetricsVolumeConsumedBytesMaximum"
   | (string & {});
 export type ExportableVolumeFields = ExportableVolumeField[];
 export interface ExportEBSVolumeRecommendationsRequest {
@@ -584,6 +585,7 @@ export type ExportableIdleField =
   | "Finding"
   | "FindingDescription"
   | "Tags"
+  | "UtilizationMetricsVolumeConsumedBytesMaximum"
   | (string & {});
 export type ExportableIdleFields = ExportableIdleField[];
 export interface ExportIdleRecommendationsRequest {
@@ -1050,6 +1052,7 @@ export type EBSMetricName =
   | "VolumeWriteBytesPerSecond"
   | "VolumeIOPSExceeded"
   | "VolumeThroughputExceeded"
+  | "VolumeConsumedBytes"
   | (string & {});
 export interface EBSUtilizationMetric {
   name?: EBSMetricName | undefined;
@@ -1547,6 +1550,7 @@ export type IdleMetricName =
   | "SetTypeCmds"
   | "ElastiCacheProcessingUnits"
   | "CurrConnections"
+  | "VolumeConsumedBytes"
   | (string & {});
 export type IdleDimensionKey = string;
 export type IdleDimensionValue = string;

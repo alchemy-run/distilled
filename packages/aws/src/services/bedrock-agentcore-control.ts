@@ -541,6 +541,11 @@ export interface CapacityProviderConfiguration {
   capacityProviderArn?: string | undefined;
   operatingSystemConfiguration?: OperatingSystemConfiguration | undefined;
 }
+export type AgentRuntimeArchitecture = "ARM64" | "X86_64" | (string & {});
+export interface CpuConfiguration {
+  architecture: AgentRuntimeArchitecture;
+}
+export type CpuConfigurations = CpuConfiguration[];
 export type PlatformVersion = string;
 export type Port = number;
 export interface PortRange {
@@ -570,6 +575,7 @@ export interface CreateAgentRuntimeRequest {
   environmentVariables?: { [key: string]: string | undefined } | undefined;
   filesystemConfigurations?: FilesystemConfiguration[] | undefined;
   capacityProviderConfiguration?: CapacityProviderConfiguration | undefined;
+  cpuConfigurations?: CpuConfiguration[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   platformVersion?: string | undefined;
   allowedPorts?: AllowedPort[] | undefined;
@@ -3316,7 +3322,14 @@ export interface CreateOnlineEvaluationConfigResponse {
 export type PaymentManagerId = string;
 export type PaymentConnectorName = string;
 export type PaymentsDescription = string;
-export type PaymentConnectorType = "CoinbaseCDP" | "StripePrivy" | "AwsBilling" | (string & {});
+export type PaymentConnectorType =
+  | "CoinbaseCDP"
+  | "StripePrivy"
+  | "Stripe"
+  | "PayPal"
+  | "AmazonPay"
+  | "AwsBilling"
+  | (string & {});
 export type PaymentCredentialProviderArn = string;
 export interface PaymentCredentialProviderConfiguration {
   credentialProviderArn: string;
@@ -3328,16 +3341,49 @@ export type CredentialsProviderConfiguration =
   | {
       coinbaseCDP: PaymentCredentialProviderConfiguration;
       stripePrivy?: undefined;
+      stripe?: undefined;
+      payPal?: undefined;
+      amazonPay?: undefined;
       awsBilling?: undefined;
     }
   | {
       coinbaseCDP?: undefined;
       stripePrivy: PaymentCredentialProviderConfiguration;
+      stripe?: undefined;
+      payPal?: undefined;
+      amazonPay?: undefined;
       awsBilling?: undefined;
     }
   | {
       coinbaseCDP?: undefined;
       stripePrivy?: undefined;
+      stripe: PaymentCredentialProviderConfiguration;
+      payPal?: undefined;
+      amazonPay?: undefined;
+      awsBilling?: undefined;
+    }
+  | {
+      coinbaseCDP?: undefined;
+      stripePrivy?: undefined;
+      stripe?: undefined;
+      payPal: PaymentCredentialProviderConfiguration;
+      amazonPay?: undefined;
+      awsBilling?: undefined;
+    }
+  | {
+      coinbaseCDP?: undefined;
+      stripePrivy?: undefined;
+      stripe?: undefined;
+      payPal?: undefined;
+      amazonPay: PaymentCredentialProviderConfiguration;
+      awsBilling?: undefined;
+    }
+  | {
+      coinbaseCDP?: undefined;
+      stripePrivy?: undefined;
+      stripe?: undefined;
+      payPal?: undefined;
+      amazonPay?: undefined;
       awsBilling: AwsBillingConnectorConfiguration;
     };
 export type CredentialsProviderConfigurations = CredentialsProviderConfiguration[];
@@ -3377,7 +3423,13 @@ export interface CreatePaymentConnectorResponse {
   status: PaymentConnectorStatus;
   authorizationUrl?: string | undefined;
 }
-export type PaymentCredentialProviderVendorType = "CoinbaseCDP" | "StripePrivy" | (string & {});
+export type PaymentCredentialProviderVendorType =
+  | "CoinbaseCDP"
+  | "StripePrivy"
+  | "Stripe"
+  | "PayPal"
+  | "AmazonPay"
+  | (string & {});
 export type CoinbaseCdpApiKeyIdType = string;
 export type DefaultCoinbaseCdpApiKeySecretType = string | redacted.Redacted<string>;
 export type DefaultCoinbaseCdpWalletSecretType = string | redacted.Redacted<string>;
@@ -3404,14 +3456,73 @@ export interface StripePrivyConfigurationInput {
   authorizationPrivateKeyConfig?: SecretReference | undefined;
   authorizationId: string;
 }
+export type DefaultStripeRestrictedKeyType = string | redacted.Redacted<string>;
+export type StripePublishableKeyType = string;
+export interface StripeConfigurationInput {
+  restrictedKey?: string | redacted.Redacted<string> | undefined;
+  restrictedKeySource?: SecretSourceType | undefined;
+  restrictedKeyConfig?: SecretReference | undefined;
+  publishableKey?: string | undefined;
+}
+export type PayPalClientIdType = string;
+export type DefaultPayPalClientSecretType = string | redacted.Redacted<string>;
+export type PayPalEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
+export interface PayPalConfigurationInput {
+  clientId: string;
+  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecretSource?: SecretSourceType | undefined;
+  clientSecretConfig?: SecretReference | undefined;
+  environment: PayPalEnvironmentType;
+}
+export type AmazonPayMerchantIdType = string;
+export type AmazonPayStoreIdType = string;
+export type DefaultAmazonPayAuthorizationTokenType = string | redacted.Redacted<string>;
+export type AmazonPayEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
+export type AmazonPayRegionType = "NA" | "EU" | (string & {});
+export interface AmazonPayConfigurationInput {
+  merchantId: string;
+  storeId: string;
+  authorizationToken?: string | redacted.Redacted<string> | undefined;
+  authorizationTokenSource?: SecretSourceType | undefined;
+  authorizationTokenConfig?: SecretReference | undefined;
+  environment: AmazonPayEnvironmentType;
+  amazonPayRegion: AmazonPayRegionType;
+}
 export type PaymentProviderConfigurationInput =
   | {
       coinbaseCdpConfiguration: CoinbaseCdpConfigurationInput;
       stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
     }
   | {
       coinbaseCdpConfiguration?: undefined;
       stripePrivyConfiguration: StripePrivyConfigurationInput;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration: StripeConfigurationInput;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration: PayPalConfigurationInput;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration: AmazonPayConfigurationInput;
     };
 export interface CreatePaymentCredentialProviderRequest {
   name: string;
@@ -3439,14 +3550,65 @@ export interface StripePrivyConfigurationOutput {
   authorizationPrivateKeySource?: SecretSourceType | undefined;
   authorizationId: string;
 }
+export type StripeConnectedAccountIdType = string;
+export interface StripeConfigurationOutput {
+  restrictedKeyArn: Secret;
+  restrictedKeyJsonKey?: string | undefined;
+  restrictedKeySource?: SecretSourceType | undefined;
+  connectedAccountId?: string | undefined;
+  publishableKey?: string | undefined;
+}
+export interface PayPalConfigurationOutput {
+  clientId: string;
+  clientSecretArn: Secret;
+  clientSecretJsonKey?: string | undefined;
+  clientSecretSource?: SecretSourceType | undefined;
+  environment: PayPalEnvironmentType;
+}
+export interface AmazonPayConfigurationOutput {
+  merchantId: string;
+  storeId: string;
+  authorizationTokenArn: Secret;
+  authorizationTokenJsonKey?: string | undefined;
+  authorizationTokenSource?: SecretSourceType | undefined;
+  environment: AmazonPayEnvironmentType;
+  amazonPayRegion?: AmazonPayRegionType | undefined;
+}
 export type PaymentProviderConfigurationOutput =
   | {
       coinbaseCdpConfiguration: CoinbaseCdpConfigurationOutput;
       stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
     }
   | {
       coinbaseCdpConfiguration?: undefined;
       stripePrivyConfiguration: StripePrivyConfigurationOutput;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration: StripeConfigurationOutput;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration: PayPalConfigurationOutput;
+      amazonPayConfiguration?: undefined;
+    }
+  | {
+      coinbaseCdpConfiguration?: undefined;
+      stripePrivyConfiguration?: undefined;
+      stripeConfiguration?: undefined;
+      payPalConfiguration?: undefined;
+      amazonPayConfiguration: AmazonPayConfigurationOutput;
     };
 export interface CreatePaymentCredentialProviderResponse {
   name: string;
@@ -4042,6 +4204,7 @@ export interface GetAgentRuntimeResponse {
   platformVersion?: string | undefined;
   allowedPorts?: AllowedPort[] | undefined;
   resourceConfigurations?: ResourceConfiguration[] | undefined;
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 export interface GetAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
@@ -5577,6 +5740,7 @@ export interface UpdateAgentRuntimeRequest {
   allowedPorts?: AllowedPort[] | undefined;
   resourceConfigurations?: ResourceConfiguration[] | undefined;
   clientToken?: string | undefined;
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 export interface UpdateAgentRuntimeResponse {
   agentRuntimeArn: string;
@@ -12679,7 +12843,7 @@ function __c0(j: number): any {
           name: S.String,
           credentialProviderArn: S.String,
           credentialProviderVendor: S.String,
-          providerConfigurationOutput: __S(5698, __c178, 2),
+          providerConfigurationOutput: __S(5701, __c178, 5),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           tags: S.optional(__S(2880, __c90, 0)),
@@ -14806,9 +14970,10 @@ function __c81(j: number): any {
           filesystemConfigurations: S.optional(__S(3560, __c111, 8)),
           capacityProviderConfiguration: S.optional(__S(3595, __c112, 11)),
           platformVersion: S.optional(S.String),
-          allowedPorts: S.optional(__S(3598, __c112, 14)),
-          resourceConfigurations: S.optional(__S(3600, __c112, 16)),
+          allowedPorts: S.optional(__S(3600, __c112, 16)),
+          resourceConfigurations: S.optional(__S(3602, __c112, 18)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          cpuConfigurations: S.optional(__S(3597, __c112, 13)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/runtimes/{agentRuntimeId}/" }),
@@ -15455,10 +15620,11 @@ function __c103(j: number): any {
           environmentVariables: S.optional(__S(2880, __c90, 0)),
           filesystemConfigurations: S.optional(__S(3560, __c111, 8)),
           capacityProviderConfiguration: S.optional(__S(3595, __c112, 11)),
+          cpuConfigurations: S.optional(__S(3597, __c112, 13)),
           tags: S.optional(__S(2880, __c90, 0)),
           platformVersion: S.optional(S.String),
-          allowedPorts: S.optional(__S(3598, __c112, 14)),
-          resourceConfigurations: S.optional(__S(3600, __c112, 16)),
+          allowedPorts: S.optional(__S(3600, __c112, 16)),
+          resourceConfigurations: S.optional(__S(3602, __c112, 18)),
         }).pipe(T.all(T.Http({ method: "PUT", uri: "/runtimes/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAgentRuntimeRequest" });
     case 1:
@@ -15716,22 +15882,28 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "CapacityProviderConfiguration" });
     case 12:
+      return S.suspend(() => S.Struct({ architecture: S.String })).annotate({
+        identifier: "CpuConfiguration",
+      });
+    case 13:
+      return S.Array(__S(3596, __c112, 12));
+    case 14:
       return S.suspend(() => S.Struct({ from: S.Number, to: S.Number })).annotate({
         identifier: "PortRange",
       });
-    case 13:
+    case 15:
       return S.Union([
         /*@__PURE__*/ S.Struct({ port: S.Number }),
-        /*@__PURE__*/ S.Struct({ portRange: __S(3596, __c112, 12) }),
+        /*@__PURE__*/ S.Struct({ portRange: __S(3598, __c112, 14) }),
       ]);
-    case 14:
-      return S.Array(__S(3597, __c112, 13));
-    case 15:
+    case 16:
+      return S.Array(__S(3599, __c112, 15));
+    case 17:
       return S.suspend(() => S.Struct({ minimumMemoryInMiB: S.Number })).annotate({
         identifier: "ResourceConfiguration",
       });
-    case 16:
-      return S.Array(__S(3599, __c112, 15));
+    case 18:
+      return S.Array(__S(3601, __c112, 17));
   }
 }
 function __c113(j: number): any {
@@ -15858,7 +16030,7 @@ function __c116(j: number): any {
         S.Struct({
           name: S.String,
           credentialProviderVendor: S.String,
-          providerConfigurationInput: __S(5730, __c179, 2),
+          providerConfigurationInput: __S(5733, __c179, 5),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/UpdatePaymentCredentialProvider" }),
@@ -15876,7 +16048,7 @@ function __c116(j: number): any {
           name: S.String,
           credentialProviderVendor: S.String,
           credentialProviderArn: S.String,
-          providerConfigurationOutput: __S(5698, __c178, 2),
+          providerConfigurationOutput: __S(5701, __c178, 5),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
@@ -18567,6 +18739,9 @@ function __c176(j: number): any {
       return S.Union([
         /*@__PURE__*/ S.Struct({ coinbaseCDP: __S(5632, __c176, 0) }),
         /*@__PURE__*/ S.Struct({ stripePrivy: __S(5632, __c176, 0) }),
+        /*@__PURE__*/ S.Struct({ stripe: __S(5632, __c176, 0) }),
+        /*@__PURE__*/ S.Struct({ payPal: __S(5632, __c176, 0) }),
+        /*@__PURE__*/ S.Struct({ amazonPay: __S(5632, __c176, 0) }),
         /*@__PURE__*/ S.Struct({ awsBilling: __S(5633, __c176, 1) }),
       ]);
     case 3:
@@ -18580,7 +18755,7 @@ function __c177(j: number): any {
         S.Struct({
           name: S.String,
           credentialProviderVendor: S.String,
-          providerConfigurationInput: __S(5730, __c179, 2),
+          providerConfigurationInput: __S(5733, __c179, 5),
           tags: S.optional(__S(2880, __c90, 0)),
         }).pipe(
           T.all(
@@ -18599,7 +18774,7 @@ function __c177(j: number): any {
           name: S.String,
           credentialProviderVendor: S.String,
           credentialProviderArn: S.String,
-          providerConfigurationOutput: __S(5698, __c178, 2),
+          providerConfigurationOutput: __S(5701, __c178, 5),
         }),
       ).annotate({ identifier: "CreatePaymentCredentialProviderResponse" });
   }
@@ -18632,9 +18807,44 @@ function __c178(j: number): any {
         }),
       ).annotate({ identifier: "StripePrivyConfigurationOutput" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          restrictedKeyArn: __S(3328, __c104, 0),
+          restrictedKeyJsonKey: S.optional(S.String),
+          restrictedKeySource: S.optional(S.String),
+          connectedAccountId: S.optional(S.String),
+          publishableKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StripeConfigurationOutput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          clientSecretArn: __S(3328, __c104, 0),
+          clientSecretJsonKey: S.optional(S.String),
+          clientSecretSource: S.optional(S.String),
+          environment: S.String,
+        }),
+      ).annotate({ identifier: "PayPalConfigurationOutput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          merchantId: S.String,
+          storeId: S.String,
+          authorizationTokenArn: __S(3328, __c104, 0),
+          authorizationTokenJsonKey: S.optional(S.String),
+          authorizationTokenSource: S.optional(S.String),
+          environment: S.String,
+          amazonPayRegion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AmazonPayConfigurationOutput" });
+    case 5:
       return S.Union([
         /*@__PURE__*/ S.Struct({ coinbaseCdpConfiguration: __S(5696, __c178, 0) }),
         /*@__PURE__*/ S.Struct({ stripePrivyConfiguration: __S(5697, __c178, 1) }),
+        /*@__PURE__*/ S.Struct({ stripeConfiguration: __S(5698, __c178, 2) }),
+        /*@__PURE__*/ S.Struct({ payPalConfiguration: __S(5699, __c178, 3) }),
+        /*@__PURE__*/ S.Struct({ amazonPayConfiguration: __S(5700, __c178, 4) }),
       ]);
   }
 }
@@ -18666,9 +18876,43 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "StripePrivyConfigurationInput" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          restrictedKey: S.optional(SensitiveString),
+          restrictedKeySource: S.optional(S.String),
+          restrictedKeyConfig: S.optional(__S(4032, __c126, 0)),
+          publishableKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StripeConfigurationInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          clientSecret: S.optional(SensitiveString),
+          clientSecretSource: S.optional(S.String),
+          clientSecretConfig: S.optional(__S(4032, __c126, 0)),
+          environment: S.String,
+        }),
+      ).annotate({ identifier: "PayPalConfigurationInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          merchantId: S.String,
+          storeId: S.String,
+          authorizationToken: S.optional(SensitiveString),
+          authorizationTokenSource: S.optional(S.String),
+          authorizationTokenConfig: S.optional(__S(4032, __c126, 0)),
+          environment: S.String,
+          amazonPayRegion: S.String,
+        }),
+      ).annotate({ identifier: "AmazonPayConfigurationInput" });
+    case 5:
       return S.Union([
         /*@__PURE__*/ S.Struct({ coinbaseCdpConfiguration: __S(5728, __c179, 0) }),
         /*@__PURE__*/ S.Struct({ stripePrivyConfiguration: __S(5729, __c179, 1) }),
+        /*@__PURE__*/ S.Struct({ stripeConfiguration: __S(5730, __c179, 2) }),
+        /*@__PURE__*/ S.Struct({ payPalConfiguration: __S(5731, __c179, 3) }),
+        /*@__PURE__*/ S.Struct({ amazonPayConfiguration: __S(5732, __c179, 4) }),
       ]);
   }
 }
@@ -19778,8 +20022,9 @@ function __c223(j: number): any {
           filesystemConfigurations: S.optional(__S(3560, __c111, 8)),
           capacityProviderConfiguration: S.optional(__S(3595, __c112, 11)),
           platformVersion: S.optional(S.String),
-          allowedPorts: S.optional(__S(3598, __c112, 14)),
-          resourceConfigurations: S.optional(__S(3600, __c112, 16)),
+          allowedPorts: S.optional(__S(3600, __c112, 16)),
+          resourceConfigurations: S.optional(__S(3602, __c112, 18)),
+          cpuConfigurations: S.optional(__S(3597, __c112, 13)),
         }),
       ).annotate({ identifier: "GetAgentRuntimeResponse" });
   }
