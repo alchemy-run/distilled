@@ -101,6 +101,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "line" },
   { package: "linear" },
   { package: "mailchimp" },
   { package: "meilisearch" },

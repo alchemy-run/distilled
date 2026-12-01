@@ -461,6 +461,12 @@
       "path": "./packages/launchdarkly/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/line/tsconfig.json"
+    },
+    {
+      "path": "./packages/line/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/linear/tsconfig.json"
     },
     { "path": "./packages/linear/tsconfig.test.json" },
