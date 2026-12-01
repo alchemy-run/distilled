@@ -1374,7 +1374,7 @@ export type BlockObjectRequest =
   | BlockObjectRequestCase30;
 export type CreatePageRequestContentList = Array<BlockObjectRequest>;
 export type CreatePageRequestChildrenList = Array<BlockObjectRequest>;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreatePageRequestMarkdownVersion = "v1" | "v2";
 export interface CreatePageRequestTemplateCase0 {
   type: string;
@@ -1416,11 +1416,11 @@ export interface CreatePageRequest {
   cover?: PageCoverRequest | null | undefined;
   content?: CreatePageRequestContentList | undefined;
   children?: CreatePageRequestChildrenList | undefined;
-  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children. */
+  /** Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children. */
   markdown?: string | undefined;
   /** Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreatePageRequestMarkdownVersion | (string & {}) | undefined;
   template?: CreatePageRequestTemplate | undefined;
   position?: PagePositionSchema | undefined;
@@ -2144,7 +2144,7 @@ export interface GetPageRequest {
 }
 export type GetPageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type GetPageResponse = GetPageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type GetPageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface GetPageMarkdownRequest {
   page_id: string;
@@ -2166,7 +2166,7 @@ export interface PageMarkdownResponse {
   object: string;
   /** The ID of the page or block. */
   id: string;
-  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   markdown: string;
   /** Whether the content was truncated due to exceeding the record count limit. */
   truncated: boolean;
@@ -2541,7 +2541,7 @@ export interface UpdatePageRequest {
 }
 export type UpdatePageResponseBody = PageObjectResponse | PartialPageObjectResponse;
 export type UpdatePageResponse = UpdatePageResponseBody;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type UpdatePageMarkdownRequestMarkdownVersion = "v1" | "v2";
 export interface UpdatePageMarkdownRequestInsertContentPositionCase0 {
   /** Insert the content at the start of the page. */
@@ -2571,7 +2571,7 @@ export type UpdatePageMarkdownRequestInsertContentPosition =
   | UpdatePageMarkdownRequestInsertContentPositionCase3;
 /** Insert new content into the page. */
 export interface UpdatePageMarkdownRequestInsertContent {
-  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
   /** Deprecated: use `position` with `{"type":"after_content","anchor":"..."}` instead. Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Cannot be combined with `position`. */
   after?: string | undefined;
@@ -2580,7 +2580,7 @@ export interface UpdatePageMarkdownRequestInsertContent {
 }
 /** Replace a range of content in the page. */
 export interface UpdatePageMarkdownRequestReplaceContentRange {
-  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   content: string;
   /** Selection of existing content to replace, using the ellipsis format ("start text...end text"). */
   content_range: string;
@@ -2607,7 +2607,7 @@ export interface UpdatePageMarkdownRequestUpdateContent {
 }
 /** Replace the entire page content with new markdown. */
 export interface UpdatePageMarkdownRequestReplaceContent {
-  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). */
+  /** The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). */
   new_str: string;
   /** Set to true to allow the operation to delete child pages or databases. Defaults to false. */
   allow_deleting_content?: boolean | undefined;
@@ -2616,7 +2616,7 @@ export interface UpdatePageMarkdownRequest {
   page_id: string;
   /** Set to true to opt into receiving an async_task result when this update operation is accepted for background execution. If omitted or false, the endpoint keeps the existing synchronous response shape. */
   allow_async?: boolean | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: UpdatePageMarkdownRequestMarkdownVersion | (string & {}) | undefined;
   /** Always `insert_content` */
   type?: string | undefined;
