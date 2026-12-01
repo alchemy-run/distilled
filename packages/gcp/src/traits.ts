@@ -40,7 +40,31 @@ export { SensitiveValue, sensitiveValueSymbol } from "@distilled.cloud/core/prot
  */
 export interface GcpHttpTrait extends HttpTrait {
   readonly baseUrl: string;
+  /** Where a method that takes a file sends it (its discovery `mediaUpload`). */
+  readonly media?: GcpMediaUpload;
+}
+
+/**
+ * A discovery method's `mediaUpload`: `root` is the document's `rootUrl`,
+ * `path` its `protocols.simple.path` without the leading `/` (it may carry
+ * the method's `{param}` tokens), and `resumable` whether the method also
+ * declares `protocols.resumable`.
+ */
+export interface GcpMediaUpload {
+  readonly root: string;
+  readonly path: string;
+  readonly resumable: boolean;
 }
 
 /** Operation-level HTTP binding carrying the GCP per-service base URL. */
 export const Http = (trait: GcpHttpTrait) => makeAnnotation(httpSymbol, trait);
+
+export const mediaSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/gcp/media");
+/** Marks the input member that holds the file of a media upload. */
+export const Media = () => makeAnnotation(mediaSymbol, true);
+
+export const mediaContentTypeSymbol = /*@__PURE__*/ Symbol.for(
+  "@distilled.cloud/gcp/media-content-type",
+);
+/** Marks the input member that holds the content type of a media upload's file. */
+export const MediaContentType = () => makeAnnotation(mediaContentTypeSymbol, true);

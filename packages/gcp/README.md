@@ -152,6 +152,38 @@ Each layer caches its own token, so keep one layer per user. Without
 `subject`, `fromImpersonatedServiceAccount` returns the service account's own
 token.
 
+## Uploading files
+
+A method that takes a file (its discovery entry has `mediaUpload`: YouTube's
+`videos.insert` and `thumbnails.set`, Cloud Storage's `objects.insert`, Drive's
+`files.create`, ...) has a `media` member: bytes, a string, a `Blob`, or a
+`Stream` of bytes. `mediaContentType` sets its type; it defaults to the
+`Blob`'s own, then `application/octet-stream`. The other members are the
+file's metadata.
+
+```ts
+import * as YouTube from "@distilled.cloud/gcp/youtube_v3";
+
+const video = yield* YouTube.insertVideos({
+  part: ["snippet", "status"],
+  snippet: { title: "Launch" },
+  status: { privacyStatus: "private" },
+  media: Stream.fromReadableStream({ evaluate: () => file.stream(), onError: (e) => e }),
+  mediaContentType: "video/mp4",
+});
+
+yield* YouTube.setThumbnails({ videoId: video.id!, media: thumbnail, mediaContentType: "image/png" });
+```
+
+The SDK picks the upload protocol. When the method takes resumable uploads
+and there is metadata, the file is a stream, or it is larger than 8 MiB, it
+opens a session (`uploadType=resumable`) and sends the file in 8 MiB chunks;
+after a lost answer or a 5xx it asks the session how much arrived and goes
+on from there. Otherwise the file goes in one request: as the whole body
+(`uploadType=media`) without metadata, or with it in a `multipart/related`
+body (`uploadType=multipart`). A stream is sent once: a call with one is
+never retried from the start.
+
 ## Google Ads
 
 `googleads_v26` is the Google Ads API: accounts, GAQL reporting, campaigns,
