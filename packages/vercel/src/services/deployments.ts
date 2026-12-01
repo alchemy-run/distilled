@@ -1112,7 +1112,7 @@ export interface CancelDeploymentResponseProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CancelDeploymentResponseReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -1121,7 +1121,7 @@ export type CancelDeploymentResponseReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CancelDeploymentResponseReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CancelDeploymentResponseRegionsList = Array<string>;
@@ -1567,7 +1567,9 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1577,7 +1579,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -1914,7 +1916,9 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1924,7 +1928,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -2360,6 +2364,17 @@ export interface CancelDeploymentResponseServicesItemCase1HeadersItem {
 }
 export type CancelDeploymentResponseServicesItemCase1HeadersList =
   Array<CancelDeploymentResponseServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcher =
+  | string
+  | CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CancelDeploymentResponseServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CancelDeploymentResponseServicesItemCase1ProxyMatcher | undefined;
+}
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -3041,9 +3056,13 @@ export interface CancelDeploymentResponseServicesItemCase1 {
   functions?: CancelDeploymentResponseServicesItemCase1FunctionsMap | undefined;
   headers?: CancelDeploymentResponseServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CancelDeploymentResponseServicesItemCase1Proxy | undefined;
   redirects?: CancelDeploymentResponseServicesItemCase1RedirectsList | undefined;
   rewrites?: CancelDeploymentResponseServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -3189,10 +3208,10 @@ export interface CancelDeploymentResponse {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CancelDeploymentResponseReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CancelDeploymentResponseReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CancelDeploymentResponseRegionsList;
@@ -3531,7 +3550,7 @@ export type CreateDeploymentResponseBodyCase0AliasList = Array<string>;
 export type CreateDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type CreateDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type CreateDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -3554,7 +3573,7 @@ export interface CreateDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: CreateDeploymentResponseBodyCase0Target | null | undefined;
@@ -4507,7 +4526,7 @@ export interface CreateDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -4516,7 +4535,7 @@ export type CreateDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CreateDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CreateDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -5011,7 +5030,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -5027,7 +5048,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5373,7 +5394,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -5389,7 +5412,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5851,6 +5874,17 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type =
   "host";
@@ -6583,9 +6617,13 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: CreateDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -6728,10 +6766,10 @@ export interface CreateDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CreateDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CreateDeploymentResponseBodyCase1RegionsList;
@@ -6800,7 +6838,7 @@ export type GetDeploymentResponseBodyCase0AliasList = Array<string>;
 export type GetDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type GetDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type GetDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -6823,7 +6861,7 @@ export interface GetDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: GetDeploymentResponseBodyCase0Target | null | undefined;
@@ -7768,7 +7806,7 @@ export interface GetDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -7777,7 +7815,7 @@ export type GetDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -8254,7 +8292,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -8270,7 +8310,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -8608,7 +8648,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -8624,7 +8666,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -9080,6 +9122,17 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -9801,9 +9854,13 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: GetDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: GetDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -9945,10 +10002,10 @@ export interface GetDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase1RegionsList;
@@ -10374,7 +10431,7 @@ export type GetDeploymentResponseBodyCase2OomReport = "out-of-memory";
 export type GetDeploymentResponseBodyCase2PassiveRegionsList = Array<string>;
 /** The public project information associated with the deployment. */
 export type GetDeploymentResponseBodyCase2Project = CancelDeploymentResponseProject;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase2ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -10383,7 +10440,7 @@ export type GetDeploymentResponseBodyCase2ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase2ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase2RegionsList = Array<string>;
@@ -10479,10 +10536,10 @@ export interface GetDeploymentResponseBodyCase2 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase2ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase2ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase2RegionsList;
@@ -10804,9 +10861,9 @@ export interface GetDeploymentsRequest {
   state?: string | undefined;
   /** Filter deployments based on their rollback candidacy */
   rollbackCandidate?: boolean | undefined;
-  /** Filter deployments based on the branch name */
+  /** Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`. */
   branch?: string | undefined;
-  /** Filter deployments based on the SHA */
+  /** Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`. */
   sha?: string | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -11069,6 +11126,7 @@ export interface GetDeploymentsResponseDeploymentsItemProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -11078,7 +11136,7 @@ export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentsResponseDeploymentsItemReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The NSNB decision code for the seat block. TODO: We should consolidate block types. */
 export type GetDeploymentsResponseDeploymentsItemSeatBlockBlockCode =
@@ -11187,8 +11245,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   proposedExpiration?: number | undefined;
   /** Timestamp of when the deployment got ready. */
   ready?: number | undefined;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentsResponseDeploymentsItemReadyState;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentsResponseDeploymentsItemReadySubstate | undefined;
   /** NSNB Blocked metadata */
   seatBlock?: GetDeploymentsResponseDeploymentsItemSeatBlock | undefined;
@@ -11466,7 +11525,7 @@ export type GetDeploymentsError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. */
+/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`. */
 export const getDeployments: API.OperationMethod<
   GetDeploymentsRequest,
   GetDeploymentsResponse,

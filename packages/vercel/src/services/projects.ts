@@ -253,7 +253,7 @@ export interface CreateProjectRequestEnvironmentVariablesItem {
 /** Collection of ENV Variables the Project will use */
 export type CreateProjectRequestEnvironmentVariablesList =
   Array<CreateProjectRequestEnvironmentVariablesItem>;
-/** The framework that is being used for this project. When `null` is used no framework is selected */
+/** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
 export type CreateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -510,7 +510,7 @@ export interface CreateProjectRequest {
   devCommand?: string | null | undefined;
   /** Collection of ENV Variables the Project will use */
   environmentVariables?: CreateProjectRequestEnvironmentVariablesList | undefined;
-  /** The framework that is being used for this project. When `null` is used no framework is selected */
+  /** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
   framework?: CreateProjectRequestFramework | (string & {}) | undefined;
   /** The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed */
   gitRepository?: CreateProjectRequestGitRepository | undefined;
@@ -25111,7 +25111,7 @@ export interface UpdateMicrofrontendsResponse {
   vercelFlags?: CreateProjectResponseVercelFlags | undefined;
   webAnalytics?: CreateProjectResponseWebAnalytics | undefined;
 }
-/** The framework that is being used for this project. When `null` is used no framework is selected */
+/** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
 export type UpdateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -25653,7 +25653,7 @@ export interface UpdateProjectRequest {
   /** The dev command for this project. When `null` is used this value will be automatically detected */
   devCommand?: string | null | undefined;
   directoryListing?: boolean | undefined;
-  /** The framework that is being used for this project. When `null` is used no framework is selected */
+  /** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
   framework?: UpdateProjectRequestFramework | (string & {}) | null | undefined;
   /** Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed */
   gitForkProtection?: boolean | undefined;
@@ -33427,7 +33427,7 @@ export type RequestPromoteError =
   | Conflict
   | UnprocessableEntity
   | VercelOpError;
-/** Point production traffic to a given deployment Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint. */
+/** Point production traffic to a given deployment Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment. */
 export const requestPromote: API.OperationMethod<
   RequestPromoteRequest,
   RequestPromoteResponse,
