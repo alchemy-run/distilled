@@ -7043,11 +7043,11 @@ export interface ListSupportedAgentModelByLocationRequest {
 /** Supported AI model properties */
 export interface SupportedAgentModelProperties {
   /** The provider name (e.g., MicrosoftFoundry, Anthropic) */
-  provider: string;
+  providerName: string;
   /** The display name of the provider (e.g., Microsoft Foundry, Anthropic) */
   providerDisplayName?: string | undefined;
   /** The model name (e.g., gpt-5.2, claude-sonnet-4-5) */
-  model: string;
+  modelName: string;
   /** The display name of the model (e.g., GPT-5.2, Claude Sonnet 4.5) */
   modelDisplayName?: string | undefined;
   /** Billing multiplier for the model (e.g., 1x, 2x) */
@@ -15181,9 +15181,9 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          provider: S.String,
+          providerName: S.String,
           providerDisplayName: S.optional(S.String),
-          model: S.String,
+          modelName: S.String,
           modelDisplayName: S.optional(S.String),
           multiplier: S.optional(S.String),
           default: S.Boolean,
