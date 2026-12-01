@@ -255,6 +255,7 @@ export interface OutboundPolicy {
 }
 /** Layout of the `sub` claim in a sandbox's OIDC identity tokens. Customer trust policies match on the layout, so each value's layout is fixed once released. See server/modal_server/oidc/README.md. */
 export type OidcSubjectVersion = "OIDC_SUBJECT_VERSION_LEGACY" | "OIDC_SUBJECT_VERSION_V2";
+export type GPUConfigList = Array<GPUConfig>;
 export interface Sandbox {
   entrypointArgs?: StringList | undefined;
   mountIds?: StringList | undefined;
@@ -328,6 +329,8 @@ export interface Sandbox {
   oidcSubjectVersion?: OidcSubjectVersion | (string & {}) | undefined;
   /** How long the Sandbox drains before it stops at its timeout or when idle: it refuses new exec commands and lets running ones finish for up to this long. Only persistent Sandboxes accept it for now. */
   drainTimeoutSecs?: number | undefined;
+  /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */
+  rankedGpus?: GPUConfigList | undefined;
 }
 export interface CreateSxSandboxRequest {
   appId?: string | undefined;
@@ -370,6 +373,8 @@ export interface ListSxSandboxTunnelsResponse {
 }
 export interface PauseSxSandboxRequest {
   sxId?: string | undefined;
+  /** How long the session lets running exec commands finish before it stops, refusing new ones meanwhile. Unset uses the SX Sandbox's own drain timeout. */
+  drainTimeoutSecs?: number | undefined;
 }
 export interface PauseSxSandboxResponse {
   /** The Sandbox of the session being paused, which is stopped unless it has already finished. Unset if the SX Sandbox was already paused. */
@@ -408,8 +413,8 @@ export const createSxSandbox: API.OperationMethod<
   CreateSxSandboxError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c1, 10) as any as S.Schema<CreateSxSandboxRequest>,
-  output: __S(43, __c1, 11) as any as S.Schema<CreateSxSandboxResponse>,
+  input: __S(43, __c1, 11) as any as S.Schema<CreateSxSandboxRequest>,
+  output: __S(44, __c1, 12) as any as S.Schema<CreateSxSandboxResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -788,6 +793,8 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "OutboundPolicy" });
     case 9:
+      return S.Array(__S(1, __c0, 1));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           entrypointArgs: S.optional(__S(0, __c0, 0)),
@@ -834,18 +841,19 @@ function __c1(j: number): any {
           outboundPolicy: S.optional(__S(40, __c1, 8)),
           oidcSubjectVersion: S.optional(S.String),
           drainTimeoutSecs: S.optional(S.Number),
+          rankedGpus: S.optional(__S(41, __c1, 9)),
         }),
       ).annotate({ identifier: "Sandbox" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          definition: S.optional(__S(41, __c1, 9)),
+          definition: S.optional(__S(42, __c1, 10)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SxSandboxCreate", code: 200 }),
         ),
       ).annotate({ identifier: "CreateSxSandboxRequest" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           sxId: S.String,
@@ -923,6 +931,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sxId: S.optional(S.String),
+          drainTimeoutSecs: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SxSandboxPause", code: 200 }),
         ),
