@@ -210,6 +210,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "metabase",
       "apache-superset",
       "meta-business",
+      "tiktok-business",
     ],
   ],
 ];
@@ -226,6 +227,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   "meta-threads": "threads social posts replies publishing graph api instagram",
+  "tiktok-business":
+    "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",

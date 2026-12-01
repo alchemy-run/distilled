@@ -673,3 +673,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-meta-threads.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/tiktok-business/specs/spec-mirror-tiktok-business"]
+	path = packages/tiktok-business/specs/spec-mirror-tiktok-business
+	url = https://github.com/distilled-mirror/spec-mirror-tiktok-business.git
+	ignore = dirty
+	shallow = true
