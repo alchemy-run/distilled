@@ -1837,14 +1837,14 @@ export interface ErrorTrackingSpikeDetectionConfig {
   /** The minimum number of exceptions required in a 5-minute window before a spike can be detected. */
   threshold?: number | undefined;
 }
-/** Raw frame IDs in 'hash/part' format to resolve in a single request. */
+/** Raw frame IDs in 'hash/part' format to resolve in a single request. Send at most 1000 distinct IDs per request. Required when symbol_set is not set. */
 export type ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList = Array<string>;
 export interface ErrorTrackingStackFramesBatchGetCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Raw frame IDs in 'hash/part' format to resolve in a single request. */
-  raw_ids: ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList;
-  /** Optional symbol set reference to scope the lookup to a single symbol set. */
+  /** Raw frame IDs in 'hash/part' format to resolve in a single request. Send at most 1000 distinct IDs per request. Required when symbol_set is not set. */
+  raw_ids?: ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList | undefined;
+  /** Symbol set reference to scope the lookup to a single symbol set. Required when raw_ids is not set. */
   symbol_set?: string | null | undefined;
 }
 export type ErrorTrackingStackFrameContentsMap = { [key: string]: unknown | undefined };
@@ -6687,7 +6687,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          raw_ids: __S(224, __c14, 0),
+          raw_ids: S.optional(__S(224, __c14, 0)),
           symbol_set: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({

@@ -388,6 +388,12 @@ export interface TrainingRunSummary {
 }
 /** Short plain-language next steps for people, at most 5. Null if not written. */
 export type AutoresearchTrainingRunNextStepsList = Array<string>;
+/** * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+export type AutoresearchTrainingRunVerdictEnum =
+  | "continue"
+  | "refresh_only"
+  | "wait_for_outcomes"
+  | "needs_attention";
 /** * `kept` - Kept * `discarded` - Discarded * `crashed` - Crashed */
 export type AutoresearchIterationStatusEnum = "kept" | "discarded" | "crashed";
 /** Keyword arguments for the estimator's constructor; null or absent means the defaults. */
@@ -457,6 +463,12 @@ export interface AutoresearchTrainingRun {
   headline: string | null;
   /** Short plain-language next steps for people, at most 5. Null if not written. */
   next_steps: AutoresearchTrainingRunNextStepsList | null;
+  /** The training agent's advice on what the pipeline's research should do next: continue, refresh_only, wait_for_outcomes or needs_attention. Evidence only; it does not change the schedule. Null when the agent gave none. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+  verdict: AutoresearchTrainingRunVerdictEnum | null;
+  /** The agent's short reason for its verdict. Null when the agent gave none. */
+  verdict_reason: string | null;
+  /** Days until the next research run, as the agent suggested it. Advice only. Null when not given. */
+  verdict_next_run_in_days: number | null;
   /** Per-iteration breakdown -- every recipe the agent tried this run, kept or discarded, with its model spec, holdout/train AUC, and one-line rationale. Ordered by iteration_number. */
   iterations: AutoresearchTrainingRunIterationsList;
   /** Error message if the run failed. */
@@ -805,6 +817,12 @@ export interface CreateAutoresearchTrainingRunsCompleteRequest {
   next_steps?: CreateAutoresearchTrainingRunsCompleteRequestNextStepsList | null | undefined;
   /** Short id of the report notebook you built for this run. Stored in the run summary only if the notebook exists in this project; an unknown id is dropped and does not fail the completion. */
   report_notebook_short_id?: string | undefined;
+  /** Your advice on what this pipeline's research should do next: 'continue' (the search still finds gains or has more to try), 'refresh_only' (the search is finished; keep the model fresh with retrains), 'wait_for_outcomes' (nothing more can be learned until realized results arrive) or 'needs_attention' (the data or the definition has a problem that training cannot fix). The backend treats it as evidence and checks it against its own data. An unknown value is dropped and does not fail the completion. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+  verdict?: AutoresearchTrainingRunVerdictEnum | (string & {}) | null | undefined;
+  /** One or two plain sentences on why you chose the verdict, at most 300 characters. Longer text is cut, not rejected. Ignored without a verdict. */
+  verdict_reason?: string | null | undefined;
+  /** Optional: in how many days the next research run is worth starting. A suggestion the backend clamps; a value below 1 is dropped and one above 365 is cut. Ignored without a verdict. */
+  verdict_next_run_in_days?: number | null | undefined;
 }
 /** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
 export type CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshotFeatureTransformsList =
@@ -1307,6 +1325,12 @@ export interface TrainingRunHistoryEntry {
   completed_at: string | null;
   /** Distilled tier-1 summary of this run -- read this first to orient. Null for older runs without one. */
   summary: TrainingRunSummary | null;
+  /** The verdict this run's agent gave on what research should do next: continue, refresh_only, wait_for_outcomes or needs_attention. Null when it gave none. * `continue` - Continue * `refresh_only` - Refresh only * `wait_for_outcomes` - Wait for outcomes * `needs_attention` - Needs attention */
+  verdict: AutoresearchTrainingRunVerdictEnum | null;
+  /** Why this run's agent chose its verdict. Null when it gave none. */
+  verdict_reason: string | null;
+  /** Days until the next research run, as this run's agent suggested it. Null when not given. */
+  verdict_next_run_in_days: number | null;
   /** The iteration trail: every recipe tried, kept or discarded, with rationale and score. */
   iterations: TrainingRunHistoryEntryIterationsList;
 }
@@ -2542,6 +2566,9 @@ function __c13(j: number): any {
           headline: S.optional(S.NullOr(S.String)),
           next_steps: S.optional(S.NullOr(__S(768, __c48, 0))),
           report_notebook_short_id: S.optional(S.String),
+          verdict: S.optional(S.NullOr(S.String)),
+          verdict_reason: S.optional(S.NullOr(S.String)),
+          verdict_next_run_in_days: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3185,6 +3212,9 @@ function __c33(j: number): any {
           iteration_count: S.Number,
           completed_at: S.NullOr(S.String),
           summary: S.NullOr(__S(802, __c50, 2)),
+          verdict: S.NullOr(S.String),
+          verdict_reason: S.NullOr(S.String),
+          verdict_next_run_in_days: S.NullOr(S.Number),
           iterations: __S(530, __c33, 2),
         }),
       ).annotate({ identifier: "TrainingRunHistoryEntry" });
@@ -3667,6 +3697,9 @@ function __c51(j: number): any {
           reader_summary: S.NullOr(S.String),
           headline: S.NullOr(S.String),
           next_steps: S.NullOr(__S(768, __c48, 0)),
+          verdict: S.NullOr(S.String),
+          verdict_reason: S.NullOr(S.String),
+          verdict_next_run_in_days: S.NullOr(S.Number),
           iterations: __S(817, __c51, 1),
           error: S.String,
           started_at: S.NullOr(S.String),

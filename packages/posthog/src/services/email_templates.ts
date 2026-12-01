@@ -20,7 +20,7 @@ const TELEMETRY = {
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
   prefix: "PostHog",
-  service: "MessagingTemplates",
+  service: "EmailTemplates",
   labels: "posthog",
   propagate: "w3c",
 } as const;

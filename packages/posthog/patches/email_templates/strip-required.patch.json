@@ -3,19 +3,19 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.messaging_templates#UserBasic/members/id/traits"
+      "path": "/shapes/com.posthog.email_templates#UserBasic/members/id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.messaging_templates#UserBasic/members/uuid/traits"
+      "path": "/shapes/com.posthog.email_templates#UserBasic/members/uuid/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.messaging_templates#UserBasic/members/email/traits"
+      "path": "/shapes/com.posthog.email_templates#UserBasic/members/email/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.messaging_templates#UserBasic/members/hedgehog_config/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.email_templates#UserBasic/members/hedgehog_config/traits/smithy.api#required"
     }
   ]
 }
