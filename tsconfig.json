@@ -625,6 +625,12 @@
       "path": "./packages/mollie/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/pinterest/tsconfig.json"
+    },
+    {
+      "path": "./packages/pinterest/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/x/tsconfig.json"
     },
     {

@@ -126,6 +126,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },
+  { package: "pinterest" },
   { package: "plaid" },
   { package: "planetscale" },
   { package: "polar" },
