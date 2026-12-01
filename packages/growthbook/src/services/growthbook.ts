@@ -3665,12 +3665,15 @@ export interface CreateDashboardV2RequestBlocksItemCase12ConfigDateRange {
 export type CreateDashboardV2RequestBlocksItemCase12ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings {
   categoryAxisLabel?: string | undefined;
   valueAxisLabel?: string | undefined;
   /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
   anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
 }
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
@@ -3708,11 +3711,12 @@ export interface CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItem
 }
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersList =
   Array<CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItem {
   name: string;
   rowFilters: CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersList;
@@ -3720,7 +3724,7 @@ export interface CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItem
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -3927,7 +3931,8 @@ export interface CreateDashboardV2RequestBlocksItemCase13ConfigDateRange {
 export type CreateDashboardV2RequestBlocksItemCase13ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -4174,7 +4179,8 @@ export interface CreateDashboardV2RequestBlocksItemCase14ConfigDateRange {
 export type CreateDashboardV2RequestBlocksItemCase14ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase14ConfigDatasetColumnTypesValue =
@@ -4436,7 +4442,8 @@ export interface CreateDashboardV2RequestBlocksItemCase15ConfigDateRange {
 export type CreateDashboardV2RequestBlocksItemCase15ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase15ConfigDatasetStepsItemRowFiltersItemOperator =
@@ -4697,7 +4704,8 @@ export interface CreateDashboardV2RequestBlocksItemCase16ConfigDateRange {
 export type CreateDashboardV2RequestBlocksItemCase16ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase16ConfigDatasetColumnTypesValue =
@@ -5578,7 +5586,11 @@ export interface DashboardBlocksItemCase12ConfigDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type DashboardBlocksItemCase12ConfigShowAs = "total" | "per_unit" | "percent_of_population";
+export type DashboardBlocksItemCase12ConfigShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type DashboardBlocksItemCase12ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -5613,11 +5625,12 @@ export interface DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem 
 }
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersList =
   Array<DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface DashboardBlocksItemCase12ConfigDatasetValuesItem {
   name: string;
   rowFilters: DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersList;
@@ -5625,7 +5638,7 @@ export interface DashboardBlocksItemCase12ConfigDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: DashboardBlocksItemCase12ConfigDatasetValuesItemShowAs | undefined;
 }
 export type DashboardBlocksItemCase12ConfigDatasetValuesList =
@@ -5807,7 +5820,11 @@ export interface DashboardBlocksItemCase13ConfigDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type DashboardBlocksItemCase13ConfigShowAs = "total" | "per_unit" | "percent_of_population";
+export type DashboardBlocksItemCase13ConfigShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type DashboardBlocksItemCase13ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type DashboardBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -6032,7 +6049,11 @@ export interface DashboardBlocksItemCase14ConfigDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type DashboardBlocksItemCase14ConfigShowAs = "total" | "per_unit" | "percent_of_population";
+export type DashboardBlocksItemCase14ConfigShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type DashboardBlocksItemCase14ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type DashboardBlocksItemCase14ConfigDatasetColumnTypesValue =
@@ -6269,7 +6290,11 @@ export interface DashboardBlocksItemCase15ConfigDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type DashboardBlocksItemCase15ConfigShowAs = "total" | "per_unit" | "percent_of_population";
+export type DashboardBlocksItemCase15ConfigShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type DashboardBlocksItemCase15ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type DashboardBlocksItemCase15ConfigDatasetColumnTypesValue =
@@ -6507,7 +6532,11 @@ export interface DashboardBlocksItemCase16ConfigDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type DashboardBlocksItemCase16ConfigShowAs = "total" | "per_unit" | "percent_of_population";
+export type DashboardBlocksItemCase16ConfigShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type DashboardBlocksItemCase16ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type DashboardBlocksItemCase16ConfigDatasetStepsItemRowFiltersItemOperator =
@@ -7146,18 +7175,25 @@ export interface Environment {
 export interface CreateEnvironmentResponse {
   environment: Environment;
 }
+/** Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports. */
 export type CreateEventWebhookRequestEventsList = Array<string>;
 export type CreateEventWebhookRequestProjectsList = Array<string>;
 export type CreateEventWebhookRequestTagsList = Array<string>;
 export type CreateEventWebhookRequestEnvironmentsList = Array<string>;
-export type CreateEventWebhookRequestPayloadType = "raw" | "json" | "slack" | "discord";
+export type CreateEventWebhookRequestPayloadType = "raw" | "json" | "slack" | "discord" | "datadog";
 export type CreateEventWebhookRequestMethod = "POST" | "PUT" | "PATCH";
 export type CreateEventWebhookRequestHeadersMap = { [key: string]: string | undefined };
+export interface CreateEventWebhookRequestDatadog {
+  /** The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are. */
+  service?: string | undefined;
+}
 export interface CreateEventWebhookRequest {
-  events: CreateEventWebhookRequestEventsList;
+  /** Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports. */
+  events?: CreateEventWebhookRequestEventsList | undefined;
   projects?: CreateEventWebhookRequestProjectsList | undefined;
   tags?: CreateEventWebhookRequestTagsList | undefined;
   environments?: CreateEventWebhookRequestEnvironmentsList | undefined;
+  /** Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`. */
   url: string;
   name: string;
   enabled: boolean;
@@ -7166,23 +7202,26 @@ export interface CreateEventWebhookRequest {
   headers?: CreateEventWebhookRequestHeadersMap | undefined;
   /** Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default. */
   timeoutSeconds?: number | null | undefined;
+  datadog?: CreateEventWebhookRequestDatadog | undefined;
 }
-/** Event names or wildcards such as "feature.*" */
+/** Event names or wildcards such as "feature.*", or "*" for every event. A `datadog` webhook sends only the events it supports. */
 export type EventWebhookEventsList = Array<string>;
 export type EventWebhookProjectsList = Array<string>;
 export type EventWebhookTagsList = Array<string>;
 export type EventWebhookEnvironmentsList = Array<string>;
-export type EventWebhookPayloadType = "raw" | "json" | "slack" | "discord";
+export type EventWebhookPayloadType = "raw" | "json" | "slack" | "discord" | "datadog";
 export type EventWebhookMethod = "POST" | "PUT" | "PATCH";
 /** Only returned by GET */
 export type EventWebhookHeadersMap = { [key: string]: string | undefined };
+/** Settings for the `datadog` payload type. */
+export type EventWebhookDatadog = CreateEventWebhookRequestDatadog;
 export type EventWebhookLastState = "none" | "success" | "error";
 export interface EventWebhook {
   id: string;
   name: string;
   url: string;
   enabled: boolean;
-  /** Event names or wildcards such as "feature.*" */
+  /** Event names or wildcards such as "feature.*", or "*" for every event. A `datadog` webhook sends only the events it supports. */
   events: EventWebhookEventsList;
   projects: EventWebhookProjectsList;
   tags: EventWebhookTagsList;
@@ -7193,6 +7232,8 @@ export interface EventWebhook {
   headers?: EventWebhookHeadersMap | undefined;
   /** Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default. */
   timeoutSeconds: number | null;
+  /** Settings for the `datadog` payload type. */
+  datadog?: CreateEventWebhookRequestDatadog | undefined;
   /** Used to verify the signature header on each request. Only returned by GET. */
   signingKey?: string | Redacted.Redacted<string> | undefined;
   lastRunAt: string | null;
@@ -10166,7 +10207,7 @@ export interface CreateReportRequest {
 export type ReportType = "experiment-snapshot" | "experiment";
 /** UI lifecycle marker. Note: this does NOT control public shareability -- see `shareLevel` for visibility controls. */
 export type ReportStatus = "published" | "private";
-/** Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication. */
+/** Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication. */
 export type ReportShareLevel = "public" | "organization" | "private";
 /** Status of the latest snapshot (poll this after refresh) */
 export type ReportSnapshotStatus = "running" | "success" | "error";
@@ -10497,7 +10538,7 @@ export interface Report {
   type: ReportType;
   /** UI lifecycle marker. Note: this does NOT control public shareability -- see `shareLevel` for visibility controls. */
   status?: ReportStatus | undefined;
-  /** Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication. */
+  /** Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication. */
   shareLevel?: ReportShareLevel | undefined;
   /** Public URL for viewing the report. Only present when `shareLevel` is `public`. */
   shareUrl?: string | undefined;
@@ -10996,6 +11037,8 @@ export interface CreateSdkConnectionRequest {
   includeDraftExperimentRefs?: boolean | undefined;
   includeExperimentNames?: boolean | undefined;
   includeRedirectExperiments?: boolean | undefined;
+  allowCustomJs?: boolean | undefined;
+  allowCrossOriginRedirects?: boolean | undefined;
   includeRuleIds?: boolean | undefined;
   includeProjectIdInMetadata?: boolean | undefined;
   includeCustomFieldsInMetadata?: boolean | undefined;
@@ -11045,6 +11088,8 @@ export interface SdkConnection {
   includeDraftExperimentRefs?: boolean | undefined;
   includeExperimentNames?: boolean | undefined;
   includeRedirectExperiments?: boolean | undefined;
+  allowCustomJs?: boolean | undefined;
+  allowCrossOriginRedirects?: boolean | undefined;
   includeRuleIds?: boolean | undefined;
   includeProjectIdInMetadata?: boolean | undefined;
   includeCustomFieldsInMetadata?: boolean | undefined;
@@ -11180,6 +11225,8 @@ export interface SdkConnectionRevisionSettings {
   includeDraftExperimentRefs?: boolean | undefined;
   includeExperimentNames?: boolean | undefined;
   includeRedirectExperiments?: boolean | undefined;
+  allowCustomJs?: boolean | undefined;
+  allowCrossOriginRedirects?: boolean | undefined;
   includeRuleIds?: boolean | undefined;
   includeProjectIdInMetadata?: boolean | undefined;
   includeCustomFieldsInMetadata?: boolean | undefined;
@@ -11899,7 +11946,7 @@ export interface ScheduleRule {
   /** ISO timestamp when the rule should activate. */
   timestamp: string | null;
 }
-/** Simple time-based on/off schedule for this rule */
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type FeatureRuleV2ScheduleRulesList = Array<ScheduleRule>;
 /** UI hint for which scheduling mode is active: - `none` - no schedule - `schedule` - simple time-based enable/disable via `scheduleRules` - `ramp` - multi-step ramp-up controlled by an associated RampSchedule document */
 export type FeatureRuleV2ScheduleType = "none" | "schedule" | "ramp";
@@ -11941,7 +11988,7 @@ export interface FeatureRuleV2 {
   condition?: string | undefined;
   id?: string | undefined;
   enabled?: boolean | undefined;
-  /** Simple time-based on/off schedule for this rule */
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: FeatureRuleV2ScheduleRulesList | undefined;
   /** UI hint for which scheduling mode is active: - `none` - no schedule - `schedule` - simple time-based enable/disable via `scheduleRules` - `ramp` - multi-step ramp-up controlled by an associated RampSchedule document */
   scheduleType?: FeatureRuleV2ScheduleType | undefined;
@@ -15080,7 +15127,11 @@ export interface AnalyticsExplorationConfigCase0DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase0ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase0ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase0ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItemOperator =
@@ -15115,11 +15166,12 @@ export interface AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItem 
 }
 export type AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersList =
   Array<AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type AnalyticsExplorationConfigCase0DatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface AnalyticsExplorationConfigCase0DatasetValuesItem {
   name: string;
   rowFilters: AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersList;
@@ -15127,7 +15179,7 @@ export interface AnalyticsExplorationConfigCase0DatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: AnalyticsExplorationConfigCase0DatasetValuesItemShowAs | undefined;
 }
 export type AnalyticsExplorationConfigCase0DatasetValuesList =
@@ -15255,7 +15307,11 @@ export interface AnalyticsExplorationConfigCase1DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase1ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase1ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase1ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase1DatasetValuesItemRowFiltersItemOperator =
@@ -15426,7 +15482,11 @@ export interface AnalyticsExplorationConfigCase2DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase2ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase2ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase2ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase2DatasetColumnTypesValue =
@@ -15609,7 +15669,11 @@ export interface AnalyticsExplorationConfigCase3DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase3ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase3ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase3ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase3DatasetColumnTypesValue =
@@ -15793,7 +15857,11 @@ export interface AnalyticsExplorationConfigCase4DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase4ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase4ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase4ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase4DatasetStepsItemRowFiltersItemOperator =
@@ -15973,7 +16041,11 @@ export interface AnalyticsExplorationConfigCase5DateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type AnalyticsExplorationConfigCase5ShowAs = "total" | "per_unit" | "percent_of_population";
+export type AnalyticsExplorationConfigCase5ShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type AnalyticsExplorationConfigCase5ChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase5DatasetStepColumnsList = Array<string>;
@@ -18038,7 +18110,11 @@ export interface PostDataSourceExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostDataSourceExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostDataSourceExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostDataSourceExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostDataSourceExplorationRequestDatasetColumnTypesValue =
@@ -18289,7 +18365,8 @@ export interface PostDataSourceExplorationResponseExplorationConfigDateRange {
 export type PostDataSourceExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostDataSourceExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostDataSourceExplorationResponseExplorationConfigDatasetColumnTypesValue =
@@ -18929,7 +19006,11 @@ export interface PostFactTableExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostFactTableExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostFactTableExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostFactTableExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostFactTableExplorationRequestDatasetValuesItemRowFiltersItemOperator =
@@ -19165,7 +19246,8 @@ export interface PostFactTableExplorationResponseExplorationConfigDateRange {
 export type PostFactTableExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostFactTableExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostFactTableExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
@@ -19952,6 +20034,7 @@ export interface PostFeatureV2RequestRulesItemCase0ScheduleRulesItem {
   timestamp: string | null;
   enabled: boolean;
 }
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type PostFeatureV2RequestRulesItemCase0ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 /** Environment IDs the rule applies to. Ignored when allEnvironments is true; with allEnvironments false, an omitted or empty list scopes the rule to no environment. */
@@ -19972,6 +20055,7 @@ export interface PostFeatureV2RequestRulesItemCase0 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: PostFeatureV2RequestRulesItemCase0PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: PostFeatureV2RequestRulesItemCase0ScheduleRulesList | undefined;
   id?: string | undefined;
   enabled?: boolean | undefined;
@@ -20017,6 +20101,7 @@ export type PostFeatureV2RequestRulesItemCase1PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type PostFeatureV2RequestRulesItemCase1ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type PostFeatureV2RequestRulesItemCase1ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 /** Environment IDs the rule applies to. Ignored when allEnvironments is true; with allEnvironments false, an omitted or empty list scopes the rule to no environment. */
@@ -20037,6 +20122,7 @@ export interface PostFeatureV2RequestRulesItemCase1 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: PostFeatureV2RequestRulesItemCase1PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: PostFeatureV2RequestRulesItemCase1ScheduleRulesList | undefined;
   id?: string | undefined;
   enabled?: boolean | undefined;
@@ -20089,6 +20175,7 @@ export type PostFeatureV2RequestRulesItemCase2PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type PostFeatureV2RequestRulesItemCase2ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type PostFeatureV2RequestRulesItemCase2ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 export interface PostFeatureV2RequestRulesItemCase2VariationsItem {
@@ -20120,6 +20207,7 @@ export interface PostFeatureV2RequestRulesItemCase2 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: PostFeatureV2RequestRulesItemCase2PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: PostFeatureV2RequestRulesItemCase2ScheduleRulesList | undefined;
   variations: PostFeatureV2RequestRulesItemCase2VariationsList;
   experimentId: string;
@@ -20161,6 +20249,7 @@ export type PostFeatureV2RequestRulesItemCase3PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type PostFeatureV2RequestRulesItemCase3ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type PostFeatureV2RequestRulesItemCase3ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 export type PostFeatureV2RequestRulesItemCase3Status =
@@ -20189,6 +20278,7 @@ export interface PostFeatureV2RequestRulesItemCase3 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: PostFeatureV2RequestRulesItemCase3PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: PostFeatureV2RequestRulesItemCase3ScheduleRulesList | undefined;
   controlValue: string;
   variationValue: string;
@@ -20381,7 +20471,11 @@ export interface PostFunnelExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostFunnelExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostFunnelExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostFunnelExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostFunnelExplorationRequestDatasetStepsItemRowFiltersItemOperator =
@@ -20626,7 +20720,8 @@ export interface PostFunnelExplorationResponseExplorationConfigDateRange {
 export type PostFunnelExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostFunnelExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostFunnelExplorationResponseExplorationConfigDatasetStepsItemRowFiltersItemOperator =
@@ -20833,7 +20928,11 @@ export interface PostJourneyExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostJourneyExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostJourneyExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostJourneyExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostJourneyExplorationRequestDatasetStepColumnsList = Array<string>;
@@ -21076,7 +21175,8 @@ export interface PostJourneyExplorationResponseExplorationConfigDateRange {
 export type PostJourneyExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostJourneyExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostJourneyExplorationResponseExplorationConfigDatasetStepColumnsList = Array<string>;
@@ -21425,7 +21525,11 @@ export interface PostMetricExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostMetricExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostMetricExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostMetricExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostMetricExplorationRequestDatasetValuesItemRowFiltersItemOperator =
@@ -21459,11 +21563,12 @@ export interface PostMetricExplorationRequestDatasetValuesItemRowFiltersItem {
 }
 export type PostMetricExplorationRequestDatasetValuesItemRowFiltersList =
   Array<PostMetricExplorationRequestDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type PostMetricExplorationRequestDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface PostMetricExplorationRequestDatasetValuesItem {
   name: string;
   rowFilters: PostMetricExplorationRequestDatasetValuesItemRowFiltersList;
@@ -21471,7 +21576,7 @@ export interface PostMetricExplorationRequestDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: PostMetricExplorationRequestDatasetValuesItemShowAs | (string & {}) | undefined;
 }
 export type PostMetricExplorationRequestDatasetValuesList =
@@ -21664,7 +21769,8 @@ export interface PostMetricExplorationResponseExplorationConfigDateRange {
 export type PostMetricExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostMetricExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
@@ -21701,11 +21807,12 @@ export interface PostMetricExplorationResponseExplorationConfigDatasetValuesItem
 }
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersList =
   Array<PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface PostMetricExplorationResponseExplorationConfigDatasetValuesItem {
   name: string;
   rowFilters: PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersList;
@@ -21713,7 +21820,7 @@ export interface PostMetricExplorationResponseExplorationConfigDatasetValuesItem
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: PostMetricExplorationResponseExplorationConfigDatasetValuesItemShowAs | undefined;
 }
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesList =
@@ -21859,7 +21966,11 @@ export interface PostSqlExplorationRequestDateRange {
   endDate?: string | null | undefined;
 }
 /** Deprecated: use `showAs` on each metric value. */
-export type PostSqlExplorationRequestShowAs = "total" | "per_unit" | "percent_of_population";
+export type PostSqlExplorationRequestShowAs =
+  | "total"
+  | "per_unit"
+  | "percent_of_population"
+  | "per_population_member";
 export type PostSqlExplorationRequestChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostSqlExplorationRequestDatasetColumnTypesValue =
@@ -22104,7 +22215,8 @@ export interface PostSqlExplorationResponseExplorationConfigDateRange {
 export type PostSqlExplorationResponseExplorationConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type PostSqlExplorationResponseExplorationConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type PostSqlExplorationResponseExplorationConfigDatasetColumnTypesValue =
@@ -22645,19 +22757,23 @@ export interface PutEnvironmentRequest {
 export interface PutEnvironmentResponse {
   environment: Environment;
 }
+/** Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports. */
 export type PutEventWebhookRequestEventsList = Array<string>;
 export type PutEventWebhookRequestProjectsList = Array<string>;
 export type PutEventWebhookRequestTagsList = Array<string>;
 export type PutEventWebhookRequestEnvironmentsList = Array<string>;
-export type PutEventWebhookRequestPayloadType = "raw" | "json" | "slack" | "discord";
+export type PutEventWebhookRequestPayloadType = "raw" | "json" | "slack" | "discord" | "datadog";
 export type PutEventWebhookRequestMethod = "POST" | "PUT" | "PATCH";
 export type PutEventWebhookRequestHeadersMap = { [key: string]: string | undefined };
+export type PutEventWebhookRequestDatadog = CreateEventWebhookRequestDatadog;
 export interface PutEventWebhookRequest {
   id: string;
+  /** Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports. */
   events?: PutEventWebhookRequestEventsList | undefined;
   projects?: PutEventWebhookRequestProjectsList | undefined;
   tags?: PutEventWebhookRequestTagsList | undefined;
   environments?: PutEventWebhookRequestEnvironmentsList | undefined;
+  /** Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`. */
   url?: string | undefined;
   name?: string | undefined;
   enabled?: boolean | undefined;
@@ -22666,6 +22782,7 @@ export interface PutEventWebhookRequest {
   headers?: PutEventWebhookRequestHeadersMap | undefined;
   /** Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default. */
   timeoutSeconds?: number | null | undefined;
+  datadog?: CreateEventWebhookRequestDatadog | undefined;
 }
 export interface PutEventWebhookResponse {
   eventWebhook: EventWebhook;
@@ -23895,6 +24012,8 @@ export interface PutSdkConnectionRequest {
   includeDraftExperimentRefs?: boolean | undefined;
   includeExperimentNames?: boolean | undefined;
   includeRedirectExperiments?: boolean | undefined;
+  allowCustomJs?: boolean | undefined;
+  allowCrossOriginRedirects?: boolean | undefined;
   includeRuleIds?: boolean | undefined;
   includeProjectIdInMetadata?: boolean | undefined;
   includeCustomFieldsInMetadata?: boolean | undefined;
@@ -23971,6 +24090,8 @@ export interface PutSdkConnectionRevisionSettingsRequest {
   includeDraftExperimentRefs?: boolean | undefined;
   includeExperimentNames?: boolean | undefined;
   includeRedirectExperiments?: boolean | undefined;
+  allowCustomJs?: boolean | undefined;
+  allowCrossOriginRedirects?: boolean | undefined;
   includeRuleIds?: boolean | undefined;
   includeProjectIdInMetadata?: boolean | undefined;
   includeCustomFieldsInMetadata?: boolean | undefined;
@@ -25913,7 +26034,8 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -25952,11 +26074,12 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesI
 }
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersList =
   Array<UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItem {
   name: string;
   rowFilters: UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersList;
@@ -25964,7 +26087,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesI
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -26168,7 +26291,8 @@ export interface UpdateDashboardRequestBlocksItemCase1Case13ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase1Case13ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case13ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -26418,7 +26542,8 @@ export interface UpdateDashboardRequestBlocksItemCase1Case14ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase1Case14ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case14ConfigDatasetColumnTypesValue =
@@ -26683,7 +26808,8 @@ export interface UpdateDashboardRequestBlocksItemCase1Case15ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase1Case15ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case15ConfigDatasetStepsItemRowFiltersItemOperator =
@@ -26949,7 +27075,8 @@ export interface UpdateDashboardRequestBlocksItemCase1Case16ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase1Case16ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case16ConfigDatasetColumnTypesValue =
@@ -27823,7 +27950,8 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -27862,11 +27990,12 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesI
 }
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersList =
   Array<UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItem {
   name: string;
   rowFilters: UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersList;
@@ -27874,7 +28003,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesI
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -28075,7 +28204,8 @@ export interface UpdateDashboardRequestBlocksItemCase2Case13ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase2Case13ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case13ConfigDatasetValuesItemRowFiltersItemOperator =
@@ -28322,7 +28452,8 @@ export interface UpdateDashboardRequestBlocksItemCase2Case14ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase2Case14ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case14ConfigDatasetColumnTypesValue =
@@ -28584,7 +28715,8 @@ export interface UpdateDashboardRequestBlocksItemCase2Case15ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase2Case15ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case15ConfigDatasetStepsItemRowFiltersItemOperator =
@@ -28847,7 +28979,8 @@ export interface UpdateDashboardRequestBlocksItemCase2Case16ConfigDateRange {
 export type UpdateDashboardRequestBlocksItemCase2Case16ConfigShowAs =
   | "total"
   | "per_unit"
-  | "percent_of_population";
+  | "percent_of_population"
+  | "per_population_member";
 export type UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings =
   CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case16ConfigDatasetColumnTypesValue =
@@ -30095,6 +30228,7 @@ export type UpdateFeatureV2RequestRulesItemCase0PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type UpdateFeatureV2RequestRulesItemCase0ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type UpdateFeatureV2RequestRulesItemCase0ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 /** Environment IDs the rule applies to. Ignored when allEnvironments is true; with allEnvironments false, an omitted or empty list scopes the rule to no environment. */
@@ -30115,6 +30249,7 @@ export interface UpdateFeatureV2RequestRulesItemCase0 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: UpdateFeatureV2RequestRulesItemCase0PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: UpdateFeatureV2RequestRulesItemCase0ScheduleRulesList | undefined;
   id?: string | undefined;
   enabled?: boolean | undefined;
@@ -30160,6 +30295,7 @@ export type UpdateFeatureV2RequestRulesItemCase1PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type UpdateFeatureV2RequestRulesItemCase1ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type UpdateFeatureV2RequestRulesItemCase1ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 /** Environment IDs the rule applies to. Ignored when allEnvironments is true; with allEnvironments false, an omitted or empty list scopes the rule to no environment. */
@@ -30180,6 +30316,7 @@ export interface UpdateFeatureV2RequestRulesItemCase1 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: UpdateFeatureV2RequestRulesItemCase1PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: UpdateFeatureV2RequestRulesItemCase1ScheduleRulesList | undefined;
   id?: string | undefined;
   enabled?: boolean | undefined;
@@ -30232,6 +30369,7 @@ export type UpdateFeatureV2RequestRulesItemCase2PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type UpdateFeatureV2RequestRulesItemCase2ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type UpdateFeatureV2RequestRulesItemCase2ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 export type UpdateFeatureV2RequestRulesItemCase2VariationsItem =
@@ -30259,6 +30397,7 @@ export interface UpdateFeatureV2RequestRulesItemCase2 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: UpdateFeatureV2RequestRulesItemCase2PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: UpdateFeatureV2RequestRulesItemCase2ScheduleRulesList | undefined;
   variations: UpdateFeatureV2RequestRulesItemCase2VariationsList;
   experimentId: string;
@@ -30300,6 +30439,7 @@ export type UpdateFeatureV2RequestRulesItemCase3PrerequisitesList =
   Array<CreateExperimentRequestPhasesItemPrerequisitesItem>;
 export type UpdateFeatureV2RequestRulesItemCase3ScheduleRulesItem =
   PostFeatureV2RequestRulesItemCase0ScheduleRulesItem;
+/** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
 export type UpdateFeatureV2RequestRulesItemCase3ScheduleRulesList =
   Array<PostFeatureV2RequestRulesItemCase0ScheduleRulesItem>;
 export type UpdateFeatureV2RequestRulesItemCase3Status =
@@ -30328,6 +30468,7 @@ export interface UpdateFeatureV2RequestRulesItemCase3 {
   /** Read-only; ignored on write. Accepted so a GET response can be posted back unchanged. */
   scheduleType?: unknown | undefined;
   prerequisites?: UpdateFeatureV2RequestRulesItemCase3PrerequisitesList | undefined;
+  /** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted. */
   scheduleRules?: UpdateFeatureV2RequestRulesItemCase3ScheduleRulesList | undefined;
   controlValue: string;
   variationValue: string;
@@ -32434,7 +32575,7 @@ export const createEnvironment: API.OperationMethod<
 }));
 
 export type CreateEventWebhookError = GrowthBookOpError;
-/** Create an event webhook The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. */
+/** Create an event webhook The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog). */
 export const createEventWebhook: API.OperationMethod<
   CreateEventWebhookRequest,
   CreateEventWebhookResponse,
@@ -40546,6 +40687,8 @@ function __c7(j: number): any {
           includeDraftExperimentRefs: S.optional(S.Boolean),
           includeExperimentNames: S.optional(S.Boolean),
           includeRedirectExperiments: S.optional(S.Boolean),
+          allowCustomJs: S.optional(S.Boolean),
+          allowCrossOriginRedirects: S.optional(S.Boolean),
           includeRuleIds: S.optional(S.Boolean),
           includeProjectIdInMetadata: S.optional(S.Boolean),
           includeCustomFieldsInMetadata: S.optional(S.Boolean),
@@ -46506,7 +46649,7 @@ function __c288(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/event-webhooks", code: 200 })),
       ).annotate({ identifier: "ListEventWebhooksRequest" });
     case 1:
-      return S.Array(__S(17472, __c546, 0));
+      return S.Array(__S(17473, __c546, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -48032,6 +48175,7 @@ function __c350(j: number): any {
           categoryAxisLabel: S.optional(S.String),
           valueAxisLabel: S.optional(S.String),
           anchorYAxisToZero: S.optional(S.Boolean),
+          separateValueCharts: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings" });
   }
@@ -49661,6 +49805,7 @@ function __c404(j: number): any {
           method: S.optional(S.String),
           headers: S.optional(__S(20992, __c656, 0)),
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
+          datadog: S.optional(__S(17472, __c546, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/event-webhooks/{id}", code: 200 })),
       ).annotate({ identifier: "PutEventWebhookRequest" });
   }
@@ -50258,6 +50403,8 @@ function __c427(j: number): any {
           includeDraftExperimentRefs: S.optional(S.Boolean),
           includeExperimentNames: S.optional(S.Boolean),
           includeRedirectExperiments: S.optional(S.Boolean),
+          allowCustomJs: S.optional(S.Boolean),
+          allowCrossOriginRedirects: S.optional(S.Boolean),
           includeRuleIds: S.optional(S.Boolean),
           includeProjectIdInMetadata: S.optional(S.Boolean),
           includeCustomFieldsInMetadata: S.optional(S.Boolean),
@@ -50327,6 +50474,8 @@ function __c429(j: number): any {
           includeDraftExperimentRefs: S.optional(S.Boolean),
           includeExperimentNames: S.optional(S.Boolean),
           includeRedirectExperiments: S.optional(S.Boolean),
+          allowCustomJs: S.optional(S.Boolean),
+          allowCrossOriginRedirects: S.optional(S.Boolean),
           includeRuleIds: S.optional(S.Boolean),
           includeProjectIdInMetadata: S.optional(S.Boolean),
           includeCustomFieldsInMetadata: S.optional(S.Boolean),
@@ -52915,7 +53064,7 @@ function __c545(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          events: __S(0, __c0, 0),
+          events: S.optional(__S(0, __c0, 0)),
           projects: S.optional(__S(0, __c0, 0)),
           tags: S.optional(__S(0, __c0, 0)),
           environments: S.optional(__S(0, __c0, 0)),
@@ -52926,6 +53075,7 @@ function __c545(j: number): any {
           method: S.optional(S.String),
           headers: S.optional(__S(20992, __c656, 0)),
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
+          datadog: S.optional(__S(17472, __c546, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/event-webhooks", code: 200 })),
       ).annotate({ identifier: "CreateEventWebhookRequest" });
   }
@@ -52933,6 +53083,12 @@ function __c545(j: number): any {
 function __c546(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateEventWebhookRequestDatadog" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -52947,6 +53103,7 @@ function __c546(j: number): any {
           method: S.String,
           headers: S.optional(__S(20992, __c656, 0)),
           timeoutSeconds: S.NullOr(S.Number),
+          datadog: S.optional(__S(17472, __c546, 0)),
           signingKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           lastRunAt: S.NullOr(S.String),
           lastState: S.String,
@@ -52962,7 +53119,7 @@ function __c547(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventWebhook: __S(17472, __c546, 0),
+          eventWebhook: __S(17473, __c546, 1),
         }),
       ).annotate({ identifier: "CreateEventWebhookResponse" });
   }
@@ -56072,6 +56229,8 @@ function __c670(j: number): any {
           includeDraftExperimentRefs: S.optional(S.Boolean),
           includeExperimentNames: S.optional(S.Boolean),
           includeRedirectExperiments: S.optional(S.Boolean),
+          allowCustomJs: S.optional(S.Boolean),
+          allowCrossOriginRedirects: S.optional(S.Boolean),
           includeRuleIds: S.optional(S.Boolean),
           includeProjectIdInMetadata: S.optional(S.Boolean),
           includeCustomFieldsInMetadata: S.optional(S.Boolean),
@@ -56114,6 +56273,8 @@ function __c671(j: number): any {
           includeDraftExperimentRefs: S.optional(S.Boolean),
           includeExperimentNames: S.optional(S.Boolean),
           includeRedirectExperiments: S.optional(S.Boolean),
+          allowCustomJs: S.optional(S.Boolean),
+          allowCrossOriginRedirects: S.optional(S.Boolean),
           includeRuleIds: S.optional(S.Boolean),
           includeProjectIdInMetadata: S.optional(S.Boolean),
           includeCustomFieldsInMetadata: S.optional(S.Boolean),
