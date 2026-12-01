@@ -84,9 +84,17 @@ export class NotFound
   ) {}
 
 export interface ApproveCommentsRequest {
-  blogId: string;
   postId: string;
+  blogId: string;
   commentId: string;
+}
+export interface CommentPost {
+  /** The identifier of the post containing this comment. */
+  id?: string | undefined;
+}
+export interface CommentInReplyTo {
+  /** The identified of the parent of this comment. */
+  id?: string | undefined;
 }
 export interface CommentAuthorImage {
   /** The creator's avatar URL. */
@@ -95,303 +103,295 @@ export interface CommentAuthorImage {
 export interface CommentAuthor {
   /** The display name. */
   displayName?: string | undefined;
+  /** The URL of the creator's Profile page. */
+  url?: string | undefined;
   /** The creator's avatar. */
   image?: CommentAuthorImage | undefined;
   /** The identifier of the creator. */
   id?: string | undefined;
-  /** The URL of the creator's Profile page. */
-  url?: string | undefined;
 }
-export interface CommentPost {
-  /** The identifier of the post containing this comment. */
-  id?: string | undefined;
-}
+export type CommentStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
 export interface CommentBlog {
   /** The identifier of the blog containing this comment. */
   id?: string | undefined;
 }
-export type CommentStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
-export interface CommentInReplyTo {
-  /** The identified of the parent of this comment. */
-  id?: string | undefined;
-}
 export interface Comment {
-  /** The actual content of the comment. May include HTML markup. */
-  content?: string | undefined;
-  /** The author of this Comment. */
-  author?: CommentAuthor | undefined;
-  /** Data about the post containing this comment. */
-  post?: CommentPost | undefined;
-  /** The API REST URL to fetch this resource from. */
-  selfLink?: string | undefined;
-  /** RFC 3339 date-time when this comment was published. */
-  published?: string | undefined;
-  /** Data about the blog containing this comment. */
-  blog?: CommentBlog | undefined;
-  /** The status of the comment (only populated for admin users). */
-  status?: CommentStatusEnum | (string & {}) | undefined;
   /** The kind of this entry. Always blogger#comment. */
   kind?: string | undefined;
-  /** The identifier for this resource. */
-  id?: string | undefined;
-  /** RFC 3339 date-time when this comment was last updated. */
-  updated?: string | undefined;
+  /** Data about the post containing this comment. */
+  post?: CommentPost | undefined;
+  /** The actual content of the comment. May include HTML markup. */
+  content?: string | undefined;
   /** Data about the comment this is in reply to. */
   inReplyTo?: CommentInReplyTo | undefined;
+  /** RFC 3339 date-time when this comment was last updated. */
+  updated?: string | undefined;
+  /** RFC 3339 date-time when this comment was published. */
+  published?: string | undefined;
+  /** The API REST URL to fetch this resource from. */
+  selfLink?: string | undefined;
+  /** The author of this Comment. */
+  author?: CommentAuthor | undefined;
+  /** The identifier for this resource. */
+  id?: string | undefined;
+  /** The status of the comment (only populated for admin users). */
+  status?: CommentStatusEnum | (string & {}) | undefined;
+  /** Data about the blog containing this comment. */
+  blog?: CommentBlog | undefined;
 }
 export interface DeleteCommentsRequest {
-  blogId: string;
   postId: string;
   commentId: string;
+  blogId: string;
 }
 export interface DeleteCommentsResponse {}
 export interface DeletePagesRequest {
-  pageId: string;
   blogId: string;
   /** Move to Trash if possible */
   useTrash?: boolean | undefined;
+  pageId: string;
 }
 export interface DeletePagesResponse {}
 export interface DeletePostsRequest {
+  blogId: string;
   /** Move to Trash if possible */
   useTrash?: boolean | undefined;
-  blogId: string;
   postId: string;
 }
 export interface DeletePostsResponse {}
 export type GetBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetBlogsRequest {
-  /** Unspecified is interpreted as READER. */
-  view?: GetBlogsViewEnum | (string & {}) | undefined;
   blogId: string;
   maxPosts?: number | undefined;
-}
-export interface BlogLocale {
-  /** The language variant this blog is authored in. */
-  variant?: string | undefined;
-  /** The country this blog's locale is set to. */
-  country?: string | undefined;
-  /** The language this blog is authored in. */
-  language?: string | undefined;
+  /** Unspecified is interpreted as READER. */
+  view?: GetBlogsViewEnum | (string & {}) | undefined;
 }
 export interface PostImagesItem {
   url?: string | undefined;
 }
 export type PostImagesItemList = Array<PostImagesItem>;
-export type CommentList_ = Array<Comment>;
-export interface PostReplies {
-  /** The count of comments on this post. */
-  totalItems?: string | undefined;
-  /** The List of Comments for this Post. */
-  items?: CommentList_ | undefined;
-  /** The URL of the comments on this post. */
-  selfLink?: string | undefined;
-}
-export type PostStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT_TRASHED";
 export type StringList = Array<string>;
+export type PostReaderCommentsEnum =
+  | "ALLOW"
+  | "DONT_ALLOW_SHOW_EXISTING"
+  | "DONT_ALLOW_HIDE_EXISTING";
 export type PostAuthorImage = CommentAuthorImage;
 export interface PostAuthor {
-  /** The creator's avatar. */
-  image?: CommentAuthorImage | undefined;
-  /** The identifier of the creator. */
-  id?: string | undefined;
-  /** The display name. */
-  displayName?: string | undefined;
   /** The URL of the creator's Profile page. */
   url?: string | undefined;
+  /** The display name. */
+  displayName?: string | undefined;
+  /** The identifier of the creator. */
+  id?: string | undefined;
+  /** The creator's avatar. */
+  image?: CommentAuthorImage | undefined;
+}
+export type PostStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT_TRASHED";
+export interface PostLocation {
+  /** Location's longitude. */
+  lng?: number | undefined;
+  /** Location name. */
+  name?: string | undefined;
+  /** Location's viewport span. Can be used when rendering a map preview. */
+  span?: string | undefined;
+  /** Location's latitude. */
+  lat?: number | undefined;
 }
 export interface PostBlog {
   /** The identifier of the Blog that contains this Post. */
   id?: string | undefined;
 }
-export interface PostLocation {
-  /** Location's longitude. */
-  lng?: number | undefined;
-  /** Location's latitude. */
-  lat?: number | undefined;
-  /** Location name. */
-  name?: string | undefined;
-  /** Location's viewport span. Can be used when rendering a map preview. */
-  span?: string | undefined;
+export type CommentList_ = Array<Comment>;
+export interface PostReplies {
+  /** The URL of the comments on this post. */
+  selfLink?: string | undefined;
+  /** The count of comments on this post. */
+  totalItems?: string | undefined;
+  /** The List of Comments for this Post. */
+  items?: CommentList_ | undefined;
 }
-export type PostReaderCommentsEnum =
-  | "ALLOW"
-  | "DONT_ALLOW_SHOW_EXISTING"
-  | "DONT_ALLOW_HIDE_EXISTING";
 export interface Post {
-  /** Display image for the Post. */
-  images?: PostImagesItemList | undefined;
-  /** The identifier of this Post. */
-  id?: string | undefined;
-  /** The container of comments on this Post. */
-  replies?: PostReplies | undefined;
-  /** The JSON meta-data for the Post. */
-  customMetaData?: string | undefined;
-  /** The title of the Post. */
-  title?: string | undefined;
-  /** Status of the post. Only set for admin-level requests. */
-  status?: PostStatusEnum | (string & {}) | undefined;
   /** The title link URL, similar to atom's related link. */
   titleLink?: string | undefined;
-  /** The list of labels this Post was tagged with. */
-  labels?: StringList | undefined;
-  /** Etag of the resource. */
-  etag?: string | undefined;
-  /** The URL where this Post is displayed. */
-  url?: string | undefined;
-  /** The content of the Post. May contain HTML markup. */
-  content?: string | undefined;
+  /** Display image for the Post. */
+  images?: PostImagesItemList | undefined;
   /** RFC 3339 date-time when this Post was published. */
   published?: string | undefined;
-  /** The author of this Post. */
-  author?: PostAuthor | undefined;
-  /** RFC 3339 date-time when this Post was last trashed. */
-  trashed?: string | undefined;
-  /** Data about the blog containing this Post. */
-  blog?: PostBlog | undefined;
-  /** The kind of this entity. Always blogger#post. */
-  kind?: string | undefined;
-  /** The location for geotagged posts. */
-  location?: PostLocation | undefined;
   /** The API REST URL to fetch this resource from. */
   selfLink?: string | undefined;
-  /** Comment control and display setting for readers of this post. */
-  readerComments?: PostReaderCommentsEnum | (string & {}) | undefined;
+  /** The list of labels this Post was tagged with. */
+  labels?: StringList | undefined;
+  /** The kind of this entity. Always blogger#post. */
+  kind?: string | undefined;
+  /** The content of the Post. May contain HTML markup. */
+  content?: string | undefined;
+  /** The URL where this Post is displayed. */
+  url?: string | undefined;
   /** RFC 3339 date-time when this Post was last updated. */
   updated?: string | undefined;
+  /** Comment control and display setting for readers of this post. */
+  readerComments?: PostReaderCommentsEnum | (string & {}) | undefined;
+  /** The author of this Post. */
+  author?: PostAuthor | undefined;
+  /** Status of the post. Only set for admin-level requests. */
+  status?: PostStatusEnum | (string & {}) | undefined;
+  /** The location for geotagged posts. */
+  location?: PostLocation | undefined;
+  /** Data about the blog containing this Post. */
+  blog?: PostBlog | undefined;
+  /** The container of comments on this Post. */
+  replies?: PostReplies | undefined;
+  /** The title of the Post. */
+  title?: string | undefined;
+  /** Etag of the resource. */
+  etag?: string | undefined;
+  /** The JSON meta-data for the Post. */
+  customMetaData?: string | undefined;
+  /** The identifier of this Post. */
+  id?: string | undefined;
+  /** RFC 3339 date-time when this Post was last trashed. */
+  trashed?: string | undefined;
 }
 export type PostList_ = Array<Post>;
 export interface BlogPosts {
-  /** The count of posts in this blog. */
-  totalItems?: number | undefined;
-  /** The URL of the container for posts in this blog. */
-  selfLink?: string | undefined;
   /** The List of Posts for this Blog. */
   items?: PostList_ | undefined;
-}
-export interface BlogPages {
-  /** The count of pages in this blog. */
-  totalItems?: number | undefined;
-  /** The URL of the container for pages in this blog. */
+  /** The URL of the container for posts in this blog. */
   selfLink?: string | undefined;
+  /** The count of posts in this blog. */
+  totalItems?: number | undefined;
 }
 export type BlogStatusEnum = "LIVE" | "DELETED";
+export interface BlogLocale {
+  /** The language this blog is authored in. */
+  language?: string | undefined;
+  /** The language variant this blog is authored in. */
+  variant?: string | undefined;
+  /** The country this blog's locale is set to. */
+  country?: string | undefined;
+}
+export interface BlogPages {
+  /** The URL of the container for pages in this blog. */
+  selfLink?: string | undefined;
+  /** The count of pages in this blog. */
+  totalItems?: number | undefined;
+}
 export interface Blog {
-  /** RFC 3339 date-time when this blog was published. */
-  published?: string | undefined;
-  /** RFC 3339 date-time when this blog was last updated. */
-  updated?: string | undefined;
-  /** The description of this blog. This is displayed underneath the title. */
-  description?: string | undefined;
-  /** The name of this blog. This is displayed as the title. */
-  name?: string | undefined;
-  /** The locale this Blog is set to. */
-  locale?: BlogLocale | undefined;
   /** The JSON custom meta-data for the Blog. */
   customMetaData?: string | undefined;
+  /** The container of posts in this blog. */
+  posts?: BlogPosts | undefined;
+  /** The URL where this blog is published. */
+  url?: string | undefined;
+  /** The name of this blog. This is displayed as the title. */
+  name?: string | undefined;
+  /** The status of the blog. */
+  status?: BlogStatusEnum | undefined;
+  /** RFC 3339 date-time when this blog was last updated. */
+  updated?: string | undefined;
+  /** The API REST URL to fetch this resource from. */
+  selfLink?: string | undefined;
+  /** The locale this Blog is set to. */
+  locale?: BlogLocale | undefined;
+  /** The description of this blog. This is displayed underneath the title. */
+  description?: string | undefined;
+  /** RFC 3339 date-time when this blog was published. */
+  published?: string | undefined;
+  /** The container of pages in this blog. */
+  pages?: BlogPages | undefined;
   /** The kind of this entry. Always blogger#blog. */
   kind?: string | undefined;
   /** The identifier for this resource. */
   id?: string | undefined;
-  /** The API REST URL to fetch this resource from. */
-  selfLink?: string | undefined;
-  /** The container of posts in this blog. */
-  posts?: BlogPosts | undefined;
-  /** The container of pages in this blog. */
-  pages?: BlogPages | undefined;
-  /** The URL where this blog is published. */
-  url?: string | undefined;
-  /** The status of the blog. */
-  status?: BlogStatusEnum | undefined;
 }
 export interface GetBlogUserInfosRequest {
-  maxPosts?: number | undefined;
   userId: string;
   blogId: string;
+  maxPosts?: number | undefined;
 }
 export type BlogPerUserInfoRoleEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface BlogPerUserInfo {
-  /** Access permissions that the user has for the blog (ADMIN, AUTHOR, or READER). */
-  role?: BlogPerUserInfoRoleEnum | undefined;
-  /** The kind of this entity. Always blogger#blogPerUserInfo. */
-  kind?: string | undefined;
-  /** ID of the Blog resource. */
-  blogId?: string | undefined;
   /** ID of the User. */
   userId?: string | undefined;
+  /** Access permissions that the user has for the blog (ADMIN, AUTHOR, or READER). */
+  role?: BlogPerUserInfoRoleEnum | undefined;
   /** The Photo Album Key for the user when adding photos to the blog. */
   photosAlbumKey?: string | undefined;
   /** True if the user has Admin level access to the blog. */
   hasAdminAccess?: boolean | undefined;
+  /** The kind of this entity. Always blogger#blogPerUserInfo. */
+  kind?: string | undefined;
+  /** ID of the Blog resource. */
+  blogId?: string | undefined;
 }
 export interface BlogUserInfo {
-  /** The kind of this entity. Always blogger#blogUserInfo. */
-  kind?: string | undefined;
   /** The Blog resource. */
   blog?: Blog | undefined;
   /** Information about a User for the Blog. */
   blog_user_info?: BlogPerUserInfo | undefined;
+  /** The kind of this entity. Always blogger#blogUserInfo. */
+  kind?: string | undefined;
 }
 export type GetByPathPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetByPathPostsRequest {
-  maxComments?: number | undefined;
   path: string;
   blogId: string;
+  maxComments?: number | undefined;
   view?: GetByPathPostsViewEnum | (string & {}) | undefined;
 }
 export type GetByUrlBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetByUrlBlogsRequest {
-  url: string;
   /** Unspecified is interpreted as READER. */
   view?: GetByUrlBlogsViewEnum | (string & {}) | undefined;
+  url: string;
 }
 export type GetCommentsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetCommentsRequest {
   commentId: string;
-  view?: GetCommentsViewEnum | (string & {}) | undefined;
-  blogId: string;
   postId: string;
+  blogId: string;
+  view?: GetCommentsViewEnum | (string & {}) | undefined;
 }
 export type GetPagesViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetPagesRequest {
-  pageId: string;
   view?: GetPagesViewEnum | (string & {}) | undefined;
   blogId: string;
+  pageId: string;
 }
-export type PageAuthorImage = CommentAuthorImage;
-export type PageAuthor = PostAuthor;
 export interface PageBlog {
   /** The identifier of the blog containing this page. */
   id?: string | undefined;
 }
+export type PageAuthorImage = CommentAuthorImage;
+export type PageAuthor = PostAuthor;
 export type PageStatusEnum = "LIVE" | "DRAFT" | "SOFT_TRASHED";
 export interface Page {
-  /** RFC 3339 date-time when this Page was published. */
-  published?: string | undefined;
-  /** The identifier for this resource. */
-  id?: string | undefined;
-  /** The body content of this Page, in HTML. */
-  content?: string | undefined;
-  /** The URL that this Page is displayed at. */
-  url?: string | undefined;
   /** RFC 3339 date-time when this Page was trashed. */
   trashed?: string | undefined;
-  /** The API REST URL to fetch this resource from. */
-  selfLink?: string | undefined;
-  /** The author of this Page. */
-  author?: PostAuthor | undefined;
+  /** RFC 3339 date-time when this Page was published. */
+  published?: string | undefined;
   /** The title of this entity. This is the name displayed in the Admin user interface. */
   title?: string | undefined;
-  /** RFC 3339 date-time when this Page was last updated. */
-  updated?: string | undefined;
   /** Data about the blog containing this Page. */
   blog?: PageBlog | undefined;
-  /** The status of the page for admin resources (either LIVE or DRAFT). */
-  status?: PageStatusEnum | (string & {}) | undefined;
+  /** The API REST URL to fetch this resource from. */
+  selfLink?: string | undefined;
   /** The kind of this entity. Always blogger#page. */
   kind?: string | undefined;
+  /** The identifier for this resource. */
+  id?: string | undefined;
+  /** The URL that this Page is displayed at. */
+  url?: string | undefined;
+  /** RFC 3339 date-time when this Page was last updated. */
+  updated?: string | undefined;
+  /** The author of this Page. */
+  author?: PostAuthor | undefined;
   /** Etag of the resource. */
   etag?: string | undefined;
+  /** The body content of this Page, in HTML. */
+  content?: string | undefined;
+  /** The status of the page for admin resources (either LIVE or DRAFT). */
+  status?: PageStatusEnum | (string & {}) | undefined;
 }
 export type GetPageViewsRangeEnum = "all" | "30DAYS" | "7DAYS";
 export type GetPageViewsRangeEnumList = Array<GetPageViewsRangeEnum | (string & {})>;
@@ -408,251 +408,251 @@ export interface PageviewsCountsItem {
 }
 export type PageviewsCountsItemList = Array<PageviewsCountsItem>;
 export interface Pageviews {
-  /** The container of posts in this blog. */
-  counts?: PageviewsCountsItemList | undefined;
-  /** Blog Id. */
-  blogId?: string | undefined;
   /** The kind of this entry. Always blogger#page_views. */
   kind?: string | undefined;
+  /** Blog Id. */
+  blogId?: string | undefined;
+  /** The container of posts in this blog. */
+  counts?: PageviewsCountsItemList | undefined;
 }
 export type GetPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface GetPostsRequest {
-  fetchBody?: boolean | undefined;
   maxComments?: number | undefined;
+  fetchBody?: boolean | undefined;
   view?: GetPostsViewEnum | (string & {}) | undefined;
-  fetchImages?: boolean | undefined;
   blogId: string;
   postId: string;
+  fetchImages?: boolean | undefined;
 }
 export interface GetPostUserInfosRequest {
   userId: string;
-  blogId: string;
   postId: string;
   maxComments?: number | undefined;
+  blogId: string;
 }
 export interface PostPerUserInfo {
-  /** True if the user has Author level access to the post. */
-  hasEditAccess?: boolean | undefined;
   /** ID of the User. */
   userId?: string | undefined;
-  /** ID of the Blog that the post resource belongs to. */
-  blogId?: string | undefined;
   /** ID of the Post resource. */
   postId?: string | undefined;
+  /** ID of the Blog that the post resource belongs to. */
+  blogId?: string | undefined;
   /** The kind of this entity. Always blogger#postPerUserInfo. */
   kind?: string | undefined;
+  /** True if the user has Author level access to the post. */
+  hasEditAccess?: boolean | undefined;
 }
 export interface PostUserInfo {
+  /** The kind of this entity. Always blogger#postUserInfo. */
+  kind?: string | undefined;
   /** The Post resource. */
   post?: Post | undefined;
   /** Information about a User for the Post. */
   post_user_info?: PostPerUserInfo | undefined;
-  /** The kind of this entity. Always blogger#postUserInfo. */
-  kind?: string | undefined;
 }
 export interface GetUsersRequest {
   userId: string;
-}
-export interface UserLocale {
-  /** The language this blog is authored in. */
-  language?: string | undefined;
-  /** The language variant this blog is authored in. */
-  variant?: string | undefined;
-  /** The country this blog's locale is set to. */
-  country?: string | undefined;
 }
 export interface UserBlogs {
   /** The URL of the Blogs for this user. */
   selfLink?: string | undefined;
 }
+export interface UserLocale {
+  /** The language this blog is authored in. */
+  language?: string | undefined;
+  /** The country this blog's locale is set to. */
+  country?: string | undefined;
+  /** The language variant this blog is authored in. */
+  variant?: string | undefined;
+}
 export interface User {
   /** The kind of this entity. Always blogger#user. */
   kind?: string | undefined;
-  /** The display name. */
-  displayName?: string | undefined;
-  /** This user's locale */
-  locale?: UserLocale | undefined;
-  /** Profile summary information. */
-  about?: string | undefined;
-  /** The timestamp of when this profile was created, in seconds since epoch. */
-  created?: string | undefined;
-  /** The user's profile page. */
-  url?: string | undefined;
-  /** The identifier for this User. */
-  id?: string | undefined;
   /** The container of blogs for this user. */
   blogs?: UserBlogs | undefined;
+  /** The user's profile page. */
+  url?: string | undefined;
+  /** The timestamp of when this profile was created, in seconds since epoch. */
+  created?: string | undefined;
+  /** This user's locale */
+  locale?: UserLocale | undefined;
+  /** The identifier for this User. */
+  id?: string | undefined;
+  /** Profile summary information. */
+  about?: string | undefined;
   /** The API REST URL to fetch this resource from. */
   selfLink?: string | undefined;
+  /** The display name. */
+  displayName?: string | undefined;
 }
 export interface InsertPagesRequest extends Page {
   blogId: string;
   isDraft?: boolean | undefined;
 }
 export interface InsertPostsRequest extends Post {
-  fetchImages?: boolean | undefined;
-  blogId: string;
   isDraft?: boolean | undefined;
   fetchBody?: boolean | undefined;
+  blogId: string;
+  fetchImages?: boolean | undefined;
 }
 export type ListByBlogCommentsStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
 export type ListByBlogCommentsStatusEnumList = Array<ListByBlogCommentsStatusEnum | (string & {})>;
 export interface ListByBlogCommentsRequest {
-  startDate?: string | undefined;
-  maxResults?: number | undefined;
-  blogId: string;
   fetchBodies?: boolean | undefined;
-  pageToken?: string | undefined;
+  maxResults?: number | undefined;
   endDate?: string | undefined;
   status?: ListByBlogCommentsStatusEnumList | undefined;
+  startDate?: string | undefined;
+  pageToken?: string | undefined;
+  blogId: string;
 }
 export interface CommentList {
-  /** Pagination token to fetch the next page, if one exists. */
-  nextPageToken?: string | undefined;
   /** Pagination token to fetch the previous page, if one exists. */
   prevPageToken?: string | undefined;
+  /** Pagination token to fetch the next page, if one exists. */
+  nextPageToken?: string | undefined;
   /** The List of Comments for a Post. */
   items: CommentList_;
-  /** The kind of this entry. Always blogger#commentList. */
-  kind?: string | undefined;
   /** Etag of the response. */
   etag?: string | undefined;
+  /** The kind of this entry. Always blogger#commentList. */
+  kind?: string | undefined;
 }
 export type ListByUserBlogsStatusEnum = "LIVE" | "DELETED";
 export type ListByUserBlogsStatusEnumList = Array<ListByUserBlogsStatusEnum | (string & {})>;
+export type ListByUserBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListByUserBlogsRoleEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListByUserBlogsRoleEnumList = Array<ListByUserBlogsRoleEnum | (string & {})>;
-export type ListByUserBlogsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface ListByUserBlogsRequest {
-  userId: string;
+  fetchUserInfo?: boolean | undefined;
   /** Default value of status is LIVE. */
   status?: ListByUserBlogsStatusEnumList | undefined;
-  role?: ListByUserBlogsRoleEnumList | undefined;
-  fetchUserInfo?: boolean | undefined;
+  userId: string;
   /** Unspecified is interpreted as the user's role on the blog. */
   view?: ListByUserBlogsViewEnum | (string & {}) | undefined;
+  role?: ListByUserBlogsRoleEnumList | undefined;
 }
-export type BlogList_ = Array<Blog>;
 export type BlogUserInfoList = Array<BlogUserInfo>;
+export type BlogList_ = Array<Blog>;
 export interface BlogList {
+  /** Admin level list of blog per-user information. */
+  blogUserInfos?: BlogUserInfoList | undefined;
   /** The list of Blogs this user has Authorship or Admin rights over. */
   items?: BlogList_ | undefined;
   /** The kind of this entity. Always blogger#blogList. */
   kind?: string | undefined;
-  /** Admin level list of blog per-user information. */
-  blogUserInfos?: BlogUserInfoList | undefined;
 }
 export type ListCommentsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListCommentsStatusEnum = "LIVE" | "EMPTIED" | "PENDING" | "SPAM";
 export interface ListCommentsRequest {
-  endDate?: string | undefined;
+  blogId: string;
+  fetchBodies?: boolean | undefined;
   view?: ListCommentsViewEnum | (string & {}) | undefined;
   startDate?: string | undefined;
-  blogId: string;
-  postId: string;
-  status?: ListCommentsStatusEnum | (string & {}) | undefined;
-  fetchBodies?: boolean | undefined;
   pageToken?: string | undefined;
+  postId: string;
+  endDate?: string | undefined;
   maxResults?: number | undefined;
+  status?: ListCommentsStatusEnum | (string & {}) | undefined;
 }
+export type ListPagesViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListPagesStatusEnum = "LIVE" | "DRAFT" | "SOFT_TRASHED";
 export type ListPagesStatusEnumList = Array<ListPagesStatusEnum | (string & {})>;
-export type ListPagesViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface ListPagesRequest {
-  status?: ListPagesStatusEnumList | undefined;
   maxResults?: number | undefined;
   blogId: string;
   pageToken?: string | undefined;
-  fetchBodies?: boolean | undefined;
   view?: ListPagesViewEnum | (string & {}) | undefined;
+  fetchBodies?: boolean | undefined;
+  status?: ListPagesStatusEnumList | undefined;
 }
 export type PageList_ = Array<Page>;
 export interface PageList {
   /** Pagination token to fetch the next page, if one exists. */
   nextPageToken?: string | undefined;
+  /** Etag of the response. */
+  etag?: string | undefined;
   /** The kind of this entity. Always blogger#pageList. */
   kind?: string | undefined;
   /** The list of Pages for a Blog. */
   items: PageList_;
-  /** Etag of the response. */
-  etag?: string | undefined;
 }
+export type ListPostsOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDATED";
+export type ListPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListPostsStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT_TRASHED";
 export type ListPostsStatusEnumList = Array<ListPostsStatusEnum | (string & {})>;
-export type ListPostsViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
-export type ListPostsOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDATED";
 export type ListPostsSortOptionEnum = "SORT_OPTION_UNSPECIFIED" | "DESCENDING" | "ASCENDING";
 export interface ListPostsRequest {
-  startDate?: string | undefined;
-  labels?: string | undefined;
-  endDate?: string | undefined;
-  maxResults?: number | undefined;
   blogId: string;
-  status?: ListPostsStatusEnumList | undefined;
-  fetchImages?: boolean | undefined;
-  view?: ListPostsViewEnum | (string & {}) | undefined;
-  fetchBodies?: boolean | undefined;
+  labels?: string | undefined;
   orderBy?: ListPostsOrderByEnum | (string & {}) | undefined;
+  endDate?: string | undefined;
+  view?: ListPostsViewEnum | (string & {}) | undefined;
+  fetchImages?: boolean | undefined;
+  maxResults?: number | undefined;
   pageToken?: string | undefined;
+  startDate?: string | undefined;
+  fetchBodies?: boolean | undefined;
+  status?: ListPostsStatusEnumList | undefined;
   /** Sort direction applied to post list. */
   sortOption?: ListPostsSortOptionEnum | (string & {}) | undefined;
 }
 export interface PostList {
   /** The kind of this entity. Always blogger#postList. */
   kind?: string | undefined;
-  /** Etag of the response. */
-  etag?: string | undefined;
+  /** Pagination token to fetch the previous page, if one exists. */
+  prevPageToken?: string | undefined;
   /** Pagination token to fetch the next page, if one exists. */
   nextPageToken?: string | undefined;
   /** The list of Posts for this Blog. */
   items: PostList_;
-  /** Pagination token to fetch the previous page, if one exists. */
-  prevPageToken?: string | undefined;
+  /** Etag of the response. */
+  etag?: string | undefined;
 }
 export type ListPostUserInfosStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT_TRASHED";
 export type ListPostUserInfosStatusEnumList = Array<ListPostUserInfosStatusEnum | (string & {})>;
-export type ListPostUserInfosViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListPostUserInfosOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDATED";
+export type ListPostUserInfosViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export interface ListPostUserInfosRequest {
-  blogId: string;
-  endDate?: string | undefined;
-  status?: ListPostUserInfosStatusEnumList | undefined;
-  view?: ListPostUserInfosViewEnum | (string & {}) | undefined;
+  startDate?: string | undefined;
   pageToken?: string | undefined;
   maxResults?: number | undefined;
+  status?: ListPostUserInfosStatusEnumList | undefined;
   fetchBodies?: boolean | undefined;
-  orderBy?: ListPostUserInfosOrderByEnum | (string & {}) | undefined;
-  startDate?: string | undefined;
-  labels?: string | undefined;
   userId: string;
+  blogId: string;
+  labels?: string | undefined;
+  orderBy?: ListPostUserInfosOrderByEnum | (string & {}) | undefined;
+  endDate?: string | undefined;
+  view?: ListPostUserInfosViewEnum | (string & {}) | undefined;
 }
 export type PostUserInfoList = Array<PostUserInfo>;
 export interface PostUserInfosList {
-  /** The kind of this entity. Always blogger#postList. */
-  kind?: string | undefined;
   /** The list of Posts with User information for the post, for this Blog. */
   items: PostUserInfoList;
+  /** The kind of this entity. Always blogger#postList. */
+  kind?: string | undefined;
   /** Pagination token to fetch the next page, if one exists. */
   nextPageToken?: string | undefined;
 }
 export interface MarkAsSpamCommentsRequest {
-  blogId: string;
   postId: string;
   commentId: string;
+  blogId: string;
 }
 export interface PatchPagesRequest extends Page {
+  blogId: string;
   pageId: string;
   revert?: boolean | undefined;
   publish?: boolean | undefined;
-  blogId: string;
 }
 export interface PatchPostsRequest extends Post {
-  publish?: boolean | undefined;
   blogId: string;
   postId: string;
-  fetchImages?: boolean | undefined;
-  revert?: boolean | undefined;
   maxComments?: number | undefined;
+  revert?: boolean | undefined;
+  fetchImages?: boolean | undefined;
+  publish?: boolean | undefined;
   fetchBody?: boolean | undefined;
 }
 export interface PublishPagesRequest {
@@ -661,12 +661,12 @@ export interface PublishPagesRequest {
 }
 export interface PublishPostsRequest {
   publishDate?: string | undefined;
-  blogId: string;
   postId: string;
+  blogId: string;
 }
 export interface RemoveContentCommentsRequest {
-  commentId: string;
   blogId: string;
+  commentId: string;
   postId: string;
 }
 export interface RevertPagesRequest {
@@ -679,10 +679,10 @@ export interface RevertPostsRequest {
 }
 export type SearchPostsOrderByEnum = "ORDER_BY_UNSPECIFIED" | "PUBLISHED" | "UPDATED";
 export interface SearchPostsRequest {
-  q: string;
-  fetchBodies?: boolean | undefined;
   blogId: string;
   orderBy?: SearchPostsOrderByEnum | (string & {}) | undefined;
+  fetchBodies?: boolean | undefined;
+  q: string;
 }
 export interface UpdatePagesRequest extends Page {
   blogId: string;
@@ -691,13 +691,13 @@ export interface UpdatePagesRequest extends Page {
   revert?: boolean | undefined;
 }
 export interface UpdatePostsRequest extends Post {
-  fetchImages?: boolean | undefined;
-  fetchBody?: boolean | undefined;
   publish?: boolean | undefined;
   revert?: boolean | undefined;
   maxComments?: number | undefined;
-  blogId: string;
+  fetchBody?: boolean | undefined;
   postId: string;
+  fetchImages?: boolean | undefined;
+  blogId: string;
 }
 export type ApproveCommentsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Marks a comment as not spam by blog id, post id and comment id. */
@@ -1293,9 +1293,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxComments: S.optional(S.Number.pipe(T.Query())),
           path: S.String.pipe(T.Query()),
           blogId: S.String.pipe(T.Label()),
+          maxComments: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1312,8 +1312,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.String.pipe(T.Query()),
           view: S.optional(S.String.pipe(T.Query())),
+          url: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1330,9 +1330,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           commentId: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1348,9 +1348,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
+          pageId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1366,19 +1366,19 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          published: S.optional(S.String),
-          id: S.optional(S.String),
-          content: S.optional(S.String),
-          url: S.optional(S.String),
           trashed: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          author: S.optional(__S(320, __c40, 0)),
+          published: S.optional(S.String),
           title: S.optional(S.String),
-          updated: S.optional(S.String),
-          blog: S.optional(__S(265, __c33, 1)),
-          status: S.optional(S.String),
+          blog: S.optional(__S(264, __c33, 0)),
+          selfLink: S.optional(S.String),
           kind: S.optional(S.String),
+          id: S.optional(S.String),
+          url: S.optional(S.String),
+          updated: S.optional(S.String),
+          author: S.optional(__S(320, __c40, 0)),
           etag: S.optional(S.String),
+          content: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "Page" });
   }
@@ -1410,9 +1410,9 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(42, __c5, 2)),
-          blogId: S.optional(S.String),
           kind: S.optional(S.String),
+          blogId: S.optional(S.String),
+          counts: S.optional(__S(42, __c5, 2)),
         }),
       ).annotate({ identifier: "Pageviews" });
   }
@@ -1428,12 +1428,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fetchBody: S.optional(S.Boolean.pipe(T.Query())),
           maxComments: S.optional(S.Number.pipe(T.Query())),
+          fetchBody: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          fetchImages: S.optional(S.Boolean.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
+          fetchImages: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1450,9 +1450,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           maxComments: S.optional(S.Number.pipe(T.Query())),
+          blogId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1468,19 +1468,19 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hasEditAccess: S.optional(S.Boolean),
           userId: S.optional(S.String),
-          blogId: S.optional(S.String),
           postId: S.optional(S.String),
+          blogId: S.optional(S.String),
           kind: S.optional(S.String),
+          hasEditAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PostPerUserInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           post: S.optional(__S(340, __c42, 4)),
           post_user_info: S.optional(__S(72, __c9, 0)),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostUserInfo" });
   }
@@ -1502,29 +1502,29 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
-          variant: S.optional(S.String),
-          country: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserLocale" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserBlogs" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          language: S.optional(S.String),
+          country: S.optional(S.String),
+          variant: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserLocale" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          displayName: S.optional(S.String),
-          locale: S.optional(__S(81, __c10, 1)),
-          about: S.optional(S.String),
-          created: S.optional(S.String),
+          blogs: S.optional(__S(81, __c10, 1)),
           url: S.optional(S.String),
+          created: S.optional(S.String),
+          locale: S.optional(__S(82, __c10, 2)),
           id: S.optional(S.String),
-          blogs: S.optional(__S(82, __c10, 2)),
+          about: S.optional(S.String),
           selfLink: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -1556,10 +1556,10 @@ function __c12(j: number): any {
         S.Extend(
           __S(340, __c42, 4),
           S.Struct({
-            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
-            blogId: S.String.pipe(T.Label()),
             isDraft: S.optional(S.Boolean.pipe(T.Query())),
             fetchBody: S.optional(S.Boolean.pipe(T.Query())),
+            blogId: S.String.pipe(T.Label()),
+            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1576,13 +1576,13 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          blogId: S.String.pipe(T.Label()),
           fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           endDate: S.optional(S.String.pipe(T.Query())),
           status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          startDate: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          blogId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1598,11 +1598,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           prevPageToken: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           items: __S(328, __c41, 0),
-          kind: S.optional(S.String),
           etag: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentList" });
   }
@@ -1612,11 +1612,11 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
-          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
-          role: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           fetchUserInfo: S.optional(S.Boolean.pipe(T.Query())),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          role: S.optional(__S(48, __c6, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1626,15 +1626,15 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListByUserBlogsRequest" });
     case 1:
-      return S.Array(__S(347, __c43, 3));
-    case 2:
       return S.Array(__S(369, __c46, 1));
+    case 2:
+      return S.Array(__S(347, __c43, 3));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(121, __c15, 1)),
+          blogUserInfos: S.optional(__S(121, __c15, 1)),
+          items: S.optional(__S(122, __c15, 2)),
           kind: S.optional(S.String),
-          blogUserInfos: S.optional(__S(122, __c15, 2)),
         }),
       ).annotate({ identifier: "BlogList" });
   }
@@ -1644,15 +1644,15 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(S.String.pipe(T.Query())),
+          blogId: S.String.pipe(T.Label()),
+          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           startDate: S.optional(S.String.pipe(T.Query())),
-          blogId: S.String.pipe(T.Label()),
-          postId: S.String.pipe(T.Label()),
-          status: S.optional(S.String.pipe(T.Query())),
-          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          postId: S.String.pipe(T.Label()),
+          endDate: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1668,12 +1668,12 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1688,9 +1688,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
           kind: S.optional(S.String),
           items: __S(137, __c17, 1),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "PageList" });
   }
@@ -1700,17 +1700,17 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String.pipe(T.Query())),
-          labels: S.optional(S.String.pipe(T.Query())),
-          endDate: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
-          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
-          fetchImages: S.optional(S.Boolean.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
+          labels: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          endDate: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          fetchImages: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          startDate: S.optional(S.String.pipe(T.Query())),
+          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           sortOption: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1728,10 +1728,10 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          etag: S.optional(S.String),
+          prevPageToken: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           items: __S(352, __c44, 0),
-          prevPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostList" });
   }
@@ -1741,17 +1741,17 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blogId: S.String.pipe(T.Label()),
-          endDate: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
+          startDate: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          startDate: S.optional(S.String.pipe(T.Query())),
-          labels: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
+          labels: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          endDate: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1765,8 +1765,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           items: __S(161, __c20, 1),
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostUserInfosList" });
@@ -1777,9 +1777,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1797,10 +1797,10 @@ function __c22(j: number): any {
         S.Extend(
           __S(32, __c4, 0),
           S.Struct({
+            blogId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
             revert: S.optional(S.Boolean.pipe(T.Query())),
             publish: S.optional(S.Boolean.pipe(T.Query())),
-            blogId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1819,12 +1819,12 @@ function __c23(j: number): any {
         S.Extend(
           __S(340, __c42, 4),
           S.Struct({
-            publish: S.optional(S.Boolean.pipe(T.Query())),
             blogId: S.String.pipe(T.Label()),
             postId: S.String.pipe(T.Label()),
-            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
-            revert: S.optional(S.Boolean.pipe(T.Query())),
             maxComments: S.optional(S.Number.pipe(T.Query())),
+            revert: S.optional(S.Boolean.pipe(T.Query())),
+            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
+            publish: S.optional(S.Boolean.pipe(T.Query())),
             fetchBody: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -1860,8 +1860,8 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publishDate: S.optional(S.String.pipe(T.Query())),
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1877,8 +1877,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          commentId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
+          commentId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1929,10 +1929,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          q: S.String.pipe(T.Query()),
-          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          fetchBodies: S.optional(S.Boolean.pipe(T.Query())),
+          q: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1972,13 +1972,13 @@ function __c31(j: number): any {
         S.Extend(
           __S(340, __c42, 4),
           S.Struct({
-            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
-            fetchBody: S.optional(S.Boolean.pipe(T.Query())),
             publish: S.optional(S.Boolean.pipe(T.Query())),
             revert: S.optional(S.Boolean.pipe(T.Query())),
             maxComments: S.optional(S.Number.pipe(T.Query())),
-            blogId: S.String.pipe(T.Label()),
+            fetchBody: S.optional(S.Boolean.pipe(T.Query())),
             postId: S.String.pipe(T.Label()),
+            fetchImages: S.optional(S.Boolean.pipe(T.Query())),
+            blogId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1995,8 +1995,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2013,15 +2013,15 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommentAuthorImage" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentPost" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommentAuthorImage" });
   }
 }
 function __c34(j: number): any {
@@ -2030,25 +2030,25 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          image: S.optional(__S(264, __c33, 0)),
-          id: S.optional(S.String),
           url: S.optional(S.String),
+          image: S.optional(__S(265, __c33, 1)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentAuthor" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
-          author: S.optional(__S(272, __c34, 0)),
-          post: S.optional(__S(265, __c33, 1)),
-          selfLink: S.optional(S.String),
-          published: S.optional(S.String),
-          blog: S.optional(__S(265, __c33, 1)),
-          status: S.optional(S.String),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
+          post: S.optional(__S(264, __c33, 0)),
+          content: S.optional(S.String),
+          inReplyTo: S.optional(__S(264, __c33, 0)),
           updated: S.optional(S.String),
-          inReplyTo: S.optional(__S(265, __c33, 1)),
+          published: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          author: S.optional(__S(272, __c34, 0)),
+          id: S.optional(S.String),
+          status: S.optional(S.String),
+          blog: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "Comment" });
   }
@@ -2058,9 +2058,9 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blogId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
+          blogId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2082,9 +2082,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
           useTrash: S.optional(S.Boolean.pipe(T.Query())),
+          pageId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2100,8 +2100,8 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useTrash: S.optional(S.Boolean.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
+          useTrash: S.optional(S.Boolean.pipe(T.Query())),
           postId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2118,9 +2118,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           blogId: S.String.pipe(T.Label()),
           maxPosts: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2136,10 +2136,10 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(264, __c33, 0)),
-          id: S.optional(S.String),
-          displayName: S.optional(S.String),
           url: S.optional(S.String),
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
+          image: S.optional(__S(265, __c33, 1)),
         }),
       ).annotate({ identifier: "PostAuthor" });
   }
@@ -2153,49 +2153,49 @@ function __c41(j: number): any {
 function __c42(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(264, __c33, 0));
+      return S.Array(__S(265, __c33, 1));
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          totalItems: S.optional(S.String),
-          items: S.optional(__S(328, __c41, 0)),
-          selfLink: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostReplies" });
-    case 2:
       return S.Array(S.String);
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           lng: S.optional(S.Number),
-          lat: S.optional(S.Number),
           name: S.optional(S.String),
           span: S.optional(S.String),
+          lat: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PostLocation" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          selfLink: S.optional(S.String),
+          totalItems: S.optional(S.String),
+          items: S.optional(__S(328, __c41, 0)),
+        }),
+      ).annotate({ identifier: "PostReplies" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          images: S.optional(__S(336, __c42, 0)),
-          id: S.optional(S.String),
-          replies: S.optional(__S(337, __c42, 1)),
-          customMetaData: S.optional(S.String),
-          title: S.optional(S.String),
-          status: S.optional(S.String),
           titleLink: S.optional(S.String),
-          labels: S.optional(__S(338, __c42, 2)),
-          etag: S.optional(S.String),
-          url: S.optional(S.String),
-          content: S.optional(S.String),
+          images: S.optional(__S(336, __c42, 0)),
           published: S.optional(S.String),
-          author: S.optional(__S(320, __c40, 0)),
-          trashed: S.optional(S.String),
-          blog: S.optional(__S(265, __c33, 1)),
-          kind: S.optional(S.String),
-          location: S.optional(__S(339, __c42, 3)),
           selfLink: S.optional(S.String),
-          readerComments: S.optional(S.String),
+          labels: S.optional(__S(337, __c42, 1)),
+          kind: S.optional(S.String),
+          content: S.optional(S.String),
+          url: S.optional(S.String),
           updated: S.optional(S.String),
+          readerComments: S.optional(S.String),
+          author: S.optional(__S(320, __c40, 0)),
+          status: S.optional(S.String),
+          location: S.optional(__S(338, __c42, 2)),
+          blog: S.optional(__S(264, __c33, 0)),
+          replies: S.optional(__S(339, __c42, 3)),
+          title: S.optional(S.String),
+          etag: S.optional(S.String),
+          customMetaData: S.optional(S.String),
+          id: S.optional(S.String),
+          trashed: S.optional(S.String),
         }),
       ).annotate({ identifier: "Post" });
   }
@@ -2205,42 +2205,42 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(S.String),
-          country: S.optional(S.String),
-          language: S.optional(S.String),
+          items: S.optional(__S(352, __c44, 0)),
+          selfLink: S.optional(S.String),
+          totalItems: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "BlogLocale" });
+      ).annotate({ identifier: "BlogPosts" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalItems: S.optional(S.Number),
-          selfLink: S.optional(S.String),
-          items: S.optional(__S(352, __c44, 0)),
+          language: S.optional(S.String),
+          variant: S.optional(S.String),
+          country: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BlogPosts" });
+      ).annotate({ identifier: "BlogLocale" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalItems: S.optional(S.Number),
           selfLink: S.optional(S.String),
+          totalItems: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BlogPages" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          published: S.optional(S.String),
-          updated: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          locale: S.optional(__S(344, __c43, 0)),
           customMetaData: S.optional(S.String),
+          posts: S.optional(__S(344, __c43, 0)),
+          url: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          updated: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          locale: S.optional(__S(345, __c43, 1)),
+          description: S.optional(S.String),
+          published: S.optional(S.String),
+          pages: S.optional(__S(346, __c43, 2)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          posts: S.optional(__S(345, __c43, 1)),
-          pages: S.optional(__S(346, __c43, 2)),
-          url: S.optional(S.String),
-          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "Blog" });
   }
@@ -2256,9 +2256,9 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxPosts: S.optional(S.Number.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           blogId: S.String.pipe(T.Label()),
+          maxPosts: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2274,20 +2274,20 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
-          kind: S.optional(S.String),
-          blogId: S.optional(S.String),
           userId: S.optional(S.String),
+          role: S.optional(S.String),
           photosAlbumKey: S.optional(S.String),
           hasAdminAccess: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          blogId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BlogPerUserInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           blog: S.optional(__S(347, __c43, 3)),
           blog_user_info: S.optional(__S(368, __c46, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BlogUserInfo" });
   }

@@ -93,10 +93,10 @@ export interface GoogleExampleLibraryagentV1Book {
   read?: boolean | undefined;
   /** The name of the book author. */
   author?: string | undefined;
-  /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
-  name?: string | undefined;
   /** The title of the book. */
   title?: string | undefined;
+  /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
+  name?: string | undefined;
 }
 export interface GetShelvesRequest {
   /** Required. The name of the shelf to retrieve. */
@@ -104,10 +104,10 @@ export interface GetShelvesRequest {
 }
 /** A Shelf contains a collection of books with a theme. */
 export interface GoogleExampleLibraryagentV1Shelf {
-  /** The theme of the shelf */
-  theme?: string | undefined;
   /** Output only. The resource name of the shelf. Shelf names have the form `shelves/{shelf_id}`. The name is ignored when creating a shelf. */
   name?: string | undefined;
+  /** The theme of the shelf */
+  theme?: string | undefined;
 }
 export interface GetShelvesBooksRequest {
   /** Required. The name of the book to retrieve. */
@@ -130,10 +130,10 @@ export interface GoogleExampleLibraryagentV1ListShelvesResponse {
 export interface ListShelvesBooksRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBooksResponse.next_page_token. returned from the previous call to `ListBooks` method. */
   pageToken?: string | undefined;
-  /** Required. The name of the shelf whose books we'd like to list. */
-  parent: string;
   /** Requested page size. Server may return fewer books than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. The name of the shelf whose books we'd like to list. */
+  parent: string;
 }
 export type GoogleExampleLibraryagentV1BookList = Array<GoogleExampleLibraryagentV1Book>;
 /** Response message for LibraryAgent.ListBooks. */
@@ -283,8 +283,8 @@ function __c1(j: number): any {
         S.Struct({
           read: S.optional(S.Boolean),
           author: S.optional(S.String),
-          name: S.optional(S.String),
           title: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Book" });
   }
@@ -310,8 +310,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          theme: S.optional(S.String),
           name: S.optional(S.String),
+          theme: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Shelf" });
   }
@@ -364,8 +364,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",

@@ -136,10 +136,10 @@ export interface ListProjectsBucketsRequest {
 export type BucketList = Array<Bucket>;
 /** The response returned by `ListBuckets`. */
 export interface ListBucketsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of linked buckets. */
   buckets?: BucketList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 /** The request used to unlink a Google Cloud Storage bucket from a Firebase project. */
 export type RemoveFirebaseRequest = AddFirebaseRequest;
@@ -449,8 +449,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           buckets: S.optional(__S(37, __c9, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBucketsResponse" });
   }

@@ -92,37 +92,37 @@ export type ConfigureContactSettingsRequestContactNoticesItemEnumList = Array<
 export type StringList = Array<string>;
 /** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
 export interface PostalAddress {
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
+  /** Optional. The name of the organization at the address. */
+  organization?: string | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
   /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
   postalCode?: string | undefined;
   /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
   revision?: number | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
-  locality?: string | undefined;
-  /** Optional. The name of the organization at the address. */
-  organization?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
-  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
   /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
   addressLines?: StringList | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
   /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
   sortingCode?: string | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
+  locality?: string | undefined;
+  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
 }
 /** Details required for a contact associated with a `Registration`. */
 export interface Contact {
-  /** Required. Phone number of the contact in international format. For example, `"+1-800-555-0123"`. */
-  phoneNumber?: string | undefined;
-  /** Fax number of the contact in international format. For example, `"+1-800-555-0123"`. */
-  faxNumber?: string | undefined;
   /** Required. Postal address of the contact. */
   postalAddress?: PostalAddress | undefined;
+  /** Fax number of the contact in international format. For example, `"+1-800-555-0123"`. */
+  faxNumber?: string | undefined;
+  /** Required. Phone number of the contact in international format. For example, `"+1-800-555-0123"`. */
+  phoneNumber?: string | undefined;
   /** Required. Email address of the contact. */
   email?: string | undefined;
 }
@@ -137,10 +137,10 @@ export interface ContactSettings {
   technicalContact?: Contact | undefined;
   /** Required. The registrant contact for the `Registration`. *Caution: Anyone with access to this email address, phone number, and/or postal address can take control of the domain.* *Warning: For new `Registration`s, the registrant receives an email confirmation that they must complete within 15 days to avoid domain suspension.* */
   registrantContact?: Contact | undefined;
-  /** Required. Privacy setting for the contacts associated with the `Registration`. */
-  privacy?: ContactSettingsPrivacyEnum | (string & {}) | undefined;
   /** Required. The administrative contact for the `Registration`. */
   adminContact?: Contact | undefined;
+  /** Required. Privacy setting for the contacts associated with the `Registration`. */
+  privacy?: ContactSettingsPrivacyEnum | (string & {}) | undefined;
 }
 /** Request for the `ConfigureContactSettings` method. */
 export interface ConfigureContactSettingsRequest {
@@ -161,25 +161,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export type GoogleDomainsDnsDsStateEnum =
   | "DS_STATE_UNSPECIFIED"
@@ -212,14 +212,14 @@ export type DsRecordDigestTypeEnum =
   | "SHA384";
 /** Defines a Delegation Signer (DS) record, which is needed to enable DNSSEC for a domain. It contains a digest (hash) of a DNSKEY record that must be present in the domain's DNS zone. */
 export interface DsRecord {
+  /** The digest generated from the referenced DNSKEY. */
+  digest?: string | undefined;
+  /** The key tag of the record. Must be set in range 0 -- 65535. */
+  keyTag?: number | undefined;
   /** The algorithm used to generate the referenced DNSKEY. */
   algorithm?: DsRecordAlgorithmEnum | (string & {}) | undefined;
   /** The hash function used to generate the digest of the referenced DNSKEY. */
   digestType?: DsRecordDigestTypeEnum | (string & {}) | undefined;
-  /** The key tag of the record. Must be set in range 0 -- 65535. */
-  keyTag?: number | undefined;
-  /** The digest generated from the referenced DNSKEY. */
-  digest?: string | undefined;
 }
 export type DsRecordList = Array<DsRecord>;
 /** Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Configuration for using the free DNS zone provided by Google Domains as a `Registration`'s `dns_provider`. You cannot configure the DNS zone itself using the API. To configure the DNS zone, go to [Google Domains](https://domains.google/). */
@@ -233,19 +233,19 @@ export interface GoogleDomainsDns {
 }
 /** Configuration for an arbitrary DNS provider. */
 export interface CustomDns {
-  /** The list of DS records for this domain, which are used to enable DNSSEC. The domain's DNS provider can provide the values to set here. If this field is empty, DNSSEC is disabled. */
-  dsRecords?: DsRecordList | undefined;
   /** Required. A list of name servers that store the DNS zone for this domain. Each name server is a domain name, with Unicode domain names expressed in Punycode format. */
   nameServers?: StringList | undefined;
+  /** The list of DS records for this domain, which are used to enable DNSSEC. The domain's DNS provider can provide the values to set here. If this field is empty, DNSSEC is disabled. */
+  dsRecords?: DsRecordList | undefined;
 }
 /** Defines a host on your domain that is a DNS name server for your domain and/or other domains. Glue records are a way of making the IP address of a name server known, even when it serves DNS queries for its parent domain. For example, when `ns.example.com` is a name server for `example.com`, the host `ns.example.com` must have a glue record to break the circular DNS reference. */
 export interface GlueRecord {
   /** List of IPv4 addresses corresponding to this host in the standard decimal format (e.g. `198.51.100.1`). At least one of `ipv4_address` and `ipv6_address` must be set. */
   ipv4Addresses?: StringList | undefined;
-  /** List of IPv6 addresses corresponding to this host in the standard hexadecimal format (e.g. `2001:db8::`). At least one of `ipv4_address` and `ipv6_address` must be set. */
-  ipv6Addresses?: StringList | undefined;
   /** Required. Domain name of the host in Punycode format. */
   hostName?: string | undefined;
+  /** List of IPv6 addresses corresponding to this host in the standard hexadecimal format (e.g. `2001:db8::`). At least one of `ipv4_address` and `ipv6_address` must be set. */
+  ipv6Addresses?: StringList | undefined;
 }
 export type GlueRecordList = Array<GlueRecord>;
 /** Defines the DNS configuration of a `Registration`, including name servers, DNSSEC, and glue records. */
@@ -261,10 +261,10 @@ export interface DnsSettings {
 }
 /** Request for the `ConfigureDnsSettings` method. */
 export interface ConfigureDnsSettingsRequest {
-  /** Fields of the `DnsSettings` to update. */
-  dnsSettings?: DnsSettings | undefined;
   /** Required. The field mask describing which fields to update as a comma-separated list. For example, if only the name servers are being updated for an existing Custom DNS configuration, the `update_mask` is `"custom_dns.name_servers"`. When changing the DNS provider from one type to another, pass the new provider's field name as part of the field mask. For example, when changing from a Google Domains DNS configuration to a Custom DNS configuration, the `update_mask` is `"custom_dns"`. // */
   updateMask?: string | undefined;
+  /** Fields of the `DnsSettings` to update. */
+  dnsSettings?: DnsSettings | undefined;
   /** Validate the request without actually updating the DNS settings. */
   validateOnly?: boolean | undefined;
 }
@@ -272,10 +272,6 @@ export interface ConfigureDnsSettingsProjectsLocationsRegistrationsRequest exten
   /** Required. The name of the `Registration` whose DNS settings are being updated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
-export type ManagementSettingsTransferLockStateEnum =
-  | "TRANSFER_LOCK_STATE_UNSPECIFIED"
-  | "UNLOCKED"
-  | "LOCKED";
 export type ManagementSettingsPreferredRenewalMethodEnum =
   | "RENEWAL_METHOD_UNSPECIFIED"
   | "AUTOMATIC_RENEWAL"
@@ -290,10 +286,12 @@ export type ManagementSettingsRenewalMethodEnum =
   | "AUTOMATIC_RENEWAL"
   | "MANUAL_RENEWAL"
   | "RENEWAL_DISABLED";
+export type ManagementSettingsTransferLockStateEnum =
+  | "TRANSFER_LOCK_STATE_UNSPECIFIED"
+  | "UNLOCKED"
+  | "LOCKED";
 /** Defines renewal, billing, and transfer settings for a `Registration`. */
 export interface ManagementSettings {
-  /** This is the desired transfer lock state for this `Registration`. A transfer lock controls whether the domain can be transferred to another registrar. The transfer lock state of the domain is returned in the `effective_transfer_lock_state` property. The transfer lock state values might be different for the following reasons: * `transfer_lock_state` was updated only a short time ago. * Domains with the `TRANSFER_LOCK_UNSUPPORTED_BY_REGISTRY` state are in the list of `domain_properties`. These domains are always in the `UNLOCKED` state. */
-  transferLockState?: ManagementSettingsTransferLockStateEnum | (string & {}) | undefined;
   /** Optional. The desired renewal method for this `Registration`. The actual `renewal_method` is automatically updated to reflect this choice. If unset or equal to `RENEWAL_METHOD_UNSPECIFIED`, the actual `renewalMethod` is treated as if it were set to `AUTOMATIC_RENEWAL`. You cannot use `RENEWAL_DISABLED` during resource creation, and you can update the renewal status only when the `Registration` resource has state `ACTIVE` or `SUSPENDED`. When `preferred_renewal_method` is set to `AUTOMATIC_RENEWAL`, the actual `renewal_method` can be set to `RENEWAL_DISABLED` in case of problems with the billing account or reported domain abuse. In such cases, check the `issues` field on the `Registration`. After the problem is resolved, the `renewal_method` is automatically updated to `preferred_renewal_method` in a few hours. */
   preferredRenewalMethod?: ManagementSettingsPreferredRenewalMethodEnum | (string & {}) | undefined;
   /** Output only. The actual transfer lock state for this `Registration`. */
@@ -303,15 +301,17 @@ export interface ManagementSettings {
     | undefined;
   /** Output only. The actual renewal method for this `Registration`. When `preferred_renewal_method` is set to `AUTOMATIC_RENEWAL`, the actual `renewal_method` can be equal to `RENEWAL_DISABLED`--for example, when there are problems with the billing account or reported domain abuse. In such cases, check the `issues` field on the `Registration`. After the problem is resolved, the `renewal_method` is automatically updated to `preferred_renewal_method` in a few hours. */
   renewalMethod?: ManagementSettingsRenewalMethodEnum | (string & {}) | undefined;
+  /** This is the desired transfer lock state for this `Registration`. A transfer lock controls whether the domain can be transferred to another registrar. The transfer lock state of the domain is returned in the `effective_transfer_lock_state` property. The transfer lock state values might be different for the following reasons: * `transfer_lock_state` was updated only a short time ago. * Domains with the `TRANSFER_LOCK_UNSUPPORTED_BY_REGISTRY` state are in the list of `domain_properties`. These domains are always in the `UNLOCKED` state. */
+  transferLockState?: ManagementSettingsTransferLockStateEnum | (string & {}) | undefined;
 }
 /** Request for the `ConfigureManagementSettings` method. */
 export interface ConfigureManagementSettingsRequest {
+  /** Required. The field mask describing which fields to update as a comma-separated list. For example, if only the transfer lock is being updated, the `update_mask` is `"transfer_lock_state"`. */
+  updateMask?: string | undefined;
   /** Fields of the `ManagementSettings` to update. */
   managementSettings?: ManagementSettings | undefined;
   /** Optional. If set, validates the request without actually updating the management settings. */
   validateOnly?: boolean | undefined;
-  /** Required. The field mask describing which fields to update as a comma-separated list. For example, if only the transfer lock is being updated, the `update_mask` is `"transfer_lock_state"`. */
-  updateMask?: string | undefined;
 }
 export interface ConfigureManagementSettingsProjectsLocationsRegistrationsRequest extends ConfigureManagementSettingsRequest {
   /** Required. The name of the `Registration` whose management settings are being updated, in the format `projects/*\/locations/*\/registrations/*`. */
@@ -339,33 +339,33 @@ export interface AuthorizationCode {
   code?: string | undefined;
 }
 export interface GetGoogleDomainsDnsRecordsProjectsLocationsRegistrationsRequest {
+  /** Optional. When set to the `next_page_token` from a prior response, provides the next page of results. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of results to return. */
   pageSize?: number | undefined;
   /** Required. The name of the `Registration` whose Google Domains DNS records details you are retrieving, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
-  /** Optional. When set to the `next_page_token` from a prior response, provides the next page of results. */
-  pageToken?: string | undefined;
 }
+export type LoadBalancerTargetIpProtocolEnum = "UNDEFINED" | "TCP" | "UDP";
 export type LoadBalancerTargetLoadBalancerTypeEnum =
   | "NONE"
   | "GLOBAL_L7ILB"
   | "REGIONAL_L4ILB"
   | "REGIONAL_L7ILB";
-export type LoadBalancerTargetIpProtocolEnum = "UNDEFINED" | "TCP" | "UDP";
 /** The configuration for an individual load balancer to health check. */
 export interface LoadBalancerTarget {
   /** The configured port of the load balancer. */
   port?: string | undefined;
-  /** The region in which the load balancer is located. */
-  region?: string | undefined;
-  /** The type of load balancer specified by this target. This value must match the configuration of the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the following: - *regionalL4ilb*: for a regional internal passthrough Network Load Balancer. - *regionalL7ilb*: for a regional internal Application Load Balancer. - *globalL7ilb*: for a global internal Application Load Balancer. */
-  loadBalancerType?: LoadBalancerTargetLoadBalancerTypeEnum | undefined;
   /** The protocol of the load balancer to health check. */
   ipProtocol?: LoadBalancerTargetIpProtocolEnum | undefined;
-  /** The fully qualified URL of the network that the load balancer is attached to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}`. */
-  networkUrl?: string | undefined;
+  /** The type of load balancer specified by this target. This value must match the configuration of the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the following: - *regionalL4ilb*: for a regional internal passthrough Network Load Balancer. - *regionalL7ilb*: for a regional internal Application Load Balancer. - *globalL7ilb*: for a global internal Application Load Balancer. */
+  loadBalancerType?: LoadBalancerTargetLoadBalancerTypeEnum | undefined;
   /** The frontend IP address of the load balancer to health check. */
   ipAddress?: string | undefined;
+  /** The fully qualified URL of the network that the load balancer is attached to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}`. */
+  networkUrl?: string | undefined;
+  /** The region in which the load balancer is located. */
+  region?: string | undefined;
   /** The project ID in which the load balancer is located. */
   project?: string | undefined;
 }
@@ -377,23 +377,38 @@ export interface HealthCheckTargets {
   /** Configuration for internal load balancers to be health checked. */
   internalLoadBalancer?: LoadBalancerTargetList | undefined;
 }
-/** ResourceRecordSet data for one geo location. */
-export interface GeoPolicyItem {
-  rrdata?: StringList | undefined;
+/** A routing block which contains the routing information for one WRR item. */
+export interface WrrPolicyItem {
   /** DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. */
   signatureRrdata?: StringList | undefined;
-  /** For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item. */
+  /** The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are configured, the probability of returning an `WrrPolicyItem` object's data is proportional to its weight relative to the sum of weights configured for all items. This weight must be non-negative. */
+  weight?: number | undefined;
+  /** Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set. */
   healthCheckedTargets?: HealthCheckTargets | undefined;
+  rrdata?: StringList | undefined;
+}
+export type WrrPolicyItemList = Array<WrrPolicyItem>;
+/** Configures a RRSetRoutingPolicy that routes in a weighted round robin fashion. */
+export interface WrrPolicy {
+  item?: WrrPolicyItemList | undefined;
+}
+/** ResourceRecordSet data for one geo location. */
+export interface GeoPolicyItem {
+  /** DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. */
+  signatureRrdata?: StringList | undefined;
   /** The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-east1", etc. */
   location?: string | undefined;
+  rrdata?: StringList | undefined;
+  /** For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item. */
+  healthCheckedTargets?: HealthCheckTargets | undefined;
 }
 export type GeoPolicyItemList = Array<GeoPolicyItem>;
 /** Configures a `RRSetRoutingPolicy` that routes based on the geo location of the querying user. */
 export interface GeoPolicy {
-  /** Without fencing, if health check fails for all configured items in the current geo bucket, we failover to the next nearest geo bucket. With fencing, if health checking is enabled, as long as some targets in the current geo bucket are healthy, we return only the healthy targets. However, if all targets are unhealthy, we don't failover to the next nearest bucket; instead, we return all the items in the current bucket even when all targets are unhealthy. */
-  enableFencing?: boolean | undefined;
   /** The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead. */
   item?: GeoPolicyItemList | undefined;
+  /** Without fencing, if health check fails for all configured items in the current geo bucket, we failover to the next nearest geo bucket. With fencing, if health checking is enabled, as long as some targets in the current geo bucket are healthy, we return only the healthy targets. However, if all targets are unhealthy, we don't failover to the next nearest bucket; instead, we return all the items in the current bucket even when all targets are unhealthy. */
+  enableFencing?: boolean | undefined;
 }
 /** Configures a RRSetRoutingPolicy such that all queries are responded with the primary_targets if they are healthy. And if all of them are unhealthy, then we fallback to a geo localized policy. */
 export interface PrimaryBackupPolicy {
@@ -404,45 +419,30 @@ export interface PrimaryBackupPolicy {
   /** When serving state is `PRIMARY`, this field provides the option of sending a small percentage of the traffic to the backup targets. */
   trickleTraffic?: number | undefined;
 }
-/** A routing block which contains the routing information for one WRR item. */
-export interface WrrPolicyItem {
-  rrdata?: StringList | undefined;
-  /** Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set. */
-  healthCheckedTargets?: HealthCheckTargets | undefined;
-  /** The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are configured, the probability of returning an `WrrPolicyItem` object's data is proportional to its weight relative to the sum of weights configured for all items. This weight must be non-negative. */
-  weight?: number | undefined;
-  /** DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. */
-  signatureRrdata?: StringList | undefined;
-}
-export type WrrPolicyItemList = Array<WrrPolicyItem>;
-/** Configures a RRSetRoutingPolicy that routes in a weighted round robin fashion. */
-export interface WrrPolicy {
-  item?: WrrPolicyItemList | undefined;
-}
 /** A RRSetRoutingPolicy represents ResourceRecordSet data that is returned dynamically with the response varying based on configured properties such as geolocation or by weighted random selection. */
 export interface RRSetRoutingPolicy {
+  wrrPolicy?: WrrPolicy | undefined;
+  geoPolicy?: GeoPolicy | undefined;
   /** The fully qualified URL of the HealthCheck to use for this RRSetRoutingPolicy. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/healthChecks/{healthCheck}`. https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks */
   healthCheck?: string | undefined;
-  primaryBackup?: PrimaryBackupPolicy | undefined;
-  wrrPolicy?: WrrPolicy | undefined;
   wrr?: WrrPolicy | undefined;
   geo?: GeoPolicy | undefined;
-  geoPolicy?: GeoPolicy | undefined;
+  primaryBackup?: PrimaryBackupPolicy | undefined;
 }
 /** A unit of data that is returned by the DNS servers. */
 export interface ResourceRecordSet {
-  /** The identifier of a supported record type. See the list of Supported DNS record types. */
-  type?: string | undefined;
-  /** Number of seconds that this `ResourceRecordSet` can be cached by resolvers. */
-  ttl?: number | undefined;
+  /** For example, www.example.com. */
+  name?: string | undefined;
   /** As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples. */
   rrdata?: StringList | undefined;
   /** Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid `ResourceRecordSet` contains only `rrdata` (for static resolution) or a `routing_policy` (for dynamic resolution). */
   routingPolicy?: RRSetRoutingPolicy | undefined;
+  /** The identifier of a supported record type. See the list of Supported DNS record types. */
+  type?: string | undefined;
+  /** Number of seconds that this `ResourceRecordSet` can be cached by resolvers. */
+  ttl?: number | undefined;
   /** As defined in RFC 4034 (section 3.2). */
   signatureRrdata?: StringList | undefined;
-  /** For example, www.example.com. */
-  name?: string | undefined;
 }
 export type ResourceRecordSetList = Array<ResourceRecordSet>;
 /** Response for the `RetrieveGoogleDomainsDnsRecords` method. */
@@ -456,26 +456,6 @@ export interface GetGoogleDomainsForwardingConfigProjectsLocationsRegistrationsR
   /** Required. The name of the `Registration` whose Google Domains forwarding configuration details are being retrieved, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
-export type DomainForwardingRedirectTypeEnum =
-  | "REDIRECT_TYPE_UNSPECIFIED"
-  | "TEMPORARY"
-  | "PERMANENT";
-/** Domain forwarding configuration. */
-export interface DomainForwarding {
-  /** The redirect type. */
-  redirectType?: DomainForwardingRedirectTypeEnum | undefined;
-  /** The PEM-encoded certificate chain. */
-  pemCertificate?: string | undefined;
-  /** If true, the forwarding works also over HTTPS. */
-  sslEnabled?: boolean | undefined;
-  /** The target of the domain forwarding, i.e. the path to redirect the `subdomain` to. */
-  targetUri?: string | undefined;
-  /** If true, forwards the path after the domain name to the same path at the new address. */
-  pathForwarding?: boolean | undefined;
-  /** The subdomain of the registered domain that is being forwarded. E.g. `www.example.com`, `example.com` (i.e. the registered domain itself) or `*.example.com` (i.e. all subdomains). */
-  subdomain?: string | undefined;
-}
-export type DomainForwardingList = Array<DomainForwarding>;
 /** Email forwarding configuration. */
 export interface EmailForwarding {
   /** An alias recipient email that forwards emails to the `target_email_address`. For example, `admin@example.com` or `*@example.com` (wildcard alias forwards all the emails under the registered domain). */
@@ -484,12 +464,32 @@ export interface EmailForwarding {
   targetEmailAddress?: string | undefined;
 }
 export type EmailForwardingList = Array<EmailForwarding>;
+export type DomainForwardingRedirectTypeEnum =
+  | "REDIRECT_TYPE_UNSPECIFIED"
+  | "TEMPORARY"
+  | "PERMANENT";
+/** Domain forwarding configuration. */
+export interface DomainForwarding {
+  /** The PEM-encoded certificate chain. */
+  pemCertificate?: string | undefined;
+  /** If true, the forwarding works also over HTTPS. */
+  sslEnabled?: boolean | undefined;
+  /** If true, forwards the path after the domain name to the same path at the new address. */
+  pathForwarding?: boolean | undefined;
+  /** The redirect type. */
+  redirectType?: DomainForwardingRedirectTypeEnum | undefined;
+  /** The subdomain of the registered domain that is being forwarded. E.g. `www.example.com`, `example.com` (i.e. the registered domain itself) or `*.example.com` (i.e. all subdomains). */
+  subdomain?: string | undefined;
+  /** The target of the domain forwarding, i.e. the path to redirect the `subdomain` to. */
+  targetUri?: string | undefined;
+}
+export type DomainForwardingList = Array<DomainForwarding>;
 /** Response for the `RetrieveGoogleDomainsForwardingConfig` method. */
 export interface RetrieveGoogleDomainsForwardingConfigResponse {
-  /** The list of domain forwarding configurations. A forwarding configuration might not work correctly if the required DNS records are not present in the domain's authoritative DNS zone. */
-  domainForwardings?: DomainForwardingList | undefined;
   /** The list of email forwarding configurations. A forwarding configuration might not work correctly if the required DNS records are not present in the domain's authoritative DNS zone. */
   emailForwardings?: EmailForwardingList | undefined;
+  /** The list of domain forwarding configurations. A forwarding configuration might not work correctly if the required DNS records are not present in the domain's authoritative DNS zone. */
+  domainForwardings?: DomainForwardingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRegistrationsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -520,52 +520,52 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetImportableDomainsProjectsLocationsRegistrationsRequest {
+  /** When set to the `next_page_token` from a prior response, provides the next page of results. */
+  pageToken?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
   /** Maximum number of results to return. */
   pageSize?: number | undefined;
-  /** When set to the `next_page_token` from a prior response, provides the next page of results. */
-  pageToken?: string | undefined;
 }
 /** Represents an amount of money with its currency type. */
 export interface Money {
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
 }
 export type DomainResourceStateEnum =
   | "RESOURCE_STATE_UNSPECIFIED"
@@ -578,10 +578,10 @@ export type DomainResourceStateEnum =
 export interface Domain {
   /** Price to renew the domain for one year. Only set when `resource_state` is `IMPORTABLE`. */
   yearlyPrice?: Money | undefined;
-  /** The domain name. Unicode domain names are expressed in Punycode format. */
-  domainName?: string | undefined;
   /** The state of this domain as a `Registration` resource. */
   resourceState?: DomainResourceStateEnum | undefined;
+  /** The domain name. Unicode domain names are expressed in Punycode format. */
+  domainName?: string | undefined;
 }
 export type DomainList = Array<Domain>;
 /** Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Response for the `RetrieveImportableDomains` method. */
@@ -598,14 +598,14 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
 }
@@ -617,38 +617,6 @@ export interface GetProjectsLocationsRegistrationsRequest {
   /** Required. The name of the `Registration` to get, in the format `projects/*\/locations/*\/registrations/*`. */
   name: string;
 }
-export type RegistrationIssuesItemEnum =
-  | "ISSUE_UNSPECIFIED"
-  | "CONTACT_SUPPORT"
-  | "UNVERIFIED_EMAIL"
-  | "PROBLEM_WITH_BILLING"
-  | "DNS_NOT_ACTIVATED"
-  | "AUTO_RENEWAL_UPDATE_NOT_EFFECTIVE";
-export type RegistrationIssuesItemEnumList = Array<RegistrationIssuesItemEnum | (string & {})>;
-export type RegistrationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "REGISTRATION_PENDING"
-  | "REGISTRATION_FAILED"
-  | "TRANSFER_PENDING"
-  | "TRANSFER_FAILED"
-  | "IMPORT_PENDING"
-  | "ACTIVE"
-  | "SUSPENDED"
-  | "EXPORTED"
-  | "EXPIRED";
-export type RegistrationRegisterFailureReasonEnum =
-  | "REGISTER_FAILURE_REASON_UNSPECIFIED"
-  | "REGISTER_FAILURE_REASON_UNKNOWN"
-  | "DOMAIN_NOT_AVAILABLE"
-  | "INVALID_CONTACTS";
-export type RegistrationSupportedPrivacyItemEnum =
-  | "CONTACT_PRIVACY_UNSPECIFIED"
-  | "PUBLIC_CONTACT_DATA"
-  | "PRIVATE_CONTACT_DATA"
-  | "REDACTED_CONTACT_DATA";
-export type RegistrationSupportedPrivacyItemEnumList = Array<
-  RegistrationSupportedPrivacyItemEnum | (string & {})
->;
 export type RegistrationTransferFailureReasonEnum =
   | "TRANSFER_FAILURE_REASON_UNSPECIFIED"
   | "TRANSFER_FAILURE_REASON_UNKNOWN"
@@ -668,38 +636,70 @@ export type RegistrationDomainPropertiesItemEnum =
 export type RegistrationDomainPropertiesItemEnumList = Array<
   RegistrationDomainPropertiesItemEnum | (string & {})
 >;
+export type RegistrationSupportedPrivacyItemEnum =
+  | "CONTACT_PRIVACY_UNSPECIFIED"
+  | "PUBLIC_CONTACT_DATA"
+  | "PRIVATE_CONTACT_DATA"
+  | "REDACTED_CONTACT_DATA";
+export type RegistrationSupportedPrivacyItemEnumList = Array<
+  RegistrationSupportedPrivacyItemEnum | (string & {})
+>;
+export type RegistrationRegisterFailureReasonEnum =
+  | "REGISTER_FAILURE_REASON_UNSPECIFIED"
+  | "REGISTER_FAILURE_REASON_UNKNOWN"
+  | "DOMAIN_NOT_AVAILABLE"
+  | "INVALID_CONTACTS";
+export type RegistrationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "REGISTRATION_PENDING"
+  | "REGISTRATION_FAILED"
+  | "TRANSFER_PENDING"
+  | "TRANSFER_FAILED"
+  | "IMPORT_PENDING"
+  | "ACTIVE"
+  | "SUSPENDED"
+  | "EXPORTED"
+  | "EXPIRED";
+export type RegistrationIssuesItemEnum =
+  | "ISSUE_UNSPECIFIED"
+  | "CONTACT_SUPPORT"
+  | "UNVERIFIED_EMAIL"
+  | "PROBLEM_WITH_BILLING"
+  | "DNS_NOT_ACTIVATED"
+  | "AUTO_RENEWAL_UPDATE_NOT_EFFECTIVE";
+export type RegistrationIssuesItemEnumList = Array<RegistrationIssuesItemEnum | (string & {})>;
 /** The `Registration` resource facilitates managing and configuring domain name registrations. There are several ways to create a new `Registration` resource: To create a new `Registration` resource, find a suitable domain name by calling the `SearchDomains` method with a query to see available domain name options. After choosing a name, call `RetrieveRegisterParameters` to ensure availability and obtain information like pricing, which is needed to build a call to `RegisterDomain`. Another way to create a new `Registration` is to transfer an existing domain from another registrar (Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations)). First, go to the current registrar to unlock the domain for transfer and retrieve the domain's transfer authorization code. Then call `RetrieveTransferParameters` to confirm that the domain is unlocked and to get values needed to build a call to `TransferDomain`. Finally, you can create a new `Registration` by importing an existing domain managed with [Google Domains](https://domains.google/) (Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations)). First, call `RetrieveImportableDomains` to list domains to which the calling user has sufficient access. Then call `ImportDomain` on any domain names you want to use with Cloud Domains. */
 export interface Registration {
+  /** Output only. Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). The reason the domain transfer failed. Only set for domains in TRANSFER_FAILED state. */
+  transferFailureReason?: RegistrationTransferFailureReasonEnum | (string & {}) | undefined;
   /** Output only. The creation timestamp of the `Registration` resource. */
   createTime?: string | undefined;
-  /** Output only. The set of issues with the `Registration` that require attention. */
-  issues?: RegistrationIssuesItemEnumList | undefined;
-  /** Required. Settings for contact information linked to the `Registration`. You cannot update these with the `UpdateRegistration` method. To update these settings, use the `ConfigureContactSettings` method. */
-  contactSettings?: ContactSettings | undefined;
-  /** Output only. The expiration timestamp of the `Registration`. */
-  expireTime?: string | undefined;
-  /** Output only. Name of the `Registration` resource, in the format `projects/*\/locations/*\/registrations/`. */
-  name?: string | undefined;
-  /** Output only. The state of the `Registration` */
-  state?: RegistrationStateEnum | (string & {}) | undefined;
-  /** Output only. The reason the domain registration failed. Only set for domains in REGISTRATION_FAILED state. */
-  registerFailureReason?: RegistrationRegisterFailureReasonEnum | (string & {}) | undefined;
+  /** Output only. Special properties of the domain. */
+  domainProperties?: RegistrationDomainPropertiesItemEnumList | undefined;
+  /** Settings for management of the `Registration`, including renewal, billing, and transfer. You cannot update these with the `UpdateRegistration` method. To update these settings, use the `ConfigureManagementSettings` method. */
+  managementSettings?: ManagementSettings | undefined;
   /** Settings controlling the DNS configuration of the `Registration`. You cannot update these with the `UpdateRegistration` method. To update these settings, use the `ConfigureDnsSettings` method. */
   dnsSettings?: DnsSettings | undefined;
   /** Output only. Set of options for the `contact_settings.privacy` field that this `Registration` supports. */
   supportedPrivacy?: RegistrationSupportedPrivacyItemEnumList | undefined;
-  /** Output only. Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). The reason the domain transfer failed. Only set for domains in TRANSFER_FAILED state. */
-  transferFailureReason?: RegistrationTransferFailureReasonEnum | (string & {}) | undefined;
-  /** Output only. Special properties of the domain. */
-  domainProperties?: RegistrationDomainPropertiesItemEnumList | undefined;
   /** Set of labels associated with the `Registration`. */
   labels?: StringMap | undefined;
-  /** Output only. Pending contact settings for the `Registration`. Updates to the `contact_settings` field that change its `registrant_contact` or `privacy` fields require email confirmation by the `registrant_contact` before taking effect. This field is set only if there are pending updates to the `contact_settings` that have not been confirmed. To confirm the changes, the `registrant_contact` must follow the instructions in the email they receive. */
-  pendingContactSettings?: ContactSettings | undefined;
-  /** Settings for management of the `Registration`, including renewal, billing, and transfer. You cannot update these with the `UpdateRegistration` method. To update these settings, use the `ConfigureManagementSettings` method. */
-  managementSettings?: ManagementSettings | undefined;
+  /** Output only. The expiration timestamp of the `Registration`. */
+  expireTime?: string | undefined;
+  /** Output only. Name of the `Registration` resource, in the format `projects/*\/locations/*\/registrations/`. */
+  name?: string | undefined;
+  /** Output only. The reason the domain registration failed. Only set for domains in REGISTRATION_FAILED state. */
+  registerFailureReason?: RegistrationRegisterFailureReasonEnum | (string & {}) | undefined;
+  /** Output only. The state of the `Registration` */
+  state?: RegistrationStateEnum | (string & {}) | undefined;
   /** Required. Immutable. The domain name. Unicode domain names must be expressed in Punycode format. */
   domainName?: string | undefined;
+  /** Required. Settings for contact information linked to the `Registration`. You cannot update these with the `UpdateRegistration` method. To update these settings, use the `ConfigureContactSettings` method. */
+  contactSettings?: ContactSettings | undefined;
+  /** Output only. Pending contact settings for the `Registration`. Updates to the `contact_settings` field that change its `registrant_contact` or `privacy` fields require email confirmation by the `registrant_contact` before taking effect. This field is set only if there are pending updates to the `contact_settings` that have not been confirmed. To confirm the changes, the `registrant_contact` must follow the instructions in the email they receive. */
+  pendingContactSettings?: ContactSettings | undefined;
+  /** Output only. The set of issues with the `Registration` that require attention. */
+  issues?: RegistrationIssuesItemEnumList | undefined;
 }
 export interface GetRegisterParametersProjectsLocationsRegistrationsRequest {
   /** Required. The domain name. Unicode domain names must be expressed in Punycode format. */
@@ -707,13 +707,6 @@ export interface GetRegisterParametersProjectsLocationsRegistrationsRequest {
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
 }
-export type RegisterParametersSupportedPrivacyItemEnum =
-  | "CONTACT_PRIVACY_UNSPECIFIED"
-  | "PUBLIC_CONTACT_DATA"
-  | "PRIVATE_CONTACT_DATA"
-  | "REDACTED_CONTACT_DATA";
-export type RegisterParametersSupportedPrivacyItemEnumList =
-  Array<RegisterParametersSupportedPrivacyItemEnum>;
 export type RegisterParametersDomainNoticesItemEnum =
   | "DOMAIN_NOTICE_UNSPECIFIED"
   | "HSTS_PRELOADED";
@@ -725,18 +718,25 @@ export type RegisterParametersAvailabilityEnum =
   | "UNAVAILABLE"
   | "UNSUPPORTED"
   | "UNKNOWN";
+export type RegisterParametersSupportedPrivacyItemEnum =
+  | "CONTACT_PRIVACY_UNSPECIFIED"
+  | "PUBLIC_CONTACT_DATA"
+  | "PRIVATE_CONTACT_DATA"
+  | "REDACTED_CONTACT_DATA";
+export type RegisterParametersSupportedPrivacyItemEnumList =
+  Array<RegisterParametersSupportedPrivacyItemEnum>;
 /** Parameters required to register a new domain. */
 export interface RegisterParameters {
-  /** Price to register or renew the domain for one year. */
-  yearlyPrice?: Money | undefined;
-  /** The domain name. Unicode domain names are expressed in Punycode format. */
-  domainName?: string | undefined;
-  /** Contact privacy options that the domain supports. */
-  supportedPrivacy?: RegisterParametersSupportedPrivacyItemEnumList | undefined;
   /** Notices about special properties of the domain. */
   domainNotices?: RegisterParametersDomainNoticesItemEnumList | undefined;
+  /** The domain name. Unicode domain names are expressed in Punycode format. */
+  domainName?: string | undefined;
   /** Indicates whether the domain is available for registration. This value is accurate when obtained by calling `RetrieveRegisterParameters`, but is approximate when obtained by calling `SearchDomains`. */
   availability?: RegisterParametersAvailabilityEnum | undefined;
+  /** Contact privacy options that the domain supports. */
+  supportedPrivacy?: RegisterParametersSupportedPrivacyItemEnumList | undefined;
+  /** Price to register or renew the domain for one year. */
+  yearlyPrice?: Money | undefined;
 }
 /** Response for the `RetrieveRegisterParameters` method. */
 export interface RetrieveRegisterParametersResponse {
@@ -744,10 +744,10 @@ export interface RetrieveRegisterParametersResponse {
   registerParameters?: RegisterParameters | undefined;
 }
 export interface GetTransferParametersProjectsLocationsRegistrationsRequest {
-  /** Required. The domain name. Unicode domain names must be expressed in Punycode format. */
-  domainName?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
+  /** Required. The domain name. Unicode domain names must be expressed in Punycode format. */
+  domainName?: string | undefined;
 }
 export type TransferParametersSupportedPrivacyItemEnum =
   | "CONTACT_PRIVACY_UNSPECIFIED"
@@ -762,20 +762,20 @@ export type TransferParametersTransferLockStateEnum =
   | "LOCKED";
 /** Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Parameters required to transfer a domain from another registrar. */
 export interface TransferParameters {
+  /** The URL of the registrar that currently manages the domain. */
+  currentRegistrarUri?: string | undefined;
+  /** Contact privacy options that the domain supports. */
+  supportedPrivacy?: TransferParametersSupportedPrivacyItemEnumList | undefined;
+  /** Indicates whether the domain is protected by a transfer lock. For a transfer to succeed, this must show `UNLOCKED`. To unlock a domain, go to its current registrar. */
+  transferLockState?: TransferParametersTransferLockStateEnum | undefined;
+  /** The domain name. Unicode domain names are expressed in Punycode format. */
+  domainName?: string | undefined;
+  /** The name servers that currently store the configuration of the domain. */
+  nameServers?: StringList | undefined;
   /** Price to transfer or renew the domain for one year. */
   yearlyPrice?: Money | undefined;
   /** The registrar that currently manages the domain. */
   currentRegistrar?: string | undefined;
-  /** The URL of the registrar that currently manages the domain. */
-  currentRegistrarUri?: string | undefined;
-  /** The domain name. Unicode domain names are expressed in Punycode format. */
-  domainName?: string | undefined;
-  /** Contact privacy options that the domain supports. */
-  supportedPrivacy?: TransferParametersSupportedPrivacyItemEnumList | undefined;
-  /** The name servers that currently store the configuration of the domain. */
-  nameServers?: StringList | undefined;
-  /** Indicates whether the domain is protected by a transfer lock. For a transfer to succeed, this must show `UNLOCKED`. To unlock a domain, go to its current registrar. */
-  transferLockState?: TransferParametersTransferLockStateEnum | undefined;
 }
 /** Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Response for the `RetrieveTransferParameters` method. */
 export interface RetrieveTransferParametersResponse {
@@ -795,34 +795,34 @@ export interface ImportProjectsLocationsRegistrationsRequest extends ImportDomai
 }
 /** Request for the `InitiatePushTransfer` method. */
 export interface InitiatePushTransferRequest {
-  /** Required. The Tag of the new registrar. Can be found at [List of registrars](https://nominet.uk/registrar-list/). */
-  tag?: string | undefined;
   /** Optional. If set, validates the request without actually initiating the transfer. */
   validateOnly?: boolean | undefined;
+  /** Required. The Tag of the new registrar. Can be found at [List of registrars](https://nominet.uk/registrar-list/). */
+  tag?: string | undefined;
 }
 export interface InitiatePushTransferProjectsLocationsRegistrationsRequest extends InitiatePushTransferRequest {
   /** Required. The name of the `Registration` for which the push transfer is initiated, in the format `projects/*\/locations/*\/registrations/*`. */
   registration: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** The name of the operation's parent resource. */
@@ -839,12 +839,12 @@ export interface ListProjectsLocationsOperationsRequest {
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsRegistrationsRequest {
   /** Required. The project and location from which to list `Registration`s, specified in the format `projects/*\/locations/*`. */
@@ -865,12 +865,12 @@ export interface ListRegistrationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsRegistrationsRequest extends Omit<Registration, "name"> {
+  /** Optional. If set, validates the request without actually updating the registration. */
+  validateOnly?: boolean | undefined;
   /** Output only. Name of the `Registration` resource, in the format `projects/*\/locations/*\/registrations/`. */
   name: string;
   /** Required. The field mask describing which fields to update as a comma-separated list. For example, if only the labels are being updated, the `update_mask` is `"labels"`. */
   updateMask?: string | undefined;
-  /** Optional. If set, validates the request without actually updating the registration. */
-  validateOnly?: boolean | undefined;
 }
 export type RegisterDomainRequestContactNoticesItemEnum =
   | "CONTACT_NOTICE_UNSPECIFIED"
@@ -886,16 +886,16 @@ export type RegisterDomainRequestDomainNoticesItemEnumList = Array<
 >;
 /** Request for the `RegisterDomain` method. */
 export interface RegisterDomainRequest {
-  /** Required. Yearly price to register or renew the domain. The value that should be put here can be obtained from RetrieveRegisterParameters or SearchDomains calls. */
-  yearlyPrice?: Money | undefined;
-  /** When true, only validation is performed, without actually registering the domain. Follows: https://cloud.google.com/apis/design/design_patterns#request_validation */
-  validateOnly?: boolean | undefined;
-  /** Required. The complete `Registration` resource to be created. */
-  registration?: Registration | undefined;
   /** The list of contact notices that the caller acknowledges. The notices needed here depend on the values specified in `registration.contact_settings`. */
   contactNotices?: RegisterDomainRequestContactNoticesItemEnumList | undefined;
   /** The list of domain notices that you acknowledge. Call `RetrieveRegisterParameters` to see the notices that need acknowledgement. */
   domainNotices?: RegisterDomainRequestDomainNoticesItemEnumList | undefined;
+  /** Required. The complete `Registration` resource to be created. */
+  registration?: Registration | undefined;
+  /** Required. Yearly price to register or renew the domain. The value that should be put here can be obtained from RetrieveRegisterParameters or SearchDomains calls. */
+  yearlyPrice?: Money | undefined;
+  /** When true, only validation is performed, without actually registering the domain. Follows: https://cloud.google.com/apis/design/design_patterns#request_validation */
+  validateOnly?: boolean | undefined;
 }
 export interface RegisterProjectsLocationsRegistrationsRequest extends RegisterDomainRequest {
   /** Required. The parent resource of the `Registration`. Must be in the format `projects/*\/locations/*`. */
@@ -903,10 +903,10 @@ export interface RegisterProjectsLocationsRegistrationsRequest extends RegisterD
 }
 /** Request for the `RenewDomain` method. */
 export interface RenewDomainRequest {
-  /** Required. Acknowledgement of the price to renew the domain for one year. To get the price, see [Cloud Domains pricing](https://cloud.google.com/domains/pricing). If not provided, the expected price is returned in the error message. */
-  yearlyPrice?: Money | undefined;
   /** Optional. When true, only validation is performed, without actually renewing the domain. For more information, see [Request validation](https://cloud.google.com/apis/design/design_patterns#request_validation) */
   validateOnly?: boolean | undefined;
+  /** Required. Acknowledgement of the price to renew the domain for one year. To get the price, see [Cloud Domains pricing](https://cloud.google.com/domains/pricing). If not provided, the expected price is returned in the error message. */
+  yearlyPrice?: Money | undefined;
 }
 export interface RenewDomainProjectsLocationsRegistrationsRequest extends RenewDomainRequest {
   /** Required. The name of the `Registration` whish is being renewed, in the format `projects/*\/locations/*\/registrations/*`. */
@@ -921,10 +921,10 @@ export interface ResetAuthorizationCodeProjectsLocationsRegistrationsRequest {
   body?: ExportRegistrationRequest | undefined;
 }
 export interface SearchDomainsProjectsLocationsRegistrationsRequest {
-  /** Required. String used to search for available domain names. */
-  query?: string | undefined;
   /** Required. The location. Must be in the format `projects/*\/locations/*`. */
   location: string;
+  /** Required. String used to search for available domain names. */
+  query?: string | undefined;
 }
 export type RegisterParametersList = Array<RegisterParameters>;
 /** Response for the `SearchDomains` method. */
@@ -934,10 +934,10 @@ export interface SearchDomainsResponse {
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsRegistrationsRequest extends SetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -969,12 +969,12 @@ export interface TransferDomainRequest {
   yearlyPrice?: Money | undefined;
   /** Validate the request without actually transferring the domain. */
   validateOnly?: boolean | undefined;
-  /** Required. The complete `Registration` resource to be created. You can leave `registration.dns_settings` unset to import the domain's current DNS configuration from its current registrar. Use this option only if you are sure that the domain's current DNS service does not cease upon transfer, as is often the case for DNS services provided for free by the registrar. */
-  registration?: Registration | undefined;
   /** The domain's transfer authorization code. You can obtain this from the domain's current registrar. */
   authorizationCode?: AuthorizationCode | undefined;
   /** The list of contact notices that you acknowledge. The notices needed here depend on the values specified in `registration.contact_settings`. */
   contactNotices?: TransferDomainRequestContactNoticesItemEnumList | undefined;
+  /** Required. The complete `Registration` resource to be created. You can leave `registration.dns_settings` unset to import the domain's current DNS configuration from its current registrar. Use this option only if you are sure that the domain's current DNS service does not cease upon transfer, as is often the case for DNS services provided for free by the registrar. */
+  registration?: Registration | undefined;
 }
 export interface TransferProjectsLocationsRegistrationsRequest extends TransferDomainRequest {
   /** Required. The parent resource of the `Registration`. Must be in the format `projects/*\/locations/*`. */
@@ -1636,9 +1636,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           registration: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1651,11 +1651,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           port: S.optional(S.String),
-          region: S.optional(S.String),
-          loadBalancerType: S.optional(S.String),
           ipProtocol: S.optional(S.String),
-          networkUrl: S.optional(S.String),
+          loadBalancerType: S.optional(S.String),
           ipAddress: S.optional(S.String),
+          networkUrl: S.optional(S.String),
+          region: S.optional(S.String),
           project: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoadBalancerTarget" });
@@ -1671,66 +1671,66 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rrdata: S.optional(__S(496, __c31, 0)),
           signatureRrdata: S.optional(__S(496, __c31, 0)),
+          weight: S.optional(S.Number),
           healthCheckedTargets: S.optional(__S(3, __c0, 3)),
-          location: S.optional(S.String),
+          rrdata: S.optional(__S(496, __c31, 0)),
         }),
-      ).annotate({ identifier: "GeoPolicyItem" });
+      ).annotate({ identifier: "WrrPolicyItem" });
     case 5:
       return S.Array(__S(4, __c0, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          enableFencing: S.optional(S.Boolean),
           item: S.optional(__S(5, __c0, 5)),
         }),
-      ).annotate({ identifier: "GeoPolicy" });
+      ).annotate({ identifier: "WrrPolicy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          primaryTargets: S.optional(__S(3, __c0, 3)),
-          backupGeoTargets: S.optional(__S(6, __c0, 6)),
-          trickleTraffic: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PrimaryBackupPolicy" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
+          signatureRrdata: S.optional(__S(496, __c31, 0)),
+          location: S.optional(S.String),
           rrdata: S.optional(__S(496, __c31, 0)),
           healthCheckedTargets: S.optional(__S(3, __c0, 3)),
-          weight: S.optional(S.Number),
-          signatureRrdata: S.optional(__S(496, __c31, 0)),
         }),
-      ).annotate({ identifier: "WrrPolicyItem" });
+      ).annotate({ identifier: "GeoPolicyItem" });
+    case 8:
+      return S.Array(__S(7, __c0, 7));
     case 9:
-      return S.Array(__S(8, __c0, 8));
+      return S.suspend(() =>
+        S.Struct({
+          item: S.optional(__S(8, __c0, 8)),
+          enableFencing: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GeoPolicy" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          item: S.optional(__S(9, __c0, 9)),
+          primaryTargets: S.optional(__S(3, __c0, 3)),
+          backupGeoTargets: S.optional(__S(9, __c0, 9)),
+          trickleTraffic: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WrrPolicy" });
+      ).annotate({ identifier: "PrimaryBackupPolicy" });
     case 11:
       return S.suspend(() =>
         S.Struct({
+          wrrPolicy: S.optional(__S(6, __c0, 6)),
+          geoPolicy: S.optional(__S(9, __c0, 9)),
           healthCheck: S.optional(S.String),
-          primaryBackup: S.optional(__S(7, __c0, 7)),
-          wrrPolicy: S.optional(__S(10, __c0, 10)),
-          wrr: S.optional(__S(10, __c0, 10)),
-          geo: S.optional(__S(6, __c0, 6)),
-          geoPolicy: S.optional(__S(6, __c0, 6)),
+          wrr: S.optional(__S(6, __c0, 6)),
+          geo: S.optional(__S(9, __c0, 9)),
+          primaryBackup: S.optional(__S(10, __c0, 10)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicy" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          ttl: S.optional(S.Number),
+          name: S.optional(S.String),
           rrdata: S.optional(__S(496, __c31, 0)),
           routingPolicy: S.optional(__S(11, __c0, 11)),
+          type: S.optional(S.String),
+          ttl: S.optional(S.Number),
           signatureRrdata: S.optional(__S(496, __c31, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRecordSet" });
     case 13:
@@ -1763,30 +1763,30 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          redirectType: S.optional(S.String),
-          pemCertificate: S.optional(S.String),
-          sslEnabled: S.optional(S.Boolean),
-          targetUri: S.optional(S.String),
-          pathForwarding: S.optional(S.Boolean),
-          subdomain: S.optional(S.String),
+          alias: S.optional(S.String),
+          targetEmailAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DomainForwarding" });
+      ).annotate({ identifier: "EmailForwarding" });
     case 2:
       return S.Array(__S(17, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          alias: S.optional(S.String),
-          targetEmailAddress: S.optional(S.String),
+          pemCertificate: S.optional(S.String),
+          sslEnabled: S.optional(S.Boolean),
+          pathForwarding: S.optional(S.Boolean),
+          redirectType: S.optional(S.String),
+          subdomain: S.optional(S.String),
+          targetUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EmailForwarding" });
+      ).annotate({ identifier: "DomainForwarding" });
     case 4:
       return S.Array(__S(19, __c1, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          domainForwardings: S.optional(__S(18, __c1, 2)),
-          emailForwardings: S.optional(__S(20, __c1, 4)),
+          emailForwardings: S.optional(__S(18, __c1, 2)),
+          domainForwardings: S.optional(__S(20, __c1, 4)),
         }),
       ).annotate({ identifier: "RetrieveGoogleDomainsForwardingConfigResponse" });
   }
@@ -1831,18 +1831,18 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          expression: S.optional(S.String),
           description: S.optional(S.String),
           location: S.optional(S.String),
           title: S.optional(S.String),
-          expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          condition: S.optional(__S(52, __c3, 4)),
           role: S.optional(S.String),
           members: S.optional(__S(496, __c31, 0)),
-          condition: S.optional(__S(52, __c3, 4)),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
@@ -1851,9 +1851,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           auditConfigs: S.optional(__S(51, __c3, 3)),
-          bindings: S.optional(__S(54, __c3, 6)),
           etag: S.optional(S.String),
           version: S.optional(S.Number),
+          bindings: S.optional(__S(54, __c3, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1863,9 +1863,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1878,8 +1878,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           yearlyPrice: S.optional(__S(80, __c5, 0)),
-          domainName: S.optional(S.String),
           resourceState: S.optional(S.String),
+          domainName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Domain" });
     case 2:
@@ -1898,9 +1898,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
+          currencyCode: S.optional(S.String),
+          units: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
   }
@@ -1928,10 +1928,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           metadata: S.optional(__S(512, __c32, 0)),
           labels: S.optional(__S(112, __c7, 0)),
           locationId: S.optional(S.String),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
@@ -1966,21 +1966,21 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          transferFailureReason: S.optional(S.String),
           createTime: S.optional(S.String),
-          issues: S.optional(__S(464, __c29, 0)),
-          contactSettings: S.optional(__S(482, __c30, 2)),
-          expireTime: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          registerFailureReason: S.optional(S.String),
+          domainProperties: S.optional(__S(464, __c29, 0)),
+          managementSettings: S.optional(__S(592, __c37, 0)),
           dnsSettings: S.optional(__S(566, __c35, 6)),
           supportedPrivacy: S.optional(__S(464, __c29, 0)),
-          transferFailureReason: S.optional(S.String),
-          domainProperties: S.optional(__S(464, __c29, 0)),
           labels: S.optional(__S(112, __c7, 0)),
-          pendingContactSettings: S.optional(__S(482, __c30, 2)),
-          managementSettings: S.optional(__S(592, __c37, 0)),
+          expireTime: S.optional(S.String),
+          name: S.optional(S.String),
+          registerFailureReason: S.optional(S.String),
+          state: S.optional(S.String),
           domainName: S.optional(S.String),
+          contactSettings: S.optional(__S(482, __c30, 2)),
+          pendingContactSettings: S.optional(__S(482, __c30, 2)),
+          issues: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "Registration" });
   }
@@ -2013,11 +2013,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          yearlyPrice: S.optional(__S(80, __c5, 0)),
-          domainName: S.optional(S.String),
-          supportedPrivacy: S.optional(__S(464, __c29, 0)),
           domainNotices: S.optional(__S(464, __c29, 0)),
+          domainName: S.optional(S.String),
           availability: S.optional(S.String),
+          supportedPrivacy: S.optional(__S(464, __c29, 0)),
+          yearlyPrice: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "RegisterParameters" });
   }
@@ -2027,8 +2027,8 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domainName: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
+          domainName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2040,13 +2040,13 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          currentRegistrarUri: S.optional(S.String),
+          supportedPrivacy: S.optional(__S(464, __c29, 0)),
+          transferLockState: S.optional(S.String),
+          domainName: S.optional(S.String),
+          nameServers: S.optional(__S(496, __c31, 0)),
           yearlyPrice: S.optional(__S(80, __c5, 0)),
           currentRegistrar: S.optional(S.String),
-          currentRegistrarUri: S.optional(S.String),
-          domainName: S.optional(S.String),
-          supportedPrivacy: S.optional(__S(464, __c29, 0)),
-          nameServers: S.optional(__S(496, __c31, 0)),
-          transferLockState: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferParameters" });
     case 2:
@@ -2088,8 +2088,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "InitiatePushTransferRequest" });
     case 1:
@@ -2114,11 +2114,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(496, __c31, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(496, __c31, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2132,8 +2132,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(273, __c17, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(273, __c17, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -2161,9 +2161,9 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(289, __c18, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(496, __c31, 0)),
+          operations: S.optional(__S(289, __c18, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2203,9 +2203,9 @@ function __c20(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2222,11 +2222,11 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          yearlyPrice: S.optional(__S(80, __c5, 0)),
-          validateOnly: S.optional(S.Boolean),
-          registration: S.optional(__S(176, __c11, 0)),
           contactNotices: S.optional(__S(464, __c29, 0)),
           domainNotices: S.optional(__S(464, __c29, 0)),
+          registration: S.optional(__S(176, __c11, 0)),
+          yearlyPrice: S.optional(__S(80, __c5, 0)),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RegisterDomainRequest" });
     case 1:
@@ -2251,8 +2251,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          yearlyPrice: S.optional(__S(80, __c5, 0)),
           validateOnly: S.optional(S.Boolean),
+          yearlyPrice: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "RenewDomainRequest" });
     case 1:
@@ -2294,8 +2294,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2319,8 +2319,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(55, __c3, 7)),
           updateMask: S.optional(S.String),
+          policy: S.optional(__S(55, __c3, 7)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
@@ -2372,9 +2372,9 @@ function __c27(j: number): any {
         S.Struct({
           yearlyPrice: S.optional(__S(80, __c5, 0)),
           validateOnly: S.optional(S.Boolean),
-          registration: S.optional(__S(176, __c11, 0)),
           authorizationCode: S.optional(__S(672, __c42, 0)),
           contactNotices: S.optional(__S(464, __c29, 0)),
+          registration: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "TransferDomainRequest" });
     case 1:
@@ -2433,25 +2433,25 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          recipients: S.optional(__S(496, __c31, 0)),
-          administrativeArea: S.optional(S.String),
+          organization: S.optional(S.String),
+          sublocality: S.optional(S.String),
           postalCode: S.optional(S.String),
           revision: S.optional(S.Number),
-          locality: S.optional(S.String),
-          organization: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          sublocality: S.optional(S.String),
           addressLines: S.optional(__S(496, __c31, 0)),
+          languageCode: S.optional(S.String),
+          recipients: S.optional(__S(496, __c31, 0)),
+          administrativeArea: S.optional(S.String),
           sortingCode: S.optional(S.String),
+          locality: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          phoneNumber: S.optional(S.String),
-          faxNumber: S.optional(S.String),
           postalAddress: S.optional(__S(480, __c30, 0)),
+          faxNumber: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "Contact" });
@@ -2460,8 +2460,8 @@ function __c30(j: number): any {
         S.Struct({
           technicalContact: S.optional(__S(481, __c30, 1)),
           registrantContact: S.optional(__S(481, __c30, 1)),
-          privacy: S.optional(S.String),
           adminContact: S.optional(__S(481, __c30, 1)),
+          privacy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContactSettings" });
   }
@@ -2485,19 +2485,19 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(528, __c33, 0)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
+          details: S.optional(__S(528, __c33, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
           error: S.optional(__S(529, __c33, 1)),
+          metadata: S.optional(__S(512, __c32, 0)),
           response: S.optional(__S(512, __c32, 0)),
           name: S.optional(S.String),
-          metadata: S.optional(__S(512, __c32, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2507,8 +2507,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dnsSettings: S.optional(__S(566, __c35, 6)),
           updateMask: S.optional(S.String),
+          dnsSettings: S.optional(__S(566, __c35, 6)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConfigureDnsSettingsRequest" });
@@ -2534,10 +2534,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          digest: S.optional(S.String),
+          keyTag: S.optional(S.Number),
           algorithm: S.optional(S.String),
           digestType: S.optional(S.String),
-          keyTag: S.optional(S.Number),
-          digest: S.optional(S.String),
         }),
       ).annotate({ identifier: "DsRecord" });
     case 1:
@@ -2553,16 +2553,16 @@ function __c35(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dsRecords: S.optional(__S(561, __c35, 1)),
           nameServers: S.optional(__S(496, __c31, 0)),
+          dsRecords: S.optional(__S(561, __c35, 1)),
         }),
       ).annotate({ identifier: "CustomDns" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           ipv4Addresses: S.optional(__S(496, __c31, 0)),
-          ipv6Addresses: S.optional(__S(496, __c31, 0)),
           hostName: S.optional(S.String),
+          ipv6Addresses: S.optional(__S(496, __c31, 0)),
         }),
       ).annotate({ identifier: "GlueRecord" });
     case 5:
@@ -2583,9 +2583,9 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          updateMask: S.optional(S.String),
           managementSettings: S.optional(__S(592, __c37, 0)),
           validateOnly: S.optional(S.Boolean),
-          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigureManagementSettingsRequest" });
     case 1:
@@ -2612,10 +2612,10 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transferLockState: S.optional(S.String),
           preferredRenewalMethod: S.optional(S.String),
           effectiveTransferLockState: S.optional(S.String),
           renewalMethod: S.optional(S.String),
+          transferLockState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagementSettings" });
   }

@@ -92,32 +92,32 @@ export type GoogleFirestoreAdminV1beta2IndexStateEnum =
   | "CREATING"
   | "READY"
   | "NEEDS_REPAIR";
+export type GoogleFirestoreAdminV1beta2IndexFieldArrayConfigEnum =
+  | "ARRAY_CONFIG_UNSPECIFIED"
+  | "CONTAINS";
 export type GoogleFirestoreAdminV1beta2IndexFieldOrderEnum =
   | "ORDER_UNSPECIFIED"
   | "ASCENDING"
   | "DESCENDING";
-export type GoogleFirestoreAdminV1beta2IndexFieldArrayConfigEnum =
-  | "ARRAY_CONFIG_UNSPECIFIED"
-  | "CONTAINS";
 /** A field in an index. The field_path describes which field is indexed, the value_mode describes how the field value is indexed. */
 export interface GoogleFirestoreAdminV1beta2IndexField {
+  /** Indicates that this field supports operations on `array_value`s. */
+  arrayConfig?: GoogleFirestoreAdminV1beta2IndexFieldArrayConfigEnum | (string & {}) | undefined;
   /** Can be __name__. For single field indexes, this must match the name of the field or may be omitted. */
   fieldPath?: string | undefined;
   /** Indicates that this field supports ordering by the specified order or comparing using =, <, <=, >, >=. */
   order?: GoogleFirestoreAdminV1beta2IndexFieldOrderEnum | (string & {}) | undefined;
-  /** Indicates that this field supports operations on `array_value`s. */
-  arrayConfig?: GoogleFirestoreAdminV1beta2IndexFieldArrayConfigEnum | (string & {}) | undefined;
 }
 export type GoogleFirestoreAdminV1beta2IndexFieldList =
   Array<GoogleFirestoreAdminV1beta2IndexField>;
 /** Cloud Firestore indexes enable simple and complex queries against documents in a database. */
 export interface GoogleFirestoreAdminV1beta2Index {
+  /** Output only. A server defined name for this index. The form of this name for composite indexes will be: `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{composite_index_id}` For single field indexes, this field will be empty. */
+  name?: string | undefined;
   /** Indexes with a collection query scope specified allow queries against a collection that is the child of a specific document, specified at query time, and that has the same collection id. Indexes with a collection group query scope specified allow queries against all collections descended from a specific document, specified at query time, and that have the same collection id as this index. */
   queryScope?: GoogleFirestoreAdminV1beta2IndexQueryScopeEnum | (string & {}) | undefined;
   /** Output only. The serving state of the index. */
   state?: GoogleFirestoreAdminV1beta2IndexStateEnum | (string & {}) | undefined;
-  /** Output only. A server defined name for this index. The form of this name for composite indexes will be: `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{composite_index_id}` For single field indexes, this field will be empty. */
-  name?: string | undefined;
   /** The fields supported by this index. For composite indexes, this is always 2 or more fields. The last field entry is always for the field path `__name__`. If, on creation, `__name__` was not specified as the last field, it will be added automatically with the same direction as that of the last field defined. If the final field in a composite index is not directional, the `__name__` will be ordered ASCENDING (unless explicitly specified). For single field indexes, this will always be exactly one entry with a field path equal to the field path of the associated field. */
   fields?: GoogleFirestoreAdminV1beta2IndexFieldList | undefined;
 }
@@ -140,14 +140,14 @@ export interface Status {
 export interface GoogleLongrunningOperation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export interface DeleteProjectsDatabasesCollectionGroupsIndexesRequest {
   /** A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}` */
@@ -174,14 +174,14 @@ export interface GetProjectsDatabasesCollectionGroupsFieldsRequest {
 export type GoogleFirestoreAdminV1beta2IndexList = Array<GoogleFirestoreAdminV1beta2Index>;
 /** The index configuration for this field. */
 export interface GoogleFirestoreAdminV1beta2IndexConfig {
-  /** Output only When true, the `Field`'s index configuration is in the process of being reverted. Once complete, the index config will transition to the same state as the field specified by `ancestor_field`, at which point `uses_ancestor_config` will be `true` and `reverting` will be `false`. */
-  reverting?: boolean | undefined;
-  /** Output only. When true, the `Field`'s index configuration is set from the configuration specified by the `ancestor_field`. When false, the `Field`'s index configuration is defined explicitly. */
-  usesAncestorConfig?: boolean | undefined;
   /** Output only. Specifies the resource name of the `Field` from which this field's index configuration is set (when `uses_ancestor_config` is true), or from which it *would* be set if this field had no index configuration (when `uses_ancestor_config` is false). */
   ancestorField?: string | undefined;
   /** The indexes supported for this field. */
   indexes?: GoogleFirestoreAdminV1beta2IndexList | undefined;
+  /** Output only. When true, the `Field`'s index configuration is set from the configuration specified by the `ancestor_field`. When false, the `Field`'s index configuration is defined explicitly. */
+  usesAncestorConfig?: boolean | undefined;
+  /** Output only When true, the `Field`'s index configuration is in the process of being reverted. Once complete, the index config will transition to the same state as the field specified by `ancestor_field`, at which point `uses_ancestor_config` will be `true` and `reverting` will be `false`. */
+  reverting?: boolean | undefined;
 }
 /** Represents a single field in the database. Fields are grouped by their "Collection Group", which represent all collections in the database with the same id. */
 export interface GoogleFirestoreAdminV1beta2Field {
@@ -206,14 +206,14 @@ export interface ImportDocumentsProjectsDatabasesRequest extends GoogleFirestore
   name: string;
 }
 export interface ListProjectsDatabasesCollectionGroupsFieldsRequest {
-  /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
-  parent: string;
   /** The number of results to return. */
   pageSize?: number | undefined;
-  /** A page token, returned from a previous call to FirestoreAdmin.ListFields, that may be used to get the next page of results. */
-  pageToken?: string | undefined;
   /** The filter to apply to list results. Currently, FirestoreAdmin.ListFields only supports listing fields that have been explicitly overridden. To issue this query, call FirestoreAdmin.ListFields with the filter set to `indexConfig.usesAncestorConfig:false`. */
   filter?: string | undefined;
+  /** A page token, returned from a previous call to FirestoreAdmin.ListFields, that may be used to get the next page of results. */
+  pageToken?: string | undefined;
+  /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
+  parent: string;
 }
 export type GoogleFirestoreAdminV1beta2FieldList = Array<GoogleFirestoreAdminV1beta2Field>;
 /** The response for FirestoreAdmin.ListFields. */
@@ -224,14 +224,14 @@ export interface GoogleFirestoreAdminV1beta2ListFieldsResponse {
   fields?: GoogleFirestoreAdminV1beta2FieldList | undefined;
 }
 export interface ListProjectsDatabasesCollectionGroupsIndexesRequest {
-  /** A page token, returned from a previous call to FirestoreAdmin.ListIndexes, that may be used to get the next page of results. */
-  pageToken?: string | undefined;
-  /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
-  parent: string;
   /** The number of results to return. */
   pageSize?: number | undefined;
+  /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
+  parent: string;
   /** The filter to apply to list results. */
   filter?: string | undefined;
+  /** A page token, returned from a previous call to FirestoreAdmin.ListIndexes, that may be used to get the next page of results. */
+  pageToken?: string | undefined;
 }
 /** The response for FirestoreAdmin.ListIndexes. */
 export interface GoogleFirestoreAdminV1beta2ListIndexesResponse {
@@ -446,10 +446,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -474,10 +474,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -552,10 +552,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(16, __c4, 0)),
-          response: S.optional(__S(16, __c4, 0)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
           error: S.optional(__S(18, __c4, 2)),
+          response: S.optional(__S(16, __c4, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -565,9 +565,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          arrayConfig: S.optional(S.String),
           fieldPath: S.optional(S.String),
           order: S.optional(S.String),
-          arrayConfig: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2IndexField" });
     case 1:
@@ -575,9 +575,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           queryScope: S.optional(S.String),
           state: S.optional(S.String),
-          name: S.optional(S.String),
           fields: S.optional(__S(21, __c5, 1)),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2Index" });
@@ -660,10 +660,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reverting: S.optional(S.Boolean),
-          usesAncestorConfig: S.optional(S.Boolean),
           ancestorField: S.optional(S.String),
           indexes: S.optional(__S(40, __c10, 0)),
+          usesAncestorConfig: S.optional(S.Boolean),
+          reverting: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2IndexConfig" });
     case 1:

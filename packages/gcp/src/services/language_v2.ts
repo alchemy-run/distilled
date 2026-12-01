@@ -82,27 +82,55 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+export type AnalyzeEntitiesRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 export type DocumentTypeEnum = "TYPE_UNSPECIFIED" | "PLAIN_TEXT" | "HTML";
 /** Represents the input to API methods. */
 export interface Document {
   /** The content of the input in string format. Cloud audit logging exempt since it is based on user data. */
   content?: string | undefined;
-  /** Optional. The language of the document (if not specified, the language is automatically detected). Both ISO and BCP-47 language codes are accepted. [Language Support](https://cloud.google.com/natural-language/docs/languages) lists currently supported languages for each API method. If the language (either specified by the caller or automatically detected) is not supported by the called API method, an `INVALID_ARGUMENT` error is returned. */
-  languageCode?: string | undefined;
   /** The Google Cloud Storage URI where the file content is located. This URI must be of the form: gs://bucket_name/object_name. For more details, see https://cloud.google.com/storage/docs/reference-uris. NOTE: Cloud Storage object versioning is not supported. */
   gcsContentUri?: string | undefined;
+  /** Optional. The language of the document (if not specified, the language is automatically detected). Both ISO and BCP-47 language codes are accepted. [Language Support](https://cloud.google.com/natural-language/docs/languages) lists currently supported languages for each API method. If the language (either specified by the caller or automatically detected) is not supported by the called API method, an `INVALID_ARGUMENT` error is returned. */
+  languageCode?: string | undefined;
   /** Required. If the type is not set or is `TYPE_UNSPECIFIED`, returns an `INVALID_ARGUMENT` error. */
   type?: DocumentTypeEnum | (string & {}) | undefined;
 }
-export type AnalyzeEntitiesRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The entity analysis request message. */
 export interface AnalyzeEntitiesRequest {
-  /** Required. Input document. */
-  document?: Document | undefined;
   /** The encoding type used by the API to calculate offsets. */
   encodingType?: AnalyzeEntitiesRequestEncodingTypeEnum | (string & {}) | undefined;
+  /** Required. Input document. */
+  document?: Document | undefined;
 }
 export interface AnalyzeEntitiesDocumentsRequest extends AnalyzeEntitiesRequest {}
+export type StringMap = { [key: string]: string | undefined };
+/** Represents the feeling associated with the entire text or entities in the text. */
+export interface Sentiment {
+  /** A non-negative number in the [0, +inf] range, which represents the absolute magnitude of sentiment regardless of score (positive or negative). */
+  magnitude?: number | undefined;
+  /** Sentiment score between -1.0 (negative sentiment) and 1.0 (positive sentiment). */
+  score?: number | undefined;
+}
+export type EntityMentionTypeEnum = "TYPE_UNKNOWN" | "PROPER" | "COMMON";
+/** Represents a text span in the input document. */
+export interface TextSpan {
+  /** The content of the text span, which is a substring of the document. */
+  content?: string | undefined;
+  /** The API calculates the beginning offset of the content in the original document according to the EncodingType specified in the API request. */
+  beginOffset?: number | undefined;
+}
+/** Represents a mention for an entity in the text. Currently, proper noun mentions are supported. */
+export interface EntityMention {
+  /** Probability score associated with the entity. The score shows the probability of the entity mention being the entity type. The score is in (0, 1] range. */
+  probability?: number | undefined;
+  /** For calls to AnalyzeEntitySentiment this field will contain the sentiment expressed for this mention of the entity in the provided document. */
+  sentiment?: Sentiment | undefined;
+  /** The type of the entity mention. */
+  type?: EntityMentionTypeEnum | undefined;
+  /** The mention text. */
+  text?: TextSpan | undefined;
+}
+export type EntityMentionList = Array<EntityMention>;
 export type EntityTypeEnum =
   | "UNKNOWN"
   | "PERSON"
@@ -117,46 +145,18 @@ export type EntityTypeEnum =
   | "DATE"
   | "NUMBER"
   | "PRICE";
-/** Represents the feeling associated with the entire text or entities in the text. */
-export interface Sentiment {
-  /** A non-negative number in the [0, +inf] range, which represents the absolute magnitude of sentiment regardless of score (positive or negative). */
-  magnitude?: number | undefined;
-  /** Sentiment score between -1.0 (negative sentiment) and 1.0 (positive sentiment). */
-  score?: number | undefined;
-}
-/** Represents a text span in the input document. */
-export interface TextSpan {
-  /** The content of the text span, which is a substring of the document. */
-  content?: string | undefined;
-  /** The API calculates the beginning offset of the content in the original document according to the EncodingType specified in the API request. */
-  beginOffset?: number | undefined;
-}
-export type EntityMentionTypeEnum = "TYPE_UNKNOWN" | "PROPER" | "COMMON";
-/** Represents a mention for an entity in the text. Currently, proper noun mentions are supported. */
-export interface EntityMention {
-  /** For calls to AnalyzeEntitySentiment this field will contain the sentiment expressed for this mention of the entity in the provided document. */
-  sentiment?: Sentiment | undefined;
-  /** Probability score associated with the entity. The score shows the probability of the entity mention being the entity type. The score is in (0, 1] range. */
-  probability?: number | undefined;
-  /** The mention text. */
-  text?: TextSpan | undefined;
-  /** The type of the entity mention. */
-  type?: EntityMentionTypeEnum | undefined;
-}
-export type EntityMentionList = Array<EntityMention>;
-export type StringMap = { [key: string]: string | undefined };
 /** Represents a phrase in the text that is a known entity, such as a person, an organization, or location. The API associates information, such as probability and mentions, with entities. */
 export interface Entity {
-  /** The entity type. */
-  type?: EntityTypeEnum | undefined;
-  /** The mentions of this entity in the input document. The API currently supports proper noun mentions. */
-  mentions?: EntityMentionList | undefined;
   /** The representative name for the entity. */
   name?: string | undefined;
-  /** For calls to AnalyzeEntitySentiment this field will contain the aggregate sentiment expressed for this entity in the provided document. */
-  sentiment?: Sentiment | undefined;
   /** Metadata associated with the entity. For the metadata associated with other entity types, see the Type table below. */
   metadata?: StringMap | undefined;
+  /** The mentions of this entity in the input document. The API currently supports proper noun mentions. */
+  mentions?: EntityMentionList | undefined;
+  /** For calls to AnalyzeEntitySentiment this field will contain the aggregate sentiment expressed for this entity in the provided document. */
+  sentiment?: Sentiment | undefined;
+  /** The entity type. */
+  type?: EntityTypeEnum | undefined;
 }
 export type EntityList = Array<Entity>;
 /** The entity analysis response message. */
@@ -171,10 +171,10 @@ export interface AnalyzeEntitiesResponse {
 export type AnalyzeSentimentRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The sentiment analysis request message. */
 export interface AnalyzeSentimentRequest {
-  /** Required. Input document. */
-  document?: Document | undefined;
   /** The encoding type used by the API to calculate sentence offsets. */
   encodingType?: AnalyzeSentimentRequestEncodingTypeEnum | (string & {}) | undefined;
+  /** Required. Input document. */
+  document?: Document | undefined;
 }
 export interface AnalyzeSentimentDocumentsRequest extends AnalyzeSentimentRequest {}
 /** Represents a sentence in the input document. */
@@ -189,61 +189,61 @@ export type SentenceList = Array<Sentence>;
 export interface AnalyzeSentimentResponse {
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
   languageCode?: string | undefined;
-  /** The sentiment for all the sentences in the document. */
-  sentences?: SentenceList | undefined;
   /** The overall sentiment of the input document. */
   documentSentiment?: Sentiment | undefined;
   /** Whether the language is officially supported. The API may still return a response when the language is not supported, but it is on a best effort basis. */
   languageSupported?: boolean | undefined;
+  /** The sentiment for all the sentences in the document. */
+  sentences?: SentenceList | undefined;
 }
-export type AnnotateTextRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** All available features. Setting each one to true will enable that specific analysis for the input. */
 export interface AnnotateTextRequestFeatures {
-  /** Optional. Classify the full document into categories. */
-  classifyText?: boolean | undefined;
+  /** Optional. Moderate the document for harmful and sensitive categories. */
+  moderateText?: boolean | undefined;
   /** Optional. Extract entities. */
   extractEntities?: boolean | undefined;
   /** Optional. Extract document-level sentiment. */
   extractDocumentSentiment?: boolean | undefined;
-  /** Optional. Moderate the document for harmful and sensitive categories. */
-  moderateText?: boolean | undefined;
+  /** Optional. Classify the full document into categories. */
+  classifyText?: boolean | undefined;
 }
+export type AnnotateTextRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The request message for the text annotation API, which can perform multiple analysis types in one call. */
 export interface AnnotateTextRequest {
   /** Required. Input document. */
   document?: Document | undefined;
-  /** The encoding type used by the API to calculate offsets. */
-  encodingType?: AnnotateTextRequestEncodingTypeEnum | (string & {}) | undefined;
   /** Required. The enabled features. */
   features?: AnnotateTextRequestFeatures | undefined;
+  /** The encoding type used by the API to calculate offsets. */
+  encodingType?: AnnotateTextRequestEncodingTypeEnum | (string & {}) | undefined;
 }
 export interface AnnotateTextDocumentsRequest extends AnnotateTextRequest {}
 /** Represents a category returned from the text classifier. */
 export interface ClassificationCategory {
-  /** The name of the category representing the document. */
-  name?: string | undefined;
   /** Optional. The classifier's severity of the category. This is only present when the ModerateTextRequest.ModelVersion is set to MODEL_VERSION_2, and the corresponding category has a severity score. */
   severity?: number | undefined;
   /** The classifier's confidence of the category. Number represents how certain the classifier is that this category represents the given text. */
   confidence?: number | undefined;
+  /** The name of the category representing the document. */
+  name?: string | undefined;
 }
 export type ClassificationCategoryList = Array<ClassificationCategory>;
 /** The text annotations response message. */
 export interface AnnotateTextResponse {
-  /** Sentences in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
-  sentences?: SentenceList | undefined;
-  /** The overall sentiment for the document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
-  documentSentiment?: Sentiment | undefined;
-  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
-  languageCode?: string | undefined;
-  /** Harmful and sensitive categories identified in the input document. */
-  moderationCategories?: ClassificationCategoryList | undefined;
-  /** Whether the language is officially supported by all requested features. The API may still return a response when the language is not supported, but it is on a best effort basis. */
-  languageSupported?: boolean | undefined;
   /** Categories identified in the input document. */
   categories?: ClassificationCategoryList | undefined;
   /** Entities, along with their semantic information, in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_entities . */
   entities?: EntityList | undefined;
+  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
+  languageCode?: string | undefined;
+  /** Sentences in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
+  sentences?: SentenceList | undefined;
+  /** The overall sentiment for the document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
+  documentSentiment?: Sentiment | undefined;
+  /** Whether the language is officially supported by all requested features. The API may still return a response when the language is not supported, but it is on a best effort basis. */
+  languageSupported?: boolean | undefined;
+  /** Harmful and sensitive categories identified in the input document. */
+  moderationCategories?: ClassificationCategoryList | undefined;
 }
 /** The document classification request message. */
 export interface ClassifyTextRequest {
@@ -253,12 +253,12 @@ export interface ClassifyTextRequest {
 export interface ClassifyTextDocumentsRequest extends ClassifyTextRequest {}
 /** The document classification response message. */
 export interface ClassifyTextResponse {
-  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
-  languageCode?: string | undefined;
   /** Categories representing the input document. */
   categories?: ClassificationCategoryList | undefined;
   /** Whether the language is officially supported. The API may still return a response when the language is not supported, but it is on a best effort basis. */
   languageSupported?: boolean | undefined;
+  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
+  languageCode?: string | undefined;
 }
 export type ModerateTextRequestModelVersionEnum =
   | "MODEL_VERSION_UNSPECIFIED"
@@ -274,12 +274,12 @@ export interface ModerateTextRequest {
 export interface ModerateTextDocumentsRequest extends ModerateTextRequest {}
 /** The document moderation response message. */
 export interface ModerateTextResponse {
-  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
-  languageCode?: string | undefined;
-  /** Harmful and sensitive categories representing the input document. */
-  moderationCategories?: ClassificationCategoryList | undefined;
   /** Whether the language is officially supported. The API may still return a response when the language is not supported, but it is on a best effort basis. */
   languageSupported?: boolean | undefined;
+  /** Harmful and sensitive categories representing the input document. */
+  moderationCategories?: ClassificationCategoryList | undefined;
+  /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language_code field for more details. */
+  languageCode?: string | undefined;
 }
 export type AnalyzeEntitiesDocumentsError =
   | NotFound
@@ -409,8 +409,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(24, __c3, 0)),
           encodingType: S.optional(S.String),
+          document: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesRequest" });
   }
@@ -439,8 +439,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
-          languageCode: S.optional(S.String),
           gcsContentUri: S.optional(S.String),
+          languageCode: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Document" });
@@ -449,26 +449,26 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          sentiment: S.optional(__S(16, __c2, 0)),
           probability: S.optional(S.Number),
-          text: S.optional(__S(17, __c2, 1)),
+          sentiment: S.optional(__S(16, __c2, 0)),
           type: S.optional(S.String),
+          text: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "EntityMention" });
-    case 1:
-      return S.Array(__S(32, __c4, 0));
     case 2:
-      return S.Record(S.String, S.String);
+      return S.Array(__S(33, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          mentions: S.optional(__S(33, __c4, 1)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(32, __c4, 0)),
+          mentions: S.optional(__S(34, __c4, 2)),
           sentiment: S.optional(__S(16, __c2, 0)),
-          metadata: S.optional(__S(34, __c4, 2)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Entity" });
     case 4:
@@ -491,9 +491,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           languageCode: S.optional(S.String),
-          sentences: S.optional(__S(49, __c6, 1)),
           documentSentiment: S.optional(__S(16, __c2, 0)),
           languageSupported: S.optional(S.Boolean),
+          sentences: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "AnalyzeSentimentResponse" });
   }
@@ -516,18 +516,18 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          classifyText: S.optional(S.Boolean),
+          moderateText: S.optional(S.Boolean),
           extractEntities: S.optional(S.Boolean),
           extractDocumentSentiment: S.optional(S.Boolean),
-          moderateText: S.optional(S.Boolean),
+          classifyText: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AnnotateTextRequestFeatures" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           document: S.optional(__S(24, __c3, 0)),
-          encodingType: S.optional(S.String),
           features: S.optional(__S(56, __c7, 0)),
+          encodingType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnnotateTextRequest" });
     case 2:
@@ -543,13 +543,13 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sentences: S.optional(__S(49, __c6, 1)),
-          documentSentiment: S.optional(__S(16, __c2, 0)),
-          languageCode: S.optional(S.String),
-          moderationCategories: S.optional(__S(65, __c8, 1)),
-          languageSupported: S.optional(S.Boolean),
           categories: S.optional(__S(65, __c8, 1)),
           entities: S.optional(__S(36, __c4, 4)),
+          languageCode: S.optional(S.String),
+          sentences: S.optional(__S(49, __c6, 1)),
+          documentSentiment: S.optional(__S(16, __c2, 0)),
+          languageSupported: S.optional(S.Boolean),
+          moderationCategories: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "AnnotateTextResponse" });
   }
@@ -559,9 +559,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           severity: S.optional(S.Number),
           confidence: S.optional(S.Number),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClassificationCategory" });
     case 1:
@@ -589,9 +589,9 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           categories: S.optional(__S(65, __c8, 1)),
           languageSupported: S.optional(S.Boolean),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClassifyTextResponse" });
   }
@@ -618,9 +618,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
-          moderationCategories: S.optional(__S(65, __c8, 1)),
           languageSupported: S.optional(S.Boolean),
+          moderationCategories: S.optional(__S(65, __c8, 1)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModerateTextResponse" });
   }

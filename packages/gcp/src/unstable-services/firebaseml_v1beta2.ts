@@ -83,32 +83,24 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type StringList = Array<string>;
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
-/** This resource represents a long-running operation that is the result of a network API call. */
-export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+/** State common to all model types. Includes publishing and validation information. */
+export interface ModelState {
+  /** Output only. Indicates the latest validation error on the model if any. A model may have validation errors if there were problems during the model creation/update. e.g. in the case of a TfLiteModel, if a tflite model file was missing or in the wrong format. This field will be empty for valid models. */
+  validationError?: Status | undefined;
+  /** Indicates if this model has been published. */
+  published?: boolean | undefined;
 }
-export type OperationList = Array<Operation>;
 /** Information that is specific to TfLite models. */
 export interface TfLiteModel {
   /** The TfLite file containing the model. (Stored in Google Cloud). The gcs_tflite_uri should have form: gs://some-bucket/some-model.tflite Note: If you update the file in the original location, it is necessary to call UpdateModel for ML to pick up and validate the updated file. */
@@ -118,35 +110,43 @@ export interface TfLiteModel {
   /** Output only. The size of the TFLite model */
   sizeBytes?: string | undefined;
 }
-/** State common to all model types. Includes publishing and validation information. */
-export interface ModelState {
-  /** Indicates if this model has been published. */
-  published?: boolean | undefined;
-  /** Output only. Indicates the latest validation error on the model if any. A model may have validation errors if there were problems during the model creation/update. e.g. in the case of a TfLiteModel, if a tflite model file was missing or in the wrong format. This field will be empty for valid models. */
-  validationError?: Status | undefined;
+/** This resource represents a long-running operation that is the result of a network API call. */
+export interface Operation {
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
+export type OperationList = Array<Operation>;
+export type StringList = Array<string>;
 /** An ML model hosted in Firebase ML */
 export interface Model {
-  /** User defined tags which can be used to group/filter models during listing */
-  tags?: StringList | undefined;
-  /** Output only. Timestamp when this model was created in Firebase ML. */
-  createTime?: string | undefined;
-  /** Output only. The model_hash will change if a new file is available for download. */
-  modelHash?: string | undefined;
-  /** Output only. Timestamp when this model was updated in Firebase ML. */
-  updateTime?: string | undefined;
-  /** Required. The name of the model to create. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores(_) and ASCII digits 0-9. It must start with a letter. */
-  displayName?: string | undefined;
-  /** Output only. Lists operation ids associated with this model whose status is NOT done. */
-  activeOperations?: OperationList | undefined;
+  /** State common to all model types. Includes publishing and validation information. */
+  state?: ModelState | undefined;
   /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
   name?: string | undefined;
   /** Output only. See RFC7232 https://tools.ietf.org/html/rfc7232#section-2.3 */
   etag?: string | undefined;
   /** A TFLite Model */
   tfliteModel?: TfLiteModel | undefined;
-  /** State common to all model types. Includes publishing and validation information. */
-  state?: ModelState | undefined;
+  /** Output only. Timestamp when this model was created in Firebase ML. */
+  createTime?: string | undefined;
+  /** Output only. Lists operation ids associated with this model whose status is NOT done. */
+  activeOperations?: OperationList | undefined;
+  /** Output only. Timestamp when this model was updated in Firebase ML. */
+  updateTime?: string | undefined;
+  /** User defined tags which can be used to group/filter models during listing */
+  tags?: StringList | undefined;
+  /** Required. The name of the model to create. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores(_) and ASCII digits 0-9. It must start with a letter. */
+  displayName?: string | undefined;
+  /** Output only. The model_hash will change if a new file is available for download. */
+  modelHash?: string | undefined;
 }
 export interface CreateProjectsModelsRequest extends Model {
   /** Required. The parent project resource where the model is to be created. The parent must have the form `projects/{project_id}` */
@@ -183,10 +183,10 @@ export interface GetProjectsOperationsRequest {
   name: string;
 }
 export interface ListProjectsModelsRequest {
-  /** Required. The name of the parent to list models for. The parent must have the form `projects/{project_id}' */
-  parent: string;
   /** A filter for the list e.g. 'tags: abc' to list models which are tagged with "abc" */
   filter?: string | undefined;
+  /** Required. The name of the parent to list models for. The parent must have the form `projects/{project_id}' */
+  parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The maximum number of items to return */
@@ -195,16 +195,16 @@ export interface ListProjectsModelsRequest {
 export type ModelList = Array<Model>;
 /** The response for list models */
 export interface ListModelsResponse {
-  /** The list of models */
-  models?: ModelList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The list of models */
+  models?: ModelList | undefined;
 }
 export interface PatchProjectsModelsRequest extends Omit<Model, "name"> {
-  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
-  name: string;
   /** The update mask */
   updateMask?: string | undefined;
+  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
+  name: string;
 }
 export type CreateProjectsModelsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Creates a model in Firebase ML. The longrunning operation will eventually return a Model */
@@ -342,8 +342,8 @@ function __c0(j: number): any {
         S.Extend(
           __S(28, __c3, 4),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -383,9 +383,9 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(17, __c2, 1)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
@@ -393,9 +393,9 @@ function __c2(j: number): any {
         S.Struct({
           metadata: S.optional(__S(16, __c2, 0)),
           error: S.optional(__S(18, __c2, 2)),
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
           response: S.optional(__S(16, __c2, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -403,10 +403,13 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          validationError: S.optional(__S(18, __c2, 2)),
+          published: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ModelState" });
     case 1:
-      return S.Array(__S(19, __c2, 3));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           gcsTfliteUri: S.optional(S.String),
@@ -414,26 +417,23 @@ function __c3(j: number): any {
           sizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "TfLiteModel" });
+    case 2:
+      return S.Array(__S(19, __c2, 3));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          published: S.optional(S.Boolean),
-          validationError: S.optional(__S(18, __c2, 2)),
-        }),
-      ).annotate({ identifier: "ModelState" });
+      return S.Array(S.String);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(24, __c3, 0)),
-          createTime: S.optional(S.String),
-          modelHash: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          activeOperations: S.optional(__S(25, __c3, 1)),
+          state: S.optional(__S(24, __c3, 0)),
           name: S.optional(S.String),
           etag: S.optional(S.String),
-          tfliteModel: S.optional(__S(26, __c3, 2)),
-          state: S.optional(__S(27, __c3, 3)),
+          tfliteModel: S.optional(__S(25, __c3, 1)),
+          createTime: S.optional(S.String),
+          activeOperations: S.optional(__S(26, __c3, 2)),
+          updateTime: S.optional(S.String),
+          tags: S.optional(__S(27, __c3, 3)),
+          displayName: S.optional(S.String),
+          modelHash: S.optional(S.String),
         }),
       ).annotate({ identifier: "Model" });
   }
@@ -518,8 +518,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -535,8 +535,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          models: S.optional(__S(65, __c8, 1)),
           nextPageToken: S.optional(S.String),
+          models: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "ListModelsResponse" });
   }

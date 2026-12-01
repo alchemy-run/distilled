@@ -86,12 +86,12 @@ export class NotFound
 export type StringList = Array<string>;
 /** Request to kick off an Archive job. */
 export interface ArchiveInitiatePortabilityRequest {
-  /** The resources from which you're exporting data. These values have a 1:1 correspondence with the OAuth scopes. */
-  resources?: StringList | undefined;
   /** Optional. The timestamp that represents the starting point for the data you are exporting. If the start_time is not specified in the InitiatePortabilityArchiveRequest, the field is set to the earliest available data. */
   startTime?: string | undefined;
   /** Optional. The timestamp that represents the end point for the data you are exporting. If the end_time is not specified in the InitiatePortabilityArchiveRequest, this field is set to the latest available data. */
   endTime?: string | undefined;
+  /** The resources from which you're exporting data. These values have a 1:1 correspondence with the OAuth scopes. */
+  resources?: StringList | undefined;
 }
 export interface ArchiveInitiatePortabilityRequest_ extends ArchiveInitiatePortabilityRequest {}
 export type ArchiveInitiatePortabilityResponseAccessTypeEnum =
@@ -100,10 +100,10 @@ export type ArchiveInitiatePortabilityResponseAccessTypeEnum =
   | "ACCESS_TYPE_TIME_BASED";
 /** Response from initiating an Archive job. */
 export interface ArchiveInitiatePortabilityResponse {
-  /** The access type of the Archive job initiated by the API. */
-  accessType?: ArchiveInitiatePortabilityResponseAccessTypeEnum | undefined;
   /** The archive job ID that is initiated in the API. This can be used to get the state of the job. */
   archiveJobId?: string | undefined;
+  /** The access type of the Archive job initiated by the API. */
+  accessType?: ArchiveInitiatePortabilityResponseAccessTypeEnum | undefined;
 }
 /** Request to cancel a Portability Archive job. */
 export interface CancelPortabilityArchiveRequest {}
@@ -291,9 +291,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(4, __c1, 0)),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          resources: S.optional(__S(4, __c1, 0)),
         }),
       ).annotate({ identifier: "ArchiveInitiatePortabilityRequest" });
     case 1:
@@ -309,8 +309,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessType: S.optional(S.String),
           archiveJobId: S.optional(S.String),
+          accessType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArchiveInitiatePortabilityResponse" });
   }
