@@ -266,6 +266,86 @@ describe("trace context without an exporter", () => {
   });
 });
 
+// The app's switches for one call or one SDK: no trace header, no
+// operation span (issue #1942).
+describe("propagation and operation spans turned off", () => {
+  const w3c = propagatingOp("w3c");
+  const xray = propagatingOp(TxXray.propagate);
+  const recording = () => {
+    const spans: Tracer.NativeSpan[] = [];
+    const tracer = Tracer.make({
+      span(options) {
+        const span = new Tracer.NativeSpan(options);
+        spans.push(span);
+        return span;
+      },
+    });
+    return { spans, tracer };
+  };
+
+  test("propagation none: no trace header from the parent, in either format", async () => {
+    const wrap = (effect: Effect.Effect<any, any, any>) =>
+      Effect.withParentSpan(effect, PARENT).pipe(Effect.provide(Telemetry.propagation("none")));
+    expect((await sentHeaders(w3c, wrap)).traceparent).toBeUndefined();
+    expect((await sentHeaders(xray, wrap))["x-amzn-trace-id"]).toBeUndefined();
+  });
+
+  test("propagation none with an exporter: the span is recorded, the header is not sent", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(
+        Effect.provide(Telemetry.propagation("none")),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toHaveLength(1);
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("operation spans off with an exporter: no span, and the parent's header as without one", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(
+        Effect.provide(Telemetry.operationSpans(false)),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toEqual([]);
+    expect(headers.traceparent).toBe("00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01");
+  });
+
+  test("both off with an exporter: no span and no header", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(
+        Effect.provide(
+          Layer.mergeAll(Telemetry.propagation("none"), Telemetry.operationSpans(false)),
+        ),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toEqual([]);
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("an operation bound under the setting keeps it when called elsewhere", async () => {
+    // `yield* operation`, as an SDK's client layer binds it.
+    const bind = (w3c as any).asEffect() as Effect.Effect<
+      (input: Record<string, unknown>) => Effect.Effect<any, any, any>
+    >;
+    const bound = await Effect.runPromise(bind.pipe(Effect.provide(Telemetry.propagation("none"))));
+    const headers = await sentHeaders(bound, (effect) => Effect.withParentSpan(effect, PARENT));
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("propagation none: no trace context written into the messages", async () => {
+    const input = { queue: "orders", MessageAttributes: { kind: { DataType: "String" } } };
+    const { spans, bodies } = await runQueue(sendMessage, input, {}, Telemetry.propagation("none"));
+    expect(spans).toHaveLength(1);
+    expect((bodies[0] as any).MessageAttributes).toEqual({ kind: { DataType: "String" } });
+  });
+});
+
 // A queue-like REST operation: messages carry trace context, the response
 // returns messages, the host gets a host rule.
 const QUEUE_TELEMETRY: Telemetry.ServiceTelemetry = {
@@ -324,6 +404,7 @@ const runQueue = async (
   op: (input: Record<string, unknown>) => Effect.Effect<any, any, any>,
   input: Record<string, unknown>,
   responseBody: unknown = {},
+  extra: Layer.Layer<never> = Layer.empty,
 ) => {
   const spans: Tracer.NativeSpan[] = [];
   const bodies: unknown[] = [];
@@ -351,7 +432,7 @@ const runQueue = async (
   );
   await Effect.runPromise(
     op(input).pipe(
-      Effect.provide(Layer.mergeAll(http, Layer.succeed(Creds, { token: "t" }))),
+      Effect.provide(Layer.mergeAll(http, Layer.succeed(Creds, { token: "t" }), extra)),
       Effect.provideService(Tracer.Tracer, tracer),
     ) as Effect.Effect<unknown>,
   );

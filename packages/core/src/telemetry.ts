@@ -35,6 +35,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
@@ -104,6 +105,8 @@ export const Debug = /*@__PURE__*/ Context.Reference<DebugHooks | undefined>(
 export interface Call {
   readonly span: Tracer.Span;
   readonly info: OperationInfo;
+  /** The trace header format requests carry; undefined sends none ({@link Propagation}). */
+  readonly propagate: ServiceTelemetry["propagate"];
   attempt: Tracer.Span | undefined;
   readonly retryErrors: Array<string>;
   retryDelayMs: number;
@@ -113,6 +116,57 @@ export const OperationSpan = /*@__PURE__*/ Context.Reference<Call | undefined>(
   "@distilled.cloud/core/Telemetry/OperationSpan",
   { defaultValue: () => undefined },
 );
+
+/**
+ * Whether calls send trace context to the provider: `"service"`, the
+ * default, as the service's trait says (a `traceparent` or X-Ray header, and
+ * the trace context an operation writes into its messages); `"none"`, no
+ * trace context at all, with or without an exporter. Set it with
+ * {@link propagation}.
+ */
+export const Propagation = /*@__PURE__*/ Context.Reference<"service" | "none">(
+  "@distilled.cloud/core/Telemetry/Propagation",
+  { defaultValue: () => "service" },
+);
+
+/**
+ * Whether calls record an operation span when an exporter is installed
+ * (`true`, the default). With `false` a call runs as it does without an
+ * exporter: no operation span, no HTTP span, and the caller's parent span
+ * still forwarded unless {@link Propagation} is `"none"`. Set it with
+ * {@link operationSpans}.
+ */
+export const RecordOperationSpans = /*@__PURE__*/ Context.Reference<boolean>(
+  "@distilled.cloud/core/Telemetry/RecordOperationSpans",
+  { defaultValue: () => true },
+);
+
+/**
+ * Send no trace context to the provider (`"none"`), or what the service's
+ * trait says (`"service"`, the default). Provide it around one call, or
+ * where an SDK's operations are bound (`yield* operation`) to cover every
+ * call made through them:
+ *
+ * ```ts
+ * import { Telemetry } from "@distilled.cloud/core";
+ *
+ * sendMessage(input).pipe(Effect.provide(Telemetry.propagation("none")));
+ * ```
+ *
+ * A setting on the calling fiber wins over the one an operation was bound
+ * under. The app's own tracer and spans are not changed.
+ */
+export const propagation = (mode: "service" | "none"): Layer.Layer<never> =>
+  Layer.succeed(Propagation, mode);
+
+/**
+ * Record no operation span (`false`) for the calls it is provided to, even
+ * with an exporter; `true` is the default. Scoped like {@link propagation}.
+ * Spans that `TelemetryDebug.layer` adds are still recorded when it is
+ * provided.
+ */
+export const operationSpans = (enabled: boolean): Layer.Layer<never> =>
+  Layer.succeed(RecordOperationSpans, enabled);
 
 /**
  * The untraced call's propagation (no exporter, so no operation span): the
@@ -564,7 +618,7 @@ const tracedExecute = (
     );
   }
   annotateRequest(context, request.method, request.url);
-  const propagate = call.info.propagate;
+  const propagate = call.propagate;
   if (propagate !== undefined) request = traceHeader(request, propagate, call.attempt ?? call.span);
   return Effect.map(client.execute(request), (response) => {
     annotateResponse(
@@ -693,11 +747,16 @@ const exporting = (fiber: Fiber.Fiber<unknown, unknown>): boolean => {
  *                would see it); the failure frame still names the call.
  *                Requests still carry the caller's parent span, if any,
  *                in the service's trace header (`traceparent`, X-Ray).
+ *                `operationSpans(false)` runs a call this way with an
+ *                exporter too.
  *   operation:   one CLIENT span. Effect's HTTP span is switched off and
  *                protocols copy its facts (status, host, request id) onto
  *                this span, so one span per call.
  *   debug:       the span is the parent of Effect's HTTP span (one per
  *                attempt) and of distilled's internal spans.
+ *
+ * `propagation("none")` drops every trace header and the trace context an
+ * operation writes into its messages, in all three.
  *
  * Failures set `error.type` to the error's tag; Effect sets the status.
  * An operation whose trait names a streamed output member (`stream`:
@@ -728,11 +787,12 @@ const traceCall = <A, E, R>(
   input: unknown,
   run: (input: unknown) => Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, R> => {
-  if (!exporting(fiber)) {
+  const silent = fiber.getRef(Propagation) === "none";
+  const propagate = silent ? undefined : info.propagate;
+  if (!exporting(fiber) || !fiber.getRef(RecordOperationSpans)) {
     let body = run(input);
     if (debug === undefined)
       body = Effect.provideService(body, HttpClient.TracerDisabledWhen, always);
-    const propagate = info.propagate;
     if (propagate !== undefined) {
       const span = Context.getOrUndefined(fiber.context, Tracer.ParentSpan);
       if (span !== undefined) body = Effect.provideService(body, Forward, { span, propagate });
@@ -747,7 +807,7 @@ const traceCall = <A, E, R>(
   const hooks = fiber.getRef(Hooks);
   const inSpan = (span: Tracer.Span): Effect.Effect<A, E, R> => {
     const extract = info.extract;
-    let sent = info.inject === undefined ? input : info.inject(span, input);
+    let sent = info.inject === undefined || silent ? input : info.inject(span, input);
     if (extract !== undefined) sent = extract.request(sent);
     let body = Effect.tapError(run(sent), (error) =>
       Effect.sync(() => span.attribute("error.type", tagOf(error))),
@@ -773,6 +833,7 @@ const traceCall = <A, E, R>(
     const call: Call = {
       span,
       info,
+      propagate,
       attempt: undefined,
       retryErrors: [],
       retryDelayMs: 0,
