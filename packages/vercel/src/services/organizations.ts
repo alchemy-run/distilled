@@ -116,6 +116,8 @@ export interface Organization {
   /** The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer. */
   name?: string | undefined;
   organizationId: string;
+  /** Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations. */
+  requiresAuthentication?: boolean | undefined;
   slug: string;
   teamCount: number;
   teamId: string;
@@ -228,7 +230,23 @@ export interface ListOrganizationDsyncGroupsResponse {
   groups: ListOrganizationDsyncGroupsResponseGroupsList;
 }
 export interface ListOrganizationsRequest {}
-export type ListOrganizationsResponseOrganizationsList = Array<Organization>;
+export interface ListOrganizationsResponseOrganizationsItem {
+  avatar: string | null;
+  createdAt: string;
+  /** The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer. */
+  name?: string | undefined;
+  organizationId: string;
+  /** Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations. */
+  requiresAuthentication?: boolean | undefined;
+  slug: string;
+  teamCount: number;
+  teamId: string;
+  updatedAt: string;
+  /** The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role. */
+  userRole?: string | undefined;
+}
+export type ListOrganizationsResponseOrganizationsList =
+  Array<ListOrganizationsResponseOrganizationsItem>;
 export interface ListOrganizationsResponse {
   organizations: ListOrganizationsResponseOrganizationsList;
 }
@@ -806,6 +824,7 @@ function __c8(j: number): any {
           createdAt: S.String,
           name: S.optional(S.String),
           organizationId: S.String,
+          requiresAuthentication: S.optional(S.Boolean),
           slug: S.String,
           teamCount: S.Number,
           teamId: S.String,
