@@ -23,6 +23,8 @@ import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
+  authSymbol,
+  basicAuthSymbol,
   bodySymbol,
   commaDelimitedSymbol,
   deepQuerySymbol,
@@ -37,6 +39,7 @@ import {
   querySymbol,
   stringEncodedSymbol,
   unionCasesSymbol,
+  type AuthAnnotation,
   type ErrorMatcher,
   type ErrorTextMatcher,
   type HttpTrait,
@@ -609,13 +612,16 @@ const flattenToFormPairs = (obj: Record<string, unknown>, prefix = ""): Array<[s
 export const binaryBodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/binary-body");
 
 /** How an input member binds to the request. */
-type Bind = "label" | "header" | "query" | "deepQuery" | "file" | "httpBody" | "body";
+type Bind = "label" | "header" | "query" | "deepQuery" | "file" | "httpBody" | "body" | "basicAuth";
 
 /** One input member, with its binding read from the schema once. */
 interface MemberPlan {
   readonly key: string;
   readonly bind: Bind;
-  /** Label token, lower-cased header name, query name or body wire name. */
+  /**
+   * Label token, lower-cased header name, query name or body wire name;
+   * `"username"` or `"password"` for a `BasicAuth` member.
+   */
   readonly name: string;
   readonly type: AST.AST;
   /** `LabelEncoding` characters kept unescaped. */
@@ -641,6 +647,10 @@ interface RequestPlan {
   readonly known: ReadonlySet<string>;
   /** The schema declares a member that is sent in the body. */
   readonly hasBodyMembers: boolean;
+  /** The operation's own authentication (`Auth()`), when it has one. */
+  readonly auth: AuthAnnotation | undefined;
+  /** The `BasicAuth("username")` member's key, for `Auth("basic")`. */
+  readonly basicUsername: string | undefined;
 }
 
 const plans = /*@__PURE__*/ new WeakMap<AST.AST, RequestPlan>();
@@ -653,16 +663,27 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
     return new SdkError({ message: "operation input is missing the Http() trait" });
   }
   const rootDict = getAnn(inputAst, keyDictionarySymbol) as KeyDictionaryEntries | undefined;
+  const auth = getAnn(inputAst, authSymbol) as AuthAnnotation | undefined;
+  const isBasic = auth?.scheme === "basic";
   const members: MemberPlan[] = [];
   const known = new Set<string>();
   let hasBodyMembers = false;
+  let basicUsername: string | undefined;
   for (const prop of getProps(inputAst)) {
     const key = String(prop.name);
     known.add(key);
     let bind: Bind;
     let name: string;
     let greedy = false;
-    if (hasPropAnn(prop, labelSymbol)) {
+    const basic = getPropAnn(prop, basicAuthSymbol);
+    if (basic !== undefined) {
+      if (!isBasic) {
+        return new SdkError({ message: `BasicAuth on non-basic op: ${key}` });
+      }
+      bind = "basicAuth";
+      name = basic === "username" ? "username" : "password";
+      if (name === "username") basicUsername = key;
+    } else if (hasPropAnn(prop, labelSymbol)) {
       bind = "label";
       name = nameOf(prop, labelSymbol);
       greedy = http.uri.includes(`{${name}+}`);
@@ -699,7 +720,10 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
   }
-  plan = { http, rootDict, members, known, hasBodyMembers };
+  if (isBasic && basicUsername === undefined) {
+    return new SdkError({ message: 'Auth("basic") missing BasicAuth("username")' });
+  }
+  plan = { http, rootDict, members, known, hasBodyMembers, auth, basicUsername };
   plans.set(inputAst, plan);
   return plan;
 };
@@ -903,6 +927,12 @@ export const originFromConfig = (
  * `FormDataFile()` members become multipart file parts, and everything else
  * is a JSON body field (wire-named via `Body()` / `KeyDictionary`).
  *
+ * An operation marked `Auth("none")` or `Auth("basic")` drops the
+ * `Authorization` header from `headers` (the credentials'), so every
+ * protocol built on this function honors it. `Auth("basic")` then sends
+ * `Authorization: Basic base64(user:password)` from its `BasicAuth()`
+ * members, which go nowhere else.
+ *
  * The schema is read once per input schema (see `planFor`); later calls only
  * walk the input value.
  *
@@ -913,9 +943,11 @@ export const originFromConfig = (
  * `.` or `..` (for a greedy `{name+}` label, when any of its segments is),
  * is `""` and the schema marks it required, or has a lone UTF-16 surrogate,
  * and when a JSON body holds a value JSON cannot carry (a `BigInt`, an
- * object that contains itself).
+ * object that contains itself), and for `Auth("basic")` when the user id is
+ * left out or holds `:`.
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
- * trait (a codegen bug the generator refuses).
+ * trait, or pairs `Auth("basic")` and `BasicAuth()` members wrongly (codegen
+ * bugs the generator refuses).
  */
 export const buildRequest = (
   options: BuildRequestOptions,
@@ -939,10 +971,12 @@ const requestOrInvalid = ({
   const inputObj = (input ?? {}) as Record<string, unknown>;
   const plan = planFor(inputAst);
   if (plan instanceof SdkError) return plan;
-  const { http, rootDict, members, known } = plan;
+  const { http, rootDict, members, known, auth, basicUsername } = plan;
   let hasBodyMembers = plan.hasBodyMembers;
 
   const headers: Record<string, string> = { ...baseHeaders };
+  let basicUser: string | undefined;
+  let basicPassword = "";
   const body: Record<string, unknown> = {};
   let bodyKeys = 0;
   let rawBody: unknown; // whole-body member (T.HttpBody) -- sent as-is
@@ -1020,6 +1054,10 @@ const requestOrInvalid = ({
         rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
         rawBinary = m.binary;
         break;
+      case "basicAuth":
+        if (m.name === "username") basicUser = String(value);
+        else basicPassword = String(value);
+        break;
       default:
         // T.StringEncoded(): the API takes this member's value only as its
         // string spelling (`true` -> `"true"`), while the TS surface keeps the
@@ -1048,6 +1086,11 @@ const requestOrInvalid = ({
       : value;
     bodyKeys++;
     hasBodyMembers = true;
+  }
+
+  if (auth !== undefined) {
+    const err = auth.apply(headers, basicUsername, basicUser, basicPassword);
+    if (err !== undefined) return new InvalidInput({ member: basicUsername ?? "", message: err });
   }
 
   const qs = query === undefined ? "" : query.toString();

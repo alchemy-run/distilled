@@ -5,6 +5,7 @@ import { InvalidInput } from "../src/errors.ts";
 import { buildRequest, mapKeys } from "../src/protocol-http.ts";
 import { SensitiveValue, wrapSensitive } from "../src/protocol-rest.ts";
 import * as S from "../src/schema.ts";
+import { SdkError } from "../src/sdk-error.ts";
 import * as T from "../src/trait.ts";
 
 /**
@@ -479,5 +480,135 @@ describe("UnionCases member dictionaries", () => {
         dict,
       ),
     ).toEqual({ type: "service", name: "A", service: "s", props: wire });
+  });
+});
+
+describe("operation authentication", () => {
+  const DefaultInput = S.Struct({ value: S.optional(S.String) }).pipe(
+    T.Http({ method: "POST", uri: "/default" }),
+  );
+  const NoneInput = S.Struct({
+    id: S.String.pipe(T.Label()),
+    content: S.optional(S.String),
+  }).pipe(T.Http({ method: "POST", uri: "/webhooks/{id}" }), T.Auth("none"));
+  const BasicFormInput = S.Struct({
+    client_id: S.String.pipe(T.BasicAuth("username")),
+    client_secret: S.optional(S.String.pipe(T.BasicAuth("password"))),
+    grant_type: S.String,
+  }).pipe(
+    T.Http({ method: "POST", uri: "/oauth/token", contentType: "form-urlencoded" }),
+    T.Auth("basic"),
+  );
+
+  test("default operations keep the credentials' Authorization header", () => {
+    const request = Effect.runSync(
+      buildRequest({
+        input: { value: "ok" },
+        inputAst: DefaultInput.ast,
+        baseUrl: "https://example.test",
+        headers: { Authorization: "Bearer cred-token", "X-Other": "kept" },
+      }),
+    );
+    expect(request.headers.authorization).toBe("Bearer cred-token");
+    expect(request.headers["x-other"]).toBe("kept");
+  });
+
+  test('Auth("none") drops Authorization in any case and keeps other headers', () => {
+    for (const key of ["Authorization", "authorization", "AUTHORIZATION"]) {
+      const request = Effect.runSync(
+        buildRequest({
+          input: { id: "wh_1", content: "hello" },
+          inputAst: NoneInput.ast,
+          baseUrl: "https://example.test",
+          headers: { [key]: "Bot cred-token", "X-Other": "kept" },
+        }),
+      );
+      expect(request.headers.authorization).toBeUndefined();
+      expect(request.headers["x-other"]).toBe("kept");
+    }
+  });
+
+  test('Auth("basic") encodes UTF-8 Basic auth and excludes BasicAuth members from the body', () => {
+    const request = Effect.runSync(
+      buildRequest({
+        input: { client_id: "id", client_secret: "s\u00e9:cret", grant_type: "authorization_code" },
+        inputAst: BasicFormInput.ast,
+        baseUrl: "https://example.test",
+        headers: { Authorization: "Bearer cred-token", "X-Other": "kept" },
+      }),
+    );
+    expect(request.headers.authorization).toBe("Basic aWQ6c8OpOmNyZXQ=");
+    expect(request.headers["x-other"]).toBe("kept");
+    const body = request.body as { readonly _tag: string; readonly body?: Uint8Array };
+    expect(body._tag).toBe("Uint8Array");
+    const form = new TextDecoder().decode(body.body);
+    expect(form).toBe("grant_type=authorization_code");
+  });
+
+  test('Auth("basic") treats an omitted password as empty', () => {
+    const request = Effect.runSync(
+      buildRequest({
+        input: { client_id: "id", grant_type: "client_credentials" },
+        inputAst: BasicFormInput.ast,
+        baseUrl: "https://example.test",
+      }),
+    );
+    expect(request.headers.authorization).toBe("Basic aWQ6");
+  });
+
+  test('Auth("basic") fails with InvalidInput when username is missing or contains ":"', () => {
+    const missing = Effect.runSync(
+      Effect.flip(
+        buildRequest({
+          input: { grant_type: "client_credentials" },
+          inputAst: BasicFormInput.ast,
+          baseUrl: "https://example.test",
+        }),
+      ),
+    );
+    expect(missing).toBeInstanceOf(InvalidInput);
+    expect((missing as InvalidInput).member).toBe("client_id");
+
+    const colon = Effect.runSync(
+      Effect.flip(
+        buildRequest({
+          input: { client_id: "bad:id", client_secret: "s", grant_type: "client_credentials" },
+          inputAst: BasicFormInput.ast,
+          baseUrl: "https://example.test",
+        }),
+      ),
+    );
+    expect(colon).toBeInstanceOf(InvalidInput);
+    expect((colon as InvalidInput).member).toBe("client_id");
+  });
+
+  test("mismatched Auth and BasicAuth traits fail with SdkError", () => {
+    const MissingUser = S.Struct({
+      secret: S.String.pipe(T.BasicAuth("password")),
+    }).pipe(T.Http({ method: "POST", uri: "/oauth" }), T.Auth("basic"));
+    const stray = Effect.runSync(
+      Effect.flip(
+        buildRequest({
+          input: { secret: "s" },
+          inputAst: MissingUser.ast,
+          baseUrl: "https://example.test",
+        }),
+      ),
+    );
+    expect(stray).toBeInstanceOf(SdkError);
+
+    const NonBasicWithMember = S.Struct({
+      user: S.String.pipe(T.BasicAuth("username")),
+    }).pipe(T.Http({ method: "POST", uri: "/oauth" }));
+    const mismatch = Effect.runSync(
+      Effect.flip(
+        buildRequest({
+          input: { user: "u" },
+          inputAst: NonBasicWithMember.ast,
+          baseUrl: "https://example.test",
+        }),
+      ),
+    );
+    expect(mismatch).toBeInstanceOf(SdkError);
   });
 });

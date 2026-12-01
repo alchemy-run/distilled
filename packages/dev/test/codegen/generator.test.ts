@@ -537,3 +537,124 @@ describe("error categories trait", () => {
     );
   });
 });
+
+describe("operation authentication traits", () => {
+  const model = (
+    opTraits: Record<string, unknown>,
+    members: Record<string, { target: string; traits?: Record<string, unknown> }>,
+  ) => ({
+    smithy: "2.0",
+    shapes: {
+      "com.example.auth#Example": {
+        type: "service",
+        version: "2024-01-01",
+        operations: [{ target: "com.example.auth#ExchangeToken" }],
+      },
+      "com.example.auth#ExchangeToken": {
+        type: "operation",
+        input: { target: "com.example.auth#ExchangeTokenRequest" },
+        output: { target: "smithy.api#Unit" },
+        traits: {
+          "smithy.api#http": { method: "POST", uri: "/oauth/token" },
+          ...opTraits,
+        },
+      },
+      "com.example.auth#ExchangeTokenRequest": {
+        type: "structure",
+        members,
+        traits: { "smithy.api#input": {} },
+      },
+    },
+  });
+
+  test('emits T.Auth("none") on the input schema', () => {
+    const { code } = generateService(model({ "distilled.auth#scheme": "none" }, {}), spec);
+    expect(code).toContain('.pipe(T.Auth("none"))');
+  });
+
+  test('emits T.Auth("basic") and T.BasicAuth(...) on username and password members', () => {
+    const { code } = generateService(
+      model(
+        { "distilled.auth#scheme": "basic" },
+        {
+          client_id: {
+            target: "smithy.api#String",
+            traits: { "smithy.api#required": {}, "distilled.auth#basic": "username" },
+          },
+          client_secret: {
+            target: "smithy.api#String",
+            traits: { "distilled.auth#basic": "password" },
+          },
+          grant_type: { target: "smithy.api#String" },
+        },
+      ),
+      spec,
+    );
+    expect(code).toContain('.pipe(T.Auth("basic"))');
+    expect(code).toContain('T.BasicAuth("username")');
+    expect(code).toContain('T.BasicAuth("password")');
+  });
+
+  test("rejects invalid auth trait pairings", () => {
+    expect(() => generateService(model({ "distilled.auth#scheme": "digest" }, {}), spec)).toThrow(
+      /distilled\.auth#scheme/,
+    );
+    expect(() =>
+      generateService(
+        model(
+          {},
+          { user: { target: "smithy.api#String", traits: { "distilled.auth#basic": "username" } } },
+        ),
+        spec,
+      ),
+    ).toThrow(/distilled\.auth#basic/);
+    expect(() =>
+      generateService(
+        model(
+          { "distilled.auth#scheme": "basic" },
+          {
+            secret: { target: "smithy.api#String", traits: { "distilled.auth#basic": "password" } },
+          },
+        ),
+        spec,
+      ),
+    ).toThrow(/username/);
+    expect(() =>
+      generateService(
+        model(
+          { "distilled.auth#scheme": "basic" },
+          {
+            u1: { target: "smithy.api#String", traits: { "distilled.auth#basic": "username" } },
+            u2: { target: "smithy.api#String", traits: { "distilled.auth#basic": "username" } },
+          },
+        ),
+        spec,
+      ),
+    ).toThrow(/duplicate/);
+    expect(() =>
+      generateService(
+        model(
+          { "distilled.auth#scheme": "basic" },
+          {
+            user: {
+              target: "smithy.api#String",
+              traits: { "distilled.auth#basic": "username", "smithy.api#httpQuery": "user" },
+            },
+          },
+        ),
+        spec,
+      ),
+    ).toThrow(/bind to the request/);
+    expect(() =>
+      generateService(
+        model(
+          { "distilled.auth#scheme": "basic" },
+          {
+            user: { target: "smithy.api#String", traits: { "distilled.auth#basic": "username" } },
+          },
+        ),
+        { ...spec, memberPipes: () => [] },
+      ),
+    ).toThrow(/memberPipes/);
+  });
+});
