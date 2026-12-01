@@ -156,7 +156,8 @@ export type OrganizationWarningReason =
   | "locked_by_reseller"
   | "validate_phone"
   | "e_invoicing_info_missing"
-  | "e_invoicing_info_invalid";
+  | "e_invoicing_info_invalid"
+  | "compliance_issue";
 export interface OrganizationWarning {
   /** (UUID format) */
   id?: string | undefined;
