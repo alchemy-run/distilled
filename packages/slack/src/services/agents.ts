@@ -115,6 +115,28 @@ export interface ListViewsRequest {
   /** ID of the code channel to list views for. */
   channel_id: string;
 }
+export interface ListViewsResponseSessionViewsItem {
+  /** The encoded channel tab ID of the view. For the Code tab diff (a `diff` with no `view_key`) this is always `code`; a keyed diff has its own tab ID. For a `pull_request` view it is the tab's ID, or `pr-` followed by 16 hexadecimal characters. */
+  view_id: string;
+  /** The type of the view: `html`, `diff`, `block_kit`, `canvas`, `list`, or `pull_request`. */
+  type: string;
+  /** The agent-assigned stable key of the view. Absent for the Code tab diff, `canvas` views, and `list` views. */
+  view_key?: string | undefined;
+  /** The display label of the view tab, when one is stored. */
+  name?: string | undefined;
+  /** The encoded ID of the backing file, of the canvas itself for a `canvas` view, or of the list itself for a `list` view. Absent for `pull_request` views. */
+  file_id?: string | undefined;
+  /** For `pull_request` views, the stored pull request URL in canonical form. */
+  pr_url?: string | undefined;
+  /** The user ID of the agent bot that created the view, and the only one that can update it. It is also the only one that can remove it, except for `canvas` and `list` views, which any of the channel's agent bots can remove. Absent when any of the channel's agent bots can update the view, such as the Code tab diff. */
+  owner_bot_user_id?: string | undefined;
+  /** The current content version of the view. */
+  content_version: number;
+  /** Unix timestamp of when the view was first created, or `0` when unknown. */
+  date_added: number;
+}
+/** Every view attached to the channel, of every type (`html`, `diff`, `block_kit`, `canvas`, `list`, and `pull_request`), in creation order. Fields that don't apply to a view are absent. */
+export type ListViewsResponseSessionViewsList = Array<ListViewsResponseSessionViewsItem>;
 export interface ListViewsResponseViewsItem {
   /** The encoded channel tab ID of the view. */
   view_id: string;
@@ -129,20 +151,22 @@ export interface ListViewsResponseViewsItem {
   /** Unix timestamp of when the view was first created. */
   date_added: number;
 }
-/** The agent views attached to the channel, in creation order. */
+/** Legacy list of the channel's `html` views only, in creation order. Use `session_views` instead. */
 export type ListViewsResponseViewsList = Array<ListViewsResponseViewsItem>;
 export interface ListViewsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
-  /** The agent views attached to the channel, in creation order. */
+  /** Every view attached to the channel, of every type (`html`, `diff`, `block_kit`, `canvas`, `list`, and `pull_request`), in creation order. Fields that don't apply to a view are absent. */
+  session_views: ListViewsResponseSessionViewsList;
+  /** Legacy list of the channel's `html` views only, in creation order. Use `session_views` instead. */
   views: ListViewsResponseViewsList;
 }
 export interface RemoveViewRequest {
   /** ID of the code channel to remove the view from. */
   channel_id: string;
-  /** Agent-assigned key of the view to remove. Provide exactly one of view_key or view_id. */
+  /** Agent-assigned key of the view to remove. For a `canvas` or `list` view, pass the canvas or list ID. The Code tab diff has no `view_key`, so this never removes it. Provide exactly one of view_key or view_id. */
   view_key?: string | undefined;
-  /** Encoded channel tab ID of the view to remove. Provide exactly one of view_key or view_id. */
+  /** Encoded channel tab ID of the view to remove, as returned by `agents.conversations.setView` or `agents.conversations.listViews`. The Code tab diff's ID is always `code`; a keyed diff's ID is its tab's ID. Provide exactly one of view_key or view_id. */
   view_id?: string | undefined;
 }
 export interface RemoveViewResponse {
@@ -203,6 +227,14 @@ export interface SetCommandsResponse {
 }
 /** New status for the agent session. */
 export type SetPropertiesRequestStatus = "active" | "processing" | "suspended" | "closed";
+/** The PR status of the channel as a whole, a rollup of all of its pull requests. Your app sets it; Slack never changes it. One of: `open`, when a pull request is ready for review; `draft`, when the open pull requests are drafts; `blocked`, when an open pull request needs the user, for example because a reviewer requested changes, checks are failing, or it has merge conflicts; `merged`, once the work has merged and no pull request is still open; or `closed`, when every pull request was closed without merging. An empty string clears the status. To show a pull request itself, add a `pull_request` view with the `agents.conversations.setView` API method. */
+export type SetPropertiesRequestCodeChannelPrStatus =
+  | "open"
+  | "draft"
+  | "merged"
+  | "closed"
+  | "blocked"
+  | "";
 /** List of file paths relevant to this session. */
 export type SetPropertiesRequestCodeChannelFilePathsList = Array<string>;
 /** Configurable items to display in the channel context bar. A maximum of 5 items will be applied; any beyond that will be silently truncated and a warning returned. */
@@ -226,18 +258,8 @@ export interface SetPropertiesRequestCodeChannel {
   base_branch?: string | undefined;
   /** Current commit SHA. */
   commit_sha?: string | undefined;
-  /** Pull request number. */
-  pr_number?: number | undefined;
-  /** URL of the pull request. */
-  pr_url?: string | undefined;
-  /** Title of the pull request. */
-  pr_title?: string | undefined;
-  /** The pull request status displayed for the channel as a whole. One of: an empty string while the pull request is a draft (no status is displayed); open, when it is ready for review; blocked, when a reviewer requested changes, checks are failing, or it has merge conflicts; merged, once it is merged; or closed, when it is closed without being merged. */
-  pr_status?: string | undefined;
-  /** URL to the CI pipeline run. */
-  ci_url?: string | undefined;
-  /** State of the CI pipeline (e.g. pending, success, failure). */
-  ci_state?: string | undefined;
+  /** The PR status of the channel as a whole, a rollup of all of its pull requests. Your app sets it; Slack never changes it. One of: `open`, when a pull request is ready for review; `draft`, when the open pull requests are drafts; `blocked`, when an open pull request needs the user, for example because a reviewer requested changes, checks are failing, or it has merge conflicts; `merged`, once the work has merged and no pull request is still open; or `closed`, when every pull request was closed without merging. An empty string clears the status. To show a pull request itself, add a `pull_request` view with the `agents.conversations.setView` API method. */
+  pr_status?: SetPropertiesRequestCodeChannelPrStatus | (string & {}) | undefined;
   /** List of file paths relevant to this session. */
   file_paths?: SetPropertiesRequestCodeChannelFilePathsList | undefined;
   /** Primary programming language. */
@@ -320,27 +342,33 @@ export interface SetViewRequestCsp {
 export interface SetViewRequest {
   /** ID of the code channel to render the view in. */
   channel_id: string;
-  /** The kind of view to create or update. Defaults to `html`. Determines which other arguments are required: `html` and `diff` require `content`, `block_kit` requires `blocks`, and `canvas` requires `canvas_id`. */
+  /** The kind of view to create or update: `html`, `diff`, `block_kit`, `canvas`, `list`, or `pull_request`. Defaults to `html`. Determines which other arguments are required: `html` requires exactly one of `content` or `file_id`, `diff` requires `content`, `block_kit` requires `blocks`, `canvas` requires `canvas_id`, `list` requires `list_id`, and `pull_request` requires `pr_url` and `view_key`. */
   type?: unknown | undefined;
-  /** Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine). Used as the upsert key: calls with the same `view_key` update the same view. Required for `html`, `block_kit`, and `canvas` views; ignored for `diff` (a `diff` view is a per-channel singleton). */
+  /** Agent-assigned stable identity for the view (for example, the source file path on the agent's machine, or `owner/repo#number` for a pull request). Used as the upsert key: calls with the same `view_key` and `type` update the same view. Required for `html`, `block_kit`, and `pull_request` views. Optional for `diff`: omit it to write the channel's Code tab diff, or pass one to create or update a keyed diff with its own tab. Ignored for `canvas` and `list` (the canvas or list identifies the view). */
   view_key?: string | undefined;
-  /** View content. For `html`, a full self-contained HTML document; for `diff`, raw unified diff text. Capped at 1,000,000 bytes; larger content returns `content_too_large`. The cap is enforced by the handler (not schema `maxLength`) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when `type` is `html` or `diff`. */
+  /** View content. For `html`, a full self-contained HTML document; for `diff`, raw unified diff text. Capped at 1,000,000 bytes; larger content returns `content_too_large`. The cap is enforced by the handler (not schema `maxLength`) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when `type` is `diff`. For `html`, pass exactly one of `content` or `file_id`. */
   content?: string | undefined;
+  /** For `html` views: ID of an HTML file your bot uploaded, attached as the view instead of `content`. Subject to the same 1,000,000 byte cap as `content`, and can't be combined with `csp`. Your app owns the file: to change the view, upload a new file and call again with the same `view_key`. Ignored for other view types. */
+  file_id?: string | undefined;
   /** Block Kit blocks to render in the view tab. Required when `type` is `block_kit`; ignored otherwise. */
   blocks?: unknown | undefined;
   /** Encoded ID of the canvas to attach as the view. Required when `type` is `canvas`; ignored otherwise. */
   canvas_id?: string | undefined;
+  /** Encoded ID of the Slack List to attach as the view. Required when `type` is `list`; ignored otherwise. The list must be one the calling agent created or one already shared in the channel. If the list already has a tab in the channel, that tab is reused and keeps its access level. */
+  list_id?: string | undefined;
+  /** For `pull_request` views: URL of the pull request to show, such as `https://github.com/borant/billing/pull/42`. Must be a pull request on `github.com`. Slack stores it in canonical form. Required when `type` is `pull_request`; ignored otherwise. */
+  pr_url?: string | undefined;
   /** For `canvas` views: access level granted to the channel for the canvas tab. Defaults to `write`. Use `comment` to grant channel members comment access (read and comment, no editing) so the agent remains the sole author of the canvas text. */
   access_level?: SetViewRequestAccessLevel | (string & {}) | undefined;
   /** For `canvas` views: hash of the canvas-derived markdown the agent last wrote, recorded so the agent can later detect human edits to the canvas. Opaque to the server. */
   agent_content_hash?: string | undefined;
-  /** For `diff` views: base branch name for display purposes. */
+  /** For `diff` views: base branch name for display purposes. With no `view_key`, it is the channel's base branch; with a `view_key`, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's. */
   base_branch?: string | undefined;
-  /** For `diff` views: head branch name for display purposes. */
+  /** For `diff` views: head branch name for display purposes. With no `view_key`, it is the channel's head branch; with a `view_key`, it is stored on that diff only. If omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's. */
   head_branch?: string | undefined;
-  /** Display label for the view tab. Preferred over the legacy `label` argument (`name` wins if both are supplied). Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension. */
+  /** Display label for the view tab. Preferred over the legacy `label` argument (`name` wins if both are supplied). For `html`, `block_kit`, and `pull_request` views, defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension; a keyed diff defaults to `Diff`. For `canvas` and `list` views there is no default: without a `name`, the tab shows the canvas or list's own title. Ignored for the Code tab diff (a `diff` with no `view_key`). */
   name?: string | undefined;
-  /** Deprecated alias for `name`. Display label for the view tab. Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension. */
+  /** Deprecated alias for `name`. Display label for the view tab. Defaults to the last path segment of `view_key`, stripped of any `.html` or `.htm` extension; a keyed diff defaults to `Diff`. */
   label?: string | undefined;
   /** Content-Security-Policy domain declarations for the view. Domains are validated server-side (`https://` only, no private or internal hosts) and persisted. */
   csp?: SetViewRequestCsp | undefined;
@@ -350,16 +378,20 @@ export interface SetViewResponse {
   ok: boolean;
   /** The encoded ID of the code channel the view belongs to. */
   channel_id: string;
-  /** The encoded channel tab ID of the view. */
+  /** The encoded channel tab ID of the view. For the Code tab diff (a `diff` with no `view_key`) this is always `code`; a keyed diff gets its own tab ID. For `pull_request` views it is the tab's ID, or `pr-` followed by 16 hexadecimal characters. */
   view_id: string;
-  /** The encoded ID of the backing file for the view. For `html` and `block_kit` views this is the agent-owned content file; for `diff` views it is the diff snippet file; for `canvas` views it is the canvas's file ID (same value as `canvas_id`). */
+  /** The encoded ID of the backing file for the view. For `html` and `block_kit` views this is the agent-owned content file (for an `html` view attached by `file_id`, that file); for `diff` views it is the diff snippet file; for `canvas` views it is the canvas's file ID (same value as `canvas_id`); for `list` views it is the list's file ID (same value as `list_id`). For `pull_request` views, which have no backing file, it is an empty string. */
   file_id: string;
+  /** For `pull_request` views, the stored pull request URL in canonical form. Absent for other view types. */
+  pr_url?: string | undefined;
   /** Server-assigned content version, monotonically increasing per view. */
   content_version: number;
   /** The type of the view that was created or updated. */
   type?: unknown | undefined;
   /** For `canvas` views, the encoded ID of the attached canvas. Absent for other view types. */
   canvas_id?: string | undefined;
+  /** For `list` views, the encoded ID of the attached Slack List. Absent for other view types. */
+  list_id?: string | undefined;
 }
 export type ArchiveConversationError = SlackOpError;
 /** Archive a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel_id does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot for this channel. - `already_archived` -- The channel has already been archived. - `restricted_action` -- The workspace does not allow the bot to archive channels. - `summary_message_not_found` -- The specified summary_message_ts does not correspond to a message in the code channel. - `no_origin_link` -- summary_message_ts was provided but the code channel has no origin_link set. - `origin_channel_not_found` -- The origin channel referenced by the code channel is no longer accessible. - `origin_message_not_found` -- The origin message referenced by the code channel's origin_link could not be found. See https://docs.slack.dev/reference/methods/agents.conversations.archive */
@@ -424,7 +456,7 @@ export const listViews: API.OperationMethod<
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListViewsRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<ListViewsResponse>,
+  output: __S(45, __c5, 5) as any as S.Schema<ListViewsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -434,7 +466,7 @@ export const listViews: API.OperationMethod<
 }));
 
 export type RemoveViewError = SlackOpError;
-/** Remove a view from a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot or member for this channel. - `view_not_found` -- No agent view matches the supplied view_key or view_id in this channel. - `not_view_owner` -- The view was created by a different agent bot; only its owner may remove it. - `invalid_arguments` -- Exactly one of view_key or view_id must be provided. - `view_remove_failed` -- The view's tab or channel properties could not be updated. Safe to retry. See https://docs.slack.dev/reference/methods/agents.conversations.removeView */
+/** Remove a view from a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot or member for this channel. - `view_not_found` -- No agent view matches the supplied view_key or view_id in this channel. - `not_view_owner` -- The view was created by a different agent bot; only its owner may remove it. Any of the channel's agent bots can remove the Code tab diff, a `canvas` or `list` view, or a view with no recorded owner. - `invalid_arguments` -- Exactly one of view_key or view_id must be provided. - `ambiguous_view_key` -- More than one view in the channel has this `view_key` (keys are unique only within a view type). Nothing was removed. Pass the view's `view_id` instead. - `view_remove_failed` -- The view's tab or channel properties could not be updated. Safe to retry. See https://docs.slack.dev/reference/methods/agents.conversations.removeView */
 export const removeView: API.OperationMethod<
   RemoveViewRequest,
   RemoveViewResponse,
@@ -506,7 +538,7 @@ export const setCommands: API.OperationMethod<
 }));
 
 export type SetPropertiesError = SlackOpError;
-/** Set properties on a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel_id does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot for this channel. - `invalid_status` -- Value passed for `status` was not a valid agent session status. - `invalid_title` -- Value passed for `title` was invalid. - `no_properties_provided` -- At least one property field must be provided. See https://docs.slack.dev/reference/methods/agents.conversations.setProperties */
+/** Set properties on a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel_id does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot for this channel. - `invalid_status` -- Value passed for `status` was not a valid agent session status. - `invalid_title` -- Value passed for `title` was invalid. - `no_properties_provided` -- At least one property field must be provided. - `invalid_pr_status` -- Value passed for `code_channel.pr_status` was not one of `open`, `draft`, `merged`, `closed`, `blocked`, or an empty string. Nothing in the call was saved. - `invalid_arguments` -- The call included a field that isn't accepted, such as `code_channel.pr_url`, `pr_number`, `pr_title`, `ci_url`, or `ci_state`. To show a pull request, add a `pull_request` view with the `agents.conversations.setView` API method. - `pr_link_failed` -- The properties were saved, but Slack couldn't update the channel's links to its pull requests, which route their GitHub activity to the channel. Nothing is rolled back; repeat the same call. See https://docs.slack.dev/reference/methods/agents.conversations.setProperties */
 export const setProperties: API.OperationMethod<
   SetPropertiesRequest,
   SetPropertiesResponse,
@@ -542,7 +574,7 @@ export const setStatus: API.OperationMethod<
 }));
 
 export type SetViewError = SlackOpError;
-/** Create or update a view in a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot or member for this channel. - `content_too_large` -- The view content exceeds the maximum allowed size (1 MB). - `too_many_views` -- The channel already has the maximum number of views (5), or already has a `diff` view (at most 1 is allowed). - `invalid_csp_domain` -- One or more declared CSP domains failed validation (must be `https://` origins, no private, reserved, or internal hosts). - `invalid_view_type` -- The supplied `type` is not a recognized view type. - `missing_required_arg` -- A required argument for the supplied view type is missing (`content` for `html` or `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`). - `invalid_blocks` -- The supplied `blocks` failed Block Kit validation. - `canvas_not_found` -- The specified `canvas_id` does not correspond to a canvas you can access. - `not_view_owner` -- The view already exists and was created by a different agent bot; only its owner may update it. - `view_creation_failed` -- The view could not be created as a channel tab. See https://docs.slack.dev/reference/methods/agents.conversations.setView */
+/** Create or update a view in a code channel. Required scopes -- bot: `code_channels:manage` Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The specified channel does not correspond to a valid channel. - `not_agent_channel` -- The specified channel is not a code channel. - `not_authorized` -- The caller is not an authorized agent bot or member for this channel. - `content_too_large` -- The view content, from `content` or the bytes of the `file_id` file, exceeds the maximum allowed size (1 MB). - `too_many_views` -- The channel already has the maximum number of views other than `pull_request` views (10), counting the Code tab diff and keyed diffs, or is in a workspace on a free plan and already has an `html` view (at most 1 is allowed). - `too_many_pull_request_views` -- The channel already has the maximum number of `pull_request` views (10). Remove one with the `agents.conversations.removeView` API method before adding another. - `invalid_pr_url` -- The supplied `pr_url` is not a pull request URL. - `unsupported_pr_host` -- The supplied `pr_url` is not on a supported host. Only `github.com` pull requests are supported. - `pr_link_failed` -- The view was saved, but Slack couldn't update the channel's link to the pull request, which routes its GitHub activity to the channel. Nothing is rolled back; repeat the same call. A repeated call that writes nothing still updates the link, so it can also return this error. - `invalid_csp_domain` -- One or more declared CSP domains failed validation (must be `https://` origins, no private, reserved, or internal hosts). - `invalid_view_type` -- The supplied `type` is not a recognized view type, or `pull_request` views aren't available in the workspace yet. - `missing_required_arg` -- A required argument for the supplied view type is missing (`content` or `file_id` for `html`, `content` for `diff`, `blocks` for `block_kit`, `canvas_id` for `canvas`, `list_id` for `list`, `pr_url` or `view_key` for `pull_request`). Blank `content` also returns this error when it would create a keyed diff. - `content_file_id_conflict` -- Both `content` and `file_id` were supplied for an `html` view. Pass exactly one of them. - `file_not_found` -- The `file_id` does not correspond to a live file on this team that the calling bot uploaded, or the file is quarantined (tombstoned or restricted). - `file_not_ready` -- The `file_id` file's upload is still processing, or is held for DLP review on an org that scans every upload. Retry the call shortly; it's safe to repeat. A file that DLP blocks keeps returning this error, so cap your retries. - `file_sharing_blocked` -- The `file_id` file can't be shared to this channel, for example because of the file's sharing restrictions or the channel's Slack Connect file policy. - `invalid_file_type` -- The `file_id` file is not an HTML file the calling bot uploaded, or is another view's backing file. Upload the document with an `.html` filename or a `text/html` type. - `file_already_attached` -- The `file_id` file is already attached to a view or tab in this channel under another `view_key`. Upload a separate file for each view. - `view_source_conflict` -- The `view_key` names a view created the other way: `content` was passed for a view attached by `file_id`, or `file_id` for a view created with `content`. Remove the view first, or use another `view_key`. - `csp_file_id_conflict` -- `csp` was supplied with `file_id`. A view attached by reference renders with the default Content-Security-Policy. - `invalid_file_encoding` -- The `file_id` file's contents are not valid UTF-8. - `file_empty` -- The `file_id` file has no contents. Upload a non-empty HTML document. - `file_content_fetch_failed` -- The `file_id` file's contents couldn't be read. Retry the call; it's safe to repeat. - `invalid_blocks` -- The supplied `blocks` failed Block Kit validation. - `canvas_not_found` -- The specified `canvas_id` does not correspond to a canvas you can access. - `list_not_found` -- The specified `list_id` does not correspond to a Slack List you can access, or the list is not one this agent created or one already shared in the channel. - `file_editing_disabled` -- The org has disabled file editing, so `html`, `diff`, and `block_kit` views can't be created or updated. `canvas` and `list` views are unaffected. - `not_view_owner` -- The view already exists and was created by a different agent bot; only its owner may update it. A keyed diff has an owner too. Any of the channel's agent bots can update the Code tab diff (a `diff` with no `view_key`). - `view_creation_failed` -- The view could not be created as a channel tab, for example because the channel already has the maximum number of tabs (15). The tabs of `html`, `block_kit`, `list`, and keyed diff views count toward that limit, along with tabs people add. - `properties_update_failed` -- The `diff` couldn't be saved because other writes to the channel kept conflicting with it. Safe to retry. - `canvas_tab_creation_failed` -- The canvas could not be added as a channel tab, for example because the channel already has the maximum number of tabs (15). - `free_team_canvas_tab_already_exists` -- The channel is in a workspace on a free plan and already has a canvas tab (at most 1 is allowed). See https://docs.slack.dev/reference/methods/agents.conversations.setView */
 export const setView: API.OperationMethod<
   SetViewRequest,
   SetViewResponse,
@@ -618,8 +650,11 @@ function __c3(j: number): any {
           type: S.optional(S.Unknown),
           view_key: S.optional(S.String),
           content: S.optional(S.String),
+          file_id: S.optional(S.String),
           blocks: S.optional(S.Unknown),
           canvas_id: S.optional(S.String),
+          list_id: S.optional(S.String),
+          pr_url: S.optional(S.String),
           access_level: S.optional(S.String),
           agent_content_hash: S.optional(S.String),
           base_branch: S.optional(S.String),
@@ -636,9 +671,11 @@ function __c3(j: number): any {
           channel_id: S.String,
           view_id: S.String,
           file_id: S.String,
+          pr_url: S.optional(S.String),
           content_version: S.Number,
           type: S.optional(S.Unknown),
           canvas_id: S.optional(S.String),
+          list_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetViewResponse" });
   }
@@ -704,6 +741,22 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view_id: S.String,
+          type: S.String,
+          view_key: S.optional(S.String),
+          name: S.optional(S.String),
+          file_id: S.optional(S.String),
+          pr_url: S.optional(S.String),
+          owner_bot_user_id: S.optional(S.String),
+          content_version: S.Number,
+          date_added: S.Number,
+        }),
+      ).annotate({ identifier: "ListViewsResponseSessionViewsItem" });
+    case 2:
+      return S.Array(__S(41, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          view_id: S.String,
           view_key: S.String,
           file_id: S.String,
           label: S.String,
@@ -711,13 +764,14 @@ function __c5(j: number): any {
           date_added: S.Number,
         }),
       ).annotate({ identifier: "ListViewsResponseViewsItem" });
-    case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(43, __c5, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          views: __S(42, __c5, 2),
+          session_views: __S(42, __c5, 2),
+          views: __S(44, __c5, 4),
         }),
       ).annotate({ identifier: "ListViewsResponse" });
   }
@@ -826,12 +880,7 @@ function __c11(j: number): any {
           branch: S.optional(S.String),
           base_branch: S.optional(S.String),
           commit_sha: S.optional(S.String),
-          pr_number: S.optional(S.Number),
-          pr_url: S.optional(S.String),
-          pr_title: S.optional(S.String),
           pr_status: S.optional(S.String),
-          ci_url: S.optional(S.String),
-          ci_state: S.optional(S.String),
           file_paths: S.optional(__S(96, __c12, 0)),
           language: S.optional(S.String),
           upstream_url: S.optional(S.String),
