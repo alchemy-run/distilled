@@ -663,3 +663,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-bluesky.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/meta-threads/specs/spec-mirror-meta-threads"]
+	path = packages/meta-threads/specs/spec-mirror-meta-threads
+	url = https://github.com/distilled-mirror/spec-mirror-meta-threads.git
+	ignore = dirty
+	shallow = true

@@ -170,6 +170,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "bluesky",
       "twitch",
       "x",
+      "meta-threads",
       "resend",
       "whatsapp",
       "intercom",
@@ -222,6 +223,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   whatsapp: "meta messaging cloud api business templates chat",
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
+  "meta-threads": "threads social posts replies publishing graph api instagram",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",
