@@ -5,6 +5,12 @@ import { ERROR_MATCHERS_TRAIT } from "@distilled.cloud/dev/codegen/openapi";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
+/** convert routes a gRPC-only RPC at its method path, `/yandex.cloud.<pkg>.<Service>/<Method>`. */
+const isGrpcRouted = (op: { def: any }): boolean =>
+  String(op.def?.traits?.["smithy.api#http"]?.uri ?? "").startsWith("/yandex.cloud.");
+
+const GRPC_PROTOCOL = "YandexCloudGrpcProtocol";
+
 const camel = (slug: string): string =>
   slug
     .split("_")
@@ -42,15 +48,25 @@ const spec: SdkSpec = {
     serviceErrors: "YandexCloudServiceErrors",
     protocol: "YandexCloudProtocol",
     retry: "Retry.Retry",
+    overrides: (ctx) => (isGrpcRouted(ctx.op) ? { protocol: GRPC_PROTOCOL } : undefined),
   },
 
-  postProcess: (code) =>
-    code.includes("Redacted.Redacted<")
+  postProcess: (code) => {
+    let out = code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,
           `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
         )
-      : code,
+      : code;
+    // The header imports only the default protocol.
+    if (out.includes(`protocol: ${GRPC_PROTOCOL},`)) {
+      out = out.replace(
+        `  type YandexCloudOpError,\n`,
+        `  ${GRPC_PROTOCOL},\n  type YandexCloudOpError,\n`,
+      );
+    }
+    return out;
+  },
 };
 
 runGeneratorCli({

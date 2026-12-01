@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -87,6 +88,35 @@ export interface CreateEpisodeResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export type StringList = Array<string>;
+export interface DeleteBatchRequest {
+  /** ID of the stream containing the episodes to delete. */
+  streamId?: string | undefined;
+  /** ID of the stream line containing the episodes to delete. */
+  lineId?: string | undefined;
+  /** List of episode IDs to delete. All episodes must exist and be linked to the specified parent resource. */
+  episodeIds?: StringList | undefined;
+}
+export interface DeleteBatchResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export interface DeleteEpisodeRequest {
   /** ID of the episode to delete. */
   episodeId: string;
@@ -135,7 +165,6 @@ export interface DownloadEpisodeResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type StringList = Array<string>;
 export interface GetBatchRequest {
   /** ID of the channel containing the episodes to retrieve. */
   channelId?: string | undefined;
@@ -376,6 +405,24 @@ export const createEpisode: API.OperationMethod<
   span: "CreateEpisode",
 }));
 
+export type DeleteBatchError = YandexCloudOpError;
+/** Deletes multiple episodes associated with a specific stream or stream line in a single request. This is more efficient than making multiple Delete requests when removing several episodes. */
+export const deleteBatch: API.OperationMethod<
+  DeleteBatchRequest,
+  DeleteBatchResponse,
+  DeleteBatchError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteBatchRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<DeleteBatchResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBatch",
+}));
+
 export type DeleteEpisodeError = YandexCloudOpError;
 /** Deletes a specific episode by its ID. */
 export const deleteEpisode: API.OperationMethod<
@@ -384,7 +431,7 @@ export const deleteEpisode: API.OperationMethod<
   DeleteEpisodeError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteEpisodeRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteEpisodeRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeleteEpisodeResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -402,7 +449,7 @@ export const downloadEpisode: API.OperationMethod<
   DownloadEpisodeError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DownloadEpisodeRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<DownloadEpisodeRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DownloadEpisodeResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -420,8 +467,8 @@ export const getBatch: API.OperationMethod<
   GetBatchError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21, __c5, 1) as any as S.Schema<GetBatchRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<GetBatchResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetBatchRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<GetBatchResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -438,8 +485,8 @@ export const getEpisode: API.OperationMethod<
   GetEpisodeError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetEpisodeRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<GetEpisodeResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetEpisodeRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetEpisodeResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -456,8 +503,8 @@ export const getManifests: API.OperationMethod<
   GetManifestsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetManifestsRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<GetManifestsResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetManifestsRequest>,
+  output: __S(51, __c12, 3) as any as S.Schema<GetManifestsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -474,8 +521,8 @@ export const getPlayerURL: API.OperationMethod<
   GetPlayerURLError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c10, 1) as any as S.Schema<GetPlayerURLRequest>,
-  output: __S(42, __c10, 2) as any as S.Schema<GetPlayerURLResponse>,
+  input: __S(53, __c13, 1) as any as S.Schema<GetPlayerURLRequest>,
+  output: __S(54, __c13, 2) as any as S.Schema<GetPlayerURLResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -494,8 +541,8 @@ export const listEpisodes: API.PaginatedOperationMethod<
   Episode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<ListEpisodesRequest>,
-    output: __S(45, __c11, 1) as any as S.Schema<ListEpisodesResponse>,
+    input: __S(56, __c14, 0) as any as S.Schema<ListEpisodesRequest>,
+    output: __S(57, __c14, 1) as any as S.Schema<ListEpisodesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -520,7 +567,7 @@ export const performAction: API.OperationMethod<
   PerformActionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PerformActionRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<PerformActionRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<PerformActionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -538,7 +585,7 @@ export const updateEpisode: API.OperationMethod<
   UpdateEpisodeError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UpdateEpisodeRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateEpisodeRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateEpisodeResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -615,223 +662,27 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          episodeId: S.String.pipe(T.Label()),
+          streamId: S.optional(S.String),
+          lineId: S.optional(S.String),
+          episodeIds: S.optional(__S(16, __c4, 0)),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/video/v1/episodes/{episodeId}",
+            method: "POST",
+            uri: "/yandex.cloud.video.v1.EpisodeService/BatchDelete",
             code: 200,
             server: "video.api.cloud.yandex.net",
           }),
         ),
-      ).annotate({ identifier: "DeleteEpisodeRequest" });
+      ).annotate({ identifier: "DeleteBatchRequest" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          episodeId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/video/v1/episodes/{episodeId}:download",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "DownloadEpisodeRequest" });
+      return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          channelId: S.optional(S.String),
-          episodeIds: S.optional(__S(20, __c5, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/video/v1/episodes:batchGet",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetBatchRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          episodes: __S(28, __c7, 0),
-        }),
-      ).annotate({ identifier: "GetBatchResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          streamId: S.String,
-          lineId: S.String,
-          title: S.String,
-          description: S.String,
-          thumbnailId: S.String,
-          startTime: S.optional(S.String),
-          finishTime: S.optional(S.String),
-          dvrSeconds: S.String,
-          visibilityStatus: S.String,
-          stylePresetId: S.String,
-          publicAccess: S.optional(__S(8, __c2, 0)),
-          signUrlAccess: S.optional(__S(8, __c2, 0)),
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Episode" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(24, __c6, 0));
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          episodeId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/video/v1/episodes/{episodeId}",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetEpisodeRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          episodeId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/video/v1/episodes/{episodeId}:getManifests",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetManifestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "Manifest" });
-    case 2:
-      return S.Array(__S(37, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          manifests: __S(38, __c9, 2),
-        }),
-      ).annotate({ identifier: "GetManifestsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mute: S.optional(S.Boolean),
-          autoplay: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EpisodePlayerParams" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          episodeId: S.String.pipe(T.Label()),
-          params: S.optional(__S(40, __c10, 0).pipe(T.Query())),
-          signedUrlExpirationDuration: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/video/v1/episodes/{episodeId}:getPlayerUrl",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetPlayerURLRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          playerUrl: S.String,
-          html: S.String,
-        }),
-      ).annotate({ identifier: "GetPlayerURLResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          streamId: S.optional(S.String.pipe(T.Query())),
-          lineId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/video/v1/episodes",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListEpisodesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          episodes: __S(28, __c7, 0),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListEpisodesResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          episodeId: S.String.pipe(T.Label()),
-          publish: S.optional(__S(8, __c2, 0)),
-          unpublish: S.optional(__S(8, __c2, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/video/v1/episodes/{episodeId}:performAction",
-            code: 200,
-            server: "video.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "PerformActionRequest" });
-  }
-}
-function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -856,6 +707,225 @@ function __c13(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateEpisodeRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/video/v1/episodes/{episodeId}",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEpisodeRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/video/v1/episodes/{episodeId}:download",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DownloadEpisodeRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channelId: S.optional(S.String),
+          episodeIds: S.optional(__S(16, __c4, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/video/v1/episodes:batchGet",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetBatchRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          episodes: __S(40, __c10, 0),
+        }),
+      ).annotate({ identifier: "GetBatchResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          streamId: S.String,
+          lineId: S.String,
+          title: S.String,
+          description: S.String,
+          thumbnailId: S.String,
+          startTime: S.optional(S.String),
+          finishTime: S.optional(S.String),
+          dvrSeconds: S.String,
+          visibilityStatus: S.String,
+          stylePresetId: S.String,
+          publicAccess: S.optional(__S(8, __c2, 0)),
+          signUrlAccess: S.optional(__S(8, __c2, 0)),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Episode" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(36, __c9, 0));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/video/v1/episodes/{episodeId}",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetEpisodeRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/video/v1/episodes/{episodeId}:getManifests",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetManifestsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "Manifest" });
+    case 2:
+      return S.Array(__S(49, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          manifests: __S(50, __c12, 2),
+        }),
+      ).annotate({ identifier: "GetManifestsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mute: S.optional(S.Boolean),
+          autoplay: S.optional(S.Boolean),
+          hidden: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EpisodePlayerParams" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+          params: S.optional(__S(52, __c13, 0).pipe(T.Query())),
+          signedUrlExpirationDuration: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/video/v1/episodes/{episodeId}:getPlayerUrl",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetPlayerURLRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          playerUrl: S.String,
+          html: S.String,
+        }),
+      ).annotate({ identifier: "GetPlayerURLResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          streamId: S.optional(S.String.pipe(T.Query())),
+          lineId: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/video/v1/episodes",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListEpisodesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          episodes: __S(40, __c10, 0),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListEpisodesResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          episodeId: S.String.pipe(T.Label()),
+          publish: S.optional(__S(8, __c2, 0)),
+          unpublish: S.optional(__S(8, __c2, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/video/v1/episodes/{episodeId}:performAction",
+            code: 200,
+            server: "video.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "PerformActionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

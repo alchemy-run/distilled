@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -161,6 +162,32 @@ export interface SetExtensionsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export interface UpdateClusterExtensionRequest {
+  /** ID of the ClickHouse cluster. */
+  clusterId?: string | undefined;
+  /** New specification of the extension. */
+  extensionSpec?: ExtensionSpec | undefined;
+}
+export interface UpdateClusterExtensionResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type CreateClusterExtensionError = YandexCloudOpError;
 /** Installs a new extension in the specified cluster. */
 export const createClusterExtension: API.OperationMethod<
@@ -259,6 +286,24 @@ export const setExtensions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetExtensions",
+}));
+
+export type UpdateClusterExtensionError = YandexCloudOpError;
+/** Updates the specified cluster extension. */
+export const updateClusterExtension: API.OperationMethod<
+  UpdateClusterExtensionRequest,
+  UpdateClusterExtensionResponse,
+  UpdateClusterExtensionError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateClusterExtensionRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UpdateClusterExtensionResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateClusterExtension",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -413,6 +458,24 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SetExtensionsRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+          extensionSpec: S.optional(__S(8, __c2, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.mdb.clickhouse.v1.ClusterExtensionService/Update",
+            code: 200,
+            server: "mdb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClusterExtensionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

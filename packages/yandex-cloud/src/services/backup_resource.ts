@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -29,11 +30,13 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface DeleteResourceRequest {
+export interface CreateDirectoryRequest {
+  /** Folder ID. */
+  folderId?: string | undefined;
   /** Compute Cloud instance ID. */
-  computeInstanceId: string;
-  /** Resource ID is used to identify Compute Cloud instance in backup service. */
-  resourceId?: string | undefined;
+  computeInstanceId?: string | undefined;
+  /** Path to create directory in. */
+  path?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -44,6 +47,32 @@ export interface Status {
   message: string;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details: DocumentList;
+}
+export interface CreateDirectoryResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteResourceRequest {
+  /** Compute Cloud instance ID. */
+  computeInstanceId: string;
+  /** Resource ID is used to identify Compute Cloud instance in backup service. */
+  resourceId?: string | undefined;
 }
 export interface DeleteResourceResponse {
   /** ID of the operation. */
@@ -65,6 +94,24 @@ export interface DeleteResourceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export type ResourceType =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "COMPUTE"
+  | "BMS"
+  | "EXTERNAL_VM"
+  | "EXTERNAL_SERVER";
+export interface GetInstanceRegistrationTokenRequest {
+  /** Folder ID. */
+  folderId?: string | undefined;
+  /** Type of resource. Could be compute VM or baremetal server. */
+  type?: ResourceType | (string & {}) | undefined;
+}
+export interface GetInstanceRegistrationTokenResponse {
+  /** Instance registration token id for instance registration. */
+  instanceRegistrationId: string;
+  /** Token expiration timestamp. */
+  expiredAt?: string | undefined;
+}
 export interface GetResourceRequest {
   /** Compute Cloud instance ID. */
   computeInstanceId: string;
@@ -84,12 +131,6 @@ export type ResourceInitStatus =
   | "REGISTRED"
   | "FAILED_REGISTRATION"
   | "DELETED";
-export type ResourceType =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "COMPUTE"
-  | "BMS"
-  | "EXTERNAL_VM"
-  | "EXTERNAL_SERVER";
 export interface TenantInfo {
   /** Folder ID */
   folderId: string;
@@ -137,6 +178,68 @@ export interface Resource {
 export interface GetResourceResponse {
   /** Set of resource parameters. */
   resource?: Resource | undefined;
+}
+export interface ListDirectoryRequest {
+  /** Folder ID. */
+  folderId?: string | undefined;
+  /** Compute Cloud instance ID. */
+  computeInstanceId?: string | undefined;
+  /** Path to list items in. */
+  path?: string | undefined;
+}
+export type ListDirectoryResponseFilesystemItemType =
+  | "TYPE_UNSPECIFIED"
+  | "VOLUME"
+  | "DIRECTORY"
+  | "FILE";
+export interface ListDirectoryResponseFilesystemItem {
+  /** Item name. */
+  name: string;
+  /** Might be Volume, Directory of File. */
+  type: ListDirectoryResponseFilesystemItemType;
+  /** Might be Directory or File. */
+  fileType: ListDirectoryResponseFilesystemItemType;
+  size: string;
+}
+export type ListDirectoryResponseFilesystemItemList = Array<ListDirectoryResponseFilesystemItem>;
+export interface ListDirectoryResponse {
+  items: ListDirectoryResponseFilesystemItemList;
+}
+export interface ListOperationsRequest {
+  /** Compute Cloud instance ID. */
+  computeInstanceId?: string | undefined;
+  /** Number of results per page. */
+  pageSize?: string | undefined;
+  /** Token for the results page. */
+  pageToken?: string | undefined;
+}
+/** An Operation resource. For more information, see [Operation](/docs/api-design-guide/concepts/operation). */
+export interface Operation {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type OperationList = Array<Operation>;
+export interface ListOperationsResponse {
+  /** List of operations for the specified instance. */
+  operations: OperationList;
+  /** Token for the next results page. */
+  nextPageToken: string;
 }
 export interface ListResourcesRequest {
   /** Folder ID. */
@@ -222,6 +325,24 @@ export interface ListTasksResponse {
   /** Token for the next results page. */
   nextPageToken: string;
 }
+export type CreateDirectoryError = YandexCloudOpError;
+/** CreateDirectory creates new directory by requested path. */
+export const createDirectory: API.OperationMethod<
+  CreateDirectoryRequest,
+  CreateDirectoryResponse,
+  CreateDirectoryError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateDirectoryRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<CreateDirectoryResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDirectory",
+}));
+
 export type DeleteResourceError = YandexCloudOpError;
 /** Delete specific Compute Cloud instance from Cloud Backup. It does not delete instance from Cloud Compute service. */
 export const deleteResource: API.OperationMethod<
@@ -230,14 +351,32 @@ export const deleteResource: API.OperationMethod<
   DeleteResourceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteResourceRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<DeleteResourceResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteResourceRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<DeleteResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteResource",
+}));
+
+export type GetInstanceRegistrationTokenError = YandexCloudOpError;
+/** Get instance registration token to install backup agent withot SA attached to instance */
+export const getInstanceRegistrationToken: API.OperationMethod<
+  GetInstanceRegistrationTokenRequest,
+  GetInstanceRegistrationTokenResponse,
+  GetInstanceRegistrationTokenError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetInstanceRegistrationTokenRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<GetInstanceRegistrationTokenResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceRegistrationToken",
 }));
 
 export type GetResourceError = YandexCloudOpError;
@@ -248,8 +387,8 @@ export const getResource: API.OperationMethod<
   GetResourceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<GetResourceResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetResourceRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -257,6 +396,52 @@ export const getResource: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetResource",
 }));
+
+export type ListDirectoryError = YandexCloudOpError;
+/** ListDirectory returns all subdirectories found in requested directory identified by the id. */
+export const listDirectory: API.OperationMethod<
+  ListDirectoryRequest,
+  ListDirectoryResponse,
+  ListDirectoryError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<ListDirectoryRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<ListDirectoryResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDirectory",
+}));
+
+export type ListOperationsError = YandexCloudOpError;
+/** ListOperations return all operations in backup service for given instance */
+export const listOperations: API.PaginatedOperationMethod<
+  ListOperationsRequest,
+  ListOperationsResponse,
+  ListOperationsError,
+  YandexCloudOpContext,
+  Operation
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c7, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(58, __c7, 2) as any as S.Schema<ListOperationsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOperations",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "operations",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListResourcesError = YandexCloudOpError;
 /** List resources: Compute Cloud instances. */
@@ -268,8 +453,8 @@ export const listResources: API.PaginatedOperationMethod<
   Resource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListResourcesRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<ListResourcesResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListResourcesRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<ListResourcesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -296,8 +481,8 @@ export const listTasks: API.PaginatedOperationMethod<
   Task
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c4, 0) as any as S.Schema<ListTasksRequest>,
-    output: __S(36, __c4, 4) as any as S.Schema<ListTasksResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListTasksRequest>,
+    output: __S(76, __c9, 4) as any as S.Schema<ListTasksResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -320,6 +505,53 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          folderId: S.optional(S.String),
+          computeInstanceId: S.optional(S.String),
+          path: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.ResourceService/CreateDirectory",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDirectoryRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+          details: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          createdBy: S.String,
+          modifiedAt: S.optional(S.String),
+          done: S.Boolean,
+          metadata: S.optional(S.Unknown),
+          error: S.optional(__S(9, __c1, 1)),
+          response: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateDirectoryResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           computeInstanceId: S.String.pipe(T.Label()),
           resourceId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -331,33 +563,34 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteResourceRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          createdBy: S.String,
-          modifiedAt: S.optional(S.String),
-          done: S.Boolean,
-          metadata: S.optional(S.Unknown),
-          error: S.optional(__S(2, __c0, 2)),
-          response: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "DeleteResourceResponse" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+          type: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.ResourceService/GetInstanceRegistrationToken",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceRegistrationTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          instanceRegistrationId: S.String,
+          expiredAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetInstanceRegistrationTokenResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -376,12 +609,12 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(18, __c2, 2)),
+          resource: S.optional(__S(42, __c5, 2)),
         }),
       ).annotate({ identifier: "GetResourceResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -417,13 +650,77 @@ function __c2(j: number): any {
           initStatus: S.String,
           metadata: S.String,
           type: S.String,
-          tenantInfo: S.optional(__S(16, __c2, 0)),
-          agentInfo: S.optional(__S(17, __c2, 1)),
+          tenantInfo: S.optional(__S(40, __c5, 0)),
+          agentInfo: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "Resource" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+          computeInstanceId: S.optional(S.String),
+          path: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.ResourceService/ListDirectory",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListDirectoryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+          fileType: S.String,
+          size: S.String,
+        }),
+      ).annotate({ identifier: "ListDirectoryResponseFilesystemItem" });
+    case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(50, __c6, 2),
+        }),
+      ).annotate({ identifier: "ListDirectoryResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          computeInstanceId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.backup.v1.ResourceService/ListOperations",
+            code: 200,
+            server: "backup.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListOperationsRequest" });
+    case 1:
+      return S.Array(__S(10, __c1, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(57, __c7, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -442,17 +739,17 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 1:
-      return S.Array(__S(18, __c2, 2));
+      return S.Array(__S(42, __c5, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(25, __c3, 1),
+          resources: __S(65, __c8, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -483,7 +780,7 @@ function __c4(j: number): any {
           cancellable: S.Boolean,
           policyId: S.String,
           type: S.String,
-          progress: S.optional(__S(33, __c4, 1)),
+          progress: S.optional(__S(73, __c9, 1)),
           status: S.String,
           enqueuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
@@ -495,11 +792,11 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "Task" });
     case 3:
-      return S.Array(__S(34, __c4, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(35, __c4, 3),
+          tasks: __S(75, __c9, 3),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListTasksResponse" });

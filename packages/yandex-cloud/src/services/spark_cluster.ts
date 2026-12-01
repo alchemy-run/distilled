@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -29,6 +30,302 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export type StringMap = { [key: string]: string | undefined };
+/** Fixed Scale Policy. */
+export interface ScalePolicyFixedScale {
+  /** Fixed Size. */
+  size?: string | undefined;
+}
+/** Auto Scale Policy. */
+export interface ScalePolicyAutoScale {
+  /** Min Size. */
+  minSize?: string | undefined;
+  /** Max Size. */
+  maxSize?: string | undefined;
+}
+/** Scale Policy. */
+export interface ScalePolicy {
+  /** Fixed Scale Policy. */
+  fixedScale?: ScalePolicyFixedScale | undefined;
+  /** Auto Scale Policy. */
+  autoScale?: ScalePolicyAutoScale | undefined;
+}
+/** Resource Pool. */
+export interface ResourcePool {
+  /** ID of the preset for computational resources allocated to a instance (e.g., CPU, memory, etc.). */
+  resourcePresetId?: string | undefined;
+  /** Scale Policy. */
+  scalePolicy?: ScalePolicy | undefined;
+  /** Run pool nodes on preemptible (interruptible) VMs. */
+  preemptible?: boolean | undefined;
+}
+/** Resource Pools. */
+export interface ResourcePools {
+  /** Driver Resource Pool. */
+  driver?: ResourcePool | undefined;
+  /** Executor Resource Pool. */
+  executor?: ResourcePool | undefined;
+}
+/** Configuration for HistoryServer. */
+export interface HistoryServerConfig {
+  /** History Server is enabled. */
+  enabled?: boolean | undefined;
+}
+export type StringList = Array<string>;
+/** Cluster Dependencies. */
+export interface Dependencies {
+  /** Pip Packages. */
+  pipPackages?: StringList | undefined;
+  /** Deb Packages. */
+  debPackages?: StringList | undefined;
+}
+/** Metastore Cluster. */
+export interface Metastore {
+  /** Cluster ID. */
+  clusterId?: string | undefined;
+}
+/** Configuration of the Spark cluster. */
+export interface ClusterConfig {
+  /** Resource Pools. */
+  resourcePools?: ResourcePools | undefined;
+  /** Configuration for HistoryServer. */
+  historyServer?: HistoryServerConfig | undefined;
+  /** Container custom environment dependencies. */
+  dependencies?: Dependencies | undefined;
+  /** Metastore Cluster. */
+  metastore?: Metastore | undefined;
+  /** Spark version. Format: "Major.Minor". */
+  sparkVersion?: string | undefined;
+  /** Job Environment ID. */
+  environmentId?: string | undefined;
+}
+/** Cluster Network Configuration. */
+export interface NetworkConfig {
+  /** IDs of VPC network subnets where instances of the cluster are attached. */
+  subnetIds?: StringList | undefined;
+  /** User security groups. */
+  securityGroupIds?: StringList | undefined;
+}
+/** Monium logging configuration. */
+export interface LoggingConfigMoniumLoggingConfig {}
+/** Logging Config. */
+export interface LoggingConfig {
+  /** Unsupported. Ignored. Configure monium to enable delivery. To disable delivery on update, clear logging with the logging update mask. */
+  enabled?: boolean | undefined;
+  /** Logs should be written to default log group for specified folder. Unsupported. Requests specifying this destination are rejected. Use monium instead. */
+  folderId?: string | undefined;
+  /** Logging Group ID. Unsupported. Requests specifying this destination are rejected. Use monium instead. */
+  logGroupId?: string | undefined;
+  /** Required to enable log delivery. An empty Monium configuration uses the default cluster. */
+  monium?: LoggingConfigMoniumLoggingConfig | undefined;
+}
+export type AnytimeMaintenanceWindow = LoggingConfigMoniumLoggingConfig;
+export type WeeklyMaintenanceWindowWeekDay =
+  | "WEEK_DAY_UNSPECIFIED"
+  | "MON"
+  | "TUE"
+  | "WED"
+  | "THU"
+  | "FRI"
+  | "SAT"
+  | "SUN";
+export interface WeeklyMaintenanceWindow {
+  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  /** Hour of the day in UTC. */
+  hour?: string | undefined;
+}
+export interface MaintenanceWindow {
+  anytime?: LoggingConfigMoniumLoggingConfig | undefined;
+  weeklyMaintenanceWindow?: WeeklyMaintenanceWindow | undefined;
+}
+export type AnytimeMaintenanceWindow2 = LoggingConfigMoniumLoggingConfig;
+/** Represents a day of week. */
+export type DayOfWeek =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
+export interface TimeOfDay {
+  /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of hour of day. Must be from 0 to 59. */
+  minutes?: number | undefined;
+  /** Seconds of minutes of the time. Must normally be from 0 to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999. */
+  nanos?: number | undefined;
+}
+export interface MaintenanceWindowSlot {
+  /** Day of the week. */
+  day?: DayOfWeek | (string & {}) | undefined;
+  /** Start time in UTC. */
+  startTime?: TimeOfDay | undefined;
+  /** Slot duration. */
+  duration?: string | undefined;
+  /** Allows maintenance operations that may cause temporary write unavailability. */
+  allowTemporaryUnavailability?: boolean | undefined;
+}
+export type MaintenanceWindowSlotList = Array<MaintenanceWindowSlot>;
+export interface WeeklyMaintenanceSchedule {
+  /** Weekly time slots during which maintenance operations can be scheduled. At least one slot is required. */
+  slots?: MaintenanceWindowSlotList | undefined;
+}
+/** Maintenance windows shared by all managed database services. */
+export interface MaintenanceWindows {
+  /** Maintenance operations can be scheduled anytime. */
+  anytime?: LoggingConfigMoniumLoggingConfig | undefined;
+  /** Maintenance operations can be scheduled during the specified weekly slots. */
+  weeklyMaintenanceSchedule?: WeeklyMaintenanceSchedule | undefined;
+}
+export interface CreateClusterRequest {
+  /** ID of the folder to create Spark cluster in. */
+  folderId?: string | undefined;
+  /** Name of the Spark cluster. The name must be unique within the folder. */
+  name?: string | undefined;
+  /** Description of the Spark cluster. 0-256 characters long. */
+  description?: string | undefined;
+  /** Cluster Labels. */
+  labels?: StringMap | undefined;
+  /** Configuration of the Spark cluster. */
+  config?: ClusterConfig | undefined;
+  /** Cluster Network Configuration. */
+  network?: NetworkConfig | undefined;
+  /** Deletion Protection inhibits deletion of the cluster. */
+  deletionProtection?: boolean | undefined;
+  /** Service account that will be used to access YC resources. */
+  serviceAccountId?: string | undefined;
+  /** Logging configuration. */
+  logging?: LoggingConfig | undefined;
+  /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Maintenance windows. */
+  maintenanceWindows?: MaintenanceWindows | undefined;
+}
+export type DocumentList = Array<unknown>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
+export interface Status {
+  /** The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code]. */
+  code: number;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client. */
+  message: string;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details: DocumentList;
+}
+export interface CreateClusterResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteClusterRequest {
+  /** ID of the Spark cluster that is being deleted. */
+  clusterId?: string | undefined;
+}
+export interface DeleteClusterResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface GetClusterRequest {
+  /** ID of the Spark cluster to return. */
+  clusterId?: string | undefined;
+}
+/** Cluster Status Enumeration. */
+export type ClusterStatus =
+  | "STATUS_UNKNOWN"
+  | "CREATING"
+  | "RUNNING"
+  | "UPDATING"
+  | "ERROR"
+  | "STOPPING"
+  | "STOPPED"
+  | "STARTING";
+/** Cluster Health. */
+export type Health = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+/** UI URL. */
+export interface UILink {
+  /** Name. */
+  name: string;
+  /** URL. */
+  url: string;
+}
+export type UILinkList = Array<UILink>;
+export interface MaintenanceOperation {
+  info: string;
+  delayedUntil?: string | undefined;
+  latestMaintenanceTime?: string | undefined;
+  nextMaintenanceWindowTime?: string | undefined;
+}
+export interface GetClusterResponse {
+  /** Unique ID of the Spark cluster. This ID is assigned by Cloud in the process of creating a Spark cluster. */
+  id: string;
+  /** ID of the folder that the Spark cluster belongs to. */
+  folderId: string;
+  /** The time when the Spark cluster was created. */
+  createdAt?: string | undefined;
+  /** Name of the Spark cluster. The name is unique within the folder. 1-64 characters long. */
+  name: string;
+  /** Description of the Spark cluster. 0-256 characters long. */
+  description: string;
+  /** Cluster Labels. */
+  labels: StringMap;
+  /** Configuration of the Spark cluster. */
+  config?: ClusterConfig | undefined;
+  /** Cluster status. */
+  status: ClusterStatus;
+  /** Cluster Network Configuration. */
+  network?: NetworkConfig | undefined;
+  /** Deletion Protection inhibits deletion of the cluster. */
+  deletionProtection: boolean;
+  /** Service account that will be used to access a YC resources. */
+  serviceAccountId: string;
+  /** Logging configuration. */
+  logging?: LoggingConfig | undefined;
+  /** Aggregated cluster health. */
+  health: Health;
+  /** UI URLs. */
+  links: UILinkList;
+  /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Maintenance operation planned at nearest maintenance_window. */
+  plannedOperation?: MaintenanceOperation | undefined;
+  /** Maintenance windows. */
+  maintenanceWindows?: MaintenanceWindows | undefined;
+}
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
@@ -59,23 +356,151 @@ export interface ListAccessBindingsResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListAccessBindingsRequest.page_size], use the [next_page_token] as the value for the [ListAccessBindingsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
+export interface ListClustersRequest {
+  /** ID of the folder to list Spark clusters in. */
+  folderId?: string | undefined;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListClusters requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListClusters request to get the next page of results. */
+  pageToken?: string | undefined;
+  /** String that describes a display filter. */
+  filter?: string | undefined;
+}
+/** Spark cluster. */
+export interface Cluster {
+  /** Unique ID of the Spark cluster. This ID is assigned by Cloud in the process of creating a Spark cluster. */
+  id: string;
+  /** ID of the folder that the Spark cluster belongs to. */
+  folderId: string;
+  /** The time when the Spark cluster was created. */
+  createdAt?: string | undefined;
+  /** Name of the Spark cluster. The name is unique within the folder. 1-64 characters long. */
+  name: string;
+  /** Description of the Spark cluster. 0-256 characters long. */
+  description: string;
+  /** Cluster Labels. */
+  labels: StringMap;
+  /** Configuration of the Spark cluster. */
+  config?: ClusterConfig | undefined;
+  /** Cluster status. */
+  status: ClusterStatus;
+  /** Cluster Network Configuration. */
+  network?: NetworkConfig | undefined;
+  /** Deletion Protection inhibits deletion of the cluster. */
+  deletionProtection: boolean;
+  /** Service account that will be used to access a YC resources. */
+  serviceAccountId: string;
+  /** Logging configuration. */
+  logging?: LoggingConfig | undefined;
+  /** Aggregated cluster health. */
+  health: Health;
+  /** UI URLs. */
+  links: UILinkList;
+  /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Maintenance operation planned at nearest maintenance_window. */
+  plannedOperation?: MaintenanceOperation | undefined;
+  /** Maintenance windows. */
+  maintenanceWindows?: MaintenanceWindows | undefined;
+}
+export type ClusterList = Array<Cluster>;
+export interface ListClustersResponse {
+  /** Requested list of Spark clusters. */
+  clusters: ClusterList;
+  /** This token allows you to get the next page of results for ListClusters requests, if the number of results is larger than `page_size` specified in the request. To get the next page, specify the value of `next_page_token` as a value for the `page_token` parameter in the next ListClusters request. Subsequent ListClusters requests will have their own `next_page_token` to continue paging through the results. */
+  nextPageToken: string;
+}
+export interface ListOperationsRequest {
+  /** ID of the Spark cluster. */
+  clusterId?: string | undefined;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListOperations requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListOperations request to get the next page of results. */
+  pageToken?: string | undefined;
+}
+/** An Operation resource. For more information, see [Operation](/docs/api-design-guide/concepts/operation). */
+export interface Operation {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type OperationList = Array<Operation>;
+export interface ListOperationsResponse {
+  /** List of operations. */
+  operations: OperationList;
+  /** This token allows you to get the next page of results for ListOperations requests, if the number of results is larger than `page_size` specified in the request. To get the next page, specify the value of `next_page_token` as a value for the `page_token` parameter in the next ListOperations request. Subsequent ListOperations requests will have their own `next_page_token` to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface SetAccessBindingsRequest {
   /** ID of the resource for which access bindings are being set. To get the resource ID, use a corresponding List request. */
   resourceId: string;
   /** Access bindings to be set. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBindings?: AccessBindingList | undefined;
 }
-export type DocumentList = Array<unknown>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
-export interface Status {
-  /** The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code]. */
-  code: number;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client. */
-  message: string;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details: DocumentList;
-}
 export interface SetAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface StartClusterRequest {
+  /** ID of the Spark cluster that is being started. */
+  clusterId?: string | undefined;
+}
+export interface StartClusterResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface StopClusterRequest {
+  /** ID of the Spark cluster that is being stopped. */
+  clusterId?: string | undefined;
+}
+export interface StopClusterResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -129,6 +554,112 @@ export interface UpdateAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+/** Cluster Update Configuration. */
+export type UpdateClusterConfigSpec = ClusterConfig;
+/** Network Update Configuration. */
+export interface UpdateNetworkConfigSpec {
+  /** User security groups. */
+  securityGroupIds?: StringList | undefined;
+}
+export interface UpdateClusterRequest {
+  /** ID of the Spark cluster. */
+  clusterId?: string | undefined;
+  /** Cluster Update Field Mask. */
+  updateMask?: string | undefined;
+  name?: string | undefined;
+  /** Description of the Spark cluster. 0-256 characters long. */
+  description?: string | undefined;
+  /** Cluster Labels. */
+  labels?: StringMap | undefined;
+  /** Cluster Update Configuration. */
+  configSpec?: ClusterConfig | undefined;
+  /** Network Update Configuration. */
+  networkSpec?: UpdateNetworkConfigSpec | undefined;
+  /** Deletion Protection inhibits deletion of the cluster. */
+  deletionProtection?: boolean | undefined;
+  /** Service account used to access Cloud resources. */
+  serviceAccountId?: string | undefined;
+  /** Logging configuration. */
+  logging?: LoggingConfig | undefined;
+  /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Maintenance windows. */
+  maintenanceWindows?: MaintenanceWindows | undefined;
+}
+export interface UpdateClusterResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type CreateClusterError = YandexCloudOpError;
+/** Creates a Spark cluster. */
+export const createCluster: API.OperationMethod<
+  CreateClusterRequest,
+  CreateClusterResponse,
+  CreateClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateClusterRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<CreateClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCluster",
+}));
+
+export type DeleteClusterError = YandexCloudOpError;
+/** Deletes the specified Spark cluster. */
+export const deleteCluster: API.OperationMethod<
+  DeleteClusterRequest,
+  DeleteClusterResponse,
+  DeleteClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteClusterRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<DeleteClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCluster",
+}));
+
+export type GetClusterError = YandexCloudOpError;
+/** Returns the specified Spark cluster. */
+export const getCluster: API.OperationMethod<
+  GetClusterRequest,
+  GetClusterResponse,
+  GetClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<GetClusterRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<GetClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCluster",
+}));
+
 export type ListAccessBindingsError = YandexCloudOpError;
 /** Retrieves a list of access bindings for the specified Spark cluster. */
 export const listAccessBindings: API.PaginatedOperationMethod<
@@ -139,8 +670,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(1, __c0, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(256, __c8, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -157,6 +688,62 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListClustersError = YandexCloudOpError;
+/** Retrieves a list of Spark clusters. */
+export const listClusters: API.PaginatedOperationMethod<
+  ListClustersRequest,
+  ListClustersResponse,
+  ListClustersError,
+  YandexCloudOpContext,
+  Cluster
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(352, __c11, 0) as any as S.Schema<ListClustersRequest>,
+    output: __S(354, __c11, 2) as any as S.Schema<ListClustersResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListClusters",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "clusters",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListOperationsError = YandexCloudOpError;
+/** Retrieves a list of all Spark clusters for Health service. */
+export const listOperations: API.PaginatedOperationMethod<
+  ListOperationsRequest,
+  ListOperationsResponse,
+  ListOperationsError,
+  YandexCloudOpContext,
+  Operation
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(384, __c12, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(386, __c12, 2) as any as S.Schema<ListOperationsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOperations",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "operations",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type SetAccessBindingsError = YandexCloudOpError;
 /** Sets access bindings for the specified Spark cluster. */
 export const setAccessBindings: API.OperationMethod<
@@ -165,14 +752,50 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<SetAccessBindingsRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetAccessBindings",
+}));
+
+export type StartClusterError = YandexCloudOpError;
+/** Start the specified Spark Cluster resource. */
+export const startCluster: API.OperationMethod<
+  StartClusterRequest,
+  StartClusterResponse,
+  StartClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<StartClusterRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<StartClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartCluster",
+}));
+
+export type StopClusterError = YandexCloudOpError;
+/** Stops the specified Spark Cluster resource. */
+export const stopCluster: API.OperationMethod<
+  StopClusterRequest,
+  StopClusterResponse,
+  StopClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<StopClusterRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<StopClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopCluster",
 }));
 
 export type UpdateAccessBindingsError = YandexCloudOpError;
@@ -183,8 +806,8 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22, __c5, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  input: __S(514, __c16, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -193,8 +816,337 @@ export const updateAccessBindings: API.OperationMethod<
   span: "UpdateAccessBindings",
 }));
 
+export type UpdateClusterError = YandexCloudOpError;
+/** Updates configuration of the specified Spark cluster. */
+export const updateCluster: API.OperationMethod<
+  UpdateClusterRequest,
+  UpdateClusterResponse,
+  UpdateClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(161, __c5, 1) as any as S.Schema<UpdateClusterRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<UpdateClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCluster",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
+          config: S.optional(__S(106, __c3, 10)),
+          network: S.optional(__S(64, __c2, 0)),
+          deletionProtection: S.optional(S.Boolean),
+          serviceAccountId: S.optional(S.String),
+          logging: S.optional(__S(108, __c3, 12)),
+          maintenanceWindow: S.optional(__S(110, __c3, 14)),
+          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Create",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "CreateClusterRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+          details: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          createdBy: S.String,
+          modifiedAt: S.optional(S.String),
+          done: S.Boolean,
+          metadata: S.optional(S.Unknown),
+          error: S.optional(__S(33, __c1, 1)),
+          response: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateClusterResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subnetIds: S.optional(__S(103, __c3, 7)),
+          securityGroupIds: S.optional(__S(103, __c3, 7)),
+        }),
+      ).annotate({ identifier: "NetworkConfig" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          size: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScalePolicyFixedScale" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          minSize: S.optional(S.String),
+          maxSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScalePolicyAutoScale" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fixedScale: S.optional(__S(97, __c3, 1)),
+          autoScale: S.optional(__S(98, __c3, 2)),
+        }),
+      ).annotate({ identifier: "ScalePolicy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resourcePresetId: S.optional(S.String),
+          scalePolicy: S.optional(__S(99, __c3, 3)),
+          preemptible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ResourcePool" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          driver: S.optional(__S(100, __c3, 4)),
+          executor: S.optional(__S(100, __c3, 4)),
+        }),
+      ).annotate({ identifier: "ResourcePools" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "HistoryServerConfig" });
+    case 7:
+      return S.Array(S.String);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          pipPackages: S.optional(__S(103, __c3, 7)),
+          debPackages: S.optional(__S(103, __c3, 7)),
+        }),
+      ).annotate({ identifier: "Dependencies" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Metastore" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          resourcePools: S.optional(__S(101, __c3, 5)),
+          historyServer: S.optional(__S(102, __c3, 6)),
+          dependencies: S.optional(__S(104, __c3, 8)),
+          metastore: S.optional(__S(105, __c3, 9)),
+          sparkVersion: S.optional(S.String),
+          environmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterConfig" });
+    case 11:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "LoggingConfigMoniumLoggingConfig",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          folderId: S.optional(S.String),
+          logGroupId: S.optional(S.String),
+          monium: S.optional(__S(107, __c3, 11)),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.String),
+          hour: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          anytime: S.optional(__S(107, __c3, 11)),
+          weeklyMaintenanceWindow: S.optional(__S(109, __c3, 13)),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TimeOfDay" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.String),
+          startTime: S.optional(__S(111, __c3, 15)),
+          duration: S.optional(S.String),
+          allowTemporaryUnavailability: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MaintenanceWindowSlot" });
+    case 17:
+      return S.Array(__S(112, __c3, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          slots: S.optional(__S(113, __c3, 17)),
+        }),
+      ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          anytime: S.optional(__S(107, __c3, 11)),
+          weeklyMaintenanceSchedule: S.optional(__S(114, __c3, 18)),
+        }),
+      ).annotate({ identifier: "MaintenanceWindows" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Delete",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClusterRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          securityGroupIds: S.optional(__S(103, __c3, 7)),
+        }),
+      ).annotate({ identifier: "UpdateNetworkConfigSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
+          configSpec: S.optional(__S(106, __c3, 10)),
+          networkSpec: S.optional(__S(160, __c5, 0)),
+          deletionProtection: S.optional(S.Boolean),
+          serviceAccountId: S.optional(S.String),
+          logging: S.optional(__S(108, __c3, 12)),
+          maintenanceWindow: S.optional(__S(110, __c3, 14)),
+          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Update",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClusterRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Get",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetClusterRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UILink" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          info: S.String,
+          delayedUntil: S.optional(S.String),
+          latestMaintenanceTime: S.optional(S.String),
+          nextMaintenanceWindowTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceOperation" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          folderId: S.String,
+          createdAt: S.optional(S.String),
+          name: S.String,
+          description: S.String,
+          labels: __S(96, __c3, 0),
+          config: S.optional(__S(106, __c3, 10)),
+          status: S.String,
+          network: S.optional(__S(64, __c2, 0)),
+          deletionProtection: S.Boolean,
+          serviceAccountId: S.String,
+          logging: S.optional(__S(108, __c3, 12)),
+          health: S.String,
+          links: __S(225, __c7, 1),
+          maintenanceWindow: S.optional(__S(110, __c3, 14)),
+          plannedOperation: S.optional(__S(226, __c7, 2)),
+          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+        }),
+      ).annotate({ identifier: "GetClusterResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -214,19 +1166,19 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(4, __c1, 0),
+          accessBindings: __S(288, __c9, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c1(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9, __c2, 1));
+      return S.Array(__S(321, __c10, 1));
   }
 }
-function __c2(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -239,19 +1191,76 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String),
-          subject: S.optional(__S(8, __c2, 0)),
+          subject: S.optional(__S(320, __c10, 0)),
           celExpression: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c3(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/List",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListClustersRequest" });
+    case 1:
+      return S.Array(__S(227, __c7, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clusters: __S(353, __c11, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListClustersResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/ListOperations",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListOperationsRequest" });
+    case 1:
+      return S.Array(__S(34, __c1, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(385, __c12, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(4, __c1, 0)),
+          accessBindings: S.optional(__S(288, __c9, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -263,50 +1272,56 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c4, 0),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          createdBy: S.String,
-          modifiedAt: S.optional(S.String),
-          done: S.Boolean,
-          metadata: S.optional(S.Unknown),
-          error: S.optional(__S(17, __c4, 1)),
-          response: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "SetAccessBindingsResponse" });
+          clusterId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Start",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "StartClusterRequest" });
   }
 }
-function __c5(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.spark.v1.ClusterService/Stop",
+            code: 200,
+            server: "spark.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "StopClusterRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(9, __c2, 1)),
+          accessBinding: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(21, __c5, 1)),
+          accessBindingDeltas: S.optional(__S(513, __c16, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",

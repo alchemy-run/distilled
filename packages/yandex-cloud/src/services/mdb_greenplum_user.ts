@@ -6,6 +6,7 @@ import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -125,6 +126,34 @@ export interface ListUsersResponse {
   /** List of cluster users. */
   users: UserList;
 }
+export interface UpdateUserRequest {
+  /** ID of the Greenplum® cluster. */
+  clusterId?: string | undefined;
+  /** Field mask that specifies which fields of the user should be updated. */
+  updateMask?: string | undefined;
+  /** Definition of the user (updated fields only). */
+  user?: User | undefined;
+}
+export interface UpdateUserResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type CreateUserError = YandexCloudOpError;
 /** Creates user */
 export const createUser: API.OperationMethod<
@@ -177,6 +206,24 @@ export const listUsers: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsers",
+}));
+
+export type UpdateUserError = YandexCloudOpError;
+/** Update user */
+export const updateUser: API.OperationMethod<
+  UpdateUserRequest,
+  UpdateUserResponse,
+  UpdateUserError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UpdateUserResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateUser",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -291,6 +338,25 @@ function __c4(j: number): any {
           users: __S(17, __c4, 1),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          user: S.optional(__S(9, __c2, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.mdb.greenplum.v1.UserService/Update",
+            code: 200,
+            server: "mdb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

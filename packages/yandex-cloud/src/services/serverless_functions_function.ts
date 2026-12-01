@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -194,6 +195,72 @@ export interface MetadataOptions {
   /** Enabled access to AWS flavored metadata with a session token (IMDSv2) */
   awsV2HttpEndpoint?: MetadataOption | (string & {}) | undefined;
 }
+export interface CreateFunctionVersionRequest {
+  /** ID of the function to create a version for. To get a function ID, make a [FunctionService.List] request. */
+  functionId?: string | undefined;
+  /** Runtime environment for the version. */
+  runtime?: string | undefined;
+  /** Description of the version */
+  description?: string | undefined;
+  /** Entrypoint of the version. */
+  entrypoint?: string | undefined;
+  /** Resources allocated to the version. */
+  resources?: Resources | undefined;
+  /** Timeout for the execution of the version. If the timeout is exceeded, Cloud Functions responds with a 504 HTTP code. */
+  executionTimeout?: string | undefined;
+  /** ID of the service account to associate with the version. */
+  serviceAccountId?: string | undefined;
+  /** Functions deployment package. */
+  package?: Package | undefined;
+  /** Content of the deployment package. */
+  content?: string | undefined;
+  /** ID of the version to be copied from. Source version must belong to the same folder as the created version and the user must have read permissions to the source version. */
+  versionId?: string | undefined;
+  /** Environment settings for the version. */
+  environment?: StringMap | undefined;
+  /** Additional service accounts to be used by the version. */
+  namedServiceAccounts?: StringMap | undefined;
+  /** Function version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
+  tag?: StringList | undefined;
+  /** The maximum number of requests processed by a function instance at the same time */
+  concurrency?: string | undefined;
+  /** Function version connectivity. If specified the version will be attached to specified network/subnet(s). */
+  connectivity?: Connectivity | undefined;
+  /** Yandex Lockbox secrets to be used by the version. */
+  secrets?: SecretList | undefined;
+  /** Options for logging from the function */
+  logOptions?: LogOptions | undefined;
+  /** S3 mounts to be used by the version. */
+  storageMounts?: StorageMountList | undefined;
+  /** Config for asynchronous invocations of the version */
+  asyncInvocationConfig?: AsyncInvocationConfig | undefined;
+  /** Optional size of in-memory mounted /tmp directory in bytes. Available for versions with resources.memory greater or equal to 1024 MiB. 0 or in range from 512 MiB to 3/4 of resources.memory. */
+  tmpfsSize?: string | undefined;
+  /** Mounts to be used by the version. */
+  mounts?: MountList | undefined;
+  /** Metadata options for the version. */
+  metadataOptions?: MetadataOptions | undefined;
+}
+export interface CreateFunctionVersionResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export interface CreateVersionRequest {
   /** ID of the function to create a version for. To get a function ID, make a [FunctionService.List] request. */
   functionId?: string | undefined;
@@ -333,11 +400,117 @@ export interface GetFunctionResponse {
   /** Status of the function. */
   status: FunctionStatus;
 }
+export interface GetFunctionVersionRequest {
+  /** ID of the version to return. To get a version ID make a [FunctionService.ListVersions] request. */
+  functionVersionId?: string | undefined;
+}
+export type VersionStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "OBSOLETE" | "DELETING";
+export interface GetFunctionVersionResponse {
+  /** ID of the version. */
+  id: string;
+  /** ID of the function that the version belongs to. */
+  functionId: string;
+  /** Description of the version. */
+  description: string;
+  /** Creation timestamp for the version. */
+  createdAt?: string | undefined;
+  /** ID of the runtime environment for the function. Supported environments and their identifiers are listed in the [Runtime environments](/docs/functions/concepts/runtime). */
+  runtime: string;
+  /** Entrypoint for the function: the name of the function to be called as the handler. Specified in the format `<function file name>.<handler name>`, for example, `index.myFunction`. */
+  entrypoint: string;
+  /** Resources allocated to the version. */
+  resources?: Resources | undefined;
+  /** Timeout for the execution of the version. If the timeout is exceeded, Cloud Functions responds with a 504 HTTP code. */
+  executionTimeout?: string | undefined;
+  /** ID of the service account associated with the version. */
+  serviceAccountId: string;
+  /** Final size of the deployment package after unpacking. */
+  imageSize: string;
+  /** Status of the version. */
+  status: VersionStatus;
+  /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
+  tags: StringList;
+  /** Environment settings for the version. */
+  environment: StringMap;
+  /** Additional service accounts to be used by the version. */
+  namedServiceAccounts: StringMap;
+  /** The maximum number of requests processed by a function instance at the same time */
+  concurrency: string;
+  /** Network access. If specified the version will be attached to specified network/subnet(s). */
+  connectivity?: Connectivity | undefined;
+  /** Yandex Lockbox secrets to be used by the version. */
+  secrets: SecretList;
+  /** Options for logging from the function */
+  logOptions?: LogOptions | undefined;
+  /** S3 mounts to be used by the version. */
+  storageMounts: StorageMountList;
+  /** Config for asynchronous invocations of the version */
+  asyncInvocationConfig?: AsyncInvocationConfig | undefined;
+  /** Optional size of in-memory mounted /tmp directory in bytes. */
+  tmpfsSize: string;
+  /** Mounts to be used by the version. */
+  mounts: MountList;
+  /** Metadata options for the version. */
+  metadataOptions?: MetadataOptions | undefined;
+}
+export interface GetFunctionVersionByTagRequest {
+  /** ID of the function whose versions should be listed. To get a function ID use a [FunctionService.List] request. */
+  functionId?: string | undefined;
+  /** Version tag. To get the history of version tags make a [FunctionService.ListTagHistory] request. */
+  tag?: string | undefined;
+}
+export interface GetFunctionVersionByTagResponse {
+  /** ID of the version. */
+  id: string;
+  /** ID of the function that the version belongs to. */
+  functionId: string;
+  /** Description of the version. */
+  description: string;
+  /** Creation timestamp for the version. */
+  createdAt?: string | undefined;
+  /** ID of the runtime environment for the function. Supported environments and their identifiers are listed in the [Runtime environments](/docs/functions/concepts/runtime). */
+  runtime: string;
+  /** Entrypoint for the function: the name of the function to be called as the handler. Specified in the format `<function file name>.<handler name>`, for example, `index.myFunction`. */
+  entrypoint: string;
+  /** Resources allocated to the version. */
+  resources?: Resources | undefined;
+  /** Timeout for the execution of the version. If the timeout is exceeded, Cloud Functions responds with a 504 HTTP code. */
+  executionTimeout?: string | undefined;
+  /** ID of the service account associated with the version. */
+  serviceAccountId: string;
+  /** Final size of the deployment package after unpacking. */
+  imageSize: string;
+  /** Status of the version. */
+  status: VersionStatus;
+  /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
+  tags: StringList;
+  /** Environment settings for the version. */
+  environment: StringMap;
+  /** Additional service accounts to be used by the version. */
+  namedServiceAccounts: StringMap;
+  /** The maximum number of requests processed by a function instance at the same time */
+  concurrency: string;
+  /** Network access. If specified the version will be attached to specified network/subnet(s). */
+  connectivity?: Connectivity | undefined;
+  /** Yandex Lockbox secrets to be used by the version. */
+  secrets: SecretList;
+  /** Options for logging from the function */
+  logOptions?: LogOptions | undefined;
+  /** S3 mounts to be used by the version. */
+  storageMounts: StorageMountList;
+  /** Config for asynchronous invocations of the version */
+  asyncInvocationConfig?: AsyncInvocationConfig | undefined;
+  /** Optional size of in-memory mounted /tmp directory in bytes. */
+  tmpfsSize: string;
+  /** Mounts to be used by the version. */
+  mounts: MountList;
+  /** Metadata options for the version. */
+  metadataOptions?: MetadataOptions | undefined;
+}
 export interface GetVersionRequest {
   /** ID of the version to return. To get a version ID make a [FunctionService.ListVersions] request. */
   functionVersionId: string;
 }
-export type VersionStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "OBSOLETE" | "DELETING";
 export interface GetVersionResponse {
   /** ID of the version. */
   id: string;
@@ -506,6 +679,107 @@ export interface ListFunctionsResponse {
   /** Token for getting the next page of the list. If the number of results is greater than the specified [ListFunctionsRequest.page_size], use `nextPageToken` as the value for the [ListFunctionsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `nextPageToken` to continue paging through the results. */
   nextPageToken: string;
 }
+export interface ListFunctionTagHistoryRequest {
+  /** ID of the function to retrieve tag history for. To get a function ID, make a [FunctionService.List] request. */
+  functionId?: string | undefined;
+  /** Specific tag that history should be limited to. */
+  tag?: string | undefined;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionOperationsResponse.next_page_token] returned by a previous list request. */
+  pageToken?: string | undefined;
+  /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [FunctionTagHistoryRecord.effective_from] and [FunctionTagHistoryRecord.effective_to] fields. 2. An `=` or `>` or `<` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. For example, `effective_to>2021-01-01T12:00:00Z`. */
+  filter?: string | undefined;
+}
+/** A record in the tag history. */
+export interface ListFunctionTagHistoryResponseFunctionTagHistoryRecord {
+  /** ID of the function that the record is about. */
+  functionId: string;
+  /** ID of the function version that the record is about. */
+  functionVersionId: string;
+  /** Tag that was set for the version at some point. */
+  tag: string;
+  /** Timestamp when the tag started being active for the function. */
+  effectiveFrom?: string | undefined;
+  /** Timestamp when the tag stopped being active for the function. */
+  effectiveTo?: string | undefined;
+}
+export type ListFunctionTagHistoryResponseFunctionTagHistoryRecordList =
+  Array<ListFunctionTagHistoryResponseFunctionTagHistoryRecord>;
+export interface ListFunctionTagHistoryResponse {
+  /** Set of relevant tag history records. */
+  functionTagHistoryRecord: ListFunctionTagHistoryResponseFunctionTagHistoryRecordList;
+  /** Token for getting the next page of the list. If the number of results is greater than the specified [ListFunctionTagHistoryRequest.page_size], use `nextPageToken` as the value for the [ListFunctionTagHistoryRequest.page_token] parameter in the next list request. Each subsequent page will have its own `nextPageToken` to continue paging through the results. */
+  nextPageToken: string;
+}
+export interface ListFunctionVersionsRequest {
+  /** ID of the folder to list function versions for. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
+  folderId?: string | undefined;
+  /** ID of the function to list versions for. To get a function ID use a [FunctionService.List] request. */
+  functionId?: string | undefined;
+  /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionsVersionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionsVersionsResponse.next_page_token] returned by a previous list request. */
+  pageToken?: string | undefined;
+  /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Version.status] and [Version.runtime] fields. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `status="ACTIVE"`. */
+  filter?: string | undefined;
+}
+/** Version of a function. For details about the concept, see [Function versions](/docs/functions/concepts/function#version). */
+export interface Version {
+  /** ID of the version. */
+  id: string;
+  /** ID of the function that the version belongs to. */
+  functionId: string;
+  /** Description of the version. */
+  description: string;
+  /** Creation timestamp for the version. */
+  createdAt?: string | undefined;
+  /** ID of the runtime environment for the function. Supported environments and their identifiers are listed in the [Runtime environments](/docs/functions/concepts/runtime). */
+  runtime: string;
+  /** Entrypoint for the function: the name of the function to be called as the handler. Specified in the format `<function file name>.<handler name>`, for example, `index.myFunction`. */
+  entrypoint: string;
+  /** Resources allocated to the version. */
+  resources?: Resources | undefined;
+  /** Timeout for the execution of the version. If the timeout is exceeded, Cloud Functions responds with a 504 HTTP code. */
+  executionTimeout?: string | undefined;
+  /** ID of the service account associated with the version. */
+  serviceAccountId: string;
+  /** Final size of the deployment package after unpacking. */
+  imageSize: string;
+  /** Status of the version. */
+  status: VersionStatus;
+  /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
+  tags: StringList;
+  /** Environment settings for the version. */
+  environment: StringMap;
+  /** Additional service accounts to be used by the version. */
+  namedServiceAccounts: StringMap;
+  /** The maximum number of requests processed by a function instance at the same time */
+  concurrency: string;
+  /** Network access. If specified the version will be attached to specified network/subnet(s). */
+  connectivity?: Connectivity | undefined;
+  /** Yandex Lockbox secrets to be used by the version. */
+  secrets: SecretList;
+  /** Options for logging from the function */
+  logOptions?: LogOptions | undefined;
+  /** S3 mounts to be used by the version. */
+  storageMounts: StorageMountList;
+  /** Config for asynchronous invocations of the version */
+  asyncInvocationConfig?: AsyncInvocationConfig | undefined;
+  /** Optional size of in-memory mounted /tmp directory in bytes. */
+  tmpfsSize: string;
+  /** Mounts to be used by the version. */
+  mounts: MountList;
+  /** Metadata options for the version. */
+  metadataOptions?: MetadataOptions | undefined;
+}
+export type VersionList = Array<Version>;
+export interface ListFunctionVersionsResponse {
+  /** List of versions for the specified folder or function. */
+  versions: VersionList;
+  /** Token for getting the next page of the list. If the number of results is greater than the specified [ListFunctionsVersionsRequest.page_size], use `nextPageToken` as the value for the [ListFunctionsVersionsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `nextPageToken` to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface ListOperationsRequest {
   /** ID of the function to list operations for. */
   functionId: string;
@@ -592,21 +866,6 @@ export interface ListTagHistoryRequest {
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [FunctionTagHistoryRecord.effective_from] and [FunctionTagHistoryRecord.effective_to] fields. 2. An `=` or `>` or `<` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. For example, `effective_to>2021-01-01T12:00:00Z`. */
   filter?: string | undefined;
 }
-/** A record in the tag history. */
-export interface ListFunctionTagHistoryResponseFunctionTagHistoryRecord {
-  /** ID of the function that the record is about. */
-  functionId: string;
-  /** ID of the function version that the record is about. */
-  functionVersionId: string;
-  /** Tag that was set for the version at some point. */
-  tag: string;
-  /** Timestamp when the tag started being active for the function. */
-  effectiveFrom?: string | undefined;
-  /** Timestamp when the tag stopped being active for the function. */
-  effectiveTo?: string | undefined;
-}
-export type ListFunctionTagHistoryResponseFunctionTagHistoryRecordList =
-  Array<ListFunctionTagHistoryResponseFunctionTagHistoryRecord>;
 export interface ListTagHistoryResponse {
   /** Set of relevant tag history records. */
   functionTagHistoryRecord: ListFunctionTagHistoryResponseFunctionTagHistoryRecordList;
@@ -625,56 +884,6 @@ export interface ListVersionsRequest {
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Version.status] and [Version.runtime] fields. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `status="ACTIVE"`. */
   filter?: string | undefined;
 }
-/** Version of a function. For details about the concept, see [Function versions](/docs/functions/concepts/function#version). */
-export interface Version {
-  /** ID of the version. */
-  id: string;
-  /** ID of the function that the version belongs to. */
-  functionId: string;
-  /** Description of the version. */
-  description: string;
-  /** Creation timestamp for the version. */
-  createdAt?: string | undefined;
-  /** ID of the runtime environment for the function. Supported environments and their identifiers are listed in the [Runtime environments](/docs/functions/concepts/runtime). */
-  runtime: string;
-  /** Entrypoint for the function: the name of the function to be called as the handler. Specified in the format `<function file name>.<handler name>`, for example, `index.myFunction`. */
-  entrypoint: string;
-  /** Resources allocated to the version. */
-  resources?: Resources | undefined;
-  /** Timeout for the execution of the version. If the timeout is exceeded, Cloud Functions responds with a 504 HTTP code. */
-  executionTimeout?: string | undefined;
-  /** ID of the service account associated with the version. */
-  serviceAccountId: string;
-  /** Final size of the deployment package after unpacking. */
-  imageSize: string;
-  /** Status of the version. */
-  status: VersionStatus;
-  /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
-  tags: StringList;
-  /** Environment settings for the version. */
-  environment: StringMap;
-  /** Additional service accounts to be used by the version. */
-  namedServiceAccounts: StringMap;
-  /** The maximum number of requests processed by a function instance at the same time */
-  concurrency: string;
-  /** Network access. If specified the version will be attached to specified network/subnet(s). */
-  connectivity?: Connectivity | undefined;
-  /** Yandex Lockbox secrets to be used by the version. */
-  secrets: SecretList;
-  /** Options for logging from the function */
-  logOptions?: LogOptions | undefined;
-  /** S3 mounts to be used by the version. */
-  storageMounts: StorageMountList;
-  /** Config for asynchronous invocations of the version */
-  asyncInvocationConfig?: AsyncInvocationConfig | undefined;
-  /** Optional size of in-memory mounted /tmp directory in bytes. */
-  tmpfsSize: string;
-  /** Mounts to be used by the version. */
-  mounts: MountList;
-  /** Metadata options for the version. */
-  metadataOptions?: MetadataOptions | undefined;
-}
-export type VersionList = Array<Version>;
 export interface ListVersionsResponse {
   /** List of versions for the specified folder or function. */
   versions: VersionList;
@@ -901,6 +1110,24 @@ export const createFunction: API.OperationMethod<
   span: "CreateFunction",
 }));
 
+export type CreateFunctionVersionError = YandexCloudOpError;
+/** Deprecated. Use [CreateVersion]. */
+export const createFunctionVersion: API.OperationMethod<
+  CreateFunctionVersionRequest,
+  CreateFunctionVersionResponse,
+  CreateFunctionVersionError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<CreateFunctionVersionRequest>,
+  output: __S(18, __c1, 2) as any as S.Schema<CreateFunctionVersionResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateFunctionVersion",
+}));
+
 export type CreateVersionError = YandexCloudOpError;
 /** Creates a version for the specified function. */
 export const createVersion: API.OperationMethod<
@@ -909,7 +1136,7 @@ export const createVersion: API.OperationMethod<
   CreateVersionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c3, 1) as any as S.Schema<CreateVersionRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateVersionRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<CreateVersionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -927,7 +1154,7 @@ export const deleteFunction: API.OperationMethod<
   DeleteFunctionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteFunctionRequest>,
+  input: __S(448, __c28, 0) as any as S.Schema<DeleteFunctionRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<DeleteFunctionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -945,7 +1172,7 @@ export const deleteVersion: API.OperationMethod<
   DeleteVersionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteVersionRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteVersionRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<DeleteVersionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -963,14 +1190,50 @@ export const getFunction: API.OperationMethod<
   GetFunctionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetFunctionRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<GetFunctionResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetFunctionRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<GetFunctionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFunction",
+}));
+
+export type GetFunctionVersionError = YandexCloudOpError;
+/** Deprecated. Use [GetVersion]. */
+export const getFunctionVersion: API.OperationMethod<
+  GetFunctionVersionRequest,
+  GetFunctionVersionResponse,
+  GetFunctionVersionError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c32, 0) as any as S.Schema<GetFunctionVersionRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetFunctionVersionResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFunctionVersion",
+}));
+
+export type GetFunctionVersionByTagError = YandexCloudOpError;
+/** Deprecated. Use [GetVersionByTag]. */
+export const getFunctionVersionByTag: API.OperationMethod<
+  GetFunctionVersionByTagRequest,
+  GetFunctionVersionByTagResponse,
+  GetFunctionVersionByTagError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c34, 0) as any as S.Schema<GetFunctionVersionByTagRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetFunctionVersionByTagResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFunctionVersionByTag",
 }));
 
 export type GetVersionError = YandexCloudOpError;
@@ -981,8 +1244,8 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GetVersionResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetVersionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -999,8 +1262,8 @@ export const getVersionByTag: API.OperationMethod<
   GetVersionByTagError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetVersionByTagRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GetVersionByTagResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetVersionByTagRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetVersionByTagResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -1019,8 +1282,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(385, __c24, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1047,8 +1310,8 @@ export const listFunctions: API.PaginatedOperationMethod<
   Function
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(432, __c27, 0) as any as S.Schema<ListFunctionsRequest>,
-    output: __S(434, __c27, 2) as any as S.Schema<ListFunctionsResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListFunctionsRequest>,
+    output: __S(162, __c10, 2) as any as S.Schema<ListFunctionsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1065,6 +1328,62 @@ export const listFunctions: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListFunctionTagHistoryError = YandexCloudOpError;
+/** Deprecated. Use [ListTagHistory]. */
+export const listFunctionTagHistory: API.PaginatedOperationMethod<
+  ListFunctionTagHistoryRequest,
+  ListFunctionTagHistoryResponse,
+  ListFunctionTagHistoryError,
+  YandexCloudOpContext,
+  ListFunctionTagHistoryResponseFunctionTagHistoryRecord
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(176, __c11, 0) as any as S.Schema<ListFunctionTagHistoryRequest>,
+    output: __S(194, __c12, 2) as any as S.Schema<ListFunctionTagHistoryResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFunctionTagHistory",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "functionTagHistoryRecord",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListFunctionVersionsError = YandexCloudOpError;
+/** Deprecated. Use [ListVersions]. */
+export const listFunctionVersions: API.PaginatedOperationMethod<
+  ListFunctionVersionsRequest,
+  ListFunctionVersionsResponse,
+  ListFunctionVersionsError,
+  YandexCloudOpContext,
+  Version
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(208, __c13, 0) as any as S.Schema<ListFunctionVersionsRequest>,
+    output: __S(225, __c14, 1) as any as S.Schema<ListFunctionVersionsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFunctionVersions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "versions",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type ListOperationsError = YandexCloudOpError;
 /** Lists operations for the specified function. */
 export const listOperations: API.PaginatedOperationMethod<
@@ -1075,8 +1394,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c28, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(450, __c28, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(242, __c15, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1101,8 +1420,8 @@ export const listRuntimes: API.OperationMethod<
   ListRuntimesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListRuntimesRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<ListRuntimesResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListRuntimesRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<ListRuntimesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -1121,8 +1440,8 @@ export const listScalingPolicies: API.PaginatedOperationMethod<
   ScalingPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListScalingPoliciesRequest>,
-    output: __S(115, __c7, 3) as any as S.Schema<ListScalingPoliciesResponse>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListScalingPoliciesRequest>,
+    output: __S(275, __c17, 3) as any as S.Schema<ListScalingPoliciesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1149,8 +1468,8 @@ export const listTagHistory: API.PaginatedOperationMethod<
   ListFunctionTagHistoryResponseFunctionTagHistoryRecord
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListTagHistoryRequest>,
-    output: __S(131, __c8, 3) as any as S.Schema<ListTagHistoryResponse>,
+    input: __S(288, __c18, 0) as any as S.Schema<ListTagHistoryRequest>,
+    output: __S(194, __c12, 2) as any as S.Schema<ListTagHistoryResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1177,8 +1496,8 @@ export const listVersions: API.PaginatedOperationMethod<
   Version
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListVersionsRequest>,
-    output: __S(146, __c9, 2) as any as S.Schema<ListVersionsResponse>,
+    input: __S(304, __c19, 0) as any as S.Schema<ListVersionsRequest>,
+    output: __S(225, __c14, 1) as any as S.Schema<ListVersionsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1203,7 +1522,7 @@ export const removeScalingPolicy: API.OperationMethod<
   RemoveScalingPolicyError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<RemoveScalingPolicyRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<RemoveScalingPolicyRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<RemoveScalingPolicyResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1221,7 +1540,7 @@ export const removeTag: API.OperationMethod<
   RemoveTagError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<RemoveTagRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<RemoveTagRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<RemoveTagResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1239,7 +1558,7 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<SetAccessBindingsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1257,7 +1576,7 @@ export const setScalingPolicy: API.OperationMethod<
   SetScalingPolicyError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<SetScalingPolicyRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<SetScalingPolicyRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<SetScalingPolicyResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1275,7 +1594,7 @@ export const setTag: API.OperationMethod<
   SetTagError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<SetTagRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<SetTagRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<SetTagResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1293,7 +1612,7 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(242, __c15, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  input: __S(418, __c26, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1311,7 +1630,7 @@ export const updateFunction: API.OperationMethod<
   UpdateFunctionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UpdateFunctionRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateFunctionRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<UpdateFunctionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1381,54 +1700,58 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bucketName: S.optional(S.String),
-          objectName: S.optional(S.String),
-          sha256: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Package" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           functionId: S.optional(S.String),
           runtime: S.optional(S.String),
           description: S.optional(S.String),
           entrypoint: S.optional(S.String),
-          resources: S.optional(__S(80, __c5, 0)),
+          resources: S.optional(__S(96, __c6, 0)),
           executionTimeout: S.optional(S.String),
           serviceAccountId: S.optional(S.String),
-          package: S.optional(__S(48, __c3, 0)),
+          package: S.optional(__S(64, __c4, 0)),
           content: S.optional(S.String),
           versionId: S.optional(S.String),
           environment: S.optional(__S(32, __c2, 0)),
           namedServiceAccounts: S.optional(__S(32, __c2, 0)),
-          tag: S.optional(__S(64, __c4, 0)),
+          tag: S.optional(__S(80, __c5, 0)),
           concurrency: S.optional(S.String),
-          connectivity: S.optional(__S(81, __c5, 1)),
-          secrets: S.optional(__S(83, __c5, 3)),
-          logOptions: S.optional(__S(84, __c5, 4)),
-          storageMounts: S.optional(__S(86, __c5, 6)),
-          asyncInvocationConfig: S.optional(__S(90, __c5, 10)),
+          connectivity: S.optional(__S(97, __c6, 1)),
+          secrets: S.optional(__S(99, __c6, 3)),
+          logOptions: S.optional(__S(100, __c6, 4)),
+          storageMounts: S.optional(__S(102, __c6, 6)),
+          asyncInvocationConfig: S.optional(__S(106, __c6, 10)),
           tmpfsSize: S.optional(S.String),
-          mounts: S.optional(__S(94, __c5, 14)),
-          metadataOptions: S.optional(__S(95, __c5, 15)),
+          mounts: S.optional(__S(110, __c6, 14)),
+          metadataOptions: S.optional(__S(111, __c6, 15)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/functions/v1/versions",
+            uri: "/yandex.cloud.serverless.functions.v1.FunctionService/CreateFunctionVersion",
             code: 200,
             server: "serverless-functions.api.cloud.yandex.net",
           }),
         ),
-      ).annotate({ identifier: "CreateVersionRequest" });
+      ).annotate({ identifier: "CreateFunctionVersionRequest" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.optional(S.String),
+          objectName: S.optional(S.String),
+          sha256: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Package" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1440,7 +1763,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.optional(S.String),
-          subnetId: S.optional(__S(64, __c4, 0)),
+          subnetId: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "Connectivity" });
     case 2:
@@ -1453,7 +1776,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "Secret" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1473,7 +1796,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "StorageMount" });
     case 6:
-      return S.Array(__S(85, __c5, 5));
+      return S.Array(__S(101, __c6, 5));
     case 7:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "EmptyTarget" });
     case 8:
@@ -1486,16 +1809,16 @@ function __c5(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          emptyTarget: S.optional(__S(87, __c5, 7)),
-          ymqTarget: S.optional(__S(88, __c5, 8)),
+          emptyTarget: S.optional(__S(103, __c6, 7)),
+          ymqTarget: S.optional(__S(104, __c6, 8)),
         }),
       ).annotate({ identifier: "AsyncInvocationConfigResponseTarget" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           retriesCount: S.optional(S.String),
-          successTarget: S.optional(__S(89, __c5, 9)),
-          failureTarget: S.optional(__S(89, __c5, 9)),
+          successTarget: S.optional(__S(105, __c6, 9)),
+          failureTarget: S.optional(__S(105, __c6, 9)),
           serviceAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AsyncInvocationConfig" });
@@ -1518,12 +1841,12 @@ function __c5(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           mode: S.optional(S.String),
-          objectStorage: S.optional(__S(91, __c5, 11)),
-          ephemeralDiskSpec: S.optional(__S(92, __c5, 12)),
+          objectStorage: S.optional(__S(107, __c6, 11)),
+          ephemeralDiskSpec: S.optional(__S(108, __c6, 12)),
         }),
       ).annotate({ identifier: "Mount" });
     case 14:
-      return S.Array(__S(93, __c5, 13));
+      return S.Array(__S(109, __c6, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -1534,7 +1857,194 @@ function __c5(j: number): any {
       ).annotate({ identifier: "MetadataOptions" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/functions/v1/functions/{resourceId}:listAccessBindings",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccessBindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessBindings: __S(128, __c8, 0),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListAccessBindingsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(145, __c9, 1));
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          roleId: S.optional(S.String),
+          subject: S.optional(__S(144, __c9, 0)),
+          celExpression: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessBinding" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/functions/v1/functions",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListFunctionsRequest" });
+    case 1:
+      return S.Array(__S(496, __c31, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          functions: __S(161, __c10, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListFunctionsResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.optional(S.String),
+          tag: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.serverless.functions.v1.FunctionService/ListFunctionTagHistory",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListFunctionTagHistoryRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.String,
+          functionVersionId: S.String,
+          tag: S.String,
+          effectiveFrom: S.optional(S.String),
+          effectiveTo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFunctionTagHistoryResponseFunctionTagHistoryRecord" });
+    case 1:
+      return S.Array(__S(192, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          functionTagHistoryRecord: __S(193, __c12, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListFunctionTagHistoryResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String),
+          functionId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.serverless.functions.v1.FunctionService/ListFunctionVersions",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListFunctionVersionsRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(528, __c33, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          versions: __S(224, __c14, 0),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListFunctionVersionsResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/functions/v1/functions/{functionId}/operations",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListOperationsRequest" });
+    case 1:
+      return S.Array(__S(18, __c1, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(241, __c15, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1550,12 +2060,12 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runtimes: __S(64, __c4, 0),
+          runtimes: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "ListRuntimesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1585,17 +2095,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ScalingPolicy" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scalingPolicies: __S(114, __c7, 2),
+          scalingPolicies: __S(274, __c17, 2),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListScalingPoliciesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1614,28 +2124,9 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListTagHistoryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          functionId: S.String,
-          functionVersionId: S.String,
-          tag: S.String,
-          effectiveFrom: S.optional(S.String),
-          effectiveTo: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListFunctionTagHistoryResponseFunctionTagHistoryRecord" });
-    case 2:
-      return S.Array(__S(129, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          functionTagHistoryRecord: __S(130, __c8, 2),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListTagHistoryResponse" });
   }
 }
-function __c9(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1654,18 +2145,9 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListVersionsRequest" });
-    case 1:
-      return S.Array(__S(352, __c22, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          versions: __S(145, __c9, 1),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListVersionsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1683,7 +2165,45 @@ function __c10(j: number): any {
       ).annotate({ identifier: "RemoveScalingPolicyRequest" });
   }
 }
-function __c11(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.optional(S.String),
+          runtime: S.optional(S.String),
+          description: S.optional(S.String),
+          entrypoint: S.optional(S.String),
+          resources: S.optional(__S(96, __c6, 0)),
+          executionTimeout: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
+          package: S.optional(__S(64, __c4, 0)),
+          content: S.optional(S.String),
+          versionId: S.optional(S.String),
+          environment: S.optional(__S(32, __c2, 0)),
+          namedServiceAccounts: S.optional(__S(32, __c2, 0)),
+          tag: S.optional(__S(80, __c5, 0)),
+          concurrency: S.optional(S.String),
+          connectivity: S.optional(__S(97, __c6, 1)),
+          secrets: S.optional(__S(99, __c6, 3)),
+          logOptions: S.optional(__S(100, __c6, 4)),
+          storageMounts: S.optional(__S(102, __c6, 6)),
+          asyncInvocationConfig: S.optional(__S(106, __c6, 10)),
+          tmpfsSize: S.optional(S.String),
+          mounts: S.optional(__S(110, __c6, 14)),
+          metadataOptions: S.optional(__S(111, __c6, 15)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/functions/v1/versions",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "CreateVersionRequest" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1701,13 +2221,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RemoveTagRequest" });
   }
 }
-function __c12(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(400, __c25, 0)),
+          accessBindings: S.optional(__S(128, __c8, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1719,7 +2239,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1740,7 +2260,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SetScalingPolicyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1758,22 +2278,22 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SetTagRequest" });
   }
 }
-function __c15(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(417, __c26, 1)),
+          accessBinding: S.optional(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(241, __c15, 1)),
+          accessBindingDeltas: S.optional(__S(417, __c26, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1785,24 +2305,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          functionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/functions/v1/functions/{functionId}",
-            code: 200,
-            server: "serverless-functions.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteFunctionRequest" });
-  }
-}
-function __c17(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1823,7 +2326,24 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateFunctionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/functions/v1/functions/{functionId}",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteFunctionRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1841,7 +2361,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteVersionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1858,7 +2378,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetFunctionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1875,7 +2395,74 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetFunctionResponse" });
   }
 }
-function __c21(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionVersionId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.serverless.functions.v1.FunctionService/GetFunctionVersion",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetFunctionVersionRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          functionId: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          runtime: S.String,
+          entrypoint: S.String,
+          resources: S.optional(__S(96, __c6, 0)),
+          executionTimeout: S.optional(S.String),
+          serviceAccountId: S.String,
+          imageSize: S.String,
+          status: S.String,
+          tags: __S(80, __c5, 0),
+          environment: __S(32, __c2, 0),
+          namedServiceAccounts: __S(32, __c2, 0),
+          concurrency: S.String,
+          connectivity: S.optional(__S(97, __c6, 1)),
+          secrets: __S(99, __c6, 3),
+          logOptions: S.optional(__S(100, __c6, 4)),
+          storageMounts: __S(102, __c6, 6),
+          asyncInvocationConfig: S.optional(__S(106, __c6, 10)),
+          tmpfsSize: S.String,
+          mounts: __S(110, __c6, 14),
+          metadataOptions: S.optional(__S(111, __c6, 15)),
+        }),
+      ).annotate({ identifier: "GetFunctionVersionResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.optional(S.String),
+          tag: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.serverless.functions.v1.FunctionService/GetFunctionVersionByTag",
+            code: 200,
+            server: "serverless-functions.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetFunctionVersionByTagRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1892,39 +2479,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetVersionRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          functionId: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          runtime: S.String,
-          entrypoint: S.String,
-          resources: S.optional(__S(80, __c5, 0)),
-          executionTimeout: S.optional(S.String),
-          serviceAccountId: S.String,
-          imageSize: S.String,
-          status: S.String,
-          tags: __S(64, __c4, 0),
-          environment: __S(32, __c2, 0),
-          namedServiceAccounts: __S(32, __c2, 0),
-          concurrency: S.String,
-          connectivity: S.optional(__S(81, __c5, 1)),
-          secrets: __S(83, __c5, 3),
-          logOptions: S.optional(__S(84, __c5, 4)),
-          storageMounts: __S(86, __c5, 6),
-          asyncInvocationConfig: S.optional(__S(90, __c5, 10)),
-          tmpfsSize: S.String,
-          mounts: __S(94, __c5, 14),
-          metadataOptions: S.optional(__S(95, __c5, 15)),
-        }),
-      ).annotate({ identifier: "GetVersionResponse" });
-  }
-}
-function __c23(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1940,115 +2495,6 @@ function __c23(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetVersionByTagRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/functions/v1/functions/{resourceId}:listAccessBindings",
-            code: 200,
-            server: "serverless-functions.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccessBindingsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessBindings: __S(400, __c25, 0),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListAccessBindingsResponse" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(417, __c26, 1));
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Subject" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          roleId: S.optional(S.String),
-          subject: S.optional(__S(416, __c26, 0)),
-          celExpression: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessBinding" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/functions/v1/functions",
-            code: 200,
-            server: "serverless-functions.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListFunctionsRequest" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          functions: __S(433, __c27, 1),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListFunctionsResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          functionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/functions/v1/functions/{functionId}/operations",
-            code: 200,
-            server: "serverless-functions.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListOperationsRequest" });
-    case 1:
-      return S.Array(__S(18, __c1, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          operations: __S(449, __c28, 1),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -51,6 +52,30 @@ export interface Status {
   details: DocumentList;
 }
 export interface CreateRegistryResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteForceRequest {
+  /** ID of the registry to delete. */
+  registryId?: string | undefined;
+}
+export interface DeleteForceResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -363,6 +388,24 @@ export const createRegistry: API.OperationMethod<
   span: "CreateRegistry",
 }));
 
+export type DeleteForceError = YandexCloudOpError;
+/** Force deletes the specified registry. */
+export const deleteForce: API.OperationMethod<
+  DeleteForceRequest,
+  DeleteForceResponse,
+  DeleteForceError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteForceRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<DeleteForceResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteForce",
+}));
+
 export type DeleteRegistryError = YandexCloudOpError;
 /** Deletes the specified registry. */
 export const deleteRegistry: API.OperationMethod<
@@ -371,7 +414,7 @@ export const deleteRegistry: API.OperationMethod<
   DeleteRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteRegistryRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeleteRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -389,8 +432,8 @@ export const getRegistry: API.OperationMethod<
   GetRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetRegistryRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<GetRegistryResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetRegistryRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -409,8 +452,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(29, __c7, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(37, __c9, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -435,8 +478,8 @@ export const listIpPermission: API.OperationMethod<
   ListIpPermissionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListIpPermissionRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<ListIpPermissionResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<ListIpPermissionRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<ListIpPermissionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -455,8 +498,8 @@ export const listRegistries: API.PaginatedOperationMethod<
   Registry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListRegistriesRequest>,
-    output: __S(54, __c13, 2) as any as S.Schema<ListRegistriesResponse>,
+    input: __S(60, __c15, 0) as any as S.Schema<ListRegistriesRequest>,
+    output: __S(62, __c15, 2) as any as S.Schema<ListRegistriesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -481,7 +524,7 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<SetAccessBindingsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -499,7 +542,7 @@ export const setIpPermission: API.OperationMethod<
   SetIpPermissionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<SetIpPermissionRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<SetIpPermissionRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SetIpPermissionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -517,7 +560,7 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c16, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  input: __S(74, __c18, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -535,7 +578,7 @@ export const updateIpPermission: API.OperationMethod<
   UpdateIpPermissionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c17, 2) as any as S.Schema<UpdateIpPermissionRequest>,
+  input: __S(18, __c4, 2) as any as S.Schema<UpdateIpPermissionRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateIpPermissionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -553,7 +596,7 @@ export const updateRegistry: API.OperationMethod<
   UpdateRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<UpdateRegistryRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -623,19 +666,46 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.String.pipe(T.Label()),
+          registryId: S.optional(S.String),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/container-registry/v1/registries/{registryId}",
+            method: "POST",
+            uri: "/yandex.cloud.containerregistry.v1.RegistryService/ForceDelete",
             code: 200,
             server: "container-registry.api.cloud.yandex.net",
           }),
         ),
-      ).annotate({ identifier: "DeleteRegistryRequest" });
+      ).annotate({ identifier: "DeleteForceRequest" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          ipPermission: S.optional(__S(56, __c14, 0)),
+        }),
+      ).annotate({ identifier: "IpPermissionDelta" });
+    case 1:
+      return S.Array(__S(16, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.Label()),
+          ipPermissionDeltas: S.optional(__S(17, __c4, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/container-registry/v1/registries/{registryId}:updateIpPermission",
+            code: 200,
+            server: "container-registry.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateIpPermissionRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -655,7 +725,24 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateRegistryRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/container-registry/v1/registries/{registryId}",
+            code: 200,
+            server: "container-registry.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRegistryRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -672,7 +759,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetRegistryRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -687,7 +774,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetRegistryResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -707,19 +794,19 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(32, __c8, 0),
+          accessBindings: __S(40, __c10, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(37, __c9, 1));
+      return S.Array(__S(45, __c11, 1));
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -732,13 +819,13 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String),
-          subject: S.optional(__S(36, __c9, 0)),
+          subject: S.optional(__S(44, __c11, 0)),
           celExpression: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -756,18 +843,18 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          permissions: __S(44, __c11, 0),
+          permissions: __S(52, __c13, 0),
         }),
       ).annotate({ identifier: "ListIpPermissionResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(48, __c12, 0));
+      return S.Array(__S(56, __c14, 0));
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -778,7 +865,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "IpPermission" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -797,23 +884,23 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListRegistriesRequest" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(32, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          registries: __S(53, __c13, 1),
+          registries: __S(61, __c15, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListRegistriesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(32, __c8, 0)),
+          accessBindings: S.optional(__S(40, __c10, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -825,13 +912,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           registryId: S.String.pipe(T.Label()),
-          ipPermission: S.optional(__S(44, __c11, 0)),
+          ipPermission: S.optional(__S(52, __c13, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -843,22 +930,22 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SetIpPermissionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(37, __c9, 1)),
+          accessBinding: S.optional(__S(45, __c11, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(64, __c16, 0));
+      return S.Array(__S(72, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(65, __c16, 1)),
+          accessBindingDeltas: S.optional(__S(73, __c18, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -868,33 +955,6 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateAccessBindingsRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          ipPermission: S.optional(__S(48, __c12, 0)),
-        }),
-      ).annotate({ identifier: "IpPermissionDelta" });
-    case 1:
-      return S.Array(__S(68, __c17, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          registryId: S.String.pipe(T.Label()),
-          ipPermissionDeltas: S.optional(__S(69, __c17, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/container-registry/v1/registries/{registryId}:updateIpPermission",
-            code: 200,
-            server: "container-registry.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateIpPermissionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

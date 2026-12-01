@@ -5,6 +5,7 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -75,6 +76,30 @@ export interface Status {
   details: DocumentList;
 }
 export interface CreateMatchListResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteMatchListRequest {
+  /** ID of the match list to delete. */
+  listId?: string | undefined;
+}
+export interface DeleteMatchListResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -199,13 +224,31 @@ export const createMatchList: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateMatchListRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<CreateMatchListResponse>,
+  output: __S(6, __c1, 2) as any as S.Schema<CreateMatchListResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateMatchList",
+}));
+
+export type DeleteMatchListError = YandexCloudOpError;
+/** Deletes the specified MatchList resource. */
+export const deleteMatchList: API.OperationMethod<
+  DeleteMatchListRequest,
+  DeleteMatchListResponse,
+  DeleteMatchListError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteMatchListRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<DeleteMatchListResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteMatchList",
 }));
 
 export type GetMatchListError = YandexCloudOpError;
@@ -216,8 +259,8 @@ export const getMatchList: API.OperationMethod<
   GetMatchListError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetMatchListRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetMatchListResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetMatchListRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetMatchListResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -234,8 +277,8 @@ export const listMatchLists: API.OperationMethod<
   ListMatchListsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ListMatchListsRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<ListMatchListsResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<ListMatchListsRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<ListMatchListsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -252,8 +295,8 @@ export const updateMatchList: API.OperationMethod<
   UpdateMatchListError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateMatchListRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<UpdateMatchListResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateMatchListRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UpdateMatchListResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -269,12 +312,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          labels: S.optional(__S(4, __c1, 0)),
+          labels: S.optional(__S(8, __c2, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           listType: S.optional(S.String),
           itemType: S.optional(S.String),
-          items: S.optional(__S(6, __c1, 2)),
+          items: S.optional(__S(10, __c2, 2)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -289,28 +332,13 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MatchListItem" });
-    case 2:
-      return S.Array(__S(5, __c1, 1));
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           message: S.String,
-          details: __S(8, __c2, 0),
+          details: __S(4, __c1, 0),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
@@ -323,13 +351,45 @@ function __c2(j: number): any {
           modifiedAt: S.optional(S.String),
           done: S.Boolean,
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(9, __c2, 1)),
+          error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateMatchListResponse" });
   }
 }
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MatchListItem" });
+    case 2:
+      return S.Array(__S(9, __c2, 1));
+  }
+}
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          listId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.smartwebsecurity.v1.match_list.MatchListService/Delete",
+            code: 200,
+            server: "smartwebsecurity.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteMatchListRequest" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -346,7 +406,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetMatchListRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -354,19 +414,19 @@ function __c4(j: number): any {
           id: S.String,
           folderId: S.String,
           cloudId: S.String,
-          labels: __S(4, __c1, 0),
+          labels: __S(8, __c2, 0),
           name: S.String,
           description: S.String,
           listType: S.String,
           itemType: S.String,
-          items: __S(6, __c1, 2),
+          items: __S(10, __c2, 2),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetMatchListResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -382,26 +442,26 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListMatchListsRequest" });
     case 1:
-      return S.Array(__S(16, __c4, 0));
+      return S.Array(__S(20, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lists: __S(21, __c5, 1),
+          lists: __S(25, __c6, 1),
         }),
       ).annotate({ identifier: "ListMatchListsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           listId: S.String.pipe(T.Label()),
           updateMask: S.optional(S.String),
-          labels: S.optional(__S(4, __c1, 0)),
+          labels: S.optional(__S(8, __c2, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          items: S.optional(__S(6, __c1, 2)),
+          items: S.optional(__S(10, __c2, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
