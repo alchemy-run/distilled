@@ -1,0 +1,35 @@
+{
+  "description": "Type the Insights edges' `metric` and `period` the way the Graph API reads them. Page and PagePost insights type `metric` as `list<Object>`; the edge takes metric names, as a comma-separated list (`metric=page_impressions,page_fans`, https://developers.facebook.com/docs/graph-api/reference/insights/), so the list holds strings and is sent comma-delimited. IGUser and IGUserForIGOnlyAPI insights type `period` as a list; the endpoint takes one period (`period=day`, https://developers.facebook.com/docs/instagram-platform/api-reference/instagram-user/insights), so `period` is the enum itself.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListPageInsightsRequestMetricList/member/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListPageInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListPagePostInsightsRequestMetricList/member/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListPagePostInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGUserInsightsRequest/members/period/target",
+      "value": "com.meta.business#ShadowiguserinsightsPeriodEnumParam"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGUserForIGOnlyAPIInsightsRequest/members/period/target",
+      "value": "com.meta.business#UserinsightsPeriodEnumParam"
+    }
+  ]
+}

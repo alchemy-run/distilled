@@ -409,4 +409,5 @@ console.log(
   `✅ meta-business: ${ops} operations (${skipped} basePath apis left out), ${marked} with \`fields\` → ${outDir}`,
 );
 
-await finalizeConvert({ root, operationNaming: "as-is" });
+// One model, so its patches sit at the root of patches/.
+await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });

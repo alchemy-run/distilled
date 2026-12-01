@@ -4307,7 +4307,7 @@ export interface CreateAdAccountAdsRequest {
   ad_schedule_end_time?: string | undefined;
   ad_schedule_start_time?: string | undefined;
   adlabels?: CreateAdAccountAdsRequestAdlabelsList | undefined;
-  adset_id?: number | undefined;
+  adset_id?: string | undefined;
   adset_spec?: AdSet | undefined;
   audience_id?: string | undefined;
   bid_amount?: number | undefined;
@@ -13729,7 +13729,7 @@ export type CreateIGUserForIGOnlyAPIMediaResponseBodyMap = { [key: string]: unkn
 export type CreateIGUserForIGOnlyAPIMediaResponse = CreateIGUserForIGOnlyAPIMediaResponseBodyMap;
 export interface CreateIGUserForIGOnlyAPIMediapublishRequest {
   ig_user_for_ig_only_api_id: string;
-  creation_id: number;
+  creation_id: string;
 }
 export type CreateIGUserForIGOnlyAPIMediapublishResponseBodyMap = {
   [key: string]: unknown | undefined;
@@ -13959,7 +13959,7 @@ export interface CreateIGUserMediaRequest {
 }
 export interface CreateIGUserMediaPublishRequest {
   ig_user_id: string;
-  creation_id: number;
+  creation_id: string;
 }
 export interface CreateIGUserMentionsRequest {
   ig_user_id: string;
@@ -41081,9 +41081,6 @@ export type UserinsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGUserForIGOnlyAPIInsightsRequestPeriodList = Array<
-  UserinsightsPeriodEnumParam | (string & {})
->;
 export type UserinsightsTimeframeEnumParam =
   | "last_14_days"
   | "last_30_days"
@@ -41097,7 +41094,7 @@ export interface ListIGUserForIGOnlyAPIInsightsRequest {
   breakdown?: ListIGUserForIGOnlyAPIInsightsRequestBreakdownList | undefined;
   metric: ListIGUserForIGOnlyAPIInsightsRequestMetricList;
   metric_type?: UserinsightsMetricTypeEnumParam | (string & {}) | undefined;
-  period: ListIGUserForIGOnlyAPIInsightsRequestPeriodList;
+  period: UserinsightsPeriodEnumParam | (string & {});
   since?: string | undefined;
   timeframe?: UserinsightsTimeframeEnumParam | (string & {}) | undefined;
   until?: string | undefined;
@@ -41309,9 +41306,6 @@ export type ShadowiguserinsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGUserInsightsRequestPeriodList = Array<
-  ShadowiguserinsightsPeriodEnumParam | (string & {})
->;
 export type ShadowiguserinsightsTimeframeEnumParam =
   | "last_14_days"
   | "last_30_days"
@@ -41325,7 +41319,7 @@ export interface ListIGUserInsightsRequest {
   breakdown?: ListIGUserInsightsRequestBreakdownList | undefined;
   metric: ListIGUserInsightsRequestMetricList;
   metric_type?: ShadowiguserinsightsMetricTypeEnumParam | (string & {}) | undefined;
-  period: ListIGUserInsightsRequestPeriodList;
+  period: ShadowiguserinsightsPeriodEnumParam | (string & {});
   since?: string | undefined;
   timeframe?: ShadowiguserinsightsTimeframeEnumParam | (string & {}) | undefined;
   until?: string | undefined;
@@ -42909,8 +42903,7 @@ export type PageinsightsDatePresetEnumParam =
   | "this_year"
   | "today"
   | "yesterday";
-export type ListPageInsightsRequestMetricItemMap = { [key: string]: unknown | undefined };
-export type ListPageInsightsRequestMetricList = Array<ListPageInsightsRequestMetricItemMap>;
+export type ListPageInsightsRequestMetricList = Array<string>;
 export type PageinsightsPeriodEnumParam =
   | "day"
   | "days_28"
@@ -43401,8 +43394,7 @@ export type PagepostinsightsDatePresetEnumParam =
   | "this_year"
   | "today"
   | "yesterday";
-export type ListPagePostInsightsRequestMetricItemMap = { [key: string]: unknown | undefined };
-export type ListPagePostInsightsRequestMetricList = Array<ListPagePostInsightsRequestMetricItemMap>;
+export type ListPagePostInsightsRequestMetricList = Array<string>;
 export type PagepostinsightsPeriodEnumParam =
   | "day"
   | "days_28"
@@ -92332,7 +92324,7 @@ function __c205(j: number): any {
           breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
           metric: __S(23424, __c732, 0).pipe(T.Query()),
           metric_type: S.optional(S.String.pipe(T.Query())),
-          period: __S(23424, __c732, 0).pipe(T.Query()),
+          period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -92530,7 +92522,7 @@ function __c217(j: number): any {
           breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
           metric: __S(23424, __c732, 0).pipe(T.Query()),
           metric_type: S.optional(S.String.pipe(T.Query())),
-          period: __S(23424, __c732, 0).pipe(T.Query()),
+          period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -94443,7 +94435,7 @@ function __c317(j: number): any {
           page_id: S.String.pipe(T.Label()),
           breakdown: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
           date_preset: S.optional(S.String.pipe(T.Query())),
-          metric: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
+          metric: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           period: S.optional(S.String.pipe(T.Query())),
           show_description_from_api_doc: S.optional(S.Boolean.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
@@ -95004,7 +94996,7 @@ function __c343(j: number): any {
         S.Struct({
           page_post_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
-          metric: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
+          metric: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           period: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -102608,9 +102600,9 @@ function __c707(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          creation_id: S.Number,
+          creation_id: S.String,
         }).pipe(
-          T.Http({ method: "POST", uri: "/{ig_user_for_ig_only_api_id}/mediapublish", code: 200 }),
+          T.Http({ method: "POST", uri: "/{ig_user_for_ig_only_api_id}/media_publish", code: 200 }),
         ),
       ).annotate({ identifier: "CreateIGUserForIGOnlyAPIMediapublishRequest" });
   }
@@ -102847,7 +102839,7 @@ function __c720(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          creation_id: S.Number,
+          creation_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/{ig_user_id}/media_publish", code: 200 })),
       ).annotate({ identifier: "CreateIGUserMediaPublishRequest" });
   }
@@ -126237,7 +126229,7 @@ function __c1726(j: number): any {
           ad_schedule_end_time: S.optional(S.String),
           ad_schedule_start_time: S.optional(S.String),
           adlabels: S.optional(__S(23392, __c731, 0)),
-          adset_id: S.optional(S.Number),
+          adset_id: S.optional(S.String),
           adset_spec: S.optional(__S(24459, __c764, 11)),
           audience_id: S.optional(S.String),
           bid_amount: S.optional(S.Number),
