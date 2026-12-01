@@ -146,7 +146,8 @@ export type PrivilegeEnum =
   | "CreateExternalMcpServer"
   | "UseExternalMcpServer"
   | "CreateAgentPersona"
-  | "UseAgentPersona";
+  | "UseAgentPersona"
+  | "ManageMcpServer";
 /** Privileges (read only) */
 export type GrantKindAndPrivilegesPrivilegeList = Array<PrivilegeEnum | (string & {})>;
 /** Privileges (read only) */
