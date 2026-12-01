@@ -492,7 +492,7 @@ export const deleteTrailDiscussionMessageBySlug: API.OperationMethod<
 }));
 
 export type GetChangeDiscussionError = EntireOpError;
-/** Change: Get a discussion and its messages (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. */
+/** Change: Get a discussion and its messages (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const getChangeDiscussion: API.OperationMethod<
   GetChangeDiscussionRequest,
   TrailDiscussionDetailResponseBody,
@@ -546,7 +546,7 @@ export const listChangeDiscussionEvents: API.OperationMethod<
 }));
 
 export type ListChangeDiscussionsError = EntireOpError;
-/** List a change's discussions (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. */
+/** List a change's discussions (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const listChangeDiscussions: API.PaginatedOperationMethod<
   ListChangeDiscussionsRequest,
   TrailDiscussionsListResponseBody,

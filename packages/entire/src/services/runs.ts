@@ -34,9 +34,9 @@ export interface CancelProjectRunRequest {
   id: string;
 }
 export interface ConfigActor {
-  /** Full principal id: an account ULID, svc_<ULID> for a service account, aut_<ULID> for an automation, or ins_<ULID> for a plugin installation. */
+  /** Full principal id: an account ULID, svc_<ULID> for a service account, aut_<ULID> for an automation, ins_<ULID> for a plugin installation, or entire for Entire itself. Only an account's is a bare ULID. */
   id: string;
-  /** Open principal kind; currently account, service_account, or automation, and on a run also plugin_installation (a plugin installation that started it with agents:run). Clients must tolerate future values. */
+  /** Open principal kind; currently account, service_account, or automation; entire for what Entire saved itself, such as a managed environment; and on a run also plugin_installation (a plugin installation that started it with agents:run). Clients must tolerate future values. */
   kind: string;
 }
 export interface RunAgent {
