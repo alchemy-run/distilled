@@ -39,6 +39,12 @@ export type DataModelingJobStatusEnum =
   | "Skipped";
 /** * `full_refresh` - Full refresh * `incremental` - Incremental */
 export type DataModelingJobRunModeEnum = "full_refresh" | "incremental";
+export type MaterializationRunTriggerEnum =
+  | "manual"
+  | "scheduled"
+  | "endpoint"
+  | "property_sync"
+  | "unknown";
 export interface DataModelingJob {
   id: string;
   saved_query_id: string | null;
@@ -53,6 +59,8 @@ export interface DataModelingJob {
   run_mode: DataModelingJobRunModeEnum | null;
   /** Why this run rebuilt the whole table instead of updating only new rows, for example first run, definition changed, or table missing. Null when the run was incremental. */
   full_refresh_reason: string | null;
+  /** What started this run: scheduled for a run from the model's refresh schedule, manual for a run a person started. Null when neither applies, for example a run another product started. */
+  trigger: MaterializationRunTriggerEnum | null;
   rows_materialized: number;
   error: string | null;
   created_at: string;
@@ -223,6 +231,7 @@ function __c1(j: number): any {
           engine: S.String,
           run_mode: S.NullOr(S.String),
           full_refresh_reason: S.NullOr(S.String),
+          trigger: S.NullOr(S.String),
           rows_materialized: S.Number,
           error: S.NullOr(S.String),
           created_at: S.String,

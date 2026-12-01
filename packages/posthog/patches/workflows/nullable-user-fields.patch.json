@@ -3,12 +3,12 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.posthog.hog_flows#HogFlowMinimal/members/created_by/traits/com.distilled.openapi#nullable",
+      "path": "/shapes/com.posthog.workflows#HogFlowMinimal/members/created_by/traits/com.distilled.openapi#nullable",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.posthog.hog_flows#HogFlowOutput/members/created_by/traits/com.distilled.openapi#nullable",
+      "path": "/shapes/com.posthog.workflows#HogFlowOutput/members/created_by/traits/com.distilled.openapi#nullable",
       "value": {}
     }
   ]

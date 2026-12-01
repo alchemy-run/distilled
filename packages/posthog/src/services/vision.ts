@@ -363,10 +363,119 @@ export type RequestSessionStateEnum =
   | "ineligible"
   | "skipped"
   | "lost";
+/** Subset of the scanner's configured tag vocabulary. */
+export type ClassifierOutputTagsList = Array<string>;
+/** Open-text tags emitted by the LLM when the scanner has `allow_freeform_tags=True`; lowercase, deduped. */
+export type ClassifierOutputTagsFreeformList = Array<string>;
+export interface TextSegment {
+  kind?: string | undefined;
+  value: string;
+}
+export interface ChipSegment {
+  kind?: string | undefined;
+  timestamp_ms: number;
+}
+export type ClassifierOutputReasoningSegmentsItem = TextSegment | ChipSegment;
+export type ClassifierOutputReasoningSegmentsList = Array<ClassifierOutputReasoningSegmentsItem>;
+export interface ClassifierOutput {
+  /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
+  confidence: number;
+  key_moment_ms?: number | null | undefined;
+  scanner_type?: string | undefined;
+  /** Subset of the scanner's configured tag vocabulary. */
+  tags: ClassifierOutputTagsList;
+  /** Open-text tags emitted by the LLM when the scanner has `allow_freeform_tags=True`; lowercase, deduped. */
+  tags_freeform?: ClassifierOutputTagsFreeformList | undefined;
+  /** One or more short paragraphs of two to four sentences, separated by a blank line, grounding the tag choice in concrete moments. */
+  reasoning: string;
+  reasoning_segments?: ClassifierOutputReasoningSegmentsList | undefined;
+}
+export type ExperimentOutputSummarySegmentsItem = TextSegment | ChipSegment;
+export type ExperimentOutputSummarySegmentsList = Array<ExperimentOutputSummarySegmentsItem>;
+export type SummaryChapterKindEnum = "activity" | "idle";
+/** One persisted chapter, on the session clock the player seeks to; chapters are in order and never overlap. Inactive time between chapters is a gap, listed in `SummarizerOutput.inactive_periods`. Chapters stored before that list existed can carry `kind: idle` entries, which readers skip. */
+export interface SummaryChapter {
+  kind?: SummaryChapterKindEnum | undefined;
+  start_ms: number;
+  end_ms: number;
+  title: string;
+  thumbnail_ms?: number | null | undefined;
+}
+export type ExperimentOutputChaptersList = Array<SummaryChapter>;
+/** A stretch the replay player marked inactive, which the analysis video cut out. */
+export interface InactivePeriod {
+  start_ms: number;
+  end_ms: number;
+}
+export type ExperimentOutputInactivePeriodsList = Array<InactivePeriod>;
+/** Persisted output: the summarizer's shape under its own discriminator, so search and the summary readers work unchanged. The session's variant is not model output; the workflow stores it beside `model_output` in `scanner_result`. */
+export interface ExperimentOutput {
+  /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
+  confidence: number;
+  key_moment_ms?: number | null | undefined;
+  scanner_type?: string | undefined;
+  title?: string | undefined;
+  summary?: string | undefined;
+  summary_segments?: ExperimentOutputSummarySegmentsList | undefined;
+  chapters?: ExperimentOutputChaptersList | undefined;
+  inactive_periods?: ExperimentOutputInactivePeriodsList | undefined;
+}
+export type MonitorOutputVerdictEnum = "yes" | "no" | "inconclusive";
+export type MonitorOutputReasoningSegmentsItem = TextSegment | ChipSegment;
+export type MonitorOutputReasoningSegmentsList = Array<MonitorOutputReasoningSegmentsItem>;
+/** Persisted output: `reasoning` is plain prose; `reasoning_segments` is the same prose pre-split into render-ready text + chip segments. */
+export interface MonitorOutput {
+  /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
+  confidence: number;
+  key_moment_ms?: number | null | undefined;
+  scanner_type?: string | undefined;
+  /** Did the condition described in the scanner intent occur during the session? `yes` if it did, `no` if it didn't, `inconclusive` only when the session genuinely does not provide enough signal to decide. */
+  verdict: MonitorOutputVerdictEnum;
+  /** One or more short paragraphs of two to four sentences, separated by a blank line, grounding the verdict in concrete moments from the video and events. */
+  reasoning: string;
+  reasoning_segments?: MonitorOutputReasoningSegmentsList | undefined;
+}
+export type ScorerOutputReasoningSegmentsItem = TextSegment | ChipSegment;
+export type ScorerOutputReasoningSegmentsList = Array<ScorerOutputReasoningSegmentsItem>;
+export interface ScorerOutput {
+  /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
+  confidence: number;
+  key_moment_ms?: number | null | undefined;
+  scanner_type?: string | undefined;
+  /** Numeric score on the configured scale. */
+  score: number;
+  /** One or more short paragraphs of two to four sentences, separated by a blank line, grounding the score in concrete moments. */
+  reasoning: string;
+  reasoning_segments?: ScorerOutputReasoningSegmentsList | undefined;
+  /** Echoes `scanner_config.scale.label`; workflow-stamped, not model-generated. */
+  label?: string | null | undefined;
+}
+export type SummarizerOutputSummarySegmentsItem = TextSegment | ChipSegment;
+export type SummarizerOutputSummarySegmentsList = Array<SummarizerOutputSummarySegmentsItem>;
+export type SummarizerOutputChaptersList = Array<SummaryChapter>;
+export type SummarizerOutputInactivePeriodsList = Array<InactivePeriod>;
+/** Persisted output: the summary turn's fields. */
+export interface SummarizerOutput {
+  /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
+  confidence: number;
+  key_moment_ms?: number | null | undefined;
+  scanner_type?: string | undefined;
+  title?: string | undefined;
+  summary?: string | undefined;
+  summary_segments?: SummarizerOutputSummarySegmentsList | undefined;
+  chapters?: SummarizerOutputChaptersList | undefined;
+  inactive_periods?: SummarizerOutputInactivePeriodsList | undefined;
+}
+export type ScannerModelOutput =
+  | ClassifierOutput
+  | ExperimentOutput
+  | MonitorOutput
+  | ScorerOutput
+  | SummarizerOutput;
 /** Mirrors `temporal.types.ScannerResult` for OpenAPI generation. */
 export interface ScannerResult {
   /** Validated scanner output. Shape depends on `scanner_snapshot.scanner_type`; always carries `confidence` and `scanner_type`. */
-  model_output: unknown;
+  model_output: ScannerModelOutput;
   /** Number of PostHog Signals emitted from this observation. */
   signals_count: number;
   /** Experiment scanners only: the variant the exposure data attributes this session's person to. Null on the other types and on rows scanned before variant attribution shipped. */
@@ -477,7 +586,7 @@ export interface CreateVisionScannerRequest {
   emits_signals?: boolean | undefined;
   /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
-  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null watches every session the filters match. Set null to remove the scope. */
+  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
 }
 /** Organizational tags for this scanner. Distinct from a classifier's categories in scanner_config. Tags cannot contain commas. */
@@ -524,7 +633,7 @@ export interface ReplayScannerOutput {
   emits_signals?: boolean | undefined;
   /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
-  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null watches every session the filters match. Set null to remove the scope. */
+  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
   /** What this scanner's scope watches, for a reader that cannot see the experiment. */
   scope_summary: string | null;
@@ -2611,7 +2720,7 @@ export interface UpdateVisionScannersPartialRequest {
   emits_signals?: boolean | undefined;
   /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
-  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null watches every session the filters match. Set null to remove the scope. */
+  /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
 }
 /** HogFunction IDs to delete as one atomic destination group. */
@@ -3729,7 +3838,7 @@ export const listVisionScannersScoutsTemplates: API.OperationMethod<
 }));
 
 export type ListVisionScannersVariantsError = BadRequest | PosthogOpError;
-/** Per-variant readout for an experiment scanner: observation counts, distinct people, median session length, sampling rate and latest observations per variant, read live, plus the digests and differences of the scanner's variant analysis scout. */
+/** Per-variant readout for a scanner that watches an experiment: observation counts, distinct people, median session length, sampling rate and latest observations per variant, read live, plus the digests and differences of the scanner's variant analysis scout. */
 export const listVisionScannersVariants: API.OperationMethod<
   ListVisionScannersVariantsRequest,
   ExperimentVariantsReadout,

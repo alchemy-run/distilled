@@ -6460,7 +6460,7 @@ export interface UpdateRolesPartialRequest {
   name?: string | undefined;
 }
 export type BillingSpendExportDownloadError = PosthogOpError;
-/** Export spend as CSV In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Export spend as CSV Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const billingSpendExportDownload: API.OperationMethod<
   BillingSpendExportDownloadRequest,
   BillingSpendExportDownloadResponse,
@@ -6478,7 +6478,7 @@ export const billingSpendExportDownload: API.OperationMethod<
 }));
 
 export type BillingUsageExportDownloadError = PosthogOpError;
-/** Export usage as CSV In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Export usage as CSV Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const billingUsageExportDownload: API.OperationMethod<
   BillingUsageExportDownloadRequest,
   BillingUsageExportDownloadResponse,
@@ -6966,7 +6966,7 @@ export const get: API.OperationMethod<GetRequest, Organization, GetError, Postho
   }));
 
 export type GetBillingFeatureError = PosthogOpError;
-/** Get the features the organization's plans include In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get the features the organization's plans include Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingFeature: API.OperationMethod<
   GetBillingFeatureRequest,
   BillingFeatures,
@@ -6984,7 +6984,7 @@ export const getBillingFeature: API.OperationMethod<
 }));
 
 export type GetBillingForecastError = PosthogOpError;
-/** Get the forecast for the rest of the billing period In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get the forecast for the rest of the billing period Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingForecast: API.OperationMethod<
   GetBillingForecastRequest,
   BillingForecast,
@@ -7002,7 +7002,7 @@ export const getBillingForecast: API.OperationMethod<
 }));
 
 export type GetBillingInvoicesContentError = PosthogOpError;
-/** Download an invoice as PDF In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Download an invoice as PDF The invoice document, streamed from the billing provider by PostHog under the same access check as the list. The provider's own link never reaches the client. */
 export const getBillingInvoicesContent: API.OperationMethod<
   GetBillingInvoicesContentRequest,
   GetBillingInvoicesContentResponse,
@@ -7020,7 +7020,7 @@ export const getBillingInvoicesContent: API.OperationMethod<
 }));
 
 export type GetBillingLimitError = PosthogOpError;
-/** Get the organization's spend limits In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get the organization's spend limits Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingLimit: API.OperationMethod<
   GetBillingLimitRequest,
   BillingLimits,
@@ -7038,7 +7038,7 @@ export const getBillingLimit: API.OperationMethod<
 }));
 
 export type GetBillingProductError = PosthogOpError;
-/** Get one product In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get one product Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingProduct: API.OperationMethod<
   GetBillingProductRequest,
   BillingProduct,
@@ -7056,7 +7056,7 @@ export const getBillingProduct: API.OperationMethod<
 }));
 
 export type GetBillingProductsSummaryError = PosthogOpError;
-/** Get every product in summary In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get every product in summary Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingProductsSummary: API.OperationMethod<
   GetBillingProductsSummaryRequest,
   BillingProductsSummary,
@@ -7074,7 +7074,7 @@ export const getBillingProductsSummary: API.OperationMethod<
 }));
 
 export type GetBillingSpendSummaryError = PosthogOpError;
-/** Get spend so far this billing period In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get spend so far this billing period Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingSpendSummary: API.OperationMethod<
   GetBillingSpendSummaryRequest,
   BillingSpendSummary,
@@ -7092,7 +7092,7 @@ export const getBillingSpendSummary: API.OperationMethod<
 }));
 
 export type GetBillingSpendTimeseriesError = PosthogOpError;
-/** Spend over time In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Spend over time Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingSpendTimeseries: API.OperationMethod<
   GetBillingSpendTimeseriesRequest,
   PaginatedBillingSpendTimeSeriesList,
@@ -7110,7 +7110,7 @@ export const getBillingSpendTimeseries: API.OperationMethod<
 }));
 
 export type GetBillingSubscriptionError = PosthogOpError;
-/** Get the organization's subscription In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get the organization's subscription Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingSubscription: API.OperationMethod<
   GetBillingSubscriptionRequest,
   BillingSubscription,
@@ -7128,7 +7128,7 @@ export const getBillingSubscription: API.OperationMethod<
 }));
 
 export type GetBillingUsageStatusError = PosthogOpError;
-/** Get usage against limits, without the counts In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get usage against limits, without the counts What any member may know about usage: per product and add-on, the limit in effect, whether usage is over or approaching it, and whether the resource is being limited right now. The counts themselves are on `usage` and need usage read access. */
 export const getBillingUsageStatus: API.OperationMethod<
   GetBillingUsageStatusRequest,
   BillingUsageStatus,
@@ -7146,7 +7146,7 @@ export const getBillingUsageStatus: API.OperationMethod<
 }));
 
 export type GetBillingUsageSummaryError = PosthogOpError;
-/** Get usage so far this billing period In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Get usage so far this billing period Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingUsageSummary: API.OperationMethod<
   GetBillingUsageSummaryRequest,
   BillingUsageSummary,
@@ -7164,7 +7164,7 @@ export const getBillingUsageSummary: API.OperationMethod<
 }));
 
 export type GetBillingUsageTimeseriesError = PosthogOpError;
-/** Usage over time In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** Usage over time Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const getBillingUsageTimeseries: API.OperationMethod<
   GetBillingUsageTimeseriesRequest,
   PaginatedBillingTimeSeriesPointList,
@@ -7994,7 +7994,7 @@ export const list: API.OperationMethod<
 }));
 
 export type ListBillingInvoicesError = PosthogOpError;
-/** List the organization's invoices In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** List the organization's invoices Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const listBillingInvoices: API.OperationMethod<
   ListBillingInvoicesRequest,
   BillingInvoices,
@@ -8012,7 +8012,7 @@ export const listBillingInvoices: API.OperationMethod<
 }));
 
 export type ListBillingProductsError = PosthogOpError;
-/** List the organization's products In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. */
+/** List the organization's products Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
 export const listBillingProducts: API.OperationMethod<
   ListBillingProductsRequest,
   BillingProducts,
@@ -8030,7 +8030,7 @@ export const listBillingProducts: API.OperationMethod<
 }));
 
 export type ListBillingProjectError = PosthogOpError;
-/** List the projects with usage In beta: the organization billing API is behind the organization-billing-api feature flag and answers 403 without it, so ask support for access. Its shapes may change while it is in beta. Every project the organization has reported usage for, deleted ones included, so a caller knows which ids a project breakdown or a team_ids filter can name. Below full billing access the list is the projects the caller can see. */
+/** List the projects with usage Every project the organization has reported usage for, deleted ones included, so a caller knows which ids a project breakdown or a team_ids filter can name. Below full billing access the list is the projects the caller can see. */
 export const listBillingProject: API.OperationMethod<
   ListBillingProjectRequest,
   BillingProjects,

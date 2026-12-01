@@ -20,7 +20,7 @@ const TELEMETRY = {
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
   prefix: "PostHog",
-  service: "Messaging",
+  service: "TransactionalEmail",
   labels: "posthog",
   propagate: "w3c",
 } as const;
@@ -177,6 +177,70 @@ export interface GetMessagingEmailsStatusRequest {
   /** The `message_id` that the send returned. */
   message_id?: string | undefined;
 }
+export interface GetTransactionalCodeEmailRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The code email's ID. */
+  id: string;
+}
+/** Tags for organizing transactional emails. */
+export type CodeEmailTagsList = Array<string>;
+/** * `manual` - Manual * `detected` - Detected from GitHub */
+export type CodeEmailSourceOriginEnum = "manual" | "detected";
+export interface CodeEmail {
+  /** The code email's ID. */
+  id: string;
+  /** The `template_key` your code sends under. Each key is one email. */
+  key: string;
+  /** The hidden workflow that sends this key's emails. */
+  hog_flow_id: string;
+  /** What the email is for. Empty when nobody added one. */
+  description: string;
+  /** Tags for organizing transactional emails. */
+  tags: CodeEmailTagsList;
+  /** True when PostHog keeps no copy of each sent email's body, turns click tracking off by default, and records only the site address of a clicked link when click tracking is on. */
+  sensitive: boolean;
+  /** A link to the file in your repository that sends this email. Null when unlinked. */
+  source_url: string | null;
+  /** How `source_url` was set: `manual` when a person linked or unlinked it, `detected` when PostHog found the file in a connected GitHub repository. Setting `source_url` makes it `manual`. Null when no link was ever set or cleared. * `manual` - Manual * `detected` - Detected from GitHub */
+  source_origin: CodeEmailSourceOriginEnum | null;
+  /** When your code first sent under this key. */
+  created_at: string;
+  /** Your access level to this email's workflow, such as `viewer` or `editor`. Editing the description, the tags or the source file needs `editor`. */
+  user_access_level: string | null;
+}
+export interface GetTransactionalCodeEmailsSourceCandidateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The code email's ID. */
+  id: string;
+}
+export interface CodeEmailSourceCandidate {
+  /** The repository that holds the file, as `owner/name`. */
+  repository: string;
+  /** The file's path in the repository. */
+  path: string;
+  /** The line that holds the key: the first one next to an email send call, otherwise the first match. */
+  line: number;
+  /** A link to that line on the repository's default branch. Send it as `source_url` to link the file. */
+  url: string;
+  /** True when the key is within five lines of an email send call, so the file most likely sends it. */
+  call_site: boolean;
+}
+/** One entry per file in the project's connected GitHub repositories that holds the key exactly, files with a send call first. Test, fixture and build files are left out. Empty when nothing matched or the project has no GitHub integration. */
+export type CodeEmailSourceCandidatesCandidatesList = Array<CodeEmailSourceCandidate>;
+export interface CodeEmailSourceCandidates {
+  /** One entry per file in the project's connected GitHub repositories that holds the key exactly, files with a send call first. Test, fixture and build files are left out. Empty when nothing matched or the project has no GitHub integration. */
+  candidates: CodeEmailSourceCandidatesCandidatesList;
+  /** False when part of the search did not finish, such as a repository GitHub could not search or a file it could not read, so a file may be missing from `candidates`. */
+  complete: boolean;
+}
+export interface ListTransactionalCodeEmailsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export type ListTransactionalCodeEmailsResponseBodyList = Array<CodeEmail>;
+export type ListTransactionalCodeEmailsResponse = ListTransactionalCodeEmailsResponseBodyList;
 /** Data for the template's Liquid placeholders, available as `variables`. For example `{"reset_link": "https://..."}` fills `{{ variables.reset_link }}`. */
 export type MessagingSendEmailCreateRequestMessageDataMap = { [key: string]: unknown | undefined };
 /** Addresses replies to the email your code rendered go to. The PostHog test sender ignores them and says so in the response's `warnings`. */
@@ -254,6 +318,20 @@ export interface MessagingSendEmailCreateRequest {
   from?: string | undefined;
 }
 export interface MessagingSendEmailCreateResponse {}
+/** Tags for organizing transactional emails. Replaces the current tags. Send an empty list to remove them all. */
+export type UpdateTransactionalCodeEmailsPartialRequestTagsList = Array<string>;
+export interface UpdateTransactionalCodeEmailsPartialRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The code email's ID. */
+  id: string;
+  /** What the email is for. */
+  description?: string | undefined;
+  /** Tags for organizing transactional emails. Replaces the current tags. Send an empty list to remove them all. */
+  tags?: UpdateTransactionalCodeEmailsPartialRequestTagsList | undefined;
+  /** A link to the file in your repository that sends this email, such as a GitHub or GitLab file link. Must start with http:// or https://. Send null or an empty string to unlink it. */
+  source_url?: string | undefined;
+}
 export type CreateMessagingAttachmentsUploadError = BadRequest | PosthogOpError;
 /** Prepare attachment uploads Before sending an email with files, ask where to upload each one. Name each file by the SHA-256 of its bytes and its size. A file this project already uploaded answers `present` and needs no upload. Any other file answers `upload`: PUT its bytes to `url` with exactly the `headers` given and without your PostHog API key, before `url_expires_at`. Once every upload succeeded, send the email with the files' hashes in `attachments`. Needs the `transactional_email:write` scope. */
 export const createMessagingAttachmentsUpload: API.OperationMethod<
@@ -262,8 +340,8 @@ export const createMessagingAttachmentsUpload: API.OperationMethod<
   CreateMessagingAttachmentsUploadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<CreateMessagingAttachmentsUploadRequest>,
-  output: __S(6, __c0, 6) as any as S.Schema<AttachmentUploadsResponse>,
+  input: __S(34, __c4, 2) as any as S.Schema<CreateMessagingAttachmentsUploadRequest>,
+  output: __S(38, __c4, 6) as any as S.Schema<AttachmentUploadsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -280,8 +358,8 @@ export const createMessagingPreference: API.OperationMethod<
   CreateMessagingPreferenceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<CreateMessagingPreferenceRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<TopicPreferences>,
+  input: __S(41, __c5, 1) as any as S.Schema<CreateMessagingPreferenceRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<TopicPreferences>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -298,8 +376,8 @@ export const getMessagingEmail: API.OperationMethod<
   GetMessagingEmailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetMessagingEmailRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<EmailStatus>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetMessagingEmailRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<EmailStatus>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -316,14 +394,72 @@ export const getMessagingEmailsStatus: API.OperationMethod<
   GetMessagingEmailsStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetMessagingEmailsStatusRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<EmailStatus>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetMessagingEmailsStatusRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<EmailStatus>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMessagingEmailsStatus",
+}));
+
+export type GetTransactionalCodeEmailError = NotFound | PosthogOpError;
+/** Get an email sent from code */
+export const getTransactionalCodeEmail: API.OperationMethod<
+  GetTransactionalCodeEmailRequest,
+  CodeEmail,
+  GetTransactionalCodeEmailError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetTransactionalCodeEmailRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<CodeEmail>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTransactionalCodeEmail",
+}));
+
+export type GetTransactionalCodeEmailsSourceCandidateError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | PosthogOpError;
+/** Find the file that sends an email from code Search the project's connected GitHub repositories for files that use this email's key, so you can pick one to link as its source file. */
+export const getTransactionalCodeEmailsSourceCandidate: API.OperationMethod<
+  GetTransactionalCodeEmailsSourceCandidateRequest,
+  CodeEmailSourceCandidates,
+  GetTransactionalCodeEmailsSourceCandidateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetTransactionalCodeEmailsSourceCandidateRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<CodeEmailSourceCandidates>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTransactionalCodeEmailsSourceCandidate",
+}));
+
+export type ListTransactionalCodeEmailsError = PosthogOpError;
+/** List emails sent from code List the emails your code sends under a `template_key` that no template owns, newest first. */
+export const listTransactionalCodeEmails: API.OperationMethod<
+  ListTransactionalCodeEmailsRequest,
+  ListTransactionalCodeEmailsResponse,
+  ListTransactionalCodeEmailsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<ListTransactionalCodeEmailsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<ListTransactionalCodeEmailsResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTransactionalCodeEmails",
 }));
 
 export type MessagingSendEmailCreateError =
@@ -340,8 +476,8 @@ export const messagingSendEmailCreate: API.OperationMethod<
   MessagingSendEmailCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c5, 4) as any as S.Schema<MessagingSendEmailCreateRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<MessagingSendEmailCreateResponse>,
+  input: __S(19, __c2, 3) as any as S.Schema<MessagingSendEmailCreateRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<MessagingSendEmailCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -350,8 +486,155 @@ export const messagingSendEmailCreate: API.OperationMethod<
   span: "MessagingSendEmailCreate",
 }));
 
+export type UpdateTransactionalCodeEmailsPartialError = Forbidden | NotFound | PosthogOpError;
+/** Update an email sent from code Change the description, the tags or the linked source file. The content always comes from your code, so it can't change here. */
+export const updateTransactionalCodeEmailsPartial: API.OperationMethod<
+  UpdateTransactionalCodeEmailsPartialRequest,
+  CodeEmail,
+  UpdateTransactionalCodeEmailsPartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateTransactionalCodeEmailsPartialRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<CodeEmail>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTransactionalCodeEmailsPartial",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/transactional_code_emails/{id}/source_candidates/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransactionalCodeEmailsSourceCandidateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String,
+          path: S.String,
+          line: S.Number,
+          url: S.String,
+          call_site: S.Boolean,
+        }),
+      ).annotate({ identifier: "CodeEmailSourceCandidate" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          candidates: __S(2, __c0, 2),
+          complete: S.Boolean,
+        }),
+      ).annotate({ identifier: "CodeEmailSourceCandidates" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/transactional_code_emails/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTransactionalCodeEmailsRequest" });
+    case 1:
+      return S.Array(__S(88, __c11, 0));
+    case 2:
+      return S.suspend(() => __S(9, __c1, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListTransactionalCodeEmailsResponse",
+      });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sha256: S.String,
+          filename: S.String,
+          content_type: S.optional(S.String),
+          content_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmailAttachment" });
+    case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          to: S.String,
+          message_data: S.optional(__S(16, __c2, 0)),
+          template_id: S.optional(S.String),
+          template_key: S.optional(S.String),
+          distinct_id: S.optional(S.NullOr(S.String)),
+          subject: S.optional(S.String),
+          html: S.optional(S.String),
+          text: S.optional(S.String),
+          reply_to: S.optional(__S(80, __c10, 0)),
+          cc: S.optional(S.NullOr(S.Unknown)),
+          bcc: S.optional(S.NullOr(S.Unknown)),
+          attachments: S.optional(S.NullOr(__S(18, __c2, 2))),
+          capture_engagement: S.optional(S.Boolean),
+          tracking: S.optional(S.Unknown),
+          scheduled_at: S.optional(S.NullOr(S.String)),
+          sensitive: S.optional(S.Boolean),
+          category: S.optional(S.String),
+          from: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/messaging/send/email/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MessagingSendEmailCreateRequest" });
+    case 4:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "MessagingSendEmailCreateResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          description: S.optional(S.String),
+          tags: S.optional(__S(80, __c10, 0)),
+          source_url: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/transactional_code_emails/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTransactionalCodeEmailsPartialRequest" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -361,12 +644,12 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "AttachmentUploadFile" });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          files: __S(1, __c0, 1),
+          files: __S(33, __c4, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -385,21 +668,21 @@ function __c0(j: number): any {
           expires_at: S.optional(S.String),
           url: S.optional(S.String),
           method: S.optional(S.String),
-          headers: S.optional(__S(3, __c0, 3)),
+          headers: S.optional(__S(35, __c4, 3)),
           url_expires_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttachmentUploadSlot" });
     case 5:
-      return S.Array(__S(4, __c0, 4));
+      return S.Array(__S(36, __c4, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          files: __S(5, __c0, 5),
+          files: __S(37, __c4, 5),
         }),
       ).annotate({ identifier: "AttachmentUploadsResponse" });
   }
 }
-function __c1(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Boolean);
@@ -409,7 +692,7 @@ function __c1(j: number): any {
           project_id: S.String.pipe(T.Label()),
           identifier: S.String,
           all_marketing: S.optional(S.Boolean),
-          topics: S.optional(__S(8, __c1, 0)),
+          topics: S.optional(__S(40, __c5, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -423,12 +706,12 @@ function __c1(j: number): any {
         S.Struct({
           identifier: S.String,
           all_marketing: S.NullOr(S.Boolean),
-          topics: __S(8, __c1, 0),
+          topics: __S(40, __c5, 0),
         }),
       ).annotate({ identifier: "TopicPreferences" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -445,7 +728,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetMessagingEmailRequest" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -459,7 +742,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "EmailStatus" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -477,57 +760,46 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetMessagingEmailsStatusRequest" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sha256: S.String,
-          filename: S.String,
-          content_type: S.optional(S.String),
-          content_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EmailAttachment" });
-    case 3:
-      return S.Array(__S(42, __c5, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          to: S.String,
-          message_data: S.optional(__S(40, __c5, 0)),
-          template_id: S.optional(S.String),
-          template_key: S.optional(S.String),
-          distinct_id: S.optional(S.NullOr(S.String)),
-          subject: S.optional(S.String),
-          html: S.optional(S.String),
-          text: S.optional(S.String),
-          reply_to: S.optional(__S(41, __c5, 1)),
-          cc: S.optional(S.NullOr(S.Unknown)),
-          bcc: S.optional(S.NullOr(S.Unknown)),
-          attachments: S.optional(S.NullOr(__S(43, __c5, 3))),
-          capture_engagement: S.optional(S.Boolean),
-          tracking: S.optional(S.Unknown),
-          scheduled_at: S.optional(S.NullOr(S.String)),
-          sensitive: S.optional(S.Boolean),
-          category: S.optional(S.String),
-          from: S.optional(S.String),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/messaging/send/email/",
+            method: "GET",
+            uri: "/api/projects/{project_id}/transactional_code_emails/{id}/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "MessagingSendEmailCreateRequest" });
-    case 5:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "MessagingSendEmailCreateResponse",
-      });
+      ).annotate({ identifier: "GetTransactionalCodeEmailRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          key: S.String,
+          hog_flow_id: S.String,
+          description: S.String,
+          tags: __S(80, __c10, 0),
+          sensitive: S.Boolean,
+          source_url: S.NullOr(S.String),
+          source_origin: S.NullOr(S.String),
+          created_at: S.String,
+          user_access_level: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CodeEmail" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

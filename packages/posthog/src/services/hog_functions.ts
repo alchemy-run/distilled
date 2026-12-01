@@ -415,7 +415,7 @@ export interface CreateHogFunctionsInvocationRequest {
   project_id: string;
   /** A UUID string identifying this hog function. */
   id: string;
-  /** Full function configuration to test. Omit when use_draft is true. */
+  /** Function configuration to test. Omit it to test the saved function, or set use_draft to test its staged draft. */
   configuration?: HogFunctionInput | undefined;
   /** Test the function's staged draft instead of passing a configuration. Staged secret inputs are used; secrets the draft doesn't change fall back to the live values. 400 when nothing is staged. */
   use_draft?: boolean | undefined;
