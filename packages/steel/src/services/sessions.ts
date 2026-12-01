@@ -920,7 +920,7 @@ export interface CreateSessionRequestDimensions {
 }
 /** Enable experimental features for the session. */
 export type CreateSessionRequestExperimentalFeaturesList = Array<string>;
-/** Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions. */
+/** Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions. With ['all_ext'], if several uploads share a name, only the most recently uploaded one is installed. A session can load at most 5 extensions. */
 export type CreateSessionRequestExtensionIdsList = Array<string>;
 export type CreateSessionRequestMetadataValue = string | number | boolean;
 /** Customer-defined flat metadata: up to 50 keys and 8192 UTF-8 JSON bytes. Keys must start with a letter, use only letters, digits, underscores, dots or hyphens, and be at most 64 characters; steel_ is reserved. Values are strings (up to 1024 characters, valid Unicode without NUL), finite numbers or booleans. Numbers and booleans are stored as strings, so 3 and "3" are the same value. */
@@ -2447,7 +2447,7 @@ export interface CreateSessionRequest {
   dimensions?: CreateSessionRequestDimensions | undefined;
   /** Enable experimental features for the session. */
   experimentalFeatures?: CreateSessionRequestExperimentalFeaturesList | undefined;
-  /** Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions. */
+  /** Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions. With ['all_ext'], if several uploads share a name, only the most recently uploaded one is installed. A session can load at most 5 extensions. */
   extensionIds?: CreateSessionRequestExtensionIdsList | undefined;
   /** Launch the browser in fullscreen mode, covering the full screen with no Chrome UI. Default is false. */
   fullscreen?: boolean | undefined;
