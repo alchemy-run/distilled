@@ -9,7 +9,7 @@
  * One service per LINE API. The Messaging API is re-exported on the package
  * root (`Line.pushMessage`); the others are behind their subpaths:
  *
- *   Messaging API         `@distilled.cloud/line` or `…/messaging`   LineProtocol
+ *   Messaging API         `@distilled.cloud/line` or `.../messaging`   LineProtocol
  *   Channel access token  `@distilled.cloud/line/channel_access_token` ChannelAccessTokenProtocol
  *   Insight               `@distilled.cloud/line/insight`            LineProtocol
  *   Audience              `@distilled.cloud/line/audience`           LineProtocol
