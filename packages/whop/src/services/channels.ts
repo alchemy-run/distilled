@@ -174,6 +174,14 @@ export interface CreateChannelRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+export interface ChannelAccount {
+  /** Account ID, prefixed `biz_`. */
+  id: string;
+  /** Account logo image URL. `null` when the account has not set one. */
+  logo_url: string | null;
+  /** Account display name. */
+  title: string;
+}
 export interface FileMultipartUrl {
   /** The 1-based index of this part within the multipart upload. */
   part_number: number;
@@ -258,6 +266,8 @@ export interface ChannelSupportState {
   status: ChannelSupportStateStatus;
 }
 export interface Channel {
+  /** Account that owns the channel. `null` when the channel has no account or was removed from your channel list. */
+  account: ChannelAccount | null;
   account_id: string | null;
   /** Creation time as an ISO 8601 timestamp. */
   created_at: string;
@@ -534,6 +544,8 @@ export interface ChatMessage {
 }
 export type ChannelListItemMembersList = Array<ChannelMember>;
 export interface ChannelListItem {
+  /** Account that owns the channel. `null` when the channel has no account or was removed from your channel list. */
+  account: ChannelAccount | null;
   account_id: string | null;
   /** Creation time as an ISO 8601 timestamp. */
   created_at: string;
@@ -1134,20 +1146,21 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          account: S.NullOr(__S(448, __c14, 0)),
           account_id: S.NullOr(S.String),
           created_at: S.String,
           deleted_at: S.NullOr(S.String),
           experience_id: S.NullOr(S.String),
-          icon: S.NullOr(__S(450, __c14, 2)),
+          icon: S.NullOr(__S(451, __c14, 3)),
           id: S.String,
           kind: S.String,
           last_message_at: S.NullOr(S.String),
           last_message_id: S.NullOr(S.String),
           membership: S.NullOr(__S(292, __c9, 4)),
-          moderation: S.NullOr(__S(451, __c14, 3)),
+          moderation: S.NullOr(__S(452, __c14, 4)),
           name: S.NullOr(S.String),
           notifications_enabled: S.Boolean,
-          support: S.NullOr(__S(452, __c14, 4)),
+          support: S.NullOr(__S(453, __c14, 5)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Channel" });
@@ -1164,13 +1177,21 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          logo_url: S.NullOr(S.String),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "ChannelAccount" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           part_number: S.Number,
           url: S.String,
         }),
       ).annotate({ identifier: "FileMultipartUrl" });
-    case 1:
-      return S.Array(__S(448, __c14, 0));
     case 2:
+      return S.Array(__S(449, __c14, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           blurhash: S.NullOr(S.String),
@@ -1182,7 +1203,7 @@ function __c14(j: number): any {
           id: S.String,
           multipart_chunk_size: S.optional(S.NullOr(S.Number)),
           multipart_upload_id: S.optional(S.NullOr(S.String)),
-          multipart_upload_urls: S.optional(S.NullOr(__S(449, __c14, 1))),
+          multipart_upload_urls: S.optional(S.NullOr(__S(450, __c14, 2))),
           object: S.String,
           optimized_url: S.NullOr(S.String),
           removed_by_moderation: S.Boolean,
@@ -1196,7 +1217,7 @@ function __c14(j: number): any {
           width: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "File" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           ban_media: S.Boolean,
@@ -1207,7 +1228,7 @@ function __c14(j: number): any {
           who_can_react: S.String,
         }),
       ).annotate({ identifier: "ChannelModeration" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           awaiting_reply: S.Boolean,
@@ -1291,7 +1312,7 @@ function __c19(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/channels", code: 200 })),
       ).annotate({ identifier: "ListChannelsRequest" });
     case 2:
-      return S.Array(__S(450, __c14, 2));
+      return S.Array(__S(451, __c14, 3));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1303,7 +1324,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           display_name: S.NullOr(S.String),
-          profile_picture: S.NullOr(__S(450, __c14, 2)),
+          profile_picture: S.NullOr(__S(451, __c14, 3)),
         }),
       ).annotate({ identifier: "MessageCustomAuthor" });
     case 5:
@@ -1461,11 +1482,12 @@ function __c19(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
+          account: S.NullOr(__S(448, __c14, 0)),
           account_id: S.NullOr(S.String),
           created_at: S.String,
           deleted_at: S.NullOr(S.String),
           experience_id: S.NullOr(S.String),
-          icon: S.NullOr(__S(450, __c14, 2)),
+          icon: S.NullOr(__S(451, __c14, 3)),
           id: S.String,
           kind: S.String,
           last_message: S.optional(S.NullOr(__S(630, __c19, 22))),
@@ -1473,10 +1495,10 @@ function __c19(j: number): any {
           last_message_id: S.NullOr(S.String),
           members: S.optional(__S(631, __c19, 23)),
           membership: S.NullOr(__S(292, __c9, 4)),
-          moderation: S.NullOr(__S(451, __c14, 3)),
+          moderation: S.NullOr(__S(452, __c14, 4)),
           name: S.NullOr(S.String),
           notifications_enabled: S.Boolean,
-          support: S.NullOr(__S(452, __c14, 4)),
+          support: S.NullOr(__S(453, __c14, 5)),
           synchronized_at: S.optional(S.String),
           updated_at: S.String,
         }),

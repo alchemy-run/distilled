@@ -176,6 +176,7 @@ export type PaymentLastPaymentErrorDeclineCode =
   | "blocked_by_cardholder"
   | "test_mode_test_card"
   | "try_again_later"
+  | "card_not_activated"
   | "transaction_not_allowed"
   | "bank_insufficient_funds"
   | "bank_account_not_found"
@@ -1115,6 +1116,7 @@ export type PaymentDeclineCodes =
   | "blocked_by_cardholder"
   | "test_mode_test_card"
   | "try_again_later"
+  | "card_not_activated"
   | "transaction_not_allowed"
   | "bank_insufficient_funds"
   | "bank_account_not_found"
@@ -1189,6 +1191,16 @@ export interface PaymentInstrumentCard {
   network_transaction_id: string | null;
 }
 export interface PaymentInstrumentCrypto {
+  /** Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it. */
+  deposit_address: string | null;
+  /** Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it. */
+  network: string | null;
+  /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
+  sender_address: string | null;
+  /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
+  token: string | Redacted.Redacted<string> | null;
+  /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
+  token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */
   transaction_hash: string | null;
 }
@@ -1217,7 +1229,7 @@ export interface PaymentMethodIcons {
 export interface PaymentInstrument {
   /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
   card: PaymentInstrumentCard | null;
-  /** Crypto payments only: the on-chain transaction that the buyer sent. */
+  /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
   crypto: PaymentInstrumentCrypto | null;
   /** Buyer-facing instrument name -- "Visa **** 4242" when the card surfaced, else the method's own name ("Klarna"). */
   display_name: string;
@@ -1512,9 +1524,13 @@ export interface Payment {
   failure_message: string | null;
   /** For installment methods, how many payments the charge splits into. */
   financing_installments_count: number | null;
+  /** For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than `total`. Null when the lender reported no amount, or when you read the payment as its buyer. */
+  financing_max_qualified_amount: Money | null;
   holds: PaymentHoldsList;
   /** Payment ID, prefixed `pay_`. */
   id: string;
+  /** True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer. */
+  insured: boolean | null;
   /** IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer. */
   ip_address: string | null;
   /** When the most recent charge attempt ran, or null. */
@@ -1850,10 +1866,17 @@ export type CreatePaymentRequestLineItemsList = Array<unknown>;
 export type CreatePaymentRequestMetadataMap = { [key: string]: string | undefined };
 /** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
 export type CreatePaymentRequestPaymentMethodCardPresentPlatform = "ios" | "android";
+/** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
+export type CreatePaymentRequestPaymentMethodCardPresentReader =
+  | "tap_to_pay"
+  | "bluetooth_reader"
+  | "smart_reader";
 /** Required when `type` is `card_present`. */
 export interface CreatePaymentRequestPaymentMethodCardPresent {
   /** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
   platform: CreatePaymentRequestPaymentMethodCardPresentPlatform | (string & {});
+  /** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
+  reader?: CreatePaymentRequestPaymentMethodCardPresentReader | (string & {}) | undefined;
 }
 /** Options for a `paypal` payment method. */
 export interface CreatePaymentRequestPaymentMethodPaypal {
@@ -3803,6 +3826,11 @@ function __c17(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          deposit_address: S.NullOr(S.String),
+          network: S.NullOr(S.String),
+          sender_address: S.NullOr(S.String),
+          token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          token_amount: S.NullOr(S.String),
           transaction_hash: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentInstrumentCrypto" });
@@ -3909,8 +3937,10 @@ function __c17(j: number): any {
           dispute_created_at: S.NullOr(S.String),
           failure_message: S.NullOr(S.String),
           financing_installments_count: S.NullOr(S.Number),
+          financing_max_qualified_amount: S.NullOr(__S(576, __c18, 0)),
           holds: __S(546, __c17, 2),
           id: S.String,
+          insured: S.NullOr(S.Boolean),
           ip_address: S.NullOr(S.String),
           last_payment_attempt_at: S.NullOr(S.String),
           line_items: __S(548, __c17, 4),
@@ -3985,6 +4015,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           platform: S.String,
+          reader: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethodCardPresent" });
     case 1:

@@ -308,6 +308,8 @@ export interface ExperimentArmResults {
   lift_unit?: number | null | undefined;
   /** This arm's own parameters where they differ from the reading's. `null` when they do not. */
   params?: ExperimentArmResultsParamsMap | null | undefined;
+  /** How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count. */
+  sample_size?: number | null | undefined;
   /** Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control. */
   statistically_significant?: boolean | null | undefined;
   /** The measure on this arm, in the reading's unit. `null` when unknown. */
@@ -875,6 +877,7 @@ function __c11(j: number): any {
           lift_percentage: S.optional(S.NullOr(S.Number)),
           lift_unit: S.optional(S.NullOr(S.Number)),
           params: S.optional(S.NullOr(__S(40, __c5, 0))),
+          sample_size: S.optional(S.NullOr(S.Number)),
           statistically_significant: S.optional(S.NullOr(S.Boolean)),
           value: S.NullOr(S.Number),
         }),
