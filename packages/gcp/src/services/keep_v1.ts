@@ -83,33 +83,33 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+export type PermissionRoleEnum = "ROLE_UNSPECIFIED" | "OWNER" | "WRITER";
 /** Describes a single Google Family. */
 export interface Family {}
-export type PermissionRoleEnum = "ROLE_UNSPECIFIED" | "OWNER" | "WRITER";
-/** Describes a single Group. */
-export interface Group {
-  /** The group email. */
-  email?: string | undefined;
-}
 /** Describes a single user. */
 export interface User {
   /** The user's email. */
   email?: string | undefined;
 }
+/** Describes a single Group. */
+export interface Group {
+  /** The group email. */
+  email?: string | undefined;
+}
 /** A single permission on the note. Associates a `member` with a `role`. */
 export interface Permission {
-  /** Output only. The Google Family to which this role applies. */
-  family?: Family | undefined;
   /** The role granted by this permission. The role determines the entity's ability to read, write, and share notes. */
   role?: PermissionRoleEnum | (string & {}) | undefined;
-  /** Output only. The group to which this role applies. */
-  group?: Group | undefined;
+  /** Output only. The Google Family to which this role applies. */
+  family?: Family | undefined;
   /** The email associated with the member. If set on create, the `email` field in the `User` or `Group` message must either be empty or match this field. On read, may be unset if the member does not have an associated email. */
   email?: string | undefined;
-  /** Output only. The user to whom this role applies. */
-  user?: User | undefined;
   /** Output only. The resource name. */
   name?: string | undefined;
+  /** Output only. The user to whom this role applies. */
+  user?: User | undefined;
+  /** Output only. The group to which this role applies. */
+  group?: Group | undefined;
   /** Output only. Whether this member has been deleted. If the member is recovered, this value is set to false and the recovered member retains the role on the note. */
   deleted?: boolean | undefined;
 }
@@ -150,10 +150,10 @@ export interface BatchDeleteNotesPermissionsRequest extends BatchDeletePermissio
 export interface Empty {}
 /** An attachment to a note. */
 export interface Attachment {
-  /** The resource name; */
-  name?: string | undefined;
   /** The MIME types (IANA media types) in which the attachment is available. */
   mimeType?: StringList | undefined;
+  /** The resource name; */
+  name?: string | undefined;
 }
 export type AttachmentList = Array<Attachment>;
 /** The block of text for a single text section or list item. */
@@ -178,31 +178,31 @@ export interface ListContent {
 }
 /** The content of the note. */
 export interface Section {
-  /** Used if this section's content is a list. */
-  list?: ListContent | undefined;
   /** Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters. */
   text?: TextContent | undefined;
+  /** Used if this section's content is a list. */
+  list?: ListContent | undefined;
 }
 /** A single note. */
 export interface Note {
-  /** Output only. The list of permissions set on the note. Contains at least one entry for the note owner. */
-  permissions?: PermissionList | undefined;
-  /** Output only. When this note was created. */
-  createTime?: string | undefined;
   /** Output only. The resource name of this note. See general note on identifiers in KeepService. */
   name?: string | undefined;
-  /** The title of the note. Length must be less than 1,000 characters. */
-  title?: string | undefined;
   /** Output only. The attachments attached to this note. */
   attachments?: AttachmentList | undefined;
+  /** Output only. When this note was last modified. */
+  updateTime?: string | undefined;
+  /** The title of the note. Length must be less than 1,000 characters. */
+  title?: string | undefined;
+  /** Output only. When this note was created. */
+  createTime?: string | undefined;
   /** The body of the note. */
   body?: Section | undefined;
+  /** Output only. The list of permissions set on the note. Contains at least one entry for the note owner. */
+  permissions?: PermissionList | undefined;
   /** Output only. `true` if this note has been trashed. If trashed, the note is eventually deleted. */
   trashed?: boolean | undefined;
   /** Output only. When this note was trashed. If `trashed`, the note is eventually deleted. If the note is not trashed, this field is not set (and the trashed field is `false`). */
   trashTime?: string | undefined;
-  /** Output only. When this note was last modified. */
-  updateTime?: string | undefined;
 }
 export interface CreateNotesRequest extends Note {}
 export interface DeleteNotesRequest {
@@ -210,22 +210,22 @@ export interface DeleteNotesRequest {
   name: string;
 }
 export interface DownloadMediaRequest {
-  /** Required. The name of the attachment. */
-  name: string;
   /** The IANA MIME type format requested. The requested MIME type must be one specified in the attachment.mime_type. Required when downloading attachment media and ignored otherwise. */
   mimeType?: string | undefined;
+  /** Required. The name of the attachment. */
+  name: string;
 }
 export interface GetNotesRequest {
   /** Required. Name of the resource. */
   name: string;
 }
 export interface ListNotesRequest {
+  /** The previous page's `next_page_token` field. */
+  pageToken?: string | undefined;
   /** The maximum number of results to return. */
   pageSize?: number | undefined;
   /** Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the [Google AIP filtering spec](https://aip.dev/160). */
   filter?: string | undefined;
-  /** The previous page's `next_page_token` field. */
-  pageToken?: string | undefined;
 }
 export type NoteList = Array<Note>;
 /** The response when listing a page of notes. */
@@ -375,9 +375,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/notes", baseUrl: "https://keep.googleapis.com/" }),
         ),
@@ -446,16 +446,16 @@ function __c3(j: number): any {
         S.Struct({
           email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Group" });
+      ).annotate({ identifier: "User" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          family: S.optional(__S(16, __c2, 0)),
           role: S.optional(S.String),
-          group: S.optional(__S(24, __c3, 0)),
+          family: S.optional(__S(16, __c2, 0)),
           email: S.optional(S.String),
-          user: S.optional(__S(24, __c3, 0)),
           name: S.optional(S.String),
+          user: S.optional(__S(24, __c3, 0)),
+          group: S.optional(__S(24, __c3, 0)),
           deleted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Permission" });
@@ -509,8 +509,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           mimeType: S.optional(__S(40, __c5, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Attachment" });
   }
@@ -544,22 +544,22 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          list: S.optional(__S(68, __c8, 4)),
           text: S.optional(__S(65, __c8, 1)),
+          list: S.optional(__S(68, __c8, 4)),
         }),
       ).annotate({ identifier: "Section" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(26, __c3, 2)),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
-          title: S.optional(S.String),
           attachments: S.optional(__S(64, __c8, 0)),
+          updateTime: S.optional(S.String),
+          title: S.optional(S.String),
+          createTime: S.optional(S.String),
           body: S.optional(__S(69, __c8, 5)),
+          permissions: S.optional(__S(26, __c3, 2)),
           trashed: S.optional(S.Boolean),
           trashTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Note" });
   }
@@ -581,8 +581,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           mimeType: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://keep.googleapis.com/" }),
         ),

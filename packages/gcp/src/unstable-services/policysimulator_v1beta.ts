@@ -83,71 +83,6 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type GoogleCloudPolicysimulatorV1betaReplayConfigLogSourceEnum =
-  | "LOG_SOURCE_UNSPECIFIED"
-  | "RECENT_ACCESSES";
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface GoogleTypeExpr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-}
-export type StringList = Array<string>;
-/** Associates `members`, or principals, with a `role`. */
-export interface GoogleIamV1Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: GoogleTypeExpr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
-export type GoogleIamV1AuditLogConfigLogTypeEnum =
-  | "LOG_TYPE_UNSPECIFIED"
-  | "ADMIN_READ"
-  | "DATA_WRITE"
-  | "DATA_READ";
-/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
-export interface GoogleIamV1AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: GoogleIamV1AuditLogConfigLogTypeEnum | (string & {}) | undefined;
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
-}
-export type GoogleIamV1AuditLogConfigList = Array<GoogleIamV1AuditLogConfig>;
-/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
-export interface GoogleIamV1AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
-}
-export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
-/** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
-export interface GoogleIamV1Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: GoogleIamV1BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-}
-export type GoogleIamV1PolicyMap = { [key: string]: GoogleIamV1Policy | undefined };
-/** The configuration used for a Replay. */
-export interface GoogleCloudPolicysimulatorV1betaReplayConfig {
-  /** The logs to use as input for the Replay. */
-  logSource?: GoogleCloudPolicysimulatorV1betaReplayConfigLogSourceEnum | (string & {}) | undefined;
-  /** A mapping of the resources that you want to simulate policies for and the policies that you want to simulate. Keys are the full resource names for the resources. For example, `//cloudresourcemanager.googleapis.com/projects/my-project`. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. Values are Policy objects representing the policies that you want to simulate. Replays automatically take into account any IAM policies inherited through the resource hierarchy, and any policies set on descendant resources. You do not need to include these policies in the policy overlay. */
-  policyOverlay?: GoogleIamV1PolicyMap | undefined;
-}
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface GoogleTypeDate {
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
@@ -161,8 +96,6 @@ export interface GoogleTypeDate {
 export interface GoogleCloudPolicysimulatorV1betaReplayResultsSummary {
   /** The number of replayed log entries with a difference between baseline and simulated policies. */
   differenceCount?: number | undefined;
-  /** The total number of log entries replayed. */
-  logCount?: number | undefined;
   /** The number of replayed log entries with no difference between baseline and simulated policies. */
   unchangedCount?: number | undefined;
   /** The number of log entries that could not be replayed. */
@@ -171,6 +104,8 @@ export interface GoogleCloudPolicysimulatorV1betaReplayResultsSummary {
   oldestDate?: GoogleTypeDate | undefined;
   /** The date of the newest log entry replayed. */
   newestDate?: GoogleTypeDate | undefined;
+  /** The total number of log entries replayed. */
+  logCount?: number | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaReplayStateEnum =
   | "STATE_UNSPECIFIED"
@@ -178,16 +113,81 @@ export type GoogleCloudPolicysimulatorV1betaReplayStateEnum =
   | "RUNNING"
   | "SUCCEEDED"
   | "FAILED";
+export type GoogleCloudPolicysimulatorV1betaReplayConfigLogSourceEnum =
+  | "LOG_SOURCE_UNSPECIFIED"
+  | "RECENT_ACCESSES";
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface GoogleTypeExpr {
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+export type StringList = Array<string>;
+/** Associates `members`, or principals, with a `role`. */
+export interface GoogleIamV1Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: GoogleTypeExpr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
+export type GoogleIamV1AuditLogConfigLogTypeEnum =
+  | "LOG_TYPE_UNSPECIFIED"
+  | "ADMIN_READ"
+  | "DATA_WRITE"
+  | "DATA_READ";
+/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
+export interface GoogleIamV1AuditLogConfig {
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: GoogleIamV1AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+}
+export type GoogleIamV1AuditLogConfigList = Array<GoogleIamV1AuditLogConfig>;
+/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
+export interface GoogleIamV1AuditConfig {
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
+}
+export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
+/** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
+export interface GoogleIamV1Policy {
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: GoogleIamV1BindingList | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+}
+export type GoogleIamV1PolicyMap = { [key: string]: GoogleIamV1Policy | undefined };
+/** The configuration used for a Replay. */
+export interface GoogleCloudPolicysimulatorV1betaReplayConfig {
+  /** The logs to use as input for the Replay. */
+  logSource?: GoogleCloudPolicysimulatorV1betaReplayConfigLogSourceEnum | (string & {}) | undefined;
+  /** A mapping of the resources that you want to simulate policies for and the policies that you want to simulate. Keys are the full resource names for the resources. For example, `//cloudresourcemanager.googleapis.com/projects/my-project`. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. Values are Policy objects representing the policies that you want to simulate. Replays automatically take into account any IAM policies inherited through the resource hierarchy, and any policies set on descendant resources. You do not need to include these policies in the policy overlay. */
+  policyOverlay?: GoogleIamV1PolicyMap | undefined;
+}
 /** A resource describing a `Replay`, or simulation. */
 export interface GoogleCloudPolicysimulatorV1betaReplay {
-  /** Required. The configuration used for the `Replay`. */
-  config?: GoogleCloudPolicysimulatorV1betaReplayConfig | undefined;
+  /** Output only. The resource name of the `Replay`, which has the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
+  name?: string | undefined;
   /** Output only. Summary statistics about the replayed log entries. */
   resultsSummary?: GoogleCloudPolicysimulatorV1betaReplayResultsSummary | undefined;
   /** Output only. The current state of the `Replay`. */
   state?: GoogleCloudPolicysimulatorV1betaReplayStateEnum | (string & {}) | undefined;
-  /** Output only. The resource name of the `Replay`, which has the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
-  name?: string | undefined;
+  /** Required. The configuration used for the `Replay`. */
+  config?: GoogleCloudPolicysimulatorV1betaReplayConfig | undefined;
 }
 export interface CreateFoldersLocationsReplaysRequest extends GoogleCloudPolicysimulatorV1betaReplay {
   /** Required. The parent resource where this Replay will be created. This resource must be a project, folder, or organization with a location. Example: `projects/my-example-project/locations/global` */
@@ -206,29 +206,35 @@ export interface GoogleRpcStatus {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
+export type GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewStateEnum =
+  | "PREVIEW_STATE_UNSPECIFIED"
+  | "PREVIEW_PENDING"
+  | "PREVIEW_RUNNING"
+  | "PREVIEW_SUCCEEDED"
+  | "PREVIEW_FAILED";
 /** A summary of the state of all resources scanned for compliance with the changed OrgPolicy. */
 export interface GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewResourceCounts {
+  /** Output only. Number of scanned resources with at least one violation. */
+  noncompliant?: number | undefined;
+  /** Output only. Number of resources that returned an error when scanned. */
+  errors?: number | undefined;
+  /** Output only. Number of scanned resources with zero violations. */
+  compliant?: number | undefined;
   /** Output only. Number of resources where the constraint was not enforced, i.e. the Policy set `enforced: false` for that resource. */
   unenforced?: number | undefined;
   /** Output only. Number of resources checked for compliance. Must equal: unenforced + noncompliant + compliant + error */
   scanned?: number | undefined;
-  /** Output only. Number of resources that returned an error when scanned. */
-  errors?: number | undefined;
-  /** Output only. Number of scanned resources with at least one violation. */
-  noncompliant?: number | undefined;
-  /** Output only. Number of scanned resources with zero violations. */
-  compliant?: number | undefined;
 }
 export type GoogleCloudOrgpolicyV2CustomConstraintActionTypeEnum =
   | "ACTION_TYPE_UNSPECIFIED"
@@ -246,22 +252,22 @@ export type GoogleCloudOrgpolicyV2CustomConstraintMethodTypesItemEnumList = Arra
 >;
 /** A custom constraint defined by customers which can *only* be applied to the given resource types and organization. By creating a custom constraint, customers can apply policies of this custom constraint. *Creating a custom constraint itself does NOT apply any policy enforcement*. */
 export interface GoogleCloudOrgpolicyV2CustomConstraint {
-  /** Output only. The last time this custom constraint was updated. This represents the last time that the `CreateCustomConstraint` or `UpdateCustomConstraint` methods were called. */
-  updateTime?: string | undefined;
-  /** Immutable. The resource instance type on which this policy applies. Format will be of the form : `/` Example: * `compute.googleapis.com/Instance`. */
-  resourceTypes?: StringList | undefined;
   /** Allow or deny type. */
   actionType?: GoogleCloudOrgpolicyV2CustomConstraintActionTypeEnum | (string & {}) | undefined;
+  /** All the operations being applied for this constraint. */
+  methodTypes?: GoogleCloudOrgpolicyV2CustomConstraintMethodTypesItemEnumList | undefined;
+  /** Immutable. The resource instance type on which this policy applies. Format will be of the form : `/` Example: * `compute.googleapis.com/Instance`. */
+  resourceTypes?: StringList | undefined;
+  /** A Common Expression Language (CEL) condition which is used in the evaluation of the constraint. For example: `resource.instanceName.matches("(production|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters. */
+  condition?: string | undefined;
   /** One line display name for the UI. The max length of the display_name is 200 characters. */
   displayName?: string | undefined;
   /** Detailed information about this custom policy constraint. The max length of the description is 2000 characters. */
   description?: string | undefined;
+  /** Output only. The last time this custom constraint was updated. This represents the last time that the `CreateCustomConstraint` or `UpdateCustomConstraint` methods were called. */
+  updateTime?: string | undefined;
   /** Immutable. Name of the constraint. This is unique within the organization. The name must be of the form: * `organizations/{organization_id}/customConstraints/{custom_constraint_id}` Example: `organizations/123/customConstraints/custom.createOnlyE2TypeVms` The max length is 71 characters and the minimum length is 1. Note that the prefix `organizations/{organization_id}/customConstraints/custom.` is not counted. */
   name?: string | undefined;
-  /** All the operations being applied for this constraint. */
-  methodTypes?: GoogleCloudOrgpolicyV2CustomConstraintMethodTypesItemEnumList | undefined;
-  /** A Common Expression Language (CEL) condition which is used in the evaluation of the constraint. For example: `resource.instanceName.matches("(production|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters. */
-  condition?: string | undefined;
 }
 /** A change to an OrgPolicy custom constraint. */
 export interface GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayCustomConstraintOverlay {
@@ -274,25 +280,25 @@ export type GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayCustomConstraintOver
   Array<GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayCustomConstraintOverlay>;
 /** A message that holds specific allowed and denied values. This message can define specific values and subtrees of the Resource Manager resource hierarchy (`Organizations`, `Folders`, `Projects`) that are allowed or denied. This is achieved by using the `under:` and optional `is:` prefixes. The `under:` prefix is used to denote resource subtree values. The `is:` prefix is used to denote specific values, and is required only if the value contains a ":". Values prefixed with "is:" are treated the same as values with no prefix. Ancestry subtrees must be in one of the following formats: - `projects/` (for example, `projects/tokyo-rain-123`) - `folders/` (for example, `folders/1234`) - `organizations/` (for example, `organizations/1234`) The `supports_under` field of the associated `Constraint` defines whether ancestry prefixes can be used. */
 export interface GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues {
-  /** List of values denied at this resource. */
-  deniedValues?: StringList | undefined;
   /** List of values allowed at this resource. */
   allowedValues?: StringList | undefined;
+  /** List of values denied at this resource. */
+  deniedValues?: StringList | undefined;
 }
 /** A rule used to express this policy. */
 export interface GoogleCloudOrgpolicyV2PolicySpecPolicyRule {
+  /** If `true`, then the policy is enforced. If `false`, then any configuration is acceptable. This field can be set in policies for boolean constraints, custom constraints and managed constraints. */
+  enforce?: boolean | undefined;
+  /** List of values to be used for this policy rule. This field can be set only in policies for list constraints. */
+  values?: GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues | undefined;
   /** A condition that determines whether this rule is used to evaluate the policy. When set, the google.type.Expr.expression field must contain 1 to 10 subexpressions, joined by the `||` or `&&` operators. Each subexpression must use the `resource.matchTag()`, `resource.matchTagId()`, `resource.hasTagKey()`, or `resource.hasTagKeyId()` Common Expression Language (CEL) function. The `resource.matchTag()` function takes the following arguments: * `key_name`: the namespaced name of the tag key, with the organization ID and a slash (`/`) as a prefix; for example, `123456789012/environment` * `value_name`: the short name of the tag value For example: `resource.matchTag('123456789012/environment, 'prod')` The `resource.matchTagId()` function takes the following arguments: * `key_id`: the permanent ID of the tag key; for example, `tagKeys/123456789012` * `value_id`: the permanent ID of the tag value; for example, `tagValues/567890123456` For example: `resource.matchTagId('tagKeys/123456789012', 'tagValues/567890123456')` The `resource.hasTagKey()` function takes the following argument: * `key_name`: the namespaced name of the tag key, with the organization ID and a slash (`/`) as a prefix; for example, `123456789012/environment` For example: `resource.hasTagKey('123456789012/environment')` The `resource.hasTagKeyId()` function takes the following arguments: * `key_id`: the permanent ID of the tag key; for example, `tagKeys/123456789012` For example: `resource.hasTagKeyId('tagKeys/123456789012')` */
   condition?: GoogleTypeExpr | undefined;
+  /** Optional. Required for managed constraints if parameters are defined. Passes parameter values when policy enforcement is enabled. Ensure that parameter value types match those defined in the constraint definition. For example: ``` { "allowedLocations" : ["us-east1", "us-west1"], "allowAll" : true } ``` */
+  parameters?: DocumentMap | undefined;
   /** Setting this to true means that all values are allowed. This field can be set only in policies for list constraints. */
   allowAll?: boolean | undefined;
   /** Setting this to true means that all values are denied. This field can be set only in policies for list constraints. */
   denyAll?: boolean | undefined;
-  /** List of values to be used for this policy rule. This field can be set only in policies for list constraints. */
-  values?: GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues | undefined;
-  /** If `true`, then the policy is enforced. If `false`, then any configuration is acceptable. This field can be set in policies for boolean constraints, custom constraints and managed constraints. */
-  enforce?: boolean | undefined;
-  /** Optional. Required for managed constraints if parameters are defined. Passes parameter values when policy enforcement is enabled. Ensure that parameter value types match those defined in the constraint definition. For example: ``` { "allowedLocations" : ["us-east1", "us-west1"], "allowAll" : true } ``` */
-  parameters?: DocumentMap | undefined;
 }
 export type GoogleCloudOrgpolicyV2PolicySpecPolicyRuleList =
   Array<GoogleCloudOrgpolicyV2PolicySpecPolicyRule>;
@@ -300,14 +306,14 @@ export type GoogleCloudOrgpolicyV2PolicySpecPolicyRuleList =
 export interface GoogleCloudOrgpolicyV2PolicySpec {
   /** In policies for boolean constraints, the following requirements apply: - There must be exactly one policy rule where a condition is unset. - Boolean policy rules with conditions must set `enforced` to the opposite of the policy rule without a condition. - During policy evaluation, policy rules with conditions that are true for a target resource take precedence. */
   rules?: GoogleCloudOrgpolicyV2PolicySpecPolicyRuleList | undefined;
-  /** Ignores policies set above this resource and restores the `constraint_default` enforcement behavior of the specific constraint at this resource. This field can be set in policies for either list or boolean constraints. If set, `rules` must be empty and `inherit_from_parent` must be set to false. */
-  reset?: boolean | undefined;
   /** Determines the inheritance behavior for this policy. If `inherit_from_parent` is true, policy rules set higher up in the hierarchy (up to the closest root) are inherited and present in the effective policy. If it is false, then no rules are inherited, and this policy becomes the new root for evaluation. This field can be set only for policies that configure list constraints. */
   inheritFromParent?: boolean | undefined;
-  /** Output only. The time stamp this was previously updated. This represents the last time a call to `CreatePolicy` or `UpdatePolicy` was made for that policy. */
-  updateTime?: string | undefined;
   /** An opaque tag indicating the current version of the policySpec, used for concurrency control. This field is ignored if used in a `CreatePolicy` request. When the policy is returned from either a `GetPolicy` or a `ListPolicies` request, this entity tag (ETag) indicates the version of the current policySpec to use when executing a read-modify-write loop. When the policy is returned from a `GetEffectivePolicy` request, the ETag will be unset. */
   etag?: string | undefined;
+  /** Ignores policies set above this resource and restores the `constraint_default` enforcement behavior of the specific constraint at this resource. This field can be set in policies for either list or boolean constraints. If set, `rules` must be empty and `inherit_from_parent` must be set to false. */
+  reset?: boolean | undefined;
+  /** Output only. The time stamp this was previously updated. This represents the last time a call to `CreatePolicy` or `UpdatePolicy` was made for that policy. */
+  updateTime?: string | undefined;
 }
 /** Similar to PolicySpec but with an extra 'launch' field for launch reference. The PolicySpec here is specific for dry-run. */
 export interface GoogleCloudOrgpolicyV2AlternatePolicySpec {
@@ -318,23 +324,23 @@ export interface GoogleCloudOrgpolicyV2AlternatePolicySpec {
 }
 /** Defines an organization policy that is used to specify constraints for configurations of Google Cloud resources. */
 export interface GoogleCloudOrgpolicyV2Policy {
-  /** Dry-run policy. Audit-only policy, can be used to monitor how the policy would have impacted the existing and future resources if it's enforced. */
-  dryRunSpec?: GoogleCloudOrgpolicyV2PolicySpec | undefined;
+  /** Immutable. The resource name of the policy. Must be one of the following forms, where `constraint_name` is the name of the constraint that this policy configures: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_number}/policies/{constraint_name}` * `organizations/{organization_number}/policies/{constraint_name}` For example, `projects/123/policies/compute.disableSerialPortAccess`. Note: `projects/{project_id}/policies/{constraint_name}` is also an acceptable name for API requests, but responses will return the name using the equivalent project number. */
+  name?: string | undefined;
+  /** Deprecated. */
+  alternate?: GoogleCloudOrgpolicyV2AlternatePolicySpec | undefined;
   /** Basic information about the organization policy. */
   spec?: GoogleCloudOrgpolicyV2PolicySpec | undefined;
   /** Optional. An opaque tag indicating the current state of the policy, used for concurrency control. This entity tag (ETag) is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
-  /** Deprecated. */
-  alternate?: GoogleCloudOrgpolicyV2AlternatePolicySpec | undefined;
-  /** Immutable. The resource name of the policy. Must be one of the following forms, where `constraint_name` is the name of the constraint that this policy configures: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_number}/policies/{constraint_name}` * `organizations/{organization_number}/policies/{constraint_name}` For example, `projects/123/policies/compute.disableSerialPortAccess`. Note: `projects/{project_id}/policies/{constraint_name}` is also an acceptable name for API requests, but responses will return the name using the equivalent project number. */
-  name?: string | undefined;
+  /** Dry-run policy. Audit-only policy, can be used to monitor how the policy would have impacted the existing and future resources if it's enforced. */
+  dryRunSpec?: GoogleCloudOrgpolicyV2PolicySpec | undefined;
 }
 /** A change to an OrgPolicy. */
 export interface GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlay {
-  /** Optional. The parent of the policy we are attaching to. Example: "projects/123456" */
-  policyParent?: string | undefined;
   /** Optional. The new or updated OrgPolicy. */
   policy?: GoogleCloudOrgpolicyV2Policy | undefined;
+  /** Optional. The parent of the policy we are attaching to. Example: "projects/123456" */
+  policyParent?: string | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlayList =
   Array<GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlay>;
@@ -347,24 +353,12 @@ export interface GoogleCloudPolicysimulatorV1betaOrgPolicyOverlay {
   /** Optional. The OrgPolicy changes to preview violations for. Any existing OrgPolicies with the same name will be overridden in the simulation. That is, violations will be determined as if all policies in the overlay were created or updated. */
   policies?: GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlayList | undefined;
 }
-export type GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewStateEnum =
-  | "PREVIEW_STATE_UNSPECIFIED"
-  | "PREVIEW_PENDING"
-  | "PREVIEW_RUNNING"
-  | "PREVIEW_SUCCEEDED"
-  | "PREVIEW_FAILED";
 /** OrgPolicyViolationsPreview is a resource providing a preview of the violations that will exist if an OrgPolicy change is made. The list of violations are modeled as child resources and retrieved via a ListOrgPolicyViolations API call. There are potentially more OrgPolicyViolations than could fit in an embedded field. Thus, the use of a child resource instead of a field. */
 export interface GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview {
   /** Output only. The number of OrgPolicyViolations in this `OrgPolicyViolationsPreview`. This count may differ from `resource_summary.noncompliant_count` because each OrgPolicyViolation is specific to a resource **and** constraint. If there are multiple constraints being evaluated (i.e. multiple policies in the overlay), a single resource may violate multiple constraints. */
   violationsCount?: number | undefined;
   /** Output only. The names of the constraints against which all `OrgPolicyViolations` were evaluated. If `OrgPolicyOverlay` only contains `PolicyOverlay` then it contains the name of the configured custom constraint, applicable to the specified policies. Otherwise it contains the name of the constraint specified in `CustomConstraintOverlay`. Format: `organizations/{organization_id}/customConstraints/{custom_constraint_id}` Example: `organizations/123/customConstraints/custom.createOnlyE2TypeVms` */
   customConstraints?: StringList | undefined;
-  /** Output only. A summary of the state of all resources scanned for compliance with the changed OrgPolicy. */
-  resourceCounts?:
-    | GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewResourceCounts
-    | undefined;
-  /** Required. The proposed changes we are previewing violations for. */
-  overlay?: GoogleCloudPolicysimulatorV1betaOrgPolicyOverlay | undefined;
   /** Output only. Time when this `OrgPolicyViolationsPreview` was created. */
   createTime?: string | undefined;
   /** Output only. The resource name of the `OrgPolicyViolationsPreview`. It has the following format: `organizations/{organization}/locations/{location}/orgPolicyViolationsPreviews/{orgPolicyViolationsPreview}` Example: `organizations/my-example-org/locations/global/orgPolicyViolationsPreviews/506a5f7f` */
@@ -374,6 +368,12 @@ export interface GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview {
     | GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewStateEnum
     | (string & {})
     | undefined;
+  /** Output only. A summary of the state of all resources scanned for compliance with the changed OrgPolicy. */
+  resourceCounts?:
+    | GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewResourceCounts
+    | undefined;
+  /** Required. The proposed changes we are previewing violations for. */
+  overlay?: GoogleCloudPolicysimulatorV1betaOrgPolicyOverlay | undefined;
 }
 export interface CreateOrganizationsLocationsOrgPolicyViolationsPreviewsRequest extends GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview {
   /** Required. The organization under which this OrgPolicyViolationsPreview will be created. Example: `organizations/my-example-org/locations/global` */
@@ -450,12 +450,12 @@ export interface GetProjectsLocationsReplaysOperationsRequest {
   name: string;
 }
 export interface ListFoldersLocationsReplaysRequest {
+  /** The maximum number of Replay objects to return. Defaults to 50. The maximum value is 1000; values above 1000 are rounded down to 1000. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous Simulator.ListReplays call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to Simulator.ListReplays must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent resource, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global` Only `Replay` objects that are direct children of the provided parent are listed. In other words, `Replay` objects that are children of a project will not be included when the parent is a folder of that project. */
   parent: string;
-  /** The maximum number of Replay objects to return. Defaults to 50. The maximum value is 1000; values above 1000 are rounded down to 1000. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaReplayList =
   Array<GoogleCloudPolicysimulatorV1betaReplay>;
@@ -467,88 +467,59 @@ export interface GoogleCloudPolicysimulatorV1betaListReplaysResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListFoldersLocationsReplaysOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: GoogleLongrunningOperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: GoogleLongrunningOperationList | undefined;
 }
 export interface ListFoldersLocationsReplaysResultsRequest {
+  /** Required. The Replay whose results are listed, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example: `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
+  parent: string;
   /** A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to [Simulator.ListReplayResults[] must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. */
   pageSize?: number | undefined;
-  /** Required. The Replay whose results are listed, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example: `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
-  parent: string;
 }
 /** Information about the principal, resource, and permission to check. */
 export interface GoogleCloudPolicysimulatorV1betaAccessTuple {
-  /** Required. The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
-  fullResourceName?: string | undefined;
-  /** Required. The IAM permission to check for the specified principal and resource. For a complete list of IAM permissions, see https://cloud.google.com/iam/help/permissions/reference. For a complete list of predefined IAM roles and the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
-  permission?: string | undefined;
   /** Required. The principal whose access you want to check, in the form of the email address that represents that principal. For example, `alice@example.com` or `my-service-account@my-project.iam.gserviceaccount.com`. The principal must be a Google Account or a service account. Other types of principals are not supported. */
   principal?: string | undefined;
+  /** Required. The IAM permission to check for the specified principal and resource. For a complete list of IAM permissions, see https://cloud.google.com/iam/help/permissions/reference. For a complete list of predefined IAM roles and the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
+  permission?: string | undefined;
+  /** Required. The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
+  fullResourceName?: string | undefined;
 }
-export type GoogleRpcStatusList = Array<GoogleRpcStatus>;
-export type GoogleCloudPolicysimulatorV1betaExplainedAccessAccessStateEnum =
+export type GoogleCloudPolicysimulatorV1betaExplainedPolicyRelevanceEnum =
+  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
+  | "NORMAL"
+  | "HIGH";
+export type GoogleCloudPolicysimulatorV1betaExplainedPolicyAccessEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "GRANTED"
   | "NOT_GRANTED"
   | "UNKNOWN_CONDITIONAL"
   | "UNKNOWN_INFO_DENIED";
-export type GoogleCloudPolicysimulatorV1betaExplainedPolicyRelevanceEnum =
-  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
-  | "NORMAL"
-  | "HIGH";
-export type GoogleCloudPolicysimulatorV1betaBindingExplanationRelevanceEnum =
-  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
-  | "NORMAL"
-  | "HIGH";
 export type GoogleCloudPolicysimulatorV1betaBindingExplanationRolePermissionEnum =
   | "ROLE_PERMISSION_UNSPECIFIED"
   | "ROLE_PERMISSION_INCLUDED"
   | "ROLE_PERMISSION_NOT_INCLUDED"
   | "ROLE_PERMISSION_UNKNOWN_INFO_DENIED";
-export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMembershipEnum =
-  | "MEMBERSHIP_UNSPECIFIED"
-  | "MEMBERSHIP_INCLUDED"
-  | "MEMBERSHIP_NOT_INCLUDED"
-  | "MEMBERSHIP_UNKNOWN_INFO_DENIED"
-  | "MEMBERSHIP_UNKNOWN_UNSUPPORTED";
-export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipRelevanceEnum =
-  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
-  | "NORMAL"
-  | "HIGH";
-/** Details about whether the binding includes the principal. */
-export interface GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembership {
-  /** Indicates whether the binding includes the principal. */
-  membership?:
-    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMembershipEnum
-    | undefined;
-  /** The relevance of the principal's status to the overall determination for the binding. */
-  relevance?:
-    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipRelevanceEnum
-    | undefined;
-}
-export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMap = {
-  [key: string]: GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembership | undefined;
-};
 export type GoogleCloudPolicysimulatorV1betaBindingExplanationRolePermissionRelevanceEnum =
   | "HEURISTIC_RELEVANCE_UNSPECIFIED"
   | "NORMAL"
@@ -559,58 +530,87 @@ export type GoogleCloudPolicysimulatorV1betaBindingExplanationAccessEnum =
   | "NOT_GRANTED"
   | "UNKNOWN_CONDITIONAL"
   | "UNKNOWN_INFO_DENIED";
+export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipRelevanceEnum =
+  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
+  | "NORMAL"
+  | "HIGH";
+export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMembershipEnum =
+  | "MEMBERSHIP_UNSPECIFIED"
+  | "MEMBERSHIP_INCLUDED"
+  | "MEMBERSHIP_NOT_INCLUDED"
+  | "MEMBERSHIP_UNKNOWN_INFO_DENIED"
+  | "MEMBERSHIP_UNKNOWN_UNSUPPORTED";
+/** Details about whether the binding includes the principal. */
+export interface GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembership {
+  /** The relevance of the principal's status to the overall determination for the binding. */
+  relevance?:
+    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipRelevanceEnum
+    | undefined;
+  /** Indicates whether the binding includes the principal. */
+  membership?:
+    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMembershipEnum
+    | undefined;
+}
+export type GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMap = {
+  [key: string]: GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembership | undefined;
+};
+export type GoogleCloudPolicysimulatorV1betaBindingExplanationRelevanceEnum =
+  | "HEURISTIC_RELEVANCE_UNSPECIFIED"
+  | "NORMAL"
+  | "HIGH";
 /** Details about how a binding in a policy affects a principal's ability to use a permission. */
 export interface GoogleCloudPolicysimulatorV1betaBindingExplanation {
-  /** The relevance of this binding to the overall determination for the entire policy. */
-  relevance?: GoogleCloudPolicysimulatorV1betaBindingExplanationRelevanceEnum | undefined;
+  /** The role that this binding grants. For example, `roles/compute.serviceAgent`. For a complete list of predefined IAM roles, as well as the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
+  role?: string | undefined;
   /** Indicates whether the role granted by this binding contains the specified permission. */
   rolePermission?: GoogleCloudPolicysimulatorV1betaBindingExplanationRolePermissionEnum | undefined;
-  /** Indicates whether each principal in the binding includes the principal specified in the request, either directly or indirectly. Each key identifies a principal in the binding, and each value indicates whether the principal in the binding includes the principal in the request. For example, suppose that a binding includes the following principals: * `user:alice@example.com` * `group:product-eng@example.com` The principal in the replayed access tuple is `user:bob@example.com`. This user is a principal of the group `group:product-eng@example.com`. For the first principal in the binding, the key is `user:alice@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_NOT_INCLUDED`. For the second principal in the binding, the key is `group:product-eng@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_INCLUDED`. */
-  memberships?:
-    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMap
-    | undefined;
   /** The relevance of the permission's existence, or nonexistence, in the role to the overall determination for the entire policy. */
   rolePermissionRelevance?:
     | GoogleCloudPolicysimulatorV1betaBindingExplanationRolePermissionRelevanceEnum
     | undefined;
   /** Required. Indicates whether _this binding_ provides the specified permission to the specified principal for the specified resource. This field does _not_ indicate whether the principal actually has the permission for the resource. There might be another binding that overrides this binding. To determine whether the principal actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
   access?: GoogleCloudPolicysimulatorV1betaBindingExplanationAccessEnum | undefined;
-  /** The role that this binding grants. For example, `roles/compute.serviceAgent`. For a complete list of predefined IAM roles, as well as the permissions in each role, see https://cloud.google.com/iam/help/roles/reference. */
-  role?: string | undefined;
+  /** Indicates whether each principal in the binding includes the principal specified in the request, either directly or indirectly. Each key identifies a principal in the binding, and each value indicates whether the principal in the binding includes the principal in the request. For example, suppose that a binding includes the following principals: * `user:alice@example.com` * `group:product-eng@example.com` The principal in the replayed access tuple is `user:bob@example.com`. This user is a principal of the group `group:product-eng@example.com`. For the first principal in the binding, the key is `user:alice@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_NOT_INCLUDED`. For the second principal in the binding, the key is `group:product-eng@example.com`, and the `membership` field in the value is set to `MEMBERSHIP_INCLUDED`. */
+  memberships?:
+    | GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembershipMap
+    | undefined;
+  /** The relevance of this binding to the overall determination for the entire policy. */
+  relevance?: GoogleCloudPolicysimulatorV1betaBindingExplanationRelevanceEnum | undefined;
   /** A condition expression that prevents this binding from granting access unless the expression evaluates to `true`. To learn about IAM Conditions, see https://cloud.google.com/iam/docs/conditions-overview. */
   condition?: GoogleTypeExpr | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaBindingExplanationList =
   Array<GoogleCloudPolicysimulatorV1betaBindingExplanation>;
-export type GoogleCloudPolicysimulatorV1betaExplainedPolicyAccessEnum =
+/** Details about how a specific IAM Policy contributed to the access check. */
+export interface GoogleCloudPolicysimulatorV1betaExplainedPolicy {
+  /** The relevance of this policy to the overall determination in the TroubleshootIamPolicyResponse. If the user who created the Replay does not have access to the policy, this field is omitted. */
+  relevance?: GoogleCloudPolicysimulatorV1betaExplainedPolicyRelevanceEnum | undefined;
+  /** The IAM policy attached to the resource. If the user who created the Replay does not have access to the policy, this field is empty. */
+  policy?: GoogleIamV1Policy | undefined;
+  /** The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. If the user who created the Replay does not have access to the policy, this field is omitted. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
+  fullResourceName?: string | undefined;
+  /** Indicates whether _this policy_ provides the specified permission to the specified principal for the specified resource. This field does _not_ indicate whether the principal actually has the permission for the resource. There might be another policy that overrides this policy. To determine whether the principal actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
+  access?: GoogleCloudPolicysimulatorV1betaExplainedPolicyAccessEnum | undefined;
+  /** Details about how each binding in the policy affects the principal's ability, or inability, to use the permission for the resource. If the user who created the Replay does not have access to the policy, this field is omitted. */
+  bindingExplanations?: GoogleCloudPolicysimulatorV1betaBindingExplanationList | undefined;
+}
+export type GoogleCloudPolicysimulatorV1betaExplainedPolicyList =
+  Array<GoogleCloudPolicysimulatorV1betaExplainedPolicy>;
+export type GoogleCloudPolicysimulatorV1betaExplainedAccessAccessStateEnum =
   | "ACCESS_STATE_UNSPECIFIED"
   | "GRANTED"
   | "NOT_GRANTED"
   | "UNKNOWN_CONDITIONAL"
   | "UNKNOWN_INFO_DENIED";
-/** Details about how a specific IAM Policy contributed to the access check. */
-export interface GoogleCloudPolicysimulatorV1betaExplainedPolicy {
-  /** The relevance of this policy to the overall determination in the TroubleshootIamPolicyResponse. If the user who created the Replay does not have access to the policy, this field is omitted. */
-  relevance?: GoogleCloudPolicysimulatorV1betaExplainedPolicyRelevanceEnum | undefined;
-  /** The full resource name that identifies the resource. For example, `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`. If the user who created the Replay does not have access to the policy, this field is omitted. For examples of full resource names for Google Cloud services, see https://cloud.google.com/iam/help/troubleshooter/full-resource-names. */
-  fullResourceName?: string | undefined;
-  /** Details about how each binding in the policy affects the principal's ability, or inability, to use the permission for the resource. If the user who created the Replay does not have access to the policy, this field is omitted. */
-  bindingExplanations?: GoogleCloudPolicysimulatorV1betaBindingExplanationList | undefined;
-  /** The IAM policy attached to the resource. If the user who created the Replay does not have access to the policy, this field is empty. */
-  policy?: GoogleIamV1Policy | undefined;
-  /** Indicates whether _this policy_ provides the specified permission to the specified principal for the specified resource. This field does _not_ indicate whether the principal actually has the permission for the resource. There might be another policy that overrides this policy. To determine whether the principal actually has the permission, use the `access` field in the TroubleshootIamPolicyResponse. */
-  access?: GoogleCloudPolicysimulatorV1betaExplainedPolicyAccessEnum | undefined;
-}
-export type GoogleCloudPolicysimulatorV1betaExplainedPolicyList =
-  Array<GoogleCloudPolicysimulatorV1betaExplainedPolicy>;
+export type GoogleRpcStatusList = Array<GoogleRpcStatus>;
 /** Details about how a set of policies, listed in ExplainedPolicy, resulted in a certain AccessState when replaying an access tuple. */
 export interface GoogleCloudPolicysimulatorV1betaExplainedAccess {
-  /** If the AccessState is `UNKNOWN`, this field contains a list of errors explaining why the result is `UNKNOWN`. If the `AccessState` is `GRANTED` or `NOT_GRANTED`, this field is omitted. */
-  errors?: GoogleRpcStatusList | undefined;
-  /** Whether the principal in the access tuple has permission to access the resource in the access tuple under the given policies. */
-  accessState?: GoogleCloudPolicysimulatorV1betaExplainedAccessAccessStateEnum | undefined;
   /** If the AccessState is `UNKNOWN`, this field contains the policies that led to that result. If the `AccessState` is `GRANTED` or `NOT_GRANTED`, this field is omitted. */
   policies?: GoogleCloudPolicysimulatorV1betaExplainedPolicyList | undefined;
+  /** Whether the principal in the access tuple has permission to access the resource in the access tuple under the given policies. */
+  accessState?: GoogleCloudPolicysimulatorV1betaExplainedAccessAccessStateEnum | undefined;
+  /** If the AccessState is `UNKNOWN`, this field contains a list of errors explaining why the result is `UNKNOWN`. If the `AccessState` is `GRANTED` or `NOT_GRANTED`, this field is omitted. */
+  errors?: GoogleRpcStatusList | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaAccessStateDiffAccessChangeEnum =
   | "ACCESS_CHANGE_TYPE_UNSPECIFIED"
@@ -622,12 +622,12 @@ export type GoogleCloudPolicysimulatorV1betaAccessStateDiffAccessChangeEnum =
   | "ACCESS_MAYBE_GAINED";
 /** A summary and comparison of the principal's access under the current (baseline) policies and the proposed (simulated) policies for a single access tuple. */
 export interface GoogleCloudPolicysimulatorV1betaAccessStateDiff {
+  /** The results of evaluating the access tuple under the proposed (simulated) policies. If the AccessState couldn't be fully evaluated, this field explains why. */
+  simulated?: GoogleCloudPolicysimulatorV1betaExplainedAccess | undefined;
   /** The results of evaluating the access tuple under the current (baseline) policies. If the AccessState couldn't be fully evaluated, this field explains why. */
   baseline?: GoogleCloudPolicysimulatorV1betaExplainedAccess | undefined;
   /** How the principal's access, specified in the AccessState field, changed between the current (baseline) policies and proposed (simulated) policies. */
   accessChange?: GoogleCloudPolicysimulatorV1betaAccessStateDiffAccessChangeEnum | undefined;
-  /** The results of evaluating the access tuple under the proposed (simulated) policies. If the AccessState couldn't be fully evaluated, this field explains why. */
-  simulated?: GoogleCloudPolicysimulatorV1betaExplainedAccess | undefined;
 }
 /** The difference between the results of evaluating an access tuple under the current (baseline) policies and under the proposed (simulated) policies. This difference explains how a principal's access could change if the proposed policies were applied. */
 export interface GoogleCloudPolicysimulatorV1betaReplayDiff {
@@ -636,18 +636,18 @@ export interface GoogleCloudPolicysimulatorV1betaReplayDiff {
 }
 /** The result of replaying a single access tuple against a simulated state. */
 export interface GoogleCloudPolicysimulatorV1betaReplayResult {
-  /** The latest date this access tuple was seen in the logs. */
-  lastSeenDate?: GoogleTypeDate | undefined;
-  /** The access tuple that was replayed. This field includes information about the principal, resource, and permission that were involved in the access attempt. */
-  accessTuple?: GoogleCloudPolicysimulatorV1betaAccessTuple | undefined;
-  /** The Replay that the access tuple was included in. */
-  parent?: string | undefined;
-  /** The difference between the principal's access under the current (baseline) policies and the principal's access under the proposed (simulated) policies. This field is only included for access tuples that were successfully replayed and had different results under the current policies and the proposed policies. */
-  diff?: GoogleCloudPolicysimulatorV1betaReplayDiff | undefined;
-  /** The resource name of the `ReplayResult`, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}/results/{replay-result-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36/results/1234` */
-  name?: string | undefined;
   /** The error that caused the access tuple replay to fail. This field is only included for access tuples that were not replayed successfully. */
   error?: GoogleRpcStatus | undefined;
+  /** The access tuple that was replayed. This field includes information about the principal, resource, and permission that were involved in the access attempt. */
+  accessTuple?: GoogleCloudPolicysimulatorV1betaAccessTuple | undefined;
+  /** The difference between the principal's access under the current (baseline) policies and the principal's access under the proposed (simulated) policies. This field is only included for access tuples that were successfully replayed and had different results under the current policies and the proposed policies. */
+  diff?: GoogleCloudPolicysimulatorV1betaReplayDiff | undefined;
+  /** The latest date this access tuple was seen in the logs. */
+  lastSeenDate?: GoogleTypeDate | undefined;
+  /** The resource name of the `ReplayResult`, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}/results/{replay-result-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36/results/1234` */
+  name?: string | undefined;
+  /** The Replay that the access tuple was included in. */
+  parent?: string | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaReplayResultList =
   Array<GoogleCloudPolicysimulatorV1betaReplayResult>;
@@ -659,24 +659,24 @@ export interface GoogleCloudPolicysimulatorV1betaListReplayResultsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export interface ListOrganizationsLocationsOrgPolicyViolationsPreviewsRequest {
+  /** Optional. A page token, received from a previous call. Provide this to retrieve the subsequent page. When paginating, all other parameters must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent the violations are scoped to. Format: `organizations/{organization}/locations/{location}` Example: `organizations/my-example-org/locations/global` */
   parent: string;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. If unspecified, at most 5 items will be returned. The maximum value is 10; values above 10 will be coerced to 10. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous call. Provide this to retrieve the subsequent page. When paginating, all other parameters must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewList =
   Array<GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview>;
@@ -690,30 +690,30 @@ export interface GoogleCloudPolicysimulatorV1betaListOrgPolicyViolationsPreviews
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViolationsRequest {
+  /** Required. The OrgPolicyViolationsPreview to get OrgPolicyViolations from. Format: organizations/{organization}/locations/{location}/orgPolicyViolationsPreviews/{orgPolicyViolationsPreview} */
+  parent: string;
   /** Optional. A page token, received from a previous call. Provide this to retrieve the subsequent page. When paginating, all other parameters must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. If unspecified, at most 1000 items will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Required. The OrgPolicyViolationsPreview to get OrgPolicyViolations from. Format: organizations/{organization}/locations/{location}/orgPolicyViolationsPreviews/{orgPolicyViolationsPreview} */
-  parent: string;
 }
 /** ResourceContext provides the context we know about a resource. It is similar in concept to google.cloud.asset.v1.Resource, but focuses on the information specifically used by Simulator. */
 export interface GoogleCloudPolicysimulatorV1betaResourceContext {
+  /** The ancestry path of the resource in Google Cloud [resource hierarchy](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy), represented as a list of relative resource names. An ancestry path starts with the closest ancestor in the hierarchy and ends at root. If the resource is a project, folder, or organization, the ancestry path starts from the resource itself. Example: `["projects/123456789", "folders/5432", "organizations/1234"]` */
+  ancestors?: StringList | undefined;
   /** The asset type of the resource as defined by CAIS. Example: `compute.googleapis.com/Firewall` See [Supported asset types](https://cloud.google.com/asset-inventory/docs/supported-asset-types) for more information. */
   assetType?: string | undefined;
   /** The full name of the resource. Example: `//compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1` See [Resource names](https://cloud.google.com/apis/design/resource_names#full_resource_name) for more information. */
   resource?: string | undefined;
-  /** The ancestry path of the resource in Google Cloud [resource hierarchy](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy), represented as a list of relative resource names. An ancestry path starts with the closest ancestor in the hierarchy and ends at root. If the resource is a project, folder, or organization, the ancestry path starts from the resource itself. Example: `["projects/123456789", "folders/5432", "organizations/1234"]` */
-  ancestors?: StringList | undefined;
 }
 /** OrgPolicyViolation is a resource representing a single resource violating a single OrgPolicy constraint. */
 export interface GoogleCloudPolicysimulatorV1betaOrgPolicyViolation {
+  /** Any error encountered during the evaluation. */
+  error?: GoogleRpcStatus | undefined;
   /** The resource violating the constraint. */
   resource?: GoogleCloudPolicysimulatorV1betaResourceContext | undefined;
   /** The name of the `OrgPolicyViolation`. Example: organizations/my-example-org/locations/global/orgPolicyViolationsPreviews/506a5f7f/orgPolicyViolations/38ce` */
   name?: string | undefined;
-  /** Any error encountered during the evaluation. */
-  error?: GoogleRpcStatus | undefined;
   /** The custom constraint being violated. */
   customConstraint?: GoogleCloudOrgpolicyV2CustomConstraint | undefined;
 }
@@ -727,60 +727,60 @@ export interface GoogleCloudPolicysimulatorV1betaListOrgPolicyViolationsResponse
   orgPolicyViolations?: GoogleCloudPolicysimulatorV1betaOrgPolicyViolationList | undefined;
 }
 export interface ListOrganizationsLocationsReplaysRequest {
-  /** The maximum number of Replay objects to return. Defaults to 50. The maximum value is 1000; values above 1000 are rounded down to 1000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous Simulator.ListReplays call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to Simulator.ListReplays must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of Replay objects to return. Defaults to 50. The maximum value is 1000; values above 1000 are rounded down to 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent resource, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global` Only `Replay` objects that are direct children of the provided parent are listed. In other words, `Replay` objects that are children of a project will not be included when the parent is a folder of that project. */
   parent: string;
 }
 export interface ListOrganizationsLocationsReplaysOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export interface ListOrganizationsLocationsReplaysResultsRequest {
-  /** Required. The Replay whose results are listed, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example: `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
-  parent: string;
   /** The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. */
   pageSize?: number | undefined;
+  /** Required. The Replay whose results are listed, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example: `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
+  parent: string;
   /** A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to [Simulator.ListReplayResults[] must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsReplaysRequest {
-  /** Required. The parent resource, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global` Only `Replay` objects that are direct children of the provided parent are listed. In other words, `Replay` objects that are children of a project will not be included when the parent is a folder of that project. */
-  parent: string;
-  /** A page token, received from a previous Simulator.ListReplays call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to Simulator.ListReplays must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** The maximum number of Replay objects to return. Defaults to 50. The maximum value is 1000; values above 1000 are rounded down to 1000. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous Simulator.ListReplays call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to Simulator.ListReplays must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global` Only `Replay` objects that are direct children of the provided parent are listed. In other words, `Replay` objects that are children of a project will not be included when the parent is a folder of that project. */
+  parent: string;
 }
 export interface ListProjectsLocationsReplaysOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export interface ListProjectsLocationsReplaysResultsRequest {
-  /** The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to [Simulator.ListReplayResults[] must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The Replay whose results are listed, in the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}` Example: `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36` */
   parent: string;
+  /** A page token, received from a previous Simulator.ListReplayResults call. Provide this token to retrieve the next page of results. When paginating, all other parameters provided to [Simulator.ListReplayResults[] must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of ReplayResult objects to return. Defaults to 5000. The maximum value is 5000; values above 5000 are rounded down to 5000. */
+  pageSize?: number | undefined;
 }
 export type CreateFoldersLocationsReplaysError =
   | NotFound
@@ -1716,9 +1716,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1747,11 +1747,11 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1769,9 +1769,9 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(256, __c16, 0)),
           unreachable: S.optional(__S(464, __c29, 0)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(256, __c16, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -1781,9 +1781,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1799,64 +1799,64 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fullResourceName: S.optional(S.String),
-          permission: S.optional(S.String),
           principal: S.optional(S.String),
+          permission: S.optional(S.String),
+          fullResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaAccessTuple" });
     case 1:
-      return S.Array(__S(513, __c32, 1));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          membership: S.optional(S.String),
           relevance: S.optional(S.String),
+          membership: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudPolicysimulatorV1betaBindingExplanationAnnotatedMembership",
       });
+    case 2:
+      return S.Record(S.String, __S(289, __c18, 1));
     case 3:
-      return S.Record(S.String, __S(290, __c18, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          relevance: S.optional(S.String),
+          role: S.optional(S.String),
           rolePermission: S.optional(S.String),
-          memberships: S.optional(__S(291, __c18, 3)),
           rolePermissionRelevance: S.optional(S.String),
           access: S.optional(S.String),
-          role: S.optional(S.String),
+          memberships: S.optional(__S(290, __c18, 2)),
+          relevance: S.optional(S.String),
           condition: S.optional(__S(480, __c30, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaBindingExplanation" });
+    case 4:
+      return S.Array(__S(291, __c18, 3));
     case 5:
-      return S.Array(__S(292, __c18, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           relevance: S.optional(S.String),
+          policy: S.optional(__S(551, __c34, 7)),
           fullResourceName: S.optional(S.String),
-          bindingExplanations: S.optional(__S(293, __c18, 5)),
-          policy: S.optional(__S(550, __c34, 6)),
           access: S.optional(S.String),
+          bindingExplanations: S.optional(__S(292, __c18, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaExplainedPolicy" });
+    case 6:
+      return S.Array(__S(293, __c18, 5));
     case 7:
-      return S.Array(__S(294, __c18, 6));
+      return S.Array(__S(513, __c32, 1));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(289, __c18, 1)),
+          policies: S.optional(__S(294, __c18, 6)),
           accessState: S.optional(S.String),
-          policies: S.optional(__S(295, __c18, 7)),
+          errors: S.optional(__S(295, __c18, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaExplainedAccess" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          simulated: S.optional(__S(296, __c18, 8)),
           baseline: S.optional(__S(296, __c18, 8)),
           accessChange: S.optional(S.String),
-          simulated: S.optional(__S(296, __c18, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaAccessStateDiff" });
     case 10:
@@ -1868,12 +1868,12 @@ function __c18(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          lastSeenDate: S.optional(__S(551, __c34, 7)),
-          accessTuple: S.optional(__S(288, __c18, 0)),
-          parent: S.optional(S.String),
-          diff: S.optional(__S(298, __c18, 10)),
-          name: S.optional(S.String),
           error: S.optional(__S(513, __c32, 1)),
+          accessTuple: S.optional(__S(288, __c18, 0)),
+          diff: S.optional(__S(298, __c18, 10)),
+          lastSeenDate: S.optional(__S(544, __c34, 0)),
+          name: S.optional(S.String),
+          parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaReplayResult" });
     case 12:
@@ -1892,11 +1892,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1912,9 +1912,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1941,9 +1941,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1958,17 +1958,17 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          ancestors: S.optional(__S(464, __c29, 0)),
           assetType: S.optional(S.String),
           resource: S.optional(S.String),
-          ancestors: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaResourceContext" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          error: S.optional(__S(513, __c32, 1)),
           resource: S.optional(__S(337, __c21, 1)),
           name: S.optional(S.String),
-          error: S.optional(__S(513, __c32, 1)),
           customConstraint: S.optional(__S(609, __c38, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaOrgPolicyViolation" });
@@ -1988,8 +1988,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2006,11 +2006,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2026,8 +2026,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2044,9 +2044,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2062,11 +2062,11 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2082,9 +2082,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2125,10 +2125,10 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
           location: S.optional(S.String),
           expression: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeExpr" });
   }
@@ -2158,11 +2158,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(496, __c31, 0)),
-          name: S.optional(S.String),
           error: S.optional(__S(513, __c32, 1)),
           response: S.optional(__S(496, __c31, 0)),
+          metadata: S.optional(__S(496, __c31, 0)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -2172,79 +2172,79 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(480, __c30, 0)),
-          role: S.optional(S.String),
-          members: S.optional(__S(464, __c29, 0)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Binding" });
-    case 1:
-      return S.Array(__S(544, __c34, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(464, __c29, 0)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
-    case 3:
-      return S.Array(__S(546, __c34, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          auditLogConfigs: S.optional(__S(547, __c34, 3)),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
-    case 5:
-      return S.Array(__S(548, __c34, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          bindings: S.optional(__S(545, __c34, 1)),
-          etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(549, __c34, 5)),
-          version: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Policy" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           day: S.optional(S.Number),
           year: S.optional(S.Number),
           month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeDate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(480, __c30, 0)),
+          members: S.optional(__S(464, __c29, 0)),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Binding" });
+    case 2:
+      return S.Array(__S(545, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          exemptedMembers: S.optional(__S(464, __c29, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
+    case 4:
+      return S.Array(__S(547, __c34, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(548, __c34, 4)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1AuditConfig" });
+    case 6:
+      return S.Array(__S(549, __c34, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(__S(546, __c34, 2)),
+          auditConfigs: S.optional(__S(550, __c34, 6)),
+          version: S.optional(S.Number),
+          etag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Policy" });
   }
 }
 function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(550, __c34, 6));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          logSource: S.optional(S.String),
-          policyOverlay: S.optional(__S(560, __c35, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaReplayConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           differenceCount: S.optional(S.Number),
-          logCount: S.optional(S.Number),
           unchangedCount: S.optional(S.Number),
           errorCount: S.optional(S.Number),
-          oldestDate: S.optional(__S(551, __c34, 7)),
-          newestDate: S.optional(__S(551, __c34, 7)),
+          oldestDate: S.optional(__S(544, __c34, 0)),
+          newestDate: S.optional(__S(544, __c34, 0)),
+          logCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaReplayResultsSummary" });
+    case 1:
+      return S.Record(S.String, __S(551, __c34, 7));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          logSource: S.optional(S.String),
+          policyOverlay: S.optional(__S(561, __c35, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaReplayConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(561, __c35, 1)),
-          resultsSummary: S.optional(__S(562, __c35, 2)),
-          state: S.optional(S.String),
           name: S.optional(S.String),
+          resultsSummary: S.optional(__S(560, __c35, 0)),
+          state: S.optional(S.String),
+          config: S.optional(__S(562, __c35, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaReplay" });
   }
@@ -2274,11 +2274,11 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          noncompliant: S.optional(S.Number),
+          errors: S.optional(S.Number),
+          compliant: S.optional(S.Number),
           unenforced: S.optional(S.Number),
           scanned: S.optional(S.Number),
-          errors: S.optional(S.Number),
-          noncompliant: S.optional(S.Number),
-          compliant: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreviewResourceCounts",
@@ -2297,19 +2297,19 @@ function __c37(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deniedValues: S.optional(__S(464, __c29, 0)),
           allowedValues: S.optional(__S(464, __c29, 0)),
+          deniedValues: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudOrgpolicyV2PolicySpecPolicyRuleStringValues" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          enforce: S.optional(S.Boolean),
+          values: S.optional(__S(595, __c37, 3)),
           condition: S.optional(__S(480, __c30, 0)),
+          parameters: S.optional(__S(496, __c31, 0)),
           allowAll: S.optional(S.Boolean),
           denyAll: S.optional(S.Boolean),
-          values: S.optional(__S(595, __c37, 3)),
-          enforce: S.optional(S.Boolean),
-          parameters: S.optional(__S(496, __c31, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudOrgpolicyV2PolicySpecPolicyRule" });
     case 5:
@@ -2318,10 +2318,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rules: S.optional(__S(597, __c37, 5)),
-          reset: S.optional(S.Boolean),
           inheritFromParent: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
           etag: S.optional(S.String),
+          reset: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudOrgpolicyV2PolicySpec" });
     case 7:
@@ -2334,18 +2334,18 @@ function __c37(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          dryRunSpec: S.optional(__S(598, __c37, 6)),
+          name: S.optional(S.String),
+          alternate: S.optional(__S(599, __c37, 7)),
           spec: S.optional(__S(598, __c37, 6)),
           etag: S.optional(S.String),
-          alternate: S.optional(__S(599, __c37, 7)),
-          name: S.optional(S.String),
+          dryRunSpec: S.optional(__S(598, __c37, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudOrgpolicyV2Policy" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          policyParent: S.optional(S.String),
           policy: S.optional(__S(600, __c37, 8)),
+          policyParent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaOrgPolicyOverlayPolicyOverlay" });
     case 10:
@@ -2362,11 +2362,11 @@ function __c37(j: number): any {
         S.Struct({
           violationsCount: S.optional(S.Number),
           customConstraints: S.optional(__S(464, __c29, 0)),
-          resourceCounts: S.optional(__S(592, __c37, 0)),
-          overlay: S.optional(__S(603, __c37, 11)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
+          resourceCounts: S.optional(__S(592, __c37, 0)),
+          overlay: S.optional(__S(603, __c37, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudPolicysimulatorV1betaOrgPolicyViolationsPreview" });
   }
@@ -2378,14 +2378,14 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          resourceTypes: S.optional(__S(464, __c29, 0)),
           actionType: S.optional(S.String),
+          methodTypes: S.optional(__S(608, __c38, 0)),
+          resourceTypes: S.optional(__S(464, __c29, 0)),
+          condition: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          methodTypes: S.optional(__S(608, __c38, 0)),
-          condition: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudOrgpolicyV2CustomConstraint" });
   }
