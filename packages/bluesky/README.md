@@ -110,6 +110,8 @@ is core's class for the status (`BadRequest`, `Unauthorized`,
 
 - `subscription` methods (`com.atproto.sync.subscribeRepos`,
   `subscribeLabels`, ...) are WebSocket event streams and are not generated.
-- `app.bsky.video.uploadVideo` is generated, but Bluesky serves it from
-  `video.bsky.app` with a service-auth token from
-  `com.atproto.server.getServiceAuth`; the SDK does not route it there.
+- `app.bsky.video.uploadVideo` is generated, with the `did` and `name` the
+  video service asks for, and answers the job status; a video the service
+  processed before fails with `AlreadyExists`, whose `jobId` is the job to
+  poll. Bluesky serves it from `video.bsky.app` with a service-auth token
+  from `com.atproto.server.getServiceAuth`; the SDK does not route it there.
