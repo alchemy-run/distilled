@@ -5200,6 +5200,8 @@ export interface CustomerOrder {
   net_amount: number;
   /** Sales tax amount in cents. */
   tax_amount: number;
+  /** Tax behavior of the order. `inclusive` means the price includes tax, `exclusive` means tax is added on top. `null` if tax was not calculated. */
+  tax_behavior: TaxBehavior | null;
   /** Amount in cents, after discounts and taxes. */
   total_amount: number;
   /** Customer's balance amount applied to this invoice. Can increase the total amount paid, if the customer has a negative balance, or decrease it, if the customer has a positive balance.Amount in cents. */
@@ -5215,6 +5217,7 @@ export interface CustomerOrder {
   /** The name of the customer that should appear on the invoice. */
   billing_name: string | null;
   billing_address: Address | null;
+  tax_id: CustomerOrderTaxIdList | null;
   /** The invoice number associated with this order. `null` while the order is in `draft` status; assigned at finalize. */
   invoice_number: string | null;
   /** Whether an invoice has been generated for this order. */
@@ -5232,7 +5235,6 @@ export interface CustomerOrder {
   checkout_id: string | null;
   /** When the next automatic payment retry is scheduled. `null` if the order is not in dunning or all retries have been exhausted. */
   next_payment_attempt_at?: string | null | undefined;
-  tax_id: CustomerOrderTaxIdList | null;
   product: CustomerOrderProduct | null;
   subscription: CustomerOrderSubscription | null;
   /** Line items composing the order. */
@@ -5768,10 +5770,6 @@ export interface CustomerSubscriptionResume {
   /** Resume a paused subscription immediately, starting a new billing period and charging the customer. */
   resume: boolean;
 }
-export interface CustomerSubscriptionReactivate {
-  /** Reactivate a subscription whose trial ended. */
-  reactivate: boolean;
-}
 export interface CustomerSubscriptionUpdateClear {
   /** Clear the pending subscription update. */
   pending_update: unknown | null;
@@ -5783,7 +5781,6 @@ export type CustomerSubscriptionUpdate =
   | CustomerSubscriptionCancel
   | CustomerSubscriptionPause
   | CustomerSubscriptionResume
-  | CustomerSubscriptionReactivate
   | CustomerSubscriptionUpdateClear;
 export interface CustomerPortalSubscriptionsUpdateRequest {
   /** The subscription ID. */
@@ -10794,6 +10791,8 @@ export type Scope =
   | "products:write"
   | "benefits:read"
   | "benefits:write"
+  | "catalogs:read"
+  | "catalogs:write"
   | "events:read"
   | "events:write"
   | "meters:read"
@@ -10880,6 +10879,8 @@ export type Oauth2ClientsOauth2CreateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2CreateClientRequestGrantTypesItem | (string & {})
 >;
 export type Oauth2ClientsOauth2CreateClientRequestResponseTypesList = Array<string>;
+/** Signing algorithm for ID tokens. Defaults to RS256. */
+export type Oauth2ClientsOauth2CreateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export type SubType = "user" | "organization";
 export interface Oauth2ClientsOauth2CreateClientRequest {
   redirect_uris: Oauth2ClientsOauth2CreateClientRequestRedirectUrisList;
@@ -10889,6 +10890,11 @@ export interface Oauth2ClientsOauth2CreateClientRequest {
     | undefined;
   grant_types?: Oauth2ClientsOauth2CreateClientRequestGrantTypesList | undefined;
   response_types?: Oauth2ClientsOauth2CreateClientRequestResponseTypesList | undefined;
+  /** Signing algorithm for ID tokens. Defaults to RS256. */
+  id_token_signed_response_alg?:
+    | Oauth2ClientsOauth2CreateClientRequestIdTokenSignedResponseAlg
+    | (string & {})
+    | undefined;
   scope?: string | undefined;
   client_name: string;
   client_uri?: string | null | undefined;
@@ -10918,6 +10924,8 @@ export type Oauth2ClientsOauth2UpdateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2UpdateClientRequestGrantTypesItem | (string & {})
 >;
 export type Oauth2ClientsOauth2UpdateClientRequestResponseTypesList = Array<string>;
+/** Signing algorithm for ID tokens. Defaults to RS256. */
+export type Oauth2ClientsOauth2UpdateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export interface Oauth2ClientsOauth2UpdateClientRequest {
   client_id: string;
   redirect_uris: Oauth2ClientsOauth2UpdateClientRequestRedirectUrisList;
@@ -10927,6 +10935,11 @@ export interface Oauth2ClientsOauth2UpdateClientRequest {
     | undefined;
   grant_types?: Oauth2ClientsOauth2UpdateClientRequestGrantTypesList | undefined;
   response_types?: Oauth2ClientsOauth2UpdateClientRequestResponseTypesList | undefined;
+  /** Signing algorithm for ID tokens. Defaults to RS256. */
+  id_token_signed_response_alg?:
+    | Oauth2ClientsOauth2UpdateClientRequestIdTokenSignedResponseAlg
+    | (string & {})
+    | undefined;
   scope?: string | undefined;
   client_name: string;
   client_uri?: string | null | undefined;
@@ -11147,6 +11160,7 @@ export type OrdersCreateRequestBody =
 export interface OrdersCreateRequest {
   body: OrdersCreateRequestBody;
 }
+export type OrderTaxIdList = Array<unknown>;
 export type OrderCustomFieldDataValue = string | number | boolean;
 /** Key-value object storing custom field values. */
 export type OrderCustomFieldDataMap = {
@@ -11310,6 +11324,8 @@ export interface Order {
   net_amount: number;
   /** Sales tax amount in cents. */
   tax_amount: number;
+  /** Tax behavior of the order. `inclusive` means the price includes tax, `exclusive` means tax is added on top. `null` if tax was not calculated. */
+  tax_behavior: TaxBehavior | null;
   /** Amount in cents, after discounts and taxes. */
   total_amount: number;
   /** Customer's balance amount applied to this invoice. Can increase the total amount paid, if the customer has a negative balance, or decrease it, if the customer has a positive balance.Amount in cents. */
@@ -11325,6 +11341,7 @@ export interface Order {
   /** The name of the customer that should appear on the invoice. */
   billing_name: string | null;
   billing_address: Address | null;
+  tax_id: OrderTaxIdList | null;
   /** The invoice number associated with this order. `null` while the order is in `draft` status; assigned at finalize. */
   invoice_number: string | null;
   /** Whether an invoice has been generated for this order. */
@@ -13702,6 +13719,8 @@ export type WebhookEventType =
   | "subscription.migrated"
   | "refund.created"
   | "refund.updated"
+  | "dispute.created"
+  | "dispute.updated"
   | "product.created"
   | "product.updated"
   | "discount.created"
@@ -13933,9 +13952,7 @@ export type PaymentAlreadyInProgress = PaymentError;
 export type Error409Body = PaymentError | PaymentError;
 export type PaymentMethodRequired = PaymentError;
 export type SubscriptionNotScheduledToCancel = PaymentError;
-export type NotTrialEndedSubscription = PaymentError;
-export type MissingBillingDetails = PaymentError;
-export type Error409Body2 = PaymentError | PaymentError | PaymentError | PaymentError;
+export type Error409Body2 = PaymentError | PaymentError;
 export type DisputeNotOpenError = PaymentError;
 export type AmbiguousExternalMeterID = PaymentError;
 export type SSOEnforcementRequiresConnection = PaymentError;
@@ -13966,13 +13983,7 @@ export type PauseResumeNotAllowed = PaymentError;
 export type UpdateSubscriptionPlanNotAllowed = PaymentError;
 export type UpdateSubscriptionSeatsNotAllowed = PaymentError;
 export type UpdateSubscriptionUnitsNotAllowed = PaymentError;
-export type Error403Body =
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError;
+export type Error403Body = PaymentError | PaymentError | PaymentError | PaymentError | PaymentError;
 export type OffSessionChargesNotEnabled = PaymentError;
 export type OrganizationNotReadyForPayments = PaymentError;
 export type Error403Body3 = PaymentError | PaymentError;
@@ -17138,7 +17149,7 @@ export const ordersExport: API.OperationMethod<
 }));
 
 export type OrdersFinalizeError = Forbidden | NotFound | UnprocessableEntity | PolarOpError;
-/** Finalize Order Finalize a draft order and synchronously attempt an off-session charge. On success, the order transitions to `paid` and benefit grants fire before the response returns. On failure (decline, missing payment method, SCA challenge), the order stays in `draft` and a 4xx error is returned. The request fails with 412 if the order is not in `draft` status. **Scopes**: `orders:write` */
+/** Finalize Order Finalize a draft order and synchronously attempt an off-session charge. On success, the order transitions to `paid` and benefit grants fire before the response returns. On failure (decline, missing payment method, SCA challenge), the order stays in `draft` and a 4xx error is returned. If the charge requires customer authentication (`PaymentActionRequired`), send the customer to `https://polar.sh/<org-slug>/portal/orders/<order-id>/pay` (`https://sandbox.polar.sh/...` in the sandbox) to authenticate and pay it in the customer portal. The request fails with 412 if the order is not in `draft` status. **Scopes**: `orders:write` */
 export const ordersFinalize: API.OperationMethod<
   OrdersFinalizeRequest,
   Order,
@@ -19222,6 +19233,7 @@ function __c57(j: number): any {
           token_endpoint_auth_method: S.optional(S.String),
           grant_types: S.optional(__S(1608, __c201, 0)),
           response_types: S.optional(__S(656, __c82, 0)),
+          id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
           client_uri: S.optional(S.NullOr(S.String)),
@@ -19271,6 +19283,7 @@ function __c61(j: number): any {
           token_endpoint_auth_method: S.optional(S.String),
           grant_types: S.optional(__S(1608, __c201, 0)),
           response_types: S.optional(__S(656, __c82, 0)),
+          id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
           client_uri: S.optional(S.NullOr(S.String)),
@@ -19454,6 +19467,7 @@ function __c68(j: number): any {
           discount_amount: S.Number,
           net_amount: S.Number,
           tax_amount: S.Number,
+          tax_behavior: S.NullOr(S.String),
           total_amount: S.Number,
           applied_balance_amount: S.Number,
           due_amount: S.Number,
@@ -19463,6 +19477,7 @@ function __c68(j: number): any {
           billing_reason: S.String,
           billing_name: S.NullOr(S.String),
           billing_address: S.NullOr(__S(1024, __c128, 0)),
+          tax_id: S.NullOr(__S(1280, __c160, 0)),
           invoice_number: S.NullOr(S.String),
           is_invoice_generated: S.Boolean,
           receipt_number: S.NullOr(S.String),
@@ -22112,6 +22127,7 @@ function __c188(j: number): any {
           discount_amount: S.Number,
           net_amount: S.Number,
           tax_amount: S.Number,
+          tax_behavior: S.NullOr(S.String),
           total_amount: S.Number,
           applied_balance_amount: S.Number,
           due_amount: S.Number,
@@ -22121,6 +22137,7 @@ function __c188(j: number): any {
           billing_reason: S.String,
           billing_name: S.NullOr(S.String),
           billing_address: S.NullOr(__S(1024, __c128, 0)),
+          tax_id: S.NullOr(__S(1280, __c160, 0)),
           invoice_number: S.NullOr(S.String),
           is_invoice_generated: S.Boolean,
           receipt_number: S.NullOr(S.String),
@@ -22132,7 +22149,6 @@ function __c188(j: number): any {
           subscription_id: S.NullOr(S.String),
           checkout_id: S.NullOr(S.String),
           next_payment_attempt_at: S.optional(S.NullOr(S.String)),
-          tax_id: S.NullOr(__S(1280, __c160, 0)),
           product: S.NullOr(__S(1536, __c192, 0)),
           subscription: S.NullOr(__S(1504, __c188, 0)),
           items: __S(1513, __c189, 1),
