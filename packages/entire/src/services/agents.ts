@@ -36,22 +36,53 @@ export interface ArchiveProjectAgentRequest {
   ifMatch?: string | undefined;
 }
 export interface AgentArchivedBy {
-  /** Full principal id: an account ULID, svc_<ULID> for a service account, aut_<ULID> for an automation, or ins_<ULID> for a plugin installation. */
+  /** Full principal id: an account ULID, svc_<ULID> for a service account, aut_<ULID> for an automation, ins_<ULID> for a plugin installation, or entire for Entire itself. Only an account's is a bare ULID. */
   id: string;
-  /** Open principal kind; currently account, service_account, or automation, and on a run also plugin_installation (a plugin installation that started it with agents:run). Clients must tolerate future values. */
+  /** Open principal kind; currently account, service_account, or automation; entire for what Entire saved itself, such as a managed environment; and on a run also plugin_installation (a plugin installation that started it with agents:run). Clients must tolerate future values. */
   kind: string;
 }
 export type AgentCreatedBy = AgentArchivedBy;
-/** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
+/** Current read-only dependency repositories (ULIDs), in order added; [] when none; absent on an agent defined in a repository, which has none. Stored configuration only, not run selection. */
+export type AgentDependencyRepositoryIdsList = Array<string>;
+/** invalid_definition: the file does not say a valid agent (message says what). unknown_preset: uses names a preset Entire does not offer. too_large: the file exceeds the size an agent file may have. too_many_agents: the repository has more agent files than it may, and this one is past the limit, in name order. unreadable: the path is not a regular file at the commit. */
+export type AgentErrorCode =
+  | "invalid_definition"
+  | "unknown_preset"
+  | "too_large"
+  | "too_many_agents"
+  | "unreadable";
+export interface AgentError {
+  /** invalid_definition: the file does not say a valid agent (message says what). unknown_preset: uses names a preset Entire does not offer. too_large: the file exceeds the size an agent file may have. too_many_agents: the repository has more agent files than it may, and this one is past the limit, in name order. unreadable: the path is not a regular file at the commit. */
+  code: AgentErrorCode;
+  /** The setting at fault as a dotted path (mode.signal), when known. */
+  field?: string | undefined;
+  /** The file's line at fault, when known. */
+  line?: number | undefined;
+  /** What is wrong, for a person. */
+  message: string;
+}
+/** Why the agent's file is not a valid agent, empty when it is. While it has any, the fields describing what it runs are absent and it never runs. */
+export type AgentErrorsList = Array<AgentError>;
+export interface AgentFile {
+  /** The default-branch commit the file was read at. */
+  commit: string;
+  /** The file's path in the repository, as .entire/agents/<name>.md. */
+  path: string;
+  /** The repository whose default branch holds the file (ULID). */
+  repository_id: string;
+}
+/** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentMode = "review" | "write";
 export type AgentPausedBy = AgentArchivedBy;
+/** What the agent's hosted runs may do in the repositories it selects, in the plugin permission vocabulary: trails:create lets a run create a Trail in its own repository. Checked when the run acts, so a revocation takes effect at once. Absent on an agent defined in a repository, which holds none. */
+export type AgentPermissionsList = Array<string>;
 export interface AgentPreset2 {
   /** Preset id (GET /agents/presets). */
   id: string;
   /** The preset's current version: what the agent's next run will run. A run records the version it ran. */
   version: number;
 }
-/** The repositories it reviews (ULIDs), in the order added; [] means it never runs. */
+/** Deprecated: absent on an agent defined in a repository, which runs in file.repository_id. The repositories it reviews (ULIDs), in the order added; [] means it never runs. */
 export type AgentRepositoryIdsList = Array<string>;
 /** Whose machines run the agent: its environment's runs_on at the environment's current version. self_hosted: a runner the project operates claims each run. */
 export type AgentRunsOn = "entire" | "self_hosted";
@@ -65,86 +96,99 @@ export interface AgentSignal {
   /** boolean (true/false), percent (0-100) or size (small, medium, large). */
   value_type: AgentSignalValueType;
 }
-/** The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
+/** Deprecated: absent on an agent defined in a repository. The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
 export type AgentStaleRepositoryIdsList = Array<string>;
 /** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
-export type AgentTriggerBranchesList = Array<string>;
+export type AgentTriggersItemBranchesList = Array<string>;
 /** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
-export type AgentTriggerKind = "push";
+export type AgentTriggersItemKind = "push";
 /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
-export type AgentTriggerPathsList = Array<string>;
-/** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
-export type AgentTriggerWhen = "ready" | "always" | "not_ready";
-export interface AgentTrigger {
+export type AgentTriggersItemPathsList = Array<string>;
+/** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+export type AgentTriggersItemReadiness = "ready" | "not_ready" | "any";
+/** Deprecated: use readiness, where always is any. Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+export type AgentTriggersItemWhen = "ready" | "always" | "not_ready";
+export interface AgentTriggersItem {
   /** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
-  branches: AgentTriggerBranchesList | null;
+  branches: AgentTriggersItemBranchesList | null;
   /** Stable trigger id, unique in the agent. Push runs are deduplicated per trigger id. */
   id: string;
   /** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
-  kind: AgentTriggerKind;
+  kind: AgentTriggersItemKind;
   /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
-  paths: AgentTriggerPathsList | null;
-  /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
-  when: AgentTriggerWhen;
+  paths: AgentTriggersItemPathsList | null;
+  /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+  readiness: AgentTriggersItemReadiness;
+  /** Deprecated: use readiness, where always is any. Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+  when: AgentTriggersItemWhen;
 }
-/** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
-export type AgentTriggersList = Array<AgentTrigger>;
+/** Absent while the agent's file has errors. Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
+export type AgentTriggersList = Array<AgentTriggersItem>;
 export interface Agent {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** When the agent was archived; null while active. */
+  /** When the agent was archived, or its file removed from the default branch; null while active. A removed file that returns revives the same agent. */
   archived_at: string | null;
   archived_by?: AgentArchivedBy | undefined;
-  /** When version 1 was saved. */
+  /** When version 1 was saved, or when the agent's file was first seen on the default branch. */
   created_at: string;
-  created_by: AgentArchivedBy;
+  created_by?: AgentArchivedBy | undefined;
+  /** Current read-only dependency repositories (ULIDs), in order added; [] when none; absent on an agent defined in a repository, which has none. Stored configuration only, not run selection. */
+  dependency_repository_ids?: AgentDependencyRepositoryIdsList | null | undefined;
   /** Free-form description; empty when unset. */
   description: string;
-  /** The project environment (ULID) the agent runs in. */
-  environment_id: string;
-  /** Opaque write token; it changes on every write. Send it as If-Match. Prefer it to the HTTP ETag header, which intermediaries may transform. */
-  etag: string;
-  /** Legacy model family (and CLI for self-hosted agents). Returned for existing clients; omit on hosted writes that select a model by id. */
-  harness: string;
+  /** Deprecated: use runs_on; absent on an agent defined in a repository. Absent while the agent's file has errors. The project environment (ULID) the agent runs in. */
+  environment_id?: string | undefined;
+  /** Why the agent's file is not a valid agent, empty when it is. While it has any, the fields describing what it runs are absent and it never runs. */
+  errors: AgentErrorsList | null;
+  /** Deprecated: absent on an agent defined in a repository, whose writes need none. Opaque write token; it changes on every write. Send it as If-Match. Prefer it to the HTTP ETag header, which intermediaries may transform. */
+  etag?: string | undefined;
+  file: AgentFile;
+  /** Absent while the agent's file has errors. Legacy model family (and CLI for self-hosted agents). Returned for existing clients; omit on hosted writes that select a model by id. */
+  harness?: string | undefined;
   /** Agent id (ULID); stable across versions, a customization and a restore. Runs, a Change's agents and review comments name the agent by it. */
   id: string;
-  /** Review focus, rendered after the review contract's guidance; for a write agent, what it is told before each run's objective. */
-  instructions: string;
+  /** Absent while the agent's file has errors. Review focus, rendered after the review contract's guidance; for a write agent, what it is told before each run's objective. */
+  instructions?: string | undefined;
   /** Whether its trigger runs it; false while paused. Pause and resume change it. Manual runs ignore it. */
   is_enabled: boolean;
-  /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
-  mode: AgentMode;
-  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
-  model: string | null;
-  /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
+  /** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
+  mode?: AgentMode | undefined;
+  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  model?: string | null | undefined;
+  /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's; an agent defined in a repository is named by its file, else by the file's name. */
   name: string;
   /** When the agent was paused; null while is_enabled is true. Kept through archive and restore. */
   paused_at: string | null;
   paused_by?: AgentArchivedBy | undefined;
-  preset: AgentPreset2;
+  /** What the agent's hosted runs may do in the repositories it selects, in the plugin permission vocabulary: trails:create lets a run create a Trail in its own repository. Checked when the run acts, so a revocation takes effect at once. Absent on an agent defined in a repository, which holds none. */
+  permissions?: AgentPermissionsList | null | undefined;
+  preset?: AgentPreset2 | undefined;
   /** Owning project id (ULID). */
   project_id: string;
-  /** Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
-  provider: string | null;
-  /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
-  reasoning_effort: string | null;
-  /** How many repositories it selects, departed ones included. Read the agent for their ids. */
-  repository_count: number;
-  /** The repositories it reviews (ULIDs), in the order added; [] means it never runs. */
-  repository_ids: AgentRepositoryIdsList | null;
+  /** Absent while the agent's file has errors. Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
+  provider?: string | null | undefined;
+  /** Absent while the agent's file has errors. Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
+  reasoning_effort?: string | null | undefined;
+  /** Deprecated: absent on an agent defined in a repository, which runs in that repository (file.repository_id). How many repositories it selects, departed ones included. Read the agent for their ids. */
+  repository_count?: number | null | undefined;
+  /** Deprecated: absent on an agent defined in a repository, which runs in file.repository_id. The repositories it reviews (ULIDs), in the order added; [] means it never runs. */
+  repository_ids?: AgentRepositoryIdsList | null | undefined;
   /** Whose machines run the agent: its environment's runs_on at the environment's current version. self_hosted: a runner the project operates claims each run. */
-  runs_on: AgentRunsOn;
-  signal: AgentSignal;
-  /** The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
-  stale_repository_ids: AgentStaleRepositoryIdsList | null;
-  /** Agent process time limit, in milliseconds. */
-  timeout_ms: number;
-  /** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
-  triggers: AgentTriggersList | null;
+  runs_on?: AgentRunsOn | undefined;
+  signal?: AgentSignal | undefined;
+  /** Deprecated: absent on an agent defined in a repository. The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
+  stale_repository_ids?: AgentStaleRepositoryIdsList | null | undefined;
+  /** Absent while the agent's file has errors. Agent process time limit as a duration, in the largest unit that holds it whole (90s, 10m, 1h). */
+  timeout?: string | undefined;
+  /** Deprecated: use timeout. Absent while the agent's file has errors. Agent process time limit, in milliseconds. */
+  timeout_ms?: number | undefined;
+  /** Absent while the agent's file has errors. Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
+  triggers?: AgentTriggersList | null | undefined;
   /** When the agent was last written. */
   updated_at: string;
-  /** Current version. */
-  version: number;
+  /** Deprecated: an agent defined in a repository has no version and omits it. Current version. */
+  version?: number | undefined;
 }
 export interface ClaimSelfHostedRunnerRequest {
   /** The run to claim (ULID). */
@@ -210,6 +254,8 @@ export interface SelfHostedRunCompleted {
   /** The run's final status. */
   status: SelfHostedRunCompletedStatus;
 }
+/** The whole read-only dependency selection: distinct repository ULIDs placed in this cell, including other projects. Omit or send [] for none. Needs pull on additions and on kept dependencies when saving a new version; removal needs only agent management. Saving grants no runtime access. */
+export type CreateProjectAgentRequestDependencyRepositoryIdsList = Array<string>;
 /** Whose machines run the environment's agents: entire (default). Fixed at creation: a replace that changes it returns 422 environment_runs_on_fixed. self_hosted is Entire's to manage: an environment create or a replace to it returns 422 environment_runs_on_managed; create an agent with runs_on self_hosted instead. More values will be added; any other value returns 422. */
 export type CreateProjectAgentRequestEnvironmentRunsOn = "entire" | "self_hosted";
 export interface CreateProjectAgentRequestEnvironment {
@@ -228,6 +274,11 @@ export interface CreateProjectAgentRequestEnvironment {
 export type CreateProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type CreateProjectAgentRequestMode = "review" | "write";
+export type CreateProjectAgentRequestPermissionsItem = "trails:create";
+/** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+export type CreateProjectAgentRequestPermissionsList = Array<
+  CreateProjectAgentRequestPermissionsItem | (string & {})
+>;
 /** Reasoning effort: one of the reasoning_efforts GET /agents/models lists for the model the agent runs (the harness default model when model is null). Any other value returns 422. Omit or send null to use the family's default_reasoning_effort (or none if the model takes none). A hosted model-only replace keeping the current model selection also keeps its explicit saved effort when effort is omitted or null. */
 export type CreateProjectAgentRequestReasoningEffort =
   | "low"
@@ -236,7 +287,7 @@ export type CreateProjectAgentRequestReasoningEffort =
   | "xhigh"
   | "max"
   | "ultra";
-/** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version. */
+/** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
 export type CreateProjectAgentRequestRepositoryIdsList = Array<string>;
 /** What an agent read reports, accepted back. Alone, only self_hosted: the shorthand for the project's managed self-hosted environment, created on first use (its id is then the agent's environment_id); a caller needs push on every selected repository and a preset agent cannot use it. entire alone is 422: send environment_id. Beside environment_id or environment it must equal that environment's runs_on (422 otherwise). */
 export type CreateProjectAgentRequestRunsOn = "entire" | "self_hosted";
@@ -259,6 +310,8 @@ export type AgentTriggerInputBranchesList = Array<string>;
 export type AgentTriggerInputKind = "push";
 /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. The limits of branches apply. Omit or send [] for every Change. Manual runs ignore both filters. */
 export type AgentTriggerInputPathsList = Array<string>;
+/** Which Changes the push trigger runs on, by readiness for review, as an agent read returns it: ready, not_ready, or any (when's always). With when, both must say the same. */
+export type AgentTriggerInputReadiness = "ready" | "not_ready" | "any";
 /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. Defaults to ready; push triggers only. */
 export type AgentTriggerInputWhen = "ready" | "always" | "not_ready";
 export interface AgentTriggerInput {
@@ -270,6 +323,8 @@ export interface AgentTriggerInput {
   kind: AgentTriggerInputKind | (string & {});
   /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. The limits of branches apply. Omit or send [] for every Change. Manual runs ignore both filters. */
   paths?: AgentTriggerInputPathsList | null | undefined;
+  /** Which Changes the push trigger runs on, by readiness for review, as an agent read returns it: ready, not_ready, or any (when's always). With when, both must say the same. */
+  readiness?: AgentTriggerInputReadiness | (string & {}) | undefined;
   /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. Defaults to ready; push triggers only. */
   when?: AgentTriggerInputWhen | (string & {}) | undefined;
 }
@@ -282,6 +337,11 @@ export interface CreateProjectAgentRequest {
   project: string;
   /** Required. Reuse it, with the same body, to retry this create: the retry returns the configuration the first attempt saved instead of saving another. The same key with a different body returns 409. Scoped to the caller, project and resource; it does not expire. */
   idempotencyKey?: string | undefined;
+  /** The whole read-only dependency selection: distinct repository ULIDs placed in this cell, including other projects. Omit or send [] for none. Needs pull on additions and on kept dependencies when saving a new version; removal needs only agent management. Saving grants no runtime access. */
+  dependency_repository_ids?:
+    | CreateProjectAgentRequestDependencyRepositoryIdsList
+    | null
+    | undefined;
   /** Free-form description. */
   description?: string | undefined;
   environment?: CreateProjectAgentRequestEnvironment | undefined;
@@ -299,13 +359,15 @@ export interface CreateProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
+  /** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+  permissions?: CreateProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
   preset?: string | null | undefined;
   /** Provider for the model, from the row GET /agents/models lists it on. Omit or send null for the cell's routing. Pi only. A hosted model-only replace that keeps the current model selection also keeps its saved provider when provider is omitted or null. */
   provider?: string | null | undefined;
   /** Reasoning effort: one of the reasoning_efforts GET /agents/models lists for the model the agent runs (the harness default model when model is null). Any other value returns 422. Omit or send null to use the family's default_reasoning_effort (or none if the model takes none). A hosted model-only replace keeping the current model selection also keeps its explicit saved effort when effort is omitted or null. */
   reasoning_effort?: CreateProjectAgentRequestReasoningEffort | (string & {}) | null | undefined;
-  /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version. */
+  /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
   repository_ids: CreateProjectAgentRequestRepositoryIdsList | null;
   /** What an agent read reports, accepted back. Alone, only self_hosted: the shorthand for the project's managed self-hosted environment, created on first use (its id is then the agent's environment_id); a caller needs push on every selected repository and a preset agent cannot use it. entire alone is 422: send environment_id. Beside environment_id or environment it must equal that environment's runs_on (422 otherwise). */
   runs_on?: CreateProjectAgentRequestRunsOn | (string & {}) | undefined;
@@ -365,6 +427,8 @@ export interface AgentPresetAgent {
   /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
   reasoning_effort: string | null;
   signal: AgentPresetAgentSignal;
+  /** Agent process time limit as a duration, in the largest unit that holds it whole (90s, 10m, 1h). */
+  timeout: string;
   /** Agent process time limit, in milliseconds. */
   timeout_ms: number;
 }
@@ -415,6 +479,30 @@ export interface AgentVersionSignal {
   /** boolean (true/false), percent (0-100) or size (small, medium, large). */
   value_type: AgentVersionSignalValueType;
 }
+/** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
+export type AgentTriggerBranchesList = Array<string>;
+/** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
+export type AgentTriggerKind = "push";
+/** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
+export type AgentTriggerPathsList = Array<string>;
+/** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+export type AgentTriggerReadiness = "ready" | "not_ready" | "any";
+/** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+export type AgentTriggerWhen = "ready" | "always" | "not_ready";
+export interface AgentTrigger {
+  /** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
+  branches: AgentTriggerBranchesList | null;
+  /** Stable trigger id, unique in the agent. Push runs are deduplicated per trigger id. */
+  id: string;
+  /** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
+  kind: AgentTriggerKind;
+  /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
+  paths: AgentTriggerPathsList | null;
+  /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+  readiness: AgentTriggerReadiness;
+  /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+  when: AgentTriggerWhen;
+}
 /** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
 export type AgentVersionTriggersList = Array<AgentTrigger>;
 export interface AgentVersion {
@@ -445,6 +533,8 @@ export interface AgentVersion {
   /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
   reasoning_effort: string | null;
   signal: AgentVersionSignal;
+  /** Agent process time limit as a duration, in the largest unit that holds it whole (90s, 10m, 1h). */
+  timeout: string;
   /** Agent process time limit, in milliseconds. */
   timeout_ms: number;
   /** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
@@ -599,10 +689,14 @@ export type AgentEventKind =
   | "edited"
   | "repository_added"
   | "repository_removed"
+  | "dependency_added"
+  | "dependency_removed"
   | "paused"
   | "resumed"
   | "archived"
-  | "restored";
+  | "restored"
+  | "permission_granted"
+  | "permission_revoked";
 export interface AgentEvent {
   actor: AgentArchivedBy;
   /** For edited: the spec fields this version changed from the one before, sorted, by their field name (model, instructions, triggers, ...). A pause or selection saved only in the versions, before events recorded them, reads as paused, resumed or repositories. Empty when there is nothing to report; null for other kinds. */
@@ -613,7 +707,9 @@ export interface AgentEvent {
   id: string;
   /** What changed. */
   kind: AgentEventKind;
-  /** The repository added or removed; null for other kinds. */
+  /** The permission granted or revoked (trails:create); present only for those kinds. */
+  permission?: string | undefined;
+  /** The run or dependency repository added or removed; null for other kinds. */
   repository_id: string | null;
   /** The version created or edited saved; read it at GET .../versions/{version}. Null for other kinds. */
   version: number | null;
@@ -633,16 +729,21 @@ export interface ListProjectAgentsRequest {
   project: string;
   /** Items per page (default 50, maximum 100). */
   per_page?: number | undefined;
-  /** Opaque continuation cursor from next_cursor. Restores include_archived and repository_id; repeating either with another value is refused. */
+  /** Opaque continuation cursor from next_cursor. Restores include_archived, repository_id and path; repeating any with another value is refused. */
   cursor?: string | undefined;
   /** Also return archived agents. Off by default: the default list answers what can be selected for new use. */
   include_archived?: boolean | undefined;
-  /** Only agents whose current selection includes this repository (ULID), including a selected repository the project no longer owns. */
+  /** Only agents whose current selection includes this repository (ULID), including a selected repository the project no longer owns; for an agent defined in a repository, that repository. */
   repository_id?: string | undefined;
+  /** Only the agent defined by the file at this path, such as .entire/agents/auth-review.md: file.path matched exactly. Agents made in the dashboard never match. With repository_id, that repository's; without, the agent at that path in every repository you can read. */
+  path?: string | undefined;
 }
 export type AgentListItemArchivedBy = AgentArchivedBy;
 export type AgentListItemCreatedBy = AgentArchivedBy;
-/** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
+/** Why the agent's file is not a valid agent, empty when it is. While it has any, the fields describing what it runs are absent and it never runs. */
+export type AgentListItemErrorsList = Array<AgentError>;
+export type AgentListItemFile = AgentFile;
+/** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentListItemMode = "review" | "write";
 export type AgentListItemPausedBy = AgentArchivedBy;
 export type AgentListItemPreset = AgentPreset2;
@@ -658,62 +759,91 @@ export interface AgentListItemSignal {
   /** boolean (true/false), percent (0-100) or size (small, medium, large). */
   value_type: AgentListItemSignalValueType;
 }
-/** The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
+/** Deprecated: absent on an agent defined in a repository. The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
 export type AgentListItemStaleRepositoryIdsList = Array<string>;
-/** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
-export type AgentListItemTriggersList = Array<AgentTrigger>;
+/** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
+export type AgentListItemTriggersItemBranchesList = Array<string>;
+/** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
+export type AgentListItemTriggersItemKind = "push";
+/** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
+export type AgentListItemTriggersItemPathsList = Array<string>;
+/** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+export type AgentListItemTriggersItemReadiness = "ready" | "not_ready" | "any";
+/** Deprecated: use readiness, where always is any. Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+export type AgentListItemTriggersItemWhen = "ready" | "always" | "not_ready";
+export interface AgentListItemTriggersItem {
+  /** Branch name globs (main, release/*, feature/**): the trigger runs only on a Change whose branch one matches; empty, every branch. * matches within one segment of a slash-separated name, ? one character in one, ** as a whole segment any number of segments; anything else is literal and case-sensitive. */
+  branches: AgentListItemTriggersItemBranchesList | null;
+  /** Stable trigger id, unique in the agent. Push runs are deduplicated per trigger id. */
+  id: string;
+  /** push: run on a push to a branch with an open Change in a selected repository, as when admits it. */
+  kind: AgentListItemTriggersItemKind;
+  /** Repository path globs (frontend/**, **\/*.go), in the syntax of branches: the trigger runs only on a Change that changes a path one matches, over the whole Change from its merge base with its base branch to its head (a renamed file under both names); empty, every Change. A Change too large for the host to list in full runs unless the part listed already matches. Manual runs ignore both filters. */
+  paths: AgentListItemTriggersItemPathsList | null;
+  /** Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. not_ready: only a Change not yet ready for review. any: every push, ready or not. */
+  readiness: AgentListItemTriggersItemReadiness;
+  /** Deprecated: use readiness, where always is any. Which Changes the push trigger runs on, by readiness for review. ready: only a Change ready for review, including when one becomes ready. always: every push, ready or not. not_ready: only a Change not yet ready for review. A Change is ready once marked ready for review, which a GitHub pull request is not while it is a draft. In a repository without an approvals gate, which keeps no readiness, every open Change is ready, so not_ready never runs there. */
+  when: AgentListItemTriggersItemWhen;
+}
+/** Absent while the agent's file has errors. Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
+export type AgentListItemTriggersList = Array<AgentListItemTriggersItem>;
 export interface AgentListItem {
-  /** When the agent was archived; null while active. */
+  /** When the agent was archived, or its file removed from the default branch; null while active. A removed file that returns revives the same agent. */
   archived_at: string | null;
   archived_by?: AgentArchivedBy | undefined;
-  /** When version 1 was saved. */
+  /** When version 1 was saved, or when the agent's file was first seen on the default branch. */
   created_at: string;
-  created_by: AgentArchivedBy;
+  created_by?: AgentArchivedBy | undefined;
   /** Free-form description; empty when unset. */
   description: string;
-  /** The project environment (ULID) the agent runs in. */
-  environment_id: string;
-  /** Opaque write token; it changes on every write. Send it as If-Match. Prefer it to the HTTP ETag header, which intermediaries may transform. */
-  etag: string;
-  /** Legacy model family (and CLI for self-hosted agents). Returned for existing clients; omit on hosted writes that select a model by id. */
-  harness: string;
+  /** Deprecated: use runs_on; absent on an agent defined in a repository. Absent while the agent's file has errors. The project environment (ULID) the agent runs in. */
+  environment_id?: string | undefined;
+  /** Why the agent's file is not a valid agent, empty when it is. While it has any, the fields describing what it runs are absent and it never runs. */
+  errors: AgentListItemErrorsList | null;
+  /** Deprecated: absent on an agent defined in a repository, whose writes need none. Opaque write token; it changes on every write. Send it as If-Match. Prefer it to the HTTP ETag header, which intermediaries may transform. */
+  etag?: string | undefined;
+  file: AgentFile;
+  /** Absent while the agent's file has errors. Legacy model family (and CLI for self-hosted agents). Returned for existing clients; omit on hosted writes that select a model by id. */
+  harness?: string | undefined;
   /** Agent id (ULID); stable across versions, a customization and a restore. Runs, a Change's agents and review comments name the agent by it. */
   id: string;
-  /** Review focus, rendered after the review contract's guidance; for a write agent, what it is told before each run's objective. */
-  instructions: string;
+  /** Absent while the agent's file has errors. Review focus, rendered after the review contract's guidance; for a write agent, what it is told before each run's objective. */
+  instructions?: string | undefined;
   /** Whether its trigger runs it; false while paused. Pause and resume change it. Manual runs ignore it. */
   is_enabled: boolean;
-  /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
-  mode: AgentListItemMode;
-  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
-  model: string | null;
-  /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
+  /** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
+  mode?: AgentListItemMode | undefined;
+  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  model?: string | null | undefined;
+  /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's; an agent defined in a repository is named by its file, else by the file's name. */
   name: string;
   /** When the agent was paused; null while is_enabled is true. Kept through archive and restore. */
   paused_at: string | null;
   paused_by?: AgentArchivedBy | undefined;
-  preset: AgentPreset2;
+  preset?: AgentPreset2 | undefined;
   /** Owning project id (ULID). */
   project_id: string;
-  /** Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
-  provider: string | null;
-  /** Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
-  reasoning_effort: string | null;
-  /** How many repositories it selects, departed ones included. Read the agent for their ids. */
-  repository_count: number;
+  /** Absent while the agent's file has errors. Provider the agent's model runs on, saved when picked on purpose, such as sarvam. Null follows the cell's routing. */
+  provider?: string | null | undefined;
+  /** Absent while the agent's file has errors. Reasoning effort the agent runs at. Null when its model takes none, or for a version saved before efforts were stored, which runs at the harness default. */
+  reasoning_effort?: string | null | undefined;
+  /** Deprecated: absent on an agent defined in a repository, which runs in that repository (file.repository_id). How many repositories it selects, departed ones included. Read the agent for their ids. */
+  repository_count?: number | null | undefined;
   /** Whose machines run the agent: its environment's runs_on at the environment's current version. self_hosted: a runner the project operates claims each run. */
-  runs_on: AgentListItemRunsOn;
-  signal: AgentListItemSignal;
-  /** The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
-  stale_repository_ids: AgentListItemStaleRepositoryIdsList | null;
-  /** Agent process time limit, in milliseconds. */
-  timeout_ms: number;
-  /** Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
-  triggers: AgentListItemTriggersList | null;
+  runs_on?: AgentListItemRunsOn | undefined;
+  signal?: AgentListItemSignal | undefined;
+  /** Deprecated: absent on an agent defined in a repository. The selected repositories this cell no longer records as the project's (moved, deleted or unknown). They grant nothing; a replace can drop them. */
+  stale_repository_ids?: AgentListItemStaleRepositoryIdsList | null | undefined;
+  /** Absent while the agent's file has errors. Agent process time limit as a duration, in the largest unit that holds it whole (90s, 10m, 1h). */
+  timeout?: string | undefined;
+  /** Deprecated: use timeout. Absent while the agent's file has errors. Agent process time limit, in milliseconds. */
+  timeout_ms?: number | undefined;
+  /** Absent while the agent's file has errors. Zero or one trigger; empty means the agent only runs when asked to. Push triggers run when the push listener is enabled. */
+  triggers?: AgentListItemTriggersList | null | undefined;
   /** When the agent was last written. */
   updated_at: string;
-  /** Current version. */
-  version: number;
+  /** Deprecated: an agent defined in a repository has no version and omits it. Current version. */
+  version?: number | undefined;
 }
 export type ConfigPageAgentListItemItemsList = Array<AgentListItem>;
 export interface ConfigPageAgentListItem {
@@ -896,10 +1026,17 @@ export interface PauseProjectAgentRequest {
   /** Required: copy the JSON etag write token from the last read or write of this configuration. Missing returns 428; stale returns 412. */
   ifMatch?: string | undefined;
 }
+/** The whole read-only dependency selection: distinct repository ULIDs placed in this cell, including other projects. Omit or send [] for none. Needs pull on additions and on kept dependencies when saving a new version; removal needs only agent management. Saving grants no runtime access. */
+export type ReplaceProjectAgentRequestDependencyRepositoryIdsList = Array<string>;
 /** Legacy model family. Omit for hosted model-only authoring. Still accepted with its original model/default semantics and required for custom self-hosted agents. */
 export type ReplaceProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type ReplaceProjectAgentRequestMode = "review" | "write";
+export type ReplaceProjectAgentRequestPermissionsItem = "trails:create";
+/** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+export type ReplaceProjectAgentRequestPermissionsList = Array<
+  ReplaceProjectAgentRequestPermissionsItem | (string & {})
+>;
 /** Reasoning effort: one of the reasoning_efforts GET /agents/models lists for the model the agent runs (the harness default model when model is null). Any other value returns 422. Omit or send null to use the family's default_reasoning_effort (or none if the model takes none). A hosted model-only replace keeping the current model selection also keeps its explicit saved effort when effort is omitted or null. */
 export type ReplaceProjectAgentRequestReasoningEffort =
   | "low"
@@ -908,7 +1045,7 @@ export type ReplaceProjectAgentRequestReasoningEffort =
   | "xhigh"
   | "max"
   | "ultra";
-/** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version. */
+/** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
 export type ReplaceProjectAgentRequestRepositoryIdsList = Array<string>;
 /** As on a create: self_hosted alone is the managed-environment shorthand; entire alone is 422; beside environment_id it must equal that environment's runs_on (422 otherwise). */
 export type ReplaceProjectAgentRequestRunsOn = "entire" | "self_hosted";
@@ -936,6 +1073,11 @@ export interface ReplaceProjectAgentRequest {
   id: string;
   /** Required: copy the JSON etag write token from the last read or write of this configuration. Missing returns 428; stale returns 412. */
   ifMatch?: string | undefined;
+  /** The whole read-only dependency selection: distinct repository ULIDs placed in this cell, including other projects. Omit or send [] for none. Needs pull on additions and on kept dependencies when saving a new version; removal needs only agent management. Saving grants no runtime access. */
+  dependency_repository_ids?:
+    | ReplaceProjectAgentRequestDependencyRepositoryIdsList
+    | null
+    | undefined;
   /** Free-form description. */
   description?: string | undefined;
   /** An active environment of the project (ULID). Inline environments are create-only. Send environment_id, runs_on self_hosted, or both when it equals the environment's runs_on. */
@@ -952,13 +1094,15 @@ export interface ReplaceProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
+  /** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+  permissions?: ReplaceProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
   preset?: string | null | undefined;
   /** Provider for the model, from the row GET /agents/models lists it on. Omit or send null for the cell's routing. Pi only. A hosted model-only replace that keeps the current model selection also keeps its saved provider when provider is omitted or null. */
   provider?: string | null | undefined;
   /** Reasoning effort: one of the reasoning_efforts GET /agents/models lists for the model the agent runs (the harness default model when model is null). Any other value returns 422. Omit or send null to use the family's default_reasoning_effort (or none if the model takes none). A hosted model-only replace keeping the current model selection also keeps its explicit saved effort when effort is omitted or null. */
   reasoning_effort?: ReplaceProjectAgentRequestReasoningEffort | (string & {}) | null | undefined;
-  /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version. */
+  /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
   repository_ids: ReplaceProjectAgentRequestRepositoryIdsList | null;
   /** As on a create: self_hosted alone is the managed-environment shorthand; entire alone is 422; beside environment_id it must equal that environment's runs_on (422 otherwise). */
   runs_on?: ReplaceProjectAgentRequestRunsOn | (string & {}) | undefined;
@@ -997,7 +1141,7 @@ export const archiveProjectAgent: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1014,8 +1158,8 @@ export const claimSelfHostedRunner: API.OperationMethod<
   ClaimSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ClaimSelfHostedRunnerRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<SelfHostedRunClaim>,
+  input: __S(112, __c7, 0) as any as S.Schema<ClaimSelfHostedRunnerRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<SelfHostedRunClaim>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1032,8 +1176,8 @@ export const completeSelfHostedRunner: API.OperationMethod<
   CompleteSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CompleteSelfHostedRunnerRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<SelfHostedRunCompleted>,
+  input: __S(288, __c18, 0) as any as S.Schema<CompleteSelfHostedRunnerRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<SelfHostedRunCompleted>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1050,8 +1194,8 @@ export const createProjectAgent: API.OperationMethod<
   CreateProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c18, 1) as any as S.Schema<CreateProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(305, __c19, 1) as any as S.Schema<CreateProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1068,8 +1212,8 @@ export const failSelfHostedRunner: API.OperationMethod<
   FailSelfHostedRunnerError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<FailSelfHostedRunnerRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SelfHostedRunFailed>,
+  input: __S(336, __c21, 0) as any as S.Schema<FailSelfHostedRunnerRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<SelfHostedRunFailed>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1086,8 +1230,8 @@ export const getAgentPreset: API.OperationMethod<
   GetAgentPresetError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetAgentPresetRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<AgentPreset>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetAgentPresetRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<AgentPreset>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1104,8 +1248,8 @@ export const getProjectAgent: API.OperationMethod<
   GetProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1122,8 +1266,8 @@ export const getProjectAgentVersion: API.OperationMethod<
   GetProjectAgentVersionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetProjectAgentVersionRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AgentVersion>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetProjectAgentVersionRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<AgentVersion>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1140,8 +1284,8 @@ export const listAgentModelPrices: API.OperationMethod<
   ListAgentModelPricesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ListAgentModelPricesRequest>,
-  output: __S(425, __c26, 9) as any as S.Schema<AgentModelPrices>,
+  input: __S(432, __c27, 0) as any as S.Schema<ListAgentModelPricesRequest>,
+  output: __S(441, __c27, 9) as any as S.Schema<AgentModelPrices>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1158,8 +1302,8 @@ export const listAgentModels: API.OperationMethod<
   ListAgentModelsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListAgentModelsRequest>,
-  output: __S(438, __c27, 6) as any as S.Schema<AgentModels>,
+  input: __S(448, __c28, 0) as any as S.Schema<ListAgentModelsRequest>,
+  output: __S(454, __c28, 6) as any as S.Schema<AgentModels>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1176,8 +1320,8 @@ export const listAgentPresets: API.OperationMethod<
   ListAgentPresetsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListAgentPresetsRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ConfigPageAgentPreset>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListAgentPresetsRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<ConfigPageAgentPreset>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1187,7 +1331,7 @@ export const listAgentPresets: API.OperationMethod<
 }));
 
 export type ListProjectAgentEventsError = EntireOpError;
-/** List an agent's events Pages the agent's history, newest first, with who and when: each saved version (created, edited), selection change and lifecycle change. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** List an agent's events Pages the agent's history, newest first, with who and when: each saved version (created, edited), selection change, permission change and lifecycle change. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const listProjectAgentEvents: API.PaginatedOperationMethod<
   ListProjectAgentEventsRequest,
   ConfigPageAgentEvent,
@@ -1196,8 +1340,8 @@ export const listProjectAgentEvents: API.PaginatedOperationMethod<
   AgentEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListProjectAgentEventsRequest>,
-    output: __S(131, __c8, 3) as any as S.Schema<ConfigPageAgentEvent>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListProjectAgentEventsRequest>,
+    output: __S(147, __c9, 3) as any as S.Schema<ConfigPageAgentEvent>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1224,8 +1368,8 @@ export const listProjectAgents: API.PaginatedOperationMethod<
   AgentListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListProjectAgentsRequest>,
-    output: __S(147, __c9, 3) as any as S.Schema<ConfigPageAgentListItem>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListProjectAgentsRequest>,
+    output: __S(163, __c10, 3) as any as S.Schema<ConfigPageAgentListItem>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1252,8 +1396,8 @@ export const listProjectAgentVersions: API.PaginatedOperationMethod<
   AgentVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListProjectAgentVersionsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ConfigPageAgentVersion>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListProjectAgentVersionsRequest>,
+    output: __S(178, __c11, 2) as any as S.Schema<ConfigPageAgentVersion>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1271,15 +1415,15 @@ export const listProjectAgentVersions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListRepoAgentsError = EntireOpError;
-/** List a repository's agents Summarizes every active agent of the repository's project that selects it, by name: what it is called and runs, whether and how it is triggered, and its latest run and reading in this repository. It holds nothing of an agent's configuration beyond that -- not the other repositories it selects, nor its environment or instructions: GET /{host}/{project}/agents/{id} returns them to agent managers. Requires pull on the repository. */
+/** List a repository's agents Summarizes every active agent of the repository's project that selects it -- or, in a repository whose agents are defined in its files, each of those that can run -- by name: what it is called and runs, whether and how it is triggered, and its latest run and reading in this repository. It holds nothing of an agent's configuration beyond that -- not the other repositories it selects, nor its environment or instructions: GET /{host}/{project}/agents/{id} returns them to agent managers. Requires pull on the repository. */
 export const listRepoAgents: API.OperationMethod<
   ListRepoAgentsRequest,
   RepositoryAgentsOutputBody,
   ListRepoAgentsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListRepoAgentsRequest>,
-  output: __S(184, __c11, 8) as any as S.Schema<RepositoryAgentsOutputBody>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListRepoAgentsRequest>,
+  output: __S(200, __c12, 8) as any as S.Schema<RepositoryAgentsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1298,8 +1442,8 @@ export const listSelfHostedRunnerJobs: API.PaginatedOperationMethod<
   SelfHostedJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListSelfHostedRunnerJobsRequest>,
-    output: __S(195, __c12, 3) as any as S.Schema<ConfigPageSelfHostedJob>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListSelfHostedRunnerJobsRequest>,
+    output: __S(211, __c13, 3) as any as S.Schema<ConfigPageSelfHostedJob>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1317,15 +1461,15 @@ export const listSelfHostedRunnerJobs: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseProjectAgentError = EntireOpError;
-/** Pause an agent Sets is_enabled, paused_at and paused_by. Stops its trigger and cancels its queued and running runs; manual runs still work. Needs no repository push: pausing only stops runs. Send If-Match (428 missing, 412 stale) and no body. Already in that state returns 200 and changes nothing. Stale repositories do not block it. An archived agent returns 409. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** Pause an agent Sets is_enabled, paused_at and paused_by. Stops its trigger and cancels its queued and running runs; manual runs still work. Needs no repository push: pausing only stops runs. Send If-Match (428 missing, 412 stale) and no body; an agent defined in a repository needs no If-Match, and its file is unchanged. Already in that state returns 200 and changes nothing. Stale repositories do not block it. An archived agent returns 409. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const pauseProjectAgent: API.OperationMethod<
   PauseProjectAgentRequest,
   Agent,
   PauseProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<PauseProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(224, __c14, 0) as any as S.Schema<PauseProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1335,15 +1479,15 @@ export const pauseProjectAgent: API.OperationMethod<
 }));
 
 export type ReplaceProjectAgentError = EntireOpError;
-/** Replace an agent Replaces every editable field as a new immutable version; omitted optional fields take their defaults. Send If-Match with the JSON etag value of the last read or write: missing returns 428 and stale returns 412. An archived agent returns 409. Send the definition as for a create, with environment_id or runs_on self_hosted alone. On a hosted model-only replace, omitting model or sending null retains the current selection. runs_on may accompany environment_id when it matches, so an agent read can be sent back. A preset agent's name, model, instructions and signal are the preset's: a replace that sends different ones is refused (422); send preset null with a custom definition to customize the agent under the same id. It saves a version only when what the agent runs changes; repository_ids is applied as adds and removes. is_enabled, if sent, must match the agent's state (422 agent_state_not_replaceable). Requires push on each repository it adds, and on each one it keeps when it saves a version, departed ones included. Removing a repository needs no push. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** Replace an agent Replaces every editable field as a new immutable version; omitted optional fields take their defaults. Send If-Match with the JSON etag value of the last read or write: missing returns 428 and stale returns 412. An archived agent returns 409. Send the definition as for a create, with environment_id or runs_on self_hosted alone. On a hosted model-only replace, omitting model or sending null retains the current selection. runs_on may accompany environment_id when it matches, so an agent read can be sent back. A preset agent's name, model, instructions and signal are the preset's: a replace that sends different ones is refused (422); send preset null with a custom definition to customize the agent under the same id. It saves a version only when what the agent runs changes; repository_ids is applied as adds and removes. is_enabled, if sent, must match the agent's state (422 agent_state_not_replaceable). Requires push on each repository it adds, and on each one it keeps when it saves a version or changes permissions, departed ones included. Removing a repository needs no push. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const replaceProjectAgent: API.OperationMethod<
   ReplaceProjectAgentRequest,
   Agent,
   ReplaceProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ReplaceProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(240, __c15, 0) as any as S.Schema<ReplaceProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1360,8 +1504,8 @@ export const restoreProjectAgent: API.OperationMethod<
   RestoreProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<RestoreProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(256, __c16, 0) as any as S.Schema<RestoreProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1371,15 +1515,15 @@ export const restoreProjectAgent: API.OperationMethod<
 }));
 
 export type ResumeProjectAgentError = EntireOpError;
-/** Resume an agent Sets is_enabled, paused_at and paused_by. Lets its trigger run it again; 422 when its saved version can no longer run. Needs no repository push: it runs again only as already approved. Send If-Match (428 missing, 412 stale) and no body. Already in that state returns 200 and changes nothing. Stale repositories do not block it. An archived agent returns 409. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** Resume an agent Sets is_enabled, paused_at and paused_by. Lets its trigger run it again; 422 when its saved version can no longer run. Needs no repository push: it runs again only as already approved. Send If-Match (428 missing, 412 stale) and no body; an agent defined in a repository needs no If-Match, and its file is unchanged. Already in that state returns 200 and changes nothing. Stale repositories do not block it. An archived agent returns 409. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const resumeProjectAgent: API.OperationMethod<
   ResumeProjectAgentRequest,
   Agent,
   ResumeProjectAgentError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<ResumeProjectAgentRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<Agent>,
+  input: __S(272, __c17, 0) as any as S.Schema<ResumeProjectAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1424,41 +1568,69 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.String,
+          field: S.optional(S.String),
+          line: S.optional(S.Number),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "AgentError" });
+    case 1:
+      return S.Array(__S(32, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          commit: S.String,
+          path: S.String,
+          repository_id: S.String,
+        }),
+      ).annotate({ identifier: "AgentFile" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           archived_at: S.NullOr(S.String),
-          archived_by: S.optional(__S(48, __c3, 0)),
+          archived_by: S.optional(__S(64, __c4, 0)),
           created_at: S.String,
-          created_by: __S(48, __c3, 0),
+          created_by: S.optional(__S(64, __c4, 0)),
+          dependency_repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
           description: S.String,
-          environment_id: S.String,
-          etag: S.String,
-          harness: S.String,
+          environment_id: S.optional(S.String),
+          errors: S.NullOr(__S(33, __c2, 1)),
+          etag: S.optional(S.String),
+          file: __S(34, __c2, 2),
+          harness: S.optional(S.String),
           id: S.String,
-          instructions: S.String,
+          instructions: S.optional(S.String),
           is_enabled: S.Boolean,
-          mode: S.String,
-          model: S.NullOr(S.String),
+          mode: S.optional(S.String),
+          model: S.optional(S.NullOr(S.String)),
           name: S.String,
           paused_at: S.NullOr(S.String),
-          paused_by: S.optional(__S(48, __c3, 0)),
-          preset: __S(64, __c4, 0),
+          paused_by: S.optional(__S(64, __c4, 0)),
+          permissions: S.optional(S.NullOr(__S(96, __c6, 0))),
+          preset: S.optional(__S(80, __c5, 0)),
           project_id: S.String,
-          provider: S.NullOr(S.String),
-          reasoning_effort: S.NullOr(S.String),
-          repository_count: S.Number,
-          repository_ids: S.NullOr(__S(80, __c5, 0)),
-          runs_on: S.String,
-          signal: __S(16, __c1, 0),
-          stale_repository_ids: S.NullOr(__S(80, __c5, 0)),
-          timeout_ms: S.Number,
-          triggers: S.NullOr(__S(66, __c4, 2)),
+          provider: S.optional(S.NullOr(S.String)),
+          reasoning_effort: S.optional(S.NullOr(S.String)),
+          repository_count: S.optional(S.NullOr(S.Number)),
+          repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
+          runs_on: S.optional(S.String),
+          signal: S.optional(__S(16, __c1, 0)),
+          stale_repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
+          timeout: S.optional(S.String),
+          timeout_ms: S.optional(S.Number),
+          triggers: S.optional(S.NullOr(__S(82, __c5, 2))),
           updated_at: S.String,
-          version: S.Number,
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Agent" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1469,7 +1641,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "AgentArchivedBy" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1481,24 +1653,25 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          branches: S.NullOr(__S(80, __c5, 0)),
+          branches: S.NullOr(__S(96, __c6, 0)),
           id: S.String,
           kind: S.String,
-          paths: S.NullOr(__S(80, __c5, 0)),
+          paths: S.NullOr(__S(96, __c6, 0)),
+          readiness: S.String,
           when: S.String,
         }),
-      ).annotate({ identifier: "AgentTrigger" });
+      ).annotate({ identifier: "AgentTriggersItem" });
     case 2:
-      return S.Array(__S(65, __c4, 1));
+      return S.Array(__S(81, __c5, 1));
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1537,25 +1710,25 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SelfHostedRunClaim" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/agents/presets", code: 200 })),
       ).annotate({ identifier: "ListAgentPresetsRequest" });
     case 1:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(369, __c23, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(113, __c7, 1)),
+          items: S.NullOr(__S(129, __c8, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentPreset" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1572,28 +1745,29 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actor: __S(48, __c3, 0),
-          changed: S.NullOr(__S(80, __c5, 0)),
+          actor: __S(64, __c4, 0),
+          changed: S.NullOr(__S(96, __c6, 0)),
           created_at: S.String,
           id: S.String,
           kind: S.String,
+          permission: S.optional(S.String),
           repository_id: S.NullOr(S.String),
           version: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "AgentEvent" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(130, __c8, 2)),
+          items: S.NullOr(__S(146, __c9, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentEvent" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1604,54 +1778,58 @@ function __c9(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           repository_id: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/{host}/{project}/agents", code: 200 })),
       ).annotate({ identifier: "ListProjectAgentsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           archived_at: S.NullOr(S.String),
-          archived_by: S.optional(__S(48, __c3, 0)),
+          archived_by: S.optional(__S(64, __c4, 0)),
           created_at: S.String,
-          created_by: __S(48, __c3, 0),
+          created_by: S.optional(__S(64, __c4, 0)),
           description: S.String,
-          environment_id: S.String,
-          etag: S.String,
-          harness: S.String,
+          environment_id: S.optional(S.String),
+          errors: S.NullOr(__S(33, __c2, 1)),
+          etag: S.optional(S.String),
+          file: __S(34, __c2, 2),
+          harness: S.optional(S.String),
           id: S.String,
-          instructions: S.String,
+          instructions: S.optional(S.String),
           is_enabled: S.Boolean,
-          mode: S.String,
-          model: S.NullOr(S.String),
+          mode: S.optional(S.String),
+          model: S.optional(S.NullOr(S.String)),
           name: S.String,
           paused_at: S.NullOr(S.String),
-          paused_by: S.optional(__S(48, __c3, 0)),
-          preset: __S(64, __c4, 0),
+          paused_by: S.optional(__S(64, __c4, 0)),
+          preset: S.optional(__S(80, __c5, 0)),
           project_id: S.String,
-          provider: S.NullOr(S.String),
-          reasoning_effort: S.NullOr(S.String),
-          repository_count: S.Number,
-          runs_on: S.String,
-          signal: __S(16, __c1, 0),
-          stale_repository_ids: S.NullOr(__S(80, __c5, 0)),
-          timeout_ms: S.Number,
-          triggers: S.NullOr(__S(66, __c4, 2)),
+          provider: S.optional(S.NullOr(S.String)),
+          reasoning_effort: S.optional(S.NullOr(S.String)),
+          repository_count: S.optional(S.NullOr(S.Number)),
+          runs_on: S.optional(S.String),
+          signal: S.optional(__S(16, __c1, 0)),
+          stale_repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
+          timeout: S.optional(S.String),
+          timeout_ms: S.optional(S.Number),
+          triggers: S.optional(S.NullOr(__S(82, __c5, 2))),
           updated_at: S.String,
-          version: S.Number,
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AgentListItem" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(146, __c9, 2)),
+          items: S.NullOr(__S(162, __c10, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentListItem" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1670,18 +1848,18 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectAgentVersionsRequest" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(161, __c10, 1)),
+          items: S.NullOr(__S(177, __c11, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageAgentVersion" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1709,7 +1887,7 @@ function __c11(j: number): any {
           size_value: S.NullOr(S.String),
           summary: S.NullOr(S.String),
           updated_at: S.String,
-          verdicts: __S(177, __c11, 1),
+          verdicts: __S(193, __c12, 1),
         }),
       ).annotate({ identifier: "RepositoryAgentLatestReading" });
     case 3:
@@ -1731,12 +1909,12 @@ function __c11(j: number): any {
         S.Struct({
           change_id: S.String,
           created_at: S.String,
-          error: __S(179, __c11, 3),
+          error: __S(195, __c12, 3),
           head_sha: S.NullOr(S.String),
           id: S.String,
           status: S.String,
           trail_id: S.String,
-          trigger: __S(180, __c11, 4),
+          trigger: __S(196, __c12, 4),
         }),
       ).annotate({ identifier: "RepositoryAgentLatestRun" });
     case 6:
@@ -1746,27 +1924,27 @@ function __c11(j: number): any {
           harness: S.String,
           id: S.String,
           is_enabled: S.Boolean,
-          latest_reading: __S(178, __c11, 2),
-          latest_run: __S(181, __c11, 5),
+          latest_reading: __S(194, __c12, 2),
+          latest_run: __S(197, __c12, 5),
           model: S.NullOr(S.String),
           name: S.String,
-          preset: __S(64, __c4, 0),
+          preset: __S(80, __c5, 0),
           signal: __S(16, __c1, 0),
-          triggers: S.NullOr(__S(66, __c4, 2)),
+          triggers: S.NullOr(__S(82, __c5, 2)),
         }),
       ).annotate({ identifier: "RepositoryAgent" });
     case 7:
-      return S.Array(__S(182, __c11, 6));
+      return S.Array(__S(198, __c12, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(183, __c11, 7)),
+          items: S.NullOr(__S(199, __c12, 7)),
         }),
       ).annotate({ identifier: "RepositoryAgentsOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1794,18 +1972,18 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "SelfHostedJob" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(194, __c12, 2)),
+          items: S.NullOr(__S(210, __c13, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageSelfHostedJob" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1820,7 +1998,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PauseProjectAgentRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1829,6 +2007,7 @@ function __c14(j: number): any {
           project: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+          dependency_repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
           description: S.optional(S.String),
           environment_id: S.optional(S.String),
           harness: S.optional(S.String),
@@ -1837,19 +2016,20 @@ function __c14(j: number): any {
           mode: S.optional(S.String),
           model: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
+          permissions: S.optional(__S(320, __c20, 0)),
           preset: S.optional(S.NullOr(S.String)),
           provider: S.optional(S.NullOr(S.String)),
           reasoning_effort: S.optional(S.NullOr(S.String)),
-          repository_ids: S.NullOr(__S(80, __c5, 0)),
+          repository_ids: S.NullOr(__S(96, __c6, 0)),
           runs_on: S.optional(S.String),
-          signal: S.optional(__S(304, __c19, 0)),
+          signal: S.optional(__S(321, __c20, 1)),
           timeout_ms: S.optional(S.Number),
-          triggers: S.optional(S.NullOr(__S(306, __c19, 2))),
+          triggers: S.optional(S.NullOr(__S(323, __c20, 3))),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/{host}/{project}/agents/{id}", code: 200 })),
       ).annotate({ identifier: "ReplaceProjectAgentRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1868,7 +2048,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RestoreProjectAgentRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1883,7 +2063,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ResumeProjectAgentRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1911,7 +2091,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SelfHostedRunCompleted" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1931,8 +2111,9 @@ function __c18(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
+          dependency_repository_ids: S.optional(S.NullOr(__S(96, __c6, 0))),
           description: S.optional(S.String),
-          environment: S.optional(__S(288, __c18, 0)),
+          environment: S.optional(__S(304, __c19, 0)),
           environment_id: S.optional(S.String),
           harness: S.optional(S.String),
           instructions: S.optional(S.String),
@@ -1940,42 +2121,46 @@ function __c18(j: number): any {
           mode: S.optional(S.String),
           model: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
+          permissions: S.optional(__S(320, __c20, 0)),
           preset: S.optional(S.NullOr(S.String)),
           provider: S.optional(S.NullOr(S.String)),
           reasoning_effort: S.optional(S.NullOr(S.String)),
-          repository_ids: S.NullOr(__S(80, __c5, 0)),
+          repository_ids: S.NullOr(__S(96, __c6, 0)),
           runs_on: S.optional(S.String),
-          signal: S.optional(__S(304, __c19, 0)),
+          signal: S.optional(__S(321, __c20, 1)),
           timeout_ms: S.optional(S.Number),
-          triggers: S.optional(S.NullOr(__S(306, __c19, 2))),
+          triggers: S.optional(S.NullOr(__S(323, __c20, 3))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/{host}/{project}/agents", code: 200 })),
       ).annotate({ identifier: "CreateProjectAgentRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           polarity: S.optional(S.NullOr(S.String)),
           value_type: S.String,
         }),
       ).annotate({ identifier: "CreateProjectAgentRequestSignal" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          branches: S.optional(S.NullOr(__S(80, __c5, 0))),
+          branches: S.optional(S.NullOr(__S(96, __c6, 0))),
           id: S.optional(S.String),
           kind: S.String,
-          paths: S.optional(S.NullOr(__S(80, __c5, 0))),
+          paths: S.optional(S.NullOr(__S(96, __c6, 0))),
+          readiness: S.optional(S.String),
           when: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentTriggerInput" });
-    case 2:
-      return S.Array(__S(305, __c19, 1));
+    case 3:
+      return S.Array(__S(322, __c20, 2));
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2000,7 +2185,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SelfHostedRunFailed" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2010,7 +2195,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetAgentPresetRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2024,6 +2209,7 @@ function __c22(j: number): any {
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           signal: __S(16, __c1, 0),
+          timeout: S.String,
           timeout_ms: S.Number,
         }),
       ).annotate({ identifier: "AgentPresetAgent" });
@@ -2031,7 +2217,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agent: __S(352, __c22, 0),
+          agent: __S(368, __c23, 0),
           description: S.String,
           id: S.String,
           name: S.String,
@@ -2041,7 +2227,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "AgentPreset" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2053,7 +2239,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectAgentRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2072,7 +2258,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetProjectAgentVersionRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2080,7 +2266,7 @@ function __c25(j: number): any {
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           agent_id: S.String,
           created_at: S.String,
-          created_by: __S(48, __c3, 0),
+          created_by: __S(64, __c4, 0),
           description: S.String,
           environment_id: S.String,
           harness: S.String,
@@ -2088,18 +2274,19 @@ function __c25(j: number): any {
           mode: S.String,
           model: S.NullOr(S.String),
           name: S.String,
-          preset: __S(64, __c4, 0),
+          preset: __S(80, __c5, 0),
           provider: S.NullOr(S.String),
           reasoning_effort: S.NullOr(S.String),
           signal: __S(16, __c1, 0),
+          timeout: S.String,
           timeout_ms: S.Number,
-          triggers: S.NullOr(__S(66, __c4, 2)),
+          triggers: S.NullOr(__S(82, __c5, 2)),
           version: S.Number,
         }),
       ).annotate({ identifier: "AgentVersion" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2121,31 +2308,31 @@ function __c26(j: number): any {
         S.Struct({
           end_utc: S.String,
           start_utc: S.String,
-          usd_per_million_tokens: __S(417, __c26, 1),
+          usd_per_million_tokens: __S(433, __c27, 1),
         }),
       ).annotate({ identifier: "AgentModelPricePeak" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          peak: __S(418, __c26, 2),
+          peak: __S(434, __c27, 2),
           provider: S.String,
           provider_id: S.NullOr(S.String),
-          usd_per_million_tokens: __S(417, __c26, 1),
+          usd_per_million_tokens: __S(433, __c27, 1),
         }),
       ).annotate({ identifier: "AgentModelPrice" });
     case 4:
-      return S.Array(__S(419, __c26, 3));
+      return S.Array(__S(435, __c27, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           harness: S.String,
-          models: S.NullOr(__S(420, __c26, 4)),
+          models: S.NullOr(__S(436, __c27, 4)),
           provider: S.String,
         }),
       ).annotate({ identifier: "AgentHarnessPrices" });
     case 6:
-      return S.Array(__S(421, __c26, 5));
+      return S.Array(__S(437, __c27, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2154,20 +2341,20 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AgentModelOtherRate" });
     case 8:
-      return S.Array(__S(423, __c26, 7));
+      return S.Array(__S(439, __c27, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: S.NullOr(__S(422, __c26, 6)),
+          agents: S.NullOr(__S(438, __c27, 6)),
           fetched_at: S.String,
-          other_rates: S.NullOr(__S(424, __c26, 8)),
+          other_rates: S.NullOr(__S(440, __c27, 8)),
           rate_card_updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AgentModelPrices" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2190,31 +2377,31 @@ function __c27(j: number): any {
           preview: S.Boolean,
           provider: S.NullOr(S.String),
           publisher: S.String,
-          reasoning_efforts: S.NullOr(__S(80, __c5, 0)),
-          region: __S(433, __c27, 1),
+          reasoning_efforts: S.NullOr(__S(96, __c6, 0)),
+          region: __S(449, __c28, 1),
           visibility: S.String,
         }),
       ).annotate({ identifier: "AgentModel" });
     case 3:
-      return S.Array(__S(434, __c27, 2));
+      return S.Array(__S(450, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           default_model: S.String,
           default_reasoning_effort: S.NullOr(S.String),
           harness: S.String,
-          models: S.NullOr(__S(435, __c27, 3)),
+          models: S.NullOr(__S(451, __c28, 3)),
           name: S.String,
-          reasoning_efforts: S.NullOr(__S(80, __c5, 0)),
+          reasoning_efforts: S.NullOr(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "AgentHarnessModels" });
     case 5:
-      return S.Array(__S(436, __c27, 4));
+      return S.Array(__S(452, __c28, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: S.NullOr(__S(437, __c27, 5)),
+          agents: S.NullOr(__S(453, __c28, 5)),
         }),
       ).annotate({ identifier: "AgentModels" });
   }

@@ -355,7 +355,9 @@ export interface ListAuthorsResponse {
 }
 export interface ListBranchesRequest {
   repoId: string;
+  /** Case-insensitive substring match on the branch name. A leading ^ or trailing $ anchors the match. Mutually exclusive with regex. */
   search?: string | undefined;
+  /** RE2 regular expression matched against the branch name. Mutually exclusive with search. */
   regex?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
@@ -365,10 +367,12 @@ export interface Ref {
   name: string;
   [key: string]: unknown;
 }
+/** Branch names without the refs/heads/ prefix, e.g. main. */
 export type ListBranchesResponseBranchesList = Array<Ref>;
 export interface ListBranchesResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** Branch names without the refs/heads/ prefix, e.g. main. */
   branches: ListBranchesResponseBranchesList | null;
   nextPageToken?: string | undefined;
   [key: string]: unknown;
@@ -489,16 +493,20 @@ export interface ListRefsResponse {
 }
 export interface ListTagsRequest {
   repoId: string;
+  /** Case-insensitive substring match on the tag name. A leading ^ or trailing $ anchors the match. Mutually exclusive with regex. */
   search?: string | undefined;
+  /** RE2 regular expression matched against the tag name. Mutually exclusive with search. */
   regex?: string | undefined;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
 }
+/** Tag names without the refs/tags/ prefix, e.g. v1.0.0. */
 export type ListTagsResponseTagsList = Array<Ref>;
 export interface ListTagsResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   nextPageToken?: string | undefined;
+  /** Tag names without the refs/tags/ prefix, e.g. v1.0.0. */
   tags: ListTagsResponseTagsList | null;
   [key: string]: unknown;
 }

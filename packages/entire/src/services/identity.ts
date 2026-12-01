@@ -136,11 +136,11 @@ export interface AccountProfile {
 }
 export interface GetDeletionPreviewRequest {}
 /** Blocker kind. Clients must tolerate kinds added later. */
-export type DeletionBlockerKind = "owned_org" | "owned_plugin";
+export type DeletionBlockerKind = "owned_org" | "owned_plugin" | "sso_managed";
 export interface DeletionBlocker {
   /** True when the account can self-serve delete this resource. An org qualifies when the account is its only member and it has no projects. A plugin qualifies when it is unlisted and not already being deleted. The UI should offer a delete action for the blocker's kind only when this is true. */
   deletable: boolean;
-  /** Resource ID: an org ULID, or plugin_ followed by a ULID. */
+  /** Resource ID: an org ULID, or plugin_ followed by a ULID. Empty for sso_managed. */
   id: string;
   /** Blocker kind. Clients must tolerate kinds added later. */
   kind: DeletionBlockerKind;
@@ -150,7 +150,7 @@ export interface DeletionBlocker {
   name: string;
   [key: string]: unknown;
 }
-/** Resources that must be resolved before deletion (owned orgs and plugins). */
+/** What must be resolved before deletion: solely owned orgs, owned plugins, or sso_managed. */
 export type GetDeletionPreviewOutputBodyBlockersList = Array<DeletionBlocker>;
 export interface DeletionRepo {
   /** Cluster slug the repo is placed on, if known. */
@@ -194,21 +194,21 @@ export interface DeletionMembership {
   orgId: string;
   [key: string]: unknown;
 }
-/** Org memberships that will be dropped (non-owned). */
+/** Org memberships that will be dropped: non-owned ones, and owned ones where another active owner remains. */
 export type WillUnlinkStructMembershipsList = Array<DeletionMembership>;
 export interface WillUnlinkStruct {
   /** Collaborator grants that will be unlinked. */
   grants: WillUnlinkStructGrantsList;
-  /** Org memberships that will be dropped (non-owned). */
+  /** Org memberships that will be dropped: non-owned ones, and owned ones where another active owner remains. */
   memberships: WillUnlinkStructMembershipsList;
   [key: string]: unknown;
 }
 export interface GetDeletionPreviewOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** True when Blockers is non-empty: DELETE /me will be refused with 409. */
+  /** True when Blockers is non-empty: DELETE /me will be refused, with 403 for an sso_managed blocker and 409 otherwise. */
   blocked: boolean;
-  /** Resources that must be resolved before deletion (owned orgs and plugins). */
+  /** What must be resolved before deletion: solely owned orgs, owned plugins, or sso_managed. */
   blockers: GetDeletionPreviewOutputBodyBlockersList;
   willDelete: WillDeleteStruct;
   willUnlink: WillUnlinkStruct;
@@ -246,6 +246,8 @@ export interface MeGlobal {
   handle?: string | undefined;
   handles: MeGlobalHandlesList;
   homeJurisdiction?: string | undefined;
+  /** True when the organization's identity provider manages the account: a WorkOS handle is its only handle. DELETE /me refuses such an account. */
+  sso_managed: boolean;
   /** The account's Entire username. Empty until claimed. */
   username?: string | undefined;
   [key: string]: unknown;
@@ -1458,6 +1460,7 @@ function __c20(j: number): any {
             handle: S.optional(S.String),
             handles: __S(324, __c20, 4),
             homeJurisdiction: S.optional(S.String),
+            sso_managed: S.Boolean,
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
