@@ -16471,6 +16471,11 @@ export interface CreatePageVideoReelsRequest {
   video_id?: string | undefined;
   video_state?: PagevideoReelsVideoStateEnumParam | (string & {}) | undefined;
 }
+export interface PageVideoReelsResult {
+  video_id?: string | undefined;
+  upload_url?: string | undefined;
+  success?: boolean | undefined;
+}
 export type CreatePageVideosRequestAdBreaksList = Array<unknown>;
 export type CreatePageVideosRequestBackdatedPostList = Array<unknown>;
 export type CreatePageVideosRequestCallToActionMap = { [key: string]: unknown | undefined };
@@ -57340,12 +57345,12 @@ export const createPageVideoCopyrights: API.OperationMethod<
 export type CreatePageVideoReelsError = MetaBusinessOpError;
 export const createPageVideoReels: API.OperationMethod<
   CreatePageVideoReelsRequest,
-  AdVideo,
+  PageVideoReelsResult,
   CreatePageVideoReelsError,
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28000, __c875, 0) as any as S.Schema<CreatePageVideoReelsRequest>,
-  output: __S(24487, __c765, 7) as any as S.Schema<AdVideo>,
+  output: __S(28001, __c875, 1) as any as S.Schema<PageVideoReelsResult>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -108841,6 +108846,14 @@ function __c875(j: number): any {
           video_state: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/{page_id}/video_reels", code: 200 })),
       ).annotate({ identifier: "CreatePageVideoReelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          video_id: S.optional(S.String),
+          upload_url: S.optional(S.String),
+          success: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PageVideoReelsResult" });
   }
 }
 function __c876(j: number): any {
