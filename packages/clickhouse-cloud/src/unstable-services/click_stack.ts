@@ -41,6 +41,120 @@ export class FeatureUnavailable
     [{ status: 403, message: { includes: "ClickStack has not been setup" } }],
   ) {}
 
+export interface ClickStackCreateAppRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** App name. Must not be blank or start or end with whitespace. */
+  name: string;
+  /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
+  isShared?: boolean | undefined;
+  /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
+  code: string;
+  /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
+  purpose?: string | undefined;
+}
+/** What users asked for in the app builder, oldest first. Empty for versions saved through this API. */
+export type ClickStackAppManifestRequestsList = Array<string>;
+export interface ClickStackAppManifestQuery {
+  /** The call's `title` option, when it is a string literal */
+  title?: string | undefined;
+  /** Line of the call in the code */
+  line?: number | undefined;
+  /** The SQL as written; `${...}` marks parts built at run time */
+  query: string;
+  /** Set when the SQL argument isn't a literal or a constant in the file, so `query` is only the expression's source text. Allowed values: true. */
+  unresolved?: boolean | undefined;
+  /** Id of the source it runs against, or `${expression}` when not a literal */
+  sourceId?: string | undefined;
+  /** Id of the connection it runs against, when not using a source */
+  connectionId?: string | undefined;
+}
+/** The queries the code runs */
+export type ClickStackAppManifestQueriesList = Array<ClickStackAppManifestQuery>;
+export interface ClickStackAppManifest {
+  /** Same as the app's `purpose` */
+  purpose: string;
+  /** What users asked for in the app builder, oldest first. Empty for versions saved through this API. */
+  requests: ClickStackAppManifestRequestsList;
+  /** The queries the code runs */
+  queries: ClickStackAppManifestQueriesList;
+  /** App runtime version the version was built for */
+  runtimeVersion: number;
+  /** When the version was built */
+  builtAt: string;
+}
+export interface ClickStackApp {
+  /** App ID */
+  id: string;
+  /** App name */
+  name: string;
+  /** Whether the whole team can see and edit the app */
+  isShared: boolean;
+  /** Id of the current version. Changes whenever code or purpose changes. */
+  versionId: string | null;
+  /** Creation timestamp */
+  createdAt: string;
+  /** Last update timestamp */
+  updatedAt: string;
+  /** The current version's TSX source. Null if the app has no version yet. */
+  code: string | null;
+  /** The current version's purpose. Null if the app has no version yet. */
+  purpose: string | null;
+  manifest: ClickStackAppManifest | null;
+  /** Whether the caller may change `isShared`: true only for the app's creator. An Update App that changes `isShared` when this is false is rejected with 403. */
+  canChangeIsShared: boolean;
+}
+export interface ClickStackDeleteAppRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** id parameter */
+  clickStackAppId: string;
+}
+export interface ClickStackDeleteAppResponse {
+  /** HTTP status code. */
+  status?: number | undefined;
+  /** Unique id assigned to every request. UUIDv4 */
+  requestId?: string | undefined;
+}
+export interface ClickStackGetAppRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** id parameter */
+  clickStackAppId: string;
+}
+export interface ClickStackListAppsRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** Maximum number of results to return. */
+  limit?: number | undefined;
+  /** Number of results to skip before returning. */
+  offset?: number | undefined;
+}
+export interface ClickStackAppListItem {
+  /** App ID */
+  id: string;
+  /** App name */
+  name: string;
+  /** Whether the whole team can see and edit the app */
+  isShared: boolean;
+  /** Id of the current version. Changes whenever code or purpose changes. */
+  versionId: string | null;
+  /** Creation timestamp */
+  createdAt: string;
+  /** Last update timestamp */
+  updatedAt: string;
+}
+/** List of results. */
+export type ClickStackListAppsResponseBodyList = Array<ClickStackAppListItem>;
+export type ClickStackListAppsResponse = ClickStackListAppsResponseBodyList;
 export interface ClickStackSilenceAlertRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -1015,6 +1129,62 @@ export interface ClickStackUnsilenceAlertResponse {
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+}
+export interface ClickStackUpdateAppRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** id parameter */
+  clickStackAppId: string;
+  /** App name. Must not be blank or start or end with whitespace. */
+  name: string;
+  /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
+  isShared: boolean;
+  /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
+  code: string;
+  /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
+  purpose?: string | undefined;
+}
+export interface ClickStackValidateAppRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the ClickStack service. */
+  serviceId: string;
+  /** App name. Must not be blank or start or end with whitespace. */
+  name: string;
+  /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
+  isShared?: boolean | undefined;
+  /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
+  code: string;
+  /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
+  purpose?: string | undefined;
+}
+export interface ClickStackAppValidateResponseErrorsItem {
+  /** Dot-separated field path, or empty string for top-level errors. */
+  path: string;
+  /** Human-readable description of the validation error. */
+  message: string;
+}
+/** Validation errors. Empty when valid is true. */
+export type ClickStackAppValidateResponseErrorsList =
+  Array<ClickStackAppValidateResponseErrorsItem>;
+export interface ClickStackAppInput {
+  /** App name. Must not be blank or start or end with whitespace. */
+  name: string;
+  /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
+  isShared?: boolean | undefined;
+  /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
+  code: string;
+  /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
+  purpose?: string | undefined;
+}
+export interface ClickStackAppValidateResponse {
+  /** True when the body passes all validation rules and the code compiles. */
+  valid: boolean;
+  /** Validation errors. Empty when valid is true. */
+  errors: ClickStackAppValidateResponseErrorsList;
+  normalized: ClickStackAppInput | null;
 }
 /** Evaluation interval for the alert. `30s` requires the 30s alert interval feature to be enabled for your team. Anomaly alerts (detectionMode "anomaly") support only `5m`, `15m`, `30m`, and `1h`; other intervals are rejected with 400. */
 export type CreateClickStackAlertRequestInterval =
@@ -3700,6 +3870,7 @@ export interface ListClickStackAlertsRequest {
   /** Only return alerts in any of the given states. Repeat the parameter to pass several states. */
   state?: ListClickStackAlertsRequestStateList | undefined;
 }
+/** List of results. */
 export type ListClickStackAlertsResponseBodyList = Array<ClickStackAlertResponse>;
 export type ListClickStackAlertsResponse = ListClickStackAlertsResponseBodyList;
 export interface ListClickStackDashboardsRequest {
@@ -3708,6 +3879,7 @@ export interface ListClickStackDashboardsRequest {
   /** ID of the ClickStack service. */
   serviceId: string;
 }
+/** List of results. */
 export type ListClickStackDashboardsResponseBodyList = Array<ClickStackDashboardResponse>;
 export type ListClickStackDashboardsResponse = ListClickStackDashboardsResponseBodyList;
 export interface ListClickStackRolesRequest {
@@ -3716,6 +3888,7 @@ export interface ListClickStackRolesRequest {
   /** ID of the ClickStack service. */
   serviceId: string;
 }
+/** List of results. */
 export type ListClickStackRolesResponseBodyList = Array<ClickStackRole>;
 export type ListClickStackRolesResponse = ListClickStackRolesResponseBodyList;
 export interface ListClickStackSavedSearchesRequest {
@@ -3728,6 +3901,7 @@ export interface ListClickStackSavedSearchesRequest {
   /** Number of results to skip before returning. */
   offset?: number | undefined;
 }
+/** List of results. */
 export type ListClickStackSavedSearchesResponseBodyList = Array<ClickStackSavedSearch>;
 export type ListClickStackSavedSearchesResponse = ListClickStackSavedSearchesResponseBodyList;
 export interface ListClickStackSourcesRequest {
@@ -3736,6 +3910,7 @@ export interface ListClickStackSourcesRequest {
   /** ID of the ClickStack service. */
   serviceId: string;
 }
+/** List of results. */
 export type ListClickStackSourcesResponseBodyList = Array<ClickStackSource>;
 export type ListClickStackSourcesResponse = ListClickStackSourcesResponseBodyList;
 export interface ListClickStackWebhooksRequest {
@@ -3748,6 +3923,7 @@ export interface ListClickStackWebhooksRequest {
   /** Number of results to skip before returning. */
   offset?: number | undefined;
 }
+/** List of results. */
 export type ListClickStackWebhooksResponseBodyList = Array<ClickStackWebhook>;
 export type ListClickStackWebhooksResponse = ListClickStackWebhooksResponseBodyList;
 /** Evaluation interval for the alert. `30s` requires the 30s alert interval feature to be enabled for your team. Anomaly alerts (detectionMode "anomaly") support only `5m`, `15m`, `30m`, and `1h`; other intervals are rejected with 400. */
@@ -4024,6 +4200,78 @@ export interface ClickStackValidateWebhookResponse {
   errors: ClickStackValidateWebhookResponseErrorsList;
   normalized: unknown | null;
 }
+export type ClickStackCreateAppError = ClickHouseCloudOpError;
+/** ClickStack: Create App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false. */
+export const clickStackCreateApp: API.OperationMethod<
+  ClickStackCreateAppRequest,
+  ClickStackApp,
+  ClickStackCreateAppError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ClickStackCreateAppRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<ClickStackApp>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackCreateApp",
+}));
+
+export type ClickStackDeleteAppError = ClickHouseCloudOpError;
+/** ClickStack: Delete App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Deletes an app with its version history and builder chat. A running build is cancelled first. */
+export const clickStackDeleteApp: API.OperationMethod<
+  ClickStackDeleteAppRequest,
+  ClickStackDeleteAppResponse,
+  ClickStackDeleteAppError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<ClickStackDeleteAppRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<ClickStackDeleteAppResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackDeleteApp",
+}));
+
+export type ClickStackGetAppError = ClickHouseCloudOpError;
+/** ClickStack: Get App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App. */
+export const clickStackGetApp: API.OperationMethod<
+  ClickStackGetAppRequest,
+  ClickStackApp,
+  ClickStackGetAppError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<ClickStackGetAppRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<ClickStackApp>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackGetApp",
+}));
+
+export type ClickStackListAppsError = ClickHouseCloudOpError;
+/** ClickStack: List Apps **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all. */
+export const clickStackListApps: API.OperationMethod<
+  ClickStackListAppsRequest,
+  ClickStackListAppsResponse,
+  ClickStackListAppsError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1632, __c51, 0) as any as S.Schema<ClickStackListAppsRequest>,
+  output: __S(1635, __c51, 3) as any as S.Schema<ClickStackListAppsResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackListApps",
+}));
+
 export type ClickStackSilenceAlertError = ClickHouseCloudOpError;
 /** ClickStack: Silence Alert **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Silences an alert until the given time. Notifications are suppressed while the alert is silenced. */
 export const clickStackSilenceAlert: API.OperationMethod<
@@ -4032,8 +4280,8 @@ export const clickStackSilenceAlert: API.OperationMethod<
   ClickStackSilenceAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ClickStackSilenceAlertRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<ClickStackAlertResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ClickStackSilenceAlertRequest>,
+  output: __S(1752, __c54, 24) as any as S.Schema<ClickStackAlertResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4050,14 +4298,50 @@ export const clickStackUnsilenceAlert: API.OperationMethod<
   ClickStackUnsilenceAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ClickStackUnsilenceAlertRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<ClickStackUnsilenceAlertResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ClickStackUnsilenceAlertRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<ClickStackUnsilenceAlertResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ClickStackUnsilenceAlert",
+}));
+
+export type ClickStackUpdateAppError = ClickHouseCloudOpError;
+/** ClickStack: Update App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards. */
+export const clickStackUpdateApp: API.OperationMethod<
+  ClickStackUpdateAppRequest,
+  ClickStackApp,
+  ClickStackUpdateAppError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1792, __c56, 0) as any as S.Schema<ClickStackUpdateAppRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<ClickStackApp>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackUpdateApp",
+}));
+
+export type ClickStackValidateAppError = ClickHouseCloudOpError;
+/** ClickStack: Validate App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform. */
+export const clickStackValidateApp: API.OperationMethod<
+  ClickStackValidateAppRequest,
+  ClickStackAppValidateResponse,
+  ClickStackValidateAppError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1824, __c57, 0) as any as S.Schema<ClickStackValidateAppRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<ClickStackAppValidateResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClickStackValidateApp",
 }));
 
 export type CreateClickStackAlertError = FeatureUnavailable | ClickHouseCloudOpError;
@@ -4068,8 +4352,8 @@ export const createClickStackAlert: API.OperationMethod<
   CreateClickStackAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<CreateClickStackAlertRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<ClickStackAlertResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<CreateClickStackAlertRequest>,
+  output: __S(1752, __c54, 24) as any as S.Schema<ClickStackAlertResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4086,8 +4370,8 @@ export const createClickStackDashboard: API.OperationMethod<
   CreateClickStackDashboardError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<CreateClickStackDashboardRequest>,
-  output: __S(1068, __c33, 12) as any as S.Schema<ClickStackDashboardResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateClickStackDashboardRequest>,
+  output: __S(172, __c5, 12) as any as S.Schema<ClickStackDashboardResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4104,8 +4388,8 @@ export const createClickStackRole: API.OperationMethod<
   CreateClickStackRoleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<CreateClickStackRoleRequest>,
-  output: __S(1288, __c40, 8) as any as S.Schema<ClickStackRole>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateClickStackRoleRequest>,
+  output: __S(392, __c12, 8) as any as S.Schema<ClickStackRole>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4122,8 +4406,8 @@ export const createClickStackSavedSearch: API.OperationMethod<
   CreateClickStackSavedSearchError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<CreateClickStackSavedSearchRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<ClickStackSavedSearch>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateClickStackSavedSearchRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ClickStackSavedSearch>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4140,8 +4424,8 @@ export const createClickStackSource: API.OperationMethod<
   CreateClickStackSourceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<CreateClickStackSourceRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<CreateClickStackSourceResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateClickStackSourceRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<CreateClickStackSourceResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4158,8 +4442,8 @@ export const createClickStackWebhook: API.OperationMethod<
   CreateClickStackWebhookError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<CreateClickStackWebhookRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<CreateClickStackWebhookResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateClickStackWebhookRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CreateClickStackWebhookResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4176,8 +4460,8 @@ export const deleteClickStackAlert: API.OperationMethod<
   DeleteClickStackAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DeleteClickStackAlertRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackAlertResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteClickStackAlertRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackAlertResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4194,8 +4478,8 @@ export const deleteClickStackDashboard: API.OperationMethod<
   DeleteClickStackDashboardError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeleteClickStackDashboardRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackDashboardResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteClickStackDashboardRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackDashboardResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4212,8 +4496,8 @@ export const deleteClickStackRole: API.OperationMethod<
   DeleteClickStackRoleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteClickStackRoleRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackRoleResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteClickStackRoleRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackRoleResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4230,8 +4514,8 @@ export const deleteClickStackSavedSearch: API.OperationMethod<
   DeleteClickStackSavedSearchError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<DeleteClickStackSavedSearchRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackSavedSearchResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteClickStackSavedSearchRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackSavedSearchResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4248,8 +4532,8 @@ export const deleteClickStackSource: API.OperationMethod<
   DeleteClickStackSourceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<DeleteClickStackSourceRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackSourceResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteClickStackSourceRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackSourceResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4266,8 +4550,8 @@ export const deleteClickStackWebhook: API.OperationMethod<
   DeleteClickStackWebhookError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteClickStackWebhookRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickStackWebhookResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteClickStackWebhookRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteClickStackWebhookResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4284,8 +4568,8 @@ export const getClickStackAlert: API.OperationMethod<
   GetClickStackAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetClickStackAlertRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<ClickStackAlertResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetClickStackAlertRequest>,
+  output: __S(1752, __c54, 24) as any as S.Schema<ClickStackAlertResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4302,8 +4586,8 @@ export const getClickStackDashboard: API.OperationMethod<
   GetClickStackDashboardError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetClickStackDashboardRequest>,
-  output: __S(1068, __c33, 12) as any as S.Schema<ClickStackDashboardResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetClickStackDashboardRequest>,
+  output: __S(172, __c5, 12) as any as S.Schema<ClickStackDashboardResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4320,8 +4604,8 @@ export const getClickStackRole: API.OperationMethod<
   GetClickStackRoleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetClickStackRoleRequest>,
-  output: __S(1288, __c40, 8) as any as S.Schema<ClickStackRole>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetClickStackRoleRequest>,
+  output: __S(392, __c12, 8) as any as S.Schema<ClickStackRole>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4338,8 +4622,8 @@ export const getClickStackSavedSearch: API.OperationMethod<
   GetClickStackSavedSearchError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetClickStackSavedSearchRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<ClickStackSavedSearch>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetClickStackSavedSearchRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ClickStackSavedSearch>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4356,8 +4640,8 @@ export const getClickStackSource: API.OperationMethod<
   GetClickStackSourceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetClickStackSourceRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<GetClickStackSourceResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetClickStackSourceRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<GetClickStackSourceResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4374,8 +4658,8 @@ export const listClickStackAlerts: API.OperationMethod<
   ListClickStackAlertsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(513, __c16, 1) as any as S.Schema<ListClickStackAlertsRequest>,
-  output: __S(515, __c16, 3) as any as S.Schema<ListClickStackAlertsResponse>,
+  input: __S(1121, __c35, 1) as any as S.Schema<ListClickStackAlertsRequest>,
+  output: __S(1123, __c35, 3) as any as S.Schema<ListClickStackAlertsResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4392,8 +4676,8 @@ export const listClickStackDashboards: API.OperationMethod<
   ListClickStackDashboardsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ListClickStackDashboardsRequest>,
-  output: __S(546, __c17, 2) as any as S.Schema<ListClickStackDashboardsResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListClickStackDashboardsRequest>,
+  output: __S(1154, __c36, 2) as any as S.Schema<ListClickStackDashboardsResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4410,8 +4694,8 @@ export const listClickStackRoles: API.OperationMethod<
   ListClickStackRolesError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListClickStackRolesRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<ListClickStackRolesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListClickStackRolesRequest>,
+  output: __S(1186, __c37, 2) as any as S.Schema<ListClickStackRolesResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4428,8 +4712,8 @@ export const listClickStackSavedSearches: API.OperationMethod<
   ListClickStackSavedSearchesError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<ListClickStackSavedSearchesRequest>,
-  output: __S(610, __c19, 2) as any as S.Schema<ListClickStackSavedSearchesResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListClickStackSavedSearchesRequest>,
+  output: __S(1218, __c38, 2) as any as S.Schema<ListClickStackSavedSearchesResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4446,8 +4730,8 @@ export const listClickStackSources: API.OperationMethod<
   ListClickStackSourcesError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<ListClickStackSourcesRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<ListClickStackSourcesResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListClickStackSourcesRequest>,
+  output: __S(1282, __c40, 2) as any as S.Schema<ListClickStackSourcesResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4464,8 +4748,8 @@ export const listClickStackWebhooks: API.OperationMethod<
   ListClickStackWebhooksError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListClickStackWebhooksRequest>,
-  output: __S(674, __c21, 2) as any as S.Schema<ListClickStackWebhooksResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<ListClickStackWebhooksRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<ListClickStackWebhooksResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4482,8 +4766,8 @@ export const updateClickStackAlert: API.OperationMethod<
   UpdateClickStackAlertError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<UpdateClickStackAlertRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<ClickStackAlertResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<UpdateClickStackAlertRequest>,
+  output: __S(1752, __c54, 24) as any as S.Schema<ClickStackAlertResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4500,8 +4784,8 @@ export const updateClickStackDashboard: API.OperationMethod<
   UpdateClickStackDashboardError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdateClickStackDashboardRequest>,
-  output: __S(1068, __c33, 12) as any as S.Schema<ClickStackDashboardResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<UpdateClickStackDashboardRequest>,
+  output: __S(172, __c5, 12) as any as S.Schema<ClickStackDashboardResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4518,8 +4802,8 @@ export const updateClickStackRole: API.OperationMethod<
   UpdateClickStackRoleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UpdateClickStackRoleRequest>,
-  output: __S(1288, __c40, 8) as any as S.Schema<ClickStackRole>,
+  input: __S(1408, __c44, 0) as any as S.Schema<UpdateClickStackRoleRequest>,
+  output: __S(392, __c12, 8) as any as S.Schema<ClickStackRole>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4536,8 +4820,8 @@ export const updateClickStackSavedSearch: API.OperationMethod<
   UpdateClickStackSavedSearchError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UpdateClickStackSavedSearchRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<ClickStackSavedSearch>,
+  input: __S(1440, __c45, 0) as any as S.Schema<UpdateClickStackSavedSearchRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ClickStackSavedSearch>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4554,8 +4838,8 @@ export const updateClickStackSource: API.OperationMethod<
   UpdateClickStackSourceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateClickStackSourceRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<UpdateClickStackSourceResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<UpdateClickStackSourceRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<UpdateClickStackSourceResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4572,8 +4856,8 @@ export const updateClickStackWebhook: API.OperationMethod<
   UpdateClickStackWebhookError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateClickStackWebhookRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<UpdateClickStackWebhookResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<UpdateClickStackWebhookRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<UpdateClickStackWebhookResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4590,8 +4874,8 @@ export const validateClickStackDashboard: API.OperationMethod<
   ValidateClickStackDashboardError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ValidateClickStackDashboardRequest>,
-  output: __S(962, __c30, 2) as any as S.Schema<ClickStackValidateDashboardResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ValidateClickStackDashboardRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ClickStackValidateDashboardResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4608,8 +4892,8 @@ export const validateClickStackWebhook: API.OperationMethod<
   ValidateClickStackWebhookError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ValidateClickStackWebhookRequest>,
-  output: __S(962, __c30, 2) as any as S.Schema<ClickStackValidateWebhookResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ValidateClickStackWebhookRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ClickStackValidateWebhookResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -4626,320 +4910,24 @@ function __c0(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          clickStackAlertId: S.String.pipe(T.Label()),
-          mutedUntil: S.String,
+          name: S.String,
+          isShared: S.optional(S.Boolean),
+          code: S.String,
+          purpose: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ClickStackSilenceAlertRequest" });
+      ).annotate({ identifier: "ClickStackCreateAppRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          displayType: S.String,
-          sourceId: S.String,
-          select: __S(66, __c2, 2),
-          groupBy: S.optional(S.String),
-          asRatio: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          fillNulls: S.optional(S.Boolean),
-          fitYAxisToData: S.optional(S.Boolean),
-          lineInterpolation: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          compareToPreviousPeriod: S.optional(S.Boolean),
-          seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
-          showOperandSeries: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertLineBuilderChartConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          connectionId: S.String,
-          sqlTemplate: S.String,
-          sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          displayType: S.String,
-          compareToPreviousPeriod: S.optional(S.Boolean),
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          fitYAxisToData: S.optional(S.Boolean),
-          lineInterpolation: S.optional(S.String),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertLineRawSqlChartConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          sourceId: S.String,
-          granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
-          legendTemplate: S.optional(S.String),
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          seriesLimit: S.optional(S.Number),
-          displayType: S.String,
-          compareToPreviousPeriod: S.optional(S.Boolean),
-          lineInterpolation: S.optional(S.String),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertLinePromqlChartConfig" });
-    case 3:
-      return S.Union([__S(32, __c1, 0), __S(33, __c1, 1), __S(34, __c1, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          displayType: S.String,
-          sourceId: S.String,
-          select: __S(66, __c2, 2),
-          groupBy: S.optional(S.String),
-          asRatio: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          fillNulls: S.optional(S.Boolean),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
-          showOperandSeries: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertBarBuilderChartConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          connectionId: S.String,
-          sqlTemplate: S.String,
-          sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          displayType: S.String,
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertBarRawSqlChartConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          sourceId: S.String,
-          granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
-          legendTemplate: S.optional(S.String),
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          seriesLimit: S.optional(S.Number),
-          displayType: S.String,
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertBarPromqlChartConfig" });
-    case 7:
-      return S.Union([__S(36, __c1, 4), __S(37, __c1, 5), __S(38, __c1, 6)]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          displayType: S.String,
-          sourceId: S.String,
-          select: __S(66, __c2, 2),
-          groupBy: S.optional(S.String),
-          asRatio: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          fillNulls: S.optional(S.Boolean),
-          lineInterpolation: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
-          showOperandSeries: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertStackedLineBuilderChartConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          connectionId: S.String,
-          sqlTemplate: S.String,
-          sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          displayType: S.String,
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          lineInterpolation: S.optional(S.String),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertStackedLineRawSqlChartConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          sourceId: S.String,
-          granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
-          legendTemplate: S.optional(S.String),
-          fillNulls: S.optional(S.Boolean),
-          alignDateRangeToGranularity: S.optional(S.Boolean),
-          seriesLimit: S.optional(S.Number),
-          displayType: S.String,
-          lineInterpolation: S.optional(S.String),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertStackedLinePromqlChartConfig" });
-    case 11:
-      return S.Union([__S(40, __c1, 8), __S(41, __c1, 9), __S(42, __c1, 10)]);
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          displayType: S.String,
-          sourceId: S.String,
-          select: __S(66, __c2, 2),
-          formulas: S.optional(__S(68, __c2, 4)),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
-          backgroundChart: S.optional(__S(78, __c2, 14)),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertNumberBuilderChartConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          connectionId: S.String,
-          sqlTemplate: S.String,
-          sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          displayType: S.String,
-          color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertNumberRawSqlChartConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          sourceId: S.String,
-          granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          displayType: S.String,
-          expressions: __S(80, __c2, 16),
-          color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
-          backgroundChart: S.optional(__S(78, __c2, 14)),
-          name: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertNumberPromqlChartConfig" });
-    case 15:
-      return S.Union([__S(44, __c1, 12), __S(45, __c1, 13), __S(46, __c1, 14)]);
-    case 16:
-      return S.Union([__S(35, __c1, 3), __S(39, __c1, 7), __S(43, __c1, 11), __S(47, __c1, 15)]);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          emailRecipients: __S(96, __c3, 0),
-        }),
-      ).annotate({ identifier: "ClickStackAlertChannelEmail" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          webhookId: S.String,
-          webhookService: S.optional(S.NullOr(S.String)),
-          slackChannelId: S.optional(S.NullOr(S.String)),
-          severity: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClickStackAlertChannelWebhook" });
-    case 19:
-      return S.Union([__S(49, __c1, 17), __S(50, __c1, 18)]);
-    case 20:
-      return S.Array(__S(51, __c1, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          by: S.optional(S.NullOr(S.String)),
-          at: S.optional(S.String),
-          until: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackAlertSilenced" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.String,
-          type: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "ClickStackAlertExecutionError" });
-    case 23:
-      return S.Array(__S(54, __c1, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          dashboardId: S.optional(S.NullOr(S.String)),
-          tileId: S.optional(S.NullOr(S.String)),
-          savedSearchId: S.optional(S.NullOr(S.String)),
-          groupBy: S.optional(S.NullOr(S.String)),
-          chartConfig: S.optional(__S(48, __c1, 16)),
-          threshold: S.optional(S.Number),
-          thresholdMax: S.optional(S.NullOr(S.Number)),
-          interval: S.optional(S.String),
-          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
-          scheduleStartAt: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.String),
-          thresholdType: S.optional(S.String),
-          channel: S.optional(__S(51, __c1, 19)),
-          channels: S.optional(__S(52, __c1, 20)),
-          name: S.optional(S.NullOr(S.String)),
-          message: S.optional(S.NullOr(S.String)),
-          note: S.optional(S.NullOr(S.String)),
-          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
-          displayName: S.String,
-          tags: __S(96, __c3, 0),
-          id: S.optional(S.String),
-          state: S.optional(S.String),
-          teamId: S.optional(S.String),
-          silenced: S.optional(S.NullOr(__S(53, __c1, 21))),
-          executionErrors: S.optional(__S(55, __c1, 23)),
-          createdAt: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClickStackAlertResponse" });
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -4947,750 +4935,58 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          output: S.optional(S.String),
-          mantissa: S.optional(S.Number),
-          thousandSeparated: S.optional(S.Boolean),
-          average: S.optional(S.Boolean),
-          decimalBytes: S.optional(S.Boolean),
-          factor: S.optional(S.Number),
-          currencySymbol: S.optional(S.String),
-          numericUnit: S.optional(S.String),
-          unit: S.optional(S.String),
+          title: S.optional(S.String),
+          line: S.optional(S.Number),
+          query: S.String,
+          unresolved: S.optional(S.Boolean),
+          sourceId: S.optional(S.String),
+          connectionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ClickStackNumberFormat" });
+      ).annotate({ identifier: "ClickStackAppManifestQuery" });
     case 1:
+      return S.Array(__S(64, __c2, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          aggFn: S.String,
-          valueExpression: S.optional(S.String),
-          alias: S.optional(S.String),
-          level: S.optional(S.Number),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-          metricName: S.optional(S.String),
-          metricType: S.optional(S.String),
-          periodAggFn: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          purpose: S.String,
+          requests: __S(32, __c1, 0),
+          queries: __S(65, __c2, 1),
+          runtimeVersion: S.Number,
+          builtAt: S.String,
         }),
-      ).annotate({ identifier: "ClickStackSelectItem" });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
+      ).annotate({ identifier: "ClickStackAppManifest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expression: S.String,
-          alias: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          id: S.String,
+          name: S.String,
+          isShared: S.Boolean,
+          versionId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+          code: S.NullOr(S.String),
+          purpose: S.NullOr(S.String),
+          manifest: S.NullOr(__S(66, __c2, 2)),
+          canChangeIsShared: S.Boolean,
         }),
-      ).annotate({ identifier: "ClickStackFormula" });
-    case 4:
-      return S.Array(__S(67, __c2, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          expression: S.String,
-          alias: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackPromqlRangeExpression" });
-    case 6:
-      return S.Array(__S(69, __c2, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          value: S.Number,
-          color: S.String,
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackNumericColorCondition" });
-    case 8:
-      return S.Array(S.Number);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          value: __S(72, __c2, 8),
-          color: S.String,
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackBetweenColorCondition" });
-    case 10:
-      return S.Union([S.Number, S.String]);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          value: __S(74, __c2, 10),
-          color: S.String,
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackEqualityColorCondition" });
-    case 12:
-      return S.Union([__S(71, __c2, 7), __S(73, __c2, 9), __S(75, __c2, 11)]);
-    case 13:
-      return S.Array(__S(76, __c2, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          color: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackBackgroundChart" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          expression: S.String,
-          alias: S.optional(S.String),
-          queryType: S.optional(S.String),
-          reducer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackPromqlReducibleExpression" });
-    case 16:
-      return S.Array(__S(79, __c2, 15));
+      ).annotate({ identifier: "ClickStackApp" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          clickStackDashboardId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClickStackDashboardRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackRoleId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClickStackRoleRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSavedSearchId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClickStackSavedSearchRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSourceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClickStackSourceRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackWebhookId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteClickStackWebhookRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackAlertId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetClickStackAlertRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackDashboardId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetClickStackDashboardRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackRoleId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetClickStackRoleRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSavedSearchId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetClickStackSavedSearchRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSourceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetClickStackSourceRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackAlertId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ClickStackUnsilenceAlertRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.Number),
-          requestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackUnsilenceAlertResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          tag: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-          state: S.optional(__S(512, __c16, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackAlertsRequest" });
-    case 2:
-      return S.Array(__S(56, __c1, 24));
-    case 3:
-      return S.suspend(() => __S(514, __c16, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackAlertsResponse",
-      });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackDashboardsRequest" });
-    case 1:
-      return S.Array(__S(1068, __c33, 12));
-    case 2:
-      return S.suspend(() => __S(545, __c17, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackDashboardsResponse",
-      });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackRolesRequest" });
-    case 1:
-      return S.Array(__S(1288, __c40, 8));
-    case 2:
-      return S.suspend(() => __S(577, __c18, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackRolesResponse",
-      });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackSavedSearchesRequest" });
-    case 1:
-      return S.Array(__S(1377, __c43, 1));
-    case 2:
-      return S.suspend(() => __S(609, __c19, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackSavedSearchesResponse",
-      });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackSourcesRequest" });
-    case 1:
-      return S.Array(__S(1459, __c45, 19));
-    case 2:
-      return S.suspend(() => __S(641, __c20, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackSourcesResponse",
-      });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickStackWebhooksRequest" });
-    case 1:
-      return S.Array(__S(1538, __c48, 2));
-    case 2:
-      return S.suspend(() => __S(673, __c21, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickStackWebhooksResponse",
-      });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackAlertId: S.String.pipe(T.Label()),
-          dashboardId: S.optional(S.NullOr(S.String)),
-          tileId: S.optional(S.NullOr(S.String)),
-          savedSearchId: S.optional(S.NullOr(S.String)),
-          groupBy: S.optional(S.NullOr(S.String)),
-          chartConfig: S.optional(__S(48, __c1, 16)),
-          threshold: S.Number,
-          thresholdMax: S.optional(S.NullOr(S.Number)),
-          interval: S.String,
-          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
-          scheduleStartAt: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.String),
-          thresholdType: S.String,
-          channel: S.optional(__S(51, __c1, 19)),
-          channels: S.optional(__S(52, __c1, 20)),
-          name: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(96, __c3, 0)),
-          message: S.optional(S.NullOr(S.String)),
-          note: S.optional(S.NullOr(S.String)),
-          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackAlertRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackDashboardId: S.String.pipe(T.Label()),
           name: S.String,
-          tiles: __S(1160, __c36, 8),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1067, __c33, 11)),
+          tiles: __S(264, __c8, 8),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(1137, __c35, 17)),
-          containers: S.optional(__S(1141, __c35, 21)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackDashboardRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackRoleId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          permissions: __S(1287, __c40, 7),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackRoleRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSavedSearchId: S.String.pipe(T.Label()),
-          name: S.String,
-          sourceId: S.String,
-          select: S.optional(S.String),
-          where: S.optional(S.String),
-          whereLanguage: S.optional(S.String),
-          orderBy: S.optional(S.String),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1376, __c43, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackSavedSearchRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          dashboardId: S.optional(S.NullOr(S.String)),
-          tileId: S.optional(S.NullOr(S.String)),
-          savedSearchId: S.optional(S.NullOr(S.String)),
-          groupBy: S.optional(S.NullOr(S.String)),
-          chartConfig: S.optional(__S(48, __c1, 16)),
-          threshold: S.Number,
-          thresholdMax: S.optional(S.NullOr(S.Number)),
-          interval: S.String,
-          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
-          scheduleStartAt: S.optional(S.NullOr(S.String)),
-          source: S.optional(S.String),
-          thresholdType: S.String,
-          channel: S.optional(__S(51, __c1, 19)),
-          channels: S.optional(__S(52, __c1, 20)),
-          name: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(96, __c3, 0)),
-          message: S.optional(S.NullOr(S.String)),
-          note: S.optional(S.NullOr(S.String)),
-          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateClickStackAlertRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackSourceId: S.String.pipe(T.Label()),
-          body: S.optional(__S(1459, __c45, 19).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackSourceRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          clickStackWebhookId: S.String.pipe(T.Label()),
-          name: S.String,
-          service: S.String,
-          url: S.String.pipe(T.SensitiveValue({})),
-          description: S.optional(S.String),
-          body: S.optional(S.String),
-          headers: S.optional(__S(1600, __c50, 0)),
-          queryParams: S.optional(__S(1600, __c50, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateClickStackWebhookRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          name: S.String,
-          tiles: __S(1160, __c36, 8),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1193, __c37, 9)),
-          savedQuery: S.optional(S.NullOr(S.String)),
-          savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(1137, __c35, 17)),
-          containers: S.optional(__S(1141, __c35, 21)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/validate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateClickStackDashboardRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "ClickStackValidateDashboardError" });
-    case 1:
-      return S.Array(__S(960, __c30, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          valid: S.Boolean,
-          errors: __S(961, __c30, 1),
-          normalized: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "ClickStackValidateDashboardResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          name: S.String,
-          service: S.String,
-          url: S.String.pipe(T.SensitiveValue({})),
-          description: S.optional(S.String),
-          body: S.optional(S.String),
-          headers: S.optional(__S(1600, __c50, 0)),
-          queryParams: S.optional(__S(1600, __c50, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/validate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateClickStackWebhookRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          name: S.String,
-          tiles: __S(1160, __c36, 8),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1193, __c37, 9)),
-          savedQuery: S.optional(S.NullOr(S.String)),
-          savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(1137, __c35, 17)),
-          containers: S.optional(__S(1141, __c35, 21)),
+          savedFilterValues: S.optional(__S(241, __c7, 17)),
+          containers: S.optional(__S(245, __c7, 21)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5701,7 +4997,18 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CreateClickStackDashboardRequest" });
   }
 }
-function __c33(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          condition: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackSqlSavedFilterValue" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5711,7 +5018,7 @@ function __c33(j: number): any {
           y: S.Number,
           w: S.Number,
           h: S.Number,
-          config: S.optional(__S(1131, __c35, 11)),
+          config: S.optional(__S(235, __c7, 11)),
           containerId: S.optional(S.String),
           tabId: S.optional(S.String),
           description: S.optional(S.String),
@@ -5719,7 +5026,7 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackTileOutput" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5730,7 +5037,7 @@ function __c33(j: number): any {
           sourceMetricType: S.optional(S.String),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5745,7 +5052,7 @@ function __c33(j: number): any {
         S.Struct({
           type: S.String,
           name: S.String,
-          options: __S(96, __c3, 0),
+          options: __S(32, __c1, 0),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5779,7 +5086,7 @@ function __c33(j: number): any {
           name: S.String,
           sourceId: S.String,
           expression: S.String,
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.String,
@@ -5800,7 +5107,7 @@ function __c33(j: number): any {
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
-          allowedSourceKinds: __S(96, __c3, 0),
+          allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
           id: S.String,
         }),
@@ -5842,10 +5149,10 @@ function __c33(j: number): any {
           type: S.String,
           name: S.String,
           sourceType: S.String,
-          sources: __S(96, __c3, 0),
+          sources: __S(32, __c1, 0),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5854,51 +5161,51 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ClickStackAdhocFilter" });
     case 10:
       return S.Union([
-        __S(1058, __c33, 2),
-        __S(1059, __c33, 3),
-        __S(1060, __c33, 4),
-        __S(1061, __c33, 5),
-        __S(1062, __c33, 6),
-        __S(1063, __c33, 7),
-        __S(1064, __c33, 8),
-        __S(1065, __c33, 9),
+        __S(162, __c5, 2),
+        __S(163, __c5, 3),
+        __S(164, __c5, 4),
+        __S(165, __c5, 5),
+        __S(166, __c5, 6),
+        __S(167, __c5, 7),
+        __S(168, __c5, 8),
+        __S(169, __c5, 9),
       ]);
     case 11:
-      return S.Array(__S(1066, __c33, 10));
+      return S.Array(__S(170, __c5, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          tiles: S.optional(__S(1057, __c33, 1)),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1067, __c33, 11)),
+          tiles: S.optional(__S(161, __c5, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(1137, __c35, 17)),
-          containers: S.optional(__S(1141, __c35, 21)),
+          savedFilterValues: S.optional(__S(241, __c7, 17)),
+          containers: S.optional(__S(245, __c7, 21)),
         }),
       ).annotate({ identifier: "ClickStackDashboardResponse" });
   }
 }
-function __c34(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
           asRatio: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
           fillNulls: S.optional(S.Boolean),
           fitYAxisToData: S.optional(S.Boolean),
           lineInterpolation: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           compareToPreviousPeriod: S.optional(S.Boolean),
           seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
+          formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackLineBuilderChartConfig" });
@@ -5909,7 +5216,7 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
           compareToPreviousPeriod: S.optional(S.Boolean),
           fillNulls: S.optional(S.Boolean),
@@ -5924,8 +5231,8 @@ function __c34(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
           legendTemplate: S.optional(S.String),
           fillNulls: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
@@ -5936,20 +5243,20 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackLinePromqlChartConfig" });
     case 3:
-      return S.Union([__S(1088, __c34, 0), __S(1089, __c34, 1), __S(1090, __c34, 2)]);
+      return S.Union([__S(192, __c6, 0), __S(193, __c6, 1), __S(194, __c6, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
           asRatio: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
           fillNulls: S.optional(S.Boolean),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
+          formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackBarBuilderChartConfig" });
@@ -5960,7 +5267,7 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
           fillNulls: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
@@ -5972,8 +5279,8 @@ function __c34(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
           legendTemplate: S.optional(S.String),
           fillNulls: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
@@ -5982,21 +5289,21 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackBarPromqlChartConfig" });
     case 7:
-      return S.Union([__S(1092, __c34, 4), __S(1093, __c34, 5), __S(1094, __c34, 6)]);
+      return S.Union([__S(196, __c6, 4), __S(197, __c6, 5), __S(198, __c6, 6)]);
     case 8:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
           asRatio: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
           fillNulls: S.optional(S.Boolean),
           lineInterpolation: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           seriesLimit: S.optional(S.Number),
-          formulas: S.optional(__S(68, __c2, 4)),
+          formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackStackedLineBuilderChartConfig" });
@@ -6007,7 +5314,7 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
           fillNulls: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
@@ -6020,8 +5327,8 @@ function __c34(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
-          expressions: __S(70, __c2, 6),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
           legendTemplate: S.optional(S.String),
           fillNulls: S.optional(S.Boolean),
           alignDateRangeToGranularity: S.optional(S.Boolean),
@@ -6031,7 +5338,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackStackedLinePromqlChartConfig" });
     case 11:
-      return S.Union([__S(1096, __c34, 8), __S(1097, __c34, 9), __S(1098, __c34, 10)]);
+      return S.Union([__S(200, __c6, 8), __S(201, __c6, 9), __S(202, __c6, 10)]);
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -6047,7 +5354,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackOnClickTargetTemplateVariant" });
     case 14:
-      return S.Union([__S(1100, __c34, 12), __S(1101, __c34, 13)]);
+      return S.Union([__S(204, __c6, 12), __S(205, __c6, 13)]);
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -6057,15 +5364,15 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackOnClickFilterTemplate" });
     case 16:
-      return S.Array(__S(1103, __c34, 15));
+      return S.Array(__S(207, __c6, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          target: __S(1102, __c34, 14),
+          target: __S(206, __c6, 14),
           whereTemplate: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          filters: S.optional(__S(1104, __c34, 16)),
+          filters: S.optional(__S(208, __c6, 16)),
         }),
       ).annotate({ identifier: "ClickStackOnClickSearch" });
     case 18:
@@ -6076,21 +5383,21 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackOnClickExternal" });
     case 19:
-      return S.Union([__S(1105, __c34, 17), __S(1105, __c34, 17), __S(1106, __c34, 18)]);
+      return S.Union([__S(209, __c6, 17), __S(209, __c6, 17), __S(210, __c6, 18)]);
     case 20:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
           having: S.optional(S.String),
           orderBy: S.optional(S.String),
           asRatio: S.optional(S.Boolean),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           groupByColumnsOnLeft: S.optional(S.Boolean),
-          onClick: S.optional(__S(1107, __c34, 19)),
-          formulas: S.optional(__S(68, __c2, 4)),
+          onClick: S.optional(__S(211, __c6, 19)),
+          formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackTableBuilderChartConfig" });
@@ -6101,9 +5408,9 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          onClick: S.optional(__S(1107, __c34, 19)),
+          onClick: S.optional(__S(211, __c6, 19)),
         }),
       ).annotate({ identifier: "ClickStackTableRawSqlChartConfig" });
     case 22:
@@ -6115,31 +5422,31 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackPromqlInstantExpression" });
     case 23:
-      return S.Array(__S(1110, __c34, 22));
+      return S.Array(__S(214, __c6, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          expressions: __S(1111, __c34, 23),
+          expressions: __S(215, __c6, 23),
         }),
       ).annotate({ identifier: "ClickStackTablePromqlChartConfig" });
     case 25:
-      return S.Union([__S(1108, __c34, 20), __S(1109, __c34, 21), __S(1112, __c34, 24)]);
+      return S.Union([__S(212, __c6, 20), __S(213, __c6, 21), __S(216, __c6, 24)]);
     case 26:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
-          formulas: S.optional(__S(68, __c2, 4)),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          select: __S(1698, __c53, 2),
+          formulas: S.optional(__S(1700, __c53, 4)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
-          backgroundChart: S.optional(__S(78, __c2, 14)),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          backgroundChart: S.optional(__S(1710, __c53, 14)),
         }),
       ).annotate({ identifier: "ClickStackNumberBuilderChartConfig" });
     case 27:
@@ -6149,10 +5456,10 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
           color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
+          colorRules: S.optional(__S(1709, __c53, 13)),
         }),
       ).annotate({ identifier: "ClickStackNumberRawSqlChartConfig" });
     case 28:
@@ -6161,25 +5468,25 @@ function __c34(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          expressions: __S(80, __c2, 16),
+          expressions: __S(1712, __c53, 16),
           color: S.optional(S.String),
-          colorRules: S.optional(__S(77, __c2, 13)),
-          backgroundChart: S.optional(__S(78, __c2, 14)),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          backgroundChart: S.optional(__S(1710, __c53, 14)),
         }),
       ).annotate({ identifier: "ClickStackNumberPromqlChartConfig" });
     case 29:
-      return S.Union([__S(1114, __c34, 26), __S(1115, __c34, 27), __S(1116, __c34, 28)]);
+      return S.Union([__S(218, __c6, 26), __S(219, __c6, 27), __S(220, __c6, 28)]);
     case 30:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
           orderBy: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickStackPieBuilderChartConfig" });
@@ -6190,13 +5497,13 @@ function __c34(j: number): any {
           connectionId: S.String,
           sqlTemplate: S.String,
           sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
         }),
       ).annotate({ identifier: "ClickStackPieRawSqlChartConfig" });
   }
 }
-function __c35(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6204,15 +5511,15 @@ function __c35(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          expressions: __S(80, __c2, 16),
+          expressions: __S(1712, __c53, 16),
           legendTemplate: S.optional(S.String),
           limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickStackPiePromqlChartConfig" });
     case 1:
-      return S.Union([__S(1118, __c34, 30), __S(1119, __c34, 31), __S(1120, __c35, 0)]);
+      return S.Union([__S(222, __c6, 30), __S(223, __c6, 31), __S(224, __c7, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6222,17 +5529,17 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackHeatmapSelectItem" });
     case 3:
-      return S.Array(__S(1122, __c35, 2));
+      return S.Array(__S(226, __c7, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           heatmapMode: S.optional(S.String),
           sourceId: S.String,
-          select: __S(1123, __c35, 3),
+          select: __S(227, __c7, 3),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ClickStackHeatmapDistributionChartConfig" });
     case 5:
@@ -6241,9 +5548,9 @@ function __c35(j: number): any {
           displayType: S.String,
           heatmapMode: S.String,
           sourceId: S.String,
-          select: __S(66, __c2, 2),
+          select: __S(1698, __c53, 2),
           groupBy: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ClickStackHeatmapSeriesChartConfig" });
     case 6:
@@ -6252,16 +5559,16 @@ function __c35(j: number): any {
           configType: S.String,
           sourceId: S.String,
           granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          expressions: __S(70, __c2, 6),
+          expressions: __S(1702, __c53, 6),
           heatmapMode: S.optional(S.String),
           heatmapScaleType: S.optional(S.String),
           legendTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackHeatmapPromqlChartConfig" });
     case 7:
-      return S.Union([__S(1124, __c35, 4), __S(1125, __c35, 5), __S(1126, __c35, 6)]);
+      return S.Union([__S(228, __c7, 4), __S(229, __c7, 5), __S(230, __c7, 6)]);
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -6291,24 +5598,24 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ClickStackMarkdownChartConfig" });
     case 11:
       return S.Union([
-        __S(1091, __c34, 3),
-        __S(1095, __c34, 7),
-        __S(1099, __c34, 11),
-        __S(1113, __c34, 25),
-        __S(1117, __c34, 29),
-        __S(1121, __c35, 1),
-        __S(1121, __c35, 1),
-        __S(1127, __c35, 7),
-        __S(1128, __c35, 8),
-        __S(1129, __c35, 9),
-        __S(1130, __c35, 10),
+        __S(195, __c6, 3),
+        __S(199, __c6, 7),
+        __S(203, __c6, 11),
+        __S(217, __c6, 25),
+        __S(221, __c6, 29),
+        __S(225, __c7, 1),
+        __S(225, __c7, 1),
+        __S(231, __c7, 7),
+        __S(232, __c7, 8),
+        __S(233, __c7, 9),
+        __S(234, __c7, 10),
       ]);
     case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          values: __S(96, __c3, 0),
+          values: __S(32, __c1, 0),
           all: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackVariableSavedFilterValue" });
@@ -6321,19 +5628,19 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackAdhocFilterCondition" });
     case 14:
-      return S.Array(__S(1133, __c35, 13));
+      return S.Array(__S(237, __c7, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          conditions: __S(1134, __c35, 14),
+          conditions: __S(238, __c7, 14),
         }),
       ).annotate({ identifier: "ClickStackAdhocSavedFilterValue" });
     case 16:
-      return S.Union([__S(1216, __c38, 0), __S(1132, __c35, 12), __S(1135, __c35, 15)]);
+      return S.Union([__S(128, __c4, 0), __S(236, __c7, 12), __S(239, __c7, 15)]);
     case 17:
-      return S.Array(__S(1136, __c35, 16));
+      return S.Array(__S(240, __c7, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -6342,7 +5649,7 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackDashboardContainerTab" });
     case 19:
-      return S.Array(__S(1138, __c35, 18));
+      return S.Array(__S(242, __c7, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -6351,14 +5658,14 @@ function __c35(j: number): any {
           collapsed: S.Boolean,
           collapsible: S.optional(S.Boolean),
           bordered: S.optional(S.Boolean),
-          tabs: S.optional(__S(1139, __c35, 19)),
+          tabs: S.optional(__S(243, __c7, 19)),
         }),
       ).annotate({ identifier: "ClickStackDashboardContainer" });
     case 21:
-      return S.Array(__S(1140, __c35, 20));
+      return S.Array(__S(244, __c7, 20));
   }
 }
-function __c36(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6371,8 +5678,8 @@ function __c36(j: number): any {
           alias: S.optional(S.String),
           where: S.String,
           whereLanguage: S.String,
-          groupBy: __S(96, __c3, 0),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          groupBy: __S(32, __c1, 0),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           metricDataType: S.optional(S.String),
           metricName: S.optional(S.String),
           displayType: S.optional(S.String),
@@ -6389,9 +5696,9 @@ function __c36(j: number): any {
           alias: S.optional(S.String),
           where: S.String,
           whereLanguage: S.String,
-          groupBy: __S(96, __c3, 0),
+          groupBy: __S(32, __c1, 0),
           sortOrder: S.optional(S.String),
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           metricDataType: S.optional(S.String),
           metricName: S.optional(S.String),
         }),
@@ -6407,7 +5714,7 @@ function __c36(j: number): any {
           alias: S.optional(S.String),
           where: S.String,
           whereLanguage: S.String,
-          numberFormat: S.optional(__S(64, __c2, 0)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
           metricDataType: S.optional(S.String),
           metricName: S.optional(S.String),
         }),
@@ -6417,7 +5724,7 @@ function __c36(j: number): any {
         S.Struct({
           type: S.String,
           sourceId: S.String,
-          fields: __S(96, __c3, 0),
+          fields: __S(32, __c1, 0),
           where: S.String,
           whereLanguage: S.String,
         }),
@@ -6431,14 +5738,14 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ClickStackMarkdownChartSeries" });
     case 5:
       return S.Union([
-        __S(1152, __c36, 0),
-        __S(1153, __c36, 1),
-        __S(1154, __c36, 2),
-        __S(1155, __c36, 3),
-        __S(1156, __c36, 4),
+        __S(256, __c8, 0),
+        __S(257, __c8, 1),
+        __S(258, __c8, 2),
+        __S(259, __c8, 3),
+        __S(260, __c8, 4),
       ]);
     case 6:
-      return S.Array(__S(1157, __c36, 5));
+      return S.Array(__S(261, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6447,20 +5754,20 @@ function __c36(j: number): any {
           y: S.Number,
           w: S.Number,
           h: S.Number,
-          config: S.optional(__S(1131, __c35, 11)),
+          config: S.optional(__S(235, __c7, 11)),
           containerId: S.optional(S.String),
           tabId: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
           asRatio: S.optional(S.Boolean),
-          series: S.optional(__S(1158, __c36, 6)),
+          series: S.optional(__S(262, __c8, 6)),
         }),
       ).annotate({ identifier: "ClickStackTileInput" });
     case 8:
-      return S.Array(__S(1159, __c36, 7));
+      return S.Array(__S(263, __c8, 7));
   }
 }
-function __c37(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6472,7 +5779,7 @@ function __c37(j: number): any {
           sourceMetricType: S.optional(S.String),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -6486,7 +5793,7 @@ function __c37(j: number): any {
         S.Struct({
           type: S.String,
           name: S.String,
-          options: __S(96, __c3, 0),
+          options: __S(32, __c1, 0),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -6518,7 +5825,7 @@ function __c37(j: number): any {
           name: S.String,
           sourceId: S.String,
           expression: S.String,
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.String,
@@ -6538,7 +5845,7 @@ function __c37(j: number): any {
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
-          allowedSourceKinds: __S(96, __c3, 0),
+          allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackDataSourceFilterInput" });
@@ -6577,10 +5884,10 @@ function __c37(j: number): any {
           type: S.String,
           name: S.String,
           sourceType: S.String,
-          sources: __S(96, __c3, 0),
+          sources: __S(32, __c1, 0),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
-          appliesToSourceIds: S.optional(__S(96, __c3, 0)),
+          appliesToSourceIds: S.optional(__S(32, __c1, 0)),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -6588,31 +5895,20 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ClickStackAdhocFilterInput" });
     case 8:
       return S.Union([
-        __S(1184, __c37, 0),
-        __S(1185, __c37, 1),
-        __S(1186, __c37, 2),
-        __S(1187, __c37, 3),
-        __S(1188, __c37, 4),
-        __S(1189, __c37, 5),
-        __S(1190, __c37, 6),
-        __S(1191, __c37, 7),
+        __S(288, __c9, 0),
+        __S(289, __c9, 1),
+        __S(290, __c9, 2),
+        __S(291, __c9, 3),
+        __S(292, __c9, 4),
+        __S(293, __c9, 5),
+        __S(294, __c9, 6),
+        __S(295, __c9, 7),
       ]);
     case 9:
-      return S.Array(__S(1192, __c37, 8));
+      return S.Array(__S(296, __c9, 8));
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          condition: S.String,
-        }),
-      ).annotate({ identifier: "ClickStackSqlSavedFilterValue" });
-  }
-}
-function __c39(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6621,7 +5917,7 @@ function __c39(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          permissions: __S(1287, __c40, 7),
+          permissions: __S(391, __c12, 7),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6632,69 +5928,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateClickStackRoleRequest" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _regex: S.String.pipe(T.Body("$regex")),
-          _options: S.optional(S.String.pipe(T.Body("$options"))),
-        }),
-      ).annotate({ identifier: "ClickStackMongoDBCASLRegexCondition" });
-    case 1:
-      return S.Union([S.String, __S(1280, __c40, 0)]);
-    case 2:
-      return S.Record(S.String, __S(1281, __c40, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          subject: S.String,
-          fields: S.optional(__S(96, __c3, 0)),
-          inverted: S.optional(S.Boolean),
-          integration: S.String,
-          conditions: S.optional(__S(1282, __c40, 2)),
-        }),
-      ).annotate({ identifier: "ClickStackMongoDBCASLPermission" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          connection: S.String,
-          from: __S(1312, __c41, 0),
-          where: S.String,
-          whereLanguage: S.String,
-        }),
-      ).annotate({ identifier: "ClickStackClickHouseCASLPermissionConditions" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          subject: S.String,
-          fields: S.optional(__S(96, __c3, 0)),
-          inverted: S.optional(S.Boolean),
-          integration: S.String,
-          conditions: S.optional(__S(1284, __c40, 4)),
-        }),
-      ).annotate({ identifier: "ClickStackClickHouseCASLPermission" });
-    case 6:
-      return S.Union([__S(1283, __c40, 3), __S(1285, __c40, 5)]);
-    case 7:
-      return S.Array(__S(1286, __c40, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          permissions: __S(1287, __c40, 7),
-          isPredefined: S.Boolean,
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickStackRole" });
-  }
-}
-function __c41(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6705,7 +5939,69 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ClickStackClickHouseCASLPermissionConditionsFrom" });
   }
 }
-function __c42(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _regex: S.String.pipe(T.Body("$regex")),
+          _options: S.optional(S.String.pipe(T.Body("$options"))),
+        }),
+      ).annotate({ identifier: "ClickStackMongoDBCASLRegexCondition" });
+    case 1:
+      return S.Union([S.String, __S(384, __c12, 0)]);
+    case 2:
+      return S.Record(S.String, __S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          subject: S.String,
+          fields: S.optional(__S(32, __c1, 0)),
+          inverted: S.optional(S.Boolean),
+          integration: S.String,
+          conditions: S.optional(__S(386, __c12, 2)),
+        }),
+      ).annotate({ identifier: "ClickStackMongoDBCASLPermission" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.String,
+          from: __S(352, __c11, 0),
+          where: S.String,
+          whereLanguage: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackClickHouseCASLPermissionConditions" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          subject: S.String,
+          fields: S.optional(__S(32, __c1, 0)),
+          inverted: S.optional(S.Boolean),
+          integration: S.String,
+          conditions: S.optional(__S(388, __c12, 4)),
+        }),
+      ).annotate({ identifier: "ClickStackClickHouseCASLPermission" });
+    case 6:
+      return S.Union([__S(387, __c12, 3), __S(389, __c12, 5)]);
+    case 7:
+      return S.Array(__S(390, __c12, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          permissions: __S(391, __c12, 7),
+          isPredefined: S.Boolean,
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackRole" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6718,8 +6014,8 @@ function __c42(j: number): any {
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
           orderBy: S.optional(S.String),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1376, __c43, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(448, __c14, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6730,10 +6026,10 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateClickStackSavedSearchRequest" });
   }
 }
-function __c43(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(128, __c4, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6744,8 +6040,8 @@ function __c43(j: number): any {
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
           orderBy: S.optional(S.String),
-          tags: S.optional(__S(96, __c3, 0)),
-          filters: S.optional(__S(1376, __c43, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(448, __c14, 0)),
           teamId: S.optional(S.String),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
@@ -6753,14 +6049,14 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ClickStackSavedSearch" });
   }
 }
-function __c44(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          body: S.optional(__S(1459, __c45, 19).pipe(T.HttpBody())),
+          body: S.optional(__S(531, __c16, 19).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6771,7 +6067,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateClickStackSourceRequest" });
   }
 }
-function __c45(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6781,7 +6077,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackQuerySetting" });
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6792,13 +6088,13 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackFilterSettingsColumn" });
     case 3:
-      return S.Array(__S(1442, __c45, 2));
+      return S.Array(__S(514, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           databaseName: S.String,
           tableName: S.String,
-          columns: __S(1443, __c45, 3),
+          columns: __S(515, __c16, 3),
         }),
       ).annotate({ identifier: "ClickStackSourceFilterSettings" });
     case 5:
@@ -6810,7 +6106,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackHighlightedAttributeExpression" });
     case 6:
-      return S.Array(__S(1445, __c45, 5));
+      return S.Array(__S(517, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6820,7 +6116,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ClickStackAggregatedColumn" });
     case 8:
-      return S.Array(__S(1447, __c45, 7));
+      return S.Array(__S(519, __c16, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6830,11 +6126,11 @@ function __c45(j: number): any {
           minGranularity: S.String,
           minDate: S.optional(S.NullOr(S.String)),
           timestampColumn: S.String,
-          aggregatedColumns: __S(1448, __c45, 8),
+          aggregatedColumns: __S(520, __c16, 8),
         }),
       ).annotate({ identifier: "ClickStackMaterializedView" });
     case 10:
-      return S.Array(__S(1449, __c45, 9));
+      return S.Array(__S(521, __c16, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -6852,9 +6148,9 @@ function __c45(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
           kind: S.String,
           connection: S.String,
-          from: __S(1312, __c41, 0),
-          querySettings: S.optional(__S(1441, __c45, 1)),
-          filterSettings: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          from: __S(352, __c11, 0),
+          querySettings: S.optional(__S(513, __c16, 1)),
+          filterSettings: S.optional(S.NullOr(__S(516, __c16, 4))),
           defaultTableSelectExpression: S.String,
           timestampValueExpression: S.String,
           serviceNameExpression: S.optional(S.NullOr(S.String)),
@@ -6877,10 +6173,10 @@ function __c45(j: number): any {
           useTextIndexForImplicitColumn: S.optional(S.NullOr(S.String)),
           mapKeyIndexMaxParts: S.optional(S.NullOr(S.Number)),
           mapKeyIndexPartSelection: S.optional(S.NullOr(S.String)),
-          highlightedTraceAttributeExpressions: S.optional(__S(1446, __c45, 6)),
-          highlightedRowAttributeExpressions: S.optional(__S(1446, __c45, 6)),
-          materializedViews: S.optional(__S(1450, __c45, 10)),
-          metadataMaterializedViews: S.optional(S.NullOr(__S(1451, __c45, 11))),
+          highlightedTraceAttributeExpressions: S.optional(__S(518, __c16, 6)),
+          highlightedRowAttributeExpressions: S.optional(__S(518, __c16, 6)),
+          materializedViews: S.optional(__S(522, __c16, 10)),
+          metadataMaterializedViews: S.optional(S.NullOr(__S(523, __c16, 11))),
         }),
       ).annotate({ identifier: "ClickStackLogSource" });
     case 13:
@@ -6892,9 +6188,9 @@ function __c45(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
           kind: S.String,
           connection: S.String,
-          from: __S(1312, __c41, 0),
-          querySettings: S.optional(__S(1441, __c45, 1)),
-          filterSettings: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          from: __S(352, __c11, 0),
+          querySettings: S.optional(__S(513, __c16, 1)),
+          filterSettings: S.optional(S.NullOr(__S(516, __c16, 4))),
           defaultTableSelectExpression: S.String,
           timestampValueExpression: S.String,
           durationExpression: S.String,
@@ -6922,12 +6218,12 @@ function __c45(j: number): any {
           useTextIndexForImplicitColumn: S.optional(S.NullOr(S.String)),
           mapKeyIndexMaxParts: S.optional(S.NullOr(S.Number)),
           mapKeyIndexPartSelection: S.optional(S.NullOr(S.String)),
-          highlightedTraceAttributeExpressions: S.optional(__S(1446, __c45, 6)),
-          highlightedRowAttributeExpressions: S.optional(__S(1446, __c45, 6)),
+          highlightedTraceAttributeExpressions: S.optional(__S(518, __c16, 6)),
+          highlightedRowAttributeExpressions: S.optional(__S(518, __c16, 6)),
           displayedTimestampValueExpression: S.optional(S.String),
           orderByExpression: S.optional(S.String),
-          materializedViews: S.optional(__S(1450, __c45, 10)),
-          metadataMaterializedViews: S.optional(S.NullOr(__S(1451, __c45, 11))),
+          materializedViews: S.optional(__S(522, __c16, 10)),
+          metadataMaterializedViews: S.optional(S.NullOr(__S(523, __c16, 11))),
         }),
       ).annotate({ identifier: "ClickStackTraceSource" });
     case 14:
@@ -6956,9 +6252,9 @@ function __c45(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
           kind: S.String,
           connection: S.String,
-          from: __S(1454, __c45, 14),
-          querySettings: S.optional(__S(1441, __c45, 1)),
-          metricTables: __S(1455, __c45, 15),
+          from: __S(526, __c16, 14),
+          querySettings: S.optional(__S(513, __c16, 1)),
+          metricTables: __S(527, __c16, 15),
           timestampValueExpression: S.String,
           resourceAttributesExpression: S.String,
           logSourceId: S.optional(S.NullOr(S.String)),
@@ -6974,8 +6270,8 @@ function __c45(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
           kind: S.String,
           connection: S.String,
-          from: __S(1312, __c41, 0),
-          querySettings: S.optional(__S(1441, __c45, 1)),
+          from: __S(352, __c11, 0),
+          querySettings: S.optional(__S(513, __c16, 1)),
           timestampValueExpression: S.optional(S.NullOr(S.String)),
           traceSourceId: S.String,
           resourceAttributesExpression: S.optional(S.String),
@@ -6990,8 +6286,8 @@ function __c45(j: number): any {
           disabled: S.optional(S.NullOr(S.Boolean)),
           kind: S.String,
           connection: S.String,
-          from: __S(1312, __c41, 0),
-          querySettings: S.optional(__S(1441, __c45, 1)),
+          from: __S(352, __c11, 0),
+          querySettings: S.optional(__S(513, __c16, 1)),
           timestampValueExpression: S.String,
           minAutoGranularity: S.optional(S.String),
           promqlBackend: S.optional(S.String),
@@ -6999,23 +6295,23 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ClickStackPromqlSource" });
     case 19:
       return S.Union([
-        __S(1452, __c45, 12),
-        __S(1453, __c45, 13),
-        __S(1456, __c45, 16),
-        __S(1457, __c45, 17),
-        __S(1458, __c45, 18),
+        __S(524, __c16, 12),
+        __S(525, __c16, 13),
+        __S(528, __c16, 16),
+        __S(529, __c16, 17),
+        __S(530, __c16, 18),
       ]);
   }
 }
-function __c46(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(1459, __c45, 19).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(531, __c16, 19).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateClickStackSourceResponse",
       });
   }
 }
-function __c47(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7027,8 +6323,8 @@ function __c47(j: number): any {
           url: S.String.pipe(T.SensitiveValue({})),
           description: S.optional(S.String),
           body: S.optional(S.String),
-          headers: S.optional(__S(1600, __c50, 0)),
-          queryParams: S.optional(__S(1600, __c50, 0)),
+          headers: S.optional(__S(672, __c21, 0)),
+          queryParams: S.optional(__S(672, __c21, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7039,7 +6335,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateClickStackWebhookRequest" });
   }
 }
-function __c48(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7068,29 +6364,29 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ClickStackGenericWebhook" });
     case 2:
       return S.Union([
-        __S(1536, __c48, 0),
-        __S(1536, __c48, 0),
-        __S(1537, __c48, 1),
-        __S(1536, __c48, 0),
-        __S(1536, __c48, 0),
+        __S(608, __c19, 0),
+        __S(608, __c19, 0),
+        __S(609, __c19, 1),
+        __S(608, __c19, 0),
+        __S(608, __c19, 0),
       ]);
   }
 }
-function __c49(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(1538, __c48, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(610, __c19, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateClickStackWebhookResponse",
       });
   }
 }
-function __c50(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c51(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7106,6 +6402,1198 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteClickStackAlertRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackDashboardId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClickStackDashboardRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackRoleId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClickStackRoleRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSavedSearchId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClickStackSavedSearchRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSourceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClickStackSourceRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAppId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackDeleteAppRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.Number),
+          requestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackDeleteAppResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackWebhookId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteClickStackWebhookRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAlertId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetClickStackAlertRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackDashboardId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetClickStackDashboardRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackRoleId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetClickStackRoleRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSavedSearchId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetClickStackSavedSearchRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSourceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetClickStackSourceRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
+          state: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackAlertsRequest" });
+    case 2:
+      return S.Array(__S(1752, __c54, 24));
+    case 3:
+      return S.suspend(() => __S(1122, __c35, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackAlertsResponse",
+      });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackDashboardsRequest" });
+    case 1:
+      return S.Array(__S(172, __c5, 12));
+    case 2:
+      return S.suspend(() => __S(1153, __c36, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackDashboardsResponse",
+      });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackRolesRequest" });
+    case 1:
+      return S.Array(__S(392, __c12, 8));
+    case 2:
+      return S.suspend(() => __S(1185, __c37, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackRolesResponse",
+      });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackSavedSearchesRequest" });
+    case 1:
+      return S.Array(__S(449, __c14, 1));
+    case 2:
+      return S.suspend(() => __S(1217, __c38, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackSavedSearchesResponse",
+      });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAppId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackGetAppRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackSourcesRequest" });
+    case 1:
+      return S.Array(__S(531, __c16, 19));
+    case 2:
+      return S.suspend(() => __S(1281, __c40, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackSourcesResponse",
+      });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickStackWebhooksRequest" });
+    case 1:
+      return S.Array(__S(610, __c19, 2));
+    case 2:
+      return S.suspend(() => __S(1313, __c41, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickStackWebhooksResponse",
+      });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAlertId: S.String.pipe(T.Label()),
+          dashboardId: S.optional(S.NullOr(S.String)),
+          tileId: S.optional(S.NullOr(S.String)),
+          savedSearchId: S.optional(S.NullOr(S.String)),
+          groupBy: S.optional(S.NullOr(S.String)),
+          chartConfig: S.optional(__S(1744, __c54, 16)),
+          threshold: S.Number,
+          thresholdMax: S.optional(S.NullOr(S.Number)),
+          interval: S.String,
+          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
+          scheduleStartAt: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.String),
+          thresholdType: S.String,
+          channel: S.optional(__S(1747, __c54, 19)),
+          channels: S.optional(__S(1748, __c54, 20)),
+          name: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(32, __c1, 0)),
+          message: S.optional(S.NullOr(S.String)),
+          note: S.optional(S.NullOr(S.String)),
+          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackAlertRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackDashboardId: S.String.pipe(T.Label()),
+          name: S.String,
+          tiles: __S(264, __c8, 8),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(171, __c5, 11)),
+          savedQuery: S.optional(S.NullOr(S.String)),
+          savedQueryLanguage: S.optional(S.NullOr(S.String)),
+          savedFilterValues: S.optional(__S(241, __c7, 17)),
+          containers: S.optional(__S(245, __c7, 21)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackDashboardRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackRoleId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          permissions: __S(391, __c12, 7),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackRoleRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSavedSearchId: S.String.pipe(T.Label()),
+          name: S.String,
+          sourceId: S.String,
+          select: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+          orderBy: S.optional(S.String),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(448, __c14, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackSavedSearchRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackSourceId: S.String.pipe(T.Label()),
+          body: S.optional(__S(531, __c16, 19).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackSourceRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackWebhookId: S.String.pipe(T.Label()),
+          name: S.String,
+          service: S.String,
+          url: S.String.pipe(T.SensitiveValue({})),
+          description: S.optional(S.String),
+          body: S.optional(S.String),
+          headers: S.optional(__S(672, __c21, 0)),
+          queryParams: S.optional(__S(672, __c21, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateClickStackWebhookRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          name: S.String,
+          tiles: __S(264, __c8, 8),
+          tags: S.optional(__S(32, __c1, 0)),
+          filters: S.optional(__S(297, __c9, 9)),
+          savedQuery: S.optional(S.NullOr(S.String)),
+          savedQueryLanguage: S.optional(S.NullOr(S.String)),
+          savedFilterValues: S.optional(__S(241, __c7, 17)),
+          containers: S.optional(__S(245, __c7, 21)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/validate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateClickStackDashboardRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          valid: S.Boolean,
+          errors: __S(1857, __c58, 1),
+          normalized: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "ClickStackValidateDashboardResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          name: S.String,
+          service: S.String,
+          url: S.String.pipe(T.SensitiveValue({})),
+          description: S.optional(S.String),
+          body: S.optional(S.String),
+          headers: S.optional(__S(672, __c21, 0)),
+          queryParams: S.optional(__S(672, __c21, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/validate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateClickStackWebhookRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackListAppsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          isShared: S.Boolean,
+          versionId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackAppListItem" });
+    case 2:
+      return S.Array(__S(1633, __c51, 1));
+    case 3:
+      return S.suspend(() => __S(1634, __c51, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ClickStackListAppsResponse",
+      });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAlertId: S.String.pipe(T.Label()),
+          mutedUntil: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackSilenceAlertRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          output: S.optional(S.String),
+          mantissa: S.optional(S.Number),
+          thousandSeparated: S.optional(S.Boolean),
+          average: S.optional(S.Boolean),
+          decimalBytes: S.optional(S.Boolean),
+          factor: S.optional(S.Number),
+          currencySymbol: S.optional(S.String),
+          numericUnit: S.optional(S.String),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackNumberFormat" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          aggFn: S.String,
+          valueExpression: S.optional(S.String),
+          alias: S.optional(S.String),
+          level: S.optional(S.Number),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+          metricName: S.optional(S.String),
+          metricType: S.optional(S.String),
+          periodAggFn: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+        }),
+      ).annotate({ identifier: "ClickStackSelectItem" });
+    case 2:
+      return S.Array(__S(1697, __c53, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          alias: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+        }),
+      ).annotate({ identifier: "ClickStackFormula" });
+    case 4:
+      return S.Array(__S(1699, __c53, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          alias: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackPromqlRangeExpression" });
+    case 6:
+      return S.Array(__S(1701, __c53, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          value: S.Number,
+          color: S.String,
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackNumericColorCondition" });
+    case 8:
+      return S.Array(S.Number);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          value: __S(1704, __c53, 8),
+          color: S.String,
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackBetweenColorCondition" });
+    case 10:
+      return S.Union([S.Number, S.String]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          value: __S(1706, __c53, 10),
+          color: S.String,
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackEqualityColorCondition" });
+    case 12:
+      return S.Union([__S(1703, __c53, 7), __S(1705, __c53, 9), __S(1707, __c53, 11)]);
+    case 13:
+      return S.Array(__S(1708, __c53, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          color: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackBackgroundChart" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          alias: S.optional(S.String),
+          queryType: S.optional(S.String),
+          reducer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackPromqlReducibleExpression" });
+    case 16:
+      return S.Array(__S(1711, __c53, 15));
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          displayType: S.String,
+          sourceId: S.String,
+          select: __S(1698, __c53, 2),
+          groupBy: S.optional(S.String),
+          asRatio: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          fillNulls: S.optional(S.Boolean),
+          fitYAxisToData: S.optional(S.Boolean),
+          lineInterpolation: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          compareToPreviousPeriod: S.optional(S.Boolean),
+          seriesLimit: S.optional(S.Number),
+          formulas: S.optional(__S(1700, __c53, 4)),
+          showOperandSeries: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertLineBuilderChartConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          connectionId: S.String,
+          sqlTemplate: S.String,
+          sourceId: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          compareToPreviousPeriod: S.optional(S.Boolean),
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          fitYAxisToData: S.optional(S.Boolean),
+          lineInterpolation: S.optional(S.String),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertLineRawSqlChartConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          sourceId: S.String,
+          granularity: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
+          legendTemplate: S.optional(S.String),
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          seriesLimit: S.optional(S.Number),
+          displayType: S.String,
+          compareToPreviousPeriod: S.optional(S.Boolean),
+          lineInterpolation: S.optional(S.String),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertLinePromqlChartConfig" });
+    case 3:
+      return S.Union([__S(1728, __c54, 0), __S(1729, __c54, 1), __S(1730, __c54, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          displayType: S.String,
+          sourceId: S.String,
+          select: __S(1698, __c53, 2),
+          groupBy: S.optional(S.String),
+          asRatio: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          fillNulls: S.optional(S.Boolean),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          seriesLimit: S.optional(S.Number),
+          formulas: S.optional(__S(1700, __c53, 4)),
+          showOperandSeries: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertBarBuilderChartConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          connectionId: S.String,
+          sqlTemplate: S.String,
+          sourceId: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertBarRawSqlChartConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          sourceId: S.String,
+          granularity: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
+          legendTemplate: S.optional(S.String),
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          seriesLimit: S.optional(S.Number),
+          displayType: S.String,
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertBarPromqlChartConfig" });
+    case 7:
+      return S.Union([__S(1732, __c54, 4), __S(1733, __c54, 5), __S(1734, __c54, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          displayType: S.String,
+          sourceId: S.String,
+          select: __S(1698, __c53, 2),
+          groupBy: S.optional(S.String),
+          asRatio: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          fillNulls: S.optional(S.Boolean),
+          lineInterpolation: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          seriesLimit: S.optional(S.Number),
+          formulas: S.optional(__S(1700, __c53, 4)),
+          showOperandSeries: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertStackedLineBuilderChartConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          connectionId: S.String,
+          sqlTemplate: S.String,
+          sourceId: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          lineInterpolation: S.optional(S.String),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertStackedLineRawSqlChartConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          sourceId: S.String,
+          granularity: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          expressions: __S(1702, __c53, 6),
+          legendTemplate: S.optional(S.String),
+          fillNulls: S.optional(S.Boolean),
+          alignDateRangeToGranularity: S.optional(S.Boolean),
+          seriesLimit: S.optional(S.Number),
+          displayType: S.String,
+          lineInterpolation: S.optional(S.String),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertStackedLinePromqlChartConfig" });
+    case 11:
+      return S.Union([__S(1736, __c54, 8), __S(1737, __c54, 9), __S(1738, __c54, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          displayType: S.String,
+          sourceId: S.String,
+          select: __S(1698, __c53, 2),
+          formulas: S.optional(__S(1700, __c53, 4)),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          color: S.optional(S.String),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          backgroundChart: S.optional(__S(1710, __c53, 14)),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertNumberBuilderChartConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          connectionId: S.String,
+          sqlTemplate: S.String,
+          sourceId: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          color: S.optional(S.String),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertNumberRawSqlChartConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          sourceId: S.String,
+          granularity: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          expressions: __S(1712, __c53, 16),
+          color: S.optional(S.String),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          backgroundChart: S.optional(__S(1710, __c53, 14)),
+          name: S.optional(S.String),
+          where: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertNumberPromqlChartConfig" });
+    case 15:
+      return S.Union([__S(1740, __c54, 12), __S(1741, __c54, 13), __S(1742, __c54, 14)]);
+    case 16:
+      return S.Union([
+        __S(1731, __c54, 3),
+        __S(1735, __c54, 7),
+        __S(1739, __c54, 11),
+        __S(1743, __c54, 15),
+      ]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          emailRecipients: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "ClickStackAlertChannelEmail" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          webhookId: S.String,
+          webhookService: S.optional(S.NullOr(S.String)),
+          slackChannelId: S.optional(S.NullOr(S.String)),
+          severity: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClickStackAlertChannelWebhook" });
+    case 19:
+      return S.Union([__S(1745, __c54, 17), __S(1746, __c54, 18)]);
+    case 20:
+      return S.Array(__S(1747, __c54, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          by: S.optional(S.NullOr(S.String)),
+          at: S.optional(S.String),
+          until: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAlertSilenced" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          type: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackAlertExecutionError" });
+    case 23:
+      return S.Array(__S(1750, __c54, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          dashboardId: S.optional(S.NullOr(S.String)),
+          tileId: S.optional(S.NullOr(S.String)),
+          savedSearchId: S.optional(S.NullOr(S.String)),
+          groupBy: S.optional(S.NullOr(S.String)),
+          chartConfig: S.optional(__S(1744, __c54, 16)),
+          threshold: S.optional(S.Number),
+          thresholdMax: S.optional(S.NullOr(S.Number)),
+          interval: S.optional(S.String),
+          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
+          scheduleStartAt: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.String),
+          thresholdType: S.optional(S.String),
+          channel: S.optional(__S(1747, __c54, 19)),
+          channels: S.optional(__S(1748, __c54, 20)),
+          name: S.optional(S.NullOr(S.String)),
+          message: S.optional(S.NullOr(S.String)),
+          note: S.optional(S.NullOr(S.String)),
+          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+          displayName: S.String,
+          tags: __S(32, __c1, 0),
+          id: S.optional(S.String),
+          state: S.optional(S.String),
+          teamId: S.optional(S.String),
+          silenced: S.optional(S.NullOr(__S(1749, __c54, 21))),
+          executionErrors: S.optional(__S(1751, __c54, 23)),
+          createdAt: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClickStackAlertResponse" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAlertId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackUnsilenceAlertRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          clickStackAppId: S.String.pipe(T.Label()),
+          name: S.String,
+          isShared: S.Boolean,
+          code: S.String,
+          purpose: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackUpdateAppRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          name: S.String,
+          isShared: S.optional(S.Boolean),
+          code: S.String,
+          purpose: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/validate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ClickStackValidateAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          isShared: S.optional(S.Boolean),
+          code: S.String,
+          purpose: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickStackAppInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          valid: S.Boolean,
+          errors: __S(1857, __c58, 1),
+          normalized: S.NullOr(__S(1825, __c57, 1)),
+        }),
+      ).annotate({ identifier: "ClickStackAppValidateResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackAppValidateResponseErrorsItem" });
+    case 1:
+      return S.Array(__S(1856, __c58, 0));
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          dashboardId: S.optional(S.NullOr(S.String)),
+          tileId: S.optional(S.NullOr(S.String)),
+          savedSearchId: S.optional(S.NullOr(S.String)),
+          groupBy: S.optional(S.NullOr(S.String)),
+          chartConfig: S.optional(__S(1744, __c54, 16)),
+          threshold: S.Number,
+          thresholdMax: S.optional(S.NullOr(S.Number)),
+          interval: S.String,
+          scheduleOffsetMinutes: S.optional(S.NullOr(S.Number)),
+          scheduleStartAt: S.optional(S.NullOr(S.String)),
+          source: S.optional(S.String),
+          thresholdType: S.String,
+          channel: S.optional(__S(1747, __c54, 19)),
+          channels: S.optional(__S(1748, __c54, 20)),
+          name: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(32, __c1, 0)),
+          message: S.optional(S.NullOr(S.String)),
+          note: S.optional(S.NullOr(S.String)),
+          numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateClickStackAlertRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

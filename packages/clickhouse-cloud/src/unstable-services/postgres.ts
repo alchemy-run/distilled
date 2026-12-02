@@ -613,6 +613,7 @@ export interface PostgresBlockingQuery {
   /** Time of the latest sample (RFC 3339). */
   lastSeen: string;
 }
+/** List of results. */
 export type PostgresBlockingQueriesGetListResponseBodyList = Array<PostgresBlockingQuery>;
 export type PostgresBlockingQueriesGetListResponse = PostgresBlockingQueriesGetListResponseBodyList;
 /** AWS region IDs, other than the service region, from which VPC endpoints can connect, such as `us-west-2`. The service region is always supported and must not be listed. Requires cross-region private endpoints to be enabled for the organization. */
