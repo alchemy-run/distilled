@@ -39919,15 +39919,12 @@ export type ShadowigmediainsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGMediaInsightsRequestPeriodList = Array<
-  ShadowigmediainsightsPeriodEnumParam | (string & {})
->;
 export type ListIGMediaInsightsRequestFieldsList = Array<string>;
 export interface ListIGMediaInsightsRequest {
   ig_media_id: string;
   breakdown?: ListIGMediaInsightsRequestBreakdownList | undefined;
   metric: ListIGMediaInsightsRequestMetricList;
-  period?: ListIGMediaInsightsRequestPeriodList | undefined;
+  period?: ShadowigmediainsightsPeriodEnumParam | (string & {}) | undefined;
   fields?: ListIGMediaInsightsRequestFieldsList | undefined;
   limit?: number | undefined;
   after?: string | undefined;
@@ -41101,7 +41098,7 @@ export interface ListIGUserForIGOnlyAPIInsightsRequest {
   after?: string | undefined;
   before?: string | undefined;
 }
-export type ListIGUserForIGOnlyAPIInsightsResponseDataList = Array<InsightsResult>;
+export type ListIGUserForIGOnlyAPIInsightsResponseDataList = Array<InstagramInsightsResult>;
 export type ListIGUserForIGOnlyAPIInsightsResponseSummaryMap = {
   [key: string]: unknown | undefined;
 };
@@ -77427,11 +77424,11 @@ export const listIGUserForIGOnlyAPIInsights: API.PaginatedOperationMethod<
   ListIGUserForIGOnlyAPIInsightsResponse,
   ListIGUserForIGOnlyAPIInsightsError,
   MetaBusinessOpContext,
-  InsightsResult
+  InstagramInsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(6560, __c205, 0) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsRequest>,
-    output: __S(56292, __c1759, 4) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsResponse>,
+    output: __S(5764, __c180, 4) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsResponse>,
     errors: [],
     serviceErrors: MetaBusinessServiceErrors,
     protocol: MetaBusinessProtocol,
@@ -91697,9 +91694,9 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
-          period: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
+          period: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -92319,8 +92316,8 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
           period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
@@ -92517,8 +92514,8 @@ function __c217(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
           period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
