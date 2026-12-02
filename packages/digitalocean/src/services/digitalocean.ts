@@ -9938,15 +9938,33 @@ export interface CreateReservedIPv6Response {
 }
 /** Environment variables for the sandbox. The values are secrets. */
 export type CreateSandboxRequestEnvVarsMap = { [key: string]: string | undefined };
+/** Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on. */
+export type SandboxNetworkAllowHostsList = Array<string>;
+/** Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted. */
+export type SandboxNetworkAllowIpsList = Array<string>;
+/** Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required. */
+export interface SandboxNetwork {
+  /** Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on. */
+  allow_hosts?: SandboxNetworkAllowHostsList | undefined;
+  /** Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted. */
+  allow_ips?: SandboxNetworkAllowIpsList | undefined;
+  /** The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only. */
+  vpc_uuid?: string | undefined;
+  /** The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`. */
+  subnet_uuid?: string | undefined;
+}
 export interface CreateSandboxRequest {
   /** The name of the template to create the sandbox from. */
   template: string;
   /** The size of the sandbox, as a size slug. It must be an enabled size. */
   size_slug: string;
-  /** Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet. */
+  /** Let the sandbox reach the internet. When unset or true and `network` is omitted, egress is unrestricted. When false and `network` is omitted, the sandbox can reach only the platform file-transfer host. It cannot be false when `network.allow_hosts`, `network.allow_ips`, or `network.vpc_uuid` is set. */
   allow_internet_access?: boolean | undefined;
   /** Environment variables for the sandbox. The values are secrets. */
   env_vars?: CreateSandboxRequestEnvVarsMap | undefined;
+  /** Start the sandbox from a `COMPLETE` snapshot of your team (see the sandbox snapshot endpoints). The sandbox resumes the captured memory and boot disk. `size_slug` must match the snapshot's source sandbox. `env_vars` must be empty: the snapshot keeps its environment. */
+  restore_from_snapshot_id?: string | undefined;
+  network?: SandboxNetwork | undefined;
 }
 /** The state of a sandbox. Destroying, destroyed, and failed sandboxes are not returned. - `SANDBOX_STATE_RUNNING`: The sandbox is ready to use. - `SANDBOX_STATE_PAUSED`: The sandbox is paused. - `SANDBOX_STATE_CREATING`: The sandbox is still being created and cannot be used yet. CreateSandbox answers only after the sandbox is running, so only a concurrent get or list sees this state. */
 export type SandboxState =
@@ -29113,7 +29131,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(3201, __c100, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(3264, __c102, 0) as any as S.Schema<CreateSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -47157,10 +47175,21 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allow_hosts: S.optional(__S(160, __c5, 0)),
+          allow_ips: S.optional(__S(160, __c5, 0)),
+          vpc_uuid: S.optional(S.String),
+          subnet_uuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SandboxNetwork" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           template: S.String,
           size_slug: S.String,
           allow_internet_access: S.optional(S.Boolean),
           env_vars: S.optional(__S(13760, __c430, 0)),
+          restore_from_snapshot_id: S.optional(S.String),
+          network: S.optional(__S(3200, __c100, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
   }
