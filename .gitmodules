@@ -683,3 +683,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-linkedin.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/wechat-official-account/specs/spec-mirror-wechat-official-account"]
+	path = packages/wechat-official-account/specs/spec-mirror-wechat-official-account
+	url = https://github.com/distilled-mirror/spec-mirror-wechat-official-account.git
+	ignore = dirty
+	shallow = true

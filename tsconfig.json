@@ -238,6 +238,8 @@
     {
       "path": "./packages/vercel/tsconfig.scripts.json"
     },
+    { "path": "./packages/wechat-official-account/tsconfig.json" },
+    { "path": "./packages/wechat-official-account/tsconfig.scripts.json" },
     {
       "path": "./packages/whatsapp/tsconfig.json"
     },
