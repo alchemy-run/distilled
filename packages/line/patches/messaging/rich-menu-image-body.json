@@ -1,0 +1,29 @@
+{
+  "description": "Upload rich menu image sends the image itself as the request body. The spec declares it as a `*/*` body of `type: string, format: binary`, a media type the converter does not read (it reads JSON, form and multipart bodies), so the operation had no member for the image. LINE's reference (https://developers.line.biz/en/reference/messaging-api/#upload-rich-menu-image) asks for `Content-Type: image/jpeg` or `image/png` and the image as the body. Model the raw image bytes and the Content-Type header.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#SetRichMenuImageRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The rich menu image, JPEG or PNG."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#SetRichMenuImageRequest/members/contentType",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Media type of the image: `image/jpeg` or `image/png`."
+        }
+      }
+    }
+  ]
+}

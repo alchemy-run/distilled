@@ -173,6 +173,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "meta-threads",
       "linkedin",
       "pinterest",
+      "line",
       "resend",
       "whatsapp",
       "wechat-official-account",
@@ -226,6 +227,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   x: "twitter tweets posts social media direct messages",
   pinterest: "pins boards social media ads analytics catalogs",
   whatsapp: "meta messaging cloud api business templates chat",
+  line: "messaging api bot chat official account rich menu liff audiences insight",
   "wechat-official-account":
     "weixin mp official accounts platform drafts publishing media comments messages china",
   "meta-business":
