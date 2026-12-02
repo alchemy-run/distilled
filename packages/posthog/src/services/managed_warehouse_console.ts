@@ -74,6 +74,60 @@ export class NotFound
   declare readonly body?: ConsoleError | string;
 }
 
+/** SQL editor variables by id, in the shape a HogQL query takes. They fill the {variables} placeholders. */
+export type CreateManagedWarehouseConsoleEstimateRequestVariablesMap = {
+  [key: string]: unknown | undefined;
+};
+/** HogQL filters, in the shape a HogQL query takes. They fill the {filters} placeholders. */
+export type CreateManagedWarehouseConsoleEstimateRequestFiltersMap = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateManagedWarehouseConsoleEstimateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The SQL editor query to estimate, HogQL or raw Trino SQL. */
+  query: string;
+  /** True when the query is raw Trino SQL. False when it is HogQL. */
+  send_raw_query?: boolean | undefined;
+  /** SQL editor variables by id, in the shape a HogQL query takes. They fill the {variables} placeholders. */
+  variables?: CreateManagedWarehouseConsoleEstimateRequestVariablesMap | null | undefined;
+  /** HogQL filters, in the shape a HogQL query takes. They fill the {filters} placeholders. */
+  filters?: CreateManagedWarehouseConsoleEstimateRequestFiltersMap | null | undefined;
+}
+export interface QueryEstimateTable {
+  /** Trino catalog the query reads. */
+  catalog: string;
+  /** Schema the table lives in. */
+  schema: string;
+  /** Table name. */
+  table: string;
+  /** Bytes of live data files, or null when the table is not in the storage listing. */
+  size_bytes: number | null;
+  /** Whether the query limits at least one column of this table. */
+  has_filter: boolean;
+}
+/** Tables the query reads. */
+export type QueryEstimateResponseTablesList = Array<QueryEstimateTable>;
+/** * `no_filter_on_large_table` - No filter on a large table * `exceeds_cap` - Exceeds the per-query cap * `size_unknown` - Size unknown */
+export type QueryEstimateWarningEnum = "no_filter_on_large_table" | "exceeds_cap" | "size_unknown";
+/** Things to check before running the query. */
+export type QueryEstimateResponseWarningsList = Array<QueryEstimateWarningEnum>;
+export interface QueryEstimateResponse {
+  /** Tables the query reads. */
+  tables: QueryEstimateResponseTablesList;
+  /** Stored size of the distinct tables the query reads. A query that reads a table more than once can scan more. Null when no table size is known. */
+  upper_bound_bytes: number | null;
+  /** Compute cost of upper_bound_bytes at the marginal rate, before the monthly free tier. Null when unknown. */
+  estimated_cost_usd: string | null;
+  /** The organization's per-query scan cap, or null for no cap. */
+  cap_bytes: number | null;
+  /** Whether upper_bound_bytes is above the cap. A query that reads a table more than once can scan more than that figure. */
+  exceeds_cap: boolean;
+  /** False when a table has an unknown size, so upper_bound_bytes may be too low. */
+  complete: boolean;
+  /** Things to check before running the query. */
+  warnings: QueryEstimateResponseWarningsList;
+}
 /** * `reader` - Read only * `user` - Read and write */
 export type LoginModeEnum = "reader" | "user";
 export interface CreateManagedWarehouseConsoleLoginRequest {
@@ -365,6 +419,24 @@ export interface ConsoleError {
   /** What went wrong and what to do next. */
   error: string;
 }
+export type CreateManagedWarehouseConsoleEstimateError = BadRequest | NotFound | PosthogOpError;
+/** Estimate a managed warehouse query Plan the query without running it and report the tables it reads, their stored size and the compute cost of that size, before the monthly free tier. The size counts each table once, so a query that reads a table more than once can scan more. Callers without access to every project of the organization get the tables with unknown sizes. */
+export const createManagedWarehouseConsoleEstimate: API.OperationMethod<
+  CreateManagedWarehouseConsoleEstimateRequest,
+  QueryEstimateResponse,
+  CreateManagedWarehouseConsoleEstimateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CreateManagedWarehouseConsoleEstimateRequest>,
+  output: __S(116, __c7, 4) as any as S.Schema<QueryEstimateResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateManagedWarehouseConsoleEstimate",
+}));
+
 export type CreateManagedWarehouseConsoleLoginError =
   | BadRequest
   | Forbidden
@@ -377,8 +449,8 @@ export const createManagedWarehouseConsoleLogin: API.OperationMethod<
   CreateManagedWarehouseConsoleLoginError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateManagedWarehouseConsoleLoginRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<WarehouseLoginCredential>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreateManagedWarehouseConsoleLoginRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<WarehouseLoginCredential>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -395,8 +467,8 @@ export const getManagedWarehouseConsoleLogin: API.OperationMethod<
   GetManagedWarehouseConsoleLoginError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetManagedWarehouseConsoleLoginRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<WarehouseLoginList>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetManagedWarehouseConsoleLoginRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<WarehouseLoginList>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -413,8 +485,8 @@ export const getManagedWarehouseConsoleQuery: API.OperationMethod<
   GetManagedWarehouseConsoleQueryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetManagedWarehouseConsoleQueryRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<QueryHistoryResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetManagedWarehouseConsoleQueryRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<QueryHistoryResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -431,8 +503,8 @@ export const getManagedWarehouseConsoleSettings: API.OperationMethod<
   GetManagedWarehouseConsoleSettingsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetManagedWarehouseConsoleSettingsRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<ConsoleSettings>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetManagedWarehouseConsoleSettingsRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<ConsoleSettings>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -449,8 +521,8 @@ export const getManagedWarehouseConsoleStorage: API.OperationMethod<
   GetManagedWarehouseConsoleStorageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetManagedWarehouseConsoleStorageRequest>,
-  output: __S(196, __c12, 4) as any as S.Schema<StorageResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetManagedWarehouseConsoleStorageRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<StorageResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -467,8 +539,8 @@ export const getManagedWarehouseConsoleUsage: API.OperationMethod<
   GetManagedWarehouseConsoleUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetManagedWarehouseConsoleUsageRequest>,
-  output: __S(216, __c13, 8) as any as S.Schema<UsageSummary>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetManagedWarehouseConsoleUsageRequest>,
+  output: __S(280, __c17, 8) as any as S.Schema<UsageSummary>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -489,8 +561,8 @@ export const managedWarehouseConsoleLoginsDestroy: API.OperationMethod<
   ManagedWarehouseConsoleLoginsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsDestroyRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsDestroyResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsDestroyRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsDestroyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -511,8 +583,8 @@ export const managedWarehouseConsoleLoginsRotateCreate: API.OperationMethod<
   ManagedWarehouseConsoleLoginsRotateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsRotateCreateRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<WarehouseLoginCredential>,
+  input: __S(48, __c3, 0) as any as S.Schema<ManagedWarehouseConsoleLoginsRotateCreateRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<WarehouseLoginCredential>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -533,8 +605,8 @@ export const managedWarehouseConsoleQueriesCancelCreate: API.OperationMethod<
   ManagedWarehouseConsoleQueriesCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ManagedWarehouseConsoleQueriesCancelCreateRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<ManagedWarehouseConsoleQueriesCancelCreateResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ManagedWarehouseConsoleQueriesCancelCreateRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ManagedWarehouseConsoleQueriesCancelCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -555,8 +627,8 @@ export const updateManagedWarehouseConsoleLoginsPartial: API.OperationMethod<
   UpdateManagedWarehouseConsoleLoginsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<UpdateManagedWarehouseConsoleLoginsPartialRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<WarehouseLogin>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateManagedWarehouseConsoleLoginsPartialRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<WarehouseLogin>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -576,8 +648,8 @@ export const updateManagedWarehouseConsoleSettingsPartial: API.OperationMethod<
   UpdateManagedWarehouseConsoleSettingsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<UpdateManagedWarehouseConsoleSettingsPartialRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<ConsoleSettings>,
+  input: __S(96, __c6, 0) as any as S.Schema<UpdateManagedWarehouseConsoleSettingsPartialRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<ConsoleSettings>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -606,6 +678,31 @@ function __c1(j: number): any {
           username: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/managed_warehouse_console/logins/{username}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ManagedWarehouseConsoleLoginsDestroyRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "ManagedWarehouseConsoleLoginsDestroyResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          username: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
             method: "POST",
             uri: "/api/projects/{project_id}/managed_warehouse_console/logins/{username}/rotate/",
             code: 200,
@@ -614,7 +711,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ManagedWarehouseConsoleLoginsRotateCreateRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -632,7 +729,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ManagedWarehouseConsoleQueriesCancelCreateRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -650,7 +747,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateManagedWarehouseConsoleLoginsPartialRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -668,7 +765,59 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateManagedWarehouseConsoleSettingsPartialRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          query: S.String,
+          send_raw_query: S.optional(S.Boolean),
+          variables: S.optional(S.NullOr(__S(128, __c8, 0))),
+          filters: S.optional(S.NullOr(__S(128, __c8, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/managed_warehouse_console/estimate/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateManagedWarehouseConsoleEstimateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          catalog: S.String,
+          schema: S.String,
+          table: S.String,
+          size_bytes: S.NullOr(S.Number),
+          has_filter: S.Boolean,
+        }),
+      ).annotate({ identifier: "QueryEstimateTable" });
+    case 2:
+      return S.Array(__S(113, __c7, 1));
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          tables: __S(114, __c7, 2),
+          upper_bound_bytes: S.NullOr(S.Number),
+          estimated_cost_usd: S.NullOr(S.String),
+          cap_bytes: S.NullOr(S.Number),
+          exceeds_cap: S.Boolean,
+          complete: S.Boolean,
+          warnings: __S(115, __c7, 3),
+        }),
+      ).annotate({ identifier: "QueryEstimateResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -686,18 +835,18 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateManagedWarehouseConsoleLoginRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          login: __S(112, __c7, 0),
+          login: __S(176, __c11, 0),
           password: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "WarehouseLoginCredential" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -715,7 +864,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "WarehouseLogin" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -730,16 +879,16 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "GetManagedWarehouseConsoleLoginRequest" });
     case 1:
-      return S.Array(__S(112, __c7, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logins: __S(129, __c8, 1),
+          logins: __S(193, __c12, 1),
         }),
       ).annotate({ identifier: "WarehouseLoginList" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -787,17 +936,17 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "QueryHistoryRow" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          queries: __S(146, __c9, 2),
+          queries: __S(210, __c13, 2),
           next_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "QueryHistoryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -813,7 +962,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetManagedWarehouseConsoleSettingsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -824,7 +973,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ConsoleSettings" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -851,22 +1000,20 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "StorageTable" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
-      return S.Record(S.String, S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          tables: __S(194, __c12, 2),
+          tables: __S(258, __c16, 2),
           total_bytes: S.Number,
           pending_deletion_files: S.Number,
           read_at: S.NullOr(S.String),
-          maintenance: S.NullOr(__S(195, __c12, 3)),
+          maintenance: S.NullOr(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "StorageResponse" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -912,7 +1059,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "UsageDaily" });
     case 4:
-      return S.Array(__S(211, __c13, 3));
+      return S.Array(__S(275, __c17, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -924,7 +1071,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "UsageBreakdown" });
     case 6:
-      return S.Array(__S(213, __c13, 5));
+      return S.Array(__S(277, __c17, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -937,40 +1084,15 @@ function __c13(j: number): any {
         S.Struct({
           period_start: S.String,
           period_end: S.String,
-          compute: __S(209, __c13, 1),
-          storage: __S(210, __c13, 2),
+          compute: __S(273, __c17, 1),
+          storage: __S(274, __c17, 2),
           total_estimated_cost_usd: S.String,
           forecast_total_usd: S.NullOr(S.String),
-          daily: __S(212, __c13, 4),
-          breakdown: __S(214, __c13, 6),
-          budget: __S(215, __c13, 7),
+          daily: __S(276, __c17, 4),
+          breakdown: __S(278, __c17, 6),
+          budget: __S(279, __c17, 7),
         }),
       ).annotate({ identifier: "UsageSummary" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          username: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/managed_warehouse_console/logins/{username}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ManagedWarehouseConsoleLoginsDestroyRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "ManagedWarehouseConsoleLoginsDestroyResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

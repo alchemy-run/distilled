@@ -7458,6 +7458,7 @@ export type IntegrationKind =
   | "google-pubsub"
   | "google-cloud-service-account"
   | "google-cloud-storage"
+  | "google-admob"
   | "google-ads"
   | "google-analytics"
   | "google-calendar"
@@ -12593,7 +12594,7 @@ export interface MinimalHedgehogConfig {
   skin?: HedgehogActorSkinOption | (string & {}) | null | undefined;
   use_as_profile?: boolean | undefined;
 }
-export type Type = "human" | "service_account";
+export type UserTypeEnumApi = "human" | "service_account";
 export interface UserBasicType {
   distinct_id?: string | undefined;
   email?: string | undefined;
@@ -12603,7 +12604,7 @@ export interface UserBasicType {
   is_email_verified?: unknown | undefined;
   last_name?: string | null | undefined;
   role_at_organization?: string | null | undefined;
-  type?: Type | (string & {}) | null | undefined;
+  type?: UserTypeEnumApi | (string & {}) | null | undefined;
   uuid?: string | undefined;
 }
 export type FeatureFlagGroupTypePropertiesItem =
