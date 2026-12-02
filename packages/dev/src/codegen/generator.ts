@@ -531,9 +531,14 @@ export interface SdkSpec {
   /**
    * Member trait whose value is the member's own key dictionary (also listed
    * in `memberTraitPipes`). An opaque-cases union cannot carry member pipes,
-   * so each case's dictionaries go on `T.UnionCases` instead.
+   * so each case's dictionaries go on `T.UnionCases` instead, and
+   * `unionKeyDictionary` gives the union its own `T.KeyDictionary`, emitted
+   * once per distinct dictionary as a `KEY_DICTIONARY_<n>` header const.
    */
   readonly memberKeyDictionaryTrait?: string;
+  readonly unionKeyDictionary?: (
+    id: string,
+  ) => Record<string, string | ReadonlyArray<string>> | undefined;
   /** Full override of union emission. */
   readonly union?: (ctx: {
     readonly name: string;
@@ -1086,6 +1091,24 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   // pipes. References are already resolved to names at this point, so a
   // difference anywhere in the tree shows up as different text.
   const structBodies = new Map<string, { id: string; name: string }>();
+  const sharedKeyDictionaries = new Map<string, string>();
+  const sharedKeyDictionary = (dict: Record<string, string | ReadonlyArray<string>>): string => {
+    const json = JSON.stringify(dict);
+    let constName = sharedKeyDictionaries.get(json);
+    if (constName === undefined) {
+      constName = `KEY_DICTIONARY_${sharedKeyDictionaries.size + 1}`;
+      sharedKeyDictionaries.set(json, constName);
+    }
+    return constName;
+  };
+  const extendedKeyDictionary = (json: string): string | undefined => {
+    const root = spec.rootKeyDictionary?.dict;
+    if (root === undefined) return undefined;
+    const extension = Object.entries(JSON.parse(json)).filter(([tsName]) => !(tsName in root));
+    if (JSON.stringify({ ...root, ...Object.fromEntries(extension) }) !== json) return undefined;
+    if (extension.length === 0) return "KEY_DICTIONARY";
+    return `{ ...KEY_DICTIONARY, ${extension.map(([tsName, wire]) => `${JSON.stringify(tsName)}: ${JSON.stringify(wire)}`).join(", ")} }`;
+  };
   // Set when any error carries CATEGORY_TRAIT, so the header only imports
   // the category module when something actually uses it.
   let usesCategories = false;
@@ -1200,11 +1223,17 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         // root with its payload, and so does the TS type they imply.
         const rootMember: EmittedMember = { ...memberInfos(d, id)[0]!, nullable };
         const traitPipes = traitTablePipes(rootMember);
+        const rootUnionDictionary =
+          spec.unionStyle === "opaque-cases" && shapes[m.target]?.type === "union"
+            ? spec.unionKeyDictionary?.(m.target)
+            : undefined;
         const rootPipes = [
           soleMemberRoot.rootPipe,
           ...traitPipes,
           ...(spec.rootKeyDictionary && opIoShapes.has(id)
-            ? [`T.KeyDictionary(KEY_DICTIONARY)`]
+            ? [
+                `T.KeyDictionary(${rootUnionDictionary ? sharedKeyDictionary(rootUnionDictionary) : "KEY_DICTIONARY"})`,
+              ]
             : []),
         ];
         const rootType =
@@ -1412,9 +1441,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           ...(disc ? [JSON.stringify(disc)] : hasDictionaries ? ["undefined"] : []),
           ...(hasDictionaries ? [JSON.stringify(dictionaries)] : []),
         ];
+        const unionDictionary = spec.unionKeyDictionary?.(id);
+        const pipes = [
+          `T.UnionCases(${args.join(", ")})`,
+          ...(unionDictionary ? [`T.KeyDictionary(${sharedKeyDictionary(unionDictionary)})`] : []),
+        ];
         out.push(
           `export type ${name} = ${caseTargets.map((t) => tsRefAt(t, id)).join(" | ") || "unknown"};`,
-          `export const ${name} = ${pure}S.Unknown.pipe(T.UnionCases(${args.join(", ")}));\n`,
+          `export const ${name} = ${pure}S.Unknown.pipe(${pipes.join(", ")});\n`,
         );
       } else {
         throw new Error(`no union emission configured for shape ${id} — set unionStyle or union`);
@@ -1944,10 +1978,19 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       (spec.rootKeyDictionary
         ? `/** ${spec.rootKeyDictionary.doc} */\n` +
           `const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = ${JSON.stringify(spec.rootKeyDictionary.dict)};\n\n`
-        : "")
+        : "") +
+      [...sharedKeyDictionaries]
+        .map(
+          ([json, constName]) =>
+            `const ${constName}: Record<string, string | ReadonlyArray<string>> = ${extendedKeyDictionary(json) ?? json};\n\n`,
+        )
+        .join("")
     );
   };
 
+  if (spec.header && sharedKeyDictionaries.size > 0) {
+    throw new Error("unionKeyDictionary emits its consts in the default header — drop header");
+  }
   const header = (spec.header ?? defaultHeader)({
     hasPaginated: paginatedOutputs.size > 0,
     model,

@@ -45,10 +45,13 @@ const memberName = (n: string) => {
   return lowerFirst(camel(stripped));
 };
 
-const unionMemberWireNames = (shapes: Record<string, any>): Map<string, Set<string>> => {
+const unionMemberWireNames = (
+  shapes: Record<string, any>,
+  unionId: string,
+): Map<string, Set<string>> => {
   const wireNames = new Map<string, Set<string>>();
   const visited = new Set<string>();
-  const pending = Object.keys(shapes).filter((id) => shapes[id].type === "union");
+  const pending = [unionId];
   for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
     if (visited.has(id)) continue;
     visited.add(id);
@@ -71,23 +74,19 @@ const unionMemberWireNames = (shapes: Record<string, any>): Map<string, Set<stri
   return wireNames;
 };
 
-const memberTsNames = (shapes: Record<string, any>): Set<string> =>
-  new Set(
-    Object.values<any>(shapes)
-      .filter((shape) => shape.type === "structure")
-      .flatMap((shape) => memberBases(shape, memberName).map((member) => member.tsName)),
-  );
-
 const wireSpellings = (entry: string | ReadonlyArray<string>): ReadonlyArray<string> =>
   typeof entry === "string" ? [entry] : entry;
 
-const keyDictionaryOf = (model: any): KeyDictionary | undefined => {
-  const shapes: Record<string, any> = model.shapes ?? {};
-  const curated: KeyDictionary = model.metadata?.keyDictionary ?? {};
-  const derived: KeyDictionary = {};
+const unionKeyDictionary = (
+  shapes: Record<string, any>,
+  unionId: string,
+  curated: KeyDictionary,
+): { dictionary: KeyDictionary; ambiguous: string[]; contested: string[] } => {
+  const reachable = unionMemberWireNames(shapes, unionId);
+  const derived: Array<[string, string]> = [];
   const wireOwners = new Map<string, string>();
   const ambiguous: string[] = [];
-  for (const [tsName, spellings] of unionMemberWireNames(shapes)) {
+  for (const [tsName, spellings] of reachable) {
     const [wireName] = spellings;
     if (wireName === undefined) continue;
     if (spellings.size > 1) {
@@ -100,14 +99,8 @@ const keyDictionaryOf = (model: any): KeyDictionary | undefined => {
       continue;
     }
     wireOwners.set(wireName, tsName);
-    if (!(tsName in curated) && wireName !== tsName) derived[tsName] = wireName;
+    if (!(tsName in curated) && wireName !== tsName) derived.push([tsName, wireName]);
   }
-  if (ambiguous.length > 0) {
-    throw new Error(
-      `union members share a TS name across wire names, or a wire name across TS names; settle each in the model's /metadata/keyDictionary: ${ambiguous.join("; ")}`,
-    );
-  }
-  const members = memberTsNames(shapes);
   const contested: string[] = [];
   const kept = Object.entries(curated).filter(([tsName, entry]) => {
     const owners = wireSpellings(entry).flatMap((wireName) => {
@@ -115,24 +108,45 @@ const keyDictionaryOf = (model: any): KeyDictionary | undefined => {
       return owner !== undefined && owner !== tsName ? [`${wireName} -> ${owner}`] : [];
     });
     if (owners.length === 0) return true;
-    if (members.has(tsName)) contested.push(`${tsName} (${owners.join(", ")})`);
+    if (reachable.has(tsName)) contested.push(`${tsName} (${owners.join(", ")})`);
     return false;
   });
-  if (contested.length > 0) {
+  derived.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return { dictionary: Object.fromEntries([...kept, ...derived]), ambiguous, contested };
+};
+
+const unionKeyDictionaries = (model: any): Map<string, KeyDictionary> => {
+  const shapes: Record<string, any> = model.shapes ?? {};
+  const curated: KeyDictionary = model.metadata?.keyDictionary ?? {};
+  const dictionaries = new Map<string, KeyDictionary>();
+  const ambiguous: string[] = [];
+  const contested: string[] = [];
+  for (const id of Object.keys(shapes).filter((id) => shapes[id].type === "union")) {
+    const union = unionKeyDictionary(shapes, id, curated);
+    ambiguous.push(...union.ambiguous.map((problem) => `${id}: ${problem}`));
+    contested.push(...union.contested.map((problem) => `${id}: ${problem}`));
+    if (JSON.stringify(union.dictionary) !== JSON.stringify(curated)) {
+      dictionaries.set(id, union.dictionary);
+    }
+  }
+  if (ambiguous.length > 0) {
     throw new Error(
-      `curated key dictionary entries claim wire names that spec union members own, and their TS names are members elsewhere in the model; settle each in the model's /metadata/keyDictionary: ${contested.join("; ")}`,
+      `union members share a TS name across wire names, or a wire name across TS names; settle each in the model's /metadata/keyDictionary: ${ambiguous.join("; ")}`,
     );
   }
-  const entries = [...kept, ...Object.entries(derived)].sort(([a], [b]) =>
-    a < b ? -1 : a > b ? 1 : 0,
-  );
-  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+  if (contested.length > 0) {
+    throw new Error(
+      `curated key dictionary entries claim wire names that spec union members own, and their TS names are members of the same union; settle each in the model's /metadata/keyDictionary: ${contested.join("; ")}`,
+    );
+  }
+  return dictionaries;
 };
 
 /** Cloudflare's provider spec for the shared smithy→SDK compiler. */
 const makeCfSpec = (
   keyDictionary?: KeyDictionary,
   opAliases?: Array<{ alias: string; target: string }>,
+  unionDictionaries?: ReadonlyMap<string, KeyDictionary>,
 ): SdkSpec => ({
   memberName,
   nullableTrait: NULLABLE_TRAIT,
@@ -225,7 +239,7 @@ const makeCfSpec = (
     ? {
         rootKeyDictionary: {
           dict: keyDictionary,
-          doc: "Fallback camelCase→wire mapping for opaque content (union member keys from the spec, plus entries mined from the distilled SDK).",
+          doc: "Fallback camelCase→wire mapping for opaque content (mined from the distilled SDK).",
         },
       }
     : {}),
@@ -259,6 +273,7 @@ const makeCfSpec = (
   // A union case's member-level dictionary (`{}` on a Worker binding's
   // `json` or `props`) travels on `T.UnionCases`.
   memberKeyDictionaryTrait: KEY_DICTIONARY_TRAIT,
+  unionKeyDictionary: (id) => unionDictionaries?.get(id),
 
   operationDecl: {
     contextType: "CloudflareOpContext",
@@ -282,7 +297,12 @@ runGeneratorCli({
   unstableOutDir: "src/unstable-services",
   // Per-service fallback key dictionary and route aliases arrive via the
   // model's metadata (baked into .generated-specs by spec-to-smithy).
-  spec: (model) => makeCfSpec(keyDictionaryOf(model), model.metadata?.opAliases),
+  spec: (model) =>
+    makeCfSpec(
+      model.metadata?.keyDictionary,
+      model.metadata?.opAliases,
+      unionKeyDictionaries(model),
+    ),
   // R2's S3 API, under the R2 import path; the layer is hand-written.
   append: (resource) =>
     resource === "r2" ? 'export { layerS3, S3CredentialsError } from "../layer-s3.ts";' : undefined,
