@@ -4,7 +4,7 @@
  *
  * The spec mirror saves the Markdown twin of every API page, in Chinese and
  * in English (see
- * stacks/distilled-submodules/spec-repos/wechat-official-account/fetch-specs.ts).
+ * stacks/distilled-submodules/spec-repos/wechat/fetch-specs.ts).
  * Every page has the same layout:
  *
  *   # <title>

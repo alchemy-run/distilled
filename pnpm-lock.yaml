@@ -2723,7 +2723,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
-  packages/wechat-official-account:
+  packages/wechat:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*

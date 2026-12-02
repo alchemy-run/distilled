@@ -1,7 +1,14 @@
-# @distilled.cloud/wechat-official-account
+# @distilled.cloud/wechat
 
-Effect-native SDK for the [WeChat Official Account API](https://developers.weixin.qq.com/doc/service/api/?lang=en)
-(Weixin Official Accounts Platform, `api.weixin.qq.com`), generated from its
+Effect-native SDK for WeChat's developer APIs. One service per WeChat API:
+
+| Service | Import | API |
+| --- | --- | --- |
+| Official Account | `@distilled.cloud/wechat` (the package root) or `@distilled.cloud/wechat/official-account` | [WeChat Official Account API](https://developers.weixin.qq.com/doc/service/api/?lang=en) (Weixin Official Accounts Platform, `api.weixin.qq.com`) |
+
+## Official Account
+
+The Official Account service is generated from its
 [API reference](https://developers.weixin.qq.com/doc/service/api/?lang=en).
 
 WeChat publishes no OpenAPI document. The spec mirror
@@ -20,7 +27,7 @@ named from WeChat's own API name (`addMaterial`, `addDraft` for `draft_add`,
 ## Installation
 
 ```bash
-npm install @distilled.cloud/wechat-official-account effect
+npm install @distilled.cloud/wechat effect
 ```
 
 ## Quick start
@@ -32,7 +39,7 @@ and read the publishing job's status.
 import { readFile } from "node:fs/promises";
 import { Effect, Layer } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import * as WeChat from "@distilled.cloud/wechat-official-account";
+import * as WeChat from "@distilled.cloud/wechat";
 
 const program = (cover: Blob) =>
   Effect.gen(function* () {
