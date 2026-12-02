@@ -45,13 +45,14 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import {
   applySandboxScope,
+  callTargetsOther,
   checkSandboxScope,
   Credentials,
   type Config,
   type SandboxScope,
 } from "./credentials.ts";
 import { DaytonaParseError, TokenRequestFailed } from "./errors.ts";
-import { requestHeaders, toolboxRoot } from "./protocol.ts";
+import { requestHeaders, toolboxRoot, withCallSandbox } from "./protocol.ts";
 import { resizeProcess, type ProcessDto, type ResizeProcessError } from "./services/processes.ts";
 import { mintSandboxAccessToken } from "./services/sandboxes.ts";
 import { closeCodeOf, openWebSocket, toWebSocketUrl } from "./websocket.ts";
@@ -85,6 +86,8 @@ export class ToolboxStreamError
     status: /*@__PURE__*/ Lite.optional(Lite.Number),
     /** The error envelope's `code`, when the daemon sent one. */
     code: /*@__PURE__*/ Lite.optional(Lite.String),
+    /** With `CURSOR_EXPIRED`: the first surviving log cursor, to resume from. */
+    firstAvailableCursor: /*@__PURE__*/ Lite.optional(Lite.String),
   }).pipe(Category.withServerError) {}
 
 /**
@@ -108,10 +111,14 @@ export type ToolboxSetupError = ConfigError | TokenRequestFailed;
 
 const resolveCredentials = Effect.flatten(Credentials);
 
+/** The credentials for a toolbox call, with its own `sandboxId` when it names one. */
+const credentialsFor = (sandboxId: string | undefined) => withCallSandbox(sandboxId);
+
 /** The `{ code, message }` of Daytona's error envelope. */
 const ErrorEnvelopeFields = /*@__PURE__*/ Schema.Struct({
   code: /*@__PURE__*/ Schema.optional(Schema.String),
   message: /*@__PURE__*/ Schema.optional(Schema.String),
+  firstAvailableCursor: /*@__PURE__*/ Schema.optional(Schema.NullOr(Schema.String)),
 });
 
 const envelopeOf = (text: string) =>
@@ -133,7 +140,7 @@ const queryOf = (params: Record<string, string | undefined>): Record<string, str
     Object.entries(params).filter((entry): entry is [string, string] => entry[1] !== undefined),
   );
 
-/** A non-2xx response's status, envelope `code` and message. */
+/** A non-2xx response's status, envelope `code` and message, and `firstAvailableCursor`. */
 const failureOf = (response: HttpClientResponse.HttpClientResponse) =>
   Effect.map(Effect.result(response.text), (text) => {
     if (text._tag === "Failure") {
@@ -141,6 +148,7 @@ const failureOf = (response: HttpClientResponse.HttpClientResponse) =>
         status: response.status,
         message: `HTTP ${response.status} (body unreadable: ${text.failure.message})`,
         code: undefined,
+        firstAvailableCursor: undefined,
       };
     }
     const envelope = envelopeOf(text.success);
@@ -148,6 +156,7 @@ const failureOf = (response: HttpClientResponse.HttpClientResponse) =>
       status: response.status,
       message: envelope?.message ?? (text.success || `HTTP ${response.status}`),
       code: envelope?.code,
+      firstAvailableCursor: envelope?.firstAvailableCursor ?? undefined,
     };
   });
 
@@ -255,13 +264,14 @@ const openEventStream = (
   path: string,
   query: Record<string, string | undefined>,
   headers: Record<string, string | undefined>,
+  sandboxId: string | undefined,
 ): Effect.Effect<
   Stream.Stream<Uint8Array, ToolboxStreamError>,
-  ToolboxStreamError | ToolboxSetupError,
+  ToolboxStreamError | ToolboxSetupError | InvalidInput,
   Credentials | HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    const creds = yield* resolveCredentials;
+    const creds = yield* credentialsFor(sandboxId);
     const root = yield* toolboxRoot(creds);
     const client = yield* HttpClient.HttpClient;
     const transport = (cause: HttpClientError.HttpClientError) =>
@@ -393,6 +403,8 @@ export interface StreamProcessLogsRequest {
   readonly encoding?: "text" | "base64";
   /** Resume after this cursor, as `Last-Event-ID`; wins over `cursor`. */
   readonly lastEventId?: string;
+  /** The sandbox this call acts on, in place of the credentials' sandbox. */
+  readonly sandboxId?: string;
 }
 
 const withId = (event: SseEvent) => (event.id !== undefined ? { id: event.id } : {});
@@ -450,6 +462,7 @@ export const streamProcessLogs = (
         `/processes/${id}/logs`,
         { follow: "true", cursor: request.cursor, encoding: request.encoding },
         { "Last-Event-ID": request.lastEventId },
+        request.sandboxId,
       );
       return decodeSse(body).pipe(
         Stream.mapEffect(decodeLogEvent),
@@ -517,6 +530,8 @@ export interface WatchFilesRequest {
   readonly path: string;
   /** Watch nested subdirectories too. */
   readonly recursive?: boolean;
+  /** The sandbox this call acts on, in place of the credentials' sandbox. */
+  readonly sandboxId?: string;
 }
 
 const decodeWatchEvent = (
@@ -551,7 +566,7 @@ export const watchFiles = (
   request: WatchFilesRequest,
 ): Stream.Stream<
   WatchFilesEvent,
-  ToolboxStreamError | ToolboxSetupError,
+  ToolboxStreamError | ToolboxSetupError | InvalidInput,
   Credentials | HttpClient.HttpClient
 > =>
   Stream.unwrap(
@@ -563,6 +578,7 @@ export const watchFiles = (
           recursive: request.recursive === undefined ? undefined : String(request.recursive),
         },
         {},
+        request.sandboxId,
       ),
       (body) =>
         decodeSse(body).pipe(
@@ -582,6 +598,8 @@ export interface AttachPtyRequest {
   readonly id: string;
   /** Replay the logs after this cursor, through the connection time, before live output. */
   readonly cursor?: string;
+  /** The sandbox this call acts on, in place of the credentials' sandbox. */
+  readonly sandboxId?: string;
   /**
    * A sandbox access token to attach with, in place of the credentials'
    * token. Pass one only from `Sandboxes.mintSandboxAccessToken`: with
@@ -655,7 +673,7 @@ export const attachPty = (
   Effect.gen(function* () {
     const id = yield* label("id", request.id);
     const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
-    const creds = yield* resolveCredentials;
+    const creds = yield* credentialsFor(request.sandboxId);
     const root = yield* toolboxRoot(creds);
     const token = request.token ?? creds.token;
     // Only a sandbox access token may go in the URL.
@@ -700,8 +718,16 @@ export const attachPty = (
       write: (data: string | Uint8Array) =>
         writer.write(bytesOf(data)).pipe(Effect.mapError((error) => socketFailure(error, what))),
       resize: (cols: number, rows: number) =>
-        resizeProcess({ id: request.id, cols, rows }).pipe(
+        resizeProcess({ id: request.id, cols, rows, sandboxId: request.sandboxId }).pipe(
           Effect.asVoid,
+          // An explicit attach token authorizes the resize too; otherwise the
+          // layer's credentials resolve (and refresh) as for any call.
+          request.token === undefined
+            ? (effect) => effect
+            : Effect.provideService(
+                Credentials,
+                Effect.succeed({ ...creds, token: request.token, isSandboxToken: true }),
+              ),
           Effect.provideContext(services),
         ),
       close: writer
@@ -726,6 +752,8 @@ export interface UploadFilesRequest {
   readonly files: ReadonlyArray<UploadFileEntry>;
   /** Replace each destination atomically; a file whose replacement can't be atomic fails alone. */
   readonly atomic?: boolean;
+  /** The sandbox this call acts on, in place of the credentials' sandbox. */
+  readonly sandboxId?: string;
 }
 
 /** One file {@link uploadFiles} wrote (`UploadedFile`). */
@@ -774,6 +802,7 @@ export type BulkTransferError =
   | BulkTransferFailed
   | DaytonaParseError
   | ToolboxSetupError
+  | InvalidInput
   | HttpClientError.HttpClientError;
 
 /** The boundary Daytona's bulk download always uses. */
@@ -783,13 +812,14 @@ const bulkRequest = (
   path: string,
   query: Record<string, string | undefined>,
   body: HttpBody.HttpBody,
+  sandboxId: string | undefined,
 ): Effect.Effect<
   HttpClientResponse.HttpClientResponse,
-  BulkTransferFailed | ToolboxSetupError | HttpClientError.HttpClientError,
+  BulkTransferFailed | ToolboxSetupError | InvalidInput | HttpClientError.HttpClientError,
   Credentials | HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    const creds = yield* resolveCredentials;
+    const creds = yield* credentialsFor(sandboxId);
     const root = yield* toolboxRoot(creds);
     const client = yield* HttpClient.HttpClient;
     const response = yield* client.execute(
@@ -834,6 +864,7 @@ export const uploadFiles = (
       "/files/bulk-upload",
       { atomic: request.atomic === undefined ? undefined : String(request.atomic) },
       HttpBody.formData(form),
+      request.sandboxId,
     );
     const body = yield* response.json;
     return yield* Schema.decodeUnknownEffect(BulkUploadResponse)(body).pipe(
@@ -1089,6 +1120,8 @@ const downloadResultOf = (part: MultipartPart): DownloadFileResult => {
  */
 export const downloadFiles = (request: {
   readonly paths: ReadonlyArray<string>;
+  /** The sandbox this call acts on, in place of the credentials' sandbox. */
+  readonly sandboxId?: string;
 }): Effect.Effect<
   ReadonlyArray<DownloadFileResult>,
   BulkTransferError,
@@ -1099,6 +1132,7 @@ export const downloadFiles = (request: {
       "/files/bulk-download",
       {},
       HttpBody.jsonUnsafe({ paths: [...request.paths] }),
+      request.sandboxId,
     );
     const contentType = response.headers["content-type"];
     const boundary =
@@ -1289,6 +1323,8 @@ export const withSandboxToken = (
         const resolveOuter = Effect.provideContext(resolveCredentials, outer);
         return Effect.gen(function* () {
           const config = yield* resolveOuter;
+          // A call to another sandbox goes through the outer credentials, unminted.
+          if (yield* callTargetsOther(checked.sandboxId)) return config;
           const key = `${config.apiBaseUrl}\0${Redacted.value(config.token)}`;
           // Pin the mint to the exact credentials snapshot that produced `key`,
           // so rotating outer credentials cannot store a token under the wrong key.

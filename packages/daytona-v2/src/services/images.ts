@@ -232,7 +232,8 @@ export class SandboxTransitionInProgress
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError),
+      retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+    }).pipe(C.withConflictError, C.withRetryableError),
     [{ status: 409, body: { "/code": "SANDBOX_TRANSITION_IN_PROGRESS" } }],
   )
 {

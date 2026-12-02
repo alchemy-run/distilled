@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -44,7 +49,7 @@ export interface Metrics {
 export type GetSystemMetricsError = DaytonaOpError;
 /** Sample sandbox resource metrics Returns one RFC 3339 metrics snapshot: logical CPU count, sampled CPU utilization, sandbox memory usage, and disk usage for the filesystem containing the sandbox work directory. */
 export const getSystemMetrics: API.OperationMethod<
-  GetSystemMetricsRequest,
+  GetSystemMetricsRequest & SandboxInput,
   Metrics,
   GetSystemMetricsError,
   DaytonaOpContext
@@ -57,7 +62,7 @@ export const getSystemMetrics: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSystemMetrics",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

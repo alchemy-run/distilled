@@ -306,9 +306,9 @@ export interface DeleteVolumeRequest {
 /** An accepted asynchronous operation. */
 export interface AsyncOperation {
   /** The ID of the resource the operation acts on. */
-  id: string;
+  id?: string | undefined;
   /** The resource's lifecycle status at acceptance. */
-  status: string;
+  status?: string | undefined;
 }
 export interface GetVolumeRequest {
   /** The volume ID or name */
@@ -816,8 +816,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          status: S.String,
+          id: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "AsyncOperation" });
   }

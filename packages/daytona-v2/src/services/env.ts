@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -37,7 +42,7 @@ export interface SetEnvResponse {}
 export type SetEnvError = DaytonaOpError;
 /** Update future child-process environment Update environment variables for subsequently created processes, PTYs, sessions, and Git commands. Running processes and existing interpreter contexts are unchanged. `unset` removes only pushed variables (set by this operation or supplied by the platform, such as create-time variables); the sandbox's base environment is unchanged. Reserved or invalid names are rejected. Each `KEY=VALUE` entry is limited to 128 KiB and the `env` payload to 1 MiB; platform-specific environment size limits also apply. */
 export const setEnv: API.OperationMethod<
-  SetEnvRequest,
+  SetEnvRequest & SandboxInput,
   SetEnvResponse,
   SetEnvError,
   DaytonaOpContext
@@ -50,7 +55,7 @@ export const setEnv: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetEnv",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

@@ -12,9 +12,9 @@
  *
  *   * the v2 API at `apiBaseUrl` (`https://api.daytona.com`);
  *   * each sandbox's toolbox (processes, files, git, computer use, ...) at
- *     `toolboxBaseUrl` followed by the sandbox id. The sandbox is part of
- *     the credentials, not of any operation input: set `sandboxId` (or
- *     provide {@link withSandbox}) to call the toolbox services. A toolbox
+ *     `toolboxBaseUrl` followed by the sandbox id. Every toolbox operation
+ *     takes an optional `sandboxId`; without one it acts on the
+ *     credentials' `sandboxId` (or {@link withSandbox}'s). A toolbox
  *     URL may name the sandbox itself with a `{sandboxId}` (or
  *     `{sandbox_id}`) placeholder in its path, the form Daytona's own SDKs
  *     take.
@@ -22,7 +22,8 @@
  * A layer here reads and checks its configuration when it is built
  * ({@link check}) and fails there with `ConfigError`; no call fails for a
  * malformed value. A toolbox call with no sandbox configured fails with
- * `ConfigError`, the one value only some operations need. The JWT layers
+ * `ConfigError`, the one value only some operations need; a call's own
+ * malformed `sandboxId` fails with `InvalidInput`. The JWT layers
  * exchange the sign-in token for a platform token at run time; that request
  * fails the call with {@link TokenRequestFailed}.
  *
@@ -77,6 +78,24 @@ export interface Config {
    */
   readonly isSandboxToken?: boolean;
 }
+
+/**
+ * The sandbox the current toolbox call names with its own `sandboxId`, set
+ * by the protocol while it resolves the call's credentials. A sandbox scope
+ * ({@link withSandbox}, `withSandboxToken`) for another sandbox steps
+ * aside: its proxy URL and token belong to its own sandbox.
+ */
+export const CallSandbox = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "DaytonaV2CallSandbox",
+  { defaultValue: () => undefined },
+);
+
+/** Whether the current call names a sandbox other than `sandboxId`. */
+export const callTargetsOther = (sandboxId: string): Effect.Effect<boolean> =>
+  Effect.map(Effect.context<never>(), (context) => {
+    const call = Context.get(context, CallSandbox);
+    return call !== undefined && call !== sandboxId;
+  });
 
 /**
  * Resolves the current credentials on every request. A layer checks its
@@ -260,16 +279,11 @@ export const credentials = fromApiKey;
 export interface JwtConfig extends Endpoints {
   /** A signed-in user's token (OIDC JWT), exchanged for a platform token. */
   readonly jwtToken: Redacted.Redacted<string>;
-  /** The project the platform token is scoped to. */
+  /**
+   * The project the platform token is scoped to. The exchange asks for the
+   * `daytona:api` audience, the only one the API operations accept.
+   */
   readonly projectId: string;
-  /** Sent as `org_id`. */
-  readonly orgId?: string;
-  /** The token's audience. Default `daytona:api`. */
-  readonly audience?: string;
-  /** Sent as `scope` (RFC 8693). */
-  readonly scope?: string;
-  /** Sent as `resource` (RFC 8693). */
-  readonly resource?: string;
 }
 
 const TOKEN_EXCHANGE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
@@ -334,10 +348,7 @@ export const makeJwtCredentials = (
             subject_token: Redacted.value(config.jwtToken),
             subject_token_type: JWT_TOKEN_TYPE,
             project_id: config.projectId,
-            audience: config.audience ?? "daytona:api",
-            ...(config.orgId !== undefined ? { org_id: config.orgId } : {}),
-            ...(config.scope !== undefined ? { scope: config.scope } : {}),
-            ...(config.resource !== undefined ? { resource: config.resource } : {}),
+            audience: "daytona:api",
           }),
         ),
       )
@@ -513,7 +524,9 @@ export const withSandbox = (
     Effect.gen(function* () {
       const outer = yield* Credentials;
       const checked = yield* checkSandboxScope(scope);
-      return Effect.map(outer, (config) => applySandboxScope(config, checked));
+      return Effect.flatMap(callTargetsOther(checked.sandboxId), (other) =>
+        other ? outer : Effect.map(outer, (config) => applySandboxScope(config, checked)),
+      );
     }),
   );
 

@@ -116,17 +116,45 @@ const spec: SdkSpec = {
     serviceErrors: "DaytonaServiceErrors",
     protocol: "DaytonaProtocol",
     retry: "Retry.Retry",
+    // Every toolbox operation (`server: "toolbox"`) takes an optional
+    // `sandboxId` (`SandboxInput`, src/protocol.ts): the sandbox for that one
+    // call, over the credentials' (rule 15). The protocol reads it and never
+    // sends it, so it stays out of the input schema.
+    overrides: (ctx) => {
+      if (ctx.op.def.traits?.["smithy.api#http"]?.server !== "toolbox") return undefined;
+      if (ctx.pagination !== undefined) {
+        throw new Error(`${ctx.opName}: a paginated toolbox operation needs its own SandboxInput`);
+      }
+      return {
+        typeAnnotation:
+          `API.OperationMethod<\n` +
+          `  ${ctx.inputName} & SandboxInput,\n` +
+          `  ${ctx.outputTsType},\n` +
+          `  ${ctx.opName}Error,\n` +
+          `  DaytonaOpContext\n` +
+          `>`,
+      };
+    },
   },
 
-  // `effect/Redacted` is only referenced by modules with sensitive members —
-  // import it exactly there.
-  postProcess: (code) =>
-    code.includes("Redacted.Redacted<")
-      ? code.replace(
-          `import * as S from "@distilled.cloud/core/schema-lite";`,
-          `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";`,
-        )
-      : code,
+  postProcess: (code) => {
+    // `effect/Redacted` is only referenced by modules with sensitive members,
+    // and `SandboxInput` by the toolbox modules: import each exactly there.
+    let out = code;
+    if (out.includes("Redacted.Redacted<")) {
+      out = out.replace(
+        `import * as S from "@distilled.cloud/core/schema-lite";`,
+        `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";`,
+      );
+    }
+    if (out.includes(" & SandboxInput,")) {
+      out = out.replace(
+        `  type DaytonaOpContext,\n} from "../protocol.ts";`,
+        `  type DaytonaOpContext,\n  type SandboxInput,\n} from "../protocol.ts";`,
+      );
+    }
+    return out;
+  },
 };
 
 runGeneratorCli({

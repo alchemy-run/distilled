@@ -62,15 +62,15 @@ Each service is its own subpath (`@distilled.cloud/daytona-v2/sandboxes`, `.../s
 | `DAYTONA_JWT_TOKEN` + `DAYTONA_PROJECT_ID` | A signed-in user's token, exchanged at `POST {apiBaseUrl}/auth/token` for a platform token scoped to the project, cached until shortly before it expires |
 | `DAYTONA_V2_API_URL` | API root. Default `https://api.daytona.com` |
 | `DAYTONA_TOOLBOX_URL` | Toolbox root; the sandbox id is appended, or substituted for a `{sandboxId}` placeholder. Default `{apiBaseUrl}/toolbox` |
-| `DAYTONA_SANDBOX_ID` | The sandbox the toolbox services act on |
+| `DAYTONA_SANDBOX_ID` | The sandbox the toolbox services act on, unless a call passes its own `sandboxId` |
 | `DAYTONA_REGION` | Default `x-daytona-region` of the operations that take one; the call's own `region`, then its `region_id`, wins (`local` sends none) |
 
-No credential, both credentials, a JWT without a project, or a malformed URL, sandbox id or region fails the layer with `ConfigError`. A toolbox call when no sandbox is configured fails with `ConfigError`.
+No credential, both credentials, a JWT without a project, or a malformed URL, sandbox id or region fails the layer with `ConfigError`. Every toolbox operation takes an optional `sandboxId`, which wins over the layer's (`Files.listFiles({ path: "/home", sandboxId })`); a toolbox call with neither fails with `ConfigError`.
 
 The explicit layers:
 
 - `Daytona.fromApiKey({ apiKey: Redacted.make("..."), apiBaseUrl?, toolboxBaseUrl?, sandboxId?, region? })` (alias `credentials`).
-- `Daytona.fromJwt({ jwtToken, projectId, orgId?, audience?, scope?, resource?, ... })`: needs an `HttpClient`. Concurrent calls share one exchange; a failed exchange fails the call with `TokenRequestFailed`.
+- `Daytona.fromJwt({ jwtToken, projectId, ... })`: needs an `HttpClient`. Concurrent calls share one exchange; a failed exchange fails the call with `TokenRequestFailed`.
 - `Daytona.withSandbox({ sandboxId, toolboxProxyUrl?, sandboxToken? })`: scopes the credentials below it to one sandbox, with its `toolbox_proxy_url` and a sandbox access token if given.
 - `Daytona.withSandboxToken({ sandboxId, toolboxProxyUrl?, operations?, ports?, ttlSeconds? })`: like `withSandbox`, and mints a sandbox access token (`Sandboxes.mintSandboxAccessToken`) with the outer credentials on first use, reusing it until 60 s before it expires. The token cache belongs to the layer value and is keyed by the outer credentials and API endpoint, so repeated `Effect.provide` calls with the same credentials share one mint while distinct tenants never share tokens. A failed mint fails the call with `TokenRequestFailed`; a deployment that does not mint them (405/501) keeps the outer token.
 

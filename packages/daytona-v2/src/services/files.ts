@@ -5,7 +5,12 @@ import { BinaryStream } from "@distilled.cloud/core/protocol-rest";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -282,7 +287,7 @@ export interface ErrorEnvelope {
 export type CreateFolderError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Create a folder Create the requested directory tree. Omitting `mode` uses the route default. */
 export const createFolder: API.OperationMethod<
-  CreateFolderRequest,
+  CreateFolderRequest & SandboxInput,
   CreateFolderResponse,
   CreateFolderError,
   DaytonaOpContext
@@ -295,12 +300,12 @@ export const createFolder: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateFolder",
-}));
+})) as any;
 
 export type DeleteFileError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Delete a file or directory Delete one file. Directories require `recursive=true` or `recursive=1`. */
 export const deleteFile: API.OperationMethod<
-  DeleteFileRequest,
+  DeleteFileRequest & SandboxInput,
   DeleteFileResponse,
   DeleteFileError,
   DaytonaOpContext
@@ -313,12 +318,12 @@ export const deleteFile: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteFile",
-}));
+})) as any;
 
 export type DownloadFileError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Download one file Stream one regular file at an absolute path as `application/octet-stream`, using the sandbox user's permissions. Directories, FIFOs, sockets and devices are refused without reading them. */
 export const downloadFile: API.OperationMethod<
-  DownloadFileRequest,
+  DownloadFileRequest & SandboxInput,
   DownloadFileResponse,
   DownloadFileError,
   DaytonaOpContext
@@ -331,12 +336,12 @@ export const downloadFile: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadFile",
-}));
+})) as any;
 
 export type FindInFilesError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Find text in files Walk the tree rooted at the absolute `path` as the sandbox user and return literal substring matches with one-based line numbers. Non-regular files are skipped. Directories and files below the root that the sandbox user cannot read are skipped and listed in `skipped` (at most 1000); only an unreadable root fails the request. */
 export const findInFiles: API.OperationMethod<
-  FindInFilesRequest,
+  FindInFilesRequest & SandboxInput,
   FindResponse,
   FindInFilesError,
   DaytonaOpContext
@@ -349,12 +354,12 @@ export const findInFiles: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindInFiles",
-}));
+})) as any;
 
 export type GetFileInfoError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Get file metadata Return one `FileInfo` record for the requested path. */
 export const getFileInfo: API.OperationMethod<
-  GetFileInfoRequest,
+  GetFileInfoRequest & SandboxInput,
   FileInfo,
   GetFileInfoError,
   DaytonaOpContext
@@ -367,12 +372,12 @@ export const getFileInfo: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFileInfo",
-}));
+})) as any;
 
 export type ListFilesError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** List files List entries under the requested directory. Omitting `path` uses the sandbox's default working directory. `depth` defaults to `1` and recursive listings are capped at 10,000 entries. */
 export const listFiles: API.OperationMethod<
-  ListFilesRequest,
+  ListFilesRequest & SandboxInput,
   ListFilesResponse,
   ListFilesError,
   DaytonaOpContext
@@ -385,12 +390,12 @@ export const listFiles: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFiles",
-}));
+})) as any;
 
 export type MoveFileError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Move a file or directory Move or rename a path, including between filesystems. */
 export const moveFile: API.OperationMethod<
-  MoveFileRequest,
+  MoveFileRequest & SandboxInput,
   MoveFileResponse,
   MoveFileError,
   DaytonaOpContext
@@ -403,12 +408,12 @@ export const moveFile: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MoveFile",
-}));
+})) as any;
 
 export type ReplaceInFilesError = InvalidFilePath | FileAccessDenied | DaytonaOpError;
 /** Replace text in files Replace a literal substring across regular files at absolute paths as the sandbox user. Permission denials return 403; other file-specific failures, including skipped non-regular files, stay inside the 200 response body. Earlier replacements are not rolled back when a later file fails. */
 export const replaceInFiles: API.OperationMethod<
-  ReplaceInFilesRequest,
+  ReplaceInFilesRequest & SandboxInput,
   ReplaceInFilesResponse,
   ReplaceInFilesError,
   DaytonaOpContext
@@ -421,12 +426,12 @@ export const replaceInFiles: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceInFiles",
-}));
+})) as any;
 
 export type SearchFilesError = InvalidFilePath | FileAccessDenied | FileNotFound | DaytonaOpError;
 /** Search filenames Walk the tree rooted at `path` as the sandbox user and return absolute file paths whose base name matches the glob `pattern`. Directories and files below the root that the sandbox user cannot read are skipped and listed in `skipped` (at most 1000); only an unreadable root fails the request. */
 export const searchFiles: API.OperationMethod<
-  SearchFilesRequest,
+  SearchFilesRequest & SandboxInput,
   SearchResponse,
   SearchFilesError,
   DaytonaOpContext
@@ -439,7 +444,7 @@ export const searchFiles: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchFiles",
-}));
+})) as any;
 
 export type SetPermissionsError =
   | UnsupportedOperation
@@ -449,7 +454,7 @@ export type SetPermissionsError =
   | DaytonaOpError;
 /** Change permissions Change mode and, on platforms that support it, owner and group. */
 export const setPermissions: API.OperationMethod<
-  SetPermissionsRequest,
+  SetPermissionsRequest & SandboxInput,
   SetPermissionsResponse,
   SetPermissionsError,
   DaytonaOpContext
@@ -462,7 +467,7 @@ export const setPermissions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetPermissions",
-}));
+})) as any;
 
 export type UploadFileError =
   | InvalidFilePath
@@ -472,7 +477,7 @@ export type UploadFileError =
   | DaytonaOpError;
 /** Upload one file Upload the multipart part named `file` to the query's absolute destination path. Existing destinations must be regular files; directories, FIFOs, sockets and devices return 400 `INVALID_FILE_PATH` with `<path>: not a regular file`, without writing to them. New files and parent directories belong to the configured sandbox user; existing files retain their ownership, except that `atomic=true` over a file the sandbox user cannot give back to its owner leaves the replacement owned by the sandbox user. Writes require that user's permissions, otherwise return 403 `FILE_ACCESS_DENIED` without creating a destination. With `atomic=true`, replace the destination atomically or fail if unsupported. */
 export const uploadFile: API.OperationMethod<
-  UploadFileRequest,
+  UploadFileRequest & SandboxInput,
   UploadFileResponse,
   UploadFileError,
   DaytonaOpContext
@@ -485,7 +490,7 @@ export const uploadFile: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UploadFile",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

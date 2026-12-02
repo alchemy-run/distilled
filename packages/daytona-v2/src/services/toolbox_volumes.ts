@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -43,7 +48,7 @@ export interface PullVolumeResponse {
 export type PullVolumeError = DaytonaOpError;
 /** Pull remote changes into an attached volume Pull remote changes into an attached volume. Retain requestId across retries. Definitive results replay within the current session. A pending, unavailable or rate-limited result is retried only by a call with waitMs above zero; waitMs 0 returns the last outcome (a rate limit with its remaining delay) without retrying. An elapsed wait or disconnected caller does not cancel accepted work. A volume not attached to this sandbox returns a conflict. Replay is available only within the current session. */
 export const pullVolume: API.OperationMethod<
-  PullVolumeRequest,
+  PullVolumeRequest & SandboxInput,
   PullVolumeResponse,
   PullVolumeError,
   DaytonaOpContext
@@ -56,7 +61,7 @@ export const pullVolume: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PullVolume",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -53,7 +58,7 @@ export interface DockerStatus {
 export type GetDockerStatusError = DaytonaOpError;
 /** Docker Engine status Reports Docker Engine status and, when available, the process whose logs contain its output (`GET /processes/{id}/logs`). Read-only: this request never starts or restarts Docker. `waitMs`, capped at 1000, waits for `starting` to settle. A Docker failure is reported as `failed` and does not make the sandbox unusable. */
 export const getDockerStatus: API.OperationMethod<
-  GetDockerStatusRequest,
+  GetDockerStatusRequest & SandboxInput,
   DockerStatus,
   GetDockerStatusError,
   DaytonaOpContext
@@ -66,7 +71,7 @@ export const getDockerStatus: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDockerStatus",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

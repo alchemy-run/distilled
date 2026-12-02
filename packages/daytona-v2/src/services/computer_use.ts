@@ -5,7 +5,12 @@ import { BinaryStream } from "@distilled.cloud/core/protocol-rest";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -601,7 +606,7 @@ export interface ErrorEnvelope {
 export type A11yFindError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Find accessibility nodes Searches accessibility nodes within the requested scope. */
 export const a11yFind: API.OperationMethod<
-  A11yFindRequest,
+  A11yFindRequest & SandboxInput,
   ComputerUseA11yFindResponse,
   A11yFindError,
   DaytonaOpContext
@@ -614,12 +619,12 @@ export const a11yFind: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "A11yFind",
-}));
+})) as any;
 
 export type A11yNodeFocusError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Focus an accessibility node Moves desktop focus to the requested accessibility node. */
 export const a11yNodeFocus: API.OperationMethod<
-  A11yNodeFocusRequest,
+  A11yNodeFocusRequest & SandboxInput,
   A11yNodeFocusResponse,
   A11yNodeFocusError,
   DaytonaOpContext
@@ -632,12 +637,12 @@ export const a11yNodeFocus: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "A11yNodeFocus",
-}));
+})) as any;
 
 export type A11yNodeValueError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Set an accessibility node value Sets the editable value of the requested accessibility node. */
 export const a11yNodeValue: API.OperationMethod<
-  A11yNodeValueRequest,
+  A11yNodeValueRequest & SandboxInput,
   A11yNodeValueResponse,
   A11yNodeValueError,
   DaytonaOpContext
@@ -650,12 +655,12 @@ export const a11yNodeValue: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "A11yNodeValue",
-}));
+})) as any;
 
 export type A11yTreeError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Accessibility tree Returns an accessibility tree rooted at the requested scope. */
 export const a11yTree: API.OperationMethod<
-  A11yTreeRequest,
+  A11yTreeRequest & SandboxInput,
   ComputerUseA11yTreeResponse,
   A11yTreeError,
   DaytonaOpContext
@@ -668,12 +673,12 @@ export const a11yTree: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "A11yTree",
-}));
+})) as any;
 
 export type DeleteRecordingError = AddonUnavailable | DaytonaOpError;
 /** Delete a recording Deletes a recording and its retained file. */
 export const deleteRecording: API.OperationMethod<
-  DeleteRecordingRequest,
+  DeleteRecordingRequest & SandboxInput,
   DeleteRecordingResponse,
   DeleteRecordingError,
   DaytonaOpContext
@@ -686,12 +691,12 @@ export const deleteRecording: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRecording",
-}));
+})) as any;
 
 export type DesktopProcessErrorsError = AddonUnavailable | DaytonaOpError;
 /** One desktop process stderr Returns available stderr/error logs for one desktop automation process. */
 export const desktopProcessErrors: API.OperationMethod<
-  DesktopProcessErrorsRequest,
+  DesktopProcessErrorsRequest & SandboxInput,
   ComputerUseProcessErrorsResponse,
   DesktopProcessErrorsError,
   DaytonaOpContext
@@ -704,12 +709,12 @@ export const desktopProcessErrors: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DesktopProcessErrors",
-}));
+})) as any;
 
 export type DesktopProcessLogsError = AddonUnavailable | DaytonaOpError;
 /** One desktop process stdout Returns available stdout logs for one desktop automation process. */
 export const desktopProcessLogs: API.OperationMethod<
-  DesktopProcessLogsRequest,
+  DesktopProcessLogsRequest & SandboxInput,
   ComputerUseProcessLogsResponse,
   DesktopProcessLogsError,
   DaytonaOpContext
@@ -722,12 +727,12 @@ export const desktopProcessLogs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DesktopProcessLogs",
-}));
+})) as any;
 
 export type DesktopProcessStatusError = AddonUnavailable | DaytonaOpError;
 /** Desktop process inventory Returns the state of every desktop automation process. */
 export const desktopProcessStatus: API.OperationMethod<
-  DesktopProcessStatusRequest,
+  DesktopProcessStatusRequest & SandboxInput,
   DesktopProcessStatusResponse,
   DesktopProcessStatusError,
   DaytonaOpContext
@@ -740,12 +745,12 @@ export const desktopProcessStatus: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DesktopProcessStatus",
-}));
+})) as any;
 
 export type DesktopProcessStatusByNameError = AddonUnavailable | DaytonaOpError;
 /** One desktop process status Returns the running state of one desktop automation process. */
 export const desktopProcessStatusByName: API.OperationMethod<
-  DesktopProcessStatusByNameRequest,
+  DesktopProcessStatusByNameRequest & SandboxInput,
   ComputerUseProcessRunningStatus,
   DesktopProcessStatusByNameError,
   DaytonaOpContext
@@ -758,12 +763,12 @@ export const desktopProcessStatusByName: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DesktopProcessStatusByName",
-}));
+})) as any;
 
 export type DisplayInfoError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Display inventory Returns the current display/monitor list. */
 export const displayInfo: API.OperationMethod<
-  DisplayInfoRequest,
+  DisplayInfoRequest & SandboxInput,
   ComputerUseDisplayInfoResponse,
   DisplayInfoError,
   DaytonaOpContext
@@ -776,12 +781,12 @@ export const displayInfo: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisplayInfo",
-}));
+})) as any;
 
 export type DisplayWindowsError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Window inventory Returns the current top-level window list. */
 export const displayWindows: API.OperationMethod<
-  DisplayWindowsRequest,
+  DisplayWindowsRequest & SandboxInput,
   ComputerUseDisplayWindowsResponse,
   DisplayWindowsError,
   DaytonaOpContext
@@ -794,12 +799,12 @@ export const displayWindows: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisplayWindows",
-}));
+})) as any;
 
 export type DownloadRecordingError = AddonUnavailable | DaytonaOpError;
 /** Download a recording Streams one recording file as `video/mp4`. */
 export const downloadRecording: API.OperationMethod<
-  DownloadRecordingRequest,
+  DownloadRecordingRequest & SandboxInput,
   RecordingsDownloadResponse,
   DownloadRecordingError,
   DaytonaOpContext
@@ -812,12 +817,12 @@ export const downloadRecording: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadRecording",
-}));
+})) as any;
 
 export type GetComputerUseStatusError = AddonUnavailable | DaytonaOpError;
 /** Desktop status Returns the desktop state and activity `status`. Linux also reports the running desktop's environment and resolution, otherwise the settings the next plain start or restart uses. */
 export const getComputerUseStatus: API.OperationMethod<
-  GetComputerUseStatusRequest,
+  GetComputerUseStatusRequest & SandboxInput,
   ComputerUseStatusResponse,
   GetComputerUseStatusError,
   DaytonaOpContext
@@ -830,12 +835,12 @@ export const getComputerUseStatus: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetComputerUseStatus",
-}));
+})) as any;
 
 export type GetRecordingError = AddonUnavailable | DaytonaOpError;
 /** Get recording metadata Returns metadata for one recording. */
 export const getRecording: API.OperationMethod<
-  GetRecordingRequest,
+  GetRecordingRequest & SandboxInput,
   ComputerUseRecording,
   GetRecordingError,
   DaytonaOpContext
@@ -848,12 +853,12 @@ export const getRecording: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecording",
-}));
+})) as any;
 
 export type InvokeA11yNodeError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Invoke an accessibility node Invokes the requested accessibility node action. */
 export const invokeA11yNode: API.OperationMethod<
-  InvokeA11yNodeRequest,
+  InvokeA11yNodeRequest & SandboxInput,
   InvokeA11yNodeResponse,
   InvokeA11yNodeError,
   DaytonaOpContext
@@ -866,12 +871,12 @@ export const invokeA11yNode: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InvokeA11yNode",
-}));
+})) as any;
 
 export type KeyboardHotkeyError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Press a hotkey Presses a `+`-delimited hotkey chord. */
 export const keyboardHotkey: API.OperationMethod<
-  KeyboardHotkeyRequest,
+  KeyboardHotkeyRequest & SandboxInput,
   KeyboardHotkeyResponse,
   KeyboardHotkeyError,
   DaytonaOpContext
@@ -884,12 +889,12 @@ export const keyboardHotkey: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeyboardHotkey",
-}));
+})) as any;
 
 export type KeyboardKeyError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Press one key Presses one key with optional modifiers. */
 export const keyboardKey: API.OperationMethod<
-  KeyboardKeyRequest,
+  KeyboardKeyRequest & SandboxInput,
   KeyboardKeyResponse,
   KeyboardKeyError,
   DaytonaOpContext
@@ -902,12 +907,12 @@ export const keyboardKey: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeyboardKey",
-}));
+})) as any;
 
 export type KeyboardTypeError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Type text Types UTF-8 text into the desktop. */
 export const keyboardType: API.OperationMethod<
-  KeyboardTypeRequest,
+  KeyboardTypeRequest & SandboxInput,
   KeyboardTypeResponse,
   KeyboardTypeError,
   DaytonaOpContext
@@ -920,12 +925,12 @@ export const keyboardType: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeyboardType",
-}));
+})) as any;
 
 export type ListRecordingsError = AddonUnavailable | DaytonaOpError;
 /** List recordings Returns live and retained recording metadata. */
 export const listRecordings: API.OperationMethod<
-  ListRecordingsRequest,
+  ListRecordingsRequest & SandboxInput,
   ComputerUseRecordingsResponse,
   ListRecordingsError,
   DaytonaOpContext
@@ -938,12 +943,12 @@ export const listRecordings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRecordings",
-}));
+})) as any;
 
 export type MouseClickError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Click the mouse Moves the cursor and clicks the requested mouse button. */
 export const mouseClick: API.OperationMethod<
-  MouseClickRequest,
+  MouseClickRequest & SandboxInput,
   ComputerUsePoint,
   MouseClickError,
   DaytonaOpContext
@@ -956,12 +961,12 @@ export const mouseClick: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MouseClick",
-}));
+})) as any;
 
 export type MouseDragError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Drag the mouse Presses a mouse button, drags between two coordinates, and releases it. */
 export const mouseDrag: API.OperationMethod<
-  MouseDragRequest,
+  MouseDragRequest & SandboxInput,
   ComputerUsePoint,
   MouseDragError,
   DaytonaOpContext
@@ -974,12 +979,12 @@ export const mouseDrag: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MouseDrag",
-}));
+})) as any;
 
 export type MousePositionError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Mouse position Returns the current cursor position. */
 export const mousePosition: API.OperationMethod<
-  MousePositionRequest,
+  MousePositionRequest & SandboxInput,
   ComputerUsePoint,
   MousePositionError,
   DaytonaOpContext
@@ -992,12 +997,12 @@ export const mousePosition: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MousePosition",
-}));
+})) as any;
 
 export type MouseScrollError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Scroll the mouse wheel Moves the cursor and scrolls the wheel at the requested position. */
 export const mouseScroll: API.OperationMethod<
-  MouseScrollRequest,
+  MouseScrollRequest & SandboxInput,
   ComputerUseScrollResponse,
   MouseScrollError,
   DaytonaOpContext
@@ -1010,12 +1015,12 @@ export const mouseScroll: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MouseScroll",
-}));
+})) as any;
 
 export type MoveMouseError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Move the mouse Moves the cursor to the requested desktop coordinates. */
 export const moveMouse: API.OperationMethod<
-  MoveMouseRequest,
+  MoveMouseRequest & SandboxInput,
   ComputerUsePoint,
   MoveMouseError,
   DaytonaOpContext
@@ -1028,12 +1033,12 @@ export const moveMouse: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MoveMouse",
-}));
+})) as any;
 
 export type RestartComputerUseError = UnsupportedOperation | AddonUnavailable | DaytonaOpError;
 /** Restart the desktop Restarts the desktop and returns its ready status. The optional body selects `environment` (xfce or gnome) and `resolution` (1024x768, 1280x720 or 1920x1080) and keeps them for later starts. Omitted fields reuse the last selection, defaulting to xfce and to 1280x720 on Linux or 1024x768 on Windows. GNOME availability, preflight and resource checks run before replacing the desktop or saving settings; a refusal leaves the current desktop unchanged. Windows refuses an `environment`; macOS refuses either setting. */
 export const restartComputerUse: API.OperationMethod<
-  RestartComputerUseRequest,
+  RestartComputerUseRequest & SandboxInput,
   ComputerUseRestartResponse,
   RestartComputerUseError,
   DaytonaOpContext
@@ -1046,12 +1051,12 @@ export const restartComputerUse: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestartComputerUse",
-}));
+})) as any;
 
 export type RestartDesktopProcessError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Restart one desktop process Restarts one desktop automation process when the desktop is ready. */
 export const restartDesktopProcess: API.OperationMethod<
-  RestartDesktopProcessRequest,
+  RestartDesktopProcessRequest & SandboxInput,
   ComputerUseProcessRestartResponse,
   RestartDesktopProcessError,
   DaytonaOpContext
@@ -1064,12 +1069,12 @@ export const restartDesktopProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestartDesktopProcess",
-}));
+})) as any;
 
 export type ScreenshotError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Full screenshot Captures the full desktop and returns base64-encoded image bytes in JSON. */
 export const screenshot: API.OperationMethod<
-  ScreenshotRequest,
+  ScreenshotRequest & SandboxInput,
   ComputerUseScreenshotResponse,
   ScreenshotError,
   DaytonaOpContext
@@ -1082,12 +1087,12 @@ export const screenshot: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Screenshot",
-}));
+})) as any;
 
 export type ScreenshotCompressedError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Compressed full screenshot Captures the full desktop and applies format, quality, and scale controls before returning JSON. */
 export const screenshotCompressed: API.OperationMethod<
-  ScreenshotCompressedRequest,
+  ScreenshotCompressedRequest & SandboxInput,
   ComputerUseScreenshotResponse,
   ScreenshotCompressedError,
   DaytonaOpContext
@@ -1100,12 +1105,12 @@ export const screenshotCompressed: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScreenshotCompressed",
-}));
+})) as any;
 
 export type ScreenshotRegionError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Region screenshot Captures a rectangular desktop region and returns base64-encoded image bytes in JSON. */
 export const screenshotRegion: API.OperationMethod<
-  ScreenshotRegionRequest,
+  ScreenshotRegionRequest & SandboxInput,
   ComputerUseScreenshotResponse,
   ScreenshotRegionError,
   DaytonaOpContext
@@ -1118,12 +1123,12 @@ export const screenshotRegion: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScreenshotRegion",
-}));
+})) as any;
 
 export type ScreenshotRegionCompressedError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Compressed region screenshot Captures a rectangular desktop region and applies format, quality, and scale controls before returning JSON. */
 export const screenshotRegionCompressed: API.OperationMethod<
-  ScreenshotRegionCompressedRequest,
+  ScreenshotRegionCompressedRequest & SandboxInput,
   ComputerUseScreenshotResponse,
   ScreenshotRegionCompressedError,
   DaytonaOpContext
@@ -1136,7 +1141,7 @@ export const screenshotRegionCompressed: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScreenshotRegionCompressed",
-}));
+})) as any;
 
 export type StartComputerUseError =
   | UnsupportedOperation
@@ -1145,7 +1150,7 @@ export type StartComputerUseError =
   | DaytonaOpError;
 /** Start the desktop Starts the desktop and returns its process statuses. The optional body selects `environment` (xfce or gnome) and `resolution` (1024x768, 1280x720 or 1920x1080), kept for later starts and restarts. Omitted fields reuse the last selection, defaulting to xfce and to 1280x720 on Linux or 1024x768 on Windows. Starting a running desktop with different settings is refused; use restart instead. GNOME requires a system layer with GNOME, a successful preflight, at least 4 vCPUs and 8192 MiB. Windows refuses an `environment`; macOS refuses either setting. */
 export const startComputerUse: API.OperationMethod<
-  StartComputerUseRequest,
+  StartComputerUseRequest & SandboxInput,
   ComputerUseLifecycleResponse,
   StartComputerUseError,
   DaytonaOpContext
@@ -1158,12 +1163,12 @@ export const startComputerUse: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartComputerUse",
-}));
+})) as any;
 
 export type StartRecordingError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
 /** Start a recording Starts a desktop recording and returns its metadata. */
 export const startRecording: API.OperationMethod<
-  StartRecordingRequest,
+  StartRecordingRequest & SandboxInput,
   ComputerUseRecording,
   StartRecordingError,
   DaytonaOpContext
@@ -1176,12 +1181,12 @@ export const startRecording: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartRecording",
-}));
+})) as any;
 
 export type StopComputerUseError = AddonUnavailable | DaytonaOpError;
 /** Stop the desktop Stops the desktop and returns its final process statuses. */
 export const stopComputerUse: API.OperationMethod<
-  StopComputerUseRequest,
+  StopComputerUseRequest & SandboxInput,
   ComputerUseLifecycleResponse,
   StopComputerUseError,
   DaytonaOpContext
@@ -1194,12 +1199,12 @@ export const stopComputerUse: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopComputerUse",
-}));
+})) as any;
 
 export type StopRecordingError = AddonUnavailable | DaytonaOpError;
 /** Stop a recording Stops a recording and returns its terminal metadata. */
 export const stopRecording: API.OperationMethod<
-  StopRecordingRequest,
+  StopRecordingRequest & SandboxInput,
   ComputerUseRecording,
   StopRecordingError,
   DaytonaOpContext
@@ -1212,7 +1217,7 @@ export const stopRecording: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopRecording",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

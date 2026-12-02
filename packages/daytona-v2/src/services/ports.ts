@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -44,7 +49,7 @@ export interface PortList {
 export type CheckPortInUseError = DaytonaOpError;
 /** Check whether a port is in use Checks whether a TCP port from 3000 to 9999 inclusive is in use inside the sandbox. */
 export const checkPortInUse: API.OperationMethod<
-  CheckPortInUseRequest,
+  CheckPortInUseRequest & SandboxInput,
   IsPortInUseResponse,
   CheckPortInUseError,
   DaytonaOpContext
@@ -57,12 +62,12 @@ export const checkPortInUse: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CheckPortInUse",
-}));
+})) as any;
 
 export type ListPortsError = DaytonaOpError;
 /** List listening ports Returns all listening TCP ports inside the sandbox. */
 export const listPorts: API.OperationMethod<
-  ListPortsRequest,
+  ListPortsRequest & SandboxInput,
   PortList,
   ListPortsError,
   DaytonaOpContext
@@ -75,7 +80,7 @@ export const listPorts: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPorts",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

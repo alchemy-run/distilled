@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -42,7 +47,7 @@ export interface VersionResponse {
 export type GetInfoError = DaytonaOpError;
 /** Sandbox handshake Everything an SDK wants at connect time in one call: version, working directory and (when it differs) the user's home directory. */
 export const getInfo: API.OperationMethod<
-  GetInfoRequest,
+  GetInfoRequest & SandboxInput,
   InfoResponse,
   GetInfoError,
   DaytonaOpContext
@@ -55,12 +60,12 @@ export const getInfo: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInfo",
-}));
+})) as any;
 
 export type GetVersionError = DaytonaOpError;
 /** Toolbox version Returns version information when the sandbox toolbox API is ready. */
 export const getVersion: API.OperationMethod<
-  GetVersionRequest,
+  GetVersionRequest & SandboxInput,
   VersionResponse,
   GetVersionError,
   DaytonaOpContext
@@ -73,7 +78,7 @@ export const getVersion: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVersion",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

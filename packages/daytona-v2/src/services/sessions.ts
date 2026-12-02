@@ -4,7 +4,12 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -170,7 +175,7 @@ export type CreateSessionError =
   | DaytonaOpError;
 /** Create a session Create a language interpreter session for subsequent code executions. Supported languages are python, typescript and javascript (case-sensitive). Unknown languages, including an empty string, return 400 UNSUPPORTED_OPERATION before kernel provisioning. Omitting kernel or requesting shell also returns 400 UNSUPPORTED_OPERATION; shell sessions use POST /processes with kind=session. */
 export const createSession: API.OperationMethod<
-  CreateSessionRequest,
+  CreateSessionRequest & SandboxInput,
   SessionDto,
   CreateSessionError,
   DaytonaOpContext
@@ -183,12 +188,12 @@ export const createSession: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSession",
-}));
+})) as any;
 
 export type DeleteSessionError = SessionNotFound | DaytonaOpError;
 /** Delete a session Delete an interpreter session and its associated process information. */
 export const deleteSession: API.OperationMethod<
-  DeleteSessionRequest,
+  DeleteSessionRequest & SandboxInput,
   DeleteSessionResponse,
   DeleteSessionError,
   DaytonaOpContext
@@ -201,12 +206,12 @@ export const deleteSession: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteSession",
-}));
+})) as any;
 
 export type GetSessionError = SessionNotFound | DaytonaOpError;
 /** Get a session Fetch a session by id. */
 export const getSession: API.OperationMethod<
-  GetSessionRequest,
+  GetSessionRequest & SandboxInput,
   SessionDto,
   GetSessionError,
   DaytonaOpContext
@@ -219,12 +224,12 @@ export const getSession: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSession",
-}));
+})) as any;
 
 export type ListSessionsError = DaytonaOpError;
 /** List sessions List interpreter sessions in creation order. */
 export const listSessions: API.OperationMethod<
-  ListSessionsRequest,
+  ListSessionsRequest & SandboxInput,
   SessionListResponse,
   ListSessionsError,
   DaytonaOpContext
@@ -237,7 +242,7 @@ export const listSessions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSessions",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

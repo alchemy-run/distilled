@@ -5,7 +5,12 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -359,7 +364,7 @@ export interface ErrorEnvelope {
 export type AddGitError = GitRepoNotFound | DaytonaOpError;
 /** Stage files Run `git add -- <files...>` in the target repository. */
 export const addGit: API.OperationMethod<
-  AddGitRequest,
+  AddGitRequest & SandboxInput,
   AddGitResponse,
   AddGitError,
   DaytonaOpContext
@@ -372,12 +377,12 @@ export const addGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddGit",
-}));
+})) as any;
 
 export type AddRemoteError = GitRepoNotFound | DaytonaOpError;
 /** Add a remote Run `git remote add` in the target repository. */
 export const addRemote: API.OperationMethod<
-  AddRemoteRequest,
+  AddRemoteRequest & SandboxInput,
   AddRemoteResponse,
   AddRemoteError,
   DaytonaOpContext
@@ -390,12 +395,12 @@ export const addRemote: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddRemote",
-}));
+})) as any;
 
 export type CheckoutGitError = GitRepoNotFound | GitBranchNotFound | DaytonaOpError;
 /** Switch branches Switch the target repository to another branch using `git switch`. */
 export const checkoutGit: API.OperationMethod<
-  CheckoutGitRequest,
+  CheckoutGitRequest & SandboxInput,
   CheckoutGitResponse,
   CheckoutGitError,
   DaytonaOpContext
@@ -408,12 +413,12 @@ export const checkoutGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CheckoutGit",
-}));
+})) as any;
 
 export type CloneGitError = GitAuthFailed | GitRepoNotFound | GitBranchNotFound | DaytonaOpError;
 /** Clone a repository Clone a repository URL or local path into a destination directory. Credentials are never returned. Optional `depth` (1-2147483647) performs a shallow clone; `insecureSkipTls=true` disables TLS verification for this request only. A non-empty destination is rejected with BAD_REQUEST. */
 export const cloneGit: API.OperationMethod<
-  CloneGitRequest,
+  CloneGitRequest & SandboxInput,
   CloneGitResponse,
   CloneGitError,
   DaytonaOpContext
@@ -426,12 +431,12 @@ export const cloneGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CloneGit",
-}));
+})) as any;
 
 export type CommitGitError = GitRepoNotFound | DaytonaOpError;
 /** Create a commit Create one commit and return its full SHA from the commit operation itself, not a later read of HEAD. Concurrent commits in linked worktrees or checkouts cannot substitute a different commit's SHA. Author identity is passed to git for this invocation only and is not written into repository config. Nothing to commit without allow_empty returns 400 BAD_REQUEST. */
 export const commitGit: API.OperationMethod<
-  CommitGitRequest,
+  CommitGitRequest & SandboxInput,
   CommitResponse,
   CommitGitError,
   DaytonaOpContext
@@ -444,12 +449,12 @@ export const commitGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CommitGit",
-}));
+})) as any;
 
 export type CreateBranchError = GitRepoNotFound | GitBranchExists | DaytonaOpError;
 /** Create a branch Create one branch in the target repository. */
 export const createBranch: API.OperationMethod<
-  CreateBranchRequest,
+  CreateBranchRequest & SandboxInput,
   CreateBranchResponse,
   CreateBranchError,
   DaytonaOpContext
@@ -462,12 +467,12 @@ export const createBranch: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateBranch",
-}));
+})) as any;
 
 export type DeleteBranchError = GitRepoNotFound | GitBranchNotFound | DaytonaOpError;
 /** Delete a branch Delete one branch using git branch -d by default: an unmerged branch is refused with 409 CONFLICT. Set force=true to use git branch -D and permit deletion of an unmerged branch. A checked-out branch is refused even with force=true. */
 export const deleteBranch: API.OperationMethod<
-  DeleteBranchRequest,
+  DeleteBranchRequest & SandboxInput,
   DeleteBranchResponse,
   DeleteBranchError,
   DaytonaOpContext
@@ -480,12 +485,12 @@ export const deleteBranch: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteBranch",
-}));
+})) as any;
 
 export type GetGitConfigError = GitRepoNotFound | DaytonaOpError;
 /** Read one git config key Read one git config value from global scope by default, or local scope when `scope=local` and `path` is provided. */
 export const getGitConfig: API.OperationMethod<
-  GetGitConfigRequest,
+  GetGitConfigRequest & SandboxInput,
   GitConfigResponse,
   GetGitConfigError,
   DaytonaOpContext
@@ -498,12 +503,12 @@ export const getGitConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGitConfig",
-}));
+})) as any;
 
 export type GetGitHistoryError = GitRepoNotFound | DaytonaOpError;
 /** Read commit history Return commit metadata from `git log` in newest-first order. A repository with no commits returns 400 BAD_REQUEST. */
 export const getGitHistory: API.OperationMethod<
-  GetGitHistoryRequest,
+  GetGitHistoryRequest & SandboxInput,
   GetGitHistoryResponse,
   GetGitHistoryError,
   DaytonaOpContext
@@ -516,12 +521,12 @@ export const getGitHistory: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGitHistory",
-}));
+})) as any;
 
 export type GetGitStatusError = GitRepoNotFound | DaytonaOpError;
 /** Read repository status Return the current branch, ahead/behind counts, and file status entries from `git status --porcelain=v2 --branch -z`. */
 export const getGitStatus: API.OperationMethod<
-  GetGitStatusRequest,
+  GetGitStatusRequest & SandboxInput,
   StatusResponse,
   GetGitStatusError,
   DaytonaOpContext
@@ -534,12 +539,12 @@ export const getGitStatus: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGitStatus",
-}));
+})) as any;
 
 export type InitGitError = DaytonaOpError;
 /** Initialize a repository Initialize a Git repository and return its creation status. */
 export const initGit: API.OperationMethod<
-  InitGitRequest,
+  InitGitRequest & SandboxInput,
   InitGitResponse,
   InitGitError,
   DaytonaOpContext
@@ -552,12 +557,12 @@ export const initGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InitGit",
-}));
+})) as any;
 
 export type ListBranchesError = GitRepoNotFound | DaytonaOpError;
 /** List branches Return local branch names from the target repository. */
 export const listBranches: API.OperationMethod<
-  ListBranchesRequest,
+  ListBranchesRequest & SandboxInput,
   BranchList,
   ListBranchesError,
   DaytonaOpContext
@@ -570,12 +575,12 @@ export const listBranches: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBranches",
-}));
+})) as any;
 
 export type ListRemotesError = GitRepoNotFound | DaytonaOpError;
 /** List remotes Return configured remotes. Any userinfo in remote URLs is redacted before it is returned. */
 export const listRemotes: API.OperationMethod<
-  ListRemotesRequest,
+  ListRemotesRequest & SandboxInput,
   ListRemotesResponse,
   ListRemotesError,
   DaytonaOpContext
@@ -588,12 +593,12 @@ export const listRemotes: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRemotes",
-}));
+})) as any;
 
 export type PullGitError = GitAuthFailed | GitRepoNotFound | DaytonaOpError;
 /** Pull from a remote Pull from the repository's configured upstream by default, or from an explicit `remote` and optional `branch`, with `--ff-only` so divergent history becomes a conflict instead of a merge. */
 export const pullGit: API.OperationMethod<
-  PullGitRequest,
+  PullGitRequest & SandboxInput,
   PullGitResponse,
   PullGitError,
   DaytonaOpContext
@@ -606,12 +611,12 @@ export const pullGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PullGit",
-}));
+})) as any;
 
 export type PushGitError = GitAuthFailed | GitRepoNotFound | DaytonaOpError;
 /** Push a branch Push the current HEAD ref by default, or an explicit `branch` to `remote` (default `origin`) using an explicit `<ref>:<ref>` refspec. `setUpstream=true` passes `-u` to git. */
 export const pushGit: API.OperationMethod<
-  PushGitRequest,
+  PushGitRequest & SandboxInput,
   PushGitResponse,
   PushGitError,
   DaytonaOpContext
@@ -624,12 +629,12 @@ export const pushGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PushGit",
-}));
+})) as any;
 
 export type ResetGitError = GitRepoNotFound | DaytonaOpError;
 /** Reset repository state Run `git reset` with the requested mode, target, and optional pathspecs. */
 export const resetGit: API.OperationMethod<
-  ResetGitRequest,
+  ResetGitRequest & SandboxInput,
   ResetGitResponse,
   ResetGitError,
   DaytonaOpContext
@@ -642,12 +647,12 @@ export const resetGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResetGit",
-}));
+})) as any;
 
 export type RestoreGitError = GitRepoNotFound | DaytonaOpError;
 /** Restore files Run `git restore` for one or more files from the index, worktree, or an optional source tree-ish. */
 export const restoreGit: API.OperationMethod<
-  RestoreGitRequest,
+  RestoreGitRequest & SandboxInput,
   RestoreGitResponse,
   RestoreGitError,
   DaytonaOpContext
@@ -660,12 +665,12 @@ export const restoreGit: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestoreGit",
-}));
+})) as any;
 
 export type SetGitConfigError = GitRepoNotFound | DaytonaOpError;
 /** Set one git config key Write one git config value to global scope by default, or local scope when `scope=local` and `path` is provided. */
 export const setGitConfig: API.OperationMethod<
-  SetGitConfigRequest,
+  SetGitConfigRequest & SandboxInput,
   SetGitConfigResponse,
   SetGitConfigError,
   DaytonaOpContext
@@ -678,7 +683,7 @@ export const setGitConfig: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetGitConfig",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

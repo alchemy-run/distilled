@@ -4,7 +4,12 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaProtocol,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+  type SandboxInput,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -668,7 +673,7 @@ export type CleanupProcessError =
   | DaytonaOpError;
 /** Delete a process record Delete a process record and purge its logs. System processes stay protected. */
 export const cleanupProcess: API.OperationMethod<
-  CleanupProcessRequest,
+  CleanupProcessRequest & SandboxInput,
   CleanupProcessResponse,
   CleanupProcessError,
   DaytonaOpContext
@@ -681,7 +686,7 @@ export const cleanupProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CleanupProcess",
-}));
+})) as any;
 
 export type CreateProcessError =
   | ProcessStartFailed
@@ -693,7 +698,7 @@ export type CreateProcessError =
   | DaytonaOpError;
 /** Create a process Launch an exec, PTY, or code process. `waitMs` waits for completion or timeout; `logs=text|base64` includes the first log page and requires `waitMs`. */
 export const createProcess: API.OperationMethod<
-  CreateProcessRequest,
+  CreateProcessRequest & SandboxInput,
   CreateProcessResponse,
   CreateProcessError,
   DaytonaOpContext
@@ -713,12 +718,12 @@ export const createProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProcess",
-}));
+})) as any;
 
 export type GetProcessError = ProcessNotFound | DaytonaOpError;
 /** Get a process Fetch a process by stable id or by its live alias. */
 export const getProcess: API.OperationMethod<
-  GetProcessRequest,
+  GetProcessRequest & SandboxInput,
   GetProcessResponse,
   GetProcessError,
   DaytonaOpContext
@@ -731,12 +736,12 @@ export const getProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProcess",
-}));
+})) as any;
 
 export type GetProcessLogsError = InvalidCursor | ProcessNotFound | CursorExpired | DaytonaOpError;
 /** Read process logs or follow them as SSE Returns a JSON page by default, or an SSE stream when `follow=true`. SSE event names are `log`, `state`, `warning`, `error`, and `eof`; `Last-Event-ID` resumes from the last seen cursor. */
 export const getProcessLogs: API.OperationMethod<
-  GetProcessLogsRequest,
+  GetProcessLogsRequest & SandboxInput,
   ProcessLogsResponse,
   GetProcessLogsError,
   DaytonaOpContext
@@ -749,12 +754,12 @@ export const getProcessLogs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProcessLogs",
-}));
+})) as any;
 
 export type KillProcessesError = UnsupportedOperation | ProcessKillIncomplete | DaytonaOpError;
 /** Kill every process with a tag Kill every process created with `tag`, and everything those processes started, including descendants that detached and the survivors of tagged processes that already exited. Returns only when none of them is running. Records and logs are kept. The tag can be used again right after the call. */
 export const killProcesses: API.OperationMethod<
-  KillProcessesRequest,
+  KillProcessesRequest & SandboxInput,
   KillProcessesResponse,
   KillProcessesError,
   DaytonaOpContext
@@ -767,12 +772,12 @@ export const killProcesses: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KillProcesses",
-}));
+})) as any;
 
 export type ListProcessesError = DaytonaOpError;
 /** List processes List process records, optionally filtered by state, kind, session, name, pid, or tag. */
 export const listProcesses: API.OperationMethod<
-  ListProcessesRequest,
+  ListProcessesRequest & SandboxInput,
   ProcessListResponse,
   ListProcessesError,
   DaytonaOpContext
@@ -785,12 +790,12 @@ export const listProcesses: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProcesses",
-}));
+})) as any;
 
 export type ResizeProcessError = UnsupportedOperation | ProcessNotFound | DaytonaOpError;
 /** Resize a PTY Change the terminal size of a PTY process. */
 export const resizeProcess: API.OperationMethod<
-  ResizeProcessRequest,
+  ResizeProcessRequest & SandboxInput,
   ResizeProcessResponse,
   ResizeProcessError,
   DaytonaOpContext
@@ -803,7 +808,7 @@ export const resizeProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResizeProcess",
-}));
+})) as any;
 
 export type SignalProcessError =
   | UnsupportedOperation
@@ -813,7 +818,7 @@ export type SignalProcessError =
   | DaytonaOpError;
 /** Signal a process Send a signal, optionally with escalation, or interrupt a running code execution. On a Linux sandbox with process containment, `SIGTERM` and `SIGKILL` reach every process the target started, also after the target itself exited: such a request answers `PROCESS_TERMINAL` only once nothing it started is running. */
 export const signalProcess: API.OperationMethod<
-  SignalProcessRequest,
+  SignalProcessRequest & SandboxInput,
   SignalProcessResponse,
   SignalProcessError,
   DaytonaOpContext
@@ -826,12 +831,12 @@ export const signalProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SignalProcess",
-}));
+})) as any;
 
 export type WaitProcessError = ProcessNotFound | DaytonaOpError;
 /** Wait for process completion Long-poll for the terminal result. Omitted `timeoutMs` keeps the API's default 60-second chunk, `timeoutMs=0` waits until terminal, and any positive value is honored uncapped. Timing out returns `reason: timed_out` without killing the process. */
 export const waitProcess: API.OperationMethod<
-  WaitProcessRequest,
+  WaitProcessRequest & SandboxInput,
   ExitResult,
   WaitProcessError,
   DaytonaOpContext
@@ -844,7 +849,7 @@ export const waitProcess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WaitProcess",
-}));
+})) as any;
 
 export type WriteProcessStdinError =
   | ProtectedProcess
@@ -855,7 +860,7 @@ export type WriteProcessStdinError =
   | DaytonaOpError;
 /** Write process stdin Write stdin data and optionally close stdin. */
 export const writeProcessStdin: API.OperationMethod<
-  WriteProcessStdinRequest,
+  WriteProcessStdinRequest & SandboxInput,
   WriteProcessStdinResponse,
   WriteProcessStdinError,
   DaytonaOpContext
@@ -868,7 +873,7 @@ export const writeProcessStdin: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WriteProcessStdin",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

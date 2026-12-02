@@ -578,7 +578,10 @@ export const connectSandboxEvents = (
       });
     }
     const creds = yield* Effect.flatten(Credentials);
-    const ticket = yield* mintSandboxEventTicket({ region });
+    // Mint with the snapshot whose endpoint the socket opens on.
+    const ticket = yield* mintSandboxEventTicket({ region }).pipe(
+      Effect.provideService(Credentials, Effect.succeed(creds)),
+    );
     const ticketValue = Redacted.isRedacted(ticket.ticket)
       ? Redacted.value(ticket.ticket)
       : ticket.ticket;

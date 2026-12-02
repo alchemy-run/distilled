@@ -1,3 +1,4 @@
+import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
@@ -6,13 +7,20 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { getAnn, getProps, getPropAnn, resolveNode } from "@distilled.cloud/core/protocol-http";
+import {
+  getAnn,
+  getProps,
+  getPropAnn,
+  InvalidInput,
+  invalidLabel,
+  resolveNode,
+} from "@distilled.cloud/core/protocol-http";
 import {
   rawResponseRootSymbol,
   restProtocol,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
-import { headerSymbol } from "@distilled.cloud/core/trait";
+import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
 /**
  * DaytonaProtocol -- the shared bearer-REST protocol instantiated for
  * Daytona v2.
@@ -20,8 +28,9 @@ import { headerSymbol } from "@distilled.cloud/core/trait";
  *   request:  credentials -> `Authorization: Bearer <token>`, resolved from
  *             the calling fiber on every request. An operation marked
  *             `T.Http({ server: "toolbox" })` (every toolbox operation) goes
- *             to the configured sandbox's toolbox URL, and fails with
- *             `ConfigError` when the credentials name no sandbox; every
+ *             to the toolbox URL of the call's `sandboxId` (never sent),
+ *             else of the credentials' sandbox, and fails with
+ *             `ConfigError` when neither names one; every
  *             other operation goes to `apiBaseUrl`. An operation that takes
  *             an `x-daytona-region` header gets the call's `region_id`
  *             there, else the credentials' `region`, when the call sets none.
@@ -38,8 +47,13 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { Credentials, resolveToolboxBaseUrl, type Config } from "./credentials.ts";
-import { DaytonaParseError, UnknownDaytonaError, type DaytonaServiceError } from "./errors.ts";
+import { CallSandbox, Credentials, resolveToolboxBaseUrl, type Config } from "./credentials.ts";
+import {
+  DaytonaParseError,
+  TokenRequestFailed,
+  UnknownDaytonaError,
+  type DaytonaServiceError,
+} from "./errors.ts";
 
 /**
  * What every generated Daytona operation fails with besides its own errors:
@@ -65,7 +79,7 @@ const REGION_HEADER = "x-daytona-region";
 const noSandbox = /*@__PURE__*/ Effect.fail(
   new ConfigError({
     message:
-      "Daytona toolbox calls require a sandboxId (set DAYTONA_SANDBOX_ID, credentials({ sandboxId }), or Daytona.withSandbox({ sandboxId }))",
+      "Daytona toolbox calls require a sandboxId (pass sandboxId on the call, set DAYTONA_SANDBOX_ID, credentials({ sandboxId }), or Daytona.withSandbox({ sandboxId }))",
   }),
 );
 
@@ -83,6 +97,77 @@ export const toolboxRoot = (creds: Config): Effect.Effect<string, ConfigError> =
   creds.sandboxId === undefined
     ? noSandbox
     : Effect.succeed(resolveToolboxBaseUrl(creds.toolboxBaseUrl, creds.sandboxId));
+
+/** The toolbox input member that picks the call's sandbox ({@link SandboxInput}). */
+const SANDBOX_MEMBER = "sandboxId";
+
+/**
+ * The optional `sandboxId` every toolbox operation's input accepts: the
+ * sandbox for this one call, over the credentials' (`withSandbox`,
+ * `DAYTONA_SANDBOX_ID`). It is not sent.
+ */
+export interface SandboxInput {
+  readonly sandboxId?: string;
+}
+
+/**
+ * The calling fiber's credentials for a toolbox call, with the call's own
+ * sandbox when it names one: a toolbox call's `sandboxId` wins over the
+ * credentials' (rule 15), and a sandbox scope for another sandbox steps
+ * aside ({@link CallSandbox}). Fails with `InvalidInput` for an id that is
+ * not one non-empty path segment.
+ */
+export const withCallSandbox = (
+  sandboxId: unknown,
+): Effect.Effect<Checked<Config>, InvalidInput | TokenRequestFailed, Credentials> => {
+  const resolve = Effect.flatten(Credentials);
+  if (sandboxId === undefined) return resolve;
+  if (
+    typeof sandboxId !== "string" ||
+    sandboxId.trim() === "" ||
+    /[/?#\x00-\x1f\x7f]/.test(sandboxId)
+  ) {
+    return Effect.fail(
+      new InvalidInput({
+        member: SANDBOX_MEMBER,
+        message:
+          typeof sandboxId === "string"
+            ? `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(sandboxId)}`
+            : `Daytona sandboxId must be a string, got ${typeof sandboxId}`,
+      }),
+    );
+  }
+  const refused = invalidLabel(SANDBOX_MEMBER, sandboxId);
+  if (refused !== undefined) return Effect.fail(refused);
+  return resolve.pipe(
+    Effect.provideService(CallSandbox, sandboxId),
+    Effect.map((creds) => ({ ...creds, sandboxId }) as Checked<Config>),
+  );
+};
+
+/**
+ * Run `effect` (a toolbox request) with the sandbox `input` names, taking
+ * the member out of the input so it is never sent.
+ */
+const withInputSandbox = <A, E, R>(
+  input: unknown,
+  inputAst: AST.AST,
+  effect: (input: unknown) => Effect.Effect<A, E, R>,
+) => {
+  const http = getAnn(inputAst, httpSymbol) as { server?: string } | undefined;
+  if (http?.server !== TOOLBOX_SERVER || typeof input !== "object" || input === null) {
+    return effect(input);
+  }
+  if (!(SANDBOX_MEMBER in input)) return effect(input);
+  const sandboxId = (input as Record<string, unknown>)[SANDBOX_MEMBER];
+  // The input without the member; a prototype's getters stay readable.
+  const rest = Object.assign(Object.create(Object.getPrototypeOf(input)), input);
+  delete rest[SANDBOX_MEMBER];
+  if (sandboxId === undefined) return effect(rest);
+  return Effect.flatMap(withCallSandbox(sandboxId), (scoped) =>
+    Effect.provideService(effect(rest), Credentials, Effect.succeed(scoped)),
+  );
+};
 
 const rest = /*@__PURE__*/ restProtocol({
   // Resolved on the CALLING fiber per request; the Credentials service holds
@@ -163,8 +248,8 @@ const isRawText = (outputAst: AST.AST): boolean =>
  */
 const methods = {
   encode: (args: EncodeArgs) =>
-    Effect.flatMap(withRegion(args.input, args.inputAst), (input) =>
-      rest.encode({ ...args, input }),
+    withInputSandbox(args.input, args.inputAst, (input) =>
+      Effect.flatMap(withRegion(input, args.inputAst), (input) => rest.encode({ ...args, input })),
     ),
   // A 2xx `text/plain` body (the sandbox logs) is the output as sent: core
   // would parse `123` or `{}` as JSON first.
