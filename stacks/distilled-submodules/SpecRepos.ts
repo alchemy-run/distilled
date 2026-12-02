@@ -102,6 +102,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "linear" },
+  // Markdown of the learn.microsoft.com/linkedin pages.
+  { package: "linkedin" },
   { package: "mailchimp" },
   { package: "meilisearch" },
   { package: "mercury" },
