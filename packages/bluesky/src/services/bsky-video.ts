@@ -374,6 +374,8 @@ export interface UploadVideoRequest {
   did: string;
   /** File name of the video, with its extension (`clip.mp4`). */
   name: string;
+  /** Size of the video in bytes. Give it with a `Stream` body, so the video is sent as it is read with its length, as Bluesky's tutorial sends it, rather than chunked. */
+  contentLength?: number | undefined;
 }
 export interface UploadVideoResponse {
   jobId: string;
@@ -778,6 +780,7 @@ function __c8(j: number): any {
           contentType: S.String.pipe(T.Header("content-type")),
           did: S.String.pipe(T.Query()),
           name: S.String.pipe(T.Query()),
+          contentLength: S.optional(S.Number.pipe(T.Header("content-length"))),
         }).pipe(T.Http({ method: "POST", uri: "/xrpc/app.bsky.video.uploadVideo", code: 200 })),
       ).annotate({ identifier: "UploadVideoRequest" });
   }
