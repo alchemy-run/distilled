@@ -698,3 +698,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-n8n.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/daytona-v2/specs/spec-mirror-daytona-v2"]
+	path = packages/daytona-v2/specs/spec-mirror-daytona-v2
+	url = https://github.com/distilled-mirror/spec-mirror-daytona-v2.git
+	ignore = dirty
+	shallow = true

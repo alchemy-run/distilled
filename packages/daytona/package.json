@@ -33,12 +33,6 @@
       "worker": "./src/errors.ts",
       "default": "./lib/errors.js"
     },
-    "./Events": {
-      "types": "./lib/events.d.ts",
-      "bun": "./src/events.ts",
-      "worker": "./src/events.ts",
-      "default": "./lib/events.js"
-    },
     "./Pagination": {
       "types": "./lib/pagination.d.ts",
       "bun": "./src/pagination.ts",
@@ -69,12 +63,6 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
-    "./Webhooks": {
-      "types": "./lib/webhooks.d.ts",
-      "bun": "./src/webhooks.ts",
-      "worker": "./src/webhooks.ts",
-      "default": "./lib/webhooks.js"
-    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -102,7 +90,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-02",
+    "generatedAt": "2026-11-27",
     "specUpdatedAt": "2026-11-21"
   }
 }

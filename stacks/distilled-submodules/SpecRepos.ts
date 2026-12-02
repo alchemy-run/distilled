@@ -72,6 +72,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "customerio" },
   { package: "datadog" },
   { package: "daytona" },
+  { package: "daytona-v2" },
   { package: "digitalocean" },
   { package: "discord" },
   { package: "docker" },

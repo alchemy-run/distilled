@@ -8,8 +8,6 @@
 export {
   Body,
   Header,
-  IdempotencyToken,
-  StringEncoded,
   Query,
   Label,
   Http,
@@ -35,12 +33,12 @@ export {
   errorMatchersSymbol,
 } from "@distilled.cloud/core/trait";
 
-// Bearer-REST protocol traits (sensitive strings, bare-payload and binary responses).
+// Bearer-REST protocol traits (sensitive strings, bare-payload responses).
 export {
   SensitiveValue,
-  BinaryResponse,
   RawResponse,
   RawResponseRoot,
+  BinaryResponse,
   sensitiveValueSymbol,
   rawResponseSymbol,
   rawResponseRootSymbol,
