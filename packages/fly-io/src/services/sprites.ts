@@ -504,7 +504,7 @@ export interface UsageBucket {
   hot_storage_byte_sec: number;
   /** Latest observation in the bucket, or null if none exists. */
   last_recorded_at: string | null;
-  /** Reserved memory usage in byte-seconds: max_ram_gb while running, or for a Sprite running with dynamic memory the memory its host measures it holding. */
+  /** Reserved memory usage in byte-seconds: configured GiB converted to bytes while running, or for a Sprite running with dynamic memory the memory its host measures it holding. */
   reserved_memory_byte_sec: number;
   /** Cluster/name, present for single-sprite queries and sprite breakdowns. */
   sprite_ref?: string | undefined;
@@ -535,7 +535,7 @@ export interface UsageResponse {
   end: string;
   /** Resolved bucket duration, or null when interval is omitted. */
   interval: string | null;
-  /** True when a retained-storage estimate is incomplete or historical minute records are missing. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value. */
+  /** True when the requested period extends past the last settled UTC minute (five-minute publication delay), a retained-storage estimate is incomplete, or recording gaps were detected. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value. */
   partial: boolean;
   /** Inclusive start in UTC. */
   start: string;
