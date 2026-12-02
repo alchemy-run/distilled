@@ -8091,14 +8091,14 @@ export interface CreateExperimentSnapshotRequest {
   /** Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it. */
   ignoreWarnings?: boolean | undefined;
 }
-/** "running" while the update is in progress, then "success" or "error" */
-export type SnapshotStatus = "running" | "success" | "error";
+/** "queued" until the update starts, "running" while it is in progress, then "success" or "error" */
+export type SnapshotStatus = "queued" | "running" | "success" | "error";
 /** "new_metrics" when the update computed only the metrics added since the latest results, otherwise "all_metrics". */
 export type SnapshotUpdateScope = "all_metrics" | "new_metrics";
 export interface Snapshot {
   id: string;
   experiment: string;
-  /** "running" while the update is in progress, then "success" or "error" */
+  /** "queued" until the update starts, "running" while it is in progress, then "success" or "error" */
   status: SnapshotStatus;
   /** Why the update failed. Present only when "status" is "error" */
   error?: string | undefined;
@@ -10210,7 +10210,7 @@ export type ReportStatus = "published" | "private";
 /** Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication. */
 export type ReportShareLevel = "public" | "organization" | "private";
 /** Status of the latest snapshot (poll this after refresh) */
-export type ReportSnapshotStatus = "running" | "success" | "error";
+export type ReportSnapshotStatus = "queued" | "running" | "success" | "error";
 export type ReportAnalysisSettingsStatsEngine = "bayesian" | "frequentist";
 export type ReportAnalysisSettingsGoalMetricsList = Array<string>;
 export type ReportAnalysisSettingsSecondaryMetricsList = Array<string>;
@@ -13579,7 +13579,11 @@ export interface GetContextualBanditResultsResponseResults {
   dateCreated: string;
   health: GetContextualBanditResultsResponseResultsHealth | null;
 }
-export type GetContextualBanditResultsResponseLatestStatus = "running" | "success" | "error";
+export type GetContextualBanditResultsResponseLatestStatus =
+  | "queued"
+  | "running"
+  | "success"
+  | "error";
 export type GetContextualBanditResultsResponseLatestQueriesItemStatus =
   | "queued"
   | "running"
@@ -13633,7 +13637,11 @@ export interface GetContextualBanditStatusRequest {
   /** The Contextual Bandit id */
   id: string;
 }
-export type GetContextualBanditStatusResponseLatestStatus = "running" | "success" | "error";
+export type GetContextualBanditStatusResponseLatestStatus =
+  | "queued"
+  | "running"
+  | "success"
+  | "error";
 export type GetContextualBanditStatusResponseLatestQueriesItemStatus =
   | "queued"
   | "running"
@@ -31573,7 +31581,7 @@ export interface Error409BodyCase22 {
 }
 export type Error409BodyCase3Code = "snapshot_in_progress";
 export interface ApiErrorSnapshotInProgressDetails {
-  /** The running update's snapshot. Poll it until it finishes. Absent when it isn't known */
+  /** The snapshot of the update. Poll it to know its status. Absent when it isn't known */
   snapshotId?: string | undefined;
 }
 /** An update of the experiment's results is running */
