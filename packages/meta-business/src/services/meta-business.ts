@@ -35067,7 +35067,6 @@ export interface ListAdVideoVideoInsightsRequest {
   after?: string | undefined;
   before?: string | undefined;
 }
-export type InsightsValueValueMap = { [key: string]: unknown | undefined };
 export interface InsightsValue {
   campaign_id?: string | undefined;
   earning_source?: string | undefined;
@@ -35082,7 +35081,7 @@ export interface InsightsValue {
   recurring_notifications_frequency?: string | undefined;
   recurring_notifications_topic?: string | undefined;
   start_time?: string | undefined;
-  value?: InsightsValueValueMap | undefined;
+  value?: unknown | undefined;
 }
 export type InsightsResultValuesList = Array<InsightsValue>;
 export interface InsightsResult {
@@ -39935,10 +39934,9 @@ export interface ListIGMediaInsightsRequest {
   before?: string | undefined;
 }
 export type InstagramInsightsResultTotalValueMap = { [key: string]: unknown | undefined };
-export type InstagramInsightsValueValueMap = { [key: string]: unknown | undefined };
 export interface InstagramInsightsValue {
   end_time?: string | undefined;
-  value?: InstagramInsightsValueValueMap | undefined;
+  value?: unknown | undefined;
 }
 export type InstagramInsightsResultValuesList = Array<InstagramInsightsValue>;
 export interface InstagramInsightsResult {
@@ -91716,7 +91714,7 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end_time: S.optional(S.String),
-          value: S.optional(__S(32, __c1, 0)),
+          value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InstagramInsightsValue" });
     case 1:
@@ -127007,7 +127005,7 @@ function __c1759(j: number): any {
           recurring_notifications_frequency: S.optional(S.String),
           recurring_notifications_topic: S.optional(S.String),
           start_time: S.optional(S.String),
-          value: S.optional(__S(32, __c1, 0)),
+          value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InsightsValue" });
     case 1:
