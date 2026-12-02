@@ -189,142 +189,518 @@ export interface CreateChartSubscriberListExportRequest {
 }
 export interface CreateChartSubscriberListExportResponse {}
 /** The vendor of the integration. It cannot be changed afterwards. */
-export type CreateMixpanelIntegrationRequestVendor = "mixpanel";
+export type CreateAirshipIntegrationRequestVendor = "airship";
 /** Whether the integration sends events. On create it is `active` unless sent. An integration can be created `disabled` without its credentials, to be completed later; setting it to `active` is refused while a credential it needs is missing, or while no event would be sent. */
 export type IntegrationStatusInput = "active" | "disabled";
-/** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
-export type MixpanelIntegrationSettingsInputEngageUrl =
-  | "https://api.mixpanel.com/engage/"
-  | "https://api-eu.mixpanel.com/engage/"
-  | "https://api-in.mixpanel.com/engage/";
 /** A first purchase of a subscription that does not start a trial. */
-export interface MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent {
+export interface AirshipIntegrationSettingsInputEventsInitialPurchaseEvent {
   /** The name the event is sent under. */
   name?: string | null | undefined;
   /** Whether the event is sent. */
   enabled?: boolean | undefined;
 }
 /** A first purchase of a subscription that starts a free trial. */
+export type AirshipIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AirshipIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AirshipIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AirshipIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AirshipIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AirshipIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AirshipIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AirshipIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface AirshipIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription paused by the customer. */
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The cloud site of the Airship project, which decides where events are sent. `"US"` on create unless sent. */
+export type AirshipIntegrationSettingsInputInstance = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirshipIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airship that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface AirshipIntegrationSettingsInput {
+  /** The app key of the Airship project production events are sent to. Without it they are not sent. */
+  app_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The cloud site of the Airship project, which decides where events are sent. `"US"` on create unless sent. */
+  instance?: AirshipIntegrationSettingsInputInstance | (string & {}) | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | AirshipIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The app key of the Airship project sandbox events are sent to. Without it they are not sent. */
+  sandbox_app_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The bearer token sandbox events are sent with. Without it they are not sent. */
+  sandbox_token?: string | Redacted.Redacted<string> | null | undefined;
+  /** The bearer token production events are sent with. Without it they are not sent. A token and an app key for at least one environment are required. */
+  token?: string | Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateAirshipIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAirshipIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AirshipIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAppstackIntegrationRequestVendor = "appstack";
+/** The settings of an integration with Appstack that can be written. Sandbox events and redeemed purchases are sent only for the apps RevenueCat has turned them on for. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface AppstackIntegrationSettingsInput {
+  /** The value of the Authorization header events are sent with. An active integration needs it. */
+  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  /** The webhook URL Appstack gives for RevenueCat events. It starts with `https://api.event.appstack.tech/revenuecat/webhook/`. An active integration needs it. */
+  webhook_url?: string | null | undefined;
+}
+export interface CreateAppstackIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAppstackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AppstackIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateClevertapIntegrationRequestVendor = "clevertap";
+/** A first purchase of a subscription that does not start a trial. */
+export type ClevertapIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type ClevertapIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type ClevertapIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type ClevertapIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type ClevertapIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type ClevertapIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type ClevertapIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type ClevertapIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface ClevertapIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+export type ClevertapIntegrationSettingsInputRegion =
+  | "in1"
+  | "sg1"
+  | "us1"
+  | "sk1"
+  | "mec1"
+  | "aps3";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type ClevertapIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with CleverTap that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface ClevertapIntegrationSettingsInput {
+  /** The id of the CleverTap account events are sent to. Sandbox events use it too unless `sandbox_account_id` is set. An active integration needs it. */
+  account_id?: string | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: ClevertapIntegrationSettingsInputEvents | undefined;
+  /** The passcode production events are sent with. Without it they are not sent. A passcode for at least one environment is required. */
+  passcode?: string | Redacted.Redacted<string> | null | undefined;
+  /** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+  region?: ClevertapIntegrationSettingsInputRegion | (string & {}) | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | ClevertapIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The id of the CleverTap account sandbox events are sent to, when it is not the one in `account_id`. */
+  sandbox_account_id?: string | null | undefined;
+  /** The passcode sandbox events are sent with. Without it they are not sent. */
+  sandbox_passcode?: string | Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateClevertapIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateClevertapIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: ClevertapIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateCustomerioIntegrationRequestVendor = "customerio";
+/** The region of the Customer.io account, which decides where events are sent. `"US"` on create unless sent. */
+export type CustomerioIntegrationSettingsInputDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type CustomerioIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type CustomerioIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type CustomerioIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type CustomerioIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type CustomerioIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type CustomerioIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type CustomerioIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type CustomerioIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type CustomerioIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type CustomerioIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type CustomerioIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. `"iso"` on create unless sent. */
+export type CustomerioIntegrationSettingsInputTimestampFormat = "iso" | "epoch_seconds";
+/** The settings of an integration with Customer.io that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface CustomerioIntegrationSettingsInput {
+  /** The Track API key production events are sent with. Without it they are not sent. A site id and an API key for at least one environment are required. */
+  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The region of the Customer.io account, which decides where events are sent. `"US"` on create unless sent. */
+  domain?: CustomerioIntegrationSettingsInputDomain | (string & {}) | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | CustomerioIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The Track API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The site id of the Customer.io workspace sandbox events are sent to. Without it they are not sent. */
+  sandbox_site_id?: string | null | undefined;
+  /** The site id of the Customer.io workspace production events are sent to. Without it they are not sent. */
+  site_id?: string | null | undefined;
+  /** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. `"iso"` on create unless sent. */
+  timestamp_format?: CustomerioIntegrationSettingsInputTimestampFormat | (string & {}) | undefined;
+}
+export interface CreateCustomerioIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateCustomerioIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: CustomerioIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateIterableIntegrationRequestVendor = "iterable";
+/** A first purchase of a subscription that does not start a trial. */
+export type IterableIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type IterableIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type IterableIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type IterableIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type IterableIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type IterableIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type IterableIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type IterableIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type IterableIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type IterableIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type IterableIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type IterableIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type IterableIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+export type IterableIntegrationSettingsInputPurchaseTrackingApisItem =
+  | "track_purchase"
+  | "track_custom_event";
+/** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+export type IterableIntegrationSettingsInputPurchaseTrackingApisList = Array<
+  IterableIntegrationSettingsInputPurchaseTrackingApisItem | (string & {})
+>;
+/** The region of the account, which decides where events are sent. When not set: US. */
+export type IterableIntegrationSettingsInputRegion = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type IterableIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Iterable that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface IterableIntegrationSettingsInput {
+  /** The API key production events are sent with. Without it they are not sent. An API key for at least one environment is required. */
+  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+  purchase_tracking_apis?:
+    | IterableIntegrationSettingsInputPurchaseTrackingApisList
+    | null
+    | undefined;
+  /** The region of the account, which decides where events are sent. When not set: US. */
+  region?: IterableIntegrationSettingsInputRegion | (string & {}) | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | IterableIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateIterableIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateIterableIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: IterableIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateMixpanelIntegrationRequestVendor = "mixpanel";
+/** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+export type MixpanelIntegrationSettingsInputEngageUrl =
+  | "https://api.mixpanel.com/engage/"
+  | "https://api-eu.mixpanel.com/engage/"
+  | "https://api-in.mixpanel.com/engage/";
+/** A first purchase of a subscription that does not start a trial. */
+export type MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
 export type MixpanelIntegrationSettingsInputEventsTrialStartedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** The renewal that turns a free trial into a paid subscription. */
 export type MixpanelIntegrationSettingsInputEventsTrialConvertedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A cancellation during a free trial. */
 export type MixpanelIntegrationSettingsInputEventsTrialCancelledEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A renewal of a paid subscription. */
 export type MixpanelIntegrationSettingsInputEventsRenewalEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A cancellation of a paid subscription. */
 export type MixpanelIntegrationSettingsInputEventsCancellationEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A purchase that does not renew. */
 export type MixpanelIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A cancelled subscription set to renew again. */
 export type MixpanelIntegrationSettingsInputEventsUncancellationEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A subscription paused by the customer. */
 export type MixpanelIntegrationSettingsInputEventsSubscriptionPausedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A subscription that expired. */
 export type MixpanelIntegrationSettingsInputEventsExpirationEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A failed attempt to charge the customer. */
 export type MixpanelIntegrationSettingsInputEventsBillingIssueEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A change of the product of a subscription. */
 export type MixpanelIntegrationSettingsInputEventsProductChangeEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A paywall shown. */
 export type MixpanelIntegrationSettingsInputEventsPaywallImpressionEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A paywall closed. */
 export type MixpanelIntegrationSettingsInputEventsPaywallCloseEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A purchase cancelled from a paywall. */
 export type MixpanelIntegrationSettingsInputEventsPaywallCancelEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** An interaction with a paywall component. */
 export type MixpanelIntegrationSettingsInputEventsPaywallComponentInteractedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** An exit offer shown on a paywall. */
 export type MixpanelIntegrationSettingsInputEventsPaywallExitOfferEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A purchase made in a funnel. */
 export type MixpanelIntegrationSettingsInputEventsWorkflowsPurchaseEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A funnel step completed. */
 export type MixpanelIntegrationSettingsInputEventsWorkflowsStepCompletedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A funnel step started. */
 export type MixpanelIntegrationSettingsInputEventsWorkflowsStepStartedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A funnel completed without a checkout. */
 export type MixpanelIntegrationSettingsInputEventsWorkflowsNonCheckoutCompletionEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** A web purchase redeemed in the app. */
 export type MixpanelIntegrationSettingsInputEventsPurchaseRedeemedEvent =
-  MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
 /** The events this integration can send, each with its own settings. */
 export interface MixpanelIntegrationSettingsInputEvents {
   /** A first purchase of a subscription that does not start a trial. */
-  initial_purchase_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A first purchase of a subscription that starts a free trial. */
-  trial_started_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** The renewal that turns a free trial into a paid subscription. */
-  trial_converted_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A cancellation during a free trial. */
-  trial_cancelled_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A renewal of a paid subscription. */
-  renewal_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A cancellation of a paid subscription. */
-  cancellation_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A purchase that does not renew. */
   non_renewing_purchase_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
     | undefined;
   /** A cancelled subscription set to renew again. */
-  uncancellation_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A subscription paused by the customer. */
-  subscription_paused_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
-    | undefined;
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A subscription that expired. */
-  expiration_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A failed attempt to charge the customer. */
-  billing_issue_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A change of the product of a subscription. */
-  product_change_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A paywall shown. */
-  paywall_impression_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  paywall_impression_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A paywall closed. */
-  paywall_close_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  paywall_close_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A purchase cancelled from a paywall. */
-  paywall_cancel_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  paywall_cancel_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** An interaction with a paywall component. */
   paywall_component_interacted_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
     | undefined;
   /** An exit offer shown on a paywall. */
-  paywall_exit_offer_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  paywall_exit_offer_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A purchase made in a funnel. */
-  workflows_purchase_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  workflows_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A funnel step completed. */
   workflows_step_completed_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
     | undefined;
   /** A funnel step started. */
   workflows_step_started_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
     | undefined;
   /** A funnel completed without a checkout. */
   workflows_non_checkout_completion_event?:
-    | MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
     | undefined;
   /** A web purchase redeemed in the app. */
-  purchase_redeemed_event?: MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  purchase_redeemed_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
 }
 /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
 export type MixpanelIntegrationSettingsInputRevenueReportingMode =
@@ -336,7 +712,7 @@ export type MixpanelIntegrationSettingsInputTrackUrl =
   | "https://api.mixpanel.com/track/"
   | "https://api-eu.mixpanel.com/track/"
   | "https://api-in.mixpanel.com/track/";
-/** The settings of a Mixpanel integration that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+/** The settings of an integration with Mixpanel that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
 export interface MixpanelIntegrationSettingsInput {
   /** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
   engage_url?: MixpanelIntegrationSettingsInputEngageUrl | (string & {}) | null | undefined;
@@ -365,19 +741,587 @@ export interface MixpanelIntegrationSettingsInput {
 }
 export interface CreateMixpanelIntegrationRequest {
   /** The vendor of the integration. It cannot be changed afterwards. */
-  vendor: CreateMixpanelIntegrationRequestVendor | (string & {});
+  vendor: CreateMixpanelIntegrationRequestVendor;
   status?: IntegrationStatusInput | (string & {}) | undefined;
   settings: MixpanelIntegrationSettingsInput;
 }
-export interface CreateIntegrationRequest {
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSearchadshqIntegrationRequestVendor = "searchadshq";
+/** A first purchase of a subscription that does not start a trial. */
+export type SearchadshqIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SearchadshqIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SearchadshqIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SearchadshqIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SearchadshqIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SearchadshqIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SearchadshqIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SearchadshqIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SearchadshqIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SearchadshqIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SearchadshqIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SplitMetrics Acquire that can be written. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SearchadshqIntegrationSettingsInput {
+  /** The events this integration can send, each with its own settings. */
+  events?: SearchadshqIntegrationSettingsInputEvents | undefined;
+  /** The client ID of the SplitMetrics Acquire (formerly Search Ads HQ) account events are sent to. An active integration needs it. */
+  organization_id?: string | Redacted.Redacted<string> | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SearchadshqIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateSearchadshqIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSearchadshqIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SearchadshqIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSingularIntegrationRequestVendor = "singular";
+/** A first purchase of a subscription that does not start a trial. */
+export type SingularIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SingularIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SingularIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SingularIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SingularIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SingularIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SingularIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SingularIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SingularIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SingularIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SingularIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SingularIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SingularIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SingularIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Singular that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SingularIntegrationSettingsInput {
+  /** The SDK key production events are sent with. Without it they are not sent. An SDK key for at least one environment is required. */
+  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. `false` on create unless sent. */
+  report_early_renewals?: boolean | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SingularIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The SDK key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: string | Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateSingularIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSingularIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SingularIntegrationSettingsInput;
+}
+export type CreateIntegrationRequest =
+  | CreateAirshipIntegrationRequest
+  | CreateAppstackIntegrationRequest
+  | CreateClevertapIntegrationRequest
+  | CreateCustomerioIntegrationRequest
+  | CreateIterableIntegrationRequest
+  | CreateMixpanelIntegrationRequest
+  | CreateSearchadshqIntegrationRequest
+  | CreateSingularIntegrationRequest;
+export interface CreateIntegrationRequest2 {
   /** ID of the project */
   project_id: string;
-  body: CreateMixpanelIntegrationRequest;
+  body: CreateIntegrationRequest;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AirshipIntegrationObject = "integration";
+/** Whether the integration sends events. A disabled integration keeps its settings but nothing is sent to it until it is set back to active. An integration needs its credentials to be active, so one that is still waiting for them is disabled. */
+export type IntegrationStatus = "active" | "disabled";
+/** The vendor the integration sends events to. */
+export type AirshipIntegrationVendor = "airship";
+/** A first purchase of a subscription that does not start a trial. */
+export interface AirshipIntegrationSettingsEventsInitialPurchaseEvent {
+  /** The name the event is sent under. */
+  name: string | null;
+  /** Whether the event is sent. */
+  enabled: boolean;
+  [key: string]: unknown;
+}
+/** A first purchase of a subscription that starts a free trial. */
+export type AirshipIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AirshipIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AirshipIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AirshipIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AirshipIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AirshipIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AirshipIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AirshipIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AirshipIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AirshipIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AirshipIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface AirshipIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription paused by the customer. */
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The cloud site of the Airship project, which decides where events are sent. */
+export type AirshipIntegrationSettingsInstance = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirshipIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airship. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface AirshipIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `app_key` is set. */
+  has_app_key: boolean;
+  /** Whether `sandbox_app_key` is set. */
+  has_sandbox_app_key: boolean;
+  /** Whether `sandbox_token` is set. */
+  has_sandbox_token: boolean;
+  /** Whether `token` is set. */
+  has_token: boolean;
+  /** The cloud site of the Airship project, which decides where events are sent. */
+  instance: AirshipIntegrationSettingsInstance;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: AirshipIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Airship. */
+export interface AirshipIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AirshipIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AirshipIntegrationVendor;
+  settings: AirshipIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AppstackIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type AppstackIntegrationVendor = "appstack";
+/** The settings of an integration with Appstack. Sandbox events and redeemed purchases are sent only for the apps RevenueCat has turned them on for. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface AppstackIntegrationSettings {
+  /** Whether `authorization_header` is set. */
+  has_authorization_header: boolean;
+  /** The webhook URL Appstack gives for RevenueCat events. It starts with `https://api.event.appstack.tech/revenuecat/webhook/`. An active integration needs it. */
+  webhook_url: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Appstack. */
+export interface AppstackIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AppstackIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AppstackIntegrationVendor;
+  settings: AppstackIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type ClevertapIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type ClevertapIntegrationVendor = "clevertap";
+/** A first purchase of a subscription that does not start a trial. */
+export type ClevertapIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type ClevertapIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type ClevertapIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type ClevertapIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type ClevertapIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type ClevertapIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type ClevertapIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type ClevertapIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type ClevertapIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type ClevertapIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type ClevertapIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface ClevertapIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+export type ClevertapIntegrationSettingsRegion = "in1" | "sg1" | "us1" | "sk1" | "mec1" | "aps3";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type ClevertapIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with CleverTap. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface ClevertapIntegrationSettings {
+  /** The id of the CleverTap account events are sent to. Sandbox events use it too unless `sandbox_account_id` is set. An active integration needs it. */
+  account_id: string | null;
+  /** The events this integration can send, each with its own settings. */
+  events: ClevertapIntegrationSettingsEvents;
+  /** Whether `passcode` is set. */
+  has_passcode: boolean;
+  /** Whether `sandbox_passcode` is set. */
+  has_sandbox_passcode: boolean;
+  /** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+  region: ClevertapIntegrationSettingsRegion | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: ClevertapIntegrationSettingsRevenueReportingMode | null;
+  /** The id of the CleverTap account sandbox events are sent to, when it is not the one in `account_id`. */
+  sandbox_account_id: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with CleverTap. */
+export interface ClevertapIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: ClevertapIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: ClevertapIntegrationVendor;
+  settings: ClevertapIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type CustomerioIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type CustomerioIntegrationVendor = "customerio";
+/** The region of the Customer.io account, which decides where events are sent. */
+export type CustomerioIntegrationSettingsDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type CustomerioIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type CustomerioIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type CustomerioIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type CustomerioIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type CustomerioIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type CustomerioIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type CustomerioIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type CustomerioIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type CustomerioIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type CustomerioIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type CustomerioIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type CustomerioIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type CustomerioIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type CustomerioIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. */
+export type CustomerioIntegrationSettingsTimestampFormat = "iso" | "epoch_seconds";
+/** The settings of an integration with Customer.io. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface CustomerioIntegrationSettings {
+  /** The region of the Customer.io account, which decides where events are sent. */
+  domain: CustomerioIntegrationSettingsDomain;
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: CustomerioIntegrationSettingsRevenueReportingMode | null;
+  /** The site id of the Customer.io workspace sandbox events are sent to. Without it they are not sent. */
+  sandbox_site_id: string | null;
+  /** The site id of the Customer.io workspace production events are sent to. Without it they are not sent. */
+  site_id: string | null;
+  /** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. */
+  timestamp_format: CustomerioIntegrationSettingsTimestampFormat;
+  [key: string]: unknown;
+}
+/** An integration of a project with Customer.io. */
+export interface CustomerioIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: CustomerioIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: CustomerioIntegrationVendor;
+  settings: CustomerioIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IterableIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type IterableIntegrationVendor = "iterable";
+/** A first purchase of a subscription that does not start a trial. */
+export type IterableIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type IterableIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type IterableIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type IterableIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type IterableIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type IterableIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type IterableIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type IterableIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type IterableIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type IterableIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type IterableIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type IterableIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type IterableIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+export type IterableIntegrationSettingsPurchaseTrackingApisItem =
+  | "track_purchase"
+  | "track_custom_event";
+/** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+export type IterableIntegrationSettingsPurchaseTrackingApisList =
+  Array<IterableIntegrationSettingsPurchaseTrackingApisItem>;
+/** The region of the account, which decides where events are sent. When not set: US. */
+export type IterableIntegrationSettingsRegion = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type IterableIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Iterable. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface IterableIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+  purchase_tracking_apis: IterableIntegrationSettingsPurchaseTrackingApisList | null;
+  /** The region of the account, which decides where events are sent. When not set: US. */
+  region: IterableIntegrationSettingsRegion | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: IterableIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Iterable. */
+export interface IterableIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IterableIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: IterableIntegrationVendor;
+  settings: IterableIntegrationSettings;
 }
 /** String representing the object's type. Objects of the same type share the same value. */
 export type MixpanelIntegrationObject = "integration";
-/** Whether the integration sends events. A disabled integration keeps its settings but nothing is sent to it until it is set back to active. An integration needs its credentials to be active, so one that is still waiting for them is disabled. */
-export type IntegrationStatus = "active" | "disabled";
 /** The vendor the integration sends events to. */
 export type MixpanelIntegrationVendor = "mixpanel";
 /** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
@@ -386,122 +1330,117 @@ export type MixpanelIntegrationSettingsEngageUrl =
   | "https://api-eu.mixpanel.com/engage/"
   | "https://api-in.mixpanel.com/engage/";
 /** A first purchase of a subscription that does not start a trial. */
-export interface MixpanelIntegrationSettingsEventsInitialPurchaseEvent {
-  /** The name the event is sent under. */
-  name: string | null;
-  /** Whether the event is sent. */
-  enabled: boolean;
-  [key: string]: unknown;
-}
+export type MixpanelIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A first purchase of a subscription that starts a free trial. */
 export type MixpanelIntegrationSettingsEventsTrialStartedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** The renewal that turns a free trial into a paid subscription. */
 export type MixpanelIntegrationSettingsEventsTrialConvertedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A cancellation during a free trial. */
 export type MixpanelIntegrationSettingsEventsTrialCancelledEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A renewal of a paid subscription. */
 export type MixpanelIntegrationSettingsEventsRenewalEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A cancellation of a paid subscription. */
 export type MixpanelIntegrationSettingsEventsCancellationEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A purchase that does not renew. */
 export type MixpanelIntegrationSettingsEventsNonRenewingPurchaseEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A cancelled subscription set to renew again. */
 export type MixpanelIntegrationSettingsEventsUncancellationEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A subscription paused by the customer. */
 export type MixpanelIntegrationSettingsEventsSubscriptionPausedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A subscription that expired. */
 export type MixpanelIntegrationSettingsEventsExpirationEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A failed attempt to charge the customer. */
 export type MixpanelIntegrationSettingsEventsBillingIssueEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A change of the product of a subscription. */
 export type MixpanelIntegrationSettingsEventsProductChangeEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A paywall shown. */
 export type MixpanelIntegrationSettingsEventsPaywallImpressionEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A paywall closed. */
 export type MixpanelIntegrationSettingsEventsPaywallCloseEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A purchase cancelled from a paywall. */
 export type MixpanelIntegrationSettingsEventsPaywallCancelEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** An interaction with a paywall component. */
 export type MixpanelIntegrationSettingsEventsPaywallComponentInteractedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** An exit offer shown on a paywall. */
 export type MixpanelIntegrationSettingsEventsPaywallExitOfferEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A purchase made in a funnel. */
 export type MixpanelIntegrationSettingsEventsWorkflowsPurchaseEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A funnel step completed. */
 export type MixpanelIntegrationSettingsEventsWorkflowsStepCompletedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A funnel step started. */
 export type MixpanelIntegrationSettingsEventsWorkflowsStepStartedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A funnel completed without a checkout. */
 export type MixpanelIntegrationSettingsEventsWorkflowsNonCheckoutCompletionEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** A web purchase redeemed in the app. */
 export type MixpanelIntegrationSettingsEventsPurchaseRedeemedEvent =
-  MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
 /** The events this integration can send, each with its own settings. */
 export interface MixpanelIntegrationSettingsEvents {
   /** A first purchase of a subscription that does not start a trial. */
-  initial_purchase_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A first purchase of a subscription that starts a free trial. */
-  trial_started_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** The renewal that turns a free trial into a paid subscription. */
-  trial_converted_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A cancellation during a free trial. */
-  trial_cancelled_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A renewal of a paid subscription. */
-  renewal_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A cancellation of a paid subscription. */
-  cancellation_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A purchase that does not renew. */
-  non_renewing_purchase_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A cancelled subscription set to renew again. */
-  uncancellation_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A subscription paused by the customer. */
-  subscription_paused_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A subscription that expired. */
-  expiration_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A failed attempt to charge the customer. */
-  billing_issue_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A change of the product of a subscription. */
-  product_change_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A paywall shown. */
-  paywall_impression_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  paywall_impression_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A paywall closed. */
-  paywall_close_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  paywall_close_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A purchase cancelled from a paywall. */
-  paywall_cancel_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  paywall_cancel_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** An interaction with a paywall component. */
-  paywall_component_interacted_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  paywall_component_interacted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** An exit offer shown on a paywall. */
-  paywall_exit_offer_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  paywall_exit_offer_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A purchase made in a funnel. */
-  workflows_purchase_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  workflows_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A funnel step completed. */
-  workflows_step_completed_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  workflows_step_completed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A funnel step started. */
-  workflows_step_started_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  workflows_step_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A funnel completed without a checkout. */
-  workflows_non_checkout_completion_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  workflows_non_checkout_completion_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   /** A web purchase redeemed in the app. */
-  purchase_redeemed_event: MixpanelIntegrationSettingsEventsInitialPurchaseEvent;
+  purchase_redeemed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
   [key: string]: unknown;
 }
 /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
@@ -514,7 +1453,7 @@ export type MixpanelIntegrationSettingsTrackUrl =
   | "https://api.mixpanel.com/track/"
   | "https://api-eu.mixpanel.com/track/"
   | "https://api-in.mixpanel.com/track/";
-/** The settings of a Mixpanel integration. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+/** The settings of an integration with Mixpanel. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
 export interface MixpanelIntegrationSettings {
   /** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
   engage_url: MixpanelIntegrationSettingsEngageUrl | null;
@@ -553,7 +1492,175 @@ export interface MixpanelIntegration {
   vendor: MixpanelIntegrationVendor;
   settings: MixpanelIntegrationSettings;
 }
-export type CreateIntegrationResponse = MixpanelIntegration;
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SearchadshqIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SearchadshqIntegrationVendor = "searchadshq";
+/** A first purchase of a subscription that does not start a trial. */
+export type SearchadshqIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SearchadshqIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SearchadshqIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SearchadshqIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SearchadshqIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SearchadshqIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SearchadshqIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SearchadshqIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SearchadshqIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SearchadshqIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SearchadshqIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SplitMetrics Acquire. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SearchadshqIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: SearchadshqIntegrationSettingsEvents;
+  /** Whether `organization_id` is set. */
+  has_organization_id: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SearchadshqIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with SplitMetrics Acquire. */
+export interface SearchadshqIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SearchadshqIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SearchadshqIntegrationVendor;
+  settings: SearchadshqIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SingularIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SingularIntegrationVendor = "singular";
+/** A first purchase of a subscription that does not start a trial. */
+export type SingularIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SingularIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SingularIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SingularIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SingularIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SingularIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SingularIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SingularIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SingularIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SingularIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SingularIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SingularIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SingularIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SingularIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Singular. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SingularIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. */
+  report_early_renewals: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SingularIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Singular. */
+export interface SingularIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SingularIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SingularIntegrationVendor;
+  settings: SingularIntegrationSettings;
+}
+export type Integration =
+  | AirshipIntegration
+  | AppstackIntegration
+  | ClevertapIntegration
+  | CustomerioIntegration
+  | IterableIntegration
+  | MixpanelIntegration
+  | SearchadshqIntegration
+  | SingularIntegration;
+export type CreateIntegrationResponse = Integration;
 export interface DeleteIntegrationRequest {
   /** ID of the project */
   project_id: string;
@@ -666,9 +1773,17 @@ export interface GetIntegrationRequest {
   /** The ID of the integration */
   integration_id: string;
 }
-export type GetIntegrationResponse = MixpanelIntegration;
+export type GetIntegrationResponse = Integration;
 /** The identifier of an integration vendor. */
-export type IntegrationVendorName = "mixpanel";
+export type IntegrationVendorName =
+  | "airship"
+  | "appstack"
+  | "clevertap"
+  | "customerio"
+  | "iterable"
+  | "mixpanel"
+  | "searchadshq"
+  | "singular";
 export interface ListIntegrationsRequest {
   /** ID of the project */
   project_id: string;
@@ -682,7 +1797,7 @@ export interface ListIntegrationsRequest {
 /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
 export type IntegrationListObject = "list";
 /** The integrations of the project. */
-export type IntegrationListItemsList = Array<MixpanelIntegration>;
+export type IntegrationListItemsList = Array<Integration>;
 export interface IntegrationList {
   /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
   object: IntegrationListObject;
@@ -726,21 +1841,86 @@ export interface IntegrationVendorList {
   url: string;
 }
 /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAirshipIntegrationRequestVendor = "airship";
+export interface UpdateAirshipIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAirshipIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AirshipIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAppstackIntegrationRequestVendor = "appstack";
+export interface UpdateAppstackIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAppstackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AppstackIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateClevertapIntegrationRequestVendor = "clevertap";
+export interface UpdateClevertapIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateClevertapIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: ClevertapIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateCustomerioIntegrationRequestVendor = "customerio";
+export interface UpdateCustomerioIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateCustomerioIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: CustomerioIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateIterableIntegrationRequestVendor = "iterable";
+export interface UpdateIterableIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateIterableIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: IterableIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
 export type UpdateMixpanelIntegrationRequestVendor = "mixpanel";
 export interface UpdateMixpanelIntegrationRequest {
   /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
-  vendor: UpdateMixpanelIntegrationRequestVendor | (string & {});
+  vendor: UpdateMixpanelIntegrationRequestVendor;
   status?: IntegrationStatusInput | (string & {}) | undefined;
   settings?: MixpanelIntegrationSettingsInput | undefined;
 }
-export interface UpdateIntegrationRequest {
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSearchadshqIntegrationRequestVendor = "searchadshq";
+export interface UpdateSearchadshqIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSearchadshqIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SearchadshqIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSingularIntegrationRequestVendor = "singular";
+export interface UpdateSingularIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSingularIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SingularIntegrationSettingsInput | undefined;
+}
+export type UpdateIntegrationRequest =
+  | UpdateAirshipIntegrationRequest
+  | UpdateAppstackIntegrationRequest
+  | UpdateClevertapIntegrationRequest
+  | UpdateCustomerioIntegrationRequest
+  | UpdateIterableIntegrationRequest
+  | UpdateMixpanelIntegrationRequest
+  | UpdateSearchadshqIntegrationRequest
+  | UpdateSingularIntegrationRequest;
+export interface UpdateIntegrationRequest2 {
   /** ID of the project */
   project_id: string;
   /** The ID of the integration */
   integration_id: string;
-  body: UpdateMixpanelIntegrationRequest;
+  body: UpdateIntegrationRequest;
 }
-export type UpdateIntegrationResponse = MixpanelIntegration;
+export type UpdateIntegrationResponse = Integration;
 /** String representing the object's type. Objects of the same type share the same value. */
 export type Error400BodyObject = "error";
 /** The error type */
@@ -959,13 +2139,13 @@ export type CreateIntegrationError =
   | RevenueCatOpError;
 /** Create an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
 export const createIntegration: API.OperationMethod<
-  CreateIntegrationRequest,
+  CreateIntegrationRequest2,
   CreateIntegrationResponse,
   CreateIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<CreateIntegrationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<CreateIntegrationResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateIntegrationRequest2>,
+  output: __S(48, __c6, 0) as any as S.Schema<CreateIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -988,8 +2168,8 @@ export const deleteIntegration: API.OperationMethod<
   DeleteIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteIntegrationRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeletedObject>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteIntegrationRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -1010,8 +2190,8 @@ export const getChartSubscriberListExport: API.OperationMethod<
   GetChartSubscriberListExportError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetChartSubscriberListExportRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<ChartSubscriberListExport>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetChartSubscriberListExportRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<ChartSubscriberListExport>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -1028,8 +2208,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<GetIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -1045,7 +2225,7 @@ export const listIntegrations: API.PaginatedOperationMethod<
   IntegrationList,
   ListIntegrationsError,
   RevenueCatOpContext,
-  MixpanelIntegration
+  Integration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c1, 0) as any as S.Schema<ListIntegrationsRequest>,
@@ -1105,13 +2285,13 @@ export type UpdateIntegrationError =
   | RevenueCatOpError;
 /** Update an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
 export const updateIntegration: API.OperationMethod<
-  UpdateIntegrationRequest,
+  UpdateIntegrationRequest2,
   UpdateIntegrationResponse,
   UpdateIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c3, 1) as any as S.Schema<UpdateIntegrationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<UpdateIntegrationResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateIntegrationRequest2>,
+  output: __S(48, __c6, 0) as any as S.Schema<UpdateIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -1152,7 +2332,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/integrations", code: 200 })),
       ).annotate({ identifier: "ListIntegrationsRequest" });
     case 1:
-      return S.Array(__S(59, __c7, 3));
+      return S.Array(S.Unknown);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1202,17 +2382,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vendor: S.String,
-          status: S.optional(S.String),
-          settings: S.optional(__S(50, __c6, 2)),
-        }),
-      ).annotate({ identifier: "UpdateMixpanelIntegrationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
           integration_id: S.String.pipe(T.Label()),
-          body: __S(24, __c3, 0).pipe(T.HttpBody()),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1220,7 +2392,7 @@ function __c3(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "UpdateIntegrationRequest" });
+      ).annotate({ identifier: "UpdateIntegrationRequest2" });
   }
 }
 function __c4(j: number): any {
@@ -1266,156 +2438,21 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vendor: S.String,
-          status: S.optional(S.String),
-          settings: __S(50, __c6, 2),
-        }),
-      ).annotate({ identifier: "CreateMixpanelIntegrationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
-          body: __S(40, __c5, 0).pipe(T.HttpBody()),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/integrations", code: 200 })),
-      ).annotate({ identifier: "CreateIntegrationRequest" });
+      ).annotate({ identifier: "CreateIntegrationRequest2" });
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          initial_purchase_event: S.optional(__S(48, __c6, 0)),
-          trial_started_event: S.optional(__S(48, __c6, 0)),
-          trial_converted_event: S.optional(__S(48, __c6, 0)),
-          trial_cancelled_event: S.optional(__S(48, __c6, 0)),
-          renewal_event: S.optional(__S(48, __c6, 0)),
-          cancellation_event: S.optional(__S(48, __c6, 0)),
-          non_renewing_purchase_event: S.optional(__S(48, __c6, 0)),
-          uncancellation_event: S.optional(__S(48, __c6, 0)),
-          subscription_paused_event: S.optional(__S(48, __c6, 0)),
-          expiration_event: S.optional(__S(48, __c6, 0)),
-          billing_issue_event: S.optional(__S(48, __c6, 0)),
-          product_change_event: S.optional(__S(48, __c6, 0)),
-          paywall_impression_event: S.optional(__S(48, __c6, 0)),
-          paywall_close_event: S.optional(__S(48, __c6, 0)),
-          paywall_cancel_event: S.optional(__S(48, __c6, 0)),
-          paywall_component_interacted_event: S.optional(__S(48, __c6, 0)),
-          paywall_exit_offer_event: S.optional(__S(48, __c6, 0)),
-          workflows_purchase_event: S.optional(__S(48, __c6, 0)),
-          workflows_step_completed_event: S.optional(__S(48, __c6, 0)),
-          workflows_step_started_event: S.optional(__S(48, __c6, 0)),
-          workflows_non_checkout_completion_event: S.optional(__S(48, __c6, 0)),
-          purchase_redeemed_event: S.optional(__S(48, __c6, 0)),
-        }),
-      ).annotate({ identifier: "MixpanelIntegrationSettingsInputEvents" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          engage_url: S.optional(S.NullOr(S.String)),
-          events: S.optional(__S(49, __c6, 1)),
-          mixpanel_sandbox_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          mixpanel_secret_key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          mixpanel_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          revenue_reporting_mode: S.optional(S.NullOr(S.String)),
-          should_send_paywall_events: S.optional(S.Boolean),
-          should_send_workflows_events: S.optional(S.Boolean),
-          total_spent_user_property: S.optional(S.NullOr(S.String)),
-          track_url: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MixpanelIntegrationSettingsInput" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            name: S.NullOr(S.String),
-            enabled: S.Boolean,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "MixpanelIntegrationSettingsEventsInitialPurchaseEvent" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            initial_purchase_event: __S(56, __c7, 0),
-            trial_started_event: __S(56, __c7, 0),
-            trial_converted_event: __S(56, __c7, 0),
-            trial_cancelled_event: __S(56, __c7, 0),
-            renewal_event: __S(56, __c7, 0),
-            cancellation_event: __S(56, __c7, 0),
-            non_renewing_purchase_event: __S(56, __c7, 0),
-            uncancellation_event: __S(56, __c7, 0),
-            subscription_paused_event: __S(56, __c7, 0),
-            expiration_event: __S(56, __c7, 0),
-            billing_issue_event: __S(56, __c7, 0),
-            product_change_event: __S(56, __c7, 0),
-            paywall_impression_event: __S(56, __c7, 0),
-            paywall_close_event: __S(56, __c7, 0),
-            paywall_cancel_event: __S(56, __c7, 0),
-            paywall_component_interacted_event: __S(56, __c7, 0),
-            paywall_exit_offer_event: __S(56, __c7, 0),
-            workflows_purchase_event: __S(56, __c7, 0),
-            workflows_step_completed_event: __S(56, __c7, 0),
-            workflows_step_started_event: __S(56, __c7, 0),
-            workflows_non_checkout_completion_event: __S(56, __c7, 0),
-            purchase_redeemed_event: __S(56, __c7, 0),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "MixpanelIntegrationSettingsEvents" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            engage_url: S.NullOr(S.String),
-            events: __S(57, __c7, 1),
-            has_mixpanel_sandbox_token: S.Boolean,
-            has_mixpanel_secret_key: S.Boolean,
-            has_mixpanel_token: S.Boolean,
-            revenue_reporting_mode: S.NullOr(S.String),
-            should_send_paywall_events: S.Boolean,
-            should_send_workflows_events: S.Boolean,
-            total_spent_user_property: S.NullOr(S.String),
-            track_url: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "MixpanelIntegrationSettings" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          project_id: S.String,
-          status: S.String,
-          created_at: S.NullOr(S.Number),
-          vendor: S.String,
-          settings: __S(58, __c7, 2),
-        }),
-      ).annotate({ identifier: "MixpanelIntegration" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => __S(59, __c7, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateIntegrationResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1440,7 +2477,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeletedObject" });
   }
 }
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1470,7 +2507,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ChartSubscriberListExport" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
