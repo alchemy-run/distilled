@@ -540,7 +540,7 @@ const batches = <A>(
 export const sandboxEventsUrl = (apiBaseUrl: string, region: string): string =>
   `${toWebSocketUrl(apiBaseUrl.replace(/\/+$/, ""))}/events/${encodeURIComponent(region)}`;
 
-/** ASCII C0/DEL control characters (0x00–0x1f, 0x7f). */
+/** ASCII C0/DEL control characters (0x00-0x1f, 0x7f). */
 const hasControl = (value: string): boolean => {
   for (let i = 0; i < value.length; i++) {
     const code = value.charCodeAt(i);
