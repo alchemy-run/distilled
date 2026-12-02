@@ -154,16 +154,39 @@ interface Built {
   readonly oneShot: boolean;
 }
 
+/**
+ * The headers every request of a call carries: the bearer token, and the
+ * project quota is billed to (user credentials need it for many APIs).
+ * The Credentials service holds an effect -- resolving it on each request
+ * picks up externally-rotated tokens.
+ */
+export const authHeaders = Effect.gen(function* () {
+  const resolveCredentials = yield* Credentials;
+  const creds: Config = yield* resolveCredentials;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
+  };
+  if (creds.quotaProject) headers["X-Goog-User-Project"] = creds.quotaProject;
+  return headers;
+});
+
+/** The file of a resumable session opened without it (`./resumable-upload.ts`). */
+export interface SessionFile {
+  readonly contentType: string;
+  readonly size: number | undefined;
+}
+
 // The protocol is one module-level value shared by every operation, so it
 // must not capture credentials -- `build` resolves Credentials from the
-// calling fiber's context on every request.
-const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
+// calling fiber's context on every request. With `session`, the request is
+// the first of a resumable upload whose file the caller sends itself: the
+// input's `media` is not read.
+export const build = (
+  { input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">,
+  session?: SessionFile,
+) =>
   Effect.gen(function* () {
-    // The Credentials service holds an effect -- resolving it here (per
-    // request) picks up externally-rotated tokens.
-    const resolveCredentials = yield* Credentials;
-    const creds: Config = yield* resolveCredentials;
-
+    const headers = yield* authHeaders;
     const http = getAnn(inputAst, httpSymbol) as GcpHttpTrait | undefined;
     if (!http) {
       return yield* Effect.fail(
@@ -173,11 +196,6 @@ const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
     // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
     const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 
-    const headers: Record<string, string> = {
-      Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-    };
-    // Bill quota to this project; user credentials need it for many APIs.
-    if (creds.quotaProject) headers["X-Goog-User-Project"] = creds.quotaProject;
     const query = new URLSearchParams();
     let uri = http.uri;
     let mediaUri = http.media?.path;
@@ -234,6 +252,32 @@ const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
         ? Endpoint.withEndpoint(base, override)
         : Region.endpointFor(base, uri, mode);
     const body = rawBody !== undefined ? rawBody : hasBodyBag ? bodyBag : undefined;
+    // A request to the method's upload URL (see ./media-upload.ts).
+    const toUpload = (root: string, path: string, uploadType: string) => {
+      query.set("uploadType", uploadType);
+      return HttpClientRequest.make(http.method)(
+        `${resolve(root)}${path}?${query.toString()}`,
+      ).pipe(HttpClientRequest.setHeaders(headers));
+    };
+    // A session's first request: the metadata, and what the file will be.
+    const opening = (root: string, path: string, contentType: string, size: number | undefined) =>
+      toUpload(root, path, "resumable").pipe(
+        HttpClientRequest.setHeaders({
+          "x-upload-content-type": contentType,
+          ...(size === undefined ? {} : { "x-upload-content-length": String(size) }),
+        }),
+        body === undefined ? (r) => r : HttpClientRequest.bodyJsonUnsafe(body),
+      );
+
+    if (session !== undefined) {
+      if (http.media === undefined || mediaUri === undefined || !http.media.resumable) {
+        return yield* Effect.fail(new SdkError({ message: "operation takes no resumable upload" }));
+      }
+      return {
+        request: opening(http.media.root, mediaUri, session.contentType, session.size),
+        oneShot: false,
+      } satisfies Built;
+    }
 
     if (media === undefined) {
       const qs = query.toString();
@@ -258,12 +302,12 @@ const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
     const oneShot = size === undefined;
     const resumable =
       http.media.resumable && (body !== undefined || size === undefined || size > CHUNK_SIZE);
-    query.set("uploadType", resumable ? "resumable" : body === undefined ? "media" : "multipart");
-    const url = `${resolve(http.media.root)}${mediaUri}?${query.toString()}`;
-    const request = HttpClientRequest.make(http.method)(url).pipe(
-      HttpClientRequest.setHeaders(headers),
-    );
     if (!resumable) {
+      const request = toUpload(
+        http.media.root,
+        mediaUri,
+        body === undefined ? "media" : "multipart",
+      );
       return {
         request: request.pipe(
           HttpClientRequest.setBody(
@@ -275,15 +319,8 @@ const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
         oneShot,
       } satisfies Built;
     }
-    // The session's first request: the metadata, and what the file will be.
     return {
-      request: request.pipe(
-        HttpClientRequest.setHeaders({
-          "x-upload-content-type": contentType,
-          ...(size === undefined ? {} : { "x-upload-content-length": String(size) }),
-        }),
-        body === undefined ? (r) => r : HttpClientRequest.bodyJsonUnsafe(body),
-      ),
+      request: opening(http.media.root, mediaUri, contentType, size),
       resumable: { media, contentType, headers, oneShot },
       oneShot,
     } satisfies Built;
@@ -291,7 +328,7 @@ const build = ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">) =>
 
 const encode = (args: EncodeArgs) => Effect.map(build(args), (built) => built.request);
 
-const decode = ({ response, outputAst, errors }: DecodeArgs) =>
+export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
     // Read as text and parse tolerantly -- some error responses (proxies,
     // HTML error pages) carry non-JSON bodies. A body read that fails (reset

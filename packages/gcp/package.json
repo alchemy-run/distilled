@@ -60,6 +60,12 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./ResumableUpload": {
+      "types": "./lib/resumable-upload.d.ts",
+      "bun": "./src/resumable-upload.ts",
+      "worker": "./src/resumable-upload.ts",
+      "default": "./lib/resumable-upload.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",

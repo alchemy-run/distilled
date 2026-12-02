@@ -231,10 +231,50 @@ export interface ResumableUpload {
 }
 
 /** The next byte the server wants, from a `308`'s `Range: bytes=0-<last>`. */
-const receivedUpTo = (response: HttpClientResponse.HttpClientResponse): number => {
+export const receivedUpTo = (response: HttpClientResponse.HttpClientResponse): number => {
   const last = /^bytes=0-(\d+)$/.exec(response.headers.range ?? "")?.[1];
   return last === undefined ? 0 : Number(last) + 1;
 };
+
+/**
+ * The `Content-Range` of a chunk of `length` bytes from `offset`, or of a
+ * status query when `length` is 0. The size is `*` while it is unknown.
+ */
+export const contentRange = (offset: number, length: number, size: number | undefined) => {
+  const of = size === undefined ? "*" : String(size);
+  return length === 0 ? `bytes */${of}` : `bytes ${offset}-${offset + length - 1}/${of}`;
+};
+
+/**
+ * One `PUT` to an open session: a chunk, or with no bytes a status query.
+ * The answer is `308` with the `Range` received while the file is
+ * incomplete, the resource once it is complete, `404` or `410` once the
+ * session is gone, or a failure.
+ */
+export const putToSession = (
+  context: Context.Context<any>,
+  client: HttpClient.HttpClient,
+  session: string,
+  put: {
+    /** Credentials and quota project, as every request of the call carries. */
+    readonly headers: Record<string, string>;
+    readonly range: string;
+    readonly bytes: Uint8Array;
+    readonly contentType: string;
+    /** No request of the upload is sent twice by the retry layer. */
+    readonly oneShot: boolean;
+  },
+): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> =>
+  Send.send(
+    context,
+    client,
+    HttpClientRequest.put(session).pipe(
+      HttpClientRequest.setHeaders(put.headers),
+      HttpClientRequest.setHeader("content-range", put.range),
+      HttpClientRequest.setBody(HttpBody.uint8Array(put.bytes, put.contentType)),
+    ),
+    put.oneShot,
+  );
 
 /**
  * Send the file to an open session (the `Location` of `opened`) and answer
@@ -258,20 +298,15 @@ export const uploadResumable = (
           message: "The resumable upload's session answered with no Location",
         });
       }
-      const chunk = HttpClientRequest.put(session).pipe(
-        HttpClientRequest.setHeaders(upload.headers),
-      );
-      const source = yield* sourceOf(upload.media, chunk);
+      const source = yield* sourceOf(upload.media, HttpClientRequest.put(session));
       const put = (range: string, bytes: Uint8Array) =>
-        Send.send(
-          context,
-          client,
-          chunk.pipe(
-            HttpClientRequest.setHeader("content-range", range),
-            HttpClientRequest.setBody(HttpBody.uint8Array(bytes, upload.contentType)),
-          ),
-          upload.oneShot,
-        );
+        putToSession(context, client, session, {
+          headers: upload.headers,
+          range,
+          bytes,
+          contentType: upload.contentType,
+          oneShot: upload.oneShot,
+        });
       let offset = 0;
       let total: number | undefined = source.size;
       // 308s in a row that moved nothing on.
@@ -279,14 +314,8 @@ export const uploadResumable = (
       for (;;) {
         const piece = yield* source.read(offset, CHUNK_SIZE);
         if (piece.last) total = offset + piece.bytes.byteLength;
-        const of = total === undefined ? "*" : String(total);
         let sent = yield* Effect.result(
-          put(
-            piece.bytes.byteLength === 0
-              ? `bytes */${of}`
-              : `bytes ${offset}-${offset + piece.bytes.byteLength - 1}/${of}`,
-            piece.bytes,
-          ),
+          put(contentRange(offset, piece.bytes.byteLength, total), piece.bytes),
         );
         // A lost answer or a 5xx: ask how much arrived, until an answer that is neither.
         for (
@@ -295,7 +324,7 @@ export const uploadResumable = (
           query++
         ) {
           yield* Effect.sleep(Duration.seconds(2 ** (query - 1)));
-          sent = yield* Effect.result(put(`bytes */${of}`, new Uint8Array(0)));
+          sent = yield* Effect.result(put(contentRange(offset, 0, total), new Uint8Array(0)));
         }
         if (Result.isFailure(sent)) return yield* Effect.fail(sent.failure);
         const response = sent.success;

@@ -184,6 +184,44 @@ on from there. Otherwise the file goes in one request: as the whole body
 body (`uploadType=multipart`). A stream is sent once: a call with one is
 never retried from the start.
 
+### Resuming an upload in another process
+
+The one-call upload keeps its session to itself. To resume an upload after
+the process stops, drive the session with `ResumableUpload`: open it, keep its
+URI where the next process finds it, then send the file chunk by chunk. Every
+chunk but the last is a multiple of 256 KiB (`CHUNK_MULTIPLE`).
+
+```ts
+import * as ResumableUpload from "@distilled.cloud/gcp/ResumableUpload";
+import * as YouTube from "@distilled.cloud/gcp/youtube_v3";
+
+// No byte of the file is sent yet.
+const session = yield* ResumableUpload.open(
+  YouTube.insertVideos,
+  { part: ["snippet", "status"], snippet: { title: "Launch" }, status: { privacyStatus: "private" } },
+  { contentType: "video/mp4", size },
+);
+yield* save(session.uri);
+
+// In this process or the next: where the session stands, then the rest.
+let progress = yield* ResumableUpload.status(YouTube.insertVideos, session, { size });
+while (progress._tag === "Incomplete") {
+  const bytes = yield* read(progress.next, ResumableUpload.CHUNK_MULTIPLE * 32);
+  progress = yield* ResumableUpload.send(YouTube.insertVideos, session, {
+    offset: progress.next,
+    bytes,
+    size,
+  });
+}
+const video = progress.value;
+```
+
+`send` and `status` answer `Incomplete` with the next byte the session wants,
+or `Complete` with what the method made, as its call would answer it. A
+session that answers `404` or `410` fails with `UploadSessionExpired`: open a
+new one. Each function sends one request and never retries it; after a lost
+answer, ask `status` before sending again.
+
 ## Google Ads
 
 `googleads_v26` is the Google Ads API: accounts, GAQL reporting, campaigns,
