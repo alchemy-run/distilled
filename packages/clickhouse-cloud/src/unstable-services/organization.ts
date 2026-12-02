@@ -95,40 +95,40 @@ export type ByocInfrastructureDetailsVpcAvailabilityZoneListList = Array<string>
 export type ByocInfrastructureDetailsByoVpcPrivateSubnetIdsList = Array<string>;
 /** Secondary IP range names pinned for pod IPs (GCP BYO-VPC only). Absent when all secondary ranges are used */
 export type ByocInfrastructureDetailsByoVpcPodCidrRangeNamesList = Array<string>;
-/** At least three distinct availability zones of the region. Omitted: the region default */
-export type ByocRestrictedFactsAvailabilityZonesList = Array<string>;
-/** Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId` */
-export type ByocRestrictedFactsNodeRoleArnsList = Array<string>;
-export interface ByocRestrictedFacts {
+/** Availability zones the cluster spans */
+export type ByocReportedRestrictedFactsAvailabilityZonesList = Array<string>;
+/** Direct image mode only: IAM roles of the cluster nodes */
+export type ByocReportedRestrictedFactsNodeRoleArnsList = Array<string>;
+export interface ByocReportedRestrictedFacts {
   /** Name of the EKS cluster the connector runs in */
-  clusterName: string;
-  /** Node group the platform components run on. Omitted: `system` */
+  clusterName?: string | undefined;
+  /** Node group the platform components run on */
   platformNodeGroup?: string | undefined;
-  /** At least three distinct availability zones of the region. Omitted: the region default */
-  availabilityZones?: ByocRestrictedFactsAvailabilityZonesList | undefined;
-  /** Prefix of the namespace each service runs in. Must match the executor configuration. Omitted: `ns-` */
+  /** Availability zones the cluster spans */
+  availabilityZones?: ByocReportedRestrictedFactsAvailabilityZonesList | undefined;
+  /** Prefix of the namespace each service runs in. Absent when the data plane reports none, in which case services use `ns-` */
   namespacePrefix?: string | undefined;
-  /** Direct image mode only (required there): IAM role of the connector executor, in `accountId` */
+  /** Direct image mode only: IAM role of the connector executor */
   executorRoleArn?: string | undefined;
-  /** Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId` */
-  nodeRoleArns?: ByocRestrictedFactsNodeRoleArnsList | undefined;
-  /** How the connector pulls platform images: `direct` from the ClickHouse registry, or `bundle` from `imageRegistry` */
-  imageMode: string;
-  /** Bundle image mode only (required there): OCI repository root holding the platform images */
+  /** Direct image mode only: IAM roles of the cluster nodes */
+  nodeRoleArns?: ByocReportedRestrictedFactsNodeRoleArnsList | undefined;
+  /** How the connector pulls platform images: `direct` or `bundle` */
+  imageMode?: string | undefined;
+  /** Bundle image mode only: OCI repository root holding the platform images */
   imageRegistry?: string | undefined;
   /** S3 bucket services store data in */
-  dataBucket: string;
+  dataBucket?: string | undefined;
   /** S3 bucket services store backups in */
-  backupBucket: string;
-  /** IAM role services assume to reach the buckets, in `accountId` */
-  storageRoleArn: string;
-  /** Remote-write URL of the connector scraper. Required unless `enableMonitoring` is false */
+  backupBucket?: string | undefined;
+  /** IAM role services assume to reach the buckets */
+  storageRoleArn?: string | undefined;
+  /** Remote-write URL of the connector scraper */
   scraperEndpoint?: string | undefined;
-  /** Install the monitoring components. Default true */
+  /** Whether the monitoring components are installed */
   enableMonitoring?: boolean | undefined;
-  /** Install the volume snapshot controller. Default true */
+  /** Whether the volume snapshot controller is installed */
   enableSnapshotController?: boolean | undefined;
-  /** Install the ClickHouse autoscaler. Default false */
+  /** Whether the ClickHouse autoscaler is installed */
   enableAutoscaler?: boolean | undefined;
 }
 export interface ByocConnectorComponent {
@@ -190,7 +190,7 @@ export interface ByocInfrastructureDetails {
   gcpPscSubnetId?: string | undefined;
   /** Access model of the infrastructure: `standard` or `restricted`. With `restricted`, private link, load balancer and VPC fields are false or absent */
   accessModel?: string | undefined;
-  restrictedFacts?: ByocRestrictedFacts | undefined;
+  restrictedFacts?: ByocReportedRestrictedFacts | undefined;
   connector?: ByocConnector | undefined;
 }
 export interface GetByocInfrastructureCustomerAuthorizedAccessRequest {
@@ -329,12 +329,14 @@ export interface PublicPreview {
   /** Whether the caller may switch the preview feature on or off. */
   canToggle: boolean;
 }
+/** List of results. */
 export type ListOrganizationPublicPreviewsResponseBodyList = Array<PublicPreview>;
 export type ListOrganizationPublicPreviewsResponse = ListOrganizationPublicPreviewsResponseBodyList;
 export interface ListOrganizationQuotasRequest {
   /** ID of the requested organization. */
   organizationId: string;
 }
+/** List of results. */
 export type ListOrganizationQuotasResponseBodyList = Array<OrganizationQuota>;
 export type ListOrganizationQuotasResponse = ListOrganizationQuotasResponseBodyList;
 export interface UpdateByocInfrastructureCustomerAuthorizedAccessRequest {
@@ -400,6 +402,42 @@ export type ValidateByocInfrastructureRequestPrivateSubnetIdsList = Array<string
 export type ValidateByocInfrastructureRequestPublicSubnetIdsList = Array<string>;
 /** GCP BYO-VPC only: secondary IP range names on the subnet to use for pod IPs. Omitted: all secondary ranges are used */
 export type ValidateByocInfrastructureRequestGcpPodCidrRangeNamesList = Array<string>;
+/** At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed */
+export type ByocRestrictedFactsAvailabilityZonesList = Array<string>;
+/** Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId` */
+export type ByocRestrictedFactsNodeRoleArnsList = Array<string>;
+export interface ByocRestrictedFacts {
+  /** Name of the EKS cluster the connector runs in */
+  clusterName: string;
+  /** Node group the platform components run on. Omitted: `system` */
+  platformNodeGroup?: string | undefined;
+  /** At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed */
+  availabilityZones?: ByocRestrictedFactsAvailabilityZonesList | undefined;
+  /** Prefix of the namespace each service runs in. Must match the executor configuration. Omitted: `ns-` */
+  namespacePrefix?: string | undefined;
+  /** Direct image mode only (required there): IAM role of the connector executor, in `accountId` */
+  executorRoleArn?: string | undefined;
+  /** Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId` */
+  nodeRoleArns?: ByocRestrictedFactsNodeRoleArnsList | undefined;
+  /** How the connector pulls platform images: `direct` from the ClickHouse registry, or `bundle` from `imageRegistry` */
+  imageMode: string;
+  /** Bundle image mode only (required there): OCI repository root holding the platform images */
+  imageRegistry?: string | undefined;
+  /** S3 bucket services store data in */
+  dataBucket: string;
+  /** S3 bucket services store backups in */
+  backupBucket: string;
+  /** IAM role services assume to reach the buckets, in `accountId` */
+  storageRoleArn: string;
+  /** Remote-write URL of the connector scraper. Required unless `enableMonitoring` is false */
+  scraperEndpoint?: string | undefined;
+  /** Install the monitoring components. Default true */
+  enableMonitoring?: boolean | undefined;
+  /** Install the volume snapshot controller. Default true */
+  enableSnapshotController?: boolean | undefined;
+  /** Install the ClickHouse autoscaler. Default false */
+  enableAutoscaler?: boolean | undefined;
+}
 export interface ValidateByocInfrastructureRequest {
   /** ID of the requested organization. */
   organizationId: string;
@@ -439,16 +477,16 @@ export type ByocInfrastructureValidationCloudProvider = "gcp" | "aws" | "azure";
 export interface ByocInfrastructureValidationCheck {
   /** Human readable name of the check */
   name?: string | undefined;
-  /** Cloud permission or action the check simulated */
+  /** Cloud permission or action the check simulated. For restricted access, a stable check identifier such as restricted:image-mode */
   action?: string | undefined;
-  /** Whether the account allowed the simulated action */
+  /** Whether the account allowed the simulated action, or the check passed */
   allowed?: boolean | undefined;
-  /** Cloud-provider detail for a denied check, e.g. an IAM decision reason */
+  /** Detail for a denied or failed check, e.g. an IAM decision reason or what to fix in the restricted-access facts */
   reason?: string | undefined;
-  /** Free-form grouping of related checks, e.g. base or vpc-write. Groupings may change as validations evolve */
+  /** Free-form grouping of related checks, e.g. base, vpc-write or restricted. Groupings may change as validations evolve */
   group?: string | undefined;
 }
-/** Individual permission checks with their outcomes */
+/** Individual checks with their outcomes: simulated permissions, or for restricted access the checks on the registration facts */
 export type ByocInfrastructureValidationChecksList = Array<ByocInfrastructureValidationCheck>;
 export interface ByocInfrastructureValidation {
   /** Cloud provider of the requested region */
@@ -459,7 +497,7 @@ export interface ByocInfrastructureValidation {
   anyPassed?: boolean | undefined;
   /** Whether preflight validation is implemented for the requested cloud and configuration. When false, an empty check list means nothing was verified rather than everything passed */
   supported?: boolean | undefined;
-  /** Individual permission checks with their outcomes */
+  /** Individual checks with their outcomes: simulated permissions, or for restricted access the checks on the registration facts */
   checks?: ByocInfrastructureValidationChecksList | undefined;
 }
 export type CreateOrganizationByocInfrastructureEnrollmentTokenError = ClickHouseCloudOpError;
@@ -493,7 +531,7 @@ export const getByocInfrastructure: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetByocInfrastructureRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<ByocInfrastructureDetails>,
+  output: __S(37, __c4, 5) as any as S.Schema<ByocInfrastructureDetails>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -669,15 +707,15 @@ export const updateOrganizationPublicPreview: API.OperationMethod<
 }));
 
 export type ValidateByocInfrastructureError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Validate BYOC infrastructure prerequisites **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs. */
+/** Validate BYOC infrastructure prerequisites **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs. */
 export const validateByocInfrastructure: API.OperationMethod<
   ValidateByocInfrastructureRequest,
   ByocInfrastructureValidation,
   ValidateByocInfrastructureError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c3, 1) as any as S.Schema<ValidateByocInfrastructureRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<ByocInfrastructureValidation>,
+  input: __S(26, __c3, 2) as any as S.Schema<ValidateByocInfrastructureRequest>,
+  output: __S(29, __c3, 5) as any as S.Schema<ByocInfrastructureValidation>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -757,6 +795,26 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          clusterName: S.String,
+          platformNodeGroup: S.optional(S.String),
+          availabilityZones: S.optional(__S(40, __c5, 0)),
+          namespacePrefix: S.optional(S.String),
+          executorRoleArn: S.optional(S.String),
+          nodeRoleArns: S.optional(__S(40, __c5, 0)),
+          imageMode: S.String,
+          imageRegistry: S.optional(S.String),
+          dataBucket: S.String,
+          backupBucket: S.String,
+          storageRoleArn: S.String,
+          scraperEndpoint: S.optional(S.String),
+          enableMonitoring: S.optional(S.Boolean),
+          enableSnapshotController: S.optional(S.Boolean),
+          enableAutoscaler: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ByocRestrictedFacts" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           organizationId: S.String.pipe(T.Label()),
           regionId: S.String,
           accountId: S.String,
@@ -772,7 +830,7 @@ function __c3(j: number): any {
           gcpSharedVpcHostProjectId: S.optional(S.String),
           tags: S.optional(__S(88, __c11, 0)),
           accessModel: S.optional(S.String),
-          restrictedFacts: S.optional(__S(41, __c5, 1)),
+          restrictedFacts: S.optional(__S(25, __c3, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -781,7 +839,7 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ValidateByocInfrastructureRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -791,16 +849,16 @@ function __c3(j: number): any {
           group: S.optional(S.String),
         }),
       ).annotate({ identifier: "ByocInfrastructureValidationCheck" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
     case 4:
+      return S.Array(__S(27, __c3, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           cloudProvider: S.optional(S.String),
           allPassed: S.optional(S.Boolean),
           anyPassed: S.optional(S.Boolean),
           supported: S.optional(S.Boolean),
-          checks: S.optional(__S(27, __c3, 3)),
+          checks: S.optional(__S(28, __c3, 4)),
         }),
       ).annotate({ identifier: "ByocInfrastructureValidation" });
   }
@@ -823,24 +881,44 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          clusterName: S.optional(S.String),
+          platformNodeGroup: S.optional(S.String),
+          availabilityZones: S.optional(__S(40, __c5, 0)),
+          namespacePrefix: S.optional(S.String),
+          executorRoleArn: S.optional(S.String),
+          nodeRoleArns: S.optional(__S(40, __c5, 0)),
+          imageMode: S.optional(S.String),
+          imageRegistry: S.optional(S.String),
+          dataBucket: S.optional(S.String),
+          backupBucket: S.optional(S.String),
+          storageRoleArn: S.optional(S.String),
+          scraperEndpoint: S.optional(S.String),
+          enableMonitoring: S.optional(S.Boolean),
+          enableSnapshotController: S.optional(S.Boolean),
+          enableAutoscaler: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ByocReportedRestrictedFacts" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
           state: S.optional(S.String),
           version: S.optional(S.String),
           lastHeartbeatAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ByocConnectorComponent" });
-    case 2:
-      return S.Array(__S(33, __c4, 1));
     case 3:
+      return S.Array(__S(34, __c4, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           lastHeartbeatAt: S.optional(S.String),
-          components: S.optional(__S(34, __c4, 2)),
+          components: S.optional(__S(35, __c4, 3)),
           platformState: S.optional(S.String),
           platformDetail: S.optional(S.String),
         }),
       ).annotate({ identifier: "ByocConnector" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -861,8 +939,8 @@ function __c4(j: number): any {
           byoVpcSharedVpcHostProjectId: S.optional(S.String),
           gcpPscSubnetId: S.optional(S.String),
           accessModel: S.optional(S.String),
-          restrictedFacts: S.optional(__S(41, __c5, 1)),
-          connector: S.optional(__S(35, __c4, 3)),
+          restrictedFacts: S.optional(__S(33, __c4, 1)),
+          connector: S.optional(__S(36, __c4, 4)),
         }),
       ).annotate({ identifier: "ByocInfrastructureDetails" });
   }
@@ -871,26 +949,6 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clusterName: S.String,
-          platformNodeGroup: S.optional(S.String),
-          availabilityZones: S.optional(__S(40, __c5, 0)),
-          namespacePrefix: S.optional(S.String),
-          executorRoleArn: S.optional(S.String),
-          nodeRoleArns: S.optional(__S(40, __c5, 0)),
-          imageMode: S.String,
-          imageRegistry: S.optional(S.String),
-          dataBucket: S.String,
-          backupBucket: S.String,
-          storageRoleArn: S.String,
-          scraperEndpoint: S.optional(S.String),
-          enableMonitoring: S.optional(S.Boolean),
-          enableSnapshotController: S.optional(S.Boolean),
-          enableAutoscaler: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ByocRestrictedFacts" });
   }
 }
 function __c6(j: number): any {

@@ -745,6 +745,7 @@ export interface PostgresLogEntry {
   /** Raw log entry body as emitted by PostgreSQL. Structured bodies are returned as a JSON-encoded string. */
   body: string;
 }
+/** List of results. */
 export type ListPostgresLogsResponseBodyList = Array<PostgresLogEntry>;
 export type ListPostgresLogsResponse = ListPostgresLogsResponseBodyList;
 export interface ListPostgresServiceBackupsRequest {
@@ -765,12 +766,14 @@ export interface PostgresBackup {
   /** Time the backup finished. ISO-8601. This is not the earliest point a service can be restored to; use `earliestRestoreTime` on the Postgres service for that. */
   lastModified: string;
 }
+/** List of results. */
 export type ListPostgresServiceBackupsResponseResultList = Array<PostgresBackup>;
 export interface ListPostgresServiceBackupsResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListPostgresServiceBackupsResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -798,6 +801,7 @@ export interface PostgresServiceListItem {
   isPrimary?: boolean | undefined;
   deletionProtection?: boolean | undefined;
 }
+/** List of results. */
 export type ListPostgresServicesResponseBodyList = Array<PostgresServiceListItem>;
 export type ListPostgresServicesResponse = ListPostgresServicesResponseBodyList;
 export type ListPostgresSlowQueryPatternsRequestSortBy =
@@ -841,6 +845,7 @@ export interface ListPostgresSlowQueryPatternsRequest {
   /** Number of results to skip before returning. */
   offset?: number | undefined;
 }
+/** List of results. */
 export type ListPostgresSlowQueryPatternsResponseBodyList = Array<PostgresSlowQueryPattern>;
 export type ListPostgresSlowQueryPatternsResponse = ListPostgresSlowQueryPatternsResponseBodyList;
 export interface ReplacePostgresServiceConfigRequest {
