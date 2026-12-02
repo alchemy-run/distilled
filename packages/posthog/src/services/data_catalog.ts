@@ -92,6 +92,8 @@ export interface CreateDataCatalogCertificationRequest {
   /** Intent of the proposal: 'certified' to propose trusting this source, 'deprecated' to propose avoiding it (e.g. a stale or wrong source). * `certified` - certified * `deprecated` - deprecated */
   proposed_status?: ProposedStatusEnum | (string & {}) | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -110,6 +112,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -784,7 +788,7 @@ export interface ListDataCatalogMetricsRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Find metrics for a measure instead of reading the whole catalog. Send the user's words, the likely metric name, and the spelled-out form of an acronym, separated by commas, such as 'mrr, monthly recurring revenue'. Results come best match first, 20 by default, and match_reason says why each one matched. Words match by stem in the name, display name, description, and definition. Synonyms do not match unless the metric's text contains them. */
+  /** Word search, plus semantic search when the organization approved AI data processing. Send up to 5 key terms for the metric, separated by commas: its likely name, a synonym, and any acronym with its spelled-out form, such as 'mrr, monthly recurring revenue, subscription revenue'. Results come best match first, 20 by default, and match_reason says why each one matched. */
   search?: string | undefined;
   /** Only metrics with this review status. */
   status?: string | undefined;
@@ -2245,6 +2249,7 @@ function __c30(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

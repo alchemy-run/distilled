@@ -1593,6 +1593,8 @@ export type ErrorTrackingIssueBulkRequestActionEnum = "set_status" | "assign";
 export type ErrorTrackingIssuesBulkCreateRequestIdsList = Array<string>;
 /** * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
 export type ErrorTrackingIssueWritableStatusEnum = "active" | "resolved" | "suppressed";
+/** * `next_occurrence` - Next occurrence * `new_release` - New release */
+export type ResolvedUntilEnum = "next_occurrence" | "new_release";
 export interface ErrorTrackingIssuesBulkCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1604,6 +1606,8 @@ export interface ErrorTrackingIssuesBulkCreateRequest {
   status?: ErrorTrackingIssueWritableStatusEnum | (string & {}) | undefined;
   /** Assignment target. Required when action is assign; null unassigns. */
   assignee?: ErrorTrackingIssueAssigneeWrite | null | undefined;
+  /** What reopens the issues while they are resolved, as on a single issue update. Only valid when action is set_status and status is resolved. When omitted or null, issues that become resolved get next_occurrence, and issues that are already resolved keep their value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface ErrorTrackingIssueSuccessResponse {
   /** Whether the update completed successfully. */
@@ -2120,6 +2124,16 @@ export interface ErrorTrackingIssueTagRead {
 }
 /** The enabled tags that are applied to the issue. Only issue detail returns it, and only while the project has an enabled tag. */
 export type ErrorTrackingIssueReadTagsList = Array<ErrorTrackingIssueTagRead>;
+export interface ErrorTrackingIssueReleaseRead {
+  /** ID of the release. */
+  id: string;
+  /** Version of the release, as the build reported it. */
+  version: string;
+  /** Project the release belongs to. */
+  project: string;
+  /** When the release was created. Releases are ordered by it. */
+  created_at: string;
+}
 /** Read-only serializer for issue contract types returned by the facade. */
 export interface ErrorTrackingIssueRead {
   id: string;
@@ -2134,6 +2148,12 @@ export interface ErrorTrackingIssueRead {
   cohort: ErrorTrackingIssueCohortRead | null;
   /** The enabled tags that are applied to the issue. Only issue detail returns it, and only while the project has an enabled tag. */
   tags?: ErrorTrackingIssueReadTagsList | undefined;
+  /** When the issue was resolved. Null unless the status is resolved, and for issues resolved before this was recorded. */
+  resolved_at: string | null;
+  /** What reopens the issue while it is resolved. next_occurrence: any new exception. new_release: only an exception from a release newer than latest_release, or an exception without a release. Null unless the status is resolved. A resolved issue with null reopens on the next exception. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until: ResolvedUntilEnum | null;
+  /** The newest release, by creation time, that an exception of this issue came from. An issue resolved until a new release stays resolved for exceptions from this release or older ones. Null when no exception of the issue had a release. */
+  latest_release: ErrorTrackingIssueReleaseRead | null;
 }
 export interface GetErrorTrackingIssuesActivityRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2493,6 +2513,10 @@ export interface ListErrorTrackingReleasesRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
+  /** Exact release name (app or service name). */
+  project?: string | undefined;
+  /** Exact release version. */
+  version?: string | undefined;
 }
 export type PaginatedErrorTrackingReleaseListResultsList = Array<ErrorTrackingRelease>;
 export interface PaginatedErrorTrackingReleaseList {
@@ -2772,6 +2796,8 @@ export interface UpdateErrorTrackingIssueRequest {
   name?: string | null | undefined;
   /** Optional issue description. */
   description?: string | null | undefined;
+  /** What reopens the issue while it is resolved. next_occurrence reopens it on any new exception. new_release reopens it only on an exception from a newer release than any it was seen in, or on an exception without a release. Send it together with status resolved. When omitted or null, an issue that becomes resolved gets next_occurrence, and an issue that is already resolved keeps its value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface UpdateErrorTrackingIssuesCohortRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2792,6 +2818,8 @@ export interface UpdateErrorTrackingIssuesPartialRequest {
   name?: string | null | undefined;
   /** Optional issue description. */
   description?: string | null | undefined;
+  /** What reopens the issue while it is resolved. next_occurrence reopens it on any new exception. new_release reopens it only on an exception from a newer release than any it was seen in, or on an exception without a release. Send it together with status resolved. When omitted or null, an issue that becomes resolved gets next_occurrence, and an issue that is already resolved keeps its value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface UpdateErrorTrackingIssuesTagPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -4031,7 +4059,7 @@ export const getErrorTrackingIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1712, __c107, 0) as any as S.Schema<GetErrorTrackingIssueRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4808,7 +4836,7 @@ export const updateErrorTrackingIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<UpdateErrorTrackingIssueRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4842,7 +4870,7 @@ export const updateErrorTrackingIssuesPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateErrorTrackingIssuesPartialRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5257,6 +5285,7 @@ function __c9(j: number): any {
           severity: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5296,6 +5325,7 @@ function __c11(j: number): any {
           severity: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6397,6 +6427,7 @@ function __c60(j: number): any {
           ids: __S(224, __c14, 0),
           status: S.optional(S.String),
           assignee: S.optional(S.NullOr(__S(928, __c58, 0))),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7369,6 +7400,15 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          version: S.String,
+          project: S.String,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "ErrorTrackingIssueReleaseRead" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           status: S.String,
           severity: S.NullOr(S.String),
           name: S.NullOr(S.String),
@@ -7378,6 +7418,9 @@ function __c108(j: number): any {
           external_issues: __S(512, __c32, 0),
           cohort: S.NullOr(__S(1729, __c108, 1)),
           tags: S.optional(__S(1731, __c108, 3)),
+          resolved_at: S.NullOr(S.String),
+          resolved_until: S.NullOr(S.String),
+          latest_release: S.NullOr(__S(1732, __c108, 4)),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueRead" });
   }
@@ -8034,7 +8077,7 @@ function __c137(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingIssuesRequest" });
     case 1:
-      return S.Array(__S(1732, __c108, 4));
+      return S.Array(__S(1733, __c108, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8084,6 +8127,8 @@ function __c139(j: number): any {
           project_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

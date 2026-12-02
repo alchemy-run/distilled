@@ -139,14 +139,30 @@ export interface QueryBatchTime {
   /** Start of the range: `now-7d`, `now-30m`, or ISO 8601. */
   from: string;
 }
-/** SQL variable values by variable ID, as `/query` takes in `variables_override`. */
+/** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
 export type QueryBatchQueryVariablesMap = { [key: string]: unknown | undefined };
+/** * `event` - Event * `person` - Person */
+export type QueryBatchPropertyTypeEnum = "event" | "person";
+/** The values the operator compares against. Left out for `is_set` and `is_not_set`. */
+export type QueryBatchPropertyValueList = Array<string>;
+export interface QueryBatchProperty {
+  /** The property's name, such as `$browser`. */
+  key: string;
+  /** Whether `key` is an event or a person property. * `event` - Event * `person` - Person */
+  type: QueryBatchPropertyTypeEnum | (string & {});
+  /** A PostHog property operator, such as `exact`, `is_not` or `icontains`. */
+  operator: string;
+  /** The values the operator compares against. Left out for `is_set` and `is_not_set`. */
+  value?: QueryBatchPropertyValueList | undefined;
+}
+/** Property filters around the panel, such as a dashboard's. They apply to query targets as dashboard filters do, and to hogql targets through `{filters}`. Ignored by promql and logql targets. */
+export type QueryBatchQueryPropertiesList = Array<QueryBatchProperty>;
 export interface QueryBatchQuery {
   /** What to run. */
   target: QueryBatchTarget;
-  /** The panel's time range. Relative expressions keep the cache key the same across reloads. */
-  time: QueryBatchTime;
-  /** SQL variable values by variable ID, as `/query` takes in `variables_override`. */
+  /** The panel's time range. Relative expressions keep the cache key the same across reloads. Left out, a query node runs over its own saved range, SQL has no date filter, and PromQL or LogQL covers the last hour. */
+  time?: QueryBatchTime | null | undefined;
+  /** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
   variables?: QueryBatchQueryVariablesMap | null | undefined;
   /** For insight targets that have an interval: minute, hour, day, week, month, quarter or year. For promql and logql targets, the smallest step, as a duration such as 1m or 5m. */
   interval?: string | undefined;
@@ -158,6 +174,8 @@ export interface QueryBatchQuery {
   cacheOnly?: boolean | undefined;
   /** The tile this target belongs to. Only labels the query's run in the query log. */
   tile?: string | undefined;
+  /** Property filters around the panel, such as a dashboard's. They apply to query targets as dashboard filters do, and to hogql targets through `{filters}`. Ignored by promql and logql targets. */
+  properties?: QueryBatchQueryPropertiesList | undefined;
 }
 /** The panels' queries, at most 500. */
 export type CreateDashboardV2QueryBatchRequestQueriesList = Array<QueryBatchQuery>;
@@ -292,7 +310,7 @@ export const createDashboardV2Board: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -309,7 +327,7 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
   CreateDashboardV2QueryBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c6, 4) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
+  input: __S(54, __c6, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -346,7 +364,7 @@ export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -364,7 +382,7 @@ export const getDashboardV2Board: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -423,7 +441,7 @@ export const updateDashboardV2Board: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BoardDetail>,
+  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -518,12 +536,18 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(40, __c5, 0),
+          tags: __S(32, __c4, 0),
           folder: S.String,
           version: S.Number,
           managed_by: S.String,
@@ -536,12 +560,6 @@ function __c4(j: number): any {
           spec: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "BoardDetail" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c6(j: number): any {
@@ -567,23 +585,35 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          type: S.String,
+          operator: S.String,
+          value: S.optional(__S(32, __c4, 0)),
+        }),
+      ).annotate({ identifier: "QueryBatchProperty" });
+    case 3:
+      return S.Array(__S(50, __c6, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           target: __S(48, __c6, 0),
-          time: __S(49, __c6, 1),
+          time: S.optional(S.NullOr(__S(49, __c6, 1))),
           variables: S.optional(S.NullOr(__S(24, __c3, 0))),
           interval: S.optional(S.String),
           maxDataPoints: S.optional(S.Number),
           swr: S.optional(S.Boolean),
           cacheOnly: S.optional(S.Boolean),
           tile: S.optional(S.String),
+          properties: S.optional(__S(51, __c6, 3)),
         }),
       ).annotate({ identifier: "QueryBatchQuery" });
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(52, __c6, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          queries: __S(51, __c6, 3),
+          queries: __S(53, __c6, 5),
           format: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -679,7 +709,7 @@ function __c11(j: number): any {
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(40, __c5, 0),
+          tags: __S(32, __c4, 0),
           folder: S.String,
           version: S.Number,
           managed_by: S.String,
