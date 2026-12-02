@@ -794,7 +794,8 @@ export type CreateWebhookRequestEventTypesItem =
   | "functions.invocations.pending"
   | "functions.invocations.running"
   | "functions.invocations.completed"
-  | "functions.invocations.failed";
+  | "functions.invocations.failed"
+  | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type CreateWebhookRequestEventTypesList = Array<
   CreateWebhookRequestEventTypesItem | (string & {})
@@ -812,7 +813,8 @@ export type CreateWebhookResponseEventTypesItem =
   | "functions.invocations.pending"
   | "functions.invocations.running"
   | "functions.invocations.completed"
-  | "functions.invocations.failed";
+  | "functions.invocations.failed"
+  | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type CreateWebhookResponseEventTypesList = Array<CreateWebhookResponseEventTypesItem>;
 export interface CreateWebhookResponse {
@@ -1289,7 +1291,8 @@ export type WebhookEventTypesItem =
   | "functions.invocations.pending"
   | "functions.invocations.running"
   | "functions.invocations.completed"
-  | "functions.invocations.failed";
+  | "functions.invocations.failed"
+  | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type WebhookEventTypesList = Array<WebhookEventTypesItem>;
 /** A delivery endpoint for a project. Browserbase POSTs a signed event to it whenever one of its subscribed event types occurs. The signing secret is returned only when it is created or rotated. */
@@ -2067,7 +2070,8 @@ export type UpdateWebhookRequestEventTypesItem =
   | "functions.invocations.pending"
   | "functions.invocations.running"
   | "functions.invocations.completed"
-  | "functions.invocations.failed";
+  | "functions.invocations.failed"
+  | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type UpdateWebhookRequestEventTypesList = Array<
   UpdateWebhookRequestEventTypesItem | (string & {})
