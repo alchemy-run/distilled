@@ -700,8 +700,10 @@ export interface DescribeNodesRequest {
 export interface NodeOverview {
   ClusterId?: string | undefined;
   InstanceId?: string | null | undefined;
+  PrivateIp?: string | null | undefined;
   Zone?: string | null | undefined;
   NodeState?: string | null | undefined;
+  HealthStatus?: string | null | undefined;
   ImageId?: string | null | undefined;
   QueueName?: string | null | undefined;
   NodeRole?: string | null | undefined;
@@ -2770,8 +2772,10 @@ function __c27(j: number): any {
         S.Struct({
           ClusterId: S.optional(S.String),
           InstanceId: S.optional(S.NullOr(S.String)),
+          PrivateIp: S.optional(S.NullOr(S.String)),
           Zone: S.optional(S.NullOr(S.String)),
           NodeState: S.optional(S.NullOr(S.String)),
+          HealthStatus: S.optional(S.NullOr(S.String)),
           ImageId: S.optional(S.NullOr(S.String)),
           QueueName: S.optional(S.NullOr(S.String)),
           NodeRole: S.optional(S.NullOr(S.String)),
