@@ -597,6 +597,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0Item {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2 | undefined;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0List =
@@ -865,6 +867,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1Item {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;

@@ -273,6 +273,8 @@ export type CancelDeploymentResponseCreatorType =
 export interface CancelDeploymentResponseCreator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CancelDeploymentResponseCreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -3230,7 +3232,6 @@ export interface CancelDeploymentResponse {
   target?: CancelDeploymentResponseTarget | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CancelDeploymentResponseType;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -3745,6 +3746,8 @@ export type CreateDeploymentResponseBodyCase1CreatorType =
 export interface CreateDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CreateDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -6788,7 +6791,6 @@ export interface CreateDeploymentResponseBodyCase1 {
   target?: CreateDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CreateDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -7032,6 +7034,8 @@ export type GetDeploymentResponseBodyCase1CreatorType =
 export interface GetDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -10024,7 +10028,6 @@ export interface GetDeploymentResponseBodyCase1 {
   target?: GetDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10060,6 +10063,8 @@ export type GetDeploymentResponseBodyCase2CreatorType =
 export interface GetDeploymentResponseBodyCase2Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase2CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -10552,7 +10557,6 @@ export interface GetDeploymentResponseBodyCase2 {
   target?: GetDeploymentResponseBodyCase2Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase2Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10853,6 +10857,8 @@ export interface GetDeploymentsRequest {
   to?: number | undefined;
   /** Filter out deployments based on users who have created the deployment. */
   users?: string | undefined;
+  /** Filter out deployments based on their creators. */
+  creators?: string | undefined;
   /** Get Deployments created after this JavaScript timestamp. */
   since?: number | undefined;
   /** Get Deployments created before this JavaScript timestamp. */
@@ -10946,6 +10952,8 @@ export interface GetDeploymentsResponseDeploymentsItemCreator {
   githubLogin?: string | undefined;
   /** The GitLab login of the user. */
   gitlabLogin?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded). */
   type?: GetDeploymentsResponseDeploymentsItemCreatorType | undefined;
   /** Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`. */
@@ -10958,6 +10966,236 @@ export interface GetDeploymentsResponseDeploymentsItemCustomEnvironment {
   id: string;
   slug?: string | undefined;
 }
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase0 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase0Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase1Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase1 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase1Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase2 {
+  host: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase2Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase3Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase3 {
+  host: string;
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase3Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase4 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase4Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase5Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase5 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase5Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase6 {
+  prId?: number | null | undefined;
+  projectId: GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase6Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase7Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase7 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoUuid: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase7Type;
+  workspaceUuid?: string | undefined;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase8Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase8 {
+  owner: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  slug: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase8Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase9 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  repoId: string;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase9Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase10Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase10 {
+  /** Owner (namespace) slug. */
+  owner?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Origin repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase10Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase11Type = "custom";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase11 {
+  gitUrl: string;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase11Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase12Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase12 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase12Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase13Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase13 {
+  host: string;
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase13Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase14Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase14 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase14Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase15Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase15 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase15Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase16Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase16 {
+  owner?: string | undefined;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase16Type;
+  workspaceUuid: string;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org: string;
+  ref: string;
+  repo: string;
+  repoId?: string | undefined;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase17Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase18 {
+  owner: string;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase18Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSource =
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase0
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase1
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase2
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase3
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase4
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase5
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase6
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase7
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase8
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase9
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase10
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase11
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase12
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase13
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase14
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase15
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase16
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase17
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase18;
 /** Current provisioning state */
 export type GetDeploymentsResponseDeploymentsItemManualProvisioningState =
   | "COMPLETE"
@@ -11184,6 +11422,8 @@ export type GetDeploymentsResponseDeploymentsItemState =
   | "READY";
 /** On which environment has the deployment been deployed to. */
 export type GetDeploymentsResponseDeploymentsItemTarget = "production" | "staging";
+/** The team the deployment belongs to. */
+export type GetDeploymentsResponseDeploymentsItemTeam = CancelDeploymentResponseTeam;
 /** The type of the deployment. */
 export type GetDeploymentsResponseDeploymentsItemType = "LAMBDAS";
 export interface GetDeploymentsResponseDeploymentsItem {
@@ -11221,6 +11461,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   errorMessage?: string | null | undefined;
   /** The expiration configured by the project retention policy */
   expiration?: number | undefined;
+  gitSource?: GetDeploymentsResponseDeploymentsItemGitSource | undefined;
+  /** The unique identifier of the deployment. Same value as `uid`. */
+  id: string;
   /** Vercel URL to inspect the deployment. */
   inspectorUrl: string | null;
   /** Deployment can be used for instant rollback */
@@ -11232,6 +11475,8 @@ export interface GetDeploymentsResponseDeploymentsItem {
   name: string;
   /** Indicates if the deployment encountered an out-of-memory error. */
   oomReport?: GetDeploymentsResponseDeploymentsItemOomReport | undefined;
+  /** The unique ID of the user or team the deployment belongs to. */
+  ownerId: string;
   /** The ID of Secure Compute network used for this deployment's passive functions */
   passiveConnectConfigurationId?: string | undefined;
   /** Metadata about the source platform that triggered the deployment. */
@@ -11259,9 +11504,11 @@ export interface GetDeploymentsResponseDeploymentsItem {
   state?: GetDeploymentsResponseDeploymentsItemState | undefined;
   /** On which environment has the deployment been deployed to. */
   target?: GetDeploymentsResponseDeploymentsItemTarget | null | undefined;
+  /** The team the deployment belongs to. */
+  team: CancelDeploymentResponseTeam;
   /** The type of the deployment. */
   type: GetDeploymentsResponseDeploymentsItemType;
-  /** The unique identifier of the deployment. */
+  /** The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID. */
   uid: string;
   /** Timestamp of when the deployment was undeleted. */
   undeleted?: number | undefined;
@@ -11414,7 +11661,7 @@ export const cancelDeployment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelDeploymentRequest>,
-  output: __S(264, __c8, 8) as any as S.Schema<CancelDeploymentResponse>,
+  output: __S(263, __c8, 7) as any as S.Schema<CancelDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -11663,6 +11910,7 @@ function __c3(j: number): any {
           target: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
           users: S.optional(S.String.pipe(T.Query())),
+          creators: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
@@ -11696,6 +11944,7 @@ function __c3(j: number): any {
           email: S.optional(S.String),
           githubLogin: S.optional(S.String),
           gitlabLogin: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -11769,12 +12018,15 @@ function __c3(j: number): any {
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.NullOr(S.String)),
           expiration: S.optional(S.Number),
+          gitSource: S.optional(S.Unknown),
+          id: S.String,
           inspectorUrl: S.NullOr(S.String),
           isRollbackCandidate: S.optional(S.NullOr(S.Boolean)),
           manualProvisioning: S.optional(__S(294, __c9, 6)),
           meta: S.optional(__S(320, __c10, 0)),
           name: S.String,
           oomReport: S.optional(S.String),
+          ownerId: S.String,
           passiveConnectConfigurationId: S.optional(S.String),
           platform: S.optional(__S(298, __c9, 10)),
           prebuilt: S.optional(S.Boolean),
@@ -11789,6 +12041,7 @@ function __c3(j: number): any {
           source: S.optional(S.String),
           state: S.optional(S.String),
           target: S.optional(S.NullOr(S.String)),
+          team: __S(302, __c9, 14),
           type: S.String,
           uid: S.String,
           undeleted: S.optional(S.Number),
@@ -11982,6 +12235,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -12176,15 +12430,6 @@ function __c8(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          avatar: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-          slug: S.String,
-        }),
-      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           alias: S.optional(__S(288, __c9, 0)),
           aliasAssigned: S.Boolean,
           aliasAssignedAt: S.optional(S.NullOr(S.Unknown)),
@@ -12271,8 +12516,7 @@ function __c8(j: number): any {
           source: S.optional(S.String),
           status: S.String,
           target: S.optional(S.NullOr(S.String)),
-          team: S.optional(__S(263, __c8, 7)),
-          ttyBuildLogs: S.optional(S.Boolean),
+          team: S.optional(__S(302, __c9, 14)),
           type: S.String,
           undeletedAt: S.optional(S.Number),
           url: S.String,
@@ -12388,6 +12632,15 @@ function __c9(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsWebAnalytics" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
   }
 }
 function __c10(j: number): any {
