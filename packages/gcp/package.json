@@ -14,7 +14,8 @@
   "type": "module",
   "sideEffects": false,
   "browser": {
-    "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js"
+    "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js",
+    "./lib/resumable-upload.js": "./lib/_browser/resumable-upload.js"
   },
   "exports": {
     "./Credentials": {
