@@ -1,43 +1,60 @@
 /**
  * Toolbox calls the REST protocol can't make -- hand-written.
  *
- * Daytona's toolbox speaks two things besides JSON over HTTP:
+ * The Daytona v2 toolbox (`toolbox-openapi.json`) speaks three things
+ * besides JSON over HTTP:
  *
- *   * WebSockets, for anything that streams: a code interpreter run
- *     (`/process/interpreter/execute`), a terminal (`/process/pty/...`),
- *     and followed logs (`.../logs?follow=true`). Sockets authenticate
- *     with a preview token in the `DAYTONA_SANDBOX_AUTH_KEY` query
- *     parameter, not a header, so they work from any runtime -- browsers,
- *     Cloudflare Workers and Lambda included -- with the standard
- *     `WebSocket` constructor.
- *   * multipart/form-data, for bulk file transfer (`/files/bulk-upload`,
- *     `/files/bulk-download`).
+ *   * Server-sent events: followed process logs
+ *     (`GET /processes/{id}/logs?follow=true`, {@link streamProcessLogs}) and
+ *     directory watches (`GET /files/watch`, {@link watchFiles}).
+ *   * A WebSocket: a process's live output and stdin, raw bytes both ways
+ *     (`GET /processes/{id}/attach`, {@link attachPty}).
+ *   * multipart/form-data: bulk upload (`POST /files/bulk-upload`,
+ *     {@link uploadFiles}) and bulk download (`POST /files/bulk-download`,
+ *     {@link downloadFiles}), whose 200 carries a file or an error part per
+ *     path.
  *
  * Every function here is sandbox-scoped like the generated toolbox
- * operations: configure `sandboxId` (or a resolved `toolboxBaseUrl`) on
- * `Credentials`. Socket functions also need a `Socket.WebSocketConstructor`
- * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
- * `WebSocket`).
+ * operations: configure `sandboxId` on the credentials, or provide
+ * `withSandbox` / {@link withSandboxToken}. A toolbox call with no sandbox
+ * fails with `ConfigError`. {@link attachPty} also needs a
+ * `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on
+ * any runtime with a global `WebSocket`).
  */
+import * as Category from "@distilled.cloud/core/category";
+import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import * as Schema from "@distilled.cloud/core/schema-lite-typed";
-import type * as Cause from "effect/Cause";
-import * as Deferred from "effect/Deferred";
+import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import { refreshing } from "@distilled.cloud/core/token-cache";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Sse from "effect/encoding/Sse";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
-import { Credentials, type Config } from "./credentials.ts";
-import { requestHeaders, SDK_VERSION, toolboxBaseUrl } from "./protocol.ts";
-import { deletePtySession, resizePtySession } from "./services/process.ts";
-import { getPortPreviewUrl, type GetPortPreviewUrlError } from "./services/sandbox.ts";
+import {
+  applySandboxScope,
+  checkSandboxScope,
+  Credentials,
+  type Config,
+  type SandboxScope,
+} from "./credentials.ts";
+import { DaytonaParseError, TokenRequestFailed } from "./errors.ts";
+import { requestHeaders, toolboxRoot } from "./protocol.ts";
+import { resizeProcess, type ProcessDto, type ResizeProcessError } from "./services/processes.ts";
+import { mintSandboxAccessToken } from "./services/sandboxes.ts";
+import { closeCodeOf, openWebSocket, toWebSocketUrl } from "./websocket.ts";
 
 // ---------------------------------------------------------------------------
 // Errors
@@ -45,576 +62,653 @@ import { getPortPreviewUrl, type GetPortPreviewUrlError } from "./services/sandb
 
 /**
  * A toolbox WebSocket failed: the handshake was refused, the connection
- * dropped, or the daemon closed it with an error code.
+ * dropped, or the daemon closed it with an error code (`1008`: the attach
+ * cursor is invalid or expired).
  */
 export class ToolboxSocketError
-  extends /*@__PURE__*/ Schema.TaggedError<ToolboxSocketError>()("ToolboxSocketError", {
-    message: Schema.String,
+  extends /*@__PURE__*/ Lite.TaggedError<ToolboxSocketError>()("ToolboxSocketError", {
+    message: Lite.String,
     /** The WebSocket close code, when the daemon closed the socket. */
-    closeCode: /*@__PURE__*/ Schema.optional(Schema.Number),
-  }) {}
+    closeCode: /*@__PURE__*/ Lite.optional(Lite.Number),
+  }).pipe(Category.withServerError) {}
 
-/** A code interpreter run exceeded its `timeout` (close code 4008). */
-export class InterpreterTimeout
-  extends /*@__PURE__*/ Schema.TaggedError<InterpreterTimeout>()("InterpreterTimeout", {
-    message: Schema.String,
-  }) {}
+/**
+ * A toolbox event stream (SSE) failed: the daemon refused it (`status` and
+ * the envelope's `code`, such as `PROCESS_NOT_FOUND`, `INVALID_CURSOR` or
+ * `CURSOR_EXPIRED`), answered with something that is not an event stream,
+ * dropped the connection, or sent an event this SDK cannot read.
+ */
+export class ToolboxStreamError
+  extends /*@__PURE__*/ Lite.TaggedError<ToolboxStreamError>()("ToolboxStreamError", {
+    message: Lite.String,
+    /** The HTTP status, when the daemon answered with an error. */
+    status: /*@__PURE__*/ Lite.optional(Lite.Number),
+    /** The error envelope's `code`, when the daemon sent one. */
+    code: /*@__PURE__*/ Lite.optional(Lite.String),
+  }).pipe(Category.withServerError) {}
 
-/** The daemon refused a terminal connection, e.g. an unknown session. */
-export class PtyConnectionRefused
-  extends /*@__PURE__*/ Schema.TaggedError<PtyConnectionRefused>()("PtyConnectionRefused", {
-    message: Schema.String,
-  }) {}
-
-/** A bulk file transfer failed as a whole (non-2xx), with Daytona's message. */
+/**
+ * A bulk file transfer failed as a whole: a non-2xx answer (with Daytona's
+ * `code` and `message`, such as `INVALID_FILE_PATH` or `FILE_ACCESS_DENIED`),
+ * or a download whose multipart body is not one or ends early.
+ */
 export class BulkTransferFailed
-  extends /*@__PURE__*/ Schema.TaggedError<BulkTransferFailed>()("BulkTransferFailed", {
-    status: Schema.Number,
-    message: Schema.String,
-    code: /*@__PURE__*/ Schema.optional(Schema.String),
-  }) {}
+  extends /*@__PURE__*/ Lite.TaggedError<BulkTransferFailed>()("BulkTransferFailed", {
+    status: Lite.Number,
+    message: Lite.String,
+    code: /*@__PURE__*/ Lite.optional(Lite.String),
+  }).pipe(Category.withServerError) {}
 
-/** What every socket function needs. */
-export type ToolboxSocketContext =
-  | Credentials
-  | HttpClient.HttpClient
-  | Socket.WebSocketConstructor;
-
-/** Errors opening any toolbox socket. */
-export type ToolboxSocketOpenError = ToolboxSocketError | ConfigError | GetPortPreviewUrlError;
+/** What resolving the sandbox's toolbox fails with. */
+export type ToolboxSetupError = ConfigError | TokenRequestFailed;
 
 // ---------------------------------------------------------------------------
-// Sockets
+// Shared
 // ---------------------------------------------------------------------------
 
-type Frame = Uint8Array | string;
+const resolveCredentials = Effect.flatten(Credentials);
 
-const config = Effect.flatMap(Credentials, (resolve) => resolve);
+/** The `{ code, message }` of Daytona's error envelope. */
+const ErrorEnvelopeFields = /*@__PURE__*/ Schema.Struct({
+  code: /*@__PURE__*/ Schema.optional(Schema.String),
+  message: /*@__PURE__*/ Schema.optional(Schema.String),
+});
 
-const toolboxRoot = (creds: Config) => {
-  const base = toolboxBaseUrl(creds);
-  return typeof base === "string" ? Effect.succeed(base.replace(/\/$/, "")) : Effect.fail(base);
+const envelopeOf = (text: string) =>
+  Option.getOrUndefined(
+    Schema.decodeUnknownOption(Schema.fromJsonString(ErrorEnvelopeFields))(text),
+  );
+
+const isOk = (status: number) => status >= 200 && status < 300;
+
+/** A path label, encoded, or the `InvalidInput` that refuses it. */
+const label = (member: string, value: string): Effect.Effect<string, InvalidInput> => {
+  const encoded = encodeLabel(member, value);
+  return encoded instanceof InvalidInput ? Effect.fail(encoded) : Effect.succeed(encoded);
 };
 
-/**
- * Socket URL for a toolbox path, authenticated with a preview token.
- * Daytona's own SDKs authenticate the same way on runtimes that can't set
- * handshake headers.
- */
-const socketUrl = Effect.fn(function* (path: string, query: Record<string, string | undefined>) {
-  const creds = yield* config;
-  const root = yield* toolboxRoot(creds);
-  const sandboxId = creds.sandboxId;
-  if (sandboxId === undefined || sandboxId === "") {
-    return yield* new ConfigError({
-      message: "Daytona toolbox sockets need a sandbox: configure credentials({ sandboxId })",
-    });
-  }
-  // Any port's preview token authorizes the sandbox's toolbox.
-  const { token } = yield* getPortPreviewUrl({ sandboxIdOrName: sandboxId, port: 1 });
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (value !== undefined) params.set(key, value);
-  }
-  params.set(
-    "DAYTONA_SANDBOX_AUTH_KEY",
-    Redacted.isRedacted(token) ? Redacted.value(token) : token,
+/** `params` without the unset members, as URL query parameters. */
+const queryOf = (params: Record<string, string | undefined>): Record<string, string> =>
+  Object.fromEntries(
+    Object.entries(params).filter((entry): entry is [string, string] => entry[1] !== undefined),
   );
-  return `${root.replace(/^http/, "ws")}${path}?${params.toString()}`;
-});
 
-const SDK_PROTOCOL = `X-Daytona-SDK-Version~${SDK_VERSION}`;
-
-/** An open toolbox socket: pull frames, write frames. Lives in the ambient scope. */
-interface Connection {
-  readonly pull: Effect.Effect<readonly Frame[], Socket.SocketError>;
-  readonly write: (frame: Frame) => Effect.Effect<void, ToolboxSocketError>;
-}
-
-const socketFailure = (error: Socket.SocketError) =>
-  new ToolboxSocketError({
-    message: error.message,
-    closeCode: error.reason._tag === "SocketCloseError" ? error.reason.code : undefined,
-  });
-
-const open = Effect.fn(function* (
-  path: string,
-  options: { query?: Record<string, string | undefined>; protocols?: string[] } = {},
-) {
-  const url = yield* socketUrl(path, options.query ?? {});
-  const socket = yield* Socket.makeWebSocket(url, {
-    protocols: [SDK_PROTOCOL, ...(options.protocols ?? [])],
-    openTimeout: "15 seconds",
-  });
-  // The reader dials and waits for the socket to open; write after it.
-  const reader = yield* socket.reader.pipe(Effect.mapError(socketFailure));
-  const writer = yield* socket.writer;
-  return {
-    pull: reader.pull,
-    write: (frame: Frame) => writer.write(frame).pipe(Effect.mapError(socketFailure)),
-  } satisfies Connection;
-});
-
-/** The close a pull failed with, if it failed because the socket closed. */
-const closeOf = (error: Socket.SocketError) =>
-  error.reason._tag === "SocketCloseError" ? error.reason : undefined;
-
-const isNormalClose = (code: number) => code === 1000 || code === 1001;
-
-const decoder = () => new TextDecoder("utf-8");
-
-const textOf = (frame: Frame, decode: TextDecoder) =>
-  typeof frame === "string" ? frame : decode.decode(frame);
-
-const bytesOf = (frame: Frame) =>
-  typeof frame === "string" ? new TextEncoder().encode(frame) : frame;
-
-// ---------------------------------------------------------------------------
-// Code interpreter
-// ---------------------------------------------------------------------------
-
-/** Input for a code interpreter run. */
-export interface InterpreterCodeRequest {
-  /** The code to run (Python). */
-  readonly code: string;
-  /** Interpreter context to run in; the default context when omitted. */
-  readonly contextId?: string;
-  /** Extra environment variables for the run. */
-  readonly envs?: Record<string, string>;
-  /** Seconds before the run is stopped; fails with `InterpreterTimeout`. */
-  readonly timeout?: number;
-}
-
-/** One chunk of a code interpreter run, in the order the daemon sent it. */
-export type InterpreterOutput =
-  | { readonly type: "stdout"; readonly text: string }
-  | { readonly type: "stderr"; readonly text: string }
-  | {
-      readonly type: "error";
-      readonly name: string;
-      readonly value: string;
-      readonly traceback: string;
+/** A non-2xx response's status, envelope `code` and message. */
+const failureOf = (response: HttpClientResponse.HttpClientResponse) =>
+  Effect.map(Effect.result(response.text), (text) => {
+    if (text._tag === "Failure") {
+      return {
+        status: response.status,
+        message: `HTTP ${response.status} (body unreadable: ${text.failure.message})`,
+        code: undefined,
+      };
+    }
+    const envelope = envelopeOf(text.success);
+    return {
+      status: response.status,
+      message: envelope?.message ?? (text.success || `HTTP ${response.status}`),
+      code: envelope?.code,
     };
+  });
 
-/** A finished code interpreter run. */
-export interface InterpreterResult {
-  readonly stdout: string;
-  readonly stderr: string;
-  /** The exception the code raised, if any. */
-  readonly error?: { readonly name: string; readonly value: string; readonly traceback: string };
+// ---------------------------------------------------------------------------
+// Server-sent events
+// ---------------------------------------------------------------------------
+
+/** One dispatched server-sent event. */
+export interface SseEvent {
+  /** The `event:` name; `message` when the event set none. */
+  readonly event: string;
+  /** The `data:` lines, joined with `\n`. */
+  readonly data: string;
+  /** The last `id:` the stream set, at or before this event. */
+  readonly id?: string;
+  /** The reconnection delay in milliseconds, when a `retry:` line came with this event. */
+  readonly retry?: number;
 }
 
-export type InterpreterCodeError = ToolboxSocketOpenError | InterpreterTimeout;
+/** The default largest pending event a stream may hold: 10 MiB of text. */
+export const DEFAULT_MAX_SSE_EVENT_SIZE = 10 * 1024 * 1024;
 
-interface InterpreterChunk {
-  readonly type?: string;
-  readonly text?: string;
-  readonly name?: string;
-  readonly value?: string;
-  readonly traceback?: string;
+interface SseStep {
+  readonly events: ReadonlyArray<SseEvent>;
+  readonly error?: Sse.SseError;
 }
 
-const parseChunk = (text: string): InterpreterChunk | undefined => {
-  try {
-    const value: unknown = JSON.parse(text);
-    return typeof value === "object" && value !== null ? (value as InterpreterChunk) : undefined;
-  } catch {
-    return undefined;
+/**
+ * An incremental SSE parser over Effect's (`effect/encoding/Sse`, the WHATWG
+ * algorithm: `\r\n`, `\r` and `\n` line ends, multi-line `data:` joined with
+ * `\n`, a blank line dispatches). On top of it: `retry:` attaches to the
+ * next dispatched event, a named event with no `data:` still dispatches
+ * (Daytona's `start` and `eof` may carry none), and `end` flushes an event
+ * the stream did not finish with a blank line.
+ */
+const makeSseParser = (maxEventSize: number) => {
+  let events: Array<SseEvent> = [];
+  let retry: number | undefined;
+  const parser = Sse.makeParser(
+    (parsed) => {
+      if (parsed._tag === "Retry") {
+        retry = Duration.toMillis(parsed.duration);
+        return;
+      }
+      events.push({
+        event: parsed.event,
+        data: parsed.data,
+        ...(parsed.id !== undefined ? { id: parsed.id } : {}),
+        ...(retry !== undefined ? { retry } : {}),
+      });
+      retry = undefined;
+    },
+    { maxEventSize, dispatchEmptyNamedEvents: true },
+  );
+  const step = (error: Sse.SseError | undefined): SseStep => {
+    const out = events;
+    events = [];
+    return error === undefined ? { events: out } : { events: out, error };
+  };
+  return {
+    feed: (text: string): SseStep => step(parser.feed(text)),
+    // Ends any open line, then dispatches what it held.
+    end: (): SseStep => step(parser.feed("\n\n")),
+  };
+};
+
+/**
+ * Parse a complete server-sent events text into its events, including a
+ * last event the text does not end with a blank line.
+ */
+export const parseSseEvents = (text: string): ReadonlyArray<SseEvent> => {
+  // The whole text is in memory already, so no event is too large.
+  const parser = makeSseParser(Number.POSITIVE_INFINITY);
+  return [...parser.feed(text).events, ...parser.end().events];
+};
+
+/**
+ * Decode a byte stream of server-sent events. Chunk boundaries may fall
+ * anywhere, inside a line or a UTF-8 character. The last event is flushed
+ * when the bytes end. An event larger than `maxEventSize` fails the stream
+ * with {@link ToolboxStreamError}, after the events before it.
+ */
+export const decodeSse = <E, R>(
+  bytes: Stream.Stream<Uint8Array, E, R>,
+  options: { readonly maxEventSize?: number } = {},
+): Stream.Stream<SseEvent, E | ToolboxStreamError, R> =>
+  Stream.suspend(() => {
+    const parser = makeSseParser(options.maxEventSize ?? DEFAULT_MAX_SSE_EVENT_SIZE);
+    const emit = (step: SseStep): Stream.Stream<SseEvent, ToolboxStreamError> =>
+      step.error === undefined
+        ? Stream.fromIterable(step.events)
+        : Stream.concat(
+            Stream.fromIterable(step.events),
+            Stream.fail(new ToolboxStreamError({ message: step.error.message })),
+          );
+    return bytes.pipe(
+      Stream.decodeText(),
+      Stream.flatMap((text) => emit(parser.feed(text))),
+      Stream.concat(Stream.suspend(() => emit(parser.end()))),
+    );
+  });
+
+/** Open a toolbox event stream: the 2xx `text/event-stream` body, or why not. */
+const openEventStream = (
+  path: string,
+  query: Record<string, string | undefined>,
+  headers: Record<string, string | undefined>,
+): Effect.Effect<
+  Stream.Stream<Uint8Array, ToolboxStreamError>,
+  ToolboxStreamError | ToolboxSetupError,
+  Credentials | HttpClient.HttpClient
+> =>
+  Effect.gen(function* () {
+    const creds = yield* resolveCredentials;
+    const root = yield* toolboxRoot(creds);
+    const client = yield* HttpClient.HttpClient;
+    const transport = (cause: HttpClientError.HttpClientError) =>
+      new ToolboxStreamError({ message: `Daytona event stream ${path} failed: ${cause.message}` });
+    const response = yield* client
+      .execute(
+        HttpClientRequest.get(`${root}${path}`).pipe(
+          HttpClientRequest.setUrlParams(queryOf(query)),
+          HttpClientRequest.setHeaders({
+            ...requestHeaders(creds),
+            ...queryOf(headers),
+            Accept: "text/event-stream",
+          }),
+        ),
+      )
+      .pipe(Effect.mapError(transport));
+    if (!isOk(response.status)) {
+      return yield* new ToolboxStreamError(yield* failureOf(response));
+    }
+    const contentType = response.headers["content-type"] ?? "";
+    if (!contentType.toLowerCase().startsWith("text/event-stream")) {
+      return yield* new ToolboxStreamError({
+        status: response.status,
+        message: `Expected a text/event-stream answer from ${path}, got ${contentType || "no content type"}`,
+      });
+    }
+    return Stream.mapError(response.stream, transport);
+  });
+
+/** Decode one event's JSON `data` with `schema`, or fail naming the event. */
+const decodeEventData =
+  <S extends Schema.Top & { readonly DecodingServices: never }>(schema: S) =>
+  (event: SseEvent): Effect.Effect<S["Type"], ToolboxStreamError> =>
+    Schema.decodeUnknownEffect(Schema.fromJsonString(schema))(event.data).pipe(
+      Effect.mapError(
+        (cause) =>
+          new ToolboxStreamError({
+            message: `Daytona sent a malformed \`${event.event}\` event: ${cause.message}`,
+          }),
+      ),
+    );
+
+// ---------------------------------------------------------------------------
+// Followed process logs
+// ---------------------------------------------------------------------------
+
+/** One log frame (`LogFrameDto`). */
+export interface LogFrame {
+  /** Cursor naming this frame; resume after it with `cursor` or `lastEventId`. */
+  readonly cursor: string;
+  /** `stdout`, `stderr`, `pty`, `setup`, `display`, `execute_result`, `error`, ... */
+  readonly channel: string;
+  /** Unix timestamp in milliseconds. */
+  readonly timestamp: number;
+  /** The payload in the requested encoding (`text`, or standard padded `base64`). */
+  readonly data: string;
+}
+
+export const LogFrame: Schema.Codec<LogFrame> = /*@__PURE__*/ Schema.Struct({
+  cursor: Schema.String,
+  channel: Schema.String,
+  timestamp: Schema.Number,
+  data: Schema.String,
+});
+
+/**
+ * The process's state (`ProcessStateEventDto`): the process record
+ * (`ProcessDto`) at the stream position `cursor`. `cursor`, `id` and
+ * `state` are checked; the other members are as the daemon sent them.
+ */
+export type ProcessStateEvent = ProcessDto & { readonly cursor: string };
+
+const ProcessStateEventFields = /*@__PURE__*/ Schema.StructWithRest(
+  /*@__PURE__*/ Schema.Struct({
+    cursor: Schema.String,
+    id: Schema.String,
+    state: Schema.String,
+  }),
+  [/*@__PURE__*/ Schema.Record(Schema.String, Schema.Unknown)],
+);
+
+/** The requested cursor expired (`ProcessWarningEventDto`); resume from `firstAvailableCursor`. */
+export interface ProcessWarningEvent {
+  readonly cursor: string;
+  readonly message: string;
+  readonly firstAvailableCursor: string;
+}
+
+export const ProcessWarningEvent: Schema.Codec<ProcessWarningEvent> = /*@__PURE__*/ Schema.Struct({
+  cursor: Schema.String,
+  message: Schema.String,
+  firstAvailableCursor: Schema.String,
+});
+
+/** The stream failed at `cursor` (`ProcessErrorEventDto`). */
+export interface ProcessErrorEvent {
+  readonly cursor: string;
+  readonly message: string;
+}
+
+export const ProcessErrorEvent: Schema.Codec<ProcessErrorEvent> = /*@__PURE__*/ Schema.Struct({
+  cursor: Schema.String,
+  message: Schema.String,
+});
+
+/** The process's output ended (`ProcessEofEventDto`); `cursor` is the final one. */
+export interface ProcessEofEvent {
+  readonly cursor: string;
+}
+
+export const ProcessEofEvent: Schema.Codec<ProcessEofEvent> = /*@__PURE__*/ Schema.Struct({
+  cursor: Schema.String,
+});
+
+/** One event of a followed log stream, by its SSE event name. */
+export type ProcessLogEvent =
+  | { readonly event: "log"; readonly id?: string; readonly data: LogFrame }
+  | { readonly event: "state"; readonly id?: string; readonly data: ProcessStateEvent }
+  | { readonly event: "warning"; readonly id?: string; readonly data: ProcessWarningEvent }
+  | { readonly event: "error"; readonly id?: string; readonly data: ProcessErrorEvent }
+  | { readonly event: "eof"; readonly id?: string; readonly data: ProcessEofEvent };
+
+export interface StreamProcessLogsRequest {
+  /** Process id or live alias. */
+  readonly id: string;
+  /** Resume after this cursor; from the beginning when omitted. */
+  readonly cursor?: string;
+  /** Payload encoding of `log` frames. @default "text" */
+  readonly encoding?: "text" | "base64";
+  /** Resume after this cursor, as `Last-Event-ID`; wins over `cursor`. */
+  readonly lastEventId?: string;
+}
+
+const withId = (event: SseEvent) => (event.id !== undefined ? { id: event.id } : {});
+
+/** The typed event, or none for an event name this SDK does not know. */
+const decodeLogEvent = (
+  event: SseEvent,
+): Effect.Effect<ReadonlyArray<ProcessLogEvent>, ToolboxStreamError> => {
+  switch (event.event) {
+    case "log":
+      return Effect.map(decodeEventData(LogFrame)(event), (data) => [
+        { event: "log", ...withId(event), data },
+      ]);
+    case "state":
+      return Effect.map(decodeEventData(ProcessStateEventFields)(event), (data) => [
+        // The checked members are the record's; the rest is the daemon's own.
+        { event: "state", ...withId(event), data: data as unknown as ProcessStateEvent },
+      ]);
+    case "warning":
+      return Effect.map(decodeEventData(ProcessWarningEvent)(event), (data) => [
+        { event: "warning", ...withId(event), data },
+      ]);
+    case "error":
+      return Effect.map(decodeEventData(ProcessErrorEvent)(event), (data) => [
+        { event: "error", ...withId(event), data },
+      ]);
+    case "eof":
+      return Effect.map(decodeEventData(ProcessEofEvent)(event), (data) => [
+        { event: "eof", ...withId(event), data },
+      ]);
+    default:
+      // SSE receivers ignore event names they do not listen for; Daytona may add some.
+      return Effect.succeed([]);
   }
 };
 
 /**
- * Run code in an interpreter context and stream its output as it is
- * produced. The stream ends when the run completes or is interrupted; an
- * exception the code raises is an `error` chunk, not a failure.
+ * Follow a process's logs as server-sent events
+ * (`GET /processes/{id}/logs?follow=true`): `log` frames, `state` changes,
+ * a `warning` when the requested cursor expired, an `error` when the daemon
+ * could not read on, and `eof`, after which the stream ends. Resume a
+ * dropped stream with the last cursor seen as `lastEventId`.
  */
-export const streamInterpreterCode = (
-  request: InterpreterCodeRequest,
-): Stream.Stream<InterpreterOutput, InterpreterCodeError, ToolboxSocketContext> =>
-  Stream.callback<InterpreterOutput, InterpreterCodeError, ToolboxSocketContext>((queue) =>
+export const streamProcessLogs = (
+  request: StreamProcessLogsRequest,
+): Stream.Stream<
+  ProcessLogEvent,
+  ToolboxStreamError | ToolboxSetupError | InvalidInput,
+  Credentials | HttpClient.HttpClient
+> =>
+  Stream.unwrap(
     Effect.gen(function* () {
-      const connection = yield* open("/process/interpreter/execute");
-      yield* connection.write(
-        JSON.stringify({
-          code: request.code,
-          contextId: request.contextId,
-          envs: request.envs,
-          timeout: request.timeout,
-        }),
+      const id = yield* label("id", request.id);
+      const body = yield* openEventStream(
+        `/processes/${id}/logs`,
+        { follow: "true", cursor: request.cursor, encoding: request.encoding },
+        { "Last-Event-ID": request.lastEventId },
       );
-      const decode = decoder();
-      // After `interrupted` the daemon closes the socket; the close code
-      // says why (4008: the run's timeout).
-      let interrupted = false;
-      while (true) {
-        const pulled = yield* Effect.result(
-          interrupted
-            ? connection.pull.pipe(
-                Effect.timeoutOrElse({
-                  duration: "5 seconds",
-                  orElse: () => Effect.succeed<readonly Frame[]>([]),
-                }),
-              )
-            : connection.pull,
-        );
-        if (pulled._tag === "Success" && interrupted && pulled.success.length === 0) {
-          return yield* Queue.end(queue);
-        }
-        if (pulled._tag === "Failure") {
-          const close = closeOf(pulled.failure);
-          if (close && isNormalClose(close.code)) return yield* Queue.end(queue);
-          if (close?.code === 4008) {
-            return yield* Queue.fail(
-              queue,
-              new InterpreterTimeout({ message: close.closeReason || "Execution timed out" }),
-            );
-          }
-          return yield* Queue.fail(queue, socketFailure(pulled.failure));
-        }
-        for (const frame of pulled.success) {
-          const chunk = parseChunk(textOf(frame, decode));
-          if (!chunk) continue;
-          if (chunk.type === "stdout" || chunk.type === "stderr") {
-            yield* Queue.offer(queue, { type: chunk.type, text: chunk.text ?? "" });
-          } else if (chunk.type === "error") {
-            yield* Queue.offer(queue, {
-              type: "error",
-              name: chunk.name ?? "",
-              value: chunk.value ?? "",
-              traceback: chunk.traceback ?? "",
-            });
-          } else if (chunk.type === "control" && chunk.text === "completed") {
-            return yield* Queue.end(queue);
-          } else if (chunk.type === "control" && chunk.text === "interrupted") {
-            interrupted = true;
-          }
-        }
-      }
-    }).pipe(Effect.catch((error) => Queue.fail(queue, error))),
+      return decodeSse(body).pipe(
+        Stream.mapEffect(decodeLogEvent),
+        Stream.flattenIterable,
+        Stream.takeUntil((event) => event.event === "eof"),
+      );
+    }),
   );
 
+// ---------------------------------------------------------------------------
+// Directory watch
+// ---------------------------------------------------------------------------
+
+/** A change in the watched directory (`WatchFsEvent`). */
+export interface WatchFsEvent {
+  /** `create`, `write`, `remove`, `rename` or `chmod`. */
+  readonly type: string;
+  /** Path relative to the watched root. */
+  readonly name: string;
+  readonly isDir: boolean;
+  /** Unix epoch milliseconds when the API emitted the event. */
+  readonly timestamp: number;
+}
+
+export const WatchFsEvent: Schema.Codec<WatchFsEvent> = /*@__PURE__*/ Schema.Struct({
+  type: Schema.String,
+  name: Schema.String,
+  isDir: Schema.Boolean,
+  timestamp: Schema.Number,
+});
+
+/** The daemon dropped events before it could send them (`WatchOverflowEvent`). */
+export interface WatchOverflowEvent {
+  readonly dropped: boolean;
+}
+
+export const WatchOverflowEvent: Schema.Codec<WatchOverflowEvent> = /*@__PURE__*/ Schema.Struct({
+  dropped: Schema.Boolean,
+});
+
+/** Daytona's error envelope, as the watch's terminal `error` event carries it. */
+export interface ErrorEnvelope {
+  readonly code: string;
+  readonly message: string;
+  readonly source?: string;
+  readonly trace_id?: string;
+}
+
+export const ErrorEnvelope: Schema.Codec<ErrorEnvelope> = /*@__PURE__*/ Schema.Struct({
+  code: Schema.String,
+  message: Schema.String,
+  source: /*@__PURE__*/ Schema.optional(Schema.String),
+  trace_id: /*@__PURE__*/ Schema.optional(Schema.String),
+});
+
+/** One event of a directory watch, by its SSE event name. */
+export type WatchFilesEvent =
+  | { readonly event: "start" }
+  | { readonly event: "fs"; readonly data: WatchFsEvent }
+  | { readonly event: "overflow"; readonly data: WatchOverflowEvent }
+  | { readonly event: "error"; readonly data: ErrorEnvelope };
+
+export interface WatchFilesRequest {
+  /** Absolute directory path to watch. */
+  readonly path: string;
+  /** Watch nested subdirectories too. */
+  readonly recursive?: boolean;
+}
+
+const decodeWatchEvent = (
+  event: SseEvent,
+): Effect.Effect<ReadonlyArray<WatchFilesEvent>, ToolboxStreamError> => {
+  switch (event.event) {
+    case "start":
+      return Effect.succeed([{ event: "start" }]);
+    case "fs":
+      return Effect.map(decodeEventData(WatchFsEvent)(event), (data) => [{ event: "fs", data }]);
+    case "overflow":
+      return Effect.map(decodeEventData(WatchOverflowEvent)(event), (data) => [
+        { event: "overflow", data },
+      ]);
+    case "error":
+      return Effect.map(decodeEventData(ErrorEnvelope)(event), (data) => [
+        { event: "error", data },
+      ]);
+    default:
+      // SSE receivers ignore event names they do not listen for; Daytona may add some.
+      return Effect.succeed([]);
+  }
+};
+
 /**
- * Run code in an interpreter context and wait for it: its stdout, stderr
- * and the exception it raised, if any.
+ * Watch a directory as server-sent events (`GET /files/watch`): `start`
+ * once the watch is in place, then an `fs` event per change and `overflow`
+ * when the daemon dropped some. On macOS a permission denial found after the
+ * watch started arrives as a terminal `error` event, and the stream ends.
  */
-export const executeInterpreterCode = (
-  request: InterpreterCodeRequest,
-): Effect.Effect<InterpreterResult, InterpreterCodeError, ToolboxSocketContext> =>
-  streamInterpreterCode(request).pipe(
-    Stream.runFold(
-      (): InterpreterResult => ({ stdout: "", stderr: "" }),
-      (result, chunk): InterpreterResult =>
-        chunk.type === "stdout"
-          ? { ...result, stdout: result.stdout + chunk.text }
-          : chunk.type === "stderr"
-            ? { ...result, stderr: result.stderr + chunk.text }
-            : {
-                ...result,
-                error: { name: chunk.name, value: chunk.value, traceback: chunk.traceback },
-              },
+export const watchFiles = (
+  request: WatchFilesRequest,
+): Stream.Stream<
+  WatchFilesEvent,
+  ToolboxStreamError | ToolboxSetupError,
+  Credentials | HttpClient.HttpClient
+> =>
+  Stream.unwrap(
+    Effect.map(
+      openEventStream(
+        "/files/watch",
+        {
+          path: request.path,
+          recursive: request.recursive === undefined ? undefined : String(request.recursive),
+        },
+        {},
+      ),
+      (body) =>
+        decodeSse(body).pipe(
+          Stream.mapEffect(decodeWatchEvent),
+          Stream.flattenIterable,
+          Stream.takeUntil((event) => event.event === "error"),
+        ),
     ),
   );
 
 // ---------------------------------------------------------------------------
-// Followed logs
+// Process attach (WebSocket)
 // ---------------------------------------------------------------------------
 
-/** A piece of a command's output, labelled with the stream it came from. */
-export interface LogOutput {
-  readonly stream: "stdout" | "stderr";
-  readonly text: string;
-}
-
-const STDOUT_MARK = 0x01;
-const STDERR_MARK = 0x02;
-const MARK_LENGTH = 3;
-
-/**
- * Split the daemon's labelled log bytes into stdout and stderr. Each run
- * of output starts with a three-byte marker (`01 01 01` stdout, `02 02 02`
- * stderr); a marker can straddle frames, so up to two trailing marker
- * bytes wait for the next frame.
- */
-export const makeLogDemuxer = () => {
-  let pending = new Uint8Array(0);
-  let current: "stdout" | "stderr" = "stdout";
-  const decoders = { stdout: decoder(), stderr: decoder() };
-  const isMark = (byte: number | undefined) => byte === STDOUT_MARK || byte === STDERR_MARK;
-
-  return (chunk: Uint8Array, final = false): LogOutput[] => {
-    const bytes = new Uint8Array(pending.length + chunk.length);
-    bytes.set(pending);
-    bytes.set(chunk, pending.length);
-    const out: LogOutput[] = [];
-    const emit = (from: number, to: number) => {
-      if (to <= from) return;
-      const text = decoders[current].decode(bytes.subarray(from, to), { stream: true });
-      if (text) out.push({ stream: current, text });
-    };
-    let start = 0;
-    let i = 0;
-    while (i + MARK_LENGTH <= bytes.length) {
-      const byte = bytes[i];
-      if (isMark(byte) && bytes[i + 1] === byte && bytes[i + 2] === byte) {
-        emit(start, i);
-        current = byte === STDOUT_MARK ? "stdout" : "stderr";
-        i += MARK_LENGTH;
-        start = i;
-      } else {
-        i++;
-      }
-    }
-    // Hold back a possible partial marker at the end.
-    let end = bytes.length;
-    if (!final) {
-      while (end > start && end > bytes.length - (MARK_LENGTH - 1) && isMark(bytes[end - 1])) {
-        end--;
-      }
-    }
-    emit(start, end);
-    pending = bytes.slice(end);
-    if (final) {
-      for (const stream of ["stdout", "stderr"] as const) {
-        const rest = decoders[stream].decode();
-        if (rest) out.push({ stream, text: rest });
-      }
-    }
-    return out;
-  };
-};
-
-const followLogs = (path: string) =>
-  Stream.callback<LogOutput, ToolboxSocketOpenError, ToolboxSocketContext>((queue) =>
-    Effect.gen(function* () {
-      const connection = yield* open(path, { query: { follow: "true" } });
-      const demux = makeLogDemuxer();
-      while (true) {
-        const pulled = yield* Effect.result(connection.pull);
-        if (pulled._tag === "Failure") {
-          const close = closeOf(pulled.failure);
-          if (close && isNormalClose(close.code)) {
-            yield* Queue.offerAll(queue, demux(new Uint8Array(0), true));
-            return yield* Queue.end(queue);
-          }
-          return yield* Queue.fail(queue, socketFailure(pulled.failure));
-        }
-        for (const frame of pulled.success) {
-          yield* Queue.offerAll(queue, demux(bytesOf(frame)));
-        }
-      }
-    }).pipe(Effect.catch((error) => Queue.fail(queue, error))),
-  );
-
-/**
- * Follow a session command's output while it runs, as stdout and stderr
- * pieces. The stream ends when the command exits.
- */
-export const followSessionCommandLogs = (request: {
-  readonly sessionId: string;
-  readonly commandId: string;
-}): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  if (sessionId instanceof InvalidInput) return Stream.fail(sessionId);
-  const commandId = encodeLabel("commandId", request.commandId);
-  if (commandId instanceof InvalidInput) return Stream.fail(commandId);
-  return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
-};
-
-/**
- * Follow the sandbox entrypoint's output, as stdout and stderr pieces.
- * The stream ends when the entrypoint exits.
- */
-export const followEntrypointLogs = (): Stream.Stream<
-  LogOutput,
-  ToolboxSocketOpenError,
-  ToolboxSocketContext
-> => followLogs("/process/session/entrypoint/logs");
-
-// ---------------------------------------------------------------------------
-// Terminals
-// ---------------------------------------------------------------------------
-
-/** How a terminal session ended. */
-export interface PtyExit {
-  readonly exitCode: number;
-  /** Why it exited, when not cleanly (e.g. `non-zero exit`). */
-  readonly reason?: string;
+export interface AttachPtyRequest {
+  /** Process id or live alias. */
+  readonly id: string;
+  /** Replay the logs after this cursor, through the connection time, before live output. */
+  readonly cursor?: string;
+  /**
+   * A sandbox access token to attach with, in place of the credentials'
+   * token. Pass one only from `Sandboxes.mintSandboxAccessToken`: with
+   * `query` auth it travels in the URL.
+   */
+  readonly token?: Redacted.Redacted<string>;
+  /**
+   * How the token travels: `query` sends it as `?daytona_token=`, which
+   * every `WebSocket` (browsers and workerd included) can do; `header`
+   * sends `Authorization: Bearer`, which needs a Node or Bun
+   * `WebSocketConstructor`. `?daytona_token=` is for sandbox access tokens
+   * only: `query` needs `token`, or credentials from `withSandbox({
+   * sandboxToken })` / {@link withSandboxToken}, and fails with
+   * `InvalidInput` otherwise, so an API key or platform token never goes in
+   * a URL. @default "query" for a sandbox access token, else "header"
+   */
+  readonly auth?: "query" | "header";
 }
 
 /**
- * A live connection to a terminal session. It closes with the scope it
- * was opened in; the session itself keeps running until it exits or is
- * killed.
+ * A live attachment to a process: its output and stdin as raw bytes. It
+ * closes with the scope it was opened in; the process keeps running.
  */
-export interface PtyConnection {
-  readonly sessionId: string;
-  /** Terminal output bytes, until the session exits or the connection closes. */
+export interface PtyAttachment {
+  /**
+   * Output bytes until the process exits or the socket closes. A close
+   * other than `1000` fails it with {@link ToolboxSocketError} carrying the
+   * close code (`1008`: the cursor is invalid or expired). Consume it once.
+   */
   readonly output: Stream.Stream<Uint8Array, ToolboxSocketError>;
-  /** Type into the terminal (keystrokes, commands with `\n`, control bytes). */
+  /** Write to the process's stdin (keystrokes, commands with `\n`, control bytes). */
   readonly write: (data: string | Uint8Array) => Effect.Effect<void, ToolboxSocketError>;
-  /** Resize the terminal. */
+  /** Resize the PTY (`POST /processes/{id}/resize`). */
   readonly resize: (
     cols: number,
     rows: number,
-  ) => Effect.Effect<void, ToolboxSocketOpenError | HttpClientError.HttpClientError>;
-  /** Kill the session. */
-  readonly kill: Effect.Effect<void, ToolboxSocketOpenError | HttpClientError.HttpClientError>;
-  /** Wait for the session to exit. */
-  readonly exit: Effect.Effect<PtyExit, ToolboxSocketError>;
+  ) => Effect.Effect<void, ResizeProcessError | ToolboxSetupError>;
+  /** Close the attachment (1000) now, before the scope does. */
+  readonly close: Effect.Effect<void, ToolboxSocketError>;
 }
 
-/** Input for {@link createPty}. */
-export interface CreatePtyRequest {
-  /** Session ID. */
-  readonly id: string;
-  /** Columns. @default 80 */
-  readonly cols?: number;
-  /** Rows. @default 24 */
-  readonly rows?: number;
-  /** Working directory. */
-  readonly cwd?: string;
-  /** Environment variables for the shell. */
-  readonly envs?: Record<string, string>;
-}
+const textEncoder = /*@__PURE__*/ new TextEncoder();
 
-export type PtyError = ToolboxSocketOpenError | PtyConnectionRefused;
+const bytesOf = (frame: Uint8Array | string): Uint8Array =>
+  typeof frame === "string" ? textEncoder.encode(frame) : frame;
 
-const PTY_EXIT_CONTROL = "X-Daytona-Pty-Exit-Control";
-
-interface PtyControl {
-  readonly type?: string;
-  readonly status?: string;
-  readonly exitCode?: number;
-  readonly exitReason?: string;
-  readonly error?: string;
-}
-
-const controlOf = (frame: string): PtyControl | undefined => {
-  const value = parseChunk(frame) as PtyControl | undefined;
-  return value?.type === "control" ? value : undefined;
+const socketFailure = (error: Socket.SocketError, what: string): ToolboxSocketError => {
+  const closeCode = closeCodeOf(error);
+  return new ToolboxSocketError({
+    message:
+      closeCode === 1008
+        ? `${what} closed by policy (1008): the cursor is invalid or expired`
+        : `${what} failed: ${error.message}`,
+    ...(closeCode !== undefined ? { closeCode } : {}),
+  });
 };
 
-const base64Url = (text: string) =>
-  btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
-
-const attachPty = Effect.fn(function* (
-  sessionId: string,
-  path: string,
-  options: { query?: Record<string, string | undefined>; protocols?: string[] },
-) {
-  const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
-  const connection = yield* open(path, {
-    query: options.query,
-    protocols: [...(options.protocols ?? []), PTY_EXIT_CONTROL],
-  });
-  const output = yield* Queue.unbounded<Uint8Array, ToolboxSocketError | Cause.Done>();
-  const connected = yield* Deferred.make<void, PtyConnectionRefused | ToolboxSocketError>();
-  const exited = yield* Deferred.make<PtyExit, ToolboxSocketError>();
-
-  const finish = (exit: PtyExit) =>
-    Effect.andThen(Deferred.succeed(exited, exit), Queue.end(output));
-
-  yield* Effect.gen(function* () {
-    while (true) {
-      const pulled = yield* Effect.result(connection.pull);
-      if (pulled._tag === "Failure") {
-        const close = closeOf(pulled.failure);
-        // The close reason carries the exit when no control frame did.
-        const reason = close?.closeReason
-          ? (parseChunk(close.closeReason) as PtyControl | undefined)
-          : undefined;
-        if (reason?.exitCode !== undefined) {
-          return yield* finish({ exitCode: reason.exitCode, reason: reason.exitReason });
-        }
-        if (close && isNormalClose(close.code)) return yield* finish({ exitCode: 0 });
-        const failure = socketFailure(pulled.failure);
-        yield* Deferred.fail(
-          connected,
-          reason?.error ? new PtyConnectionRefused({ message: reason.error }) : failure,
-        );
-        yield* Deferred.fail(exited, failure);
-        return yield* Queue.fail(output, failure);
-      }
-      for (const frame of pulled.success) {
-        const control = typeof frame === "string" ? controlOf(frame) : undefined;
-        if (control?.status === "connected") {
-          yield* Deferred.succeed(connected, undefined);
-        } else if (control?.status === "exited") {
-          yield* Deferred.succeed(connected, undefined);
-          return yield* finish({ exitCode: control.exitCode ?? 0, reason: control.exitReason });
-        } else if (control?.status === "error") {
-          const message = control.error ?? "PTY connection error";
-          yield* Deferred.fail(connected, new PtyConnectionRefused({ message }));
-          const failure = new ToolboxSocketError({ message });
-          yield* Deferred.fail(exited, failure);
-          return yield* Queue.fail(output, failure);
-        } else {
-          yield* Queue.offer(output, bytesOf(frame));
-        }
-      }
+/**
+ * Attach to a process over a WebSocket (`GET /processes/{id}/attach`): its
+ * live output and stdin, raw bytes both ways, with no framing. With
+ * `cursor`, the logs after it are replayed first. The socket opens before
+ * this succeeds, so a refused handshake fails here.
+ */
+export const attachPty = (
+  request: AttachPtyRequest,
+): Effect.Effect<
+  PtyAttachment,
+  ToolboxSocketError | ToolboxSetupError | InvalidInput,
+  Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor | Scope.Scope
+> =>
+  Effect.gen(function* () {
+    const id = yield* label("id", request.id);
+    const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
+    const creds = yield* resolveCredentials;
+    const root = yield* toolboxRoot(creds);
+    const token = request.token ?? creds.token;
+    // Only a sandbox access token may go in the URL.
+    const sandboxToken = request.token !== undefined || creds.isSandboxToken === true;
+    if (request.auth === "query" && !sandboxToken) {
+      return yield* new InvalidInput({
+        member: "auth",
+        message:
+          "attachPty auth `query` sends the token as ?daytona_token=, which is for sandbox access tokens only: pass `token`, provide withSandbox({ sandboxToken }) or withSandboxToken, or use auth `header`",
+      });
     }
-  }).pipe(Effect.forkScoped);
-
-  yield* Deferred.await(connected).pipe(
-    Effect.timeoutOrElse({
-      duration: "15 seconds",
-      orElse: () =>
-        Effect.fail(new ToolboxSocketError({ message: "Timed out waiting for the terminal" })),
-    }),
-  );
-
-  const http = <A, E>(effect: Effect.Effect<A, E, Credentials | HttpClient.HttpClient>) =>
-    Effect.provideContext(effect, services);
-
-  return {
-    sessionId,
-    output: Stream.fromQueue(output),
-    write: (data: string | Uint8Array) =>
-      connection.write(typeof data === "string" ? new TextEncoder().encode(data) : data),
-    resize: (cols: number, rows: number) =>
-      http(resizePtySession({ sessionId, cols, rows })).pipe(Effect.asVoid),
-    kill: http(deletePtySession({ sessionId })).pipe(Effect.asVoid),
-    exit: Deferred.await(exited),
-  } satisfies PtyConnection;
-});
-
-/**
- * Create a terminal session and connect to it in one round trip. The
- * connection closes with the scope; the session keeps running until it
- * exits or is killed.
- */
-export const createPty = (
-  request: CreatePtyRequest,
-): Effect.Effect<PtyConnection, PtyError, ToolboxSocketContext | Scope.Scope> =>
-  attachPty(request.id, "/process/pty/create-connect", {
-    query: {
-      id: request.id,
-      cols: String(request.cols ?? 80),
-      rows: String(request.rows ?? 24),
-      cwd: request.cwd,
-    },
-    // Environment variables travel as a subprotocol token, as Daytona's SDKs send them.
-    protocols:
-      request.envs && Object.keys(request.envs).length > 0
-        ? [`X-Daytona-Pty-Envs~${base64Url(JSON.stringify(request.envs))}`]
-        : [],
+    const auth = request.auth ?? (sandboxToken ? "query" : "header");
+    const params = new URLSearchParams(queryOf({ cursor: request.cursor }));
+    if (auth === "query") params.set("daytona_token", Redacted.value(token));
+    const query = params.toString();
+    const what = `Daytona process ${request.id} attachment`;
+    const socket = yield* openWebSocket(
+      `${toWebSocketUrl(root)}/processes/${id}/attach${query === "" ? "" : `?${query}`}`,
+      auth === "header" ? { headers: requestHeaders({ ...creds, token }) } : {},
+    );
+    // The reader dials, and waits for the socket to open.
+    const reader = yield* Effect.mapError(socket.reader, (error) => socketFailure(error, what));
+    const writer = yield* socket.writer;
+    const output = Stream.callback<Uint8Array, ToolboxSocketError>((queue) =>
+      Effect.gen(function* () {
+        while (true) {
+          const pulled = yield* Effect.result(reader.pull);
+          if (pulled._tag === "Failure") {
+            const code = closeCodeOf(pulled.failure);
+            // The daemon closes an attach socket with an empty close frame
+            // (RFC 6455 1005) or 1000 when the PTY process exits cleanly.
+            return yield* code === 1000 || code === 1005
+              ? Queue.end(queue)
+              : Queue.fail(queue, socketFailure(pulled.failure, what));
+          }
+          yield* Queue.offerAll(queue, pulled.success.map(bytesOf));
+        }
+      }),
+    );
+    return {
+      output,
+      write: (data: string | Uint8Array) =>
+        writer.write(bytesOf(data)).pipe(Effect.mapError((error) => socketFailure(error, what))),
+      resize: (cols: number, rows: number) =>
+        resizeProcess({ id: request.id, cols, rows }).pipe(
+          Effect.asVoid,
+          Effect.provideContext(services),
+        ),
+      close: writer
+        .write(new Socket.CloseEvent(1000))
+        .pipe(Effect.mapError((error) => socketFailure(error, what))),
+    } satisfies PtyAttachment;
   });
-
-/**
- * Connect to an existing terminal session. The connection closes with the
- * scope; the session keeps running.
- */
-export const connectPty = (request: {
-  readonly sessionId: string;
-}): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  return sessionId instanceof InvalidInput
-    ? Effect.fail(sessionId)
-    : attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {});
-};
 
 // ---------------------------------------------------------------------------
 // Bulk file transfer
@@ -622,91 +716,150 @@ export const connectPty = (request: {
 
 /** One file to upload. */
 export interface UploadFileEntry {
-  /** Destination path in the sandbox; parent directories are created. */
+  /** Absolute destination path; parent directories are created. */
   readonly path: string;
-  /** File contents. */
-  readonly content: string | Uint8Array;
+  /** File contents; a string is sent as UTF-8. */
+  readonly content: string | Uint8Array | Blob;
 }
 
-/** What {@link uploadFiles} wrote. */
-export interface UploadFilesResult {
-  readonly files: ReadonlyArray<{ readonly path: string; readonly bytes: number }>;
+export interface UploadFilesRequest {
+  readonly files: ReadonlyArray<UploadFileEntry>;
+  /** Replace each destination atomically; a file whose replacement can't be atomic fails alone. */
+  readonly atomic?: boolean;
 }
 
-/** A file {@link downloadFiles} could not read. */
-export interface DownloadFileFailure {
+/** One file {@link uploadFiles} wrote (`UploadedFile`). */
+export interface UploadedFile {
+  /** Absolute destination path the API wrote. */
   readonly path: string;
-  readonly statusCode: number;
-  readonly message: string;
+  /** Number of bytes written. */
+  readonly bytes: number;
+}
+
+/**
+ * What {@link uploadFiles} did (`BulkUploadResponse`): the files written,
+ * and a human-readable line per part that failed. Earlier uploads are not
+ * rolled back.
+ */
+export interface BulkUploadResponse {
+  readonly files: ReadonlyArray<UploadedFile>;
+  readonly errors: ReadonlyArray<string>;
+}
+
+export const BulkUploadResponse: Schema.Codec<BulkUploadResponse> = /*@__PURE__*/ Schema.Struct({
+  files: /*@__PURE__*/ Schema.Array(
+    /*@__PURE__*/ Schema.Struct({ path: Schema.String, bytes: Schema.Number }),
+  ),
+  errors: /*@__PURE__*/ Schema.Array(Schema.String),
+});
+
+/** A file {@link downloadFiles} read. */
+export interface DownloadedFile {
+  readonly path: string;
+  readonly data: Uint8Array;
+}
+
+/** A file {@link downloadFiles} could not read, with the daemon's error envelope. */
+export interface DownloadFileError {
+  readonly path: string;
+  /** The envelope's message (the part's text when it is not an envelope). */
+  readonly error: string;
   /** Daytona's error code, e.g. `FILE_NOT_FOUND`. */
   readonly code?: string;
 }
 
-/** What {@link downloadFiles} read: each file's bytes, and the paths it couldn't read. */
-export interface DownloadFilesResult {
-  readonly files: ReadonlyArray<{ readonly path: string; readonly content: Uint8Array }>;
-  readonly errors: ReadonlyArray<DownloadFileFailure>;
-}
+export type DownloadFileResult = DownloadedFile | DownloadFileError;
 
-export type BulkTransferError = BulkTransferFailed | ConfigError | HttpClientError.HttpClientError;
+export type BulkTransferError =
+  | BulkTransferFailed
+  | DaytonaParseError
+  | ToolboxSetupError
+  | HttpClientError.HttpClientError;
 
-const bulkRequest = Effect.fn(function* (path: string, body: HttpBody.HttpBody) {
-  const creds = yield* config;
-  const root = yield* toolboxRoot(creds);
-  const client = yield* HttpClient.HttpClient;
-  const headers = requestHeaders(creds);
-  const response = yield* client.execute(
-    HttpClientRequest.post(`${root}${path}`).pipe(
-      HttpClientRequest.setHeaders(headers),
-      HttpClientRequest.setBody(body),
-    ),
-  );
-  if (response.status < 200 || response.status >= 300) {
-    const text = yield* response.text;
-    const parsed = parseChunk(text) as { message?: string; code?: string } | undefined;
-    return yield* new BulkTransferFailed({
-      status: response.status,
-      message: parsed?.message ?? text,
-      code: parsed?.code,
-    });
-  }
-  return response;
-});
+/** The boundary Daytona's bulk download always uses. */
+export const DAYTONA_FILE_BOUNDARY = "DAYTONA-FILE-BOUNDARY";
+
+const bulkRequest = (
+  path: string,
+  query: Record<string, string | undefined>,
+  body: HttpBody.HttpBody,
+): Effect.Effect<
+  HttpClientResponse.HttpClientResponse,
+  BulkTransferFailed | ToolboxSetupError | HttpClientError.HttpClientError,
+  Credentials | HttpClient.HttpClient
+> =>
+  Effect.gen(function* () {
+    const creds = yield* resolveCredentials;
+    const root = yield* toolboxRoot(creds);
+    const client = yield* HttpClient.HttpClient;
+    const response = yield* client.execute(
+      HttpClientRequest.post(`${root}${path}`).pipe(
+        HttpClientRequest.setUrlParams(queryOf(query)),
+        HttpClientRequest.setHeaders(requestHeaders(creds)),
+        HttpClientRequest.setBody(body),
+      ),
+    );
+    if (!isOk(response.status)) {
+      const failure = yield* failureOf(response);
+      return yield* new BulkTransferFailed({
+        status: failure.status,
+        message: failure.message,
+        ...(failure.code !== undefined ? { code: failure.code } : {}),
+      });
+    }
+    return response;
+  });
 
 /**
- * Upload several files in one request. Existing files are overwritten and
- * missing parent directories are created.
+ * Upload several files in one request (`POST /files/bulk-upload`), as
+ * paired `files[i].path` and `files[i].file` parts. A file that fails is
+ * reported in `errors` beside the files written; a refused request
+ * (`INVALID_FILE_PATH`, `FILE_ACCESS_DENIED`) fails with
+ * {@link BulkTransferFailed}.
  */
-export const uploadFiles = Effect.fn("Daytona.uploadFiles")(function* (request: {
-  readonly files: ReadonlyArray<UploadFileEntry>;
-}) {
-  const form = new FormData();
-  request.files.forEach((file, i) => {
-    form.append(`files[${i}].path`, file.path);
-    const bytes =
-      typeof file.content === "string" ? new TextEncoder().encode(file.content) : file.content;
-    form.append(`files[${i}].file`, new Blob([bytes.slice()]), file.path);
+export const uploadFiles = (
+  request: UploadFilesRequest,
+): Effect.Effect<BulkUploadResponse, BulkTransferError, Credentials | HttpClient.HttpClient> =>
+  Effect.gen(function* () {
+    const form = new FormData();
+    request.files.forEach((file, i) => {
+      form.append(`files[${i}].path`, file.path);
+      const blob =
+        file.content instanceof Blob
+          ? file.content
+          : new Blob([typeof file.content === "string" ? file.content : file.content.slice()]);
+      form.append(`files[${i}].file`, blob, file.path);
+    });
+    const response = yield* bulkRequest(
+      "/files/bulk-upload",
+      { atomic: request.atomic === undefined ? undefined : String(request.atomic) },
+      HttpBody.formData(form),
+    );
+    const body = yield* response.json;
+    return yield* Schema.decodeUnknownEffect(BulkUploadResponse)(body).pipe(
+      Effect.mapError((cause) => new DaytonaParseError({ body, cause })),
+    );
   });
-  const response = yield* bulkRequest("/files/bulk-upload", HttpBody.formData(form));
-  const body = (yield* response.json) as {
-    files?: Array<{ path?: string; bytes?: number }> | null;
-  };
-  return {
-    files: (body.files ?? []).map((file) => ({ path: file.path ?? "", bytes: file.bytes ?? 0 })),
-  } satisfies UploadFilesResult;
-}) as (request: {
-  readonly files: ReadonlyArray<UploadFileEntry>;
-}) => Effect.Effect<UploadFilesResult, BulkTransferError, Credentials | HttpClient.HttpClient>;
 
 /** One part of a multipart body. */
 export interface MultipartPart {
+  /** The `Content-Disposition` `name`. */
   readonly name?: string;
+  /** The `Content-Disposition` `filename` (`filename*` wins). */
   readonly filename?: string;
+  /** The part's headers, lower-cased names. */
   readonly headers: Readonly<Record<string, string>>;
   readonly data: Uint8Array;
 }
 
-const indexOf = (haystack: Uint8Array, needle: Uint8Array, from: number) => {
+/** The `boundary` parameter of a `multipart/*` content type. */
+export const extractBoundary = (contentType: string | undefined): string | undefined => {
+  if (contentType === undefined || !/^\s*multipart\//i.test(contentType)) return undefined;
+  const match = /;\s*boundary=(?:"([^"]+)"|([^\s;]+))/i.exec(contentType);
+  return match?.[1] ?? match?.[2];
+};
+
+const indexOf = (haystack: Uint8Array, needle: Uint8Array, from: number): number => {
   outer: for (let i = from; i <= haystack.length - needle.length; i++) {
     for (let j = 0; j < needle.length; j++) {
       if (haystack[i + j] !== needle[j]) continue outer;
@@ -716,103 +869,440 @@ const indexOf = (haystack: Uint8Array, needle: Uint8Array, from: number) => {
   return -1;
 };
 
-const dispositionParam = (disposition: string, name: string) => {
+const PERCENT_ENCODED = /^(?:[^%]|%[0-9A-Fa-f]{2})*$/;
+
+const dispositionParam = (disposition: string, name: string): string | undefined => {
   // RFC 5987 `name*=utf-8''...` wins over the plain parameter.
-  const plainParam = () => {
-    const plain = new RegExp(`(?:^|;)\\s*${name}="([^"]*)"|(?:^|;)\\s*${name}=([^;]+)`, "i").exec(
-      disposition,
-    );
-    return plain ? (plain[1] ?? plain[2]?.trim()) : undefined;
-  };
   const extended = new RegExp(`(?:^|;)\\s*${name}\\*=([^']*)'[^']*'([^;]+)`, "i").exec(disposition);
-  if (!extended) return plainParam();
-  try {
-    return decodeURIComponent(extended[2]!.trim());
-  } catch {
-    // Not percent-encoded: the plain parameter instead.
-    return plainParam();
+  const encoded = extended?.[2]?.trim();
+  if (encoded !== undefined && PERCENT_ENCODED.test(encoded)) {
+    const decoded = decodeUtf8Percent(encoded);
+    if (decoded !== undefined) return decoded;
   }
+  // A quoted value may hold `\"` and `\\` (RFC 9110 quoted-string).
+  const plain = new RegExp(
+    `(?:^|;)\\s*${name}="((?:\\\\.|[^"\\\\])*)"|(?:^|;)\\s*${name}=([^;]+)`,
+    "i",
+  ).exec(disposition);
+  if (!plain) return undefined;
+  return plain[1] !== undefined ? plain[1].replace(/\\(.)/gs, "$1") : plain[2]?.trim();
 };
 
-/** Split a multipart body into its parts. */
-export const parseMultipart = (body: Uint8Array, boundary: string): MultipartPart[] => {
-  const encoder = new TextEncoder();
-  const delimiter = encoder.encode(`--${boundary}`);
-  const headerEnd = encoder.encode("\r\n\r\n");
-  const parts: MultipartPart[] = [];
-  let at = indexOf(body, delimiter, 0);
-  while (at >= 0) {
-    const afterDelimiter = at + delimiter.length;
-    // `--boundary--` closes the body.
-    if (body[afterDelimiter] === 0x2d && body[afterDelimiter + 1] === 0x2d) break;
-    const headersStart = afterDelimiter + 2; // CRLF
-    const next = indexOf(body, delimiter, headersStart);
-    if (next < 0) break;
-    const separator = indexOf(body, headerEnd, headersStart);
-    if (separator >= 0 && separator < next) {
-      const headers: Record<string, string> = {};
-      for (const line of new TextDecoder()
-        .decode(body.subarray(headersStart, separator))
-        .split("\r\n")) {
-        const colon = line.indexOf(":");
-        if (colon > 0)
-          headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
-      }
-      const disposition = headers["content-disposition"] ?? "";
-      parts.push({
-        name: dispositionParam(disposition, "name"),
-        filename: dispositionParam(disposition, "filename"),
-        headers,
-        // The part's data ends at the CRLF before the next delimiter.
-        data: body.slice(
-          separator + headerEnd.length,
-          Math.max(separator + headerEnd.length, next - 2),
-        ),
-      });
+/** Percent-decoded UTF-8, or `undefined` when the bytes are not UTF-8. */
+const decodeUtf8Percent = (encoded: string): string | undefined => {
+  const bytes: Array<number> = [];
+  for (let i = 0; i < encoded.length; i++) {
+    if (encoded[i] === "%") {
+      bytes.push(Number.parseInt(encoded.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else {
+      bytes.push(...textEncoder.encode(encoded[i]!));
     }
-    at = next;
+  }
+  // Invalid UTF-8 decodes to U+FFFD, which does not encode back to the same bytes.
+  const decoded = new TextDecoder().decode(new Uint8Array(bytes));
+  const roundTrip = textEncoder.encode(decoded);
+  return roundTrip.length === bytes.length && roundTrip.every((byte, i) => byte === bytes[i])
+    ? decoded
+    : undefined;
+};
+
+const CR = 0x0d;
+const LF = 0x0a;
+const HEADERS_END = /*@__PURE__*/ new Uint8Array([CR, LF, CR, LF]);
+const LF_HEADERS_END = /*@__PURE__*/ new Uint8Array([LF, LF]);
+const isPadding = (byte: number | undefined) => byte === 0x20 || byte === 0x09;
+
+/** Line-ending convention locked from the body's opening delimiter. */
+type LineEnding = "crlf" | "lf";
+
+/** One boundary delimiter line of a multipart body. */
+interface Delimiter {
+  /** Where the data before it ends: the line break that precedes the delimiter. */
+  readonly dataEnd: number;
+  /** Where what follows it starts: after its line end. */
+  readonly end: number;
+  /** `close` for `--boundary--`, which ends the body. */
+  readonly kind: "part" | "close";
+  /** The framing line ending observed on this delimiter. */
+  readonly style: LineEnding | undefined;
+}
+
+/** The line end at `at` (`\r\n` or `\n`): its length, or 0. */
+const lineEndAt = (body: Uint8Array, at: number, style?: LineEnding): number => {
+  if (body[at] === CR && body[at + 1] === LF) return style === "lf" ? 0 : 2;
+  if (body[at] === LF) return style === "crlf" ? 0 : 1;
+  return 0;
+};
+
+/**
+ * The next delimiter (RFC 2046 section 5.1.1) at or after `from`: `--boundary`
+ * at the start of the body or after a line break matching `style`, then either
+ * `--` (a close, which transport padding and a matching line end or the end of
+ * the body may follow) or transport padding and a matching line end. Once the
+ * opening delimiter locks `crlf`, bare LF lines inside file data cannot split
+ * or close a part.
+ */
+const nextDelimiter = (
+  body: Uint8Array,
+  dash: Uint8Array,
+  from: number,
+  style?: LineEnding,
+): Delimiter | undefined => {
+  for (let i = indexOf(body, dash, from); i >= 0; i = indexOf(body, dash, i + 1)) {
+    let requiredStyle = style;
+    let dataEnd = 0;
+    if (i > 0) {
+      if (body[i - 1] !== LF) continue;
+      const isCrlf = i >= 2 && body[i - 2] === CR;
+      if (style === "crlf" && !isCrlf) continue;
+      requiredStyle ??= isCrlf ? "crlf" : "lf";
+      dataEnd = style === "lf" ? i - 1 : isCrlf ? i - 2 : i - 1;
+    }
+    let p = i + dash.length;
+    if (body[p] === 0x2d && body[p + 1] === 0x2d) {
+      p += 2;
+      while (isPadding(body[p])) p++;
+      const eol = lineEndAt(body, p, requiredStyle);
+      if (eol > 0 || p === body.length) {
+        return {
+          dataEnd,
+          end: p + eol,
+          kind: "close",
+          style: requiredStyle ?? (eol === 2 ? "crlf" : eol === 1 ? "lf" : undefined),
+        };
+      }
+      continue;
+    }
+    while (isPadding(body[p])) p++;
+    const eol = lineEndAt(body, p, requiredStyle);
+    if (eol > 0) {
+      return {
+        dataEnd,
+        end: p + eol,
+        kind: "part",
+        style: requiredStyle ?? (eol === 2 ? "crlf" : "lf"),
+      };
+    }
+  }
+  return undefined;
+};
+
+/** A part's headers and data: the headers end at the first blank line. */
+const partOf = (content: Uint8Array): MultipartPart | undefined => {
+  let headerEnd: number;
+  let dataStart: number;
+  const eol = lineEndAt(content, 0);
+  if (eol > 0) {
+    // A part with no headers starts with its blank line.
+    headerEnd = 0;
+    dataStart = eol;
+  } else {
+    const crlf = indexOf(content, HEADERS_END, 0);
+    const lf = indexOf(content, LF_HEADERS_END, 0);
+    if (crlf < 0 && lf < 0) return undefined;
+    const useCrlf = crlf >= 0 && (lf < 0 || crlf <= lf);
+    headerEnd = useCrlf ? crlf : lf;
+    dataStart = headerEnd + (useCrlf ? HEADERS_END.length : LF_HEADERS_END.length);
+  }
+  const headers: Record<string, string> = {};
+  for (const line of new TextDecoder().decode(content.subarray(0, headerEnd)).split(/\r?\n/)) {
+    const colon = line.indexOf(":");
+    if (colon > 0)
+      headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+  }
+  const disposition = headers["content-disposition"] ?? "";
+  const name = dispositionParam(disposition, "name");
+  const filename = dispositionParam(disposition, "filename");
+  return {
+    ...(name !== undefined ? { name } : {}),
+    ...(filename !== undefined ? { filename } : {}),
+    headers,
+    data: content.slice(dataStart),
+  };
+};
+
+/**
+ * Split a multipart body into its parts. A part starts after a
+ * `--boundary` delimiter line at the start of the body or of a line, and its
+ * data ends at the line break before the next delimiter; `--boundary--`
+ * closes the body. A `--boundary` followed by anything but transport padding
+ * and a line end, or `--`, is data (RFC 2046). A body that ends without the
+ * closing delimiter yields the parts before the cut
+ * ({@link isMultipartComplete} tells).
+ */
+export const parseMultipart = (body: Uint8Array, boundary: string): Array<MultipartPart> => {
+  const dash = textEncoder.encode(`--${boundary}`);
+  const parts: Array<MultipartPart> = [];
+  let delimiter = nextDelimiter(body, dash, 0);
+  const style = delimiter?.style;
+  while (delimiter !== undefined && delimiter.kind === "part") {
+    const next = nextDelimiter(body, dash, delimiter.end, style);
+    if (next === undefined) break;
+    const part = partOf(body.subarray(delimiter.end, Math.max(delimiter.end, next.dataEnd)));
+    if (part !== undefined) parts.push(part);
+    delimiter = next;
   }
   return parts;
 };
 
-/**
- * Download several files in one request. A path that can't be read is
- * reported in `errors`, not failed.
- */
-export const downloadFiles = Effect.fn("Daytona.downloadFiles")(function* (request: {
-  readonly paths: ReadonlyArray<string>;
-}) {
-  const response = yield* bulkRequest(
-    "/files/bulk-download",
-    HttpBody.jsonUnsafe({ paths: request.paths }),
+/** Whether a multipart body holds its closing `--boundary--` delimiter. */
+export const isMultipartComplete = (body: Uint8Array, boundary: string): boolean => {
+  const dash = textEncoder.encode(`--${boundary}`);
+  let delimiter = nextDelimiter(body, dash, 0);
+  const style = delimiter?.style;
+  while (delimiter !== undefined) {
+    if (delimiter.kind === "close") return true;
+    delimiter = nextDelimiter(body, dash, delimiter.end, style);
+  }
+  return false;
+};
+
+const PartErrorEnvelope = /*@__PURE__*/ Schema.Struct({
+  code: /*@__PURE__*/ Schema.optional(Schema.String),
+  message: /*@__PURE__*/ Schema.optional(Schema.String),
+  path: /*@__PURE__*/ Schema.optional(Schema.String),
+});
+
+/** A multipart part as a per-file result: an `error` part's envelope, or a file's bytes. */
+const downloadResultOf = (part: MultipartPart): DownloadFileResult => {
+  const path = part.filename ?? "";
+  if (part.name !== "error") return { path, data: part.data };
+  const text = new TextDecoder().decode(part.data);
+  const envelope = Option.getOrUndefined(
+    Schema.decodeUnknownOption(Schema.fromJsonString(PartErrorEnvelope))(text),
   );
-  const boundary = /boundary="?([^";]+)"?/i.exec(response.headers["content-type"] ?? "")?.[1];
-  const body = new Uint8Array(yield* response.arrayBuffer);
-  if (!boundary) {
-    return yield* new BulkTransferFailed({
-      status: response.status,
-      message: `Expected a multipart reply, got ${response.headers["content-type"] ?? "no content type"}`,
-    });
-  }
-  const files: Array<{ path: string; content: Uint8Array }> = [];
-  const errors: DownloadFileFailure[] = [];
-  for (const part of parseMultipart(body, boundary)) {
-    const path = part.filename ?? "";
-    if (part.name === "error") {
-      const error = parseChunk(new TextDecoder().decode(part.data)) as
-        | { statusCode?: number; message?: string; code?: string; path?: string }
-        | undefined;
-      errors.push({
-        path: error?.path ?? path,
-        statusCode: error?.statusCode ?? 500,
-        message: error?.message ?? "",
-        code: error?.code,
-      });
-    } else {
-      files.push({ path, content: part.data });
-    }
-  }
-  return { files, errors } satisfies DownloadFilesResult;
-}) as (request: {
+  return {
+    path: envelope?.path ?? path,
+    error: envelope?.message ?? text,
+    ...(envelope?.code !== undefined ? { code: envelope.code } : {}),
+  };
+};
+
+/**
+ * Download several files in one request (`POST /files/bulk-download`). The
+ * answer holds a result per path, in the daemon's order: the file's bytes,
+ * or the error that file met (`{ path, error, code }`), so one missing file
+ * does not fail the others. A request the daemon refuses as a whole
+ * (`INVALID_FILE_PATH`, `FILE_ACCESS_DENIED`), or a multipart body that ends
+ * early, fails with {@link BulkTransferFailed}.
+ */
+export const downloadFiles = (request: {
   readonly paths: ReadonlyArray<string>;
-}) => Effect.Effect<DownloadFilesResult, BulkTransferError, Credentials | HttpClient.HttpClient>;
+}): Effect.Effect<
+  ReadonlyArray<DownloadFileResult>,
+  BulkTransferError,
+  Credentials | HttpClient.HttpClient
+> =>
+  Effect.gen(function* () {
+    const response = yield* bulkRequest(
+      "/files/bulk-download",
+      {},
+      HttpBody.jsonUnsafe({ paths: [...request.paths] }),
+    );
+    const contentType = response.headers["content-type"];
+    const boundary =
+      extractBoundary(contentType) ??
+      (contentType === undefined || /^\s*multipart\//i.test(contentType)
+        ? DAYTONA_FILE_BOUNDARY
+        : undefined);
+    if (boundary === undefined) {
+      return yield* new BulkTransferFailed({
+        status: response.status,
+        message: `Expected a multipart answer, got ${contentType}`,
+      });
+    }
+    const body = new Uint8Array(yield* response.arrayBuffer);
+    if (!isMultipartComplete(body, boundary)) {
+      return yield* new BulkTransferFailed({
+        status: response.status,
+        message: "The bulk download's multipart body ended before its closing boundary",
+      });
+    }
+    return parseMultipart(body, boundary).map(downloadResultOf);
+  });
+
+// ---------------------------------------------------------------------------
+// Sandbox access tokens
+// ---------------------------------------------------------------------------
+
+export interface SandboxTokenScope {
+  /** The sandbox the toolbox services act on, and the token is minted for. */
+  readonly sandboxId: string;
+  /** The sandbox's toolbox URL (`toolbox_proxy_url`), in place of the credentials'. */
+  readonly toolboxProxyUrl?: string;
+  /** The operations the token grants (`toolbox`, `toolbox:exec`, ...); all the minter may grant when omitted. */
+  readonly operations?: ReadonlyArray<string>;
+  /** The private-preview ports the token may reach; all when omitted, none for `[]`. */
+  readonly ports?: ReadonlyArray<number>;
+  /** The token's lifetime in seconds; the deployment default (3600) when omitted. */
+  readonly ttlSeconds?: number;
+}
+
+/** Mint again this long before the sandbox token expires. */
+const SANDBOX_TOKEN_REFRESH_WINDOW_MS = 60_000;
+
+/**
+ * Time limit of one mint: the generated call retries a throttled or
+ * unavailable answer, honouring `Retry-After` up to 60 s, so it can run past
+ * the cache's default limit.
+ */
+const SANDBOX_TOKEN_MINT_TIMEOUT_MS = 150_000;
+
+/**
+ * The deployment has no sandbox access tokens: the minting route answered
+ * 405 or 501. A misrouted request (`WorkloadPlaneElsewhere`,
+ * `ManagementPlaneElsewhere`) is a failed mint, not a missing route.
+ */
+const NOT_SERVED: ReadonlySet<string> = /*@__PURE__*/ new Set([
+  "MethodNotAllowed",
+  "NotImplemented",
+]);
+
+const checkScopeLists = (scope: SandboxTokenScope): Effect.Effect<void, ConfigError> => {
+  const invalid = (message: string) => Effect.fail(new ConfigError({ message }));
+  if (
+    scope.ttlSeconds !== undefined &&
+    (!Number.isSafeInteger(scope.ttlSeconds) || scope.ttlSeconds <= 0)
+  ) {
+    return invalid(`Daytona ttlSeconds must be a positive integer, got ${scope.ttlSeconds}`);
+  }
+  if (scope.ports?.some((port) => !Number.isInteger(port) || port < 1 || port > 65535)) {
+    return invalid(`Daytona sandbox token ports must be integers in 1..65535`);
+  }
+  if (scope.operations?.some((operation) => operation.trim() === "")) {
+    return invalid(`Daytona sandbox token operations must not be empty`);
+  }
+  return Effect.void;
+};
+
+/** The minted token, or none when the deployment does not mint them. */
+interface MintedToken {
+  readonly token: Option.Option<Redacted.Redacted<string>>;
+  readonly refreshAt: number;
+}
+
+/** Maximum distinct outer credential identities cached per `withSandboxToken` layer value. */
+const SANDBOX_TOKEN_CACHE_CAP = 16;
+
+/**
+ * Scope the `Credentials` below it to one sandbox, as `withSandbox` does,
+ * and send a sandbox access token minted for it
+ * (`Sandboxes.mintSandboxAccessToken`) in place of the credentials' token.
+ * The token is minted on first use with the outer credentials, reused until
+ * 60 seconds before its `expires_at`, and concurrent calls on a cold or
+ * stale token share one mint (core `refreshing`). A failed mint fails the
+ * call with `TokenRequestFailed`. A deployment that does not mint sandbox
+ * tokens (the route answers 405 or 501) keeps the outer token, as Daytona's
+ * own SDKs do. The scope is checked when the layer is built.
+ */
+export const withSandboxToken = (
+  scope: SandboxTokenScope,
+): Layer.Layer<Credentials, ConfigError, Credentials | HttpClient.HttpClient> => {
+  // Created once per layer value (rule 16) and keyed by outer `(apiBaseUrl, token)`,
+  // so repeated `Effect.provide(layer)` calls with the same credentials share one
+  // `refreshing` cache while distinct tenants/endpoints never share a token.
+  const mint = Effect.gen(function* () {
+    const result = yield* Effect.result(
+      mintSandboxAccessToken({
+        sandbox_id: scope.sandboxId,
+        body: {
+          ...(scope.operations !== undefined ? { operations: [...scope.operations] } : {}),
+          ...(scope.ports !== undefined ? { ports: [...scope.ports] } : {}),
+          ...(scope.ttlSeconds !== undefined ? { ttl_seconds: scope.ttlSeconds } : {}),
+        },
+      }),
+    );
+    if (result._tag === "Failure") {
+      const error = result.failure;
+      if (NOT_SERVED.has(error._tag)) {
+        return {
+          token: Option.none(),
+          refreshAt: Number.POSITIVE_INFINITY,
+        } satisfies MintedToken;
+      }
+      if (error._tag === "TokenRequestFailed") return yield* error;
+      return yield* new TokenRequestFailed({
+        message: `Daytona sandbox access token mint for ${scope.sandboxId} failed: ${error._tag}: ${error.message}`,
+      });
+    }
+    const minted = result.success;
+    const expiresAt = Date.parse(minted.expires_at);
+    if (Number.isNaN(expiresAt)) {
+      return yield* new TokenRequestFailed({
+        message: `Daytona sandbox access token mint for ${scope.sandboxId} answered an invalid expires_at`,
+      });
+    }
+    const now = Date.now();
+    const token =
+      typeof minted.access_token === "string"
+        ? Redacted.make(minted.access_token)
+        : minted.access_token;
+    return {
+      token: Option.some(token),
+      // 60 s before expiry, but at least half the lifetime, so a short-lived
+      // token is not minted on every call.
+      refreshAt: Math.max(expiresAt - SANDBOX_TOKEN_REFRESH_WINDOW_MS, now + (expiresAt - now) / 2),
+    } satisfies MintedToken;
+  });
+
+  const caches = new Map<
+    string,
+    Effect.Effect<MintedToken, TokenRequestFailed, Credentials | HttpClient.HttpClient>
+  >();
+
+  const cacheFor = (key: string) => {
+    let entry = caches.get(key);
+    if (entry === undefined) {
+      if (caches.size >= SANDBOX_TOKEN_CACHE_CAP) {
+        const oldest = caches.keys().next().value;
+        if (oldest !== undefined) caches.delete(oldest);
+      }
+      entry = refreshing(mint, (value) => value.refreshAt, {
+        timeoutMs: SANDBOX_TOKEN_MINT_TIMEOUT_MS,
+        onTimeout: (timeoutMs) =>
+          new TokenRequestFailed({
+            message: `Daytona sandbox access token mint timed out after ${timeoutMs / 1000} s`,
+          }),
+      });
+      caches.set(key, entry);
+    }
+    return entry;
+  };
+
+  // `Layer.fresh` prevents Effect from memoizing one build across distinct
+  // tenant branches in a merged layer graph; sharing for the same outer
+  // credentials happens through `caches` above.
+  return Layer.fresh(
+    Layer.effect(
+      Credentials,
+      Effect.gen(function* () {
+        yield* checkScopeLists(scope);
+        const checked = yield* checkSandboxScope({
+          sandboxId: scope.sandboxId,
+          ...(scope.toolboxProxyUrl !== undefined
+            ? { toolboxProxyUrl: scope.toolboxProxyUrl }
+            : {}),
+        } satisfies SandboxScope);
+        // The mint goes through the outer credentials, not the scoped ones.
+        const outer = yield* Effect.context<Credentials | HttpClient.HttpClient>();
+        const resolveOuter = Effect.provideContext(resolveCredentials, outer);
+        return Effect.gen(function* () {
+          const config = yield* resolveOuter;
+          const key = `${config.apiBaseUrl}\0${Redacted.value(config.token)}`;
+          // Pin the mint to the exact credentials snapshot that produced `key`,
+          // so rotating outer credentials cannot store a token under the wrong key.
+          const minted = yield* cacheFor(key).pipe(
+            Effect.provideService(Credentials, Effect.succeed(config)),
+            Effect.provideContext(outer),
+          );
+          const scoped = applySandboxScope(config, checked);
+          // A minted token is a sandbox access token; without one the outer token's kind stays.
+          return Option.isSome(minted.token)
+            ? ({ ...scoped, token: minted.token.value, isSandboxToken: true } as Checked<Config>)
+            : scoped;
+        }) satisfies Effect.Effect<Checked<Config>, TokenRequestFailed>;
+      }),
+    ),
+  );
+};

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Daytona Effect SDK.
@@ -11,20 +10,22 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Daytona's provider spec:
  * the `com.distilled.openapi` trait vocabulary (nullable members, bare-body
- * responses), a passthrough union style, the page/cursor pagination
- * profiles, and the protocol/retry/error names.
+ * responses, error matchers), byte inputs for the multipart upload, cursor
+ * pagination, and the protocol/retry/error names.
  *
- * Daytona keeps its wire member names verbatim (camelCase on the platform
- * API, mixed on toolbox) on the TS surface, so there is no memberName
+ * Daytona keeps its wire member names verbatim (snake_case on the API,
+ * camelCase on the toolbox) on the TS surface, so there is no memberName
  * mapping. Module files are named after the tag slug (`api_keys.ts`) while
- * the barrel exports them camelCased (`apiKeys.listApiKeys`).
+ * the barrel exports them camelCased (`apiKeys.listOrgApiKeys`).
  */
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
@@ -42,6 +43,17 @@ const spec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 
+  // The toolbox upload's `file` part takes the byte forms the REST
+  // protocol's multipart encoder appends as files.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
+
   extraBindings: [
     {
       // Sole member of a synthesized wrapper for bare array/scalar response
@@ -53,15 +65,28 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API key values): Redacted on the way out,
-  // `string | Redacted` accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API key tokens, access tokens, passwords, signed
+  // URLs): Redacted on the way out, `string | Redacted` accepted on the way
+  // in (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
+    SENSITIVE_TRAIT in m.traits && m.target === "smithy.api#String"
       ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
       : undefined,
+
+  // A code's error class (scripts/convert.ts) holds the error envelope's
+  // members. Core always fills `message`; the envelope's other members and a
+  // code's extras may be absent or `null` on the wire.
+  errors: {
+    field: (name, target) => {
+      const schema = JSON_PRELUDE[target.split("#")[1] ?? ""] ?? "S.Unknown";
+      return name === "message"
+        ? `  message: ${schema},`
+        : `  ${JSON.stringify(name)}: S.optional(S.NullOr(${schema})),`;
+    },
+  },
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -71,32 +96,19 @@ const spec: SdkSpec = {
     `export const ${name} = /*@__PURE__*/ S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  // Three pagination styles, picked by the trait's `mode`. Audit logs page
-  // by token (`nextToken` in and out) — the converter stamps that one.
-  // Sandboxes and secrets page by cursor (`cursor` in, `nextCursor` out)
-  // and snapshots and sandbox telemetry by page number; those traits come
-  // from patches/*/pagination.json. Items are under `items` everywhere.
+  // Lists take `limit` and an opaque `cursor` and answer `next_cursor`
+  // (null on the last page); patches/*/pagination.json stamps the trait.
   paginationProfiles: {
-    token: {
-      strategy: "paginateToken",
-      itemsFallback: "items",
-    },
     cursor: {
       strategy: "paginateCursor",
-      itemsFallback: "items",
+      // Every trait names its items array (each list names it after its
+      // resource): no fallback.
+      itemsFallback: "",
     },
-    page: {
-      strategy: "paginatePageNumber",
-      itemsFallback: "items",
-    },
-  },
-  paginationProfileFor: (trait) => {
-    const mode = (trait as { mode?: unknown }).mode;
-    return mode === "cursor" || mode === "page" ? mode : "token";
   },
 
   sourceNote:
-    ".generated-specs (specs/spec-mirror-daytona/specs/{openapi,toolbox-openapi,analytics-openapi}.json)",
+    ".generated-specs (specs/spec-mirror-daytona/specs/{api-openapi,toolbox-openapi}.json)",
 
   operationDecl: {
     contextType: "DaytonaOpContext",

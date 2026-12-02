@@ -1,41 +1,53 @@
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { getAnn, getProps, getPropAnn, resolveNode } from "@distilled.cloud/core/protocol-http";
+import {
+  rawResponseRootSymbol,
+  restProtocol,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import { headerSymbol } from "@distilled.cloud/core/trait";
 /**
- * DaytonaProtocol -- the shared bearer-REST protocol instantiated for Daytona.
+ * DaytonaProtocol -- the shared bearer-REST protocol instantiated for
+ * Daytona v2.
  *
- * Daytona speaks plain JSON with no success envelope. FAILURES carry a
- * `{ message }` body (toolbox `ErrorResponse`) or an untyped NestJS
- * `{ message, statusCode, error }` page (platform). The factory's default
- * envelope already reads `message`.
+ *   request:  credentials -> `Authorization: Bearer <token>`, resolved from
+ *             the calling fiber on every request. An operation marked
+ *             `T.Http({ server: "toolbox" })` (every toolbox operation) goes
+ *             to the configured sandbox's toolbox URL, and fails with
+ *             `ConfigError` when the credentials name no sandbox; every
+ *             other operation goes to `apiBaseUrl`. An operation that takes
+ *             an `x-daytona-region` header gets the call's `region_id`
+ *             there, else the credentials' `region`, when the call sets none.
  *
- * Daytona serves THREE endpoints, and the route picks between them:
- *
- *   * `/organization/...` -> analytics (`analyticsBaseUrl`)
- *   * toolbox roots (`/files`, `/process`, `/git`, `/computeruse`, ...) ->
- *     `toolboxBaseUrl` with `{sandboxId}` substituted
- *   * everything else -> platform (`apiBaseUrl`)
- *
- * A toolbox call without a configured sandbox (when the toolbox URL still
- * contains `{sandboxId}`) fails with `ConfigError`.
- *
- * SUCCESS bodies drop explicit `null` properties before decoding
- * ({@link stripNulls}): Daytona's TypeORM entities serialize every unset
- * column as `null` (`domainAllowList`, `entrypoint`, ...), which the spec
- * declares as optional.
+ *   response: 2xx JSON is the payload; a 2xx `text/plain` body (an output
+ *             that is a `RawResponseRoot` string) is the text as sent. Explicit `null`s stay: the OpenAPI
+ *             3.1 documents declare every nullable member
+ *             (`type: [..., "null"]`), so the schemas accept them. Failures
+ *             carry `{ code, message, source, ... }`: the operation's and
+ *             the service's code classes match the `code`, then the status
+ *             classes, then {@link UnknownDaytonaError}.
  */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { ANALYTICS_PREFIX, TOOLBOX_ROOTS } from "./endpoints.ts";
-import { UnknownDaytonaError, DaytonaParseError, type DaytonaServiceError } from "./errors.ts";
+import type * as AST from "effect/SchemaAST";
+import { Credentials, resolveToolboxBaseUrl, type Config } from "./credentials.ts";
+import { DaytonaParseError, UnknownDaytonaError, type DaytonaServiceError } from "./errors.ts";
 
 /**
  * What every generated Daytona operation fails with besides its own errors:
- * the service's errors, the protocol's, and what resolving the credentials
- * fails with. Generated service files annotate operations with
+ * the errors declared on the service, and the errors declared on the
+ * protocol (its type carries what its code fails with: a response that does
+ * not match its schema, a failed response nothing declares, core's REST
+ * errors, a toolbox call with no sandbox, and what resolving the credentials
+ * fails with). Generated service files annotate operations with
  * `API.OperationMethod<I, O, DaytonaOpError, DaytonaOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
@@ -44,83 +56,122 @@ export type DaytonaOpError = DaytonaServiceError | ErrorOf<typeof DaytonaProtoco
 /** Context (requirements) shared by every generated Daytona operation. */
 export type DaytonaOpContext = Credentials | HttpClient.HttpClient;
 
-const TOOLBOX_ROOT_SET: ReadonlySet<string> = /*@__PURE__*/ new Set(TOOLBOX_ROOTS);
+/** The `T.Http({ server })` name of the toolbox operations (`scripts/convert.ts`). */
+export const TOOLBOX_SERVER = "toolbox";
 
-const firstSegment = (uri: string): string => uri.split("/").filter(Boolean)[0] ?? "";
+/** The header that picks the region a sandbox create or search goes to. */
+const REGION_HEADER = "x-daytona-region";
 
-const isAnalytics = (uri: string): boolean =>
-  uri === "/organization" || uri.startsWith(ANALYTICS_PREFIX);
+const noSandbox = /*@__PURE__*/ Effect.fail(
+  new ConfigError({
+    message:
+      "Daytona toolbox calls require a sandboxId (set DAYTONA_SANDBOX_ID, credentials({ sandboxId }), or Daytona.withSandbox({ sandboxId }))",
+  }),
+);
 
-const isToolbox = (uri: string): boolean => TOOLBOX_ROOT_SET.has(firstSegment(uri));
-
-/**
- * The toolbox root for the configured sandbox, or the `ConfigError` a
- * toolbox call fails with when no sandbox is configured.
- */
-export const toolboxBaseUrl = (creds: Config): string | ConfigError => {
-  if (!creds.toolboxBaseUrl.includes("{sandboxId}")) {
-    return creds.toolboxBaseUrl;
-  }
-  if (creds.sandboxId === undefined || creds.sandboxId === "") {
-    return new ConfigError({
-      message:
-        `Daytona toolbox calls are sandbox-scoped (${creds.toolboxBaseUrl}) \u2014 ` +
-        `configure a sandbox (DAYTONA_SANDBOX_ID or credentials({ sandboxId })) to call them`,
-    });
-  }
-  return creds.toolboxBaseUrl.replaceAll("{sandboxId}", creds.sandboxId);
-};
-
-const baseUrlFor = (creds: Config, uri: string): string | Effect.Effect<never, ConfigError> => {
-  if (isAnalytics(uri)) return creds.analyticsBaseUrl;
-  if (!isToolbox(uri)) return creds.apiBaseUrl;
-  const base = toolboxBaseUrl(creds);
-  // Refuses the route: the call fails with this error.
-  return typeof base === "string" ? base : Effect.fail(base);
-};
+/** The headers every Daytona request carries: the bearer credential and the SDK source. */
+export const requestHeaders = (creds: Config): Record<string, string> => ({
+  Authorization: `Bearer ${Redacted.value(creds.token)}`,
+  "X-Daytona-Source": "distilled",
+});
 
 /**
- * The SDK version Daytona sees. The daemon shapes some replies by it:
- * from 0.167.0 session logs come back as JSON with separate `stdout` and
- * `stderr`, and followed logs carry stdout/stderr markers. This is the
- * Daytona Cloud version the SDK was generated and tested against.
+ * The configured sandbox's toolbox root, or the `ConfigError` a toolbox call
+ * fails with when the credentials name no sandbox.
  */
-export const SDK_VERSION = "0.229.2";
+export const toolboxRoot = (creds: Config): Effect.Effect<string, ConfigError> =>
+  creds.sandboxId === undefined
+    ? noSandbox
+    : Effect.succeed(resolveToolboxBaseUrl(creds.toolboxBaseUrl, creds.sandboxId));
 
-/** The headers every Daytona request carries: auth, organization, SDK version. */
-export const requestHeaders = (creds: Config): Record<string, string> => {
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-    "X-Daytona-SDK-Version": SDK_VERSION,
-    "X-Daytona-Source": "distilled",
-  };
-  if (creds.organizationId !== undefined && creds.organizationId !== "") {
-    headers["X-Daytona-Organization-ID"] = creds.organizationId;
-  }
-  return headers;
-};
-
-/** Recursively drop `null` properties so unset optional fields decode as absent. */
-export const stripNulls = (value: unknown): unknown => {
-  if (Array.isArray(value)) return value.map(stripNulls);
-  if (value && typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      // setOwnKey keeps a `__proto__` key a key instead of the prototype.
-      if (v !== null) setOwnKey(out, k, stripNulls(v));
-    }
-    return out;
-  }
-  return value;
-};
-
-export const DaytonaProtocol = /*@__PURE__*/ restProtocol({
+const rest = /*@__PURE__*/ restProtocol({
   // Resolved on the CALLING fiber per request; the Credentials service holds
-  // an effect, so a key rotated between calls is picked up.
-  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds, target) => baseUrlFor(creds, target.uri),
+  // an effect, so a refreshed token is picked up.
+  credentials: Credentials,
+  baseUrl: (creds, { server }) =>
+    server !== TOOLBOX_SERVER
+      ? creds.apiBaseUrl
+      : creds.sandboxId === undefined
+        ? noSandbox
+        : resolveToolboxBaseUrl(creds.toolboxBaseUrl, creds.sandboxId),
   headers: requestHeaders,
-  transformResponse: stripNulls,
   unknownError: (info) => new UnknownDaytonaError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new DaytonaParseError({ body, cause }),
 });
+
+/** The input member bound to `x-daytona-region`, per input schema. */
+const regionMembers = /*@__PURE__*/ new WeakMap<AST.AST, string | null>();
+
+const regionMemberOf = (inputAst: AST.AST): string | undefined => {
+  let key = regionMembers.get(inputAst);
+  if (key === undefined) {
+    const prop = getProps(inputAst).find((p) => {
+      const header = getPropAnn(p, headerSymbol);
+      return typeof header === "string" && header.toLowerCase() === REGION_HEADER;
+    });
+    key = prop === undefined ? null : String(prop.name);
+    regionMembers.set(inputAst, key);
+  }
+  return key ?? undefined;
+};
+
+/**
+ * A region as Daytona's SDKs send it (`region.ts` `selectRegion`): blank or
+ * `local` (any case) is the default region, which no header names.
+ */
+const selectRegion = (region: string): string | undefined => {
+  const trimmed = region.trim();
+  return trimmed === "" || trimmed.toLowerCase() === "local" ? undefined : trimmed;
+};
+
+/**
+ * `input` with its `x-daytona-region` member filled, when the operation has
+ * one and the call left it unset: from the call's own `region_id` when it
+ * names one, as Daytona's SDKs route a create to the region it names
+ * (`clientCreate.ts`), else from the credentials' region. A `region_id`
+ * that is blank or `local` sends no header, so the default region the body
+ * asks for is not overridden. The call's own header value wins.
+ */
+const withRegion = (input: unknown, inputAst: AST.AST) => {
+  const key = regionMemberOf(inputAst);
+  if (key === undefined || typeof input !== "object" || input === null) {
+    return Effect.succeed(input);
+  }
+  const fields = input as Record<string, unknown>;
+  if (fields[key] !== undefined) return Effect.succeed(input);
+  if (typeof fields.region_id === "string") {
+    const region = selectRegion(fields.region_id);
+    return Effect.succeed(
+      region === undefined || !/^[\x21-\x7e]+$/.test(region) ? input : { ...input, [key]: region },
+    );
+  }
+  return Effect.map(Effect.flatten(Credentials), (creds) => {
+    const region = creds.region === undefined ? undefined : selectRegion(creds.region);
+    return region === undefined ? input : { ...input, [key]: region };
+  });
+};
+
+/** Whether `outputAst` is a `RawResponseRoot` string: a `text/plain` body, verbatim. */
+const isRawText = (outputAst: AST.AST): boolean =>
+  getAnn(outputAst, rawResponseRootSymbol) !== undefined &&
+  resolveNode(outputAst)._tag === "String";
+
+/**
+ * {@link rest} with the region default applied to the input first. Calls
+ * go through `encode` / `decode` (no whole-call `call`), so the default
+ * reaches every request; no Daytona operation streams.
+ */
+const methods = {
+  encode: (args: EncodeArgs) =>
+    Effect.flatMap(withRegion(args.input, args.inputAst), (input) =>
+      rest.encode({ ...args, input }),
+    ),
+  // A 2xx `text/plain` body (the sandbox logs) is the output as sent: core
+  // would parse `123` or `{}` as JSON first.
+  decode: (args: DecodeArgs) =>
+    args.response.status >= 200 && args.response.status < 300 && isRawText(args.outputAst)
+      ? args.response.text
+      : rest.decode(args),
+} satisfies Protocol<unknown, unknown>;
+
+export const DaytonaProtocol: ProtocolOf<typeof methods> = methods;

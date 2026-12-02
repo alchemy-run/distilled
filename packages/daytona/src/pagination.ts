@@ -1,13 +1,10 @@
 /**
  * Daytona pagination -- hand-written.
  *
- * Audit logs page by token (`nextToken` in and out), sandboxes and secrets
- * by cursor (`cursor` in, `nextCursor` out), and snapshots and sandbox
- * telemetry by page number; items are under `items` everywhere. Generated
- * operations pass the matching core strategy to `API.makePaginated`.
+ * Daytona v2 lists take `limit` and an opaque `cursor` and answer
+ * `next_cursor` (null on the last page) beside the page's items.
+ * `patches/<model>/pagination.json` stamps that on each list, and generated
+ * operations pass core's {@link paginateCursor} strategy to
+ * `API.makePaginated`.
  */
-export {
-  paginateCursor,
-  paginatePageNumber,
-  paginateToken,
-} from "@distilled.cloud/core/pagination";
+export { paginateCursor } from "@distilled.cloud/core/pagination";
