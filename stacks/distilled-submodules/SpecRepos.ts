@@ -118,6 +118,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modrinth" },
   { package: "mollie" },
   { package: "mux" },
+  { package: "n8n" },
   { package: "namespacelabs" },
   { package: "neon" },
   { package: "netbird" },

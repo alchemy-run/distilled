@@ -657,6 +657,12 @@
       "path": "./packages/mux/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/n8n/tsconfig.json"
+    },
+    {
+      "path": "./packages/n8n/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/namespacelabs/tsconfig.json"
     },
     {
