@@ -11,7 +11,9 @@
  *
  *   - `open`: the method's first request, `uploadType=resumable`, with its
  *     metadata as the body and `X-Upload-Content-Type` and
- *     `X-Upload-Content-Length`; answers the session's URI (`Location`);
+ *     `X-Upload-Content-Length`; answers the session's URI (`Location`),
+ *     refused unless it is on the origin it was opened on or a
+ *     `googleapis.com` host, since every request to it carries the token;
  *   - `send`: one chunk, a `PUT` with `Content-Range: bytes <first>-<last>/<size>`;
  *   - `status`: a `PUT` with no body and `Content-Range: bytes *\/<size>`.
  *
@@ -34,7 +36,7 @@ import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as AST from "effect/SchemaAST";
 import { GcpServiceErrors, UploadSessionExpired } from "./errors.ts";
-import { contentRange, putToSession, receivedUpTo } from "./media-upload.ts";
+import { contentRange, putToSession, receivedUpTo, sessionUriOf } from "./media-upload.ts";
 import { authHeaders, build, decode } from "./protocol.ts";
 
 /** Every chunk but the last is a multiple of this many bytes (256 KiB). */
@@ -148,12 +150,7 @@ export const open = <I, O, E, R>(
           message: `The resumable upload's session answered ${response.status}`,
         });
       }
-      const uri = response.headers.location;
-      if (uri === undefined) {
-        return yield* new SdkError({
-          message: "The resumable upload's session answered with no Location",
-        });
-      }
+      const uri = yield* sessionUriOf(response);
       return { uri } satisfies UploadSession;
     }),
   ) as Effect.Effect<UploadSession, E, R>;
@@ -224,7 +221,8 @@ export const send = <I, O, E, R>(
   session: UploadSession,
   chunk: Chunk,
 ): Effect.Effect<Progress<O>, E | SessionError | InvalidInput, R> =>
-  Effect.suspend(() => {
+  // One type for the refusals and the request, narrowed by the cast below.
+  Effect.suspend((): Effect.Effect<Progress<unknown>, unknown, any> => {
     const { offset, bytes, size } = chunk;
     const end = offset + bytes.byteLength;
     const refuse = (message: string) => Effect.fail(new InvalidInput({ member: "chunk", message }));

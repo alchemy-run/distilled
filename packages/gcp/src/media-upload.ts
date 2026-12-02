@@ -246,6 +246,38 @@ export const contentRange = (offset: number, length: number, size: number | unde
 };
 
 /**
+ * The session's URI from the first answer's `Location`, or a failure when
+ * there is none or it is not on Google's API hosts: every `PUT` to it
+ * carries the caller's token. It is accepted on the origin the session was
+ * opened on (an endpoint override's too), or over HTTPS on a
+ * `googleapis.com` host.
+ */
+export const sessionUriOf = (
+  opened: HttpClientResponse.HttpClientResponse,
+): Effect.Effect<string, SdkError> => {
+  const location = opened.headers.location;
+  if (location === undefined) {
+    return Effect.fail(
+      new SdkError({ message: "The resumable upload's session answered with no Location" }),
+    );
+  }
+  const uri = URL.parse(location, opened.request.url);
+  const host = uri?.hostname ?? "";
+  const allowed =
+    uri !== null &&
+    (uri.origin === URL.parse(opened.request.url)?.origin ||
+      (uri.protocol === "https:" &&
+        (host === "googleapis.com" || host.endsWith(".googleapis.com"))));
+  return allowed
+    ? Effect.succeed(uri.href)
+    : Effect.fail(
+        new SdkError({
+          message: "The resumable upload's session is not on Google's upload host",
+        }),
+      );
+};
+
+/**
  * One `PUT` to an open session: a chunk, or with no bytes a status query.
  * The answer is `308` with the `Range` received while the file is
  * incomplete, the resource once it is complete, `404` or `410` once the
@@ -292,12 +324,7 @@ export const uploadResumable = (
 > =>
   Effect.scoped(
     Effect.gen(function* () {
-      const session = opened.headers.location;
-      if (session === undefined) {
-        return yield* new SdkError({
-          message: "The resumable upload's session answered with no Location",
-        });
-      }
+      const session = yield* sessionUriOf(opened);
       const source = yield* sourceOf(upload.media, HttpClientRequest.put(session));
       const put = (range: string, bytes: Uint8Array) =>
         putToSession(context, client, session, {
