@@ -1280,6 +1280,7 @@ export interface QuestionSplitOCRRequest {
   EnableImageCrop?: boolean | undefined;
   EnableOnlyDetectBorder?: boolean | undefined;
   UseNewModel?: boolean | undefined;
+  AllowCrossColumn?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6571,6 +6572,7 @@ function __c69(j: number): any {
           EnableImageCrop: S.optional(S.Boolean),
           EnableOnlyDetectBorder: S.optional(S.Boolean),
           UseNewModel: S.optional(S.Boolean),
+          AllowCrossColumn: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "QuestionSplitOCR" })),
       ).annotate({ identifier: "QuestionSplitOCRRequest" });

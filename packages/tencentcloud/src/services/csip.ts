@@ -2780,6 +2780,7 @@ export interface DescribeAIAgentCredentialListRequest {
 }
 export interface AIAgentCredentialLocation {
   InstanceID?: string | undefined;
+  InstanceName?: string | undefined;
   ContainerID?: string | undefined;
   Path?: string | undefined;
   Line?: number | undefined;
@@ -9120,6 +9121,7 @@ export interface DescribeEdrAlertCountForAssetRequest {
   MemberId?: StringList | undefined;
   InstanceIds?: StringList | undefined;
   Filters?: EDRFiltersList | undefined;
+  ResponseMode?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -16331,6 +16333,7 @@ export interface ModifyOrganizationAccountStatusResponse {
 }
 export interface HostAutoScaleConfig {
   Switch?: string | undefined;
+  Mode?: string | undefined;
   ProtectType?: string | undefined;
   AssetRange?: string | undefined;
   TagIds?: LongList | undefined;
@@ -32907,6 +32910,7 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceID: S.optional(S.String),
+          InstanceName: S.optional(S.String),
           ContainerID: S.optional(S.String),
           Path: S.optional(S.String),
           Line: S.optional(S.Number),
@@ -44060,6 +44064,7 @@ function __c456(j: number): any {
           MemberId: S.optional(__S(48, __c3, 0)),
           InstanceIds: S.optional(__S(48, __c3, 0)),
           Filters: S.optional(__S(13217, __c826, 1)),
+          ResponseMode: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -56549,6 +56554,7 @@ function __c853(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
+          Mode: S.optional(S.String),
           ProtectType: S.optional(S.String),
           AssetRange: S.optional(S.String),
           TagIds: S.optional(__S(9392, __c587, 0)),

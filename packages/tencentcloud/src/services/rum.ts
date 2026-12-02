@@ -2910,6 +2910,7 @@ export interface ExplorationEventItem {
   DeviceId?: string | undefined;
   PageUrl?: string | undefined;
   NormalizedPageUrl?: string | undefined;
+  Referrer?: string | null | undefined;
   PageTitle?: string | undefined;
   Platform?: string | undefined;
   AppVersion?: string | undefined;
@@ -8080,6 +8081,7 @@ function __c35(j: number): any {
           DeviceId: S.optional(S.String),
           PageUrl: S.optional(S.String),
           NormalizedPageUrl: S.optional(S.String),
+          Referrer: S.optional(S.NullOr(S.String)),
           PageTitle: S.optional(S.String),
           Platform: S.optional(S.String),
           AppVersion: S.optional(S.String),

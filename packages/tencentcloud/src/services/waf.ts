@@ -1265,6 +1265,16 @@ export interface LLMMonPkg {
 export type BotSecurityPkg = MajorEventsProPkg;
 export type BotMonitorPkg = MajorEventsProPkg;
 export type DedicatedIPPkg = MajorEventsProPkg;
+export interface RCEExtendPkg {
+  ResourceIds?: string | undefined;
+  Status?: number | undefined;
+  Region?: number | undefined;
+  BeginTime?: string | undefined;
+  EndTime?: string | undefined;
+  InquireNum?: number | undefined;
+  BillingItem?: string | undefined;
+  RenewFlag?: number | undefined;
+}
 export interface AfterPayInstanceInfo {
   AppId?: number | undefined;
   InstanceId?: string | undefined;
@@ -1329,6 +1339,7 @@ export interface AfterPayInstanceInfo {
   DedicatedIPPkg?: MajorEventsProPkg | undefined;
   DedicatedIPCount?: number | undefined;
   TagInfos?: TagInfoList | undefined;
+  RCEExtendPkg?: RCEExtendPkg | undefined;
 }
 export type AfterPayInstanceInfoList = Array<AfterPayInstanceInfo>;
 export interface DescribeAfterPayInstancesResponse {
@@ -2845,16 +2856,6 @@ export interface DescribeInstancesRequest {
   FreeDelayFlag?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
-}
-export interface RCEExtendPkg {
-  ResourceIds?: string | undefined;
-  Status?: number | undefined;
-  Region?: number | undefined;
-  BeginTime?: string | undefined;
-  EndTime?: string | undefined;
-  InquireNum?: number | undefined;
-  BillingItem?: string | undefined;
-  RenewFlag?: number | undefined;
 }
 export interface InstanceInfo {
   InstanceId?: string | undefined;
@@ -7393,7 +7394,7 @@ export const describeInstances: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DescribeInstancesRequest>,
-  output: __S(196, __c6, 4) as any as S.Schema<DescribeInstancesResponse>,
+  output: __S(195, __c6, 3) as any as S.Schema<DescribeInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9999,19 +10000,6 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ResourceIds: S.optional(S.String),
-          Status: S.optional(S.Number),
-          Region: S.optional(S.Number),
-          BeginTime: S.optional(S.String),
-          EndTime: S.optional(S.String),
-          InquireNum: S.optional(S.Number),
-          BillingItem: S.optional(S.String),
-          RenewFlag: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RCEExtendPkg" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           InstanceId: S.optional(S.String),
           InstanceName: S.optional(S.String),
           ResourceIds: S.optional(S.String),
@@ -10061,7 +10049,7 @@ function __c6(j: number): any {
           BasicFlag: S.optional(S.Number),
           NetworkConfig: S.optional(__S(7692, __c240, 12)),
           RCEPkg: S.optional(__S(7693, __c240, 13)),
-          RCEExtendPkg: S.optional(__S(193, __c6, 1)),
+          RCEExtendPkg: S.optional(__S(7695, __c240, 15)),
           ExceedPolicy: S.optional(S.Number),
           LLMPkg: S.optional(__S(7680, __c240, 0)),
           ElasticResourceId: S.optional(S.String),
@@ -10074,13 +10062,13 @@ function __c6(j: number): any {
           TagInfos: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "InstanceInfo" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
     case 3:
-      return S.Array(__S(194, __c6, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          Instances: S.optional(__S(195, __c6, 3)),
+          Instances: S.optional(__S(194, __c6, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancesResponse" });
@@ -15857,6 +15845,7 @@ function __c239(j: number): any {
           DedicatedIPPkg: S.optional(__S(7691, __c240, 11)),
           DedicatedIPCount: S.optional(S.Number),
           TagInfos: S.optional(__S(641, __c20, 1)),
+          RCEExtendPkg: S.optional(__S(7695, __c240, 15)),
         }),
       ).annotate({ identifier: "AfterPayInstanceInfo" });
     case 7:
@@ -16070,6 +16059,19 @@ function __c240(j: number): any {
           InstanceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LLMMonPkg" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceIds: S.optional(S.String),
+          Status: S.optional(S.Number),
+          Region: S.optional(S.Number),
+          BeginTime: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          InquireNum: S.optional(S.Number),
+          BillingItem: S.optional(S.String),
+          RenewFlag: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RCEExtendPkg" });
   }
 }
 function __c241(j: number): any {
