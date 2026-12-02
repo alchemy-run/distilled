@@ -3128,6 +3128,54 @@ export type SearchRequestUserLocation =
 export type SearchRequestCompliance = "hipaa";
 /** JSON schema for synthesized output. Supported root types are "text" and "object". When provided, the response includes an output object whose content matches this schema. Works with every search type except `lite` and adds about 2 seconds of synthesis latency on top of the selected search type. Object schemas are limited to 10 properties in total (nested and array items properties count toward the limit) and 2 levels of nesting, and every array must define items. */
 export type SearchRequestOutputSchema = OutputSchemaText | OutputSchemaObject;
+/** What makes the statement true and what makes it false. */
+export interface DecisionNoulQuestionCriteria {
+  /** When the statement is true. */
+  true: string;
+  /** When the statement is false. */
+  false: string;
+}
+/** A yes/no question, written as a statement that is true or false. Answered with the probability that it is true. */
+export interface DecisionNoulQuestion {
+  type: string;
+  /** What to decide, in plain language. */
+  instructions: string;
+  /** What makes the statement true and what makes it false. */
+  criteria?: DecisionNoulQuestionCriteria | undefined;
+}
+/** 2 to 255 options. Each key is an option the answer can return, and each value describes when it applies. */
+export type DecisionChoiceQuestionCriteriaMap = { [key: string]: string | undefined };
+/** A pick among named options. Answered with one option, a probability for each and a confidence. */
+export interface DecisionChoiceQuestion {
+  type: string;
+  /** What to decide, in plain language. */
+  instructions: string;
+  /** 2 to 255 options. Each key is an option the answer can return, and each value describes when it applies. */
+  criteria: DecisionChoiceQuestionCriteriaMap;
+}
+/** 2 to 10 levels, lowest first. Levels are indexed from 0. */
+export type DecisionScoreQuestionCriteriaList = Array<string>;
+/** A rating against ordered levels. Answered with the probability-weighted mean of the level indices, a probability for each level and a confidence. */
+export interface DecisionScoreQuestion {
+  type: string;
+  /** What to decide, in plain language. */
+  instructions: string;
+  /** 2 to 10 levels, lowest first. Levels are indexed from 0. */
+  criteria: DecisionScoreQuestionCriteriaList;
+}
+export type DecisionQuestion =
+  | DecisionNoulQuestion
+  | DecisionChoiceQuestion
+  | DecisionScoreQuestion;
+/** 1 to 100 named questions. Each answer is returned under the question's name. Names are 1 to 64 letters, digits, underscores or hyphens. A question's name, instructions and criteria together are at most 5,000 characters, and all questions' together at most 15,000. */
+export type DecisionsInputQuestionsMap = { [key: string]: DecisionQuestion | undefined };
+/** Typed questions answered from the search results and returned in `decisions`, beside the usual `results`. Works with every search type, including `lite`. Not available under HIPAA, including `compliance: "hipaa"`. Such a request is rejected with a 400. When the query, `decisions.decisionPrompt` and `decisions.questions` together are too long to judge beside the results, the request is rejected with a 400 naming what to shorten. */
+export interface DecisionsInput {
+  /** 1 to 100 named questions. Each answer is returned under the question's name. Names are 1 to 64 letters, digits, underscores or hyphens. A question's name, instructions and criteria together are at most 5,000 characters, and all questions' together at most 15,000. */
+  questions: DecisionsInputQuestionsMap;
+  /** Guidance applied to every question, such as which company the questions are about or which sources count as evidence. At most 5,000 characters. */
+  decisionPrompt?: string | undefined;
+}
 export type SearchRequestIncludeTextList = Array<string>;
 export type SearchRequestExcludeTextList = Array<string>;
 /** Deprecated. Use `highlights` or `text` instead. Returns page contents as a combined context string. */
@@ -3145,7 +3193,7 @@ export interface SearchRequest {
   /** The query string for the search. */
   query: string;
   additionalQueries?: SearchRequestAdditionalQueriesList | null | undefined;
-  /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, and `compliance`; a request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
+  /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
   type?: string | null | undefined;
   category?: SearchRequestCategory | (string & {}) | null | undefined;
   userLocation?: SearchRequestUserLocation | null | undefined;
@@ -3156,6 +3204,8 @@ export interface SearchRequest {
   /** An opaque ID your platform assigns to the end user this request is made for, such as a UUID. Lets Exa attribute usage to that end user rather than your whole team. Must not contain personal information such as an email address, phone number, username, or name. Hash such values before sending them. 1 to 64 characters: letters, digits, underscores, and hyphens. Retained even when your team has Zero Data Retention enabled. Does not affect results. */
   userIdentifier?: string | null | undefined;
   systemPrompt?: string | null | undefined;
+  /** Typed questions answered from the search results and returned in `decisions`. */
+  decisions?: DecisionsInput | null | undefined;
   stream?: boolean | null | undefined;
   startCrawlDate?: string | null | undefined;
   endCrawlDate?: string | null | undefined;
@@ -3167,9 +3217,54 @@ export interface SearchRequest {
 }
 /** A list of search results containing title, URL, published date, and author. */
 export type SearchSynthesisResponseResultsList = Array<SearchResultOutput>;
+export interface DecisionNoulAnswerOutput {
+  type: string;
+  /** Probability from 0 to 1 that the statement is true. */
+  noul: number;
+}
+/** The probability of each option, keyed by option. */
+export type DecisionChoiceAnswerOutputProbabilitiesMap = { [key: string]: number | undefined };
+export interface DecisionChoiceAnswerOutput {
+  type: string;
+  /** The most likely option. */
+  choice: string;
+  /** The probability of each option, keyed by option. */
+  probabilities: DecisionChoiceAnswerOutputProbabilitiesMap;
+  /** The model's confidence in the answer, from 0 to 1. */
+  confidence: number;
+}
+/** Each level's description from the question's `criteria`, keyed by the level's index from 0 as a string. */
+export type DecisionScoreAnswerOutputLegendMap = { [key: string]: string | undefined };
+/** The probability of each level, keyed by the level's index as in `legend`. */
+export type DecisionScoreAnswerOutputProbabilitiesMap = { [key: string]: number | undefined };
+export interface DecisionScoreAnswerOutput {
+  type: string;
+  /** Probability-weighted mean of the level indices, from 0 to the number of levels minus 1. Can be fractional. */
+  score: number;
+  /** Each level's description from the question's `criteria`, keyed by the level's index from 0 as a string. */
+  legend: DecisionScoreAnswerOutputLegendMap;
+  /** The probability of each level, keyed by the level's index as in `legend`. */
+  probabilities: DecisionScoreAnswerOutputProbabilitiesMap;
+  /** The model's confidence in the answer, from 0 to 1. */
+  confidence: number;
+}
+/** No answer for this question. Handle it as its own outcome, not as false, the first option or a zero score. */
+export type DecisionRefusalOutput = CompanyEntity;
+export type DecisionAnswerOutput =
+  | DecisionNoulAnswerOutput
+  | DecisionChoiceAnswerOutput
+  | DecisionScoreAnswerOutput
+  | CompanyEntity;
+/** One answer for every question, keyed by the question's name. */
+export type SearchDecisionsOutputAnswersMap = { [key: string]: DecisionAnswerOutput | undefined };
+/** Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set. */
+export interface SearchDecisionsOutput {
+  /** One answer for every question, keyed by the question's name. */
+  answers: SearchDecisionsOutputAnswersMap;
+}
 /** A note about the request itself, for whoever maintains the code that builds it. Log it; do not pass it to a model. A warning never changes the status code or the results. */
 export interface SearchWarningOutput {
-  /** Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. Codes are an open set: tolerate codes you do not recognize. */
+  /** Machine-readable warning code, UPPER_SNAKE. `IGNORED_FIELD`: the field at `path` is accepted and has no effect. `DECISIONS_UNAVAILABLE`: the decisions could not be made, every question is answered `refusal`, the results are unaffected, and a retry may answer. Codes are an open set: tolerate codes you do not recognize. */
   code: string;
   /** JSON Pointer to the request field the warning is about. */
   path: string;
@@ -3233,6 +3328,7 @@ export interface SearchSynthesisResponse {
   costDollars?: CostDollarsOutput | undefined;
   /** Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency. */
   searchTime?: number | undefined;
+  decisions?: SearchDecisionsOutput | undefined;
   /** Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none. */
   warnings?: SearchSynthesisResponseWarningsList | undefined;
   /** Notices about how the results were produced. Pass them to your model with the results. Omitted when there are none. */
@@ -3257,6 +3353,7 @@ export interface SearchResultsResponse {
   costDollars?: CostDollarsOutput | undefined;
   /** Server-side processing time in milliseconds. May exclude output synthesis time, so it can be lower than end-to-end latency. */
   searchTime?: number | undefined;
+  decisions?: SearchDecisionsOutput | undefined;
   /** Warnings about the request, such as a field that has no effect. Log them; do not pass them to a model. Omitted when there are none. */
   warnings?: SearchResultsResponseWarningsList | undefined;
   /** Notices about how the results were produced. Pass them to your model with the results. Omitted when there are none. */
@@ -4473,8 +4570,8 @@ export const search: API.OperationMethod<
   SearchError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1825, __c57, 1) as any as S.Schema<SearchRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<SearchResponse2>,
+  input: __S(1827, __c57, 3) as any as S.Schema<SearchRequest>,
+  output: __S(1828, __c57, 4) as any as S.Schema<SearchResponse2>,
   errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -5936,6 +6033,15 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ContentsOptions" });
     case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          questions: __S(1825, __c57, 1),
+          decisionPrompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DecisionsInput" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           includeDomains: S.optional(S.NullOr(__S(2048, __c64, 0))),
@@ -5955,6 +6061,7 @@ function __c57(j: number): any {
           objective: S.optional(S.NullOr(S.String)),
           userIdentifier: S.optional(S.NullOr(S.String)),
           systemPrompt: S.optional(S.NullOr(S.String)),
+          decisions: S.optional(S.NullOr(__S(1826, __c57, 2))),
           stream: S.optional(S.NullOr(S.Boolean)),
           startCrawlDate: S.optional(S.NullOr(S.String)),
           endCrawlDate: S.optional(S.NullOr(S.String)),
@@ -5963,7 +6070,7 @@ function __c57(j: number): any {
           context: S.optional(S.NullOr(S.Unknown)),
         }).pipe(T.Http({ method: "POST", uri: "/search", code: 200 })),
       ).annotate({ identifier: "SearchRequest" });
-    case 2:
+    case 4:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchResponse2",
       });
