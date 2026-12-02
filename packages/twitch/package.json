@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/twitch",
-  "version": "1.0.0-rc.21",
+  "version": "1.0.0-rc.22",
   "description": "Effect-native Twitch API (Helix) SDK generated from the official public API reference.",
   "license": "Apache-2.0",
   "repository": {
