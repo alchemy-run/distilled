@@ -134,6 +134,15 @@ number.
     operations can fail with `ConfigError` and the SDK is not on the list
     in `scripts/check-config-errors.ts`, which gives the reason for each
     entry.
+19. **Open a pull request or an issue, not both.** If you are going to fix
+    it, open only the pull request and put the problem in its body. Open an
+    issue only for a problem or request you are not fixing yourself. Do not
+    open an issue and then a pull request that closes it minutes or hours
+    later: maintainers triage each one, so the pair is twice the work for one
+    change. Before you open either, search the open issues and pull requests
+    for the same problem, and comment there instead. Example: a missing
+    multipart upload on Discord webhooks is one pull request, with the
+    failing call in its body, and no issue.
 
 ## Getting the repo
 

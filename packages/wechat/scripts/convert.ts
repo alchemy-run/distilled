@@ -6,7 +6,7 @@
  * Input:  specs/spec-mirror-wechat-official-account/specs/_manifest.json
  *         (+ the Chinese and English pages beside it)
  *         patches/*.json  (RFC-6902 patches to the Smithy model)
- * Output: .generated-specs/wechat-official-account.json
+ * Output: .generated-specs/official-account.json
  *
  * WeChat publishes no OpenAPI document. The spec mirror saves the Markdown
  * twin of every API reference page, and `docs-to-openapi.ts` reads them into
@@ -28,7 +28,7 @@ await runOpenApiConvert({
   root,
   specs: [
     {
-      name: "wechat-official-account",
+      name: "official-account",
       specPath: MANIFEST,
       // The manifest only lists the pages; read them from the same directory.
       preprocess: () => {

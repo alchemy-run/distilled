@@ -5,7 +5,7 @@ WeChat publishes no OpenAPI document or other machine-readable description of th
 Accounts Platform API, so the mirror saves the Markdown version of the reference that WeChat
 serves for each page (listed in [`llms.txt`](https://developers.weixin.qq.com/doc/llms.txt)):
 one page per API, with its call and its query, request and response parameters as JSON tables,
-for the [`@distilled.cloud/wechat-official-account`](https://github.com/alchemy-run/distilled)
+for the [`@distilled.cloud/wechat`](https://github.com/alchemy-run/distilled)
 generator to read.
 
 The reference is written in Chinese; its English pages are a translation that sometimes loses

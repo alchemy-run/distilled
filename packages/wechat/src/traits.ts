@@ -1,5 +1,5 @@
 /**
- * WeChat Official Account SDK trait surface -- hand-written.
+ * WeChat SDK trait surface -- hand-written.
  *
  * Re-exports the generic protocol traits from core so generated operations
  * import everything from one place. The protocol reads WeChat's

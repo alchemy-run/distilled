@@ -1,6 +1,6 @@
 import * as Retries from "@distilled.cloud/core/retry";
 /**
- * WeChat Official Account retry surface -- a veneer over `@distilled.cloud/core/retry`.
+ * WeChat retry surface -- a veneer over `@distilled.cloud/core/retry`.
  *
  * The `Retry` service tag is threaded into every generated operation via
  * `API.make({ retry: Retry })`, so a caller-installed policy applies to all
@@ -9,7 +9,7 @@ import * as Retries from "@distilled.cloud/core/retry";
  *
  * @example
  * ```ts
- * import * as WeChat from "@distilled.cloud/wechat-official-account";
+ * import * as WeChat from "@distilled.cloud/wechat";
  *
  * myEffect.pipe(WeChat.Retry.transient);
  * ```
@@ -23,8 +23,7 @@ export type Factory = Retries.Factory;
 export type Policy = Retries.Policy;
 
 /** Context tag for configuring retry behavior of WeChat API calls. */
-export class Retry
-  extends /*@__PURE__*/ Context.Service<Retry, Policy>()("WeChatOfficialAccountRetry") {}
+export class Retry extends /*@__PURE__*/ Context.Service<Retry, Policy>()("WeChatRetry") {}
 
 /** Provides a custom retry policy to every WeChat API call below it. */
 export const policy: {

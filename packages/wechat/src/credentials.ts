@@ -1,5 +1,5 @@
 /**
- * WeChat Official Account credentials -- hand-written.
+ * WeChat credentials -- hand-written.
  *
  * Every API but the token APIs takes the account's access token in its query
  * (`?access_token=...`). The `Credentials` service resolves the API base URL
@@ -62,9 +62,7 @@ export interface ResolvedCredentials {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, ResolvedCredentials>()(
-    "WeChatOfficialAccountCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<Credentials, ResolvedCredentials>()("WeChatCredentials") {}
 
 /** Refresh the stable token this long before it expires: WeChat renews it then. */
 const REFRESH_BEFORE_EXPIRY_S = 300;
