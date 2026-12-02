@@ -271,7 +271,7 @@ export interface CreateBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -7964,7 +7964,7 @@ export interface GetBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -9356,7 +9356,7 @@ export interface GetBrandingDefaultThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -16827,7 +16827,7 @@ export interface UpdateBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -24953,7 +24953,7 @@ export const putUniversalLogin: API.OperationMethod<
   span: "PutUniversalLogin",
 }));
 
-export type ResetPhoneTemplateError = BadRequest | Forbidden | Auth0OpError;
+export type ResetPhoneTemplateError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Resets a phone notification template values */
 export const resetPhoneTemplate: API.OperationMethod<
   ResetPhoneTemplateRequest,
@@ -24963,7 +24963,7 @@ export const resetPhoneTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12416, __c388, 0) as any as S.Schema<ResetPhoneTemplateRequest>,
   output: __S(8802, __c275, 2) as any as S.Schema<ResetPhoneTemplateResponseContent>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -34753,7 +34753,7 @@ function __c439(j: number): any {
         S.Struct({
           borders: __S(14048, __c439, 0),
           colors: __S(14049, __c439, 1),
-          displayName: S.String,
+          displayName: S.optional(S.String),
           fonts: __S(14051, __c439, 3),
           identifiers: S.optional(__S(14053, __c439, 5)),
           page_background: __S(14054, __c439, 6),
