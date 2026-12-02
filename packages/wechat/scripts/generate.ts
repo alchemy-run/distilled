@@ -3,8 +3,8 @@
  * generate — turn the Smithy JSON model in .generated-specs into the
  * WeChat Official Account Effect SDK.
  *
- * Input:  .generated-specs/wechat-official-account.json  (written by scripts/convert.ts)
- * Output: src/services/wechat-official-account.ts  +  src/services/index.ts
+ * Input:  .generated-specs/official-account.json  (written by scripts/convert.ts)
+ * Output: src/services/official-account.ts  +  src/services/index.ts
  *
  * WeChat is GET or POST per API, with the access token in the query and no pagination trait. The RFC-6902 patches in
  * patches/*.json apply to the Smithy model via finalizeConvert in
@@ -21,7 +21,7 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** `wechat-official-account` → `wechatOfficialAccount` (the barrel's export name). */
+/** `official-account` → `officialAccount` (the barrel's export name). */
 const camel = (slug: string): string =>
   slug.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 

@@ -14,12 +14,12 @@ export type { WeChatOpError, WeChatOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
-  system: "wechat-official-account-api",
+  system: "wechat-api",
   responseHeaders: [
     { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
-  prefix: "WechatOfficialAccount",
+  prefix: "Wechat",
   service: "WeChatOfficialAccount",
   propagate: "w3c",
 } as const;

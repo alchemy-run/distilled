@@ -15,7 +15,7 @@
  *
  * The reference is written in Chinese. The English pages (`<page>.md?lang=en`)
  * are a translation that sometimes loses an inline code span or a table, so
- * the mirror keeps both: the `@distilled.cloud/wechat-official-account`
+ * the mirror keeps both: the `@distilled.cloud/wechat`
  * generator reads the structure from the Chinese page and the descriptions
  * from the English one where it has them whole.
  *

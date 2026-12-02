@@ -1,5 +1,5 @@
 /**
- * WeChat Official Account error types.
+ * WeChat error types.
  *
  * WeChat answers a failed call with HTTP 200 and a non-zero `errcode` in the
  * body, `{ "errcode": 40001, "errmsg": "invalid credential, ..." }`. The

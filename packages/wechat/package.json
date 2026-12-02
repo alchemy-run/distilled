@@ -1,11 +1,11 @@
 {
-  "name": "@distilled.cloud/wechat-official-account",
+  "name": "@distilled.cloud/wechat",
   "version": "1.0.0-rc.22",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/alchemy-run/distilled",
-    "directory": "packages/wechat-official-account"
+    "directory": "packages/wechat"
   },
   "files": [
     "lib",
