@@ -152,7 +152,7 @@ export interface SchedulerPlacement {
   /** Functions only */
   nonpreemptible?: boolean | undefined;
 }
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2";
+export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
 export interface PortSpec {
   port?: number | undefined;
   unencrypted?: boolean | undefined;
