@@ -86,6 +86,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-01"
+    "generatedAt": "2026-12-02",
+    "specUpdatedAt": "2026-12-02"
   }
 }
