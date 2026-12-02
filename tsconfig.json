@@ -238,6 +238,8 @@
     {
       "path": "./packages/vercel/tsconfig.scripts.json"
     },
+    { "path": "./packages/verified/tsconfig.json" },
+    { "path": "./packages/verified/tsconfig.scripts.json" },
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {

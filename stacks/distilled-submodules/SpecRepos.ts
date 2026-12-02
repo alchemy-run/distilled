@@ -183,6 +183,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "unkey" },
   { package: "vanta" },
   { package: "vercel" },
+  { package: "verified" },
   // WeChat publishes no machine-readable description; the mirror saves the
   // Markdown twins of the Official Account API reference pages, in Chinese
   // and in English.

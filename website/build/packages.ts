@@ -215,6 +215,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "apache-superset",
       "meta-business",
       "tiktok-business",
+      "verified",
     ],
   ],
 ];
@@ -228,6 +229,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
   pinterest: "pins boards social media ads analytics catalogs",
+  verified: "e-signature esign envelopes signing aml kyc compliance bankid",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
