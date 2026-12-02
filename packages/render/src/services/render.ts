@@ -1016,7 +1016,7 @@ export interface CreateSandboxRequest {
   plan?: CreateSandboxRequestPlan | undefined;
   /** The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. Use 0 to disable the runtime timeout. Positive values must be between 60 and 2592000 (30 days). Defaults to 86400, or to the source sandbox's runtime timeout when creating a sandbox from a snapshot. */
   timeoutSeconds?: number | undefined;
-  /** The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 300 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot. */
+  /** The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot. */
   idleTimeoutSeconds?: number | undefined;
   /** The environment variables to set when creating the sandbox. */
   env?: CreateSandboxRequestEnvMap | undefined;
