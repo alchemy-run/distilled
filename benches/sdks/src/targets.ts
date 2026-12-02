@@ -304,6 +304,13 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
   typesense: {
     env: { TYPESENSE_API_KEY: "bench-secret", TYPESENSE_API_URL: "https://bench.example.com" },
   },
+  daytona: {
+    // CredentialsFromEnv requires HttpClient for JWT exchange; use a static API key.
+    module: "services/sandboxes",
+    op: "searchSandboxes",
+    auth: `Credentials.fromApiKey({ apiKey: Redacted.make("bench-secret") })`,
+    env: {},
+  },
   "mongodb-atlas": {
     // CredentialsFromEnv exchanges client credentials over the network; use a static token.
     auth: `Credentials.fromAccessToken({ accessToken: Redacted.make("bench-token") })`,

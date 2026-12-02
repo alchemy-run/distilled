@@ -662,18 +662,12 @@
       "pkg": "daytona",
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/jobs"
+        "Op": "pkg:services/sandboxes"
       },
-      "auth": "Credentials.CredentialsFromEnv",
-      "call": "Op.listJobs({})",
-      "label": "jobs.listJobs",
-      "env": {
-        "DAYTONA_ANALYTICS_URL": "https://bench.example.com",
-        "DAYTONA_API_KEY": "bench-secret",
-        "DAYTONA_ORGANIZATION_ID": "bench-id",
-        "DAYTONA_SANDBOX_ID": "bench-id",
-        "DAYTONA_TOOLBOX_URL": "https://bench.example.com"
-      },
+      "auth": "Credentials.fromApiKey({ apiKey: Redacted.make(\"bench-secret\") })",
+      "call": "Op.searchSandboxes({})",
+      "label": "sandboxes.searchSandboxes",
+      "env": {},
       "response": {
         "status": 200,
         "headers": {
@@ -688,7 +682,7 @@
         "headers": {
           "content-type": "application/json"
         },
-        "body": "{\"items\":[],\"total\":0,\"page\":0,\"totalPages\":0}"
+        "body": "{\"sandboxes\":[],\"total\":0,\"total_relation\":\"eq\",\"next_cursor\":null}"
       }
     }
   },
