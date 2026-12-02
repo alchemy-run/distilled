@@ -171,6 +171,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "twitch",
       "x",
       "meta-threads",
+      "linkedin",
       "pinterest",
       "line",
       "resend",
@@ -229,6 +230,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   "meta-threads": "threads social posts replies publishing graph api instagram",
+  linkedin:
+    "social posts pages organizations community management marketing ads campaigns analytics rest.li",
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   neon: "postgres serverless",

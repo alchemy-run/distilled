@@ -474,6 +474,12 @@
       "path": "./packages/linear/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/linkedin/tsconfig.json"
+    },
+    {
+      "path": "./packages/linkedin/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/mailchimp/tsconfig.json"
     },
     {
