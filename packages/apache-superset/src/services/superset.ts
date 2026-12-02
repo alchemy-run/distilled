@@ -654,13 +654,13 @@ export interface CreateChartDataRequest {
   client_id?: string | null | undefined;
   /** Override the default cache timeout */
   custom_cache_timeout?: number | null | undefined;
-  datasource?: ChartDataDatasource | undefined;
+  datasource: ChartDataDatasource;
   /** Should the queries be forced to load from the source. Default: `false` */
   force?: boolean | null | undefined;
   /** Forced-refresh idempotency token for a single-query request: the async task's UUID (as returned in the 202 `task_ids`). Sent on the synchronous read-back of a forced refresh so it reads the result the task warmed instead of recomputing; concurrent refreshes joining the same shared task read back under the same token. Multi-query requests set the per-query `force_nonce` on each query instead. Ignored when `force` is false. */
   force_nonce?: string | null | undefined;
   form_data?: unknown | null | undefined;
-  queries?: CreateChartDataRequestQueriesList | undefined;
+  queries: CreateChartDataRequestQueriesList;
   result_format?: CreateChartDataRequestResultFormat | (string & {}) | undefined;
   result_type?: CreateChartDataRequestResultType | (string & {}) | undefined;
   /** Opaque per-browser-tab id (see the frontend `getTabId`). On an async request it ref-counts this tab as a consumer of the shared chart-data task so a cancel/navigate-away from one tab doesn't abort a task another tab still awaits. Read by the API as a request-level routing hint; not part of the query context. */
@@ -20849,11 +20849,11 @@ function __c100(j: number): any {
           async_mode: S.optional(S.NullOr(S.Boolean)),
           client_id: S.optional(S.NullOr(S.String)),
           custom_cache_timeout: S.optional(S.NullOr(S.Number)),
-          datasource: S.optional(__S(1600, __c100, 0)),
+          datasource: __S(1600, __c100, 0),
           force: S.optional(S.NullOr(S.Boolean)),
           force_nonce: S.optional(S.NullOr(S.String)),
           form_data: S.optional(S.NullOr(S.Unknown)),
-          queries: S.optional(__S(1607, __c100, 7)),
+          queries: __S(1607, __c100, 7),
           result_format: S.optional(S.String),
           result_type: S.optional(S.String),
           tab_id: S.optional(S.NullOr(S.String)),
