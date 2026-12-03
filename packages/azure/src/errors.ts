@@ -1760,6 +1760,17 @@ export class ServerFarmLocked
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned by Microsoft.DataShare when creating an account: "Creation of new
+ * Azure Data Share accounts is no longer supported. You can continue to
+ * manage existing accounts." The service is retired for new accounts.
+ */
+export class DataShareAccountCreationRetired
+  extends /*@__PURE__*/ Schema.TaggedError<DataShareAccountCreationRetired>()(
+    "DataShareAccountCreationRetired",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by Microsoft.Batch when the account may not create another pool:
  * `Conflict` "Pool quota for the account has been reached." New
  * subscriptions get a pool quota of 0 until a quota increase is approved.
@@ -2727,6 +2738,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmLocked,
   },
   {
+    includes: "Creation of new Azure Data Share accounts is no longer supported",
+    error: DataShareAccountCreationRetired,
+  },
+  {
     includes: "Pool quota for the account has been reached",
     error: BatchPoolQuotaReached,
   },
@@ -3338,6 +3353,7 @@ export type AzureApiError =
   | ServerFarmLocked
   | AdvisorRecommendationResolved
   | BatchPoolQuotaReached
+  | DataShareAccountCreationRetired
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
