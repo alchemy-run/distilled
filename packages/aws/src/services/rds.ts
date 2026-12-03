@@ -161,7 +161,7 @@ export class BranchAlreadyExistsFault
       /*@__PURE__*/ T.AwsQueryError({ code: "BranchAlreadyExists", httpResponseCode: 400 }),
       /*@__PURE__*/ T.HttpError(400),
     ),
-  ).pipe(C.withBadRequestError, C.withAlreadyExistsError) {}
+  ).pipe(C.withBadRequestError, C.withConflictError, C.withAlreadyExistsError) {}
 export class BranchNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<BranchNotFoundFault>()(
     "BranchNotFoundFault",
@@ -170,7 +170,7 @@ export class BranchNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "BranchNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withBadRequestError, C.withNotFoundError) {}
 export class BranchQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<BranchQuotaExceededFault>()(
     "BranchQuotaExceededFault",
@@ -179,6 +179,15 @@ export class BranchQuotaExceededFault
       /*@__PURE__*/ T.AwsQueryError({ code: "BranchQuotaExceeded", httpResponseCode: 400 }),
       /*@__PURE__*/ T.HttpError(400),
     ),
+  ).pipe(C.withBadRequestError, C.withQuotaError) {}
+export class BranchSourceDataApiEnabled
+  extends /*@__PURE__*/ S.TaggedError<BranchSourceDataApiEnabled>()(
+    "BranchSourceDataApiEnabled",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.SyntheticError({
+      from: "InvalidBranchSource",
+      message: { includes: "has the RDS Data API enabled" },
+    }),
   ).pipe(C.withBadRequestError) {}
 export class BranchSourceHasNoWriter
   extends /*@__PURE__*/ S.TaggedError<BranchSourceHasNoWriter>()(
@@ -188,7 +197,7 @@ export class BranchSourceHasNoWriter
       from: "InvalidBranchSource",
       message: { includes: "has no writer DB instance" },
     }),
-  ) {}
+  ).pipe(C.withConflictError) {}
 export class CertificateNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<CertificateNotFoundFault>()(
     "CertificateNotFoundFault",
@@ -1154,7 +1163,7 @@ export class InsufficientCapacityFault
       /*@__PURE__*/ T.AwsQueryError({ code: "InsufficientCapacity", httpResponseCode: 400 }),
       /*@__PURE__*/ T.HttpError(400),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withBadRequestError, C.withQuotaError) {}
 export class InsufficientDBClusterCapacityFault
   extends /*@__PURE__*/ S.TaggedError<InsufficientDBClusterCapacityFault>()(
     "InsufficientDBClusterCapacityFault",
@@ -1265,7 +1274,7 @@ export class InvalidBranchStateFault
       /*@__PURE__*/ T.AwsQueryError({ code: "InvalidBranchState", httpResponseCode: 400 }),
       /*@__PURE__*/ T.HttpError(400),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withBadRequestError, C.withConflictError) {}
 export class InvalidCustomDBEngineVersionStateFault
   extends /*@__PURE__*/ S.TaggedError<InvalidCustomDBEngineVersionStateFault>()(
     "InvalidCustomDBEngineVersionStateFault",
@@ -6927,6 +6936,7 @@ export type CreateBranchError =
   | InvalidDBClusterStateFault
   | InvalidVPCNetworkStateFault
   | BranchSourceHasNoWriter
+  | BranchSourceDataApiEnabled
   | CommonErrors;
 /**
  * Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing.
@@ -6956,6 +6966,7 @@ export const createBranch: API.OperationMethod<
     InvalidDBClusterStateFault,
     InvalidVPCNetworkStateFault,
     BranchSourceHasNoWriter,
+    BranchSourceDataApiEnabled,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
