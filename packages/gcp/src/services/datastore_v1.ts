@@ -85,21 +85,21 @@ export class NotFound
 
 /** A partition ID identifies a grouping of entities. The grouping is always by project and namespace, however the namespace ID may be empty. A partition ID contains several dimensions: project ID and namespace ID. Partition dimensions: - May be `""`. - Must be valid UTF-8 bytes. - Must have values that match regex `[A-Za-z\d\.\-_]{1,100}` If the value of any dimension matches regex `__.*__`, the partition is reserved/read-only. A reserved/read-only partition ID is forbidden in certain documented contexts. Foreign partition IDs (in which the project ID does not match the context project ID ) are discouraged. Reads and writes of foreign partition IDs may fail if the project is not in an active state. */
 export interface PartitionId {
-  /** If not empty, the ID of the database to which the entities belong. */
-  databaseId?: string | undefined;
   /** If not empty, the ID of the namespace to which the entities belong. */
   namespaceId?: string | undefined;
   /** The ID of the project to which the entities belong. */
   projectId?: string | undefined;
+  /** If not empty, the ID of the database to which the entities belong. */
+  databaseId?: string | undefined;
 }
 /** A (kind, ID/name) pair used to construct a key path. If either name or ID is set, the element is complete. If neither is set, the element is incomplete. */
 export interface PathElement {
+  /** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. */
+  id?: string | undefined;
   /** The kind of the entity. A kind matching regex `__.*__` is reserved/read-only. A kind must not contain more than 1500 bytes when UTF-8 encoded. Cannot be `""`. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as `__bytes__` where `` is the base-64 encoding of the bytes. */
   kind?: string | undefined;
   /** The name of the entity. A name matching regex `__.*__` is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be `""`. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as `__bytes__` where `` is the base-64 encoding of the bytes. */
   name?: string | undefined;
-  /** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. */
-  id?: string | undefined;
 }
 export type PathElementList = Array<PathElement>;
 /** A unique identifier for an entity. If a key's partition ID or any of its path kinds or names are reserved/read-only, the key is reserved/read-only. A reserved/read-only key is forbidden in certain documented contexts. */
@@ -136,31 +136,31 @@ export interface AllocateIdsResponse {
   /** The keys specified in the request (in the same order), each with its key path completed with a newly allocated ID. */
   keys?: KeyList | undefined;
 }
-/** Options specific to read / write transactions. */
-export interface ReadWrite {
-  /** The transaction identifier of the transaction being retried. */
-  previousTransaction?: string | undefined;
-}
 /** Options specific to read-only transactions. */
 export interface ReadOnly {
   /** Reads entities at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
 }
+/** Options specific to read / write transactions. */
+export interface ReadWrite {
+  /** The transaction identifier of the transaction being retried. */
+  previousTransaction?: string | undefined;
+}
 /** Options for beginning a new transaction. Transactions can be created explicitly with calls to Datastore.BeginTransaction or implicitly by setting ReadOptions.new_transaction in read requests. */
 export interface TransactionOptions {
-  /** The transaction should allow both reads and writes. */
-  readWrite?: ReadWrite | undefined;
   /** The transaction should only allow reads. */
   readOnly?: ReadOnly | undefined;
+  /** The transaction should allow both reads and writes. */
+  readWrite?: ReadWrite | undefined;
 }
 /** The request for Datastore.BeginTransaction. */
 export interface BeginTransactionRequest {
-  /** Options for a new transaction. */
-  transactionOptions?: TransactionOptions | undefined;
   /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
   databaseId?: string | undefined;
   /** Optional. The options for this request. */
   requestOptions?: RequestOptions | undefined;
+  /** Options for a new transaction. */
+  transactionOptions?: TransactionOptions | undefined;
 }
 export interface BeginTransactionProjectsRequest extends BeginTransactionRequest {
   /** Required. The ID of the project against which to make the request. */
@@ -179,77 +179,6 @@ export interface CancelProjectsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type CommitRequestModeEnum = "MODE_UNSPECIFIED" | "TRANSACTIONAL" | "NON_TRANSACTIONAL";
-export type ValueMap = { [key: string]: Value | undefined };
-/** A Datastore data object. Must not exceed 1 MiB - 4 bytes. */
-export interface Entity {
-  /** The entity's key. An entity must have a key, unless otherwise documented (for example, an entity in `Value.entity_value` may have no key). An entity's kind is its key path's last element's kind, or null if it has no key. */
-  key?: Key | undefined;
-  /** The entity's properties. The map's keys are property names. A property name matching regex `__.*__` is reserved. A reserved property name is forbidden in certain documented contexts. The map keys, represented as UTF-8, must not exceed 1,500 bytes and cannot be empty. */
-  properties?: ValueMap | undefined;
-}
-/** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
-export interface LatLng {
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  latitude?: number | undefined;
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  longitude?: number | undefined;
-}
-export type ValueNullValueEnum = "NULL_VALUE";
-/** A message that can hold any of the supported value types and associated metadata. */
-export interface Value {
-  /** A key value. */
-  keyValue?: Key | undefined;
-  /** A UTF-8 encoded string value. When `exclude_from_indexes` is false (it is indexed) , may have at most 1500 bytes. Otherwise, may be set to at most 1,000,000 bytes. */
-  stringValue?: string | undefined;
-  /** An integer value. */
-  integerValue?: string | undefined;
-  /** A double value. */
-  doubleValue?: number | undefined;
-  /** An array value. Cannot contain another array value. A `Value` instance that sets field `array_value` must not set fields `meaning` or `exclude_from_indexes`. */
-  arrayValue?: ArrayValue | undefined;
-  /** The `meaning` field should only be populated for backwards compatibility. */
-  meaning?: number | undefined;
-  /** An entity value. - May have no key. - May have a key with an incomplete key path. - May have a reserved/read-only key. */
-  entityValue?: Entity | undefined;
-  /** A boolean value. */
-  booleanValue?: boolean | undefined;
-  /** A geo point value representing a point on the surface of Earth. */
-  geoPointValue?: LatLng | undefined;
-  /** A blob value. May have at most 1,000,000 bytes. When `exclude_from_indexes` is false, may have at most 1500 bytes. In JSON requests, must be base64-encoded. */
-  blobValue?: string | undefined;
-  /** If the value should be excluded from all indexes including those defined explicitly. */
-  excludeFromIndexes?: boolean | undefined;
-  /** A timestamp value. When stored in the Datastore, precise only to microseconds; any additional precision is rounded down. */
-  timestampValue?: string | undefined;
-  /** A null value. */
-  nullValue?: ValueNullValueEnum | (string & {}) | undefined;
-}
-export type ValueList = Array<Value>;
-/** An array value. */
-export interface ArrayValue {
-  /** Values in the array. The order of values in an array is preserved as long as all values have identical settings for 'exclude_from_indexes'. */
-  values?: ValueList | undefined;
-}
-export type PropertyTransformSetToServerValueEnum = "SERVER_VALUE_UNSPECIFIED" | "REQUEST_TIME";
-/** A transformation of an entity property. */
-export interface PropertyTransform {
-  /** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. */
-  removeAllFromArray?: ArrayValue | undefined;
-  /** Sets the property to the maximum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If a maximum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. */
-  maximum?: Value | undefined;
-  /** Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. */
-  minimum?: Value | undefined;
-  /** Appends the given elements in order if they are not already present in the current property value. If the property is not an array, or if the property does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and the null value is equal to the null value. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform result will be the null value. */
-  appendMissingElements?: ArrayValue | undefined;
-  /** Sets the property to the given server value. */
-  setToServerValue?: PropertyTransformSetToServerValueEnum | (string & {}) | undefined;
-  /** Adds the given value to the property's current value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If either of the given value or the current property value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follows IEEE 754 semantics. If there is positive/negative integer overflow, the property is resolved to the largest magnitude positive/negative integer. */
-  increment?: Value | undefined;
-  /** Optional. The name of the property. Property paths (a list of property names separated by dots (`.`)) may be used to refer to properties inside entity values. For example `foo.bar` means the property `bar` inside the entity property `foo`. If a property name contains a dot `.` or a backlslash `\`, then that name must be escaped. */
-  property?: string | undefined;
-}
-export type PropertyTransformList = Array<PropertyTransform>;
 /** The set of arbitrarily nested property paths used to restrict an operation to only a subset of properties in an entity. */
 export interface PropertyMask {
   /** The paths to the properties covered by this mask. A path is a list of property names separated by dots (`.`), for example `foo.bar` means the property `bar` inside the entity property `foo` inside the entity associated with this path. If a property name contains a dot `.` or a backslash `\`, then that name must be escaped. A path must not be empty, and may not reference a value inside an array value. */
@@ -259,42 +188,113 @@ export type MutationConflictResolutionStrategyEnum =
   | "STRATEGY_UNSPECIFIED"
   | "SERVER_VALUE"
   | "FAIL";
+export type ValueNullValueEnum = "NULL_VALUE";
+/** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
+export interface LatLng {
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  latitude?: number | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  longitude?: number | undefined;
+}
+export type ValueMap = { [key: string]: Value | undefined };
+/** A Datastore data object. Must not exceed 1 MiB - 4 bytes. */
+export interface Entity {
+  /** The entity's key. An entity must have a key, unless otherwise documented (for example, an entity in `Value.entity_value` may have no key). An entity's kind is its key path's last element's kind, or null if it has no key. */
+  key?: Key | undefined;
+  /** The entity's properties. The map's keys are property names. A property name matching regex `__.*__` is reserved. A reserved property name is forbidden in certain documented contexts. The map keys, represented as UTF-8, must not exceed 1,500 bytes and cannot be empty. */
+  properties?: ValueMap | undefined;
+}
+export type ValueList = Array<Value>;
+/** An array value. */
+export interface ArrayValue {
+  /** Values in the array. The order of values in an array is preserved as long as all values have identical settings for 'exclude_from_indexes'. */
+  values?: ValueList | undefined;
+}
+/** A message that can hold any of the supported value types and associated metadata. */
+export interface Value {
+  /** If the value should be excluded from all indexes including those defined explicitly. */
+  excludeFromIndexes?: boolean | undefined;
+  /** A blob value. May have at most 1,000,000 bytes. When `exclude_from_indexes` is false, may have at most 1500 bytes. In JSON requests, must be base64-encoded. */
+  blobValue?: string | undefined;
+  /** A double value. */
+  doubleValue?: number | undefined;
+  /** A null value. */
+  nullValue?: ValueNullValueEnum | (string & {}) | undefined;
+  /** A timestamp value. When stored in the Datastore, precise only to microseconds; any additional precision is rounded down. */
+  timestampValue?: string | undefined;
+  /** A geo point value representing a point on the surface of Earth. */
+  geoPointValue?: LatLng | undefined;
+  /** An integer value. */
+  integerValue?: string | undefined;
+  /** A key value. */
+  keyValue?: Key | undefined;
+  /** A boolean value. */
+  booleanValue?: boolean | undefined;
+  /** The `meaning` field should only be populated for backwards compatibility. */
+  meaning?: number | undefined;
+  /** An entity value. - May have no key. - May have a key with an incomplete key path. - May have a reserved/read-only key. */
+  entityValue?: Entity | undefined;
+  /** A UTF-8 encoded string value. When `exclude_from_indexes` is false (it is indexed) , may have at most 1500 bytes. Otherwise, may be set to at most 1,000,000 bytes. */
+  stringValue?: string | undefined;
+  /** An array value. Cannot contain another array value. A `Value` instance that sets field `array_value` must not set fields `meaning` or `exclude_from_indexes`. */
+  arrayValue?: ArrayValue | undefined;
+}
+export type PropertyTransformSetToServerValueEnum = "SERVER_VALUE_UNSPECIFIED" | "REQUEST_TIME";
+/** A transformation of an entity property. */
+export interface PropertyTransform {
+  /** Optional. The name of the property. Property paths (a list of property names separated by dots (`.`)) may be used to refer to properties inside entity values. For example `foo.bar` means the property `bar` inside the entity property `foo`. If a property name contains a dot `.` or a backlslash `\`, then that name must be escaped. */
+  property?: string | undefined;
+  /** Sets the property to the minimum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the input value. If a minimum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. */
+  minimum?: Value | undefined;
+  /** Adds the given value to the property's current value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If either of the given value or the current property value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follows IEEE 754 semantics. If there is positive/negative integer overflow, the property is resolved to the largest magnitude positive/negative integer. */
+  increment?: Value | undefined;
+  /** Appends the given elements in order if they are not already present in the current property value. If the property is not an array, or if the property does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and the null value is equal to the null value. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform result will be the null value. */
+  appendMissingElements?: ArrayValue | undefined;
+  /** Sets the property to the given server value. */
+  setToServerValue?: PropertyTransformSetToServerValueEnum | (string & {}) | undefined;
+  /** Removes all of the given elements from the array in the property. If the property is not an array, or if the property does not yet exist, it is set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and the null value is equal to the null value. This will remove all equivalent values if there are duplicates. The corresponding transform result will be the null value. */
+  removeAllFromArray?: ArrayValue | undefined;
+  /** Sets the property to the maximum of its current value and the given value. This must be an integer or a double value. If the property is not an integer or double, or if the property does not yet exist, the transformation will set the property to the given value. If a maximum operation is applied where the property and the input value are of mixed types (that is - one is an integer and one is a double) the property takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the property does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. */
+  maximum?: Value | undefined;
+}
+export type PropertyTransformList = Array<PropertyTransform>;
 /** A mutation to apply to an entity. */
 export interface Mutation {
-  /** Optional. The transforms to perform on the entity. This field can be set only when the operation is `insert`, `update`, or `upsert`. If present, the transforms are be applied to the entity regardless of the property mask, in order, after the operation. */
-  propertyTransforms?: PropertyTransformList | undefined;
-  /** The entity to upsert. The entity may or may not already exist. The entity key's final path element may be incomplete. */
-  upsert?: Entity | undefined;
   /** The version of the entity that this mutation is being applied to. If this does not match the current version on the server, the mutation conflicts. */
   baseVersion?: string | undefined;
   /** The key of the entity to delete. The entity may or may not already exist. Must have a complete key path and must not be reserved/read-only. */
   delete?: Key | undefined;
   /** The properties to write in this mutation. None of the properties in the mask may have a reserved name, except for `__key__`. This field is ignored for `delete`. If the entity already exists, only properties referenced in the mask are updated, others are left untouched. Properties referenced in the mask but not in the entity are deleted. */
   propertyMask?: PropertyMask | undefined;
+  /** The strategy to use when a conflict is detected. Defaults to `SERVER_VALUE`. If this is set, then `conflict_detection_strategy` must also be set. */
+  conflictResolutionStrategy?: MutationConflictResolutionStrategyEnum | (string & {}) | undefined;
+  /** Optional. The transforms to perform on the entity. This field can be set only when the operation is `insert`, `update`, or `upsert`. If present, the transforms are be applied to the entity regardless of the property mask, in order, after the operation. */
+  propertyTransforms?: PropertyTransformList | undefined;
+  /** The entity to update. The entity must already exist. Must have a complete key path. */
+  update?: Entity | undefined;
+  /** The entity to upsert. The entity may or may not already exist. The entity key's final path element may be incomplete. */
+  upsert?: Entity | undefined;
   /** The entity to insert. The entity must not already exist. The entity key's final path element may be incomplete. */
   insert?: Entity | undefined;
   /** The update time of the entity that this mutation is being applied to. If this does not match the current update time on the server, the mutation conflicts. */
   updateTime?: string | undefined;
-  /** The strategy to use when a conflict is detected. Defaults to `SERVER_VALUE`. If this is set, then `conflict_detection_strategy` must also be set. */
-  conflictResolutionStrategy?: MutationConflictResolutionStrategyEnum | (string & {}) | undefined;
-  /** The entity to update. The entity must already exist. Must have a complete key path. */
-  update?: Entity | undefined;
 }
 export type MutationList = Array<Mutation>;
+export type CommitRequestModeEnum = "MODE_UNSPECIFIED" | "TRANSACTIONAL" | "NON_TRANSACTIONAL";
 /** The request for Datastore.Commit. */
 export interface CommitRequest {
-  /** Options for beginning a new transaction for this request. The transaction is committed when the request completes. If specified, TransactionOptions.mode must be TransactionOptions.ReadWrite. */
-  singleUseTransaction?: TransactionOptions | undefined;
-  /** The type of commit to perform. Defaults to `TRANSACTIONAL`. */
-  mode?: CommitRequestModeEnum | (string & {}) | undefined;
-  /** The identifier of the transaction associated with the commit. A transaction identifier is returned by a call to Datastore.BeginTransaction. */
-  transaction?: string | undefined;
   /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
   databaseId?: string | undefined;
-  /** Optional. The options for this request. */
-  requestOptions?: RequestOptions | undefined;
+  /** Options for beginning a new transaction for this request. The transaction is committed when the request completes. If specified, TransactionOptions.mode must be TransactionOptions.ReadWrite. */
+  singleUseTransaction?: TransactionOptions | undefined;
   /** The mutations to perform. When mode is `TRANSACTIONAL`, mutations affecting a single entity are applied in order. The following sequences of mutations affecting a single entity are not permitted in a single `Commit` request: - `insert` followed by `insert` - `update` followed by `insert` - `upsert` followed by `insert` - `delete` followed by `update` When mode is `NON_TRANSACTIONAL`, no two mutations may affect a single entity. */
   mutations?: MutationList | undefined;
+  /** The type of commit to perform. Defaults to `TRANSACTIONAL`. */
+  mode?: CommitRequestModeEnum | (string & {}) | undefined;
+  /** Optional. The options for this request. */
+  requestOptions?: RequestOptions | undefined;
+  /** The identifier of the transaction associated with the commit. A transaction identifier is returned by a call to Datastore.BeginTransaction. */
+  transaction?: string | undefined;
 }
 export interface CommitProjectsRequest extends CommitRequest {
   /** Required. The ID of the project against which to make the request. */
@@ -304,39 +304,45 @@ export interface CommitProjectsRequest extends CommitRequest {
 }
 /** The result of applying a mutation. */
 export interface MutationResult {
-  /** The automatically allocated key. Set only when the mutation allocated a key. */
-  key?: Key | undefined;
-  /** Whether a conflict was detected for this mutation. Always false when a conflict detection strategy field is not set in the mutation. */
-  conflictDetected?: boolean | undefined;
+  /** The update time of the entity on the server after processing the mutation. If the mutation doesn't change anything on the server, then the timestamp will be the update timestamp of the current entity. This field will not be set after a 'delete'. */
+  updateTime?: string | undefined;
   /** The results of applying each PropertyTransform, in the same order of the request. */
   transformResults?: ValueList | undefined;
   /** The version of the entity on the server after processing the mutation. If the mutation doesn't change anything on the server, then the version will be the version of the current entity or, if no entity is present, a version that is strictly greater than the version of any previous entity and less than the version of any possible future entity. */
   version?: string | undefined;
-  /** The update time of the entity on the server after processing the mutation. If the mutation doesn't change anything on the server, then the timestamp will be the update timestamp of the current entity. This field will not be set after a 'delete'. */
-  updateTime?: string | undefined;
   /** The create time of the entity. This field will not be set after a 'delete'. */
   createTime?: string | undefined;
+  /** Whether a conflict was detected for this mutation. Always false when a conflict detection strategy field is not set in the mutation. */
+  conflictDetected?: boolean | undefined;
+  /** The automatically allocated key. Set only when the mutation allocated a key. */
+  key?: Key | undefined;
 }
 export type MutationResultList = Array<MutationResult>;
 /** The response for Datastore.Commit. */
 export interface CommitResponse {
-  /** The number of index entries updated during the commit, or zero if none were updated. */
-  indexUpdates?: number | undefined;
   /** The result of performing the mutations. The i-th mutation result corresponds to the i-th mutation in the request. */
   mutationResults?: MutationResultList | undefined;
   /** The transaction commit timestamp. Not set for non-transactional commits. */
   commitTime?: string | undefined;
+  /** The number of index entries updated during the commit, or zero if none were updated. */
+  indexUpdates?: number | undefined;
 }
+export type GoogleDatastoreAdminV1IndexStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "DELETING"
+  | "ERROR";
 export type GoogleDatastoreAdminV1IndexedPropertyDirectionEnum =
   | "DIRECTION_UNSPECIFIED"
   | "ASCENDING"
   | "DESCENDING";
 /** A property of an index. */
 export interface GoogleDatastoreAdminV1IndexedProperty {
-  /** Required. The property name to index. */
-  name?: string | undefined;
   /** Required. The indexed property's direction. Must not be DIRECTION_UNSPECIFIED. */
   direction?: GoogleDatastoreAdminV1IndexedPropertyDirectionEnum | (string & {}) | undefined;
+  /** Required. The property name to index. */
+  name?: string | undefined;
 }
 export type GoogleDatastoreAdminV1IndexedPropertyList =
   Array<GoogleDatastoreAdminV1IndexedProperty>;
@@ -344,26 +350,20 @@ export type GoogleDatastoreAdminV1IndexAncestorEnum =
   | "ANCESTOR_MODE_UNSPECIFIED"
   | "NONE"
   | "ALL_ANCESTORS";
-export type GoogleDatastoreAdminV1IndexStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "DELETING"
-  | "ERROR";
 /** Datastore composite index definition. */
 export interface GoogleDatastoreAdminV1Index {
+  /** Output only. The state of the index. */
+  state?: GoogleDatastoreAdminV1IndexStateEnum | (string & {}) | undefined;
   /** Required. An ordered sequence of property names and their index attributes. Requires: * A maximum of 100 properties. */
   properties?: GoogleDatastoreAdminV1IndexedPropertyList | undefined;
   /** Required. The index's ancestor mode. Must not be ANCESTOR_MODE_UNSPECIFIED. */
   ancestor?: GoogleDatastoreAdminV1IndexAncestorEnum | (string & {}) | undefined;
-  /** Output only. Project ID. */
-  projectId?: string | undefined;
-  /** Output only. The state of the index. */
-  state?: GoogleDatastoreAdminV1IndexStateEnum | (string & {}) | undefined;
-  /** Output only. The resource ID of the index. */
-  indexId?: string | undefined;
   /** Required. The entity kind to which this index applies. */
   kind?: string | undefined;
+  /** Output only. The resource ID of the index. */
+  indexId?: string | undefined;
+  /** Output only. Project ID. */
+  projectId?: string | undefined;
 }
 export interface CreateProjectsIndexesRequest extends Omit<
   GoogleDatastoreAdminV1Index,
@@ -376,23 +376,23 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
 }
@@ -418,10 +418,10 @@ export type StringMap = { [key: string]: string | undefined };
 export interface GoogleDatastoreAdminV1ExportEntitiesRequest {
   /** Description of what data from the project is included in the export. */
   entityFilter?: GoogleDatastoreAdminV1EntityFilter | undefined;
-  /** Client-assigned labels. */
-  labels?: StringMap | undefined;
   /** Required. Location for the export metadata and data files. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So output_url_prefix should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]`, where `BUCKET_NAME` is the name of the Cloud Storage bucket and `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace). For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). The resulting files will be nested deeper than the specified URL prefix. The final output URL will be provided in the google.datastore.admin.v1.ExportEntitiesResponse.output_url field. That value should be used for subsequent ImportEntities operations. By nesting the data files deeper, the same Cloud Storage bucket can be used in multiple ExportEntities operations without conflict. */
   outputUrlPrefix?: string | undefined;
+  /** Client-assigned labels. */
+  labels?: StringMap | undefined;
 }
 export interface ExportProjectsRequest extends GoogleDatastoreAdminV1ExportEntitiesRequest {
   /** Required. Project ID against which to make the request. */
@@ -439,25 +439,25 @@ export interface GetProjectsOperationsRequest {
 }
 /** The request for google.datastore.admin.v1.DatastoreAdmin.ImportEntities. */
 export interface GoogleDatastoreAdminV1ImportEntitiesRequest {
-  /** Optionally specify which kinds/namespaces are to be imported. If provided, the list must be a subset of the EntityFilter used in creating the export, otherwise a FAILED_PRECONDITION error will be returned. If no filter is specified then all entities from the export are imported. */
-  entityFilter?: GoogleDatastoreAdminV1EntityFilter | undefined;
-  /** Required. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So input_url should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE`, where `BUCKET_NAME` is the name of the Cloud Storage bucket, `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace), and `OVERALL_EXPORT_METADATA_FILE` is the metadata file written by the ExportEntities operation. For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). For more information, see google.datastore.admin.v1.ExportEntitiesResponse.output_url. */
-  inputUrl?: string | undefined;
   /** Client-assigned labels. */
   labels?: StringMap | undefined;
+  /** Required. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So input_url should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE`, where `BUCKET_NAME` is the name of the Cloud Storage bucket, `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace), and `OVERALL_EXPORT_METADATA_FILE` is the metadata file written by the ExportEntities operation. For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). For more information, see google.datastore.admin.v1.ExportEntitiesResponse.output_url. */
+  inputUrl?: string | undefined;
+  /** Optionally specify which kinds/namespaces are to be imported. If provided, the list must be a subset of the EntityFilter used in creating the export, otherwise a FAILED_PRECONDITION error will be returned. If no filter is specified then all entities from the export are imported. */
+  entityFilter?: GoogleDatastoreAdminV1EntityFilter | undefined;
 }
 export interface ImportProjectsRequest extends GoogleDatastoreAdminV1ImportEntitiesRequest {
   /** Required. Project ID against which to make the request. */
   projectId: string;
 }
 export interface ListProjectsIndexesRequest {
-  /** The maximum number of items to return. If zero, then all results will be returned. */
-  pageSize?: number | undefined;
-  filter?: string | undefined;
   /** Project ID against which to make the request. */
   projectId: string;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
+  filter?: string | undefined;
+  /** The maximum number of items to return. If zero, then all results will be returned. */
+  pageSize?: number | undefined;
 }
 export type GoogleDatastoreAdminV1IndexList = Array<GoogleDatastoreAdminV1Index>;
 /** The response for google.datastore.admin.v1.DatastoreAdmin.ListIndexes. */
@@ -468,14 +468,14 @@ export interface GoogleDatastoreAdminV1ListIndexesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
@@ -492,27 +492,27 @@ export interface GoogleLongrunningListOperationsResponse {
 export type ReadOptionsReadConsistencyEnum = "READ_CONSISTENCY_UNSPECIFIED" | "STRONG" | "EVENTUAL";
 /** The options shared by read requests. */
 export interface ReadOptions {
+  /** Options for beginning a new transaction for this request. The new transaction identifier will be returned in the corresponding response as either LookupResponse.transaction or RunQueryResponse.transaction. */
+  newTransaction?: TransactionOptions | undefined;
   /** The non-transactional read consistency to use. */
   readConsistency?: ReadOptionsReadConsistencyEnum | (string & {}) | undefined;
   /** Reads entities as they were at the given time. This value is only supported for Cloud Firestore in Datastore mode. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
-  /** Options for beginning a new transaction for this request. The new transaction identifier will be returned in the corresponding response as either LookupResponse.transaction or RunQueryResponse.transaction. */
-  newTransaction?: TransactionOptions | undefined;
   /** The identifier of the transaction in which to read. A transaction identifier is returned by a call to Datastore.BeginTransaction. */
   transaction?: string | undefined;
 }
 /** The request for Datastore.Lookup. */
 export interface LookupRequest {
-  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
-  databaseId?: string | undefined;
+  /** Optional. The options for this request. */
+  requestOptions?: RequestOptions | undefined;
   /** Required. Keys of entities to look up. */
   keys?: KeyList | undefined;
   /** The properties to return. Defaults to returning all properties. If this field is set and an entity has a property not referenced in the mask, it will be absent from LookupResponse.found.entity.properties. The entity's key is always returned. */
   propertyMask?: PropertyMask | undefined;
+  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
+  databaseId?: string | undefined;
   /** The options for this lookup request. */
   readOptions?: ReadOptions | undefined;
-  /** Optional. The options for this request. */
-  requestOptions?: RequestOptions | undefined;
 }
 export interface LookupProjectsRequest extends LookupRequest {
   /** Required. The ID of the project against which to make the request. */
@@ -524,28 +524,28 @@ export interface LookupProjectsRequest extends LookupRequest {
 export interface EntityResult {
   /** A cursor that points to the position after the result entity. Set only when the `EntityResult` is part of a `QueryResultBatch` message. */
   cursor?: string | undefined;
-  /** The resulting entity. */
-  entity?: Entity | undefined;
   /** The time at which the entity was last changed. This field is set for `FULL` entity results. If this entity is missing, this field will not be set. */
   updateTime?: string | undefined;
   /** The time at which the entity was created. This field is set for `FULL` entity results. If this entity is missing, this field will not be set. */
   createTime?: string | undefined;
+  /** The resulting entity. */
+  entity?: Entity | undefined;
   /** The version of the entity, a strictly positive number that monotonically increases with changes to the entity. This field is set for `FULL` entity results. For missing entities in `LookupResponse`, this is the version of the snapshot that was used to look up the entity, and it is always set except for eventually consistent reads. */
   version?: string | undefined;
 }
 export type EntityResultList = Array<EntityResult>;
 /** The response for Datastore.Lookup. */
 export interface LookupResponse {
-  /** Entities found as `ResultType.FULL` entities. The order of results in this field is undefined and has no relation to the order of the keys in the input. */
-  found?: EntityResultList | undefined;
-  /** The identifier of the transaction that was started as part of this Lookup request. Set only when ReadOptions.new_transaction was set in LookupRequest.read_options. */
-  transaction?: string | undefined;
-  /** The time at which these entities were read or found missing. */
-  readTime?: string | undefined;
   /** Entities not found as `ResultType.KEY_ONLY` entities. The order of results in this field is undefined and has no relation to the order of the keys in the input. */
   missing?: EntityResultList | undefined;
+  /** The identifier of the transaction that was started as part of this Lookup request. Set only when ReadOptions.new_transaction was set in LookupRequest.read_options. */
+  transaction?: string | undefined;
   /** A list of keys that were not looked up due to resource constraints. The order of results in this field is undefined and has no relation to the order of the keys in the input. */
   deferred?: KeyList | undefined;
+  /** Entities found as `ResultType.FULL` entities. The order of results in this field is undefined and has no relation to the order of the keys in the input. */
+  found?: EntityResultList | undefined;
+  /** The time at which these entities were read or found missing. */
+  readTime?: string | undefined;
 }
 /** The request for Datastore.ReserveIds. */
 export interface ReserveIdsRequest {
@@ -566,10 +566,10 @@ export interface ReserveIdsProjectsRequest extends ReserveIdsRequest {
 export interface ReserveIdsResponse {}
 /** The request for Datastore.Rollback. */
 export interface RollbackRequest {
-  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
-  databaseId?: string | undefined;
   /** Required. The transaction identifier, returned by a call to Datastore.BeginTransaction. */
   transaction?: string | undefined;
+  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
+  databaseId?: string | undefined;
   /** Optional. The options for this request. */
   requestOptions?: RequestOptions | undefined;
 }
@@ -581,71 +581,18 @@ export interface RollbackProjectsRequest extends RollbackRequest {
 }
 /** The response for Datastore.Rollback. (an empty message). */
 export interface RollbackResponse {}
-/** A binding parameter for a GQL query. */
-export interface GqlQueryParameter {
-  /** A query cursor. Query cursors are returned in query result batches. */
-  cursor?: string | undefined;
-  /** A value parameter. */
-  value?: Value | undefined;
-}
-export type GqlQueryParameterMap = { [key: string]: GqlQueryParameter | undefined };
-export type GqlQueryParameterList = Array<GqlQueryParameter>;
-/** A [GQL query](https://cloud.google.com/datastore/docs/apis/gql/gql_reference). */
-export interface GqlQuery {
-  /** A string of the format described [here](https://cloud.google.com/datastore/docs/apis/gql/gql_reference). */
-  queryString?: string | undefined;
-  /** When false, the query string must not contain any literals and instead must bind all values. For example, `SELECT * FROM Kind WHERE a = 'string literal'` is not allowed, while `SELECT * FROM Kind WHERE a = @value` is. */
-  allowLiterals?: boolean | undefined;
-  /** For each non-reserved named binding site in the query string, there must be a named parameter with that name, but not necessarily the inverse. Key must match regex `A-Za-z_$*`, must not match regex `__.*__`, and must not be `""`. */
-  namedBindings?: GqlQueryParameterMap | undefined;
-  /** Numbered binding site @1 references the first numbered parameter, effectively using 1-based indexing, rather than the usual 0. For each binding site numbered i in `query_string`, there must be an i-th numbered parameter. The inverse must also be true. */
-  positionalBindings?: GqlQueryParameterList | undefined;
-}
-/** Explain options for the query. */
-export interface ExplainOptions {
-  /** Optional. Whether to execute this query. When false (the default), the query will be planned, returning only metrics from the planning stages. When true, the query will be planned and executed, returning the full query results along with both planning and execution stage metrics. */
-  analyze?: boolean | undefined;
-}
 /** A reference to a property relative to the kind expressions. */
 export interface PropertyReference {
   /** A reference to a property. Requires: * MUST be a dot-delimited (`.`) string of segments, where each segment conforms to entity property name limitations. */
   name?: string | undefined;
 }
-export type PropertyOrderDirectionEnum = "DIRECTION_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
-/** The desired order for a specific property. */
-export interface PropertyOrder {
-  /** The property to order by. */
-  property?: PropertyReference | undefined;
-  /** The direction to order by. Defaults to `ASCENDING`. */
-  direction?: PropertyOrderDirectionEnum | (string & {}) | undefined;
-}
-export type PropertyOrderList = Array<PropertyOrder>;
 /** A representation of a property in a projection. */
 export interface Projection {
   /** The property to project. */
   property?: PropertyReference | undefined;
 }
 export type ProjectionList = Array<Projection>;
-export type FindNearestDistanceMeasureEnum =
-  | "DISTANCE_MEASURE_UNSPECIFIED"
-  | "EUCLIDEAN"
-  | "COSINE"
-  | "DOT_PRODUCT";
-/** Nearest Neighbors search config. The ordering provided by FindNearest supersedes the order_by stage. If multiple documents have the same vector distance, the returned document order is not guaranteed to be stable between queries. */
-export interface FindNearest {
-  /** Required. The Distance Measure to use, required. */
-  distanceMeasure?: FindNearestDistanceMeasureEnum | (string & {}) | undefined;
-  /** Required. An indexed vector property to search upon. Only documents which contain vectors whose dimensionality match the query_vector can be returned. */
-  vectorProperty?: PropertyReference | undefined;
-  /** Required. The query vector that we are searching on. Must be a vector of no more than 2048 dimensions. */
-  queryVector?: Value | undefined;
-  /** Optional. Optional name of the field to output the result of the vector distance calculation. Must conform to entity property limitations. */
-  distanceResultProperty?: string | undefined;
-  /** Optional. Option to specify a threshold for which no less similar documents will be returned. The behavior of the specified `distance_measure` will affect the meaning of the distance threshold. Since DOT_PRODUCT distances increase when the vectors are more similar, the comparison is inverted. * For EUCLIDEAN, COSINE: WHERE distance <= distance_threshold * For DOT_PRODUCT: WHERE distance >= distance_threshold */
-  distanceThreshold?: number | undefined;
-  /** Required. The number of nearest neighbors to return. Must be a positive integer of no more than 100. */
-  limit?: number | undefined;
-}
+export type PropertyReferenceList = Array<PropertyReference>;
 export type PropertyFilterOpEnum =
   | "OPERATOR_UNSPECIFIED"
   | "LESS_THAN"
@@ -659,21 +606,21 @@ export type PropertyFilterOpEnum =
   | "NOT_IN";
 /** A filter on a specific property. */
 export interface PropertyFilter {
-  /** The value to compare the property to. */
-  value?: Value | undefined;
   /** The property to filter by. */
   property?: PropertyReference | undefined;
+  /** The value to compare the property to. */
+  value?: Value | undefined;
   /** The operator to filter by. */
   op?: PropertyFilterOpEnum | (string & {}) | undefined;
 }
-export type FilterList = Array<Filter>;
 export type CompositeFilterOpEnum = "OPERATOR_UNSPECIFIED" | "AND" | "OR";
+export type FilterList = Array<Filter>;
 /** A filter that merges multiple other filters using the given operator. */
 export interface CompositeFilter {
-  /** The list of filters to combine. Requires: * At least one filter is present. */
-  filters?: FilterList | undefined;
   /** The operator for combining multiple filters. */
   op?: CompositeFilterOpEnum | (string & {}) | undefined;
+  /** The list of filters to combine. Requires: * At least one filter is present. */
+  filters?: FilterList | undefined;
 }
 /** A holder for any type of filter. */
 export interface Filter {
@@ -682,7 +629,35 @@ export interface Filter {
   /** A composite filter. */
   compositeFilter?: CompositeFilter | undefined;
 }
-export type PropertyReferenceList = Array<PropertyReference>;
+export type PropertyOrderDirectionEnum = "DIRECTION_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
+/** The desired order for a specific property. */
+export interface PropertyOrder {
+  /** The direction to order by. Defaults to `ASCENDING`. */
+  direction?: PropertyOrderDirectionEnum | (string & {}) | undefined;
+  /** The property to order by. */
+  property?: PropertyReference | undefined;
+}
+export type PropertyOrderList = Array<PropertyOrder>;
+export type FindNearestDistanceMeasureEnum =
+  | "DISTANCE_MEASURE_UNSPECIFIED"
+  | "EUCLIDEAN"
+  | "COSINE"
+  | "DOT_PRODUCT";
+/** Nearest Neighbors search config. The ordering provided by FindNearest supersedes the order_by stage. If multiple documents have the same vector distance, the returned document order is not guaranteed to be stable between queries. */
+export interface FindNearest {
+  /** Required. The number of nearest neighbors to return. Must be a positive integer of no more than 100. */
+  limit?: number | undefined;
+  /** Required. The query vector that we are searching on. Must be a vector of no more than 2048 dimensions. */
+  queryVector?: Value | undefined;
+  /** Required. The Distance Measure to use, required. */
+  distanceMeasure?: FindNearestDistanceMeasureEnum | (string & {}) | undefined;
+  /** Optional. Optional name of the field to output the result of the vector distance calculation. Must conform to entity property limitations. */
+  distanceResultProperty?: string | undefined;
+  /** Optional. Option to specify a threshold for which no less similar documents will be returned. The behavior of the specified `distance_measure` will affect the meaning of the distance threshold. Since DOT_PRODUCT distances increase when the vectors are more similar, the comparison is inverted. * For EUCLIDEAN, COSINE: WHERE distance <= distance_threshold * For DOT_PRODUCT: WHERE distance >= distance_threshold */
+  distanceThreshold?: number | undefined;
+  /** Required. An indexed vector property to search upon. Only documents which contain vectors whose dimensionality match the query_vector can be returned. */
+  vectorProperty?: PropertyReference | undefined;
+}
 /** A representation of a kind. */
 export interface KindExpression {
   /** The name of the kind. */
@@ -691,24 +666,24 @@ export interface KindExpression {
 export type KindExpressionList = Array<KindExpression>;
 /** A query for entities. The query stages are executed in the following order: 1. kind 2. filter 3. projection 4. order + start_cursor + end_cursor 5. offset 6. limit 7. find_nearest */
 export interface Query {
-  /** The order to apply to the query results (if empty, order is unspecified). */
-  order?: PropertyOrderList | undefined;
   /** The projection to return. Defaults to returning all properties. */
   projection?: ProjectionList | undefined;
-  /** An ending point for the query results. Query cursors are returned in query result batches and [can only be used to limit the same query](https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets). */
-  endCursor?: string | undefined;
   /** The maximum number of results to return. Applies after all other constraints. Optional. Unspecified is interpreted as no limit. Must be >= 0 if specified. */
   limit?: number | undefined;
   /** A starting point for the query results. Query cursors are returned in query result batches and [can only be used to continue the same query](https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets). */
   startCursor?: string | undefined;
-  /** Optional. A potential Nearest Neighbors Search. Applies after all other filters and ordering. Finds the closest vector embeddings to the given query vector. */
-  findNearest?: FindNearest | undefined;
-  /** The filter to apply. */
-  filter?: Filter | undefined;
-  /** The number of results to skip. Applies before limit, but after all other constraints. Optional. Must be >= 0 if specified. */
-  offset?: number | undefined;
   /** The properties to make distinct. The query results will contain the first result for each distinct combination of values for the given properties (if empty, all results are returned). Requires: * If `order` is specified, the set of distinct on properties must appear before the non-distinct on properties in `order`. */
   distinctOn?: PropertyReferenceList | undefined;
+  /** The filter to apply. */
+  filter?: Filter | undefined;
+  /** The order to apply to the query results (if empty, order is unspecified). */
+  order?: PropertyOrderList | undefined;
+  /** Optional. A potential Nearest Neighbors Search. Applies after all other filters and ordering. Finds the closest vector embeddings to the given query vector. */
+  findNearest?: FindNearest | undefined;
+  /** The number of results to skip. Applies before limit, but after all other constraints. Optional. Must be >= 0 if specified. */
+  offset?: number | undefined;
+  /** An ending point for the query results. Query cursors are returned in query result batches and [can only be used to limit the same query](https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets). */
+  endCursor?: string | undefined;
   /** The kinds to query (if empty, returns entities of all kinds). Currently at most 1 kind may be specified. */
   kind?: KindExpressionList | undefined;
 }
@@ -717,21 +692,21 @@ export interface Count {
   /** Optional. Optional constraint on the maximum number of entities to count. This provides a way to set an upper bound on the number of entities to scan, limiting latency, and cost. Unspecified is interpreted as no bound. If a zero value is provided, a count result of zero should always be expected. High-Level Example: ``` AGGREGATE COUNT_UP_TO(1000) OVER ( SELECT * FROM k ); ``` Requires: * Must be non-negative when present. */
   upTo?: string | undefined;
 }
-/** Sum of the values of the requested property. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns 0. * Returns a 64-bit integer if all aggregated numbers are integers and the sum result does not overflow. Otherwise, the result is returned as a double. Note that even if all the aggregated values are integers, the result is returned as a double if it cannot fit within a 64-bit signed integer. When this occurs, the returned value will lose precision. * When underflow occurs, floating-point aggregation is non-deterministic. This means that running the same query repeatedly without any changes to the underlying values could produce slightly different results each time. In those cases, values should be stored as integers over floating-point numbers. */
-export interface Sum {
+/** Average of the values of the requested property. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns `NULL`. * Always returns the result as a double. */
+export interface Avg {
   /** The property to aggregate on. */
   property?: PropertyReference | undefined;
 }
-/** Average of the values of the requested property. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns `NULL`. * Always returns the result as a double. */
-export type Avg = Sum;
+/** Sum of the values of the requested property. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns 0. * Returns a 64-bit integer if all aggregated numbers are integers and the sum result does not overflow. Otherwise, the result is returned as a double. Note that even if all the aggregated values are integers, the result is returned as a double if it cannot fit within a 64-bit signed integer. When this occurs, the returned value will lose precision. * When underflow occurs, floating-point aggregation is non-deterministic. This means that running the same query repeatedly without any changes to the underlying values could produce slightly different results each time. In those cases, values should be stored as integers over floating-point numbers. */
+export type Sum = Avg;
 /** Defines an aggregation that produces a single result. */
 export interface Aggregation {
   /** Count aggregator. */
   count?: Count | undefined;
-  /** Sum aggregator. */
-  sum?: Sum | undefined;
   /** Average aggregator. */
-  avg?: Sum | undefined;
+  avg?: Avg | undefined;
+  /** Sum aggregator. */
+  sum?: Avg | undefined;
   /** Optional. Optional name of the property to store the result of the aggregation. If not provided, Datastore will pick a default name following the format `property_`. For example: ``` AGGREGATE COUNT_UP_TO(1) AS count_up_to_1, COUNT_UP_TO(2), COUNT_UP_TO(3) AS count_up_to_3, COUNT(*) OVER ( ... ); ``` becomes: ``` AGGREGATE COUNT_UP_TO(1) AS count_up_to_1, COUNT_UP_TO(2) AS property_1, COUNT_UP_TO(3) AS count_up_to_3, COUNT(*) AS property_2 OVER ( ... ); ``` Requires: * Must be unique across all aggregation aliases. * Conform to entity property name limitations. */
   alias?: string | undefined;
 }
@@ -743,51 +718,53 @@ export interface AggregationQuery {
   /** Optional. Series of aggregations to apply over the results of the `nested_query`. Requires: * A minimum of one and maximum of five aggregations per query. */
   aggregations?: AggregationList | undefined;
 }
+/** A binding parameter for a GQL query. */
+export interface GqlQueryParameter {
+  /** A query cursor. Query cursors are returned in query result batches. */
+  cursor?: string | undefined;
+  /** A value parameter. */
+  value?: Value | undefined;
+}
+export type GqlQueryParameterMap = { [key: string]: GqlQueryParameter | undefined };
+export type GqlQueryParameterList = Array<GqlQueryParameter>;
+/** A [GQL query](https://cloud.google.com/datastore/docs/apis/gql/gql_reference). */
+export interface GqlQuery {
+  /** When false, the query string must not contain any literals and instead must bind all values. For example, `SELECT * FROM Kind WHERE a = 'string literal'` is not allowed, while `SELECT * FROM Kind WHERE a = @value` is. */
+  allowLiterals?: boolean | undefined;
+  /** For each non-reserved named binding site in the query string, there must be a named parameter with that name, but not necessarily the inverse. Key must match regex `A-Za-z_$*`, must not match regex `__.*__`, and must not be `""`. */
+  namedBindings?: GqlQueryParameterMap | undefined;
+  /** A string of the format described [here](https://cloud.google.com/datastore/docs/apis/gql/gql_reference). */
+  queryString?: string | undefined;
+  /** Numbered binding site @1 references the first numbered parameter, effectively using 1-based indexing, rather than the usual 0. For each binding site numbered i in `query_string`, there must be an i-th numbered parameter. The inverse must also be true. */
+  positionalBindings?: GqlQueryParameterList | undefined;
+}
+/** Explain options for the query. */
+export interface ExplainOptions {
+  /** Optional. Whether to execute this query. When false (the default), the query will be planned, returning only metrics from the planning stages. When true, the query will be planned and executed, returning the full query results along with both planning and execution stage metrics. */
+  analyze?: boolean | undefined;
+}
 /** The request for Datastore.RunAggregationQuery. */
 export interface RunAggregationQueryRequest {
+  /** The query to run. */
+  aggregationQuery?: AggregationQuery | undefined;
   /** The GQL query to run. This query must be an aggregation query. */
   gqlQuery?: GqlQuery | undefined;
-  /** Entities are partitioned into subsets, identified by a partition ID. Queries are scoped to a single partition. This partition ID is normalized with the standard default context partition ID. */
-  partitionId?: PartitionId | undefined;
   /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
   explainOptions?: ExplainOptions | undefined;
   /** Optional. The options for this request. */
   requestOptions?: RequestOptions | undefined;
   /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
   databaseId?: string | undefined;
+  /** Entities are partitioned into subsets, identified by a partition ID. Queries are scoped to a single partition. This partition ID is normalized with the standard default context partition ID. */
+  partitionId?: PartitionId | undefined;
   /** The options for this query. */
   readOptions?: ReadOptions | undefined;
-  /** The query to run. */
-  aggregationQuery?: AggregationQuery | undefined;
 }
 export interface RunAggregationQueryProjectsRequest extends RunAggregationQueryRequest {
   /** Required. The ID of the project against which to make the request. */
   projectId: string;
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
   requestParams?: string | undefined;
-}
-/** Execution statistics for the query. */
-export interface ExecutionStats {
-  /** Total number of results returned, including documents, projections, aggregation results, keys. */
-  resultsReturned?: string | undefined;
-  /** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: { "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : { "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" } } */
-  debugStats?: DocumentMap | undefined;
-  /** Total billable read operations. */
-  readOperations?: string | undefined;
-  /** Total time to execute the query in the backend. */
-  executionDuration?: string | undefined;
-}
-/** Planning phase information for the query. */
-export interface PlanSummary {
-  /** The indexes selected for the query. For example: [ {"query_scope": "Collection", "properties": "(foo ASC, __name__ ASC)"}, {"query_scope": "Collection", "properties": "(bar ASC, __name__ ASC)"} ] */
-  indexesUsed?: DocumentMapList | undefined;
-}
-/** Explain metrics for the query. */
-export interface ExplainMetrics {
-  /** Aggregated stats from the execution of the query. Only present when ExplainOptions.analyze is set to true. */
-  executionStats?: ExecutionStats | undefined;
-  /** Planning phase information for the query. */
-  planSummary?: PlanSummary | undefined;
 }
 /** The result of a single bucket from a Datastore aggregation query. The keys of `aggregate_properties` are the same for all results in an aggregation query, unlike entity queries which can have different fields present for each result. */
 export interface AggregationResult {
@@ -805,40 +782,63 @@ export type AggregationResultBatchMoreResultsEnum =
 export interface AggregationResultBatch {
   /** The aggregation results for this batch. */
   aggregationResults?: AggregationResultList | undefined;
-  /** The state of the query after the current batch. Only COUNT(*) aggregations are supported in the initial launch. Therefore, expected result type is limited to `NO_MORE_RESULTS`. */
-  moreResults?: AggregationResultBatchMoreResultsEnum | undefined;
   /** Read timestamp this batch was returned from. In a single transaction, subsequent query result batches for the same query can have a greater timestamp. Each batch's read timestamp is valid for all preceding batches. */
   readTime?: string | undefined;
+  /** The state of the query after the current batch. Only COUNT(*) aggregations are supported in the initial launch. Therefore, expected result type is limited to `NO_MORE_RESULTS`. */
+  moreResults?: AggregationResultBatchMoreResultsEnum | undefined;
+}
+/** Execution statistics for the query. */
+export interface ExecutionStats {
+  /** Total billable read operations. */
+  readOperations?: string | undefined;
+  /** Total time to execute the query in the backend. */
+  executionDuration?: string | undefined;
+  /** Total number of results returned, including documents, projections, aggregation results, keys. */
+  resultsReturned?: string | undefined;
+  /** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: { "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : { "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" } } */
+  debugStats?: DocumentMap | undefined;
+}
+/** Planning phase information for the query. */
+export interface PlanSummary {
+  /** The indexes selected for the query. For example: [ {"query_scope": "Collection", "properties": "(foo ASC, __name__ ASC)"}, {"query_scope": "Collection", "properties": "(bar ASC, __name__ ASC)"} ] */
+  indexesUsed?: DocumentMapList | undefined;
+}
+/** Explain metrics for the query. */
+export interface ExplainMetrics {
+  /** Aggregated stats from the execution of the query. Only present when ExplainOptions.analyze is set to true. */
+  executionStats?: ExecutionStats | undefined;
+  /** Planning phase information for the query. */
+  planSummary?: PlanSummary | undefined;
 }
 /** The response for Datastore.RunAggregationQuery. */
 export interface RunAggregationQueryResponse {
-  /** Query explain metrics. This is only present when the RunAggregationQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
-  explainMetrics?: ExplainMetrics | undefined;
   /** A batch of aggregation results. Always present. */
   batch?: AggregationResultBatch | undefined;
   /** The parsed form of the `GqlQuery` from the request, if it was set. */
   query?: AggregationQuery | undefined;
   /** The identifier of the transaction that was started as part of this RunAggregationQuery request. Set only when ReadOptions.new_transaction was set in RunAggregationQueryRequest.read_options. */
   transaction?: string | undefined;
+  /** Query explain metrics. This is only present when the RunAggregationQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
+  explainMetrics?: ExplainMetrics | undefined;
 }
 /** The request for Datastore.RunQuery. */
 export interface RunQueryRequest {
-  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
-  databaseId?: string | undefined;
   /** Entities are partitioned into subsets, identified by a partition ID. Queries are scoped to a single partition. This partition ID is normalized with the standard default context partition ID. */
   partitionId?: PartitionId | undefined;
-  /** Optional. The options for this request. */
-  requestOptions?: RequestOptions | undefined;
-  /** The query to run. */
-  query?: Query | undefined;
   /** The options for this query. */
   readOptions?: ReadOptions | undefined;
-  /** The GQL query to run. This query must be a non-aggregation query. */
-  gqlQuery?: GqlQuery | undefined;
-  /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
-  explainOptions?: ExplainOptions | undefined;
   /** The properties to return. This field must not be set for a projection query. See LookupRequest.property_mask. */
   propertyMask?: PropertyMask | undefined;
+  /** The query to run. */
+  query?: Query | undefined;
+  /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
+  explainOptions?: ExplainOptions | undefined;
+  /** Optional. The options for this request. */
+  requestOptions?: RequestOptions | undefined;
+  /** The ID of the database against which to make the request. '(default)' is not allowed; please use empty string '' to refer the default database. */
+  databaseId?: string | undefined;
+  /** The GQL query to run. This query must be a non-aggregation query. */
+  gqlQuery?: GqlQuery | undefined;
 }
 export interface RunQueryProjectsRequest extends RunQueryRequest {
   /** Required. The ID of the project against which to make the request. */
@@ -846,46 +846,46 @@ export interface RunQueryProjectsRequest extends RunQueryRequest {
   /** Routing header `project_id={project}&database_id={database}`. Required for named (non-default) databases; the API rejects requests to them without it (HTTP 400 'Missing routing header'). */
   requestParams?: string | undefined;
 }
-export type QueryResultBatchEntityResultTypeEnum =
-  | "RESULT_TYPE_UNSPECIFIED"
-  | "FULL"
-  | "PROJECTION"
-  | "KEY_ONLY";
 export type QueryResultBatchMoreResultsEnum =
   | "MORE_RESULTS_TYPE_UNSPECIFIED"
   | "NOT_FINISHED"
   | "MORE_RESULTS_AFTER_LIMIT"
   | "MORE_RESULTS_AFTER_CURSOR"
   | "NO_MORE_RESULTS";
+export type QueryResultBatchEntityResultTypeEnum =
+  | "RESULT_TYPE_UNSPECIFIED"
+  | "FULL"
+  | "PROJECTION"
+  | "KEY_ONLY";
 /** A batch of results produced by a query. */
 export interface QueryResultBatch {
-  /** A cursor that points to the position after the last skipped result. Will be set when `skipped_results` != 0. */
-  skippedCursor?: string | undefined;
-  /** The result type for every entity in `entity_results`. */
-  entityResultType?: QueryResultBatchEntityResultTypeEnum | undefined;
-  /** The number of results skipped, typically because of an offset. */
-  skippedResults?: number | undefined;
-  /** The results for this batch. */
-  entityResults?: EntityResultList | undefined;
-  /** Read timestamp this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater timestamp. Each batch's read timestamp is valid for all preceding batches. This value will not be set for eventually consistent queries in Cloud Datastore. */
-  readTime?: string | undefined;
-  /** The version number of the snapshot this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater snapshot version number. Each batch's snapshot version is valid for all preceding batches. The value will be zero for eventually consistent queries. */
-  snapshotVersion?: string | undefined;
   /** The state of the query after the current batch. */
   moreResults?: QueryResultBatchMoreResultsEnum | undefined;
   /** A cursor that points to the position after the last result in the batch. */
   endCursor?: string | undefined;
+  /** The result type for every entity in `entity_results`. */
+  entityResultType?: QueryResultBatchEntityResultTypeEnum | undefined;
+  /** The results for this batch. */
+  entityResults?: EntityResultList | undefined;
+  /** The version number of the snapshot this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater snapshot version number. Each batch's snapshot version is valid for all preceding batches. The value will be zero for eventually consistent queries. */
+  snapshotVersion?: string | undefined;
+  /** A cursor that points to the position after the last skipped result. Will be set when `skipped_results` != 0. */
+  skippedCursor?: string | undefined;
+  /** The number of results skipped, typically because of an offset. */
+  skippedResults?: number | undefined;
+  /** Read timestamp this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater timestamp. Each batch's read timestamp is valid for all preceding batches. This value will not be set for eventually consistent queries in Cloud Datastore. */
+  readTime?: string | undefined;
 }
 /** The response for Datastore.RunQuery. */
 export interface RunQueryResponse {
   /** The identifier of the transaction that was started as part of this RunQuery request. Set only when ReadOptions.new_transaction was set in RunQueryRequest.read_options. */
   transaction?: string | undefined;
-  /** Query explain metrics. This is only present when the RunQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
-  explainMetrics?: ExplainMetrics | undefined;
-  /** The parsed form of the `GqlQuery` from the request, if it was set. */
-  query?: Query | undefined;
   /** A batch of query results. This is always present unless running a query under explain-only mode: RunQueryRequest.explain_options was provided and ExplainOptions.analyze was set to false. */
   batch?: QueryResultBatch | undefined;
+  /** The parsed form of the `GqlQuery` from the request, if it was set. */
+  query?: Query | undefined;
+  /** Query explain metrics. This is only present when the RunQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
+  explainMetrics?: ExplainMetrics | undefined;
 }
 export type AllocateIdsProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Allocates IDs for the given keys, which is useful for referencing an entity before it is inserted. */
@@ -1266,8 +1266,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           entityFilter: S.optional(__S(64, __c2, 0)),
-          labels: S.optional(__S(65, __c2, 1)),
           outputUrlPrefix: S.optional(S.String),
+          labels: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1ExportEntitiesRequest" });
     case 1:
@@ -1338,9 +1338,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entityFilter: S.optional(__S(64, __c2, 0)),
-          inputUrl: S.optional(S.String),
           labels: S.optional(__S(65, __c2, 1)),
+          inputUrl: S.optional(S.String),
+          entityFilter: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1ImportEntitiesRequest" });
     case 1:
@@ -1365,10 +1365,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1393,10 +1393,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1423,11 +1423,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.optional(S.String),
+          requestOptions: S.optional(__S(608, __c19, 0)),
           keys: S.optional(__S(544, __c17, 0)),
           propertyMask: S.optional(__S(864, __c27, 0)),
+          databaseId: S.optional(S.String),
           readOptions: S.optional(__S(288, __c9, 0)),
-          requestOptions: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "LookupRequest" });
     case 1:
@@ -1449,11 +1449,11 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          found: S.optional(__S(321, __c10, 1)),
-          transaction: S.optional(S.String),
-          readTime: S.optional(S.String),
           missing: S.optional(__S(321, __c10, 1)),
+          transaction: S.optional(S.String),
           deferred: S.optional(__S(544, __c17, 0)),
+          found: S.optional(__S(321, __c10, 1)),
+          readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "LookupResponse" });
   }
@@ -1463,9 +1463,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          newTransaction: S.optional(__S(706, __c22, 2)),
           readConsistency: S.optional(S.String),
           readTime: S.optional(S.String),
-          newTransaction: S.optional(__S(706, __c22, 2)),
           transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReadOptions" });
@@ -1477,9 +1477,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          entity: S.optional(__S(833, __c26, 1)),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          entity: S.optional(__S(834, __c26, 2)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "EntityResult" });
@@ -1520,8 +1520,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.optional(S.String),
           transaction: S.optional(S.String),
+          databaseId: S.optional(S.String),
           requestOptions: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "RollbackRequest" });
@@ -1555,8 +1555,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(__S(416, __c13, 0)),
-          sum: S.optional(__S(456, __c14, 8)),
-          avg: S.optional(__S(456, __c14, 8)),
+          avg: S.optional(__S(449, __c14, 1)),
+          sum: S.optional(__S(449, __c14, 1)),
           alias: S.optional(S.String),
         }),
       ).annotate({ identifier: "Aggregation" });
@@ -1565,20 +1565,20 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nestedQuery: S.optional(__S(464, __c14, 16)),
+          nestedQuery: S.optional(__S(459, __c14, 11)),
           aggregations: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "AggregationQuery" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gqlQuery: S.optional(__S(451, __c14, 3)),
-          partitionId: S.optional(__S(640, __c20, 0)),
-          explainOptions: S.optional(__S(452, __c14, 4)),
+          aggregationQuery: S.optional(__S(419, __c13, 3)),
+          gqlQuery: S.optional(__S(463, __c14, 15)),
+          explainOptions: S.optional(__S(464, __c14, 16)),
           requestOptions: S.optional(__S(608, __c19, 0)),
           databaseId: S.optional(S.String),
+          partitionId: S.optional(__S(640, __c20, 0)),
           readOptions: S.optional(__S(288, __c9, 0)),
-          aggregationQuery: S.optional(__S(419, __c13, 3)),
         }),
       ).annotate({ identifier: "RunAggregationQueryRequest" });
     case 5:
@@ -1600,7 +1600,7 @@ function __c13(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          aggregateProperties: S.optional(__S(832, __c26, 0)),
+          aggregateProperties: S.optional(__S(833, __c26, 1)),
         }),
       ).annotate({ identifier: "AggregationResult" });
     case 7:
@@ -1609,17 +1609,17 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregationResults: S.optional(__S(423, __c13, 7)),
-          moreResults: S.optional(S.String),
           readTime: S.optional(S.String),
+          moreResults: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregationResultBatch" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          explainMetrics: S.optional(__S(467, __c14, 19)),
           batch: S.optional(__S(424, __c13, 8)),
           query: S.optional(__S(419, __c13, 3)),
           transaction: S.optional(S.String),
+          explainMetrics: S.optional(__S(467, __c14, 19)),
         }),
       ).annotate({ identifier: "RunAggregationQueryResponse" });
   }
@@ -1629,111 +1629,111 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cursor: S.optional(S.String),
-          value: S.optional(__S(835, __c26, 3)),
-        }),
-      ).annotate({ identifier: "GqlQueryParameter" });
-    case 1:
-      return S.Record(S.String, __S(448, __c14, 0));
-    case 2:
-      return S.Array(__S(448, __c14, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          queryString: S.optional(S.String),
-          allowLiterals: S.optional(S.Boolean),
-          namedBindings: S.optional(__S(449, __c14, 1)),
-          positionalBindings: S.optional(__S(450, __c14, 2)),
-        }),
-      ).annotate({ identifier: "GqlQuery" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          analyze: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ExplainOptions" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PropertyReference" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          property: S.optional(__S(448, __c14, 0)),
+        }),
+      ).annotate({ identifier: "Projection" });
+    case 2:
+      return S.Array(__S(449, __c14, 1));
+    case 3:
+      return S.Array(__S(448, __c14, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          property: S.optional(__S(448, __c14, 0)),
+          value: S.optional(__S(837, __c26, 5)),
+          op: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PropertyFilter" });
+    case 5:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(455, __c14, 7)));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          property: S.optional(__S(453, __c14, 5)),
-          direction: S.optional(S.String),
+          op: S.optional(S.String),
+          filters: S.optional(__S(453, __c14, 5)),
         }),
-      ).annotate({ identifier: "PropertyOrder" });
+      ).annotate({ identifier: "CompositeFilter" });
     case 7:
-      return S.Array(__S(454, __c14, 6));
+      return S.suspend(() =>
+        S.Struct({
+          propertyFilter: S.optional(__S(452, __c14, 4)),
+          compositeFilter: S.optional(__S(454, __c14, 6)),
+        }),
+      ).annotate({ identifier: "Filter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          property: S.optional(__S(453, __c14, 5)),
+          direction: S.optional(S.String),
+          property: S.optional(__S(448, __c14, 0)),
         }),
-      ).annotate({ identifier: "Projection" });
+      ).annotate({ identifier: "PropertyOrder" });
     case 9:
       return S.Array(__S(456, __c14, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
+          limit: S.optional(S.Number),
+          queryVector: S.optional(__S(837, __c26, 5)),
           distanceMeasure: S.optional(S.String),
-          vectorProperty: S.optional(__S(453, __c14, 5)),
-          queryVector: S.optional(__S(835, __c26, 3)),
           distanceResultProperty: S.optional(S.String),
           distanceThreshold: S.optional(S.Number),
-          limit: S.optional(S.Number),
+          vectorProperty: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "FindNearest" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(835, __c26, 3)),
-          property: S.optional(__S(453, __c14, 5)),
-          op: S.optional(S.String),
+          projection: S.optional(__S(450, __c14, 2)),
+          limit: S.optional(S.Number),
+          startCursor: S.optional(S.String),
+          distinctOn: S.optional(__S(451, __c14, 3)),
+          filter: S.optional(__S(455, __c14, 7)),
+          order: S.optional(__S(457, __c14, 9)),
+          findNearest: S.optional(__S(458, __c14, 10)),
+          offset: S.optional(S.Number),
+          endCursor: S.optional(S.String),
+          kind: S.optional(__S(451, __c14, 3)),
         }),
-      ).annotate({ identifier: "PropertyFilter" });
+      ).annotate({ identifier: "Query" });
     case 12:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(462, __c14, 14)));
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String),
+          value: S.optional(__S(837, __c26, 5)),
+        }),
+      ).annotate({ identifier: "GqlQueryParameter" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.optional(__S(460, __c14, 12)),
-          op: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CompositeFilter" });
+      return S.Record(S.String, __S(460, __c14, 12));
     case 14:
+      return S.Array(__S(460, __c14, 12));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          propertyFilter: S.optional(__S(459, __c14, 11)),
-          compositeFilter: S.optional(__S(461, __c14, 13)),
+          allowLiterals: S.optional(S.Boolean),
+          namedBindings: S.optional(__S(461, __c14, 13)),
+          queryString: S.optional(S.String),
+          positionalBindings: S.optional(__S(462, __c14, 14)),
         }),
-      ).annotate({ identifier: "Filter" });
-    case 15:
-      return S.Array(__S(453, __c14, 5));
+      ).annotate({ identifier: "GqlQuery" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          order: S.optional(__S(455, __c14, 7)),
-          projection: S.optional(__S(457, __c14, 9)),
-          endCursor: S.optional(S.String),
-          limit: S.optional(S.Number),
-          startCursor: S.optional(S.String),
-          findNearest: S.optional(__S(458, __c14, 10)),
-          filter: S.optional(__S(462, __c14, 14)),
-          offset: S.optional(S.Number),
-          distinctOn: S.optional(__S(463, __c14, 15)),
-          kind: S.optional(__S(463, __c14, 15)),
+          analyze: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Query" });
+      ).annotate({ identifier: "ExplainOptions" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          resultsReturned: S.optional(S.String),
-          debugStats: S.optional(__S(992, __c31, 0)),
           readOperations: S.optional(S.String),
           executionDuration: S.optional(S.String),
+          resultsReturned: S.optional(S.String),
+          debugStats: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "ExecutionStats" });
     case 18:
@@ -1756,14 +1756,14 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.optional(S.String),
           partitionId: S.optional(__S(640, __c20, 0)),
-          requestOptions: S.optional(__S(608, __c19, 0)),
-          query: S.optional(__S(464, __c14, 16)),
           readOptions: S.optional(__S(288, __c9, 0)),
-          gqlQuery: S.optional(__S(451, __c14, 3)),
-          explainOptions: S.optional(__S(452, __c14, 4)),
           propertyMask: S.optional(__S(864, __c27, 0)),
+          query: S.optional(__S(459, __c14, 11)),
+          explainOptions: S.optional(__S(464, __c14, 16)),
+          requestOptions: S.optional(__S(608, __c19, 0)),
+          databaseId: S.optional(S.String),
+          gqlQuery: S.optional(__S(463, __c14, 15)),
         }),
       ).annotate({ identifier: "RunQueryRequest" });
     case 1:
@@ -1785,23 +1785,23 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          skippedCursor: S.optional(S.String),
-          entityResultType: S.optional(S.String),
-          skippedResults: S.optional(S.Number),
-          entityResults: S.optional(__S(321, __c10, 1)),
-          readTime: S.optional(S.String),
-          snapshotVersion: S.optional(S.String),
           moreResults: S.optional(S.String),
           endCursor: S.optional(S.String),
+          entityResultType: S.optional(S.String),
+          entityResults: S.optional(__S(321, __c10, 1)),
+          snapshotVersion: S.optional(S.String),
+          skippedCursor: S.optional(S.String),
+          skippedResults: S.optional(S.Number),
+          readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryResultBatch" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           transaction: S.optional(S.String),
-          explainMetrics: S.optional(__S(467, __c14, 19)),
-          query: S.optional(__S(464, __c14, 16)),
           batch: S.optional(__S(482, __c15, 2)),
+          query: S.optional(__S(459, __c14, 11)),
+          explainMetrics: S.optional(__S(467, __c14, 19)),
         }),
       ).annotate({ identifier: "RunQueryResponse" });
   }
@@ -1867,17 +1867,17 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.optional(S.String),
           namespaceId: S.optional(S.String),
           projectId: S.optional(S.String),
+          databaseId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartitionId" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           kind: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "PathElement" });
     case 2:
@@ -1896,9 +1896,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transactionOptions: S.optional(__S(706, __c22, 2)),
           databaseId: S.optional(S.String),
           requestOptions: S.optional(__S(608, __c19, 0)),
+          transactionOptions: S.optional(__S(706, __c22, 2)),
         }),
       ).annotate({ identifier: "BeginTransactionRequest" });
     case 1:
@@ -1930,20 +1930,20 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          previousTransaction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReadWrite" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReadOnly" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          previousTransaction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReadWrite" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          readWrite: S.optional(__S(704, __c22, 0)),
-          readOnly: S.optional(__S(705, __c22, 1)),
+          readOnly: S.optional(__S(704, __c22, 0)),
+          readWrite: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "TransactionOptions" });
   }
@@ -1975,13 +1975,13 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          removeAllFromArray: S.optional(__S(837, __c26, 5)),
-          maximum: S.optional(__S(835, __c26, 3)),
-          minimum: S.optional(__S(835, __c26, 3)),
-          appendMissingElements: S.optional(__S(837, __c26, 5)),
-          setToServerValue: S.optional(S.String),
-          increment: S.optional(__S(835, __c26, 3)),
           property: S.optional(S.String),
+          minimum: S.optional(__S(837, __c26, 5)),
+          increment: S.optional(__S(837, __c26, 5)),
+          appendMissingElements: S.optional(__S(836, __c26, 4)),
+          setToServerValue: S.optional(S.String),
+          removeAllFromArray: S.optional(__S(836, __c26, 4)),
+          maximum: S.optional(__S(837, __c26, 5)),
         }),
       ).annotate({ identifier: "PropertyTransform" });
     case 1:
@@ -1989,15 +1989,15 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          propertyTransforms: S.optional(__S(801, __c25, 1)),
-          upsert: S.optional(__S(833, __c26, 1)),
           baseVersion: S.optional(S.String),
           delete: S.optional(__S(643, __c20, 3)),
           propertyMask: S.optional(__S(864, __c27, 0)),
-          insert: S.optional(__S(833, __c26, 1)),
-          updateTime: S.optional(S.String),
           conflictResolutionStrategy: S.optional(S.String),
-          update: S.optional(__S(833, __c26, 1)),
+          propertyTransforms: S.optional(__S(801, __c25, 1)),
+          update: S.optional(__S(834, __c26, 2)),
+          upsert: S.optional(__S(834, __c26, 2)),
+          insert: S.optional(__S(834, __c26, 2)),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Mutation" });
     case 3:
@@ -2005,12 +2005,12 @@ function __c25(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          singleUseTransaction: S.optional(__S(706, __c22, 2)),
-          mode: S.optional(S.String),
-          transaction: S.optional(S.String),
           databaseId: S.optional(S.String),
-          requestOptions: S.optional(__S(608, __c19, 0)),
+          singleUseTransaction: S.optional(__S(706, __c22, 2)),
           mutations: S.optional(__S(803, __c25, 3)),
+          mode: S.optional(S.String),
+          requestOptions: S.optional(__S(608, __c19, 0)),
+          transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommitRequest" });
     case 5:
@@ -2032,12 +2032,12 @@ function __c25(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(__S(643, __c20, 3)),
-          conflictDetected: S.optional(S.Boolean),
-          transformResults: S.optional(__S(836, __c26, 4)),
-          version: S.optional(S.String),
           updateTime: S.optional(S.String),
+          transformResults: S.optional(__S(835, __c26, 3)),
+          version: S.optional(S.String),
           createTime: S.optional(S.String),
+          conflictDetected: S.optional(S.Boolean),
+          key: S.optional(__S(643, __c20, 3)),
         }),
       ).annotate({ identifier: "MutationResult" });
     case 7:
@@ -2045,9 +2045,9 @@ function __c25(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          indexUpdates: S.optional(S.Number),
           mutationResults: S.optional(__S(807, __c25, 7)),
           commitTime: S.optional(S.String),
+          indexUpdates: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CommitResponse" });
   }
@@ -2055,50 +2055,50 @@ function __c25(j: number): any {
 function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(
-        S.String,
-        /*@__PURE__*/ S.suspend(() => __S(835, __c26, 3)),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(__S(643, __c20, 3)),
-          properties: S.optional(__S(832, __c26, 0)),
-        }),
-      ).annotate({ identifier: "Entity" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           latitude: S.optional(S.Number),
           longitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatLng" });
-    case 3:
+    case 1:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(837, __c26, 5)),
+      );
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          keyValue: S.optional(__S(643, __c20, 3)),
-          stringValue: S.optional(S.String),
-          integerValue: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
-          arrayValue: S.optional(S.suspend(() => __S(837, __c26, 5))),
-          meaning: S.optional(S.Number),
-          entityValue: S.optional(__S(833, __c26, 1)),
-          booleanValue: S.optional(S.Boolean),
-          geoPointValue: S.optional(__S(834, __c26, 2)),
-          blobValue: S.optional(S.String),
-          excludeFromIndexes: S.optional(S.Boolean),
-          timestampValue: S.optional(S.String),
-          nullValue: S.optional(S.String),
+          key: S.optional(__S(643, __c20, 3)),
+          properties: S.optional(__S(833, __c26, 1)),
         }),
-      ).annotate({ identifier: "Value" });
+      ).annotate({ identifier: "Entity" });
+    case 3:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(837, __c26, 5)));
     case 4:
-      return S.Array(__S(835, __c26, 3));
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(835, __c26, 3)),
+        }),
+      ).annotate({ identifier: "ArrayValue" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(836, __c26, 4)),
+          excludeFromIndexes: S.optional(S.Boolean),
+          blobValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
+          nullValue: S.optional(S.String),
+          timestampValue: S.optional(S.String),
+          geoPointValue: S.optional(__S(832, __c26, 0)),
+          integerValue: S.optional(S.String),
+          keyValue: S.optional(__S(643, __c20, 3)),
+          booleanValue: S.optional(S.Boolean),
+          meaning: S.optional(S.Number),
+          entityValue: S.optional(__S(834, __c26, 2)),
+          stringValue: S.optional(S.String),
+          arrayValue: S.optional(__S(836, __c26, 4)),
         }),
-      ).annotate({ identifier: "ArrayValue" });
+      ).annotate({ identifier: "Value" });
   }
 }
 function __c27(j: number): any {
@@ -2135,8 +2135,8 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           direction: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1IndexedProperty" });
     case 1:
@@ -2144,12 +2144,12 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
           properties: S.optional(__S(929, __c29, 1)),
           ancestor: S.optional(S.String),
-          projectId: S.optional(S.String),
-          state: S.optional(S.String),
-          indexId: S.optional(S.String),
           kind: S.optional(S.String),
+          indexId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1Index" });
   }
@@ -2159,18 +2159,18 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(993, __c31, 1)),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          response: S.optional(__S(992, __c31, 0)),
           error: S.optional(__S(960, __c30, 0)),
+          name: S.optional(S.String),
           metadata: S.optional(__S(992, __c31, 0)),
+          response: S.optional(__S(992, __c31, 0)),
           done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });

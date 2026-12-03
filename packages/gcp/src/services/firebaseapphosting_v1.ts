@@ -93,6 +93,18 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringMap = { [key: string]: string | undefined };
+/** The connection to an external source repository to watch for event-driven updates to the backend. */
+export interface Codebase {
+  /** Required. The resource name for the Developer Connect [`gitRepositoryLink`](https://cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.connections.gitRepositoryLinks) connected to this backend, in the format: `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{repositoryLink}` The connection for the `gitRepositoryLink` must made be using the Firebase App Hosting GitHub App via the Firebase Console. */
+  repository?: string | undefined;
+  /** Optional. If `repository` is provided, the directory relative to the root of the repository to use as the root for the deployed web app. Defaults to use the root of the repository if not provided. If deploying a [monorepo](https://firebase.google.com/docs/app-hosting/monorepos), this should be the directory that contains the `package.json` or `apphosting.yaml` file. */
+  rootDirectory?: string | undefined;
+}
+export type BackendServingLocalityEnum =
+  | "SERVING_LOCALITY_UNSPECIFIED"
+  | "REGIONAL_STRICT"
+  | "GLOBAL_ACCESS";
 /** A managed Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service). */
 export interface RunService {
   /** Optional. The name of the Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service), in the format: `projects/{project}/locations/{location}/services/{serviceId}` */
@@ -104,68 +116,56 @@ export interface ManagedResource {
   runService?: RunService | undefined;
 }
 export type ManagedResourceList = Array<ManagedResource>;
-export type BackendServingLocalityEnum =
-  | "SERVING_LOCALITY_UNSPECIFIED"
-  | "REGIONAL_STRICT"
-  | "GLOBAL_ACCESS";
-export type StringMap = { [key: string]: string | undefined };
-/** The connection to an external source repository to watch for event-driven updates to the backend. */
-export interface Codebase {
-  /** Optional. If `repository` is provided, the directory relative to the root of the repository to use as the root for the deployed web app. Defaults to use the root of the repository if not provided. If deploying a [monorepo](https://firebase.google.com/docs/app-hosting/monorepos), this should be the directory that contains the `package.json` or `apphosting.yaml` file. */
-  rootDirectory?: string | undefined;
-  /** Required. The resource name for the Developer Connect [`gitRepositoryLink`](https://cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.connections.gitRepositoryLinks) connected to this backend, in the format: `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{repositoryLink}` The connection for the `gitRepositoryLink` must made be using the Firebase App Hosting GitHub App via the Firebase Console. */
-  repository?: string | undefined;
-}
 /** A backend is the primary resource of App Hosting. */
 export interface Backend {
-  /** Optional. The environment name of the backend, used to load environment variables from environment specific configuration. */
-  environment?: string | undefined;
-  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
-  etag?: string | undefined;
-  /** Output only. A list of the resources managed by this backend. */
-  managedResources?: ManagedResourceList | undefined;
-  /** Required. Immutable. Specifies how App Hosting will serve the content for this backend. It will either be contained to a single region (REGIONAL_STRICT) or allowed to use App Hosting's global-replicated serving infrastructure (GLOBAL_ACCESS). */
-  servingLocality?: BackendServingLocalityEnum | (string & {}) | undefined;
-  /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
-  labels?: StringMap | undefined;
-  /** Optional. The [ID of a Web App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id) associated with the backend. */
-  appId?: string | undefined;
   /** Output only. Time at which the backend was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Time at which the backend was deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. The primary URI to communicate with the backend. */
-  uri?: string | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
   /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
   annotations?: StringMap | undefined;
-  /** Optional. If specified, the connection to an external source repository to watch for event-driven updates to the backend. */
-  codebase?: Codebase | undefined;
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
   /** Optional. Human-readable name. 63 character limit. */
   displayName?: string | undefined;
-  /** Output only. A field that, if true, indicates that the system is working to make adjustments to the backend during a LRO. */
-  reconciling?: boolean | undefined;
-  /** Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default. */
-  requestLogsDisabled?: boolean | undefined;
-  /** Output only. Time at which the backend was created. */
-  createTime?: string | undefined;
+  /** Optional. If specified, the connection to an external source repository to watch for event-driven updates to the backend. */
+  codebase?: Codebase | undefined;
+  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
+  etag?: string | undefined;
+  /** Required. Immutable. Specifies how App Hosting will serve the content for this backend. It will either be contained to a single region (REGIONAL_STRICT) or allowed to use App Hosting's global-replicated serving infrastructure (GLOBAL_ACCESS). */
+  servingLocality?: BackendServingLocalityEnum | (string & {}) | undefined;
+  /** Optional. The environment name of the backend, used to load environment variables from environment specific configuration. */
+  environment?: string | undefined;
   /** Optional. Deprecated: Use `environment` instead. */
   mode?: string | undefined;
-  /** Required. The name of the service account used for Cloud Build and Cloud Run. Should have the role roles/firebaseapphosting.computeRunner or equivalent permissions. */
-  serviceAccount?: string | undefined;
   /** Identifier. The resource name of the backend. Format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   name?: string | undefined;
+  /** Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default. */
+  requestLogsDisabled?: boolean | undefined;
+  /** Output only. A field that, if true, indicates that the system is working to make adjustments to the backend during a LRO. */
+  reconciling?: boolean | undefined;
+  /** Required. The name of the service account used for Cloud Build and Cloud Run. Should have the role roles/firebaseapphosting.computeRunner or equivalent permissions. */
+  serviceAccount?: string | undefined;
+  /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
+  labels?: StringMap | undefined;
+  /** Output only. A list of the resources managed by this backend. */
+  managedResources?: ManagedResourceList | undefined;
+  /** Output only. Time at which the backend was deleted. */
+  deleteTime?: string | undefined;
+  /** Optional. The [ID of a Web App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id) associated with the backend. */
+  appId?: string | undefined;
+  /** Output only. The primary URI to communicate with the backend. */
+  uri?: string | undefined;
+  /** Output only. Time at which the backend was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackendsRequest extends Backend {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. A parent name of the form `projects/{project}/locations/{locationId}`. */
   parent: string;
-  /** Required. Id of the backend. Also used as the service ID for Cloud Run, and as part of the default domain name. */
-  backendId?: string | undefined;
   /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. */
   validateOnly?: boolean | undefined;
+  /** Required. Id of the backend. Also used as the service ID for Cloud Run, and as part of the default domain name. */
+  backendId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -180,16 +180,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export type Firebaseapphosting_ErrorErrorSourceEnum =
   | "ERROR_SOURCE_UNSPECIFIED"
@@ -197,14 +197,89 @@ export type Firebaseapphosting_ErrorErrorSourceEnum =
   | "CLOUD_RUN";
 /** The container for the rpc status and source for any errors found during the build process. */
 export interface Firebaseapphosting_Error {
-  /** Output only. A status and (human readable) error message for the build, if in a `FAILED` state. */
-  error?: Status | undefined;
   /** Output only. The source of the error for the build, if in a `FAILED` state. */
   errorSource?: Firebaseapphosting_ErrorErrorSourceEnum | (string & {}) | undefined;
   /** Output only. Resource link */
   cloudResource?: string | undefined;
+  /** Output only. A status and (human readable) error message for the build, if in a `FAILED` state. */
+  error?: Status | undefined;
 }
 export type Firebaseapphosting_ErrorList = Array<Firebaseapphosting_Error>;
+/** Deprecated: Not used. Metadata for the user who started the build. */
+export interface SourceUserMetadata {
+  /** Output only. Deprecated: Not used. The user-chosen displayname. May be empty. */
+  displayName?: string | undefined;
+  /** Output only. Deprecated: Not used. The account email linked to the EUC that created the build. May be a service account or other robot account. */
+  email?: string | undefined;
+  /** Output only. Deprecated: Not used. The URI of a profile photo associated with the user who created the build. */
+  imageUri?: string | undefined;
+}
+/** The URI of an storage archive or a signed URL to use as the build source. */
+export interface ArchiveSource {
+  /** Optional. The directory relative to the root of the archive to use as the root for the deployed web app. Defaults to use the root of the repository if not provided. If deploying a [monorepo](https://firebase.google.com/docs/app-hosting/monorepos), this should be the directory that contains the `package.json` or `apphosting.yaml` file. */
+  rootDirectory?: string | undefined;
+  /** Optional. Deprecated: Not used. The author contained in the metadata of a version control change. */
+  author?: SourceUserMetadata | undefined;
+  /** URI to an archive in Cloud Storage. The object must be a zipped (.zip) or gzipped archive file (.tar.gz) containing source to deploy. */
+  userStorageUri?: string | undefined;
+  /** Optional. An optional message that describes the uploaded version of the source code. */
+  description?: string | undefined;
+  /** Signed URL to an archive in a storage bucket. */
+  externalSignedUri?: string | undefined;
+}
+/** Version control metadata for a user associated with a resolved codebase. Currently assumes a Git user. */
+export interface UserMetadata {
+  /** Output only. The URI of an image file associated with the user's account in an external source control provider, if available. */
+  imageUri?: string | undefined;
+  /** Output only. The 'email' field in a Git user's git.config, if available. */
+  email?: string | undefined;
+  /** Output only. The 'name' field in a Git user's git.config. Required by Git. */
+  displayName?: string | undefined;
+}
+/** A codebase source, representing the state of the codebase that the build will be created at. */
+export interface CodebaseSource {
+  /** Output only. The message of a codebase change. */
+  commitMessage?: string | undefined;
+  /** Output only. The time the change was made. */
+  commitTime?: string | undefined;
+  /** The branch in the codebase to build from, using the latest commit. */
+  branch?: string | undefined;
+  /** Output only. The author contained in the metadata of a version control change. */
+  author?: UserMetadata | undefined;
+  /** Output only. The resource name for the Developer Connect [`gitRepositoryLink`](https://cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.connections.gitRepositoryLinks) used for this build, in the format: `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{repositoryLink}` */
+  repository?: string | undefined;
+  /** Output only. The human-friendly name to use for this Codebase when displaying a build. We use the first eight characters of the SHA-1 hash for GitHub.com. */
+  displayName?: string | undefined;
+  /** The commit in the codebase to build from. */
+  commit?: string | undefined;
+  /** Output only. A URI linking to the codebase on an hosting provider's website. May not be valid if the commit has been rebased or force-pushed out of existence in the linked repository. */
+  uri?: string | undefined;
+  /** Output only. The full SHA-1 hash of a Git commit, if available. */
+  hash?: string | undefined;
+}
+/** The URI of an Artifact Registry [container image](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.dockerImages) to use as the build source. */
+export interface ContainerSource {
+  /** Required. A URI representing a container for the backend to use. */
+  image?: string | undefined;
+}
+/** The source for the build. */
+export interface BuildSource {
+  /** An archive source. */
+  archive?: ArchiveSource | undefined;
+  /** A codebase source. */
+  codebase?: CodebaseSource | undefined;
+  /** An Artifact Registry container image source. */
+  container?: ContainerSource | undefined;
+}
+export type BuildStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "BUILDING"
+  | "BUILT"
+  | "DEPLOYING"
+  | "READY"
+  | "FAILED"
+  | "SKIPPED"
+  | "EXPIRED";
 export type EnvironmentVariableOriginEnum =
   | "ORIGIN_UNSPECIFIED"
   | "BACKEND_OVERRIDES"
@@ -220,177 +295,102 @@ export type EnvironmentVariableAvailabilityItemEnumList = Array<
 >;
 /** Environment variables for this build. */
 export interface EnvironmentVariable {
-  /** A plaintext value. This value is encrypted at rest, but all project readers can view the value when reading your backend configuration. */
-  value?: string | undefined;
+  /** A fully qualified secret version. The value of the secret will be accessed once while building the application and once per cold start of the container at runtime. The service account used by Cloud Build and by Cloud Run must each have the `secretmanager.versions.access` permission on the secret. */
+  secret?: string | undefined;
   /** Output only. Specific detail about the source. For APPHOSTING_YAML origins, this will contain the exact filename, such as "apphosting.yaml" or "apphosting.staging.yaml". */
   originFileName?: string | undefined;
+  /** A plaintext value. This value is encrypted at rest, but all project readers can view the value when reading your backend configuration. */
+  value?: string | undefined;
   /** Output only. The high-level origin category of the environment variable. */
   origin?: EnvironmentVariableOriginEnum | (string & {}) | undefined;
   /** Required. The name of the environment variable. The environment variables reserved by [Cloud Run](https://docs.cloud.google.com/run/docs/configuring/services/environment-variables#reserved) should not be set. Additionally, variable names cannot start with "X_FIREBASE_". */
   variable?: string | undefined;
   /** Optional. Where this variable should be made available. If left unspecified, will be available in both BUILD and BACKEND. */
   availability?: EnvironmentVariableAvailabilityItemEnumList | undefined;
-  /** A fully qualified secret version. The value of the secret will be accessed once while building the application and once per cold start of the container at runtime. The service account used by Cloud Build and by Cloud Run must each have the `secretmanager.versions.access` permission on the secret. */
-  secret?: string | undefined;
 }
 export type EnvironmentVariableList = Array<EnvironmentVariable>;
 /** Configuration applied to the Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service). */
 export interface RunConfig {
-  /** Optional. Number of CPUs used for each serving instance. By default, cpu defaults to the Cloud Run's default of 1.0. CPU can be set to value 1, 2, 4, 6, or 8 CPUs, and for less than 1 CPU, a value from 0.08 to less than 1.00, in increments of 0.01. If you set a value of less than 1 CPU, you must set concurrency to 1, and CPU will only be allocated during request processing. Increasing CPUs limit may require increase in memory limits: - 4 CPUs: at least 2 GiB - 6 CPUs: at least 4 GiB - 8 CPUs: at least 4 GiB */
-  cpu?: number | undefined;
   /** Optional. Amount of memory allocated for each serving instance in MiB. By default, memory defaults to the Cloud Run's default where each instance is allocated 512 MiB of memory. Memory can be set to any integer value between 128 to 32768. Increasing memory limit may require increase in CPUs limits: - Over 4 GiB: at least 2 CPUs - Over 8 GiB: at least 4 CPUs - Over 16 GiB: at least 6 CPUs - Over 24 GiB: at least 8 CPUs */
   memoryMib?: number | undefined;
-  /** Optional. Maximum number of requests that each Cloud Run instance can receive. By default, each instance can receive Cloud Run's default of up to 80 requests at the same time. Concurrency can be set to any integer value up to 1000. */
-  concurrency?: number | undefined;
-  /** Optional. Number of Cloud Run instances to maintain at maximum for each revision. By default, each Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service) scales out to Cloud Run's default of a maximum of 100 instances. The maximum max_instances limit is based on your quota. See https://cloud.google.com/run/docs/configuring/max-instances#limits. */
-  maxInstances?: number | undefined;
   /** Optional. Number of Cloud Run instances to maintain at minimum for each Cloud Run Service. By default, there are no minimum. Even if the service splits traffic across multiple revisions, the total number of instances for a service will be capped at this value. */
   minInstances?: number | undefined;
+  /** Optional. Number of CPUs used for each serving instance. By default, cpu defaults to the Cloud Run's default of 1.0. CPU can be set to value 1, 2, 4, 6, or 8 CPUs, and for less than 1 CPU, a value from 0.08 to less than 1.00, in increments of 0.01. If you set a value of less than 1 CPU, you must set concurrency to 1, and CPU will only be allocated during request processing. Increasing CPUs limit may require increase in memory limits: - 4 CPUs: at least 2 GiB - 6 CPUs: at least 4 GiB - 8 CPUs: at least 4 GiB */
+  cpu?: number | undefined;
+  /** Optional. Number of Cloud Run instances to maintain at maximum for each revision. By default, each Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service) scales out to Cloud Run's default of a maximum of 100 instances. The maximum max_instances limit is based on your quota. See https://cloud.google.com/run/docs/configuring/max-instances#limits. */
+  maxInstances?: number | undefined;
+  /** Optional. Maximum number of requests that each Cloud Run instance can receive. By default, each instance can receive Cloud Run's default of up to 80 requests at the same time. Concurrency can be set to any integer value up to 1000. */
+  concurrency?: number | undefined;
 }
 /** Additional configuration of the backend for this build. */
 export interface Config {
-  /** Output only. [OUTPUT_ONLY] This field represents all environment variables employed during both the build and runtime. This list reflects the result of merging variables from all sources (Backend.override_env, Build.Config.env, YAML, defaults, system). Each variable includes its `origin` */
-  effectiveEnv?: EnvironmentVariableList | undefined;
-  /** Optional. Additional configuration of the Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service). */
-  runConfig?: RunConfig | undefined;
   /** Optional. Supplied environment variables for a specific build. Provided at Build creation time and immutable afterwards. This field is only applicable for Builds using a build image - (e.g., ContainerSource or ArchiveSource with locally_built_source) Attempts to set this for other build types will result in an error */
   env?: EnvironmentVariableList | undefined;
+  /** Optional. Additional configuration of the Cloud Run [`service`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services#resource:-service). */
+  runConfig?: RunConfig | undefined;
+  /** Output only. [OUTPUT_ONLY] This field represents all environment variables employed during both the build and runtime. This list reflects the result of merging variables from all sources (Backend.override_env, Build.Config.env, YAML, defaults, system). Each variable includes its `origin` */
+  effectiveEnv?: EnvironmentVariableList | undefined;
 }
-/** Version control metadata for a user associated with a resolved codebase. Currently assumes a Git user. */
-export interface UserMetadata {
-  /** Output only. The 'name' field in a Git user's git.config. Required by Git. */
-  displayName?: string | undefined;
-  /** Output only. The URI of an image file associated with the user's account in an external source control provider, if available. */
-  imageUri?: string | undefined;
-  /** Output only. The 'email' field in a Git user's git.config, if available. */
-  email?: string | undefined;
-}
-/** A codebase source, representing the state of the codebase that the build will be created at. */
-export interface CodebaseSource {
-  /** Output only. The full SHA-1 hash of a Git commit, if available. */
-  hash?: string | undefined;
-  /** Output only. The human-friendly name to use for this Codebase when displaying a build. We use the first eight characters of the SHA-1 hash for GitHub.com. */
-  displayName?: string | undefined;
-  /** Output only. The resource name for the Developer Connect [`gitRepositoryLink`](https://cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.connections.gitRepositoryLinks) used for this build, in the format: `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{repositoryLink}` */
-  repository?: string | undefined;
-  /** Output only. The time the change was made. */
-  commitTime?: string | undefined;
-  /** Output only. The message of a codebase change. */
-  commitMessage?: string | undefined;
-  /** The commit in the codebase to build from. */
-  commit?: string | undefined;
-  /** The branch in the codebase to build from, using the latest commit. */
-  branch?: string | undefined;
-  /** Output only. A URI linking to the codebase on an hosting provider's website. May not be valid if the commit has been rebased or force-pushed out of existence in the linked repository. */
-  uri?: string | undefined;
-  /** Output only. The author contained in the metadata of a version control change. */
-  author?: UserMetadata | undefined;
-}
-/** Deprecated: Not used. Metadata for the user who started the build. */
-export interface SourceUserMetadata {
-  /** Output only. Deprecated: Not used. The user-chosen displayname. May be empty. */
-  displayName?: string | undefined;
-  /** Output only. Deprecated: Not used. The URI of a profile photo associated with the user who created the build. */
-  imageUri?: string | undefined;
-  /** Output only. Deprecated: Not used. The account email linked to the EUC that created the build. May be a service account or other robot account. */
-  email?: string | undefined;
-}
-/** The URI of an storage archive or a signed URL to use as the build source. */
-export interface ArchiveSource {
-  /** URI to an archive in Cloud Storage. The object must be a zipped (.zip) or gzipped archive file (.tar.gz) containing source to deploy. */
-  userStorageUri?: string | undefined;
-  /** Optional. An optional message that describes the uploaded version of the source code. */
-  description?: string | undefined;
-  /** Optional. Deprecated: Not used. The author contained in the metadata of a version control change. */
-  author?: SourceUserMetadata | undefined;
-  /** Optional. The directory relative to the root of the archive to use as the root for the deployed web app. Defaults to use the root of the repository if not provided. If deploying a [monorepo](https://firebase.google.com/docs/app-hosting/monorepos), this should be the directory that contains the `package.json` or `apphosting.yaml` file. */
-  rootDirectory?: string | undefined;
-  /** Signed URL to an archive in a storage bucket. */
-  externalSignedUri?: string | undefined;
-}
-/** The URI of an Artifact Registry [container image](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.dockerImages) to use as the build source. */
-export interface ContainerSource {
-  /** Required. A URI representing a container for the backend to use. */
-  image?: string | undefined;
-}
-/** The source for the build. */
-export interface BuildSource {
-  /** A codebase source. */
-  codebase?: CodebaseSource | undefined;
-  /** An archive source. */
-  archive?: ArchiveSource | undefined;
-  /** An Artifact Registry container image source. */
-  container?: ContainerSource | undefined;
-}
-export type BuildStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "BUILDING"
-  | "BUILT"
-  | "DEPLOYING"
-  | "READY"
-  | "FAILED"
-  | "SKIPPED"
-  | "EXPIRED";
 /** A single build for a backend, at a specific point codebase reference tag and point in time. Encapsulates several resources, including an Artifact Registry container image, a Cloud Build invocation that built the image, and the Cloud Run revision that uses that image. */
 export interface Build {
-  /** Optional. Human-readable name. 63 character limit. */
-  displayName?: string | undefined;
-  /** Output only. A field that, if true, indicates that the build has an ongoing LRO. */
-  reconciling?: boolean | undefined;
-  /** Output only. A list of all errors that occurred during an App Hosting build. */
-  errors?: Firebaseapphosting_ErrorList | undefined;
-  /** Optional. Additional configuration of the service. */
-  config?: Config | undefined;
+  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
+  annotations?: StringMap | undefined;
   /** Output only. The Artifact Registry [container image](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.dockerImages) URI, used by the Cloud Run [`revision`](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.services.revisions) for this build. */
   image?: string | undefined;
+  /** Output only. A list of all errors that occurred during an App Hosting build. */
+  errors?: Firebaseapphosting_ErrorList | undefined;
+  /** Identifier. The resource name of the build. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/builds/{buildId}`. */
+  name?: string | undefined;
   /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
   etag?: string | undefined;
   /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
   labels?: StringMap | undefined;
-  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
-  annotations?: StringMap | undefined;
-  /** Required. Immutable. The source for the build. */
-  source?: BuildSource | undefined;
-  /** Output only. Time at which the build was created. */
-  createTime?: string | undefined;
-  /** Identifier. The resource name of the build. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/builds/{buildId}`. */
-  name?: string | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
-  /** Output only. The location of the [Cloud Build logs](https://cloud.google.com/build/docs/view-build-results) for the build process. */
-  buildLogsUri?: string | undefined;
   /** Output only. The environment name of the backend when this build was created. */
   environment?: string | undefined;
+  /** Required. Immutable. The source for the build. */
+  source?: BuildSource | undefined;
+  /** Output only. The location of the [Cloud Build logs](https://cloud.google.com/build/docs/view-build-results) for the build process. */
+  buildLogsUri?: string | undefined;
+  /** Optional. Human-readable name. 63 character limit. */
+  displayName?: string | undefined;
   /** Output only. Time at which the build was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Time at which the build was deleted. */
-  deleteTime?: string | undefined;
+  /** Output only. Time at which the build was created. */
+  createTime?: string | undefined;
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
+  /** Output only. A field that, if true, indicates that the build has an ongoing LRO. */
+  reconciling?: boolean | undefined;
   /** Output only. The state of the build. */
   state?: BuildStateEnum | (string & {}) | undefined;
+  /** Optional. Additional configuration of the service. */
+  config?: Config | undefined;
+  /** Output only. Time at which the build was deleted. */
+  deleteTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackendsBuildsRequest extends Build {
-  /** Required. Desired ID of the build being created. */
-  buildId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
-  parent: string;
   /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. */
   validateOnly?: boolean | undefined;
+  /** Required. Desired ID of the build being created. */
+  buildId?: string | undefined;
+  /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
+  parent: string;
 }
+export type DomainTypeEnum = "TYPE_UNSPECIFIED" | "DEFAULT" | "CUSTOM";
 /** Specifies redirect behavior for a domain. */
 export interface Redirect {
-  /** Required. The URI of the redirect's intended destination. This URI will be prepended to the original request path. URI without a scheme are assumed to be HTTPS. */
-  uri?: string | undefined;
   /** Optional. The status code to use in a redirect response. Must be a valid HTTP 3XX status code. Defaults to 302 if not present. */
   status?: string | undefined;
+  /** Required. The URI of the redirect's intended destination. This URI will be prepended to the original request path. URI without a scheme are assumed to be HTTPS. */
+  uri?: string | undefined;
 }
 /** Indicates whether App Hosting will serve content on the domain. */
 export interface ServingBehavior {
   /** Optional. Redirect behavior for a domain, if provided. */
   redirect?: Redirect | undefined;
 }
-export type StatusList = Array<Status>;
 export type CustomDomainStatusCertStateEnum =
   | "CERT_STATE_UNSPECIFIED"
   | "CERT_PREPARING"
@@ -407,52 +407,6 @@ export type CustomDomainStatusHostStateEnum =
   | "HOST_CONFLICT"
   | "HOST_WRONG_SHARD"
   | "HOST_ACTIVE";
-export type DnsRecordTypeEnum = "TYPE_UNSPECIFIED" | "A" | "CNAME" | "TXT" | "AAAA" | "CAA";
-export type DnsRecordRelevantStateItemEnum =
-  | "CUSTOM_DOMAIN_STATE_UNSPECIFIED"
-  | "HOST_STATE"
-  | "OWNERSHIP_STATE"
-  | "CERT_STATE";
-export type DnsRecordRelevantStateItemEnumList = Array<
-  DnsRecordRelevantStateItemEnum | (string & {})
->;
-export type DnsRecordRequiredActionEnum = "NONE" | "ADD" | "REMOVE";
-/** A representation of a DNS records for a domain. DNS records are resource records that define how systems and services should behave when handling requests for a domain. For example, when you add `A` records to your domain's DNS records, you're informing other systems (such as your users' web browsers) to contact those IPv4 addresses to retrieve resources relevant to your domain (such as your App Hosting files). */
-export interface DnsRecord {
-  /** Output only. The record's type, which determines what data the record contains. */
-  type?: DnsRecordTypeEnum | (string & {}) | undefined;
-  /** Output only. The domain the record pertains to, e.g. `foo.bar.com.`. */
-  domainName?: string | undefined;
-  /** Output only. The data of the record. The meaning of the value depends on record type: - A and AAAA: IP addresses for the domain. - CNAME: Another domain to check for records. - TXT: Arbitrary text strings associated with the domain. App Hosting uses TXT records to determine which Firebase projects have permission to act on the domain's behalf. - CAA: The record's flags, tag, and value, e.g. `0 issue "pki.goog"`. */
-  rdata?: string | undefined;
-  /** Output only. An enum that indicates which state(s) this DNS record applies to. Populated for all records with an `ADD` or `REMOVE` required action. */
-  relevantState?: DnsRecordRelevantStateItemEnumList | undefined;
-  /** Output only. An enum that indicates the a required action for this record. Populated when the record is part of a required change in a `DnsUpdates` `discovered` or `desired` record set. */
-  requiredAction?: DnsRecordRequiredActionEnum | (string & {}) | undefined;
-}
-export type DnsRecordList = Array<DnsRecord>;
-/** A set of DNS records relevant to the setup and maintenance of a custom domain in App Hosting. */
-export interface DnsRecordSet {
-  /** Output only. The domain name the record set pertains to. */
-  domainName?: string | undefined;
-  /** Output only. Records on the domain. */
-  records?: DnsRecordList | undefined;
-  /** Output only. An error App Hosting services encountered when querying your domain's DNS records. Note: App Hosting ignores `NXDOMAIN` errors, as those generally just mean that a domain name hasn't been set up yet. */
-  checkError?: Status | undefined;
-}
-export type DnsRecordSetList = Array<DnsRecordSet>;
-/** A set of DNS record updates that you should make to allow App Hosting to serve secure content in response to requests against your domain. These updates present the current state of your domain's and related subdomains' DNS records when App Hosting last queried them, and the desired set of records that App Hosting needs to see before your custom domain can be fully active. */
-export interface DnsUpdates {
-  /** Output only. The set of DNS records App Hosting needs in order to be able to serve secure content on the domain. */
-  desired?: DnsRecordSetList | undefined;
-  /** Output only. The domain name the DNS updates pertain to. */
-  domainName?: string | undefined;
-  /** Output only. The set of DNS records App Hosting discovered when inspecting a domain. */
-  discovered?: DnsRecordSetList | undefined;
-  /** Output only. The last time App Hosting checked your custom domain's DNS records. */
-  checkTime?: string | undefined;
-}
-export type DnsUpdatesList = Array<DnsUpdates>;
 export type CustomDomainStatusOwnershipStateEnum =
   | "OWNERSHIP_STATE_UNSPECIFIED"
   | "OWNERSHIP_MISSING"
@@ -461,60 +415,106 @@ export type CustomDomainStatusOwnershipStateEnum =
   | "OWNERSHIP_CONFLICT"
   | "OWNERSHIP_PENDING"
   | "OWNERSHIP_ACTIVE";
+export type StatusList = Array<Status>;
+export type DnsRecordRequiredActionEnum = "NONE" | "ADD" | "REMOVE";
+export type DnsRecordRelevantStateItemEnum =
+  | "CUSTOM_DOMAIN_STATE_UNSPECIFIED"
+  | "HOST_STATE"
+  | "OWNERSHIP_STATE"
+  | "CERT_STATE";
+export type DnsRecordRelevantStateItemEnumList = Array<
+  DnsRecordRelevantStateItemEnum | (string & {})
+>;
+export type DnsRecordTypeEnum = "TYPE_UNSPECIFIED" | "A" | "CNAME" | "TXT" | "AAAA" | "CAA";
+/** A representation of a DNS records for a domain. DNS records are resource records that define how systems and services should behave when handling requests for a domain. For example, when you add `A` records to your domain's DNS records, you're informing other systems (such as your users' web browsers) to contact those IPv4 addresses to retrieve resources relevant to your domain (such as your App Hosting files). */
+export interface DnsRecord {
+  /** Output only. The domain the record pertains to, e.g. `foo.bar.com.`. */
+  domainName?: string | undefined;
+  /** Output only. An enum that indicates the a required action for this record. Populated when the record is part of a required change in a `DnsUpdates` `discovered` or `desired` record set. */
+  requiredAction?: DnsRecordRequiredActionEnum | (string & {}) | undefined;
+  /** Output only. An enum that indicates which state(s) this DNS record applies to. Populated for all records with an `ADD` or `REMOVE` required action. */
+  relevantState?: DnsRecordRelevantStateItemEnumList | undefined;
+  /** Output only. The record's type, which determines what data the record contains. */
+  type?: DnsRecordTypeEnum | (string & {}) | undefined;
+  /** Output only. The data of the record. The meaning of the value depends on record type: - A and AAAA: IP addresses for the domain. - CNAME: Another domain to check for records. - TXT: Arbitrary text strings associated with the domain. App Hosting uses TXT records to determine which Firebase projects have permission to act on the domain's behalf. - CAA: The record's flags, tag, and value, e.g. `0 issue "pki.goog"`. */
+  rdata?: string | undefined;
+}
+export type DnsRecordList = Array<DnsRecord>;
+/** A set of DNS records relevant to the setup and maintenance of a custom domain in App Hosting. */
+export interface DnsRecordSet {
+  /** Output only. Records on the domain. */
+  records?: DnsRecordList | undefined;
+  /** Output only. The domain name the record set pertains to. */
+  domainName?: string | undefined;
+  /** Output only. An error App Hosting services encountered when querying your domain's DNS records. Note: App Hosting ignores `NXDOMAIN` errors, as those generally just mean that a domain name hasn't been set up yet. */
+  checkError?: Status | undefined;
+}
+export type DnsRecordSetList = Array<DnsRecordSet>;
+/** A set of DNS record updates that you should make to allow App Hosting to serve secure content in response to requests against your domain. These updates present the current state of your domain's and related subdomains' DNS records when App Hosting last queried them, and the desired set of records that App Hosting needs to see before your custom domain can be fully active. */
+export interface DnsUpdates {
+  /** Output only. The domain name the DNS updates pertain to. */
+  domainName?: string | undefined;
+  /** Output only. The set of DNS records App Hosting discovered when inspecting a domain. */
+  discovered?: DnsRecordSetList | undefined;
+  /** Output only. The last time App Hosting checked your custom domain's DNS records. */
+  checkTime?: string | undefined;
+  /** Output only. The set of DNS records App Hosting needs in order to be able to serve secure content on the domain. */
+  desired?: DnsRecordSetList | undefined;
+}
+export type DnsUpdatesList = Array<DnsUpdates>;
 /** The status of a custom domain's linkage to a backend. */
 export interface CustomDomainStatus {
-  /** Output only. A list of issues with domain configuration. Allows users to self-correct problems with DNS records. */
-  issues?: StatusList | undefined;
   /** Output only. Tracks SSL certificate status for the domain. */
   certState?: CustomDomainStatusCertStateEnum | (string & {}) | undefined;
   /** Output only. Tracks whether a custom domain is detected as appropriately directing traffic to App Hosting. */
   hostState?: CustomDomainStatusHostStateEnum | (string & {}) | undefined;
-  /** Output only. Lists the records that must added or removed to a custom domain's DNS in order to finish setup and start serving content. Field is present during onboarding. Also present after onboarding if one or more of the above states is not *_ACTIVE, indicating the domain's DNS records are in a bad state. */
-  requiredDnsUpdates?: DnsUpdatesList | undefined;
   /** Output only. Tracks whether the backend is permitted to serve content on the domain, based off the domain's DNS records. */
   ownershipState?: CustomDomainStatusOwnershipStateEnum | (string & {}) | undefined;
+  /** Output only. A list of issues with domain configuration. Allows users to self-correct problems with DNS records. */
+  issues?: StatusList | undefined;
+  /** Output only. Lists the records that must added or removed to a custom domain's DNS in order to finish setup and start serving content. Field is present during onboarding. Also present after onboarding if one or more of the above states is not *_ACTIVE, indicating the domain's DNS records are in a bad state. */
+  requiredDnsUpdates?: DnsUpdatesList | undefined;
 }
-export type DomainTypeEnum = "TYPE_UNSPECIFIED" | "DEFAULT" | "CUSTOM";
 /** A domain name that is associated with a backend. */
 export interface Domain {
-  /** Optional. The serving behavior of the domain. If specified, the domain will serve content other than its backend's live content. */
-  serve?: ServingBehavior | undefined;
-  /** Output only. Represents the state and configuration of a `CUSTOM` type domain. It is only present on Domains of that type. */
-  customDomainStatus?: CustomDomainStatus | undefined;
-  /** Optional. Whether the domain is disabled. Defaults to false. */
-  disabled?: boolean | undefined;
-  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
-  etag?: string | undefined;
-  /** Output only. Time at which the domain was created. */
-  createTime?: string | undefined;
-  /** Identifier. The resource name of the domain, e.g. `/projects/p/locations/l/backends/b/domains/foo.com` */
-  name?: string | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
-  /** Optional. Annotations as key value pairs. */
-  annotations?: StringMap | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. Mutable human-readable name for the domain. 63 character limit. e.g. `prod domain`. */
-  displayName?: string | undefined;
-  /** Output only. A field that, if true, indicates that the build has an ongoing LRO. */
-  reconciling?: boolean | undefined;
   /** Output only. Time at which the domain was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Time at which the domain was deleted. */
-  deleteTime?: string | undefined;
+  /** Optional. Mutable human-readable name for the domain. 63 character limit. e.g. `prod domain`. */
+  displayName?: string | undefined;
   /** Output only. The type of the domain. */
   type?: DomainTypeEnum | (string & {}) | undefined;
+  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
+  etag?: string | undefined;
+  /** Optional. Annotations as key value pairs. */
+  annotations?: StringMap | undefined;
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Identifier. The resource name of the domain, e.g. `/projects/p/locations/l/backends/b/domains/foo.com` */
+  name?: string | undefined;
+  /** Optional. The serving behavior of the domain. If specified, the domain will serve content other than its backend's live content. */
+  serve?: ServingBehavior | undefined;
+  /** Optional. Whether the domain is disabled. Defaults to false. */
+  disabled?: boolean | undefined;
+  /** Output only. Time at which the domain was deleted. */
+  deleteTime?: string | undefined;
+  /** Output only. Represents the state and configuration of a `CUSTOM` type domain. It is only present on Domains of that type. */
+  customDomainStatus?: CustomDomainStatus | undefined;
+  /** Output only. A field that, if true, indicates that the build has an ongoing LRO. */
+  reconciling?: boolean | undefined;
+  /** Output only. Time at which the domain was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackendsDomainsRequest extends Domain {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Id of the domain to create. Must be a valid domain name. */
   domainId?: string | undefined;
   /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. */
   validateOnly?: boolean | undefined;
   /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type RolloutStateEnum =
   | "STATE_UNSPECIFIED"
@@ -528,70 +528,70 @@ export type RolloutStateEnum =
   | "SKIPPED";
 /** A single rollout of a build for a backend. */
 export interface Rollout {
-  /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
-  labels?: StringMap | undefined;
-  /** Output only. Time at which the rollout was created. */
-  createTime?: string | undefined;
   /** Output only. Time at which the rollout was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Time at which the rollout was deleted. */
-  deleteTime?: string | undefined;
-  /** Identifier. The resource name of the rollout. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/rollouts/{rolloutId}`. */
-  name?: string | undefined;
-  /** Output only. A status and (human readable) error message for the rollout, if in a `FAILED` state. */
-  error?: Status | undefined;
   /** Optional. Human-readable name. 63 character limit. */
   displayName?: string | undefined;
-  /** Output only. A field that, if true, indicates that the Rollout currently has an LRO. */
-  reconciling?: boolean | undefined;
   /** Output only. System-assigned, unique identifier. */
   uid?: string | undefined;
+  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
+  annotations?: StringMap | undefined;
+  /** Output only. The state of the rollout. */
+  state?: RolloutStateEnum | (string & {}) | undefined;
+  /** Output only. A status and (human readable) error message for the rollout, if in a `FAILED` state. */
+  error?: Status | undefined;
+  /** Identifier. The resource name of the rollout. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/rollouts/{rolloutId}`. */
+  name?: string | undefined;
+  /** Output only. Time at which the rollout was deleted. */
+  deleteTime?: string | undefined;
   /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
   etag?: string | undefined;
   /** Required. Immutable. The name of a build that already exists. It doesn't have to be built; a rollout will wait for a build to be ready before updating traffic. */
   build?: string | undefined;
-  /** Output only. The state of the rollout. */
-  state?: RolloutStateEnum | (string & {}) | undefined;
-  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
-  annotations?: StringMap | undefined;
+  /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
+  labels?: StringMap | undefined;
+  /** Output only. Time at which the rollout was created. */
+  createTime?: string | undefined;
+  /** Output only. A field that, if true, indicates that the Rollout currently has an LRO. */
+  reconciling?: boolean | undefined;
 }
 export interface CreateProjectsLocationsBackendsRolloutsRequest extends Rollout {
   /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. */
   validateOnly?: boolean | undefined;
-  /** Optional. Desired ID of the rollout being created. */
-  rolloutId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   parent: string;
+  /** Optional. Desired ID of the rollout being created. */
+  rolloutId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackendsRequest {
   /** Optional. If the client provided etag is out of date, delete will be returned FAILED_PRECONDITION error. */
   etag?: string | undefined;
+  /** Required. Name of the resource in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
+  name: string;
+  /** Optional. Indicates that the request should be validated, without persisting the request or updating any resources. */
+  validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set to true, any resources for this backend will also be deleted. Otherwise, any children resources will block deletion. */
   force?: boolean | undefined;
-  /** Optional. Indicates that the request should be validated, without persisting the request or updating any resources. */
-  validateOnly?: boolean | undefined;
-  /** Required. Name of the resource in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
-  name: string;
 }
 export interface DeleteProjectsLocationsBackendsBuildsRequest {
   /** Optional. If the client provided etag is out of date, delete will be returned FAILED_PRECONDITION error. */
   etag?: string | undefined;
   /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or deleting any resources. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Name of the resource in the format: `projects/{project}/locations/{locationId}/backends/{backendId}/builds/{buildId}`. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackendsDomainsRequest {
-  /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or deleting any resources. */
-  validateOnly?: boolean | undefined;
   /** Required. Name of the resource in the format: `projects/{project}/locations/{locationId}/backends/{backendId}/domains/{domainId}`. */
   name: string;
+  /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or deleting any resources. */
+  validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If the client provided etag is out of date, delete will be returned FAILED_PRECONDITION error. */
@@ -609,14 +609,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsBackendsRequest {
   /** Required. Name of the resource in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
@@ -654,47 +654,47 @@ export interface TrafficSet {
 export type PathTypeEnum = "PATTERN_TYPE_UNSPECIFIED" | "RE2" | "GLOB" | "PREFIX";
 /** A file path pattern to match against. */
 export interface Path {
-  /** Optional. The pattern to match against. */
-  pattern?: string | undefined;
   /** Optional. The type of pattern to match against. */
   type?: PathTypeEnum | (string & {}) | undefined;
+  /** Optional. The pattern to match against. */
+  pattern?: string | undefined;
 }
 export type PathList = Array<Path>;
 /** The policy for how automatic builds and rollouts are triggered and rolled out. */
 export interface RolloutPolicy {
-  /** Optional. A list of file paths patterns that trigger a build and rollout if at least one of the changed files in the commit are present in this list. This field is optional; the rollout policy will default to triggering on all paths if both ignored_paths and required_paths are not populated. Limited to 100 paths. Example: ``` required_paths: { pattern: "foo/bar/*", type: "GLOB" } ``` */
-  requiredPaths?: PathList | undefined;
-  /** If set, specifies a branch that triggers a new build to be started with this policy. Otherwise, no automatic rollouts will happen. */
-  codebaseBranch?: string | undefined;
-  /** Optional. A list of file paths patterns to exclude from triggering a rollout. Patterns in this list take precedence over required_paths. **Note**: All paths must be in the ignored_paths in order for the rollout to be skipped. Limited to 100 paths. Example: ``` ignored_paths: { pattern: "foo/bar/excluded/*", type: "GLOB" } ``` */
-  ignoredPaths?: PathList | undefined;
-  /** Optional. A flag that, if true, prevents automatic rollouts from being created via this RolloutPolicy. */
-  disabled?: boolean | undefined;
   /** Output only. If `disabled` is set, the time at which the automatic rollouts were disabled. */
   disabledTime?: string | undefined;
+  /** Optional. A list of file paths patterns to exclude from triggering a rollout. Patterns in this list take precedence over required_paths. **Note**: All paths must be in the ignored_paths in order for the rollout to be skipped. Limited to 100 paths. Example: ``` ignored_paths: { pattern: "foo/bar/excluded/*", type: "GLOB" } ``` */
+  ignoredPaths?: PathList | undefined;
+  /** If set, specifies a branch that triggers a new build to be started with this policy. Otherwise, no automatic rollouts will happen. */
+  codebaseBranch?: string | undefined;
+  /** Optional. A list of file paths patterns that trigger a build and rollout if at least one of the changed files in the commit are present in this list. This field is optional; the rollout policy will default to triggering on all paths if both ignored_paths and required_paths are not populated. Limited to 100 paths. Example: ``` required_paths: { pattern: "foo/bar/*", type: "GLOB" } ``` */
+  requiredPaths?: PathList | undefined;
+  /** Optional. A flag that, if true, prevents automatic rollouts from being created via this RolloutPolicy. */
+  disabled?: boolean | undefined;
 }
 /** Controls traffic configuration for the backend. */
 export interface Traffic {
-  /** Output only. Time at which the backend was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
-  etag?: string | undefined;
+  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
+  annotations?: StringMap | undefined;
   /** Set to manually control the desired traffic for the backend. This will cause `current` to eventually match this value. The percentages must add up to 100%. */
   target?: TrafficSet | undefined;
   /** A rollout policy specifies how new builds and automatic deployments are created. */
   rolloutPolicy?: RolloutPolicy | undefined;
-  /** Output only. A field that, if true, indicates that the system is working to make the backend's `current` match the requested `target` list. */
-  reconciling?: boolean | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
-  /** Optional. Unstructured key value map that may be set by external tools to store and arbitrary metadata. They are not queryable and should be preserved when modifying objects. */
-  annotations?: StringMap | undefined;
+  /** Output only. Time at which the backend was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Server-computed checksum based on other values; may be sent on update or delete to ensure operation is done on expected resource. */
+  etag?: string | undefined;
   /** Output only. Current state of traffic allocation for the backend. When setting `target`, this field may differ for some time until the desired state is reached. */
   current?: TrafficSet | undefined;
   /** Optional. Unstructured key value map that can be used to organize and categorize objects. */
   labels?: StringMap | undefined;
+  /** Output only. A field that, if true, indicates that the system is working to make the backend's `current` match the requested `target` list. */
+  reconciling?: boolean | undefined;
   /** Identifier. The resource name of the backend's traffic. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/traffic`. */
   name?: string | undefined;
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
   /** Output only. Time at which the backend was created. */
   createTime?: string | undefined;
 }
@@ -704,16 +704,16 @@ export interface GetProjectsLocationsOperationsRequest {
 }
 export type StringList = Array<string>;
 export interface ListProjectsLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -726,154 +726,154 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsBackendsRequest {
   /** Optional. The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Required. A parent name of the form `projects/{project}/locations/{locationId}`. */
-  parent: string;
-  /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
-  orderBy?: string | undefined;
-  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. If true, the request returns soft-deleted resources that haven't been fully-deleted yet. */
   showDeleted?: boolean | undefined;
+  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
+  orderBy?: string | undefined;
+  /** Required. A parent name of the form `projects/{project}/locations/{locationId}`. */
+  parent: string;
+  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type BackendList = Array<Backend>;
 /** Message for response to list backends */
 export interface ListBackendsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** A token identifying the next page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of backends */
   backends?: BackendList | undefined;
+  /** A token identifying the next page of results the server should return. */
+  nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackendsBuildsRequest {
-  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** Optional. If true, the request returns soft-deleted resources that haven't been fully-deleted yet. */
   showDeleted?: boolean | undefined;
-  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
-  orderBy?: string | undefined;
   /** Required. The parent backend in the form `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   parent: string;
+  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
+  orderBy?: string | undefined;
+  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type BuildList = Array<Build>;
 /** Message for response to list builds. */
 export interface ListBuildsResponse {
+  /** A token identifying the next page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of builds. */
   builds?: BuildList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token identifying the next page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackendsDomainsRequest {
   /** Optional. If true, the request returns soft-deleted resources that haven't been fully-deleted yet. */
   showDeleted?: boolean | undefined;
   /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
   orderBy?: string | undefined;
-  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   parent: string;
+  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type DomainList = Array<Domain>;
 /** Message for response to list domains. */
 export interface ListDomainsResponse {
-  /** Output only. A token identifying the next page of results the server should return. */
-  nextPageToken?: string | undefined;
-  /** Output only. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Output only. The list of domains. */
   domains?: DomainList | undefined;
+  /** Output only. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** Output only. A token identifying the next page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackendsRolloutsRequest {
-  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** Optional. If true, the request returns soft-deleted resources that haven't been fully-deleted yet. */
   showDeleted?: boolean | undefined;
   /** Optional. A filter to narrow down results to a preferred subset. Learn more about filtering in Google's [AIP 160 standard](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** Optional. The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. Supported fields are `name` and `createTime`. To specify descending order, append a `desc` suffix. */
   orderBy?: string | undefined;
   /** Required. The parent backend in the format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   parent: string;
-  /** Optional. A page token received from the nextPageToken field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type RolloutList = Array<Rollout>;
 /** Message for response to list rollouts. */
 export interface ListRolloutsResponse {
-  /** The list of rollouts. */
-  rollouts?: RolloutList | undefined;
   /** A token identifying the next page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of rollouts. */
+  rollouts?: RolloutList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsBackendsRequest extends Omit<Backend, "name"> {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The resource name of the backend. Format: `projects/{project}/locations/{locationId}/backends/{backendId}`. */
   name: string;
   /** Optional. Indicates that the request should be validated, without persisting the request or updating any resources. */
   validateOnly?: boolean | undefined;
-  /** Optional. If set to true, and the backend is not found, a new backend will be created. */
-  allowMissing?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the backend resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. If set to true, and the backend is not found, a new backend will be created. */
+  allowMissing?: boolean | undefined;
 }
 export interface PatchProjectsLocationsBackendsDomainsRequest extends Omit<Domain, "name"> {
-  /** Optional. If set to true, and the domain is not found, a new domain will be created. */
-  allowMissing?: boolean | undefined;
+  /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or modifying any resources. */
+  validateOnly?: boolean | undefined;
   /** Identifier. The resource name of the domain, e.g. `/projects/p/locations/l/backends/b/domains/foo.com` */
   name: string;
+  /** Optional. If set to true, and the domain is not found, a new domain will be created. */
+  allowMissing?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Domain resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Indicates that the request should be validated and default values populated, without persisting the request or modifying any resources. */
-  validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsBackendsTrafficRequest extends Omit<Traffic, "name"> {
-  /** Optional. Field mask is used to specify the fields to be overwritten in the traffic resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The resource name of the backend's traffic. Format: `projects/{project}/locations/{locationId}/backends/{backendId}/traffic`. */
   name: string;
   /** Optional. Indicates that the request should be validated, without persisting the request or updating any resources. */
   validateOnly?: boolean | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the traffic resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1127,7 +1127,7 @@ export const getProjectsLocationsBackendsBuilds: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetProjectsLocationsBackendsBuildsRequest>,
-  output: __S(507, __c31, 11) as any as S.Schema<Build>,
+  output: __S(508, __c31, 12) as any as S.Schema<Build>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1405,8 +1405,8 @@ function __c0(j: number): any {
         S.Struct({
           etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1422,8 +1422,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1474,10 +1474,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(416, __c26, 0)),
-          metadata: S.optional(__S(432, __c27, 0)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
           locationId: S.optional(S.String),
+          metadata: S.optional(__S(432, __c27, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1582,8 +1582,8 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pattern: S.optional(S.String),
           type: S.optional(S.String),
+          pattern: S.optional(S.String),
         }),
       ).annotate({ identifier: "Path" });
     case 4:
@@ -1591,26 +1591,26 @@ function __c10(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          requiredPaths: S.optional(__S(164, __c10, 4)),
-          codebaseBranch: S.optional(S.String),
-          ignoredPaths: S.optional(__S(164, __c10, 4)),
-          disabled: S.optional(S.Boolean),
           disabledTime: S.optional(S.String),
+          ignoredPaths: S.optional(__S(164, __c10, 4)),
+          codebaseBranch: S.optional(S.String),
+          requiredPaths: S.optional(__S(164, __c10, 4)),
+          disabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RolloutPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
+          annotations: S.optional(__S(416, __c26, 0)),
           target: S.optional(__S(162, __c10, 2)),
           rolloutPolicy: S.optional(__S(165, __c10, 5)),
-          reconciling: S.optional(S.Boolean),
-          uid: S.optional(S.String),
-          annotations: S.optional(__S(416, __c26, 0)),
+          updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
           current: S.optional(__S(162, __c10, 2)),
           labels: S.optional(__S(416, __c26, 0)),
+          reconciling: S.optional(S.Boolean),
           name: S.optional(S.String),
+          uid: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Traffic" });
@@ -1637,11 +1637,11 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1673,11 +1673,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1691,9 +1691,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(208, __c13, 0)),
-          nextPageToken: S.optional(S.String),
           backends: S.optional(__S(225, __c14, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "ListBackendsResponse" });
   }
@@ -1703,12 +1703,12 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1718,13 +1718,13 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBackendsBuildsRequest" });
     case 1:
-      return S.Array(__S(507, __c31, 11));
+      return S.Array(__S(508, __c31, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           builds: S.optional(__S(241, __c15, 1)),
           unreachable: S.optional(__S(208, __c13, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBuildsResponse" });
   }
@@ -1736,10 +1736,10 @@ function __c16(j: number): any {
         S.Struct({
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1753,9 +1753,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(208, __c13, 0)),
           domains: S.optional(__S(257, __c16, 1)),
+          unreachable: S.optional(__S(208, __c13, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
@@ -1765,12 +1765,12 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1784,9 +1784,9 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rollouts: S.optional(__S(273, __c17, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(208, __c13, 0)),
+          rollouts: S.optional(__S(273, __c17, 1)),
         }),
       ).annotate({ identifier: "ListRolloutsResponse" });
   }
@@ -1796,11 +1796,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1814,8 +1814,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(289, __c18, 1)),
           unreachable: S.optional(__S(208, __c13, 0)),
+          operations: S.optional(__S(289, __c18, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -1828,11 +1828,11 @@ function __c19(j: number): any {
         S.Extend(
           __S(404, __c25, 4),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1851,11 +1851,11 @@ function __c20(j: number): any {
         S.Extend(
           __S(554, __c34, 10),
           S.Struct({
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1874,10 +1874,10 @@ function __c21(j: number): any {
         S.Extend(
           __S(166, __c10, 6),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1919,10 +1919,10 @@ function __c24(j: number): any {
         S.Extend(
           __S(404, __c25, 4),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            backendId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            backendId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1939,46 +1939,46 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
+          repository: S.optional(S.String),
+          rootDirectory: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RunService" });
+      ).annotate({ identifier: "Codebase" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runService: S.optional(__S(400, __c25, 0)),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagedResource" });
+      ).annotate({ identifier: "RunService" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          rootDirectory: S.optional(S.String),
-          repository: S.optional(S.String),
+          runService: S.optional(__S(401, __c25, 1)),
         }),
-      ).annotate({ identifier: "Codebase" });
+      ).annotate({ identifier: "ManagedResource" });
+    case 3:
+      return S.Array(__S(402, __c25, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(S.String),
-          etag: S.optional(S.String),
-          managedResources: S.optional(__S(402, __c25, 2)),
-          servingLocality: S.optional(S.String),
-          labels: S.optional(__S(416, __c26, 0)),
-          appId: S.optional(S.String),
           updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          uri: S.optional(S.String),
-          uid: S.optional(S.String),
           annotations: S.optional(__S(416, __c26, 0)),
-          codebase: S.optional(__S(403, __c25, 3)),
+          uid: S.optional(S.String),
           displayName: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          requestLogsDisabled: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
+          codebase: S.optional(__S(400, __c25, 0)),
+          etag: S.optional(S.String),
+          servingLocality: S.optional(S.String),
+          environment: S.optional(S.String),
           mode: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
           name: S.optional(S.String),
+          requestLogsDisabled: S.optional(S.Boolean),
+          reconciling: S.optional(S.Boolean),
+          serviceAccount: S.optional(S.String),
+          labels: S.optional(__S(416, __c26, 0)),
+          managedResources: S.optional(__S(403, __c25, 3)),
+          deleteTime: S.optional(S.String),
+          appId: S.optional(S.String),
+          uri: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backend" });
   }
@@ -2014,11 +2014,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(432, __c27, 0)),
-          name: S.optional(S.String),
-          error: S.optional(__S(449, __c28, 1)),
-          metadata: S.optional(__S(432, __c27, 0)),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(432, __c27, 0)),
+          metadata: S.optional(__S(432, __c27, 0)),
+          error: S.optional(__S(449, __c28, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2028,12 +2028,12 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(507, __c31, 11),
+          __S(508, __c31, 12),
           S.Struct({
-            buildId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            buildId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2050,9 +2050,9 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(449, __c28, 1)),
           errorSource: S.optional(S.String),
           cloudResource: S.optional(S.String),
+          error: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "Firebaseapphosting_Error" });
     case 1:
@@ -2060,100 +2060,108 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          originFileName: S.optional(S.String),
-          origin: S.optional(S.String),
-          variable: S.optional(S.String),
-          availability: S.optional(__S(512, __c32, 0)),
-          secret: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnvironmentVariable" });
-    case 3:
-      return S.Array(__S(498, __c31, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.optional(S.Number),
-          memoryMib: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
-          maxInstances: S.optional(S.Number),
-          minInstances: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RunConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          effectiveEnv: S.optional(__S(499, __c31, 3)),
-          runConfig: S.optional(__S(500, __c31, 4)),
-          env: S.optional(__S(499, __c31, 3)),
-        }),
-      ).annotate({ identifier: "Config" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           displayName: S.optional(S.String),
-          imageUri: S.optional(S.String),
           email: S.optional(S.String),
+          imageUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserMetadata" });
-    case 7:
+      ).annotate({ identifier: "SourceUserMetadata" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          displayName: S.optional(S.String),
-          repository: S.optional(S.String),
-          commitTime: S.optional(S.String),
-          commitMessage: S.optional(S.String),
-          commit: S.optional(S.String),
-          branch: S.optional(S.String),
-          uri: S.optional(S.String),
-          author: S.optional(__S(502, __c31, 6)),
-        }),
-      ).annotate({ identifier: "CodebaseSource" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
+          rootDirectory: S.optional(S.String),
+          author: S.optional(__S(498, __c31, 2)),
           userStorageUri: S.optional(S.String),
           description: S.optional(S.String),
-          author: S.optional(__S(502, __c31, 6)),
-          rootDirectory: S.optional(S.String),
           externalSignedUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArchiveSource" });
-    case 9:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          imageUri: S.optional(S.String),
+          email: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserMetadata" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          commitMessage: S.optional(S.String),
+          commitTime: S.optional(S.String),
+          branch: S.optional(S.String),
+          author: S.optional(__S(500, __c31, 4)),
+          repository: S.optional(S.String),
+          displayName: S.optional(S.String),
+          commit: S.optional(S.String),
+          uri: S.optional(S.String),
+          hash: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CodebaseSource" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           image: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerSource" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          archive: S.optional(__S(499, __c31, 3)),
+          codebase: S.optional(__S(501, __c31, 5)),
+          container: S.optional(__S(502, __c31, 6)),
+        }),
+      ).annotate({ identifier: "BuildSource" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          secret: S.optional(S.String),
+          originFileName: S.optional(S.String),
+          value: S.optional(S.String),
+          origin: S.optional(S.String),
+          variable: S.optional(S.String),
+          availability: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "EnvironmentVariable" });
+    case 9:
+      return S.Array(__S(504, __c31, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          codebase: S.optional(__S(503, __c31, 7)),
-          archive: S.optional(__S(504, __c31, 8)),
-          container: S.optional(__S(505, __c31, 9)),
+          memoryMib: S.optional(S.Number),
+          minInstances: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+          maxInstances: S.optional(S.Number),
+          concurrency: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "BuildSource" });
+      ).annotate({ identifier: "RunConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          errors: S.optional(__S(497, __c31, 1)),
-          config: S.optional(__S(501, __c31, 5)),
+          env: S.optional(__S(505, __c31, 9)),
+          runConfig: S.optional(__S(506, __c31, 10)),
+          effectiveEnv: S.optional(__S(505, __c31, 9)),
+        }),
+      ).annotate({ identifier: "Config" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: S.optional(__S(416, __c26, 0)),
           image: S.optional(S.String),
+          errors: S.optional(__S(497, __c31, 1)),
+          name: S.optional(S.String),
           etag: S.optional(S.String),
           labels: S.optional(__S(416, __c26, 0)),
-          annotations: S.optional(__S(416, __c26, 0)),
-          source: S.optional(__S(506, __c31, 10)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          uid: S.optional(S.String),
-          buildLogsUri: S.optional(S.String),
           environment: S.optional(S.String),
+          source: S.optional(__S(503, __c31, 7)),
+          buildLogsUri: S.optional(S.String),
+          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
           state: S.optional(S.String),
+          config: S.optional(__S(507, __c31, 11)),
+          deleteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Build" });
   }
@@ -2171,10 +2179,10 @@ function __c33(j: number): any {
         S.Extend(
           __S(554, __c34, 10),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             domainId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2191,8 +2199,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
           status: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Redirect" });
     case 1:
@@ -2206,11 +2214,11 @@ function __c34(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           domainName: S.optional(S.String),
-          rdata: S.optional(S.String),
-          relevantState: S.optional(__S(512, __c32, 0)),
           requiredAction: S.optional(S.String),
+          relevantState: S.optional(__S(512, __c32, 0)),
+          type: S.optional(S.String),
+          rdata: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 4:
@@ -2218,8 +2226,8 @@ function __c34(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          domainName: S.optional(S.String),
           records: S.optional(__S(548, __c34, 4)),
+          domainName: S.optional(S.String),
           checkError: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "DnsRecordSet" });
@@ -2228,10 +2236,10 @@ function __c34(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          desired: S.optional(__S(550, __c34, 6)),
           domainName: S.optional(S.String),
           discovered: S.optional(__S(550, __c34, 6)),
           checkTime: S.optional(S.String),
+          desired: S.optional(__S(550, __c34, 6)),
         }),
       ).annotate({ identifier: "DnsUpdates" });
     case 8:
@@ -2239,30 +2247,30 @@ function __c34(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          issues: S.optional(__S(546, __c34, 2)),
           certState: S.optional(S.String),
           hostState: S.optional(S.String),
-          requiredDnsUpdates: S.optional(__S(552, __c34, 8)),
           ownershipState: S.optional(S.String),
+          issues: S.optional(__S(546, __c34, 2)),
+          requiredDnsUpdates: S.optional(__S(552, __c34, 8)),
         }),
       ).annotate({ identifier: "CustomDomainStatus" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          serve: S.optional(__S(545, __c34, 1)),
-          customDomainStatus: S.optional(__S(553, __c34, 9)),
-          disabled: S.optional(S.Boolean),
-          etag: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          uid: S.optional(S.String),
-          annotations: S.optional(__S(416, __c26, 0)),
-          labels: S.optional(__S(416, __c26, 0)),
-          displayName: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           type: S.optional(S.String),
+          etag: S.optional(S.String),
+          annotations: S.optional(__S(416, __c26, 0)),
+          uid: S.optional(S.String),
+          labels: S.optional(__S(416, __c26, 0)),
+          name: S.optional(S.String),
+          serve: S.optional(__S(545, __c34, 1)),
+          disabled: S.optional(S.Boolean),
+          deleteTime: S.optional(S.String),
+          customDomainStatus: S.optional(__S(553, __c34, 9)),
+          reconciling: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Domain" });
   }
@@ -2275,9 +2283,9 @@ function __c35(j: number): any {
           __S(576, __c36, 0),
           S.Struct({
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            rolloutId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            rolloutId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2294,19 +2302,19 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(416, __c26, 0)),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          name: S.optional(S.String),
-          error: S.optional(__S(449, __c28, 1)),
           displayName: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
           uid: S.optional(S.String),
+          annotations: S.optional(__S(416, __c26, 0)),
+          state: S.optional(S.String),
+          error: S.optional(__S(449, __c28, 1)),
+          name: S.optional(S.String),
+          deleteTime: S.optional(S.String),
           etag: S.optional(S.String),
           build: S.optional(S.String),
-          state: S.optional(S.String),
-          annotations: S.optional(__S(416, __c26, 0)),
+          labels: S.optional(__S(416, __c26, 0)),
+          createTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Rollout" });
   }
@@ -2317,10 +2325,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

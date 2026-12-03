@@ -129,25 +129,25 @@ export interface Empty {}
 export type Pubsub_SchemaTypeEnum = "TYPE_UNSPECIFIED" | "PROTOCOL_BUFFER" | "AVRO";
 /** Configuration specific to compiled Protocol Buffer schemas. */
 export interface CompiledProtoSchema {
-  /** Required. The compiled FileDescriptorSet binary. */
-  compiledBytes?: string | undefined;
   /** Required. The name of the root message type in the schema. */
   rootMessage?: string | undefined;
+  /** Required. The compiled FileDescriptorSet binary. */
+  compiledBytes?: string | undefined;
 }
 /** A schema resource. */
 export interface Pubsub_Schema {
-  /** The type of the schema definition. */
-  type?: Pubsub_SchemaTypeEnum | (string & {}) | undefined;
-  /** Optional. Configuration for a schema provided as a pre-compiled Protocol Buffer FileDescriptorSet. The `type` field above must be set to PROTOCOL_BUFFER. */
-  compiledProtoSchema?: CompiledProtoSchema | undefined;
-  /** Required. Name of the schema. Format is `projects/{project}/schemas/{schema}`. */
-  name?: string | undefined;
-  /** Output only. The timestamp that the revision was created. */
-  revisionCreateTime?: string | undefined;
-  /** The definition of the schema. This should contain a string representing the full definition of the schema that is a valid schema definition of the type specified in `type`. */
-  definition?: string | undefined;
   /** Output only. Immutable. The revision ID of the schema. */
   revisionId?: string | undefined;
+  /** Output only. The timestamp that the revision was created. */
+  revisionCreateTime?: string | undefined;
+  /** The type of the schema definition. */
+  type?: Pubsub_SchemaTypeEnum | (string & {}) | undefined;
+  /** Required. Name of the schema. Format is `projects/{project}/schemas/{schema}`. */
+  name?: string | undefined;
+  /** Optional. Configuration for a schema provided as a pre-compiled Protocol Buffer FileDescriptorSet. The `type` field above must be set to PROTOCOL_BUFFER. */
+  compiledProtoSchema?: CompiledProtoSchema | undefined;
+  /** The definition of the schema. This should contain a string representing the full definition of the schema that is a valid schema definition of the type specified in `type`. */
+  definition?: string | undefined;
 }
 /** Request for CommitSchema method. */
 export interface CommitSchemaRequest {
@@ -180,15 +180,64 @@ export interface CreateProjectsSnapshotsRequest extends CreateSnapshotRequest {
 }
 /** A snapshot resource. Snapshots are used in [Seek](https://cloud.google.com/pubsub/docs/replay-overview) operations, which allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in an existing subscription to the state captured by a snapshot. */
 export interface Snapshot {
-  /** Optional. The name of the topic from which this snapshot is retaining messages. */
-  topic?: string | undefined;
-  /** Optional. The snapshot is guaranteed to exist up until this time. A newly-created snapshot expires no later than 7 days from the time of its creation. Its exact lifetime is determined at creation by the existing backlog in the source subscription. Specifically, the lifetime of the snapshot is `7 days - (age of oldest unacked message in the subscription)`. For example, consider a subscription whose oldest unacked message is 3 days old. If a snapshot is created from this subscription, the snapshot -- which will always capture this 3-day-old backlog as long as the snapshot exists -- will expire in 4 days. The service will refuse to create a snapshot that would expire in less than 1 hour after creation. */
-  expireTime?: string | undefined;
   /** Optional. See [Creating and managing labels]( https://cloud.google.com/pubsub/docs/labels). */
   labels?: StringMap | undefined;
   /** Optional. The name of the snapshot. */
   name?: string | undefined;
+  /** Optional. The name of the topic from which this snapshot is retaining messages. */
+  topic?: string | undefined;
+  /** Optional. The snapshot is guaranteed to exist up until this time. A newly-created snapshot expires no later than 7 days from the time of its creation. Its exact lifetime is determined at creation by the existing backlog in the source subscription. Specifically, the lifetime of the snapshot is `7 days - (age of oldest unacked message in the subscription)`. For example, consider a subscription whose oldest unacked message is 3 days old. If a snapshot is created from this subscription, the snapshot -- which will always capture this 3-day-old backlog as long as the snapshot exists -- will expire in 4 days. The service will refuse to create a snapshot that would expire in less than 1 hour after creation. */
+  expireTime?: string | undefined;
 }
+export type SubscriptionStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "RESOURCE_ERROR";
+/** A policy that specifies the conditions for resource expiration (i.e., automatic resource deletion). */
+export interface ExpirationPolicy {
+  /** Optional. Specifies the "time-to-live" duration for an associated resource. The resource expires if it is not active for a period of `ttl`. The definition of "activity" depends on the type of the associated resource. The minimum and maximum allowed values for `ttl` depend on the type of the associated resource, as well. If `ttl` is not set, the associated resource never expires. */
+  ttl?: string | undefined;
+}
+/** The payload to the push endpoint is in the form of the JSON representation of a [PubsubMessage](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
+export interface PubsubWrapper {}
+/** Contains information needed for generating an [OpenID Connect token](https://developers.google.com/identity/protocols/OpenIDConnect). */
+export interface OidcToken {
+  /** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. */
+  audience?: string | undefined;
+  /** Optional. [Service account email](https://cloud.google.com/iam/docs/service-accounts) used for generating the OIDC token. For more information on setting up authentication, see [Push subscriptions](https://cloud.google.com/pubsub/docs/push). */
+  serviceAccountEmail?: string | undefined;
+}
+/** Sets the `data` field as the HTTP body for delivery. */
+export interface NoWrapper {
+  /** Optional. When true, writes the Pub/Sub message metadata to `x-goog-pubsub-:` headers of the HTTP request. Writes the Pub/Sub message attributes to `:` headers of the HTTP request. */
+  writeMetadata?: boolean | undefined;
+}
+/** Configuration for a push delivery endpoint. */
+export interface PushConfig {
+  /** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a [PubsubMessage]( https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
+  pubsubWrapper?: PubsubWrapper | undefined;
+  /** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use `https://example.com/push`. */
+  pushEndpoint?: string | undefined;
+  /** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an `Authorization` header in the HTTP request for every pushed message. */
+  oidcToken?: OidcToken | undefined;
+  /** Optional. When set, the payload to the push endpoint is not wrapped. */
+  noWrapper?: NoWrapper | undefined;
+  /** Optional. Endpoint configuration attributes that can be used to control different aspects of the message delivery. The only currently supported attribute is `x-goog-version`, which you can use to change the format of the pushed message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the pushed message (i.e., its fields and metadata). If not present during the `CreateSubscription` call, it will default to the version of the Pub/Sub API used to make such call. If not present in a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The only supported values for the `x-goog-version` attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. For example: `attributes { "x-goog-version": "v1" }` */
+  attributes?: StringMap | undefined;
+}
+/** A policy that specifies how Pub/Sub retries message delivery. Retry delay will be exponential based on provided minimum and maximum backoffs. https://en.wikipedia.org/wiki/Exponential_backoff. RetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded events for a given message. Retry Policy is implemented on a best effort basis. At times, the delay between consecutive deliveries may not match the configuration. That is, delay can be more or less than configured backoff. */
+export interface RetryPolicy {
+  /** Optional. The minimum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 10 seconds. */
+  minimumBackoff?: string | undefined;
+  /** Optional. The maximum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 600 seconds. */
+  maximumBackoff?: string | undefined;
+}
+/** Information about an associated [Analytics Hub subscription](https://cloud.google.com/bigquery/docs/analytics-hub-manage-subscriptions). */
+export interface AnalyticsHubSubscriptionInfo {
+  /** Optional. The name of the associated Analytics Hub subscription resource. Pattern: "projects/{project}/locations/{location}/subscriptions/{subscription}" */
+  subscription?: string | undefined;
+  /** Optional. The name of the associated Analytics Hub listing resource. Pattern: "projects/{project}/locations/{location}/dataExchanges/{data_exchange}/listings/{listing}" */
+  listing?: string | undefined;
+}
+/** Configuration for writing message data in text format. Message payloads will be written to files as raw text, separated by a newline. */
+export type TextConfig = PubsubWrapper;
 export type CloudStorageConfigStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -204,32 +253,37 @@ export interface AvroConfig {
   /** Optional. When true, the output Cloud Storage file will be serialized using the topic schema, if it exists. */
   useTopicSchema?: boolean | undefined;
 }
-/** Configuration for writing message data in text format. Message payloads will be written to files as raw text, separated by a newline. */
-export interface TextConfig {}
 /** Configuration for a Cloud Storage subscription. */
 export interface CloudStorageConfig {
-  /** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the [datetime format guidance](https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names). */
-  filenameDatetimeFormat?: string | undefined;
-  /** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. */
-  maxDuration?: string | undefined;
-  /** Optional. User-provided prefix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). */
-  filenamePrefix?: string | undefined;
-  /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
-  state?: CloudStorageConfigStateEnum | (string & {}) | undefined;
-  /** Optional. User-provided suffix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). Must not end in "/". */
-  filenameSuffix?: string | undefined;
-  /** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. */
-  maxMessages?: string | undefined;
   /** Required. User-provided name for the Cloud Storage bucket. The bucket must be created by the user. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements] (https://cloud.google.com/storage/docs/buckets#naming). */
   bucket?: string | undefined;
-  /** Optional. If set, message data will be written to Cloud Storage in Avro format. */
-  avroConfig?: AvroConfig | undefined;
-  /** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
+  /** Optional. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgment deadline. */
+  maxDuration?: string | undefined;
   /** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. */
   maxBytes?: string | undefined;
+  /** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
+  /** Optional. User-provided suffix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). Must not end in "/". */
+  filenameSuffix?: string | undefined;
   /** Optional. If set, message data will be written to Cloud Storage in text format. */
-  textConfig?: TextConfig | undefined;
+  textConfig?: PubsubWrapper | undefined;
+  /** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the [datetime format guidance](https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names). */
+  filenameDatetimeFormat?: string | undefined;
+  /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
+  state?: CloudStorageConfigStateEnum | (string & {}) | undefined;
+  /** Optional. If set, message data will be written to Cloud Storage in Avro format. */
+  avroConfig?: AvroConfig | undefined;
+  /** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. */
+  maxMessages?: string | undefined;
+  /** Optional. User-provided prefix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). */
+  filenamePrefix?: string | undefined;
+}
+/** Dead lettering is done on a best effort basis. The same message might be dead lettered multiple times. If validation on any of the fields fails at subscription creation/updation, the create/update subscription request will fail. */
+export interface DeadLetterPolicy {
+  /** Optional. The name of the topic to which dead letter messages should be published. Format is `projects/{project}/topics/{topic}`.The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. */
+  deadLetterTopic?: string | undefined;
+  /** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgment deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. */
+  maxDeliveryAttempts?: number | undefined;
 }
 export type BigtableConfigStateEnum =
   | "STATE_UNSPECIFIED"
@@ -241,7 +295,7 @@ export type BigtableConfigStateEnum =
   | "IN_TRANSIT_LOCATION_RESTRICTION"
   | "VERTEX_AI_LOCATION_RESTRICTION";
 /** Row key definition that reads the input message fields based on the field names of the table's structured row key ({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; null will be used instead. */
-export type RowKeySchema = TextConfig;
+export type RowKeySchema = PubsubWrapper;
 /** Row key definition based on fields from the message. */
 export interface DelimitedKey {
   /** Required. The key fields to construct from the row key. The fields must be present in the message as a top-level field, i.e. JSON path expressions will not traverse into nested objects. */
@@ -252,47 +306,56 @@ export interface DelimitedKey {
 /** Configuration for writing a Pub/Sub message to a Bigtable row with a user-defined key and writing to column families. If this field is set: - The subscription messages must be formatted as JSON. - The row key mapping is configured in the `key_definition` section. - The top-level fields will be written either: - By default, they will be written to the `data` column family with the field name as the column qualifier. - But if the field name matches an existing column family (except for the default `data` column), then that field will be written to that column family, either as a scalar or its next level nested fields if it's a JSON object. - The cell timestamp will be the message publish timestamp. If the field is not set, the default behavior is to write: - row key: subscription name, message ID hash, and message ID delimited by `#`. - columns: message bytes written to a single column family `data` with an empty-string column qualifier. - cell timestamp: the message publish timestamp. */
 export interface ColumnFamilyMapping {
   /** Optional. If set, the row key is constructed from the field names of the table's structured row key ({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; null will be used instead. */
-  rowKeySchema?: TextConfig | undefined;
+  rowKeySchema?: PubsubWrapper | undefined;
   /** Optional. If set, the row key is constructed from the given key fields and delimiter. All key fields must be present in the message; otherwise, the message remains in the subscription backlog. */
   delimitedKey?: DelimitedKey | undefined;
 }
 /** Configuration for a Bigtable subscription, which will write a Pub/Sub message to a Bigtable row. See the ColumnFamilyMapping documentation below for details on how the row keys and columns will be written. */
 export interface BigtableConfig {
-  /** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
-  /** Optional. The app profile to use for the Bigtable writes. If not specified, the "default" application profile will be used. The app profile must use single-cluster routing. */
-  appProfileId?: string | undefined;
   /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table under the pubsub_metadata column family. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
   writeMetadata?: boolean | undefined;
   /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
   state?: BigtableConfigStateEnum | (string & {}) | undefined;
   /** Optional. Configuration that allows writing row keys and/or columns based on fields in the input message. The input message format must be JSON if this field is set. */
   columnFamilyMapping?: ColumnFamilyMapping | undefined;
+  /** Optional. The app profile to use for the Bigtable writes. If not specified, the "default" application profile will be used. The app profile must use single-cluster routing. */
+  appProfileId?: string | undefined;
   /** Optional. The unique name of the table to write messages to. Values are of the form `projects//instances//tables/`. */
   table?: string | undefined;
+  /** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
 }
-export type SubscriptionStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "RESOURCE_ERROR";
+export type BigQueryConfigStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "PERMISSION_DENIED"
+  | "NOT_FOUND"
+  | "SCHEMA_MISMATCH"
+  | "IN_TRANSIT_LOCATION_RESTRICTION"
+  | "VERTEX_AI_LOCATION_RESTRICTION";
+/** Configuration for a BigQuery subscription. */
+export interface BigQueryConfig {
+  /** Optional. When true, use the topic's schema as the columns to write to in BigQuery, if it exists. `use_topic_schema` and `use_table_schema` cannot be enabled at the same time. */
+  useTopicSchema?: boolean | undefined;
+  /** Optional. If true and `use_topic_schema` is true, drops any fields that are part of the topic schema that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. If true and `use_table_schema` is true, drops any fields in the message that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the write to BigQuery will fail. */
+  dropUnknownFields?: boolean | undefined;
+  /** Optional. The name of the table to which to write data, of the form {projectId}.{datasetId}.{tableId} */
+  table?: string | undefined;
+  /** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. `use_table_schema` and `use_topic_schema` cannot be enabled at the same time. */
+  useTableSchema?: boolean | undefined;
+  /** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
+  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
+  writeMetadata?: boolean | undefined;
+  /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
+  state?: BigQueryConfigStateEnum | (string & {}) | undefined;
+}
 /** User-defined JavaScript function that can transform or filter a Pub/Sub message. */
 export interface JavaScriptUDF {
-  /** Required. JavaScript code that contains a function `function_name` with the below signature: ``` /** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (optional) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} *\/ function (message, metadata) { } ``` */
-  code?: string | undefined;
   /** Required. Name of the JavasScript function that should applied to Pub/Sub messages. */
   functionName?: string | undefined;
-}
-export type DocumentMap = { [key: string]: unknown | undefined };
-/** Configuration for making inferences using arbitrary JSON payloads. */
-export interface UnstructuredInference {
-  /** Optional. A parameters object to be included in each inference request. The parameters object is combined with the data field of the Pub/Sub message to form the inference request. */
-  parameters?: DocumentMap | undefined;
-}
-/** Configuration for making inference requests against Vertex AI models. */
-export interface AIInference {
-  /** Optional. Requests and responses can be any arbitrary JSON object. */
-  unstructuredInference?: UnstructuredInference | undefined;
-  /** Required. An endpoint to a Vertex AI model of the form `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`. Vertex AI API requests will be sent to this endpoint. */
-  endpoint?: string | undefined;
-  /** Optional. The service account to use to make prediction requests against endpoints. The resource creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
+  /** Required. JavaScript code that contains a function `function_name` with the below signature: ``` /** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (optional) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} *\/ function (message, metadata) { } ``` */
+  code?: string | undefined;
 }
 export type CompressionCompressionModeEnum =
   | "COMPRESSION_MODE_UNSPECIFIED"
@@ -309,150 +372,151 @@ export interface Compression {
   /** Required. Specifies the compression algorithm to use. */
   compressionAlgorithm?: CompressionCompressionAlgorithmEnum | (string & {}) | undefined;
 }
+export type DocumentMap = { [key: string]: unknown | undefined };
+/** Configuration for making inferences using arbitrary JSON payloads. */
+export interface UnstructuredInference {
+  /** Optional. A parameters object to be included in each inference request. The parameters object is combined with the data field of the Pub/Sub message to form the inference request. */
+  parameters?: DocumentMap | undefined;
+}
+/** Configuration for making inference requests against Vertex AI models. */
+export interface AIInference {
+  /** Optional. The service account to use to make prediction requests against endpoints. The resource creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
+  /** Required. An endpoint to a Vertex AI model of the form `projects/{project}/locations/{location}/endpoints/{endpoint}` or `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`. Vertex AI API requests will be sent to this endpoint. */
+  endpoint?: string | undefined;
+  /** Optional. Requests and responses can be any arbitrary JSON object. */
+  unstructuredInference?: UnstructuredInference | undefined;
+}
 /** All supported message transforms types. */
 export interface MessageTransform {
   /** Optional. JavaScript User Defined Function. If multiple JavaScriptUDF's are specified on a resource, each must have a unique `function_name`. */
   javascriptUdf?: JavaScriptUDF | undefined;
   /** Optional. If true, the transform is disabled and will not be applied to messages. Defaults to `false`. */
   disabled?: boolean | undefined;
+  /** Optional. Compression/Decompression. */
+  compression?: Compression | undefined;
   /** Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. */
   aiInference?: AIInference | undefined;
   /** Optional. This field is deprecated, use the `disabled` field to disable transforms. */
   enabled?: boolean | undefined;
-  /** Optional. Compression/Decompression. */
-  compression?: Compression | undefined;
 }
 export type MessageTransformList = Array<MessageTransform>;
-/** Sets the `data` field as the HTTP body for delivery. */
-export interface NoWrapper {
-  /** Optional. When true, writes the Pub/Sub message metadata to `x-goog-pubsub-:` headers of the HTTP request. Writes the Pub/Sub message attributes to `:` headers of the HTTP request. */
-  writeMetadata?: boolean | undefined;
-}
-/** Contains information needed for generating an [OpenID Connect token](https://developers.google.com/identity/protocols/OpenIDConnect). */
-export interface OidcToken {
-  /** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. */
-  audience?: string | undefined;
-  /** Optional. [Service account email](https://cloud.google.com/iam/docs/service-accounts) used for generating the OIDC token. For more information on setting up authentication, see [Push subscriptions](https://cloud.google.com/pubsub/docs/push). */
-  serviceAccountEmail?: string | undefined;
-}
-/** The payload to the push endpoint is in the form of the JSON representation of a [PubsubMessage](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
-export type PubsubWrapper = TextConfig;
-/** Configuration for a push delivery endpoint. */
-export interface PushConfig {
-  /** Optional. When set, the payload to the push endpoint is not wrapped. */
-  noWrapper?: NoWrapper | undefined;
-  /** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use `https://example.com/push`. */
-  pushEndpoint?: string | undefined;
-  /** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an `Authorization` header in the HTTP request for every pushed message. */
-  oidcToken?: OidcToken | undefined;
-  /** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a [PubsubMessage]( https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
-  pubsubWrapper?: TextConfig | undefined;
-  /** Optional. Endpoint configuration attributes that can be used to control different aspects of the message delivery. The only currently supported attribute is `x-goog-version`, which you can use to change the format of the pushed message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the pushed message (i.e., its fields and metadata). If not present during the `CreateSubscription` call, it will default to the version of the Pub/Sub API used to make such call. If not present in a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The only supported values for the `x-goog-version` attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. For example: `attributes { "x-goog-version": "v1" }` */
-  attributes?: StringMap | undefined;
-}
-/** Dead lettering is done on a best effort basis. The same message might be dead lettered multiple times. If validation on any of the fields fails at subscription creation/updation, the create/update subscription request will fail. */
-export interface DeadLetterPolicy {
-  /** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgment deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. */
-  maxDeliveryAttempts?: number | undefined;
-  /** Optional. The name of the topic to which dead letter messages should be published. Format is `projects/{project}/topics/{topic}`.The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. */
-  deadLetterTopic?: string | undefined;
-}
-/** Information about an associated [Analytics Hub subscription](https://cloud.google.com/bigquery/docs/analytics-hub-manage-subscriptions). */
-export interface AnalyticsHubSubscriptionInfo {
-  /** Optional. The name of the associated Analytics Hub subscription resource. Pattern: "projects/{project}/locations/{location}/subscriptions/{subscription}" */
-  subscription?: string | undefined;
-  /** Optional. The name of the associated Analytics Hub listing resource. Pattern: "projects/{project}/locations/{location}/dataExchanges/{data_exchange}/listings/{listing}" */
-  listing?: string | undefined;
-}
-/** A policy that specifies how Pub/Sub retries message delivery. Retry delay will be exponential based on provided minimum and maximum backoffs. https://en.wikipedia.org/wiki/Exponential_backoff. RetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded events for a given message. Retry Policy is implemented on a best effort basis. At times, the delay between consecutive deliveries may not match the configuration. That is, delay can be more or less than configured backoff. */
-export interface RetryPolicy {
-  /** Optional. The minimum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 10 seconds. */
-  minimumBackoff?: string | undefined;
-  /** Optional. The maximum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 600 seconds. */
-  maximumBackoff?: string | undefined;
-}
-export type BigQueryConfigStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "PERMISSION_DENIED"
-  | "NOT_FOUND"
-  | "SCHEMA_MISMATCH"
-  | "IN_TRANSIT_LOCATION_RESTRICTION"
-  | "VERTEX_AI_LOCATION_RESTRICTION";
-/** Configuration for a BigQuery subscription. */
-export interface BigQueryConfig {
-  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
-  writeMetadata?: boolean | undefined;
-  /** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. `use_table_schema` and `use_topic_schema` cannot be enabled at the same time. */
-  useTableSchema?: boolean | undefined;
-  /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
-  state?: BigQueryConfigStateEnum | (string & {}) | undefined;
-  /** Optional. When true, use the topic's schema as the columns to write to in BigQuery, if it exists. `use_topic_schema` and `use_table_schema` cannot be enabled at the same time. */
-  useTopicSchema?: boolean | undefined;
-  /** Optional. If true and `use_topic_schema` is true, drops any fields that are part of the topic schema that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. If true and `use_table_schema` is true, drops any fields in the message that are not part of the BigQuery table schema when writing to BigQuery. Otherwise, the write to BigQuery will fail. */
-  dropUnknownFields?: boolean | undefined;
-  /** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
-  /** Optional. The name of the table to which to write data, of the form {projectId}.{datasetId}.{tableId} */
-  table?: string | undefined;
-}
-/** A policy that specifies the conditions for resource expiration (i.e., automatic resource deletion). */
-export interface ExpirationPolicy {
-  /** Optional. Specifies the "time-to-live" duration for an associated resource. The resource expires if it is not active for a period of `ttl`. The definition of "activity" depends on the type of the associated resource. The minimum and maximum allowed values for `ttl` depend on the type of the associated resource, as well. If `ttl` is not set, the associated resource never expires. */
-  ttl?: string | undefined;
-}
 /** A subscription resource. If none of `push_config`, `bigquery_config`, `cloud_storage_config`, or `bigtable_config` is set, then the subscriber will pull and ack messages using API methods. At most one of these fields may be set. */
 export interface Subscription {
-  /** Optional. If true, Pub/Sub provides the following guarantees for the delivery of a message with a given value of `message_id` on this subscription: * The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgment deadline expires. * An acknowledged message will not be resent to a subscriber. Note that subscribers may still receive multiple copies of a message when `enable_exactly_once_delivery` is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct `message_id` values. */
-  enableExactlyOnceDelivery?: boolean | undefined;
-  /** Optional. If delivery to Google Cloud Storage is used with this subscription, this field is used to configure it. */
-  cloudStorageConfig?: CloudStorageConfig | undefined;
-  /** Optional. An expression written in the Pub/Sub [filter language](https://cloud.google.com/pubsub/docs/filtering). If non-empty, then only `PubsubMessage`s whose `attributes` field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. */
-  filter?: string | undefined;
-  /** Optional. How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. If `retain_acked_messages` is true, then this also configures the retention of acknowledged messages, and thus configures how far back in time a `Seek` can be done. Defaults to 7 days. Cannot be more than 31 days or less than 10 minutes. */
-  messageRetentionDuration?: string | undefined;
-  /** Optional. If delivery to Bigtable is used with this subscription, this field is used to configure it. */
-  bigtableConfig?: BigtableConfig | undefined;
   /** Output only. An output-only field indicating whether or not the subscription can receive messages. */
   state?: SubscriptionStateEnum | (string & {}) | undefined;
-  /** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. */
-  messageTransforms?: MessageTransformList | undefined;
+  /** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If `expiration_policy` is not set, a *default policy* with `ttl` of 31 days will be used. The minimum allowed value for `expiration_policy.ttl` is 1 day. If `expiration_policy` is set, but `expiration_policy.ttl` is not set, the subscription never expires. */
+  expirationPolicy?: ExpirationPolicy | undefined;
+  /** Optional. If true, Pub/Sub provides the following guarantees for the delivery of a message with a given value of `message_id` on this subscription: * The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgment deadline expires. * An acknowledged message will not be resent to a subscriber. Note that subscribers may still receive multiple copies of a message when `enable_exactly_once_delivery` is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct `message_id` values. */
+  enableExactlyOnceDelivery?: boolean | undefined;
   /** Optional. If push delivery is used with this subscription, this field is used to configure it. */
   pushConfig?: PushConfig | undefined;
+  /** Optional. An expression written in the Pub/Sub [filter language](https://cloud.google.com/pubsub/docs/filtering). If non-empty, then only `PubsubMessage`s whose `attributes` field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. */
+  filter?: string | undefined;
+  /** Optional. A policy that specifies how Pub/Sub retries message delivery for this subscription. If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers. RetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded events for a given message. */
+  retryPolicy?: RetryPolicy | undefined;
+  /** Output only. Information about the associated Analytics Hub subscription. Only set if the subscription is created by Analytics Hub. */
+  analyticsHubSubscriptionInfo?: AnalyticsHubSubscriptionInfo | undefined;
+  /** Optional. The approximate amount of time (on a best-effort basis) Pub/Sub waits for the subscriber to acknowledge receipt before resending the message. In the interval after the message is delivered and before it is acknowledged, it is considered to be _outstanding_. During that time period, the message will not be redelivered (on a best-effort basis). For pull subscriptions, this value is used as the initial value for the ack deadline. To override this value for a given message, call `ModifyAckDeadline` with the corresponding `ack_id` if using non-streaming pull or send the `ack_id` in a `StreamingModifyAckDeadlineRequest` if using streaming pull. The minimum custom deadline you can specify is 10 seconds. The maximum custom deadline you can specify is 600 seconds (10 minutes). If this parameter is 0, a default value of 10 seconds is used. For push delivery, this value is also used to set the request timeout for the call to the push endpoint. If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message. */
+  ackDeadlineSeconds?: number | undefined;
+  /** Optional. If delivery to Google Cloud Storage is used with this subscription, this field is used to configure it. */
+  cloudStorageConfig?: CloudStorageConfig | undefined;
+  /** Output only. Indicates the minimum duration for which a message is retained after it is published to the subscription's topic. If this field is set, messages published to the subscription's topic in the last `topic_message_retention_duration` are always available to subscribers. See the `message_retention_duration` field in `Topic`. This field is set only in responses from the server; it is ignored if it is set in any requests. */
+  topicMessageRetentionDuration?: string | undefined;
+  /** Optional. If true, messages published with the same `ordering_key` in `PubsubMessage` will be delivered to the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they may be delivered in any order. */
+  enableMessageOrdering?: boolean | undefined;
+  /** Optional. A policy that specifies the conditions for dead lettering messages in this subscription. If dead_letter_policy is not set, dead lettering is disabled. The Pub/Sub service account associated with this subscriptions's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Acknowledge() messages on this subscription. */
+  deadLetterPolicy?: DeadLetterPolicy | undefined;
+  /** Optional. If delivery to Bigtable is used with this subscription, this field is used to configure it. */
+  bigtableConfig?: BigtableConfig | undefined;
+  /** Optional. If delivery to BigQuery is used with this subscription, this field is used to configure it. */
+  bigqueryConfig?: BigQueryConfig | undefined;
   /** Required. The name of the topic from which this subscription is receiving messages. Format is `projects/{project}/topics/{topic}`. The value of this field will be `_deleted-topic_` if the topic has been deleted. */
   topic?: string | undefined;
   /** Optional. See [Creating and managing labels](https://cloud.google.com/pubsub/docs/labels). */
   labels?: StringMap | undefined;
-  /** Optional. The approximate amount of time (on a best-effort basis) Pub/Sub waits for the subscriber to acknowledge receipt before resending the message. In the interval after the message is delivered and before it is acknowledged, it is considered to be _outstanding_. During that time period, the message will not be redelivered (on a best-effort basis). For pull subscriptions, this value is used as the initial value for the ack deadline. To override this value for a given message, call `ModifyAckDeadline` with the corresponding `ack_id` if using non-streaming pull or send the `ack_id` in a `StreamingModifyAckDeadlineRequest` if using streaming pull. The minimum custom deadline you can specify is 10 seconds. The maximum custom deadline you can specify is 600 seconds (10 minutes). If this parameter is 0, a default value of 10 seconds is used. For push delivery, this value is also used to set the request timeout for the call to the push endpoint. If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message. */
-  ackDeadlineSeconds?: number | undefined;
+  /** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. */
+  messageTransforms?: MessageTransformList | undefined;
   /** Optional. Indicates whether the subscription is detached from its topic. Detached subscriptions don't receive messages from their topic and don't retain any backlog. `Pull` and `StreamingPull` requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will not be made. */
   detached?: boolean | undefined;
+  /** Optional. How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. If `retain_acked_messages` is true, then this also configures the retention of acknowledged messages, and thus configures how far back in time a `Seek` can be done. Defaults to 7 days. Cannot be more than 31 days or less than 10 minutes. */
+  messageRetentionDuration?: string | undefined;
   /** Optional. Indicates whether to retain acknowledged messages. If true, then messages are not expunged from the subscription's backlog, even if they are acknowledged, until they fall out of the `message_retention_duration` window. This must be true if you would like to [`Seek` to a timestamp]( https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in the past to replay previously-acknowledged messages. */
   retainAckedMessages?: boolean | undefined;
-  /** Output only. Indicates the minimum duration for which a message is retained after it is published to the subscription's topic. If this field is set, messages published to the subscription's topic in the last `topic_message_retention_duration` are always available to subscribers. See the `message_retention_duration` field in `Topic`. This field is set only in responses from the server; it is ignored if it is set in any requests. */
-  topicMessageRetentionDuration?: string | undefined;
-  /** Optional. A policy that specifies the conditions for dead lettering messages in this subscription. If dead_letter_policy is not set, dead lettering is disabled. The Pub/Sub service account associated with this subscriptions's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Acknowledge() messages on this subscription. */
-  deadLetterPolicy?: DeadLetterPolicy | undefined;
-  /** Output only. Information about the associated Analytics Hub subscription. Only set if the subscription is created by Analytics Hub. */
-  analyticsHubSubscriptionInfo?: AnalyticsHubSubscriptionInfo | undefined;
-  /** Optional. A policy that specifies how Pub/Sub retries message delivery for this subscription. If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers. RetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded events for a given message. */
-  retryPolicy?: RetryPolicy | undefined;
-  /** Optional. If true, messages published with the same `ordering_key` in `PubsubMessage` will be delivered to the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they may be delivered in any order. */
-  enableMessageOrdering?: boolean | undefined;
-  /** Optional. If delivery to BigQuery is used with this subscription, this field is used to configure it. */
-  bigqueryConfig?: BigQueryConfig | undefined;
   /** Required. Identifier. The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name?: string | undefined;
   /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See https://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags for more information on using tags with Pub/Sub resources. */
   tags?: StringMap | undefined;
-  /** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If `expiration_policy` is not set, a *default policy* with `ttl` of 31 days will be used. The minimum allowed value for `expiration_policy.ttl` is 1 day. If `expiration_policy` is set, but `expiration_policy.ttl` is not set, the subscription never expires. */
-  expirationPolicy?: ExpirationPolicy | undefined;
 }
 export interface CreateProjectsSubscriptionsRequest extends Omit<Subscription, "name"> {
   /** Required. Identifier. The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name: string;
 }
 export type TopicStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INGESTION_RESOURCE_ERROR";
+/** A policy constraining the storage of messages published to the topic. */
+export interface MessageStoragePolicy {
+  /** Optional. If true, `allowed_persistence_regions` is also used to enforce in-transit guarantees for messages. That is, Pub/Sub will fail Publish operations on this topic and subscribe operations on any subscription attached to this topic in any region that is not in `allowed_persistence_regions`. */
+  enforceInTransit?: boolean | undefined;
+  /** Optional. A list of IDs of Google Cloud regions where messages that are published to the topic may be persisted in storage. Messages published by publishers running in non-allowed Google Cloud regions (or running outside of Google Cloud altogether) are routed for storage in one of the allowed regions. An empty list means that no regions are allowed, and is not a valid configuration. */
+  allowedPersistenceRegions?: StringList | undefined;
+}
+export type SchemaSettingsEncodingEnum = "ENCODING_UNSPECIFIED" | "JSON" | "BINARY";
+/** Settings for validating messages published against a schema. */
+export interface SchemaSettings {
+  /** Optional. The minimum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against last_revision or any revision created before. */
+  firstRevisionId?: string | undefined;
+  /** Required. The name of the schema that messages published should be validated against. Format is `projects/{project}/schemas/{schema}`. The value of this field will be `_deleted-schema_` if the schema has been deleted. */
+  schema?: string | undefined;
+  /** Optional. The encoding of messages validated against `schema`. */
+  encoding?: SchemaSettingsEncodingEnum | (string & {}) | undefined;
+  /** Optional. The maximum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against first_revision or any revision created after. */
+  lastRevisionId?: string | undefined;
+}
+export type AwsMskStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "MSK_PERMISSION_DENIED"
+  | "PUBLISH_PERMISSION_DENIED"
+  | "CLUSTER_NOT_FOUND"
+  | "TOPIC_NOT_FOUND"
+  | "CONFLICTING_REGION_CONSTRAINTS";
+/** Ingestion settings for Amazon MSK. */
+export interface AwsMsk {
+  /** Required. AWS role ARN to be used for Federated Identity authentication with Amazon MSK. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. */
+  awsRoleArn?: string | undefined;
+  /** Required. The GCP service account to be used for Federated Identity authentication with Amazon MSK (via a `AssumeRoleWithWebIdentity` call for the provided role). The `aws_role_arn` must be set up with `accounts.google.com:sub` equals to this service account number. */
+  gcpServiceAccount?: string | undefined;
+  /** Output only. An output-only field that indicates the state of the Amazon MSK ingestion source. */
+  state?: AwsMskStateEnum | (string & {}) | undefined;
+  /** Required. The Amazon Resource Name (ARN) that uniquely identifies the cluster. */
+  clusterArn?: string | undefined;
+  /** Required. The name of the topic in the Amazon MSK cluster that Pub/Sub will import from. */
+  topic?: string | undefined;
+}
+export type ConfluentCloudStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CONFLUENT_CLOUD_PERMISSION_DENIED"
+  | "PUBLISH_PERMISSION_DENIED"
+  | "UNREACHABLE_BOOTSTRAP_SERVER"
+  | "CLUSTER_NOT_FOUND"
+  | "TOPIC_NOT_FOUND"
+  | "CONFLICTING_REGION_CONSTRAINTS";
+/** Ingestion settings for Confluent Cloud. */
+export interface ConfluentCloud {
+  /** Required. The name of the topic in the Confluent Cloud cluster that Pub/Sub will import from. */
+  topic?: string | undefined;
+  /** Required. The GCP service account to be used for Federated Identity authentication with `identity_pool_id`. */
+  gcpServiceAccount?: string | undefined;
+  /** Required. The address of the bootstrap server. The format is url:port. */
+  bootstrapServer?: string | undefined;
+  /** Required. The id of the cluster. */
+  clusterId?: string | undefined;
+  /** Required. The id of the identity pool to be used for Federated Identity authentication with Confluent Cloud. See https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/identity-providers/oauth/identity-pools.html#add-oauth-identity-pools. */
+  identityPoolId?: string | undefined;
+  /** Output only. An output-only field that indicates the state of the Confluent Cloud ingestion source. */
+  state?: ConfluentCloudStateEnum | (string & {}) | undefined;
+}
 export type PlatformLogsSettingsSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "DISABLED"
@@ -465,6 +529,40 @@ export interface PlatformLogsSettings {
   /** Optional. The minimum severity level of Platform Logs that will be written. */
   severity?: PlatformLogsSettingsSeverityEnum | (string & {}) | undefined;
 }
+export type CloudStorageStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CLOUD_STORAGE_PERMISSION_DENIED"
+  | "PUBLISH_PERMISSION_DENIED"
+  | "BUCKET_NOT_FOUND"
+  | "TOO_MANY_OBJECTS"
+  | "CONFLICTING_REGION_CONSTRAINTS";
+/** Configuration for reading Cloud Storage data in Avro binary format. The bytes of each object will be set to the `data` field of a Pub/Sub message. */
+export type AvroFormat = PubsubWrapper;
+/** Configuration for reading Cloud Storage data in text format. Each line of text as specified by the delimiter will be set to the `data` field of a Pub/Sub message. */
+export interface TextFormat {
+  /** Optional. When unset, '\n' is used. */
+  delimiter?: string | undefined;
+}
+/** Configuration for reading Cloud Storage data written via [Cloud Storage subscriptions](https://cloud.google.com/pubsub/docs/cloudstorage). The data and attributes fields of the originally exported Pub/Sub message will be restored when publishing. */
+export type PubSubAvroFormat = PubsubWrapper;
+/** Ingestion settings for Cloud Storage. */
+export interface CloudStorage {
+  /** Output only. An output-only field that indicates the state of the Cloud Storage ingestion source. */
+  state?: CloudStorageStateEnum | (string & {}) | undefined;
+  /** Optional. Data from Cloud Storage will be interpreted in Avro format. */
+  avroFormat?: PubsubWrapper | undefined;
+  /** Optional. Data from Cloud Storage will be interpreted as text. */
+  textFormat?: TextFormat | undefined;
+  /** Optional. Only objects with a larger or equal creation timestamp will be ingested. */
+  minimumObjectCreateTime?: string | undefined;
+  /** Optional. It will be assumed data from Cloud Storage was written via [Cloud Storage subscriptions](https://cloud.google.com/pubsub/docs/cloudstorage). */
+  pubsubAvroFormat?: PubsubWrapper | undefined;
+  /** Optional. Cloud Storage bucket. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements]( https://cloud.google.com/storage/docs/buckets#naming). */
+  bucket?: string | undefined;
+  /** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the [supported patterns](https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob). */
+  matchGlob?: string | undefined;
+}
 export type AwsKinesisStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -475,71 +573,16 @@ export type AwsKinesisStateEnum =
   | "CONFLICTING_REGION_CONSTRAINTS";
 /** Ingestion settings for Amazon Kinesis Data Streams. */
 export interface AwsKinesis {
+  /** Required. The Kinesis stream ARN to ingest data from. */
+  streamArn?: string | undefined;
+  /** Output only. An output-only field that indicates the state of the Kinesis ingestion source. */
+  state?: AwsKinesisStateEnum | (string & {}) | undefined;
   /** Required. AWS role ARN to be used for Federated Identity authentication with Kinesis. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. */
   awsRoleArn?: string | undefined;
   /** Required. The GCP service account to be used for Federated Identity authentication with Kinesis (via a `AssumeRoleWithWebIdentity` call for the provided role). The `aws_role_arn` must be set up with `accounts.google.com:sub` equals to this service account number. */
   gcpServiceAccount?: string | undefined;
-  /** Output only. An output-only field that indicates the state of the Kinesis ingestion source. */
-  state?: AwsKinesisStateEnum | (string & {}) | undefined;
-  /** Required. The Kinesis stream ARN to ingest data from. */
-  streamArn?: string | undefined;
   /** Required. The Kinesis consumer ARN to used for ingestion in Enhanced Fan-Out mode. The consumer must be already created and ready to be used. */
   consumerArn?: string | undefined;
-}
-export type AwsMskStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "MSK_PERMISSION_DENIED"
-  | "PUBLISH_PERMISSION_DENIED"
-  | "CLUSTER_NOT_FOUND"
-  | "TOPIC_NOT_FOUND"
-  | "CONFLICTING_REGION_CONSTRAINTS";
-/** Ingestion settings for Amazon MSK. */
-export interface AwsMsk {
-  /** Required. The name of the topic in the Amazon MSK cluster that Pub/Sub will import from. */
-  topic?: string | undefined;
-  /** Required. AWS role ARN to be used for Federated Identity authentication with Amazon MSK. Check the Pub/Sub docs for how to set up this role and the required permissions that need to be attached to it. */
-  awsRoleArn?: string | undefined;
-  /** Output only. An output-only field that indicates the state of the Amazon MSK ingestion source. */
-  state?: AwsMskStateEnum | (string & {}) | undefined;
-  /** Required. The GCP service account to be used for Federated Identity authentication with Amazon MSK (via a `AssumeRoleWithWebIdentity` call for the provided role). The `aws_role_arn` must be set up with `accounts.google.com:sub` equals to this service account number. */
-  gcpServiceAccount?: string | undefined;
-  /** Required. The Amazon Resource Name (ARN) that uniquely identifies the cluster. */
-  clusterArn?: string | undefined;
-}
-export type CloudStorageStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CLOUD_STORAGE_PERMISSION_DENIED"
-  | "PUBLISH_PERMISSION_DENIED"
-  | "BUCKET_NOT_FOUND"
-  | "TOO_MANY_OBJECTS"
-  | "CONFLICTING_REGION_CONSTRAINTS";
-/** Configuration for reading Cloud Storage data written via [Cloud Storage subscriptions](https://cloud.google.com/pubsub/docs/cloudstorage). The data and attributes fields of the originally exported Pub/Sub message will be restored when publishing. */
-export type PubSubAvroFormat = TextConfig;
-/** Configuration for reading Cloud Storage data in Avro binary format. The bytes of each object will be set to the `data` field of a Pub/Sub message. */
-export type AvroFormat = TextConfig;
-/** Configuration for reading Cloud Storage data in text format. Each line of text as specified by the delimiter will be set to the `data` field of a Pub/Sub message. */
-export interface TextFormat {
-  /** Optional. When unset, '\n' is used. */
-  delimiter?: string | undefined;
-}
-/** Ingestion settings for Cloud Storage. */
-export interface CloudStorage {
-  /** Output only. An output-only field that indicates the state of the Cloud Storage ingestion source. */
-  state?: CloudStorageStateEnum | (string & {}) | undefined;
-  /** Optional. Only objects with a larger or equal creation timestamp will be ingested. */
-  minimumObjectCreateTime?: string | undefined;
-  /** Optional. Glob pattern used to match objects that will be ingested. If unset, all objects will be ingested. See the [supported patterns](https://cloud.google.com/storage/docs/json_api/v1/objects/list#list-objects-and-prefixes-using-glob). */
-  matchGlob?: string | undefined;
-  /** Optional. It will be assumed data from Cloud Storage was written via [Cloud Storage subscriptions](https://cloud.google.com/pubsub/docs/cloudstorage). */
-  pubsubAvroFormat?: TextConfig | undefined;
-  /** Optional. Data from Cloud Storage will be interpreted in Avro format. */
-  avroFormat?: TextConfig | undefined;
-  /** Optional. Data from Cloud Storage will be interpreted as text. */
-  textFormat?: TextFormat | undefined;
-  /** Optional. Cloud Storage bucket. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements]( https://cloud.google.com/storage/docs/buckets#naming). */
-  bucket?: string | undefined;
 }
 export type AzureEventHubsStateEnum =
   | "STATE_UNSPECIFIED"
@@ -553,105 +596,62 @@ export type AzureEventHubsStateEnum =
   | "CONFLICTING_REGION_CONSTRAINTS";
 /** Ingestion settings for Azure Event Hubs. */
 export interface AzureEventHubs {
-  /** Optional. The GCP service account to be used for Federated Identity authentication. */
-  gcpServiceAccount?: string | undefined;
   /** Optional. The tenant id of the Azure application that is being used to authenticate Pub/Sub. */
   tenantId?: string | undefined;
-  /** Optional. Name of the resource group within the azure subscription. */
-  resourceGroup?: string | undefined;
-  /** Output only. An output-only field that indicates the state of the Event Hubs ingestion source. */
-  state?: AzureEventHubsStateEnum | (string & {}) | undefined;
-  /** Optional. The name of the Event Hub. */
-  eventHub?: string | undefined;
+  /** Optional. The GCP service account to be used for Federated Identity authentication. */
+  gcpServiceAccount?: string | undefined;
   /** Optional. The name of the Event Hubs namespace. */
   namespace?: string | undefined;
   /** Optional. The Azure subscription id. */
   subscriptionId?: string | undefined;
+  /** Optional. The name of the Event Hub. */
+  eventHub?: string | undefined;
+  /** Optional. Name of the resource group within the azure subscription. */
+  resourceGroup?: string | undefined;
+  /** Output only. An output-only field that indicates the state of the Event Hubs ingestion source. */
+  state?: AzureEventHubsStateEnum | (string & {}) | undefined;
   /** Optional. The client id of the Azure application that is being used to authenticate Pub/Sub. */
   clientId?: string | undefined;
 }
-export type ConfluentCloudStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CONFLUENT_CLOUD_PERMISSION_DENIED"
-  | "PUBLISH_PERMISSION_DENIED"
-  | "UNREACHABLE_BOOTSTRAP_SERVER"
-  | "CLUSTER_NOT_FOUND"
-  | "TOPIC_NOT_FOUND"
-  | "CONFLICTING_REGION_CONSTRAINTS";
-/** Ingestion settings for Confluent Cloud. */
-export interface ConfluentCloud {
-  /** Required. The id of the cluster. */
-  clusterId?: string | undefined;
-  /** Required. The name of the topic in the Confluent Cloud cluster that Pub/Sub will import from. */
-  topic?: string | undefined;
-  /** Output only. An output-only field that indicates the state of the Confluent Cloud ingestion source. */
-  state?: ConfluentCloudStateEnum | (string & {}) | undefined;
-  /** Required. The id of the identity pool to be used for Federated Identity authentication with Confluent Cloud. See https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/identity-providers/oauth/identity-pools.html#add-oauth-identity-pools. */
-  identityPoolId?: string | undefined;
-  /** Required. The GCP service account to be used for Federated Identity authentication with `identity_pool_id`. */
-  gcpServiceAccount?: string | undefined;
-  /** Required. The address of the bootstrap server. The format is url:port. */
-  bootstrapServer?: string | undefined;
-}
 /** Settings for an ingestion data source on a topic. */
 export interface IngestionDataSourceSettings {
-  /** Optional. Platform Logs settings. If unset, no Platform Logs will be generated. */
-  platformLogsSettings?: PlatformLogsSettings | undefined;
-  /** Optional. Amazon Kinesis Data Streams. */
-  awsKinesis?: AwsKinesis | undefined;
   /** Optional. Amazon MSK. */
   awsMsk?: AwsMsk | undefined;
-  /** Optional. Cloud Storage. */
-  cloudStorage?: CloudStorage | undefined;
-  /** Optional. Azure Event Hubs. */
-  azureEventHubs?: AzureEventHubs | undefined;
   /** Optional. Confluent Cloud. */
   confluentCloud?: ConfluentCloud | undefined;
-}
-export type SchemaSettingsEncodingEnum = "ENCODING_UNSPECIFIED" | "JSON" | "BINARY";
-/** Settings for validating messages published against a schema. */
-export interface SchemaSettings {
-  /** Required. The name of the schema that messages published should be validated against. Format is `projects/{project}/schemas/{schema}`. The value of this field will be `_deleted-schema_` if the schema has been deleted. */
-  schema?: string | undefined;
-  /** Optional. The encoding of messages validated against `schema`. */
-  encoding?: SchemaSettingsEncodingEnum | (string & {}) | undefined;
-  /** Optional. The minimum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against last_revision or any revision created before. */
-  firstRevisionId?: string | undefined;
-  /** Optional. The maximum (inclusive) revision allowed for validating messages. If empty or not present, allow any revision to be validated against first_revision or any revision created after. */
-  lastRevisionId?: string | undefined;
-}
-/** A policy constraining the storage of messages published to the topic. */
-export interface MessageStoragePolicy {
-  /** Optional. A list of IDs of Google Cloud regions where messages that are published to the topic may be persisted in storage. Messages published by publishers running in non-allowed Google Cloud regions (or running outside of Google Cloud altogether) are routed for storage in one of the allowed regions. An empty list means that no regions are allowed, and is not a valid configuration. */
-  allowedPersistenceRegions?: StringList | undefined;
-  /** Optional. If true, `allowed_persistence_regions` is also used to enforce in-transit guarantees for messages. That is, Pub/Sub will fail Publish operations on this topic and subscribe operations on any subscription attached to this topic in any region that is not in `allowed_persistence_regions`. */
-  enforceInTransit?: boolean | undefined;
+  /** Optional. Platform Logs settings. If unset, no Platform Logs will be generated. */
+  platformLogsSettings?: PlatformLogsSettings | undefined;
+  /** Optional. Cloud Storage. */
+  cloudStorage?: CloudStorage | undefined;
+  /** Optional. Amazon Kinesis Data Streams. */
+  awsKinesis?: AwsKinesis | undefined;
+  /** Optional. Azure Event Hubs. */
+  azureEventHubs?: AzureEventHubs | undefined;
 }
 /** A topic resource. */
 export interface Topic {
+  /** Optional. See [Creating and managing labels]( https://cloud.google.com/pubsub/docs/labels). */
+  labels?: StringMap | undefined;
   /** Optional. Reserved for future use. This field is set only in responses from the server; it is ignored if it is set in any requests. */
   satisfiesPzs?: boolean | undefined;
   /** Optional. Indicates the minimum duration to retain a message after it is published to the topic. If this field is set, messages published to the topic in the last `message_retention_duration` are always available to subscribers. For instance, it allows any attached subscription to [seek to a timestamp](https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) that is up to `message_retention_duration` in the past. If this field is not set, message retention is controlled by settings on individual subscriptions. Cannot be more than 31 days or less than 10 minutes. */
   messageRetentionDuration?: string | undefined;
-  /** Optional. Transforms to be applied to messages published to the topic. Transforms are applied in the order specified. */
-  messageTransforms?: MessageTransformList | undefined;
+  /** Optional. The resource name of the Cloud KMS CryptoKey to be used to protect access to messages published on this topic. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
+  kmsKeyName?: string | undefined;
   /** Output only. An output-only field indicating the state of the topic. */
   state?: TopicStateEnum | (string & {}) | undefined;
-  /** Optional. Settings for ingestion from a data source into this topic. */
-  ingestionDataSourceSettings?: IngestionDataSourceSettings | undefined;
   /** Required. Identifier. The name of the topic. It must have the format `"projects/{project}/topics/{topic}"`. `{topic}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
   name?: string | undefined;
   /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See https://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags for more information on using tags with Pub/Sub resources. */
   tags?: StringMap | undefined;
-  /** Optional. Settings for validating messages published against a schema. */
-  schemaSettings?: SchemaSettings | undefined;
-  /** Optional. See [Creating and managing labels]( https://cloud.google.com/pubsub/docs/labels). */
-  labels?: StringMap | undefined;
   /** Optional. Policy constraining the set of Google Cloud Platform regions where messages published to the topic may be stored. If not present, then no constraints are in effect. */
   messageStoragePolicy?: MessageStoragePolicy | undefined;
-  /** Optional. The resource name of the Cloud KMS CryptoKey to be used to protect access to messages published on this topic. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
-  kmsKeyName?: string | undefined;
+  /** Optional. Settings for validating messages published against a schema. */
+  schemaSettings?: SchemaSettings | undefined;
+  /** Optional. Settings for ingestion from a data source into this topic. */
+  ingestionDataSourceSettings?: IngestionDataSourceSettings | undefined;
+  /** Optional. Transforms to be applied to messages published to the topic. Transforms are applied in the order specified. */
+  messageTransforms?: MessageTransformList | undefined;
 }
 export interface CreateProjectsTopicsRequest extends Omit<Topic, "name"> {
   /** Required. Identifier. The name of the topic. It must have the format `"projects/{project}/topics/{topic}"`. `{topic}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
@@ -674,10 +674,10 @@ export interface DeleteProjectsTopicsRequest {
   topic: string;
 }
 export interface DeleteRevisionProjectsSchemasRequest {
-  /** Optional. This field is deprecated and should not be used for specifying the revision ID. The revision ID should be specified via the `name` parameter. */
-  revisionId?: string | undefined;
   /** Required. The name of the schema revision to be deleted, with a revision ID explicitly included. Example: `projects/123/schemas/my-schema@c7cfa2a8` */
   name: string;
+  /** Optional. This field is deprecated and should not be used for specifying the revision ID. The revision ID should be specified via the `name` parameter. */
+  revisionId?: string | undefined;
 }
 export interface DetachProjectsSubscriptionsRequest {
   /** Required. The subscription to detach. Format is `projects/{project}/subscriptions/{subscription}`. */
@@ -693,39 +693,39 @@ export interface GetIamPolicyProjectsSchemasRequest {
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsSnapshotsRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsSubscriptionsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -734,10 +734,10 @@ export interface GetIamPolicyProjectsSubscriptionsRequest {
   resource: string;
 }
 export interface GetIamPolicyProjectsTopicsRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export type GetProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface GetProjectsSchemasRequest {
@@ -760,22 +760,22 @@ export interface GetProjectsTopicsRequest {
 }
 export type ListProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListProjectsSchemasRequest {
-  /** The set of Schema fields to return in the response. If not set, returns Schemas with `name` and `type`, but not `definition`. Set to `FULL` to retrieve all fields. */
-  view?: ListProjectsSchemasViewEnum | (string & {}) | undefined;
   /** The value returned by the last `ListSchemasResponse`; indicates that this is a continuation of a prior `ListSchemas` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Required. The name of the project in which to list schemas. Format is `projects/{project-id}`. */
-  parent: string;
+  /** The set of Schema fields to return in the response. If not set, returns Schemas with `name` and `type`, but not `definition`. Set to `FULL` to retrieve all fields. */
+  view?: ListProjectsSchemasViewEnum | (string & {}) | undefined;
   /** Maximum number of schemas to return. */
   pageSize?: number | undefined;
+  /** Required. The name of the project in which to list schemas. Format is `projects/{project-id}`. */
+  parent: string;
 }
 export type Pubsub_SchemaList = Array<Pubsub_Schema>;
 /** Response for the `ListSchemas` method. */
 export interface ListSchemasResponse {
-  /** If not empty, indicates that there may be more schemas that match the request; this value should be passed in a new `ListSchemasRequest`. */
-  nextPageToken?: string | undefined;
   /** The resulting schemas. */
   schemas?: Pubsub_SchemaList | undefined;
+  /** If not empty, indicates that there may be more schemas that match the request; this value should be passed in a new `ListSchemasRequest`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsSnapshotsRequest {
   /** Optional. The value returned by the last `ListSnapshotsResponse`; indicates that this is a continuation of a prior `ListSnapshots` call, and that the system should return the next page of data. */
@@ -788,16 +788,16 @@ export interface ListProjectsSnapshotsRequest {
 export type SnapshotList = Array<Snapshot>;
 /** Response for the `ListSnapshots` method. */
 export interface ListSnapshotsResponse {
-  /** Optional. The resulting snapshots. */
-  snapshots?: SnapshotList | undefined;
   /** Optional. If not empty, indicates that there may be more snapshot that match the request; this value should be passed in a new `ListSnapshotsRequest`. */
   nextPageToken?: string | undefined;
+  /** Optional. The resulting snapshots. */
+  snapshots?: SnapshotList | undefined;
 }
 export interface ListProjectsSubscriptionsRequest {
-  /** Optional. The value returned by the last `ListSubscriptionsResponse`; indicates that this is a continuation of a prior `ListSubscriptions` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. The name of the project in which to list subscriptions. Format is `projects/{project-id}`. */
   project: string;
+  /** Optional. The value returned by the last `ListSubscriptionsResponse`; indicates that this is a continuation of a prior `ListSubscriptions` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of subscriptions to return. */
   pageSize?: number | undefined;
 }
@@ -820,25 +820,25 @@ export interface ListProjectsTopicsRequest {
 export type TopicList = Array<Topic>;
 /** Response for the `ListTopics` method. */
 export interface ListTopicsResponse {
-  /** Optional. The resulting topics. */
-  topics?: TopicList | undefined;
   /** Optional. If not empty, indicates that there may be more topics that match the request; this value should be passed in a new `ListTopicsRequest`. */
   nextPageToken?: string | undefined;
+  /** Optional. The resulting topics. */
+  topics?: TopicList | undefined;
 }
 export interface ListProjectsTopicsSnapshotsRequest {
-  /** Optional. Maximum number of snapshot names to return. */
-  pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListTopicSnapshotsResponse`; indicates that this is a continuation of a prior `ListTopicSnapshots` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of snapshot names to return. */
+  pageSize?: number | undefined;
   /** Required. The name of the topic that snapshots are attached to. Format is `projects/{project}/topics/{topic}`. */
   topic: string;
 }
 /** Response for the `ListTopicSnapshots` method. */
 export interface ListTopicSnapshotsResponse {
-  /** Optional. If not empty, indicates that there may be more snapshots that match the request; this value should be passed in a new `ListTopicSnapshotsRequest` to get more snapshots. */
-  nextPageToken?: string | undefined;
   /** Optional. The names of the snapshots that match the request. */
   snapshots?: StringList | undefined;
+  /** Optional. If not empty, indicates that there may be more snapshots that match the request; this value should be passed in a new `ListTopicSnapshotsRequest` to get more snapshots. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsTopicsSubscriptionsRequest {
   /** Required. The name of the topic that subscriptions are attached to. Format is `projects/{project}/topics/{topic}`. */
@@ -857,28 +857,28 @@ export interface ListTopicSubscriptionsResponse {
 }
 export type ListRevisionsProjectsSchemasViewEnum = "SCHEMA_VIEW_UNSPECIFIED" | "BASIC" | "FULL";
 export interface ListRevisionsProjectsSchemasRequest {
-  /** The page token, received from a previous ListSchemaRevisions call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of revisions to return per page. */
-  pageSize?: number | undefined;
   /** Required. The name of the schema to list revisions for. */
   name: string;
+  /** The maximum number of revisions to return per page. */
+  pageSize?: number | undefined;
   /** The set of Schema fields to return in the response. If not set, returns Schemas with `name` and `type`, but not `definition`. Set to `FULL` to retrieve all fields. */
   view?: ListRevisionsProjectsSchemasViewEnum | (string & {}) | undefined;
+  /** The page token, received from a previous ListSchemaRevisions call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 /** Response for the `ListSchemaRevisions` method. */
 export interface ListSchemaRevisionsResponse {
-  /** The revisions of the schema. */
-  schemas?: Pubsub_SchemaList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The revisions of the schema. */
+  schemas?: Pubsub_SchemaList | undefined;
 }
 /** Request for the ModifyAckDeadline method. */
 export interface ModifyAckDeadlineRequest {
-  /** Required. The new ack deadline with respect to the time this request was sent to the Pub/Sub system. For example, if the value is 10, the new ack deadline will expire 10 seconds after the `ModifyAckDeadline` call was made. Specifying zero might immediately make the message available for delivery to another subscriber client. This typically results in an increase in the rate of message redeliveries (that is, duplicates). The minimum deadline you can specify is 0 seconds. The maximum deadline you can specify in a single request is 600 seconds (10 minutes). */
-  ackDeadlineSeconds?: number | undefined;
   /** Required. List of acknowledgment IDs. */
   ackIds?: StringList | undefined;
+  /** Required. The new ack deadline with respect to the time this request was sent to the Pub/Sub system. For example, if the value is 10, the new ack deadline will expire 10 seconds after the `ModifyAckDeadline` call was made. Specifying zero might immediately make the message available for delivery to another subscriber client. This typically results in an increase in the rate of message redeliveries (that is, duplicates). The minimum deadline you can specify is 0 seconds. The maximum deadline you can specify in a single request is 600 seconds (10 minutes). */
+  ackDeadlineSeconds?: number | undefined;
 }
 export interface ModifyAckDeadlineProjectsSubscriptionsRequest extends ModifyAckDeadlineRequest {
   /** Required. The name of the subscription. Format is `projects/{project}/subscriptions/{sub}`. */
@@ -928,12 +928,12 @@ export interface PatchProjectsTopicsRequest extends UpdateTopicRequest {
 }
 /** A message that is published by publishers and consumed by subscribers. The message must contain either a non-empty data field or at least one attribute. Note that client libraries represent this object differently depending on the language. See the corresponding [client library documentation](https://cloud.google.com/pubsub/docs/reference/libraries) for more information. See [quotas and limits]( https://cloud.google.com/pubsub/quotas) for more information about message limits. */
 export interface PubsubMessage {
-  /** Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. */
-  attributes?: StringMap | undefined;
   /** Optional. If non-empty, identifies related messages for which publish order should be respected. If a `Subscription` has `enable_message_ordering` set to `true`, messages published with the same non-empty `ordering_key` value will be delivered to subscribers in the order in which they are received by the Pub/Sub system. All `PubsubMessage`s published in a given `PublishRequest` must specify the same `ordering_key` value. For more information, see [ordering messages](https://cloud.google.com/pubsub/docs/ordering). */
   orderingKey?: string | undefined;
   /** The time at which the message was published, populated by the server when it receives the `Publish` call. It must not be populated by the publisher in a `Publish` call. */
   publishTime?: string | undefined;
+  /** Optional. Attributes for this message. If this field is empty, the message must contain non-empty data. This can be used to filter messages on the subscription. */
+  attributes?: StringMap | undefined;
   /** ID of this message, assigned by the server when the message is published. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a `PubsubMessage` via a `Pull` call or a push delivery. It must not be populated by the publisher in a `Publish` call. */
   messageId?: string | undefined;
   /** Optional. The message data field. If this field is empty, the message must contain at least one attribute. */
@@ -1054,12 +1054,12 @@ export type ValidateMessageRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "JSON"
 export interface ValidateMessageRequest {
   /** The encoding expected for messages */
   encoding?: ValidateMessageRequestEncodingEnum | (string & {}) | undefined;
+  /** Message to validate against the provided `schema_spec`. */
+  message?: string | undefined;
   /** Ad-hoc schema against which to validate */
   schema?: Pubsub_Schema | undefined;
   /** Name of the schema against which to validate. Format is `projects/{project}/schemas/{schema}`. */
   name?: string | undefined;
-  /** Message to validate against the provided `schema_spec`. */
-  message?: string | undefined;
 }
 export interface ValidateMessageProjectsSchemasRequest extends ValidateMessageRequest {
   /** Required. The name of the project in which to validate schemas. Format is `projects/{project-id}`. */
@@ -2060,41 +2060,41 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
           functionName: S.optional(S.String),
+          code: S.optional(S.String),
         }),
       ).annotate({ identifier: "JavaScriptUDF" });
     case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "UnstructuredInference" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          unstructuredInference: S.optional(__S(18, __c1, 2)),
-          endpoint: S.optional(S.String),
-          serviceAccountEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AIInference" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           compressionMode: S.optional(S.String),
           compressionAlgorithm: S.optional(S.String),
         }),
       ).annotate({ identifier: "Compression" });
+    case 2:
+      return S.Record(S.String, S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(18, __c1, 2)),
+        }),
+      ).annotate({ identifier: "UnstructuredInference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountEmail: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          unstructuredInference: S.optional(__S(19, __c1, 3)),
+        }),
+      ).annotate({ identifier: "AIInference" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           javascriptUdf: S.optional(__S(16, __c1, 0)),
           disabled: S.optional(S.Boolean),
-          aiInference: S.optional(__S(19, __c1, 3)),
+          compression: S.optional(__S(17, __c1, 1)),
+          aiInference: S.optional(__S(20, __c1, 4)),
           enabled: S.optional(S.Boolean),
-          compression: S.optional(__S(20, __c1, 4)),
         }),
       ).annotate({ identifier: "MessageTransform" });
     case 6:
@@ -2106,23 +2106,23 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          writeMetadata: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "NoWrapper" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           audience: S.optional(S.String),
           serviceAccountEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "OidcToken" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          writeMetadata: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NoWrapper" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          noWrapper: S.optional(__S(32, __c2, 0)),
-          pushEndpoint: S.optional(S.String),
-          oidcToken: S.optional(__S(33, __c2, 1)),
           pubsubWrapper: S.optional(__S(832, __c52, 0)),
+          pushEndpoint: S.optional(S.String),
+          oidcToken: S.optional(__S(32, __c2, 0)),
+          noWrapper: S.optional(__S(33, __c2, 1)),
           attributes: S.optional(__S(944, __c59, 0)),
         }),
       ).annotate({ identifier: "PushConfig" });
@@ -2133,115 +2133,115 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          writeMetadata: S.optional(S.Boolean),
-          useTopicSchema: S.optional(S.Boolean),
+          ttl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AvroConfig" });
+      ).annotate({ identifier: "ExpirationPolicy" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          filenameDatetimeFormat: S.optional(S.String),
-          maxDuration: S.optional(S.String),
-          filenamePrefix: S.optional(S.String),
-          state: S.optional(S.String),
-          filenameSuffix: S.optional(S.String),
-          maxMessages: S.optional(S.String),
-          bucket: S.optional(S.String),
-          avroConfig: S.optional(__S(48, __c3, 0)),
-          serviceAccountEmail: S.optional(S.String),
-          maxBytes: S.optional(S.String),
-          textConfig: S.optional(__S(832, __c52, 0)),
-        }),
-      ).annotate({ identifier: "CloudStorageConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          keyFields: S.optional(__S(848, __c53, 0)),
-          delimiter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DelimitedKey" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rowKeySchema: S.optional(__S(832, __c52, 0)),
-          delimitedKey: S.optional(__S(50, __c3, 2)),
-        }),
-      ).annotate({ identifier: "ColumnFamilyMapping" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountEmail: S.optional(S.String),
-          appProfileId: S.optional(S.String),
-          writeMetadata: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          columnFamilyMapping: S.optional(__S(51, __c3, 3)),
-          table: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigtableConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          maxDeliveryAttempts: S.optional(S.Number),
-          deadLetterTopic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeadLetterPolicy" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          subscription: S.optional(S.String),
-          listing: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnalyticsHubSubscriptionInfo" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           minimumBackoff: S.optional(S.String),
           maximumBackoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryPolicy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          subscription: S.optional(S.String),
+          listing: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsHubSubscriptionInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          writeMetadata: S.optional(S.Boolean),
+          useTopicSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AvroConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.String),
+          maxDuration: S.optional(S.String),
+          maxBytes: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
+          filenameSuffix: S.optional(S.String),
+          textConfig: S.optional(__S(832, __c52, 0)),
+          filenameDatetimeFormat: S.optional(S.String),
+          state: S.optional(S.String),
+          avroConfig: S.optional(__S(51, __c3, 3)),
+          maxMessages: S.optional(S.String),
+          filenamePrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudStorageConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          deadLetterTopic: S.optional(S.String),
+          maxDeliveryAttempts: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeadLetterPolicy" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          keyFields: S.optional(__S(848, __c53, 0)),
+          delimiter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DelimitedKey" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          rowKeySchema: S.optional(__S(832, __c52, 0)),
+          delimitedKey: S.optional(__S(54, __c3, 6)),
+        }),
+      ).annotate({ identifier: "ColumnFamilyMapping" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           writeMetadata: S.optional(S.Boolean),
-          useTableSchema: S.optional(S.Boolean),
           state: S.optional(S.String),
-          useTopicSchema: S.optional(S.Boolean),
-          dropUnknownFields: S.optional(S.Boolean),
-          serviceAccountEmail: S.optional(S.String),
+          columnFamilyMapping: S.optional(__S(55, __c3, 7)),
+          appProfileId: S.optional(S.String),
           table: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BigQueryConfig" });
+      ).annotate({ identifier: "BigtableConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          ttl: S.optional(S.String),
+          useTopicSchema: S.optional(S.Boolean),
+          dropUnknownFields: S.optional(S.Boolean),
+          table: S.optional(S.String),
+          useTableSchema: S.optional(S.Boolean),
+          serviceAccountEmail: S.optional(S.String),
+          writeMetadata: S.optional(S.Boolean),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExpirationPolicy" });
+      ).annotate({ identifier: "BigQueryConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enableExactlyOnceDelivery: S.optional(S.Boolean),
-          cloudStorageConfig: S.optional(__S(49, __c3, 1)),
-          filter: S.optional(S.String),
-          messageRetentionDuration: S.optional(S.String),
-          bigtableConfig: S.optional(__S(52, __c3, 4)),
           state: S.optional(S.String),
-          messageTransforms: S.optional(__S(22, __c1, 6)),
+          expirationPolicy: S.optional(__S(48, __c3, 0)),
+          enableExactlyOnceDelivery: S.optional(S.Boolean),
           pushConfig: S.optional(__S(34, __c2, 2)),
+          filter: S.optional(S.String),
+          retryPolicy: S.optional(__S(49, __c3, 1)),
+          analyticsHubSubscriptionInfo: S.optional(__S(50, __c3, 2)),
+          ackDeadlineSeconds: S.optional(S.Number),
+          cloudStorageConfig: S.optional(__S(52, __c3, 4)),
+          topicMessageRetentionDuration: S.optional(S.String),
+          enableMessageOrdering: S.optional(S.Boolean),
+          deadLetterPolicy: S.optional(__S(53, __c3, 5)),
+          bigtableConfig: S.optional(__S(56, __c3, 8)),
+          bigqueryConfig: S.optional(__S(57, __c3, 9)),
           topic: S.optional(S.String),
           labels: S.optional(__S(944, __c59, 0)),
-          ackDeadlineSeconds: S.optional(S.Number),
+          messageTransforms: S.optional(__S(22, __c1, 6)),
           detached: S.optional(S.Boolean),
+          messageRetentionDuration: S.optional(S.String),
           retainAckedMessages: S.optional(S.Boolean),
-          topicMessageRetentionDuration: S.optional(S.String),
-          deadLetterPolicy: S.optional(__S(53, __c3, 5)),
-          analyticsHubSubscriptionInfo: S.optional(__S(54, __c3, 6)),
-          retryPolicy: S.optional(__S(55, __c3, 7)),
-          enableMessageOrdering: S.optional(S.Boolean),
-          bigqueryConfig: S.optional(__S(56, __c3, 8)),
           name: S.optional(S.String),
           tags: S.optional(__S(944, __c59, 0)),
-          expirationPolicy: S.optional(__S(57, __c3, 9)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -2266,112 +2266,112 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
+          enforceInTransit: S.optional(S.Boolean),
+          allowedPersistenceRegions: S.optional(__S(848, __c53, 0)),
         }),
-      ).annotate({ identifier: "PlatformLogsSettings" });
+      ).annotate({ identifier: "MessageStoragePolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          awsRoleArn: S.optional(S.String),
-          gcpServiceAccount: S.optional(S.String),
-          state: S.optional(S.String),
-          streamArn: S.optional(S.String),
-          consumerArn: S.optional(S.String),
+          firstRevisionId: S.optional(S.String),
+          schema: S.optional(S.String),
+          encoding: S.optional(S.String),
+          lastRevisionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsKinesis" });
+      ).annotate({ identifier: "SchemaSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          topic: S.optional(S.String),
           awsRoleArn: S.optional(S.String),
-          state: S.optional(S.String),
           gcpServiceAccount: S.optional(S.String),
+          state: S.optional(S.String),
           clusterArn: S.optional(S.String),
+          topic: S.optional(S.String),
         }),
       ).annotate({ identifier: "AwsMsk" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          delimiter: S.optional(S.String),
+          topic: S.optional(S.String),
+          gcpServiceAccount: S.optional(S.String),
+          bootstrapServer: S.optional(S.String),
+          clusterId: S.optional(S.String),
+          identityPoolId: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TextFormat" });
+      ).annotate({ identifier: "ConfluentCloud" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          minimumObjectCreateTime: S.optional(S.String),
-          matchGlob: S.optional(S.String),
-          pubsubAvroFormat: S.optional(__S(832, __c52, 0)),
-          avroFormat: S.optional(__S(832, __c52, 0)),
-          textFormat: S.optional(__S(83, __c5, 3)),
-          bucket: S.optional(S.String),
+          severity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudStorage" });
+      ).annotate({ identifier: "PlatformLogsSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          gcpServiceAccount: S.optional(S.String),
-          tenantId: S.optional(S.String),
-          resourceGroup: S.optional(S.String),
-          state: S.optional(S.String),
-          eventHub: S.optional(S.String),
-          namespace: S.optional(S.String),
-          subscriptionId: S.optional(S.String),
-          clientId: S.optional(S.String),
+          delimiter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AzureEventHubs" });
+      ).annotate({ identifier: "TextFormat" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
-          topic: S.optional(S.String),
           state: S.optional(S.String),
-          identityPoolId: S.optional(S.String),
-          gcpServiceAccount: S.optional(S.String),
-          bootstrapServer: S.optional(S.String),
+          avroFormat: S.optional(__S(832, __c52, 0)),
+          textFormat: S.optional(__S(85, __c5, 5)),
+          minimumObjectCreateTime: S.optional(S.String),
+          pubsubAvroFormat: S.optional(__S(832, __c52, 0)),
+          bucket: S.optional(S.String),
+          matchGlob: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfluentCloud" });
+      ).annotate({ identifier: "CloudStorage" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          platformLogsSettings: S.optional(__S(80, __c5, 0)),
-          awsKinesis: S.optional(__S(81, __c5, 1)),
-          awsMsk: S.optional(__S(82, __c5, 2)),
-          cloudStorage: S.optional(__S(84, __c5, 4)),
-          azureEventHubs: S.optional(__S(85, __c5, 5)),
-          confluentCloud: S.optional(__S(86, __c5, 6)),
+          streamArn: S.optional(S.String),
+          state: S.optional(S.String),
+          awsRoleArn: S.optional(S.String),
+          gcpServiceAccount: S.optional(S.String),
+          consumerArn: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestionDataSourceSettings" });
+      ).annotate({ identifier: "AwsKinesis" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(S.String),
-          encoding: S.optional(S.String),
-          firstRevisionId: S.optional(S.String),
-          lastRevisionId: S.optional(S.String),
+          tenantId: S.optional(S.String),
+          gcpServiceAccount: S.optional(S.String),
+          namespace: S.optional(S.String),
+          subscriptionId: S.optional(S.String),
+          eventHub: S.optional(S.String),
+          resourceGroup: S.optional(S.String),
+          state: S.optional(S.String),
+          clientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SchemaSettings" });
+      ).annotate({ identifier: "AzureEventHubs" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          allowedPersistenceRegions: S.optional(__S(848, __c53, 0)),
-          enforceInTransit: S.optional(S.Boolean),
+          awsMsk: S.optional(__S(82, __c5, 2)),
+          confluentCloud: S.optional(__S(83, __c5, 3)),
+          platformLogsSettings: S.optional(__S(84, __c5, 4)),
+          cloudStorage: S.optional(__S(86, __c5, 6)),
+          awsKinesis: S.optional(__S(87, __c5, 7)),
+          azureEventHubs: S.optional(__S(88, __c5, 8)),
         }),
-      ).annotate({ identifier: "MessageStoragePolicy" });
+      ).annotate({ identifier: "IngestionDataSourceSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(944, __c59, 0)),
           satisfiesPzs: S.optional(S.Boolean),
           messageRetentionDuration: S.optional(S.String),
-          messageTransforms: S.optional(__S(22, __c1, 6)),
+          kmsKeyName: S.optional(S.String),
           state: S.optional(S.String),
-          ingestionDataSourceSettings: S.optional(__S(87, __c5, 7)),
           name: S.optional(S.String),
           tags: S.optional(__S(944, __c59, 0)),
-          schemaSettings: S.optional(__S(88, __c5, 8)),
-          labels: S.optional(__S(944, __c59, 0)),
-          messageStoragePolicy: S.optional(__S(89, __c5, 9)),
-          kmsKeyName: S.optional(S.String),
+          messageStoragePolicy: S.optional(__S(80, __c5, 0)),
+          schemaSettings: S.optional(__S(81, __c5, 1)),
+          ingestionDataSourceSettings: S.optional(__S(89, __c5, 9)),
+          messageTransforms: S.optional(__S(22, __c1, 6)),
         }),
       ).annotate({ identifier: "Topic" });
   }
@@ -2445,8 +2445,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revisionId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          revisionId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2495,18 +2495,18 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          location: S.optional(S.String),
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          location: S.optional(S.String),
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(__S(208, __c13, 0)),
-          role: S.optional(S.String),
           members: S.optional(__S(848, __c53, 0)),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -2514,8 +2514,8 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           bindings: S.optional(__S(210, __c13, 2)),
+          version: S.optional(S.Number),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
@@ -2526,8 +2526,8 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2560,8 +2560,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2634,10 +2634,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2649,8 +2649,8 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           schemas: S.optional(__S(352, __c22, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSchemasResponse" });
   }
@@ -2682,8 +2682,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: S.optional(__S(369, __c23, 1)),
           nextPageToken: S.optional(S.String),
+          snapshots: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
@@ -2693,8 +2693,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2736,8 +2736,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          topics: S.optional(__S(401, __c25, 1)),
           nextPageToken: S.optional(S.String),
+          topics: S.optional(__S(401, __c25, 1)),
         }),
       ).annotate({ identifier: "ListTopicsResponse" });
   }
@@ -2747,8 +2747,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2761,8 +2761,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           snapshots: S.optional(__S(848, __c53, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTopicSnapshotsResponse" });
   }
@@ -2797,10 +2797,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2812,8 +2812,8 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(__S(352, __c22, 0)),
           nextPageToken: S.optional(S.String),
+          schemas: S.optional(__S(352, __c22, 0)),
         }),
       ).annotate({ identifier: "ListSchemaRevisionsResponse" });
   }
@@ -2823,8 +2823,8 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ackDeadlineSeconds: S.optional(S.Number),
           ackIds: S.optional(__S(848, __c53, 0)),
+          ackDeadlineSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ModifyAckDeadlineRequest" });
     case 1:
@@ -2973,9 +2973,9 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(944, __c59, 0)),
           orderingKey: S.optional(S.String),
           publishTime: S.optional(S.String),
+          attributes: S.optional(__S(944, __c59, 0)),
           messageId: S.optional(S.String),
           data: S.optional(S.String),
         }),
@@ -3253,9 +3253,9 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           encoding: S.optional(S.String),
+          message: S.optional(S.String),
           schema: S.optional(__S(897, __c56, 1)),
           name: S.optional(S.String),
-          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidateMessageRequest" });
     case 1:
@@ -3365,19 +3365,19 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compiledBytes: S.optional(S.String),
           rootMessage: S.optional(S.String),
+          compiledBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompiledProtoSchema" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          compiledProtoSchema: S.optional(__S(896, __c56, 0)),
-          name: S.optional(S.String),
-          revisionCreateTime: S.optional(S.String),
-          definition: S.optional(S.String),
           revisionId: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          type: S.optional(S.String),
+          name: S.optional(S.String),
+          compiledProtoSchema: S.optional(__S(896, __c56, 0)),
+          definition: S.optional(S.String),
         }),
       ).annotate({ identifier: "Pubsub_Schema" });
   }
@@ -3436,10 +3436,10 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          topic: S.optional(S.String),
-          expireTime: S.optional(S.String),
           labels: S.optional(__S(944, __c59, 0)),
           name: S.optional(S.String),
+          topic: S.optional(S.String),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Snapshot" });
   }

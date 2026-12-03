@@ -107,10 +107,10 @@ export interface AccessProjectsLocationsSecretsVersionsRequest {
 }
 /** A secret payload resource in the Secret Manager API. This contains the sensitive secret payload that is associated with a SecretVersion. */
 export interface SecretPayload {
-  /** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types */
-  dataCrc32c?: string | undefined;
   /** The secret data. Must be no larger than 64KiB. */
   data?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types */
+  dataCrc32c?: string | undefined;
 }
 /** Response message for SecretManagerService.AccessSecretVersion. */
 export interface AccessSecretVersionResponse {
@@ -137,17 +137,12 @@ export interface CustomerManagedEncryptionStatus {
   /** Required. The resource name of the Cloud KMS CryptoKeyVersion used to encrypt the secret payload, in the following format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*\/versions/*`. */
   kmsKeyVersionName?: string | undefined;
 }
-/** The replication status of a SecretVersion using automatic replication. Only populated if the parent Secret has an automatic replication policy. */
-export interface AutomaticStatus {
-  /** Output only. The customer-managed encryption status of the SecretVersion. Only populated if customer-managed encryption is used. */
-  customerManagedEncryption?: CustomerManagedEncryptionStatus | undefined;
-}
 /** Describes the status of a user-managed replica for the SecretVersion. */
 export interface ReplicaStatus {
-  /** Output only. The canonical ID of the replica location. For example: `"us-east1"`. */
-  location?: string | undefined;
   /** Output only. The customer-managed encryption status of the SecretVersion. Only populated if customer-managed encryption is used. */
   customerManagedEncryption?: CustomerManagedEncryptionStatus | undefined;
+  /** Output only. The canonical ID of the replica location. For example: `"us-east1"`. */
+  location?: string | undefined;
 }
 export type ReplicaStatusList = Array<ReplicaStatus>;
 /** The replication status of a SecretVersion using user-managed replication. Only populated if the parent Secret has a user-managed replication policy. */
@@ -155,32 +150,37 @@ export interface UserManagedStatus {
   /** Output only. The list of replica statuses for the SecretVersion. */
   replicas?: ReplicaStatusList | undefined;
 }
+/** The replication status of a SecretVersion using automatic replication. Only populated if the parent Secret has an automatic replication policy. */
+export interface AutomaticStatus {
+  /** Output only. The customer-managed encryption status of the SecretVersion. Only populated if customer-managed encryption is used. */
+  customerManagedEncryption?: CustomerManagedEncryptionStatus | undefined;
+}
 /** The replication status of a SecretVersion. */
 export interface ReplicationStatus {
-  /** Describes the replication status of a SecretVersion with automatic replication. Only populated if the parent Secret has an automatic replication policy. */
-  automatic?: AutomaticStatus | undefined;
   /** Describes the replication status of a SecretVersion with user-managed replication. Only populated if the parent Secret has a user-managed replication policy. */
   userManaged?: UserManagedStatus | undefined;
+  /** Describes the replication status of a SecretVersion with automatic replication. Only populated if the parent Secret has an automatic replication policy. */
+  automatic?: AutomaticStatus | undefined;
 }
 export type SecretVersionStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED" | "DESTROYED";
 /** A secret version resource in the Secret Manager API. */
 export interface SecretVersion {
-  /** Optional. Output only. Scheduled destroy time for secret version. This is a part of the Delayed secret version destroy feature. For a Secret with a valid version destroy TTL, when a secert version is destroyed, version is moved to disabled state and it is scheduled for destruction Version is destroyed only after the scheduled_destroy_time. */
-  scheduledDestroyTime?: string | undefined;
-  /** Output only. The time this SecretVersion was destroyed. Only present if state is DESTROYED. */
-  destroyTime?: string | undefined;
-  /** The replication status of the SecretVersion. */
-  replicationStatus?: ReplicationStatus | undefined;
   /** Output only. The customer-managed encryption status of the SecretVersion. Only populated if customer-managed encryption is used and Secret is a regionalized secret. */
   customerManagedEncryption?: CustomerManagedEncryptionStatus | undefined;
-  /** Output only. The current state of the SecretVersion. */
-  state?: SecretVersionStateEnum | undefined;
-  /** Output only. The resource name of the SecretVersion in the format `projects/*\/secrets/*\/versions/*`. SecretVersion IDs in a Secret start at 1 and are incremented for each subsequent version of the secret. */
-  name?: string | undefined;
   /** Output only. Etag of the currently stored SecretVersion. */
   etag?: string | undefined;
+  /** Optional. Output only. Scheduled destroy time for secret version. This is a part of the Delayed secret version destroy feature. For a Secret with a valid version destroy TTL, when a secert version is destroyed, version is moved to disabled state and it is scheduled for destruction Version is destroyed only after the scheduled_destroy_time. */
+  scheduledDestroyTime?: string | undefined;
   /** Output only. The time at which the SecretVersion was created. */
   createTime?: string | undefined;
+  /** The replication status of the SecretVersion. */
+  replicationStatus?: ReplicationStatus | undefined;
+  /** Output only. The resource name of the SecretVersion in the format `projects/*\/secrets/*\/versions/*`. SecretVersion IDs in a Secret start at 1 and are incremented for each subsequent version of the secret. */
+  name?: string | undefined;
+  /** Output only. The current state of the SecretVersion. */
+  state?: SecretVersionStateEnum | undefined;
+  /** Output only. The time this SecretVersion was destroyed. Only present if state is DESTROYED. */
+  destroyTime?: string | undefined;
   /** Output only. True if payload checksum specified in SecretPayload object has been received by SecretManagerService on SecretManagerService.AddSecretVersion. */
   clientSpecifiedPayloadChecksum?: boolean | undefined;
 }
@@ -188,57 +188,6 @@ export interface AddVersionProjectsSecretsRequest extends AddSecretVersionReques
   /** Required. The resource name of the Secret to associate with the SecretVersion in the format `projects/*\/secrets/*` or `projects/*\/locations/*\/secrets/*`. */
   parent: string;
 }
-/** Output-only policy member strings of a Google Cloud resource's built-in identity. */
-export interface ResourcePolicyMember {
-  /** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` */
-  iamPolicyUidPrincipal?: string | undefined;
-  /** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` */
-  iamPolicyNamePrincipal?: string | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-/** Configuration for encrypting secret payloads using customer-managed encryption keys (CMEK). */
-export interface CustomerManagedEncryption {
-  /** Required. The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in `global`. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
-  kmsKeyName?: string | undefined;
-}
-/** Represents a Replica for this Secret. */
-export interface Replica {
-  /** The canonical IDs of the location to replicate data. For example: `"us-east1"`. */
-  location?: string | undefined;
-  /** Optional. The customer-managed encryption configuration of the User-Managed Replica. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
-  customerManagedEncryption?: CustomerManagedEncryption | undefined;
-}
-export type ReplicaList = Array<Replica>;
-/** A replication policy that replicates the Secret payload into the locations specified in Replication.UserManaged.replicas */
-export interface UserManaged {
-  /** Required. The list of Replicas for this Secret. Cannot be empty. */
-  replicas?: ReplicaList | undefined;
-}
-/** A replication policy that replicates the Secret payload without any restrictions. */
-export interface Automatic {
-  /** Optional. The customer-managed encryption configuration of the Secret. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
-  customerManagedEncryption?: CustomerManagedEncryption | undefined;
-}
-/** A policy that defines the replication and encryption configuration of data. */
-export interface Replication {
-  /** The Secret will only be replicated into the locations specified. */
-  userManaged?: UserManaged | undefined;
-  /** The Secret will automatically be replicated without any restrictions. */
-  automatic?: Automatic | undefined;
-}
-export type SecretSecretTypeEnum =
-  | "SECRET_TYPE_UNSPECIFIED"
-  | "CLOUD_SQL_DB_CREDENTIALS"
-  | "ACCESS_KEY"
-  | "CERTIFICATE"
-  | "OTHER_DB_CREDENTIALS"
-  | "OTHER";
-/** A Pub/Sub topic which Secret Manager will publish to when control plane events occur on this secret. */
-export interface Topic {
-  /** Identifier. The resource name of the Pub/Sub topic that will be published to, in the following format: `projects/*\/topics/*`. For publication to succeed, the Secret Manager service agent must have the `pubsub.topic.publish` permission on the topic. The Pub/Sub Publisher role (`roles/pubsub.publisher`) includes this permission. */
-  name?: string | undefined;
-}
-export type TopicList = Array<Topic>;
 export type ManagedRotationStatusStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -246,10 +195,10 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** Represents the status of a managed rotation. This is applicable only to Typed Secrets. It indicates whether the rotation is active and any errors that may have occurred during the asynchronous managed rotation. */
 export interface ManagedRotationStatus {
@@ -267,58 +216,109 @@ export interface Rotation {
   /** Output only. The current status of the managed rotation. This field is only applicable to Typed Secrets. This field is set by the service and cannot be set by the user. */
   managedRotationStatus?: ManagedRotationStatus | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
+/** Configuration for encrypting secret payloads using customer-managed encryption keys (CMEK). */
+export interface CustomerManagedEncryption {
+  /** Required. The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in `global`. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
+  kmsKeyName?: string | undefined;
+}
+export type SecretSecretTypeEnum =
+  | "SECRET_TYPE_UNSPECIFIED"
+  | "CLOUD_SQL_DB_CREDENTIALS"
+  | "ACCESS_KEY"
+  | "CERTIFICATE"
+  | "OTHER_DB_CREDENTIALS"
+  | "OTHER";
+/** Output-only policy member strings of a Google Cloud resource's built-in identity. */
+export interface ResourcePolicyMember {
+  /** Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` */
+  iamPolicyUidPrincipal?: string | undefined;
+  /** Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` */
+  iamPolicyNamePrincipal?: string | undefined;
+}
+/** A replication policy that replicates the Secret payload without any restrictions. */
+export interface Automatic {
+  /** Optional. The customer-managed encryption configuration of the Secret. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
+  customerManagedEncryption?: CustomerManagedEncryption | undefined;
+}
+/** Represents a Replica for this Secret. */
+export interface Replica {
+  /** Optional. The customer-managed encryption configuration of the User-Managed Replica. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
+  customerManagedEncryption?: CustomerManagedEncryption | undefined;
+  /** The canonical IDs of the location to replicate data. For example: `"us-east1"`. */
+  location?: string | undefined;
+}
+export type ReplicaList = Array<Replica>;
+/** A replication policy that replicates the Secret payload into the locations specified in Replication.UserManaged.replicas */
+export interface UserManaged {
+  /** Required. The list of Replicas for this Secret. Cannot be empty. */
+  replicas?: ReplicaList | undefined;
+}
+/** A policy that defines the replication and encryption configuration of data. */
+export interface Replication {
+  /** The Secret will automatically be replicated without any restrictions. */
+  automatic?: Automatic | undefined;
+  /** The Secret will only be replicated into the locations specified. */
+  userManaged?: UserManaged | undefined;
+}
+/** A Pub/Sub topic which Secret Manager will publish to when control plane events occur on this secret. */
+export interface Topic {
+  /** Identifier. The resource name of the Pub/Sub topic that will be published to, in the following format: `projects/*\/topics/*`. For publication to succeed, the Secret Manager service agent must have the `pubsub.topic.publish` permission on the topic. The Pub/Sub Publisher role (`roles/pubsub.publisher`) includes this permission. */
+  name?: string | undefined;
+}
+export type TopicList = Array<Topic>;
 /** A Secret is a logical secret whose value and versions can be accessed. A Secret is made up of zero or more SecretVersions that represent the secret data. */
 export interface Secret {
-  /** Input only. The TTL for the Secret. */
-  ttl?: string | undefined;
-  /** Output only. Defines the policy member for the secret. This will be used to check if the caller has the permission to perform certain operations on the typed secret. */
-  policyMember?: ResourcePolicyMember | undefined;
-  /** Optional. Custom metadata about the secret. Annotations are distinct from various forms of labels. Annotations exist to allow client tools to store their own state information without requiring a database. Annotation keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, begin and end with an alphanumeric character ([a-z0-9A-Z]), and may have dashes (-), underscores (_), dots (.), and alphanumerics in between these symbols. The total size of annotation keys and values must be less than 16KiB. */
-  annotations?: StringMap | undefined;
-  /** Optional. The customer-managed encryption configuration of the regionalized secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
-  customerManagedEncryption?: CustomerManagedEncryption | undefined;
   /** Optional. Timestamp in UTC when the Secret is scheduled to expire. This is always provided on output, regardless of what was sent on input. */
   expireTime?: string | undefined;
-  /** Output only. The time at which the Secret was created. */
-  createTime?: string | undefined;
-  /** Optional. Immutable. The replication policy of the secret data attached to the Secret. The replication policy cannot be changed after the Secret has been created. */
-  replication?: Replication | undefined;
-  /** Optional. Secret Version TTL after destruction request This is a part of the Delayed secret version destroy feature. For secret with TTL>0, version destruction doesn't happen immediately on calling destroy instead the version goes to a disabled state and destruction happens after the TTL expires. */
-  versionDestroyTtl?: string | undefined;
-  /** Optional. Immutable. This defines the type of the secret. Enforces certain structural requirements on the SecretVersions. For secret of type UNSPECIFIED, the SecretVersions can be of any type. */
-  secretType?: SecretSecretTypeEnum | (string & {}) | undefined;
   /** Output only. The resource name of the Secret in the format `projects/*\/secrets/*`. */
   name?: string | undefined;
-  /** Optional. Etag of the currently stored Secret. */
-  etag?: string | undefined;
-  /** Optional. Input only. Immutable. Mapping of Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" Tags are used to organize and group resources. Tags can be used to control policy evaluation for the resource. */
-  tags?: StringMap | undefined;
-  /** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only be supported on GetSecretVersion and AccessSecretVersion. */
-  versionAliases?: StringMap | undefined;
-  /** Optional. A list of up to 10 Pub/Sub topics to which messages are published when control plane operations are called on the secret or its versions. */
-  topics?: TopicList | undefined;
   /** Optional. Rotation policy attached to the Secret. May be excluded if there is no rotation policy. */
   rotation?: Rotation | undefined;
+  /** Output only. The time at which the Secret was created. */
+  createTime?: string | undefined;
+  /** Optional. Input only. Immutable. Mapping of Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" Tags are used to organize and group resources. Tags can be used to control policy evaluation for the resource. */
+  tags?: StringMap | undefined;
+  /** Optional. The customer-managed encryption configuration of the regionalized secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
+  customerManagedEncryption?: CustomerManagedEncryption | undefined;
+  /** Optional. Immutable. This defines the type of the secret. Enforces certain structural requirements on the SecretVersions. For secret of type UNSPECIFIED, the SecretVersions can be of any type. */
+  secretType?: SecretSecretTypeEnum | (string & {}) | undefined;
+  /** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only be supported on GetSecretVersion and AccessSecretVersion. */
+  versionAliases?: StringMap | undefined;
+  /** Optional. Etag of the currently stored Secret. */
+  etag?: string | undefined;
+  /** Input only. The TTL for the Secret. */
+  ttl?: string | undefined;
+  /** Optional. Custom metadata about the secret. Annotations are distinct from various forms of labels. Annotations exist to allow client tools to store their own state information without requiring a database. Annotation keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, begin and end with an alphanumeric character ([a-z0-9A-Z]), and may have dashes (-), underscores (_), dots (.), and alphanumerics in between these symbols. The total size of annotation keys and values must be less than 16KiB. */
+  annotations?: StringMap | undefined;
+  /** Output only. Defines the policy member for the secret. This will be used to check if the caller has the permission to perform certain operations on the typed secret. */
+  policyMember?: ResourcePolicyMember | undefined;
+  /** Optional. Secret Version TTL after destruction request This is a part of the Delayed secret version destroy feature. For secret with TTL>0, version destruction doesn't happen immediately on calling destroy instead the version goes to a disabled state and destruction happens after the TTL expires. */
+  versionDestroyTtl?: string | undefined;
   /** The labels assigned to this Secret. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: `\p{Ll}\p{Lo}{0,62}` Label values must be between 0 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: `[\p{Ll}\p{Lo}\p{N}_-]{0,63}` No more than 64 labels can be assigned to a given resource. */
   labels?: StringMap | undefined;
+  /** Optional. Immutable. The replication policy of the secret data attached to the Secret. The replication policy cannot be changed after the Secret has been created. */
+  replication?: Replication | undefined;
+  /** Optional. A list of up to 10 Pub/Sub topics to which messages are published when control plane operations are called on the secret or its versions. */
+  topics?: TopicList | undefined;
 }
 export interface CreateProjectsLocationsSecretsRequest extends Secret {
-  /** Required. This must be unique within the project. A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters. */
-  secretId?: string | undefined;
   /** Required. The resource name of the project to associate with the Secret, in the format `projects/*` or `projects/*\/locations/*`. */
   parent: string;
+  /** Required. This must be unique within the project. A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters. */
+  secretId?: string | undefined;
 }
 export interface CreateProjectsSecretsRequest extends Secret {
-  /** Required. This must be unique within the project. A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters. */
-  secretId?: string | undefined;
   /** Required. The resource name of the project to associate with the Secret, in the format `projects/*` or `projects/*\/locations/*`. */
   parent: string;
+  /** Required. This must be unique within the project. A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters. */
+  secretId?: string | undefined;
 }
 export interface DeleteProjectsLocationsSecretsRequest {
-  /** Optional. Etag of the Secret. The request succeeds if it matches the etag of the currently stored secret object. If the etag is omitted, the request succeeds. */
-  etag?: string | undefined;
   /** Required. The resource name of the Secret to delete in the format `projects/*\/secrets/*`. */
   name: string;
+  /** Optional. Etag of the Secret. The request succeeds if it matches the etag of the currently stored secret object. If the etag is omitted, the request succeeds. */
+  etag?: string | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -389,17 +389,38 @@ export interface GetIamPolicyProjectsLocationsSecretsRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
+export type AuditLogConfigLogTypeEnum =
+  | "LOG_TYPE_UNSPECIFIED"
+  | "ADMIN_READ"
+  | "DATA_WRITE"
+  | "DATA_READ";
 export type StringList = Array<string>;
+/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
+export interface AuditLogConfig {
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
+}
+export type AuditLogConfigList = Array<AuditLogConfig>;
+/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
+export interface AuditConfig {
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
+}
+export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -411,37 +432,16 @@ export interface Binding {
   condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
-export type AuditLogConfigLogTypeEnum =
-  | "LOG_TYPE_UNSPECIFIED"
-  | "ADMIN_READ"
-  | "DATA_WRITE"
-  | "DATA_READ";
-/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
-export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
-}
-export type AuditLogConfigList = Array<AuditLogConfig>;
-/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
-export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
-}
-export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsSecretsRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -455,16 +455,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsSecretsRequest {
   /** Required. The resource name of the Secret, in the format `projects/*\/secrets/*` or `projects/*\/locations/*\/secrets/*`. */
@@ -483,84 +483,84 @@ export interface GetProjectsSecretsVersionsRequest {
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsSecretsRequest {
-  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secrets matching the filter. If filter is empty, all secrets are listed. */
-  filter?: string | undefined;
-  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the project associated with the Secrets, in the format `projects/*` or `projects/*\/locations/*` */
   parent: string;
+  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
+  pageSize?: number | undefined;
+  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secrets matching the filter. If filter is empty, all secrets are listed. */
+  filter?: string | undefined;
   /** Optional. Pagination token, returned earlier via ListSecretsResponse.next_page_token. */
   pageToken?: string | undefined;
 }
 export type SecretList = Array<Secret>;
 /** Response message for SecretManagerService.ListSecrets. */
 export interface ListSecretsResponse {
-  /** The total number of Secrets but 0 when the ListSecretsRequest.filter field is set. */
-  totalSize?: number | undefined;
   /** A token to retrieve the next page of results. Pass this value in ListSecretsRequest.page_token to retrieve the next page. */
   nextPageToken?: string | undefined;
   /** The list of Secrets sorted in reverse by create_time (newest first). */
   secrets?: SecretList | undefined;
+  /** The total number of Secrets but 0 when the ListSecretsRequest.filter field is set. */
+  totalSize?: number | undefined;
 }
 export interface ListProjectsLocationsSecretsVersionsRequest {
+  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
+  pageSize?: number | undefined;
   /** Optional. Pagination token, returned earlier via ListSecretVersionsResponse.next_page_token][]. */
   pageToken?: string | undefined;
   /** Required. The resource name of the Secret associated with the SecretVersions to list, in the format `projects/*\/secrets/*` or `projects/*\/locations/*\/secrets/*`. */
   parent: string;
-  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
-  pageSize?: number | undefined;
-  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. */
-  filter?: string | undefined;
 }
 export type SecretVersionList = Array<SecretVersion>;
 /** Response message for SecretManagerService.ListSecretVersions. */
 export interface ListSecretVersionsResponse {
   /** The list of SecretVersions sorted in reverse by create_time (newest first). */
   versions?: SecretVersionList | undefined;
-  /** The total number of SecretVersions but 0 when the ListSecretsRequest.filter field is set. */
-  totalSize?: number | undefined;
   /** A token to retrieve the next page of results. Pass this value in ListSecretVersionsRequest.page_token to retrieve the next page. */
   nextPageToken?: string | undefined;
+  /** The total number of SecretVersions but 0 when the ListSecretsRequest.filter field is set. */
+  totalSize?: number | undefined;
 }
 export interface ListProjectsSecretsRequest {
   /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
   pageSize?: number | undefined;
-  /** Optional. Pagination token, returned earlier via ListSecretsResponse.next_page_token. */
-  pageToken?: string | undefined;
   /** Required. The resource name of the project associated with the Secrets, in the format `projects/*` or `projects/*\/locations/*` */
   parent: string;
+  /** Optional. Pagination token, returned earlier via ListSecretsResponse.next_page_token. */
+  pageToken?: string | undefined;
   /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secrets matching the filter. If filter is empty, all secrets are listed. */
   filter?: string | undefined;
 }
 export interface ListProjectsSecretsVersionsRequest {
-  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. */
-  filter?: string | undefined;
-  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the Secret associated with the SecretVersions to list, in the format `projects/*\/secrets/*` or `projects/*\/locations/*\/secrets/*`. */
   parent: string;
+  /** Optional. Filter string, adhering to the rules in [List-operation filtering](https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. */
+  filter?: string | undefined;
   /** Optional. Pagination token, returned earlier via ListSecretVersionsResponse.next_page_token][]. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. */
+  pageSize?: number | undefined;
 }
 export interface PatchProjectsLocationsSecretsRequest extends Omit<Secret, "name"> {
   /** Output only. The resource name of the Secret in the format `projects/*\/secrets/*`. */
@@ -1414,8 +1414,8 @@ function __c0(j: number): any {
         S.Extend(
           __S(829, __c51, 13),
           S.Struct({
-            secretId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            secretId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1432,8 +1432,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1675,47 +1675,47 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          description: S.optional(S.String),
-          location: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(S.String),
-          members: S.optional(__S(240, __c15, 0)),
-          condition: S.optional(__S(256, __c16, 0)),
-        }),
-      ).annotate({ identifier: "Binding" });
-    case 2:
-      return S.Array(__S(257, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
+    case 1:
+      return S.Array(__S(256, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(257, __c16, 1)),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
+    case 3:
+      return S.Array(__S(258, __c16, 2));
     case 4:
-      return S.Array(__S(259, __c16, 3));
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(260, __c16, 4)),
-          service: S.optional(S.String),
+          role: S.optional(S.String),
+          members: S.optional(__S(240, __c15, 0)),
+          condition: S.optional(__S(260, __c16, 4)),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 6:
       return S.Array(__S(261, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
+          auditConfigs: S.optional(__S(259, __c16, 3)),
+          bindings: S.optional(__S(262, __c16, 6)),
           version: S.optional(S.Number),
-          bindings: S.optional(__S(258, __c16, 2)),
           etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(262, __c16, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1758,11 +1758,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(800, __c50, 0)),
           displayName: S.optional(S.String),
-          metadata: S.optional(__S(801, __c50, 1)),
+          labels: S.optional(__S(801, __c50, 1)),
           locationId: S.optional(S.String),
           name: S.optional(S.String),
+          metadata: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1836,11 +1836,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1854,8 +1854,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(385, __c24, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1865,9 +1865,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1886,9 +1886,9 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
           secrets: S.optional(__S(416, __c26, 0)),
+          totalSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListSecretsResponse" });
   }
@@ -1898,10 +1898,10 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1920,8 +1920,8 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           versions: S.optional(__S(448, __c28, 0)),
-          totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
+          totalSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListSecretVersionsResponse" });
   }
@@ -1932,8 +1932,8 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1950,10 +1950,10 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2167,8 +2167,8 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataCrc32c: S.optional(S.String),
           data: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          dataCrc32c: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecretPayload" });
   }
@@ -2230,41 +2230,41 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerManagedEncryption: S.optional(__S(752, __c47, 0)),
-        }),
-      ).annotate({ identifier: "AutomaticStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           location: S.optional(S.String),
-          customerManagedEncryption: S.optional(__S(752, __c47, 0)),
         }),
       ).annotate({ identifier: "ReplicaStatus" });
+    case 2:
+      return S.Array(__S(753, __c47, 1));
     case 3:
-      return S.Array(__S(754, __c47, 2));
+      return S.suspend(() =>
+        S.Struct({
+          replicas: S.optional(__S(754, __c47, 2)),
+        }),
+      ).annotate({ identifier: "UserManagedStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          replicas: S.optional(__S(755, __c47, 3)),
+          customerManagedEncryption: S.optional(__S(752, __c47, 0)),
         }),
-      ).annotate({ identifier: "UserManagedStatus" });
+      ).annotate({ identifier: "AutomaticStatus" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          automatic: S.optional(__S(753, __c47, 1)),
-          userManaged: S.optional(__S(756, __c47, 4)),
+          userManaged: S.optional(__S(755, __c47, 3)),
+          automatic: S.optional(__S(756, __c47, 4)),
         }),
       ).annotate({ identifier: "ReplicationStatus" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          scheduledDestroyTime: S.optional(S.String),
-          destroyTime: S.optional(S.String),
-          replicationStatus: S.optional(__S(757, __c47, 5)),
           customerManagedEncryption: S.optional(__S(752, __c47, 0)),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
           etag: S.optional(S.String),
+          scheduledDestroyTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          replicationStatus: S.optional(__S(757, __c47, 5)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          destroyTime: S.optional(S.String),
           clientSpecifiedPayloadChecksum: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecretVersion" });
@@ -2296,8 +2296,8 @@ function __c49(j: number): any {
         S.Extend(
           __S(829, __c51, 13),
           S.Struct({
-            secretId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            secretId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2312,106 +2312,106 @@ function __c49(j: number): any {
 function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Record(S.String, S.String);
   }
 }
 function __c51(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(800, __c50, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(816, __c51, 0)),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          error: S.optional(__S(817, __c51, 1)),
+        }),
+      ).annotate({ identifier: "ManagedRotationStatus" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nextRotationTime: S.optional(S.String),
+          rotationPeriod: S.optional(S.String),
+          managedRotationStatus: S.optional(__S(818, __c51, 2)),
+        }),
+      ).annotate({ identifier: "Rotation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kmsKeyName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomerManagedEncryption" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           iamPolicyUidPrincipal: S.optional(S.String),
           iamPolicyNamePrincipal: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourcePolicyMember" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          kmsKeyName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomerManagedEncryption" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          customerManagedEncryption: S.optional(__S(817, __c51, 1)),
-        }),
-      ).annotate({ identifier: "Replica" });
-    case 3:
-      return S.Array(__S(818, __c51, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          replicas: S.optional(__S(819, __c51, 3)),
-        }),
-      ).annotate({ identifier: "UserManaged" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          customerManagedEncryption: S.optional(__S(817, __c51, 1)),
-        }),
-      ).annotate({ identifier: "Automatic" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          userManaged: S.optional(__S(820, __c51, 4)),
-          automatic: S.optional(__S(821, __c51, 5)),
+          customerManagedEncryption: S.optional(__S(820, __c51, 4)),
+        }),
+      ).annotate({ identifier: "Automatic" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          customerManagedEncryption: S.optional(__S(820, __c51, 4)),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Replica" });
+    case 8:
+      return S.Array(__S(823, __c51, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          replicas: S.optional(__S(824, __c51, 8)),
+        }),
+      ).annotate({ identifier: "UserManaged" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          automatic: S.optional(__S(822, __c51, 6)),
+          userManaged: S.optional(__S(825, __c51, 9)),
         }),
       ).annotate({ identifier: "Replication" });
-    case 7:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Topic" });
-    case 8:
-      return S.Array(__S(823, __c51, 7));
-    case 9:
-      return S.Array(__S(801, __c50, 1));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(825, __c51, 9)),
-          code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          error: S.optional(__S(826, __c51, 10)),
-        }),
-      ).annotate({ identifier: "ManagedRotationStatus" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          nextRotationTime: S.optional(S.String),
-          rotationPeriod: S.optional(S.String),
-          managedRotationStatus: S.optional(__S(827, __c51, 11)),
-        }),
-      ).annotate({ identifier: "Rotation" });
+      return S.Array(__S(827, __c51, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ttl: S.optional(S.String),
-          policyMember: S.optional(__S(816, __c51, 0)),
-          annotations: S.optional(__S(800, __c50, 0)),
-          customerManagedEncryption: S.optional(__S(817, __c51, 1)),
           expireTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          replication: S.optional(__S(822, __c51, 6)),
-          versionDestroyTtl: S.optional(S.String),
-          secretType: S.optional(S.String),
           name: S.optional(S.String),
+          rotation: S.optional(__S(819, __c51, 3)),
+          createTime: S.optional(S.String),
+          tags: S.optional(__S(801, __c50, 1)),
+          customerManagedEncryption: S.optional(__S(820, __c51, 4)),
+          secretType: S.optional(S.String),
+          versionAliases: S.optional(__S(801, __c50, 1)),
           etag: S.optional(S.String),
-          tags: S.optional(__S(800, __c50, 0)),
-          versionAliases: S.optional(__S(800, __c50, 0)),
-          topics: S.optional(__S(824, __c51, 8)),
-          rotation: S.optional(__S(828, __c51, 12)),
-          labels: S.optional(__S(800, __c50, 0)),
+          ttl: S.optional(S.String),
+          annotations: S.optional(__S(801, __c50, 1)),
+          policyMember: S.optional(__S(821, __c51, 5)),
+          versionDestroyTtl: S.optional(S.String),
+          labels: S.optional(__S(801, __c50, 1)),
+          replication: S.optional(__S(826, __c51, 10)),
+          topics: S.optional(__S(828, __c51, 12)),
         }),
       ).annotate({ identifier: "Secret" });
   }
