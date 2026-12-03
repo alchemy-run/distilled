@@ -18669,6 +18669,69 @@
       "value": {
         "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidParameterValue"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworks/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#DependencyViolation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondarySubnets/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondarySubnetIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondarySubnetIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidState"
+      }
     }
   ]
 }
