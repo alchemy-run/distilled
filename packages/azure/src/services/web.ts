@@ -14653,18 +14653,12 @@ export interface ListWebAppFunctionKeysRequest {
   functionName: string;
 }
 /** Settings. */
-export type ListWebAppFunctionKeysResponsePropertiesMap = { [key: string]: string | undefined };
+export type ListWebAppFunctionKeysResponsePropertiesMap = {
+  [key: string]: string | Redacted.Redacted<string> | undefined;
+};
 export interface ListWebAppFunctionKeysResponse {
-  /** Resource Id. */
-  id?: string | undefined;
-  /** Resource Name. */
-  name?: string | undefined;
-  /** Kind of resource. */
-  kind?: string | undefined;
-  /** Resource type. */
-  type?: string | undefined;
-  /** Settings. */
-  properties?: ListWebAppFunctionKeysResponsePropertiesMap | undefined;
+  /** The function's keys: key name to key value. */
+  keys?: ListWebAppFunctionKeysResponsePropertiesMap | undefined;
 }
 export interface ListWebAppFunctionKeysSlotRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -14676,18 +14670,12 @@ export interface ListWebAppFunctionKeysSlotRequest {
   functionName: string;
 }
 /** Settings. */
-export type ListWebAppFunctionKeysSlotResponsePropertiesMap = { [key: string]: string | undefined };
+export type ListWebAppFunctionKeysSlotResponsePropertiesMap = {
+  [key: string]: string | Redacted.Redacted<string> | undefined;
+};
 export interface ListWebAppFunctionKeysSlotResponse {
-  /** Resource Id. */
-  id?: string | undefined;
-  /** Resource Name. */
-  name?: string | undefined;
-  /** Kind of resource. */
-  kind?: string | undefined;
-  /** Resource type. */
-  type?: string | undefined;
-  /** Settings. */
-  properties?: ListWebAppFunctionKeysSlotResponsePropertiesMap | undefined;
+  /** The function's keys: key name to key value. */
+  keys?: ListWebAppFunctionKeysSlotResponsePropertiesMap | undefined;
 }
 export interface ListWebAppFunctionsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -23219,8 +23207,8 @@ export const AppServiceEnvironmentsCreateOrUpdate: API.OperationMethod<
   AppServiceEnvironmentsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20672, __c646, 0) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateRequest>,
-  output: __S(20673, __c646, 1) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateResponse>,
+  input: __S(20704, __c647, 0) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateRequest>,
+  output: __S(20705, __c647, 1) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23238,13 +23226,13 @@ export const AppServiceEnvironmentsCreateOrUpdateMultiRolePool: API.OperationMet
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    24736,
-    __c773,
+    24768,
+    __c774,
     0,
   ) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateMultiRolePoolRequest>,
   output: __S(
-    24768,
-    __c774,
+    24800,
+    __c775,
     0,
   ) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateMultiRolePoolResponse>,
   errors: [],
@@ -23264,13 +23252,13 @@ export const AppServiceEnvironmentsCreateOrUpdateWorkerPool: API.OperationMethod
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28960,
-    __c905,
+    28992,
+    __c906,
     0,
   ) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateWorkerPoolRequest>,
   output: __S(
-    24768,
-    __c774,
+    24800,
+    __c775,
     0,
   ) as any as S.Schema<AppServiceEnvironmentsCreateOrUpdateWorkerPoolResponse>,
   errors: [],
@@ -23291,11 +23279,11 @@ export const AppServiceEnvironmentsGetPrivateEndpointConnectionList: API.Paginat
   RemotePrivateEndpointConnectionARMResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    30496,
-    __c953,
+    30528,
+    __c954,
     0,
   ) as any as S.Schema<AppServiceEnvironmentsGetPrivateEndpointConnectionListRequest>,
-  output: __S(30561, __c955, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
+  output: __S(30593, __c956, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23318,8 +23306,8 @@ export const AppServiceEnvironmentsUpgrade: API.OperationMethod<
   AppServiceEnvironmentsUpgradeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30944, __c967, 0) as any as S.Schema<AppServiceEnvironmentsUpgradeRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<AppServiceEnvironmentsUpgradeResponse>,
+  input: __S(30976, __c968, 0) as any as S.Schema<AppServiceEnvironmentsUpgradeRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<AppServiceEnvironmentsUpgradeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23464,8 +23452,8 @@ export const CreateStaticSiteZipDeploymentForStaticSite: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4224, __c132, 0) as any as S.Schema<CreateStaticSiteZipDeploymentForStaticSiteRequest>,
   output: __S(
-    30976,
-    __c968,
+    31008,
+    __c969,
     0,
   ) as any as S.Schema<CreateStaticSiteZipDeploymentForStaticSiteResponse>,
   errors: [],
@@ -23490,8 +23478,8 @@ export const CreateStaticSiteZipDeploymentForStaticSiteBuild: API.OperationMetho
     0,
   ) as any as S.Schema<CreateStaticSiteZipDeploymentForStaticSiteBuildRequest>,
   output: __S(
-    30976,
-    __c968,
+    31008,
+    __c969,
     0,
   ) as any as S.Schema<CreateStaticSiteZipDeploymentForStaticSiteBuildResponse>,
   errors: [],
@@ -23601,7 +23589,7 @@ export const DeleteAppServiceEnvironment: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8224, __c257, 0) as any as S.Schema<DeleteAppServiceEnvironmentRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteAppServiceEnvironmentResponse>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteAppServiceEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23743,7 +23731,7 @@ export const DeleteKubeEnvironment: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11808, __c369, 0) as any as S.Schema<DeleteKubeEnvironmentRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteKubeEnvironmentResponse>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteKubeEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23766,8 +23754,8 @@ export const DeleteServerFarmSiloResourceServerFarmSilo: API.OperationMethod<
     0,
   ) as any as S.Schema<DeleteServerFarmSiloResourceServerFarmSiloRequest>,
   output: __S(
-    30976,
-    __c968,
+    31008,
+    __c969,
     0,
   ) as any as S.Schema<DeleteServerFarmSiloResourceServerFarmSiloResponse>,
   errors: [],
@@ -23823,7 +23811,7 @@ export const DeleteSiteSiloResourceSiteSilo: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13696, __c428, 0) as any as S.Schema<DeleteSiteSiloResourceSiteSiloRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteSiteSiloResourceSiteSiloResponse>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteSiteSiloResourceSiteSiloResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23925,7 +23913,7 @@ export const DeleteStaticSiteStaticSite: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16224, __c507, 0) as any as S.Schema<DeleteStaticSiteStaticSiteRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteStaticSiteStaticSiteResponse>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteStaticSiteStaticSiteResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23943,7 +23931,7 @@ export const DeleteStaticSiteStaticSiteBuild: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16704, __c522, 0) as any as S.Schema<DeleteStaticSiteStaticSiteBuildRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteStaticSiteStaticSiteBuildResponse>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteStaticSiteStaticSiteBuildResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23960,8 +23948,8 @@ export const DeleteStaticSiteStaticSiteCustomDomain: API.OperationMethod<
   DeleteStaticSiteStaticSiteCustomDomainError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17152, __c536, 0) as any as S.Schema<DeleteStaticSiteStaticSiteCustomDomainRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DeleteStaticSiteStaticSiteCustomDomainResponse>,
+  input: __S(17184, __c537, 0) as any as S.Schema<DeleteStaticSiteStaticSiteCustomDomainRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DeleteStaticSiteStaticSiteCustomDomainResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -23978,7 +23966,7 @@ export const DeleteStaticSiteStaticSiteUser: API.OperationMethod<
   DeleteStaticSiteStaticSiteUserError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17600, __c550, 0) as any as S.Schema<DeleteStaticSiteStaticSiteUserRequest>,
+  input: __S(17632, __c551, 0) as any as S.Schema<DeleteStaticSiteStaticSiteUserRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteStaticSiteStaticSiteUserResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -23996,7 +23984,7 @@ export const DeleteWebApp: API.OperationMethod<
   DeleteWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18112, __c566, 0) as any as S.Schema<DeleteWebAppRequest>,
+  input: __S(18144, __c567, 0) as any as S.Schema<DeleteWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24014,7 +24002,7 @@ export const DeleteWebAppBackup: API.OperationMethod<
   DeleteWebAppBackupError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18528, __c579, 0) as any as S.Schema<DeleteWebAppBackupRequest>,
+  input: __S(18560, __c580, 0) as any as S.Schema<DeleteWebAppBackupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppBackupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24032,7 +24020,7 @@ export const DeleteWebAppBackupConfiguration: API.OperationMethod<
   DeleteWebAppBackupConfigurationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18944, __c592, 0) as any as S.Schema<DeleteWebAppBackupConfigurationRequest>,
+  input: __S(18976, __c593, 0) as any as S.Schema<DeleteWebAppBackupConfigurationRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppBackupConfigurationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24050,7 +24038,7 @@ export const DeleteWebAppBackupConfigurationSlot: API.OperationMethod<
   DeleteWebAppBackupConfigurationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19424, __c607, 0) as any as S.Schema<DeleteWebAppBackupConfigurationSlotRequest>,
+  input: __S(19456, __c608, 0) as any as S.Schema<DeleteWebAppBackupConfigurationSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppBackupConfigurationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24068,7 +24056,7 @@ export const DeleteWebAppBackupSlot: API.OperationMethod<
   DeleteWebAppBackupSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19808, __c619, 0) as any as S.Schema<DeleteWebAppBackupSlotRequest>,
+  input: __S(19840, __c620, 0) as any as S.Schema<DeleteWebAppBackupSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppBackupSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24086,7 +24074,7 @@ export const DeleteWebAppContinuousWebJob: API.OperationMethod<
   DeleteWebAppContinuousWebJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20256, __c633, 0) as any as S.Schema<DeleteWebAppContinuousWebJobRequest>,
+  input: __S(20288, __c634, 0) as any as S.Schema<DeleteWebAppContinuousWebJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppContinuousWebJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24104,7 +24092,7 @@ export const DeleteWebAppContinuousWebJobSlot: API.OperationMethod<
   DeleteWebAppContinuousWebJobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20896, __c653, 0) as any as S.Schema<DeleteWebAppContinuousWebJobSlotRequest>,
+  input: __S(20928, __c654, 0) as any as S.Schema<DeleteWebAppContinuousWebJobSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppContinuousWebJobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24122,7 +24110,7 @@ export const DeleteWebAppDeployment: API.OperationMethod<
   DeleteWebAppDeploymentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21248, __c664, 0) as any as S.Schema<DeleteWebAppDeploymentRequest>,
+  input: __S(21280, __c665, 0) as any as S.Schema<DeleteWebAppDeploymentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppDeploymentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24140,7 +24128,7 @@ export const DeleteWebAppDeploymentSlot: API.OperationMethod<
   DeleteWebAppDeploymentSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21632, __c676, 0) as any as S.Schema<DeleteWebAppDeploymentSlotRequest>,
+  input: __S(21664, __c677, 0) as any as S.Schema<DeleteWebAppDeploymentSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppDeploymentSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24158,7 +24146,7 @@ export const DeleteWebAppDomainOwnershipIdentifier: API.OperationMethod<
   DeleteWebAppDomainOwnershipIdentifierError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22016, __c688, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierRequest>,
+  input: __S(22048, __c689, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24176,7 +24164,7 @@ export const DeleteWebAppDomainOwnershipIdentifierSlot: API.OperationMethod<
   DeleteWebAppDomainOwnershipIdentifierSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22432, __c701, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierSlotRequest>,
+  input: __S(22464, __c702, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppDomainOwnershipIdentifierSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24194,7 +24182,7 @@ export const DeleteWebAppFunction: API.OperationMethod<
   DeleteWebAppFunctionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22784, __c712, 0) as any as S.Schema<DeleteWebAppFunctionRequest>,
+  input: __S(22816, __c713, 0) as any as S.Schema<DeleteWebAppFunctionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppFunctionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24212,7 +24200,7 @@ export const DeleteWebAppFunctionSecret: API.OperationMethod<
   DeleteWebAppFunctionSecretError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23168, __c724, 0) as any as S.Schema<DeleteWebAppFunctionSecretRequest>,
+  input: __S(23200, __c725, 0) as any as S.Schema<DeleteWebAppFunctionSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppFunctionSecretResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24230,7 +24218,7 @@ export const DeleteWebAppFunctionSecretSlot: API.OperationMethod<
   DeleteWebAppFunctionSecretSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23648, __c739, 0) as any as S.Schema<DeleteWebAppFunctionSecretSlotRequest>,
+  input: __S(23680, __c740, 0) as any as S.Schema<DeleteWebAppFunctionSecretSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppFunctionSecretSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24248,7 +24236,7 @@ export const DeleteWebAppHostNameBinding: API.OperationMethod<
   DeleteWebAppHostNameBindingError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24000, __c750, 0) as any as S.Schema<DeleteWebAppHostNameBindingRequest>,
+  input: __S(24032, __c751, 0) as any as S.Schema<DeleteWebAppHostNameBindingRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHostNameBindingResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24266,7 +24254,7 @@ export const DeleteWebAppHostNameBindingSlot: API.OperationMethod<
   DeleteWebAppHostNameBindingSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24352, __c761, 0) as any as S.Schema<DeleteWebAppHostNameBindingSlotRequest>,
+  input: __S(24384, __c762, 0) as any as S.Schema<DeleteWebAppHostNameBindingSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHostNameBindingSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24284,7 +24272,7 @@ export const DeleteWebAppHostSecret: API.OperationMethod<
   DeleteWebAppHostSecretError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24960, __c780, 0) as any as S.Schema<DeleteWebAppHostSecretRequest>,
+  input: __S(24992, __c781, 0) as any as S.Schema<DeleteWebAppHostSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHostSecretResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24302,7 +24290,7 @@ export const DeleteWebAppHostSecretSlot: API.OperationMethod<
   DeleteWebAppHostSecretSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25344, __c792, 0) as any as S.Schema<DeleteWebAppHostSecretSlotRequest>,
+  input: __S(25376, __c793, 0) as any as S.Schema<DeleteWebAppHostSecretSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHostSecretSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24320,7 +24308,7 @@ export const DeleteWebAppHybridConnection: API.OperationMethod<
   DeleteWebAppHybridConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25792, __c806, 0) as any as S.Schema<DeleteWebAppHybridConnectionRequest>,
+  input: __S(25824, __c807, 0) as any as S.Schema<DeleteWebAppHybridConnectionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHybridConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24338,7 +24326,7 @@ export const DeleteWebAppHybridConnectionSlot: API.OperationMethod<
   DeleteWebAppHybridConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26144, __c817, 0) as any as S.Schema<DeleteWebAppHybridConnectionSlotRequest>,
+  input: __S(26176, __c818, 0) as any as S.Schema<DeleteWebAppHybridConnectionSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppHybridConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24356,7 +24344,7 @@ export const DeleteWebAppInstanceFunctionSlot: API.OperationMethod<
   DeleteWebAppInstanceFunctionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26496, __c828, 0) as any as S.Schema<DeleteWebAppInstanceFunctionSlotRequest>,
+  input: __S(26528, __c829, 0) as any as S.Schema<DeleteWebAppInstanceFunctionSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppInstanceFunctionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24374,7 +24362,7 @@ export const DeleteWebAppInstanceProcess: API.OperationMethod<
   DeleteWebAppInstanceProcessError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26848, __c839, 0) as any as S.Schema<DeleteWebAppInstanceProcessRequest>,
+  input: __S(26880, __c840, 0) as any as S.Schema<DeleteWebAppInstanceProcessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppInstanceProcessResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24392,7 +24380,7 @@ export const DeleteWebAppInstanceProcessSlot: API.OperationMethod<
   DeleteWebAppInstanceProcessSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27232, __c851, 0) as any as S.Schema<DeleteWebAppInstanceProcessSlotRequest>,
+  input: __S(27264, __c852, 0) as any as S.Schema<DeleteWebAppInstanceProcessSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppInstanceProcessSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24410,7 +24398,7 @@ export const DeleteWebAppPrivateEndpointConnection: API.OperationMethod<
   DeleteWebAppPrivateEndpointConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27680, __c865, 0) as any as S.Schema<DeleteWebAppPrivateEndpointConnectionRequest>,
+  input: __S(27712, __c866, 0) as any as S.Schema<DeleteWebAppPrivateEndpointConnectionRequest>,
   output: __S(8640, __c270, 0) as any as S.Schema<DeleteWebAppPrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24428,7 +24416,7 @@ export const DeleteWebAppPrivateEndpointConnectionSlot: API.OperationMethod<
   DeleteWebAppPrivateEndpointConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28128, __c879, 0) as any as S.Schema<DeleteWebAppPrivateEndpointConnectionSlotRequest>,
+  input: __S(28160, __c880, 0) as any as S.Schema<DeleteWebAppPrivateEndpointConnectionSlotRequest>,
   output: __S(
     8640,
     __c270,
@@ -24450,7 +24438,7 @@ export const DeleteWebAppProcess: API.OperationMethod<
   DeleteWebAppProcessError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28512, __c891, 0) as any as S.Schema<DeleteWebAppProcessRequest>,
+  input: __S(28544, __c892, 0) as any as S.Schema<DeleteWebAppProcessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppProcessResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24468,7 +24456,7 @@ export const DeleteWebAppProcessSlot: API.OperationMethod<
   DeleteWebAppProcessSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28992, __c906, 0) as any as S.Schema<DeleteWebAppProcessSlotRequest>,
+  input: __S(29024, __c907, 0) as any as S.Schema<DeleteWebAppProcessSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppProcessSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24486,7 +24474,7 @@ export const DeleteWebAppPublicCertificate: API.OperationMethod<
   DeleteWebAppPublicCertificateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29408, __c919, 0) as any as S.Schema<DeleteWebAppPublicCertificateRequest>,
+  input: __S(29440, __c920, 0) as any as S.Schema<DeleteWebAppPublicCertificateRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppPublicCertificateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24504,7 +24492,7 @@ export const DeleteWebAppPublicCertificateSlot: API.OperationMethod<
   DeleteWebAppPublicCertificateSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29824, __c932, 0) as any as S.Schema<DeleteWebAppPublicCertificateSlotRequest>,
+  input: __S(29856, __c933, 0) as any as S.Schema<DeleteWebAppPublicCertificateSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppPublicCertificateSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24522,7 +24510,7 @@ export const DeleteWebAppRelayServiceConnection: API.OperationMethod<
   DeleteWebAppRelayServiceConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30240, __c945, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionRequest>,
+  input: __S(30272, __c946, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24540,7 +24528,7 @@ export const DeleteWebAppRelayServiceConnectionSlot: API.OperationMethod<
   DeleteWebAppRelayServiceConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30304, __c947, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionSlotRequest>,
+  input: __S(30336, __c948, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppRelayServiceConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24558,7 +24546,7 @@ export const DeleteWebAppSiteContainer: API.OperationMethod<
   DeleteWebAppSiteContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30336, __c948, 0) as any as S.Schema<DeleteWebAppSiteContainerRequest>,
+  input: __S(30368, __c949, 0) as any as S.Schema<DeleteWebAppSiteContainerRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSiteContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24576,7 +24564,7 @@ export const DeleteWebAppSiteContainerSlot: API.OperationMethod<
   DeleteWebAppSiteContainerSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30368, __c949, 0) as any as S.Schema<DeleteWebAppSiteContainerSlotRequest>,
+  input: __S(30400, __c950, 0) as any as S.Schema<DeleteWebAppSiteContainerSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSiteContainerSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24594,7 +24582,7 @@ export const DeleteWebAppSiteExtension: API.OperationMethod<
   DeleteWebAppSiteExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30400, __c950, 0) as any as S.Schema<DeleteWebAppSiteExtensionRequest>,
+  input: __S(30432, __c951, 0) as any as S.Schema<DeleteWebAppSiteExtensionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSiteExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24612,7 +24600,7 @@ export const DeleteWebAppSiteExtensionSlot: API.OperationMethod<
   DeleteWebAppSiteExtensionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30432, __c951, 0) as any as S.Schema<DeleteWebAppSiteExtensionSlotRequest>,
+  input: __S(30464, __c952, 0) as any as S.Schema<DeleteWebAppSiteExtensionSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSiteExtensionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24630,7 +24618,7 @@ export const DeleteWebAppSlot: API.OperationMethod<
   DeleteWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30464, __c952, 0) as any as S.Schema<DeleteWebAppSlotRequest>,
+  input: __S(30496, __c953, 0) as any as S.Schema<DeleteWebAppSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24648,7 +24636,7 @@ export const DeleteWebAppSourceControl: API.OperationMethod<
   DeleteWebAppSourceControlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30592, __c956, 0) as any as S.Schema<DeleteWebAppSourceControlRequest>,
+  input: __S(30624, __c957, 0) as any as S.Schema<DeleteWebAppSourceControlRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSourceControlResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24666,7 +24654,7 @@ export const DeleteWebAppSourceControlSlot: API.OperationMethod<
   DeleteWebAppSourceControlSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30624, __c957, 0) as any as S.Schema<DeleteWebAppSourceControlSlotRequest>,
+  input: __S(30656, __c958, 0) as any as S.Schema<DeleteWebAppSourceControlSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSourceControlSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24684,7 +24672,7 @@ export const DeleteWebAppSwiftVirtualNetwork: API.OperationMethod<
   DeleteWebAppSwiftVirtualNetworkError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30656, __c958, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkRequest>,
+  input: __S(30688, __c959, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24702,7 +24690,7 @@ export const DeleteWebAppSwiftVirtualNetworkSlot: API.OperationMethod<
   DeleteWebAppSwiftVirtualNetworkSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30688, __c959, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkSlotRequest>,
+  input: __S(30720, __c960, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppSwiftVirtualNetworkSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24720,7 +24708,7 @@ export const DeleteWebAppTriggeredWebJob: API.OperationMethod<
   DeleteWebAppTriggeredWebJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30720, __c960, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobRequest>,
+  input: __S(30752, __c961, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24738,7 +24726,7 @@ export const DeleteWebAppTriggeredWebJobSlot: API.OperationMethod<
   DeleteWebAppTriggeredWebJobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30752, __c961, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobSlotRequest>,
+  input: __S(30784, __c962, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppTriggeredWebJobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24756,7 +24744,7 @@ export const DeleteWebAppVnetConnection: API.OperationMethod<
   DeleteWebAppVnetConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30784, __c962, 0) as any as S.Schema<DeleteWebAppVnetConnectionRequest>,
+  input: __S(30816, __c963, 0) as any as S.Schema<DeleteWebAppVnetConnectionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppVnetConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24774,7 +24762,7 @@ export const DeleteWebAppVnetConnectionSlot: API.OperationMethod<
   DeleteWebAppVnetConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30816, __c963, 0) as any as S.Schema<DeleteWebAppVnetConnectionSlotRequest>,
+  input: __S(30848, __c964, 0) as any as S.Schema<DeleteWebAppVnetConnectionSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteWebAppVnetConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24792,7 +24780,7 @@ export const DeployWebAppWorkflowArtifacts: API.OperationMethod<
   DeployWebAppWorkflowArtifactsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30848, __c964, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsRequest>,
+  input: __S(30880, __c965, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24810,7 +24798,7 @@ export const DeployWebAppWorkflowArtifactsSlot: API.OperationMethod<
   DeployWebAppWorkflowArtifactsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30912, __c966, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsSlotRequest>,
+  input: __S(30944, __c967, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeployWebAppWorkflowArtifactsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24828,8 +24816,8 @@ export const DetachStaticSiteStaticSite: API.OperationMethod<
   DetachStaticSiteStaticSiteError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31008, __c969, 0) as any as S.Schema<DetachStaticSiteStaticSiteRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<DetachStaticSiteStaticSiteResponse>,
+  input: __S(31040, __c970, 0) as any as S.Schema<DetachStaticSiteStaticSiteRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<DetachStaticSiteStaticSiteResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -24847,8 +24835,8 @@ export const DetachStaticSiteUserProvidedFunctionAppFromStaticSite: API.Operatio
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31040,
-    __c970,
+    31072,
+    __c971,
     0,
   ) as any as S.Schema<DetachStaticSiteUserProvidedFunctionAppFromStaticSiteRequest>,
   output: __S(
@@ -24873,8 +24861,8 @@ export const DetachStaticSiteUserProvidedFunctionAppFromStaticSiteBuild: API.Ope
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31072,
-    __c971,
+    31104,
+    __c972,
     0,
   ) as any as S.Schema<DetachStaticSiteUserProvidedFunctionAppFromStaticSiteBuildRequest>,
   output: __S(
@@ -24899,8 +24887,8 @@ export const DisableRecommendationAllForHostingEnvironment: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31104,
-    __c972,
+    31136,
+    __c973,
     0,
   ) as any as S.Schema<DisableRecommendationAllForHostingEnvironmentRequest>,
   output: __S(
@@ -24924,7 +24912,7 @@ export const DisableRecommendationAllForWebApp: API.OperationMethod<
   DisableRecommendationAllForWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31136, __c973, 0) as any as S.Schema<DisableRecommendationAllForWebAppRequest>,
+  input: __S(31168, __c974, 0) as any as S.Schema<DisableRecommendationAllForWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DisableRecommendationAllForWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -24943,8 +24931,8 @@ export const DisableRecommendationRecommendationForHostingEnvironment: API.Opera
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31168,
-    __c974,
+    31200,
+    __c975,
     0,
   ) as any as S.Schema<DisableRecommendationRecommendationForHostingEnvironmentRequest>,
   output: __S(
@@ -24969,8 +24957,8 @@ export const DisableRecommendationRecommendationForSite: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31200,
-    __c975,
+    31232,
+    __c976,
     0,
   ) as any as S.Schema<DisableRecommendationRecommendationForSiteRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DisableRecommendationRecommendationForSiteResponse>,
@@ -24991,8 +24979,8 @@ export const DisableRecommendationRecommendationForSubscription: API.OperationMe
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    31232,
-    __c976,
+    31264,
+    __c977,
     0,
   ) as any as S.Schema<DisableRecommendationRecommendationForSubscriptionRequest>,
   output: __S(
@@ -25016,8 +25004,8 @@ export const ExecuteDiagnosticSiteAnalysis: API.OperationMethod<
   ExecuteDiagnosticSiteAnalysisError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31264, __c977, 0) as any as S.Schema<ExecuteDiagnosticSiteAnalysisRequest>,
-  output: __S(31302, __c978, 6) as any as S.Schema<ExecuteDiagnosticSiteAnalysisResponse>,
+  input: __S(31296, __c978, 0) as any as S.Schema<ExecuteDiagnosticSiteAnalysisRequest>,
+  output: __S(31334, __c979, 6) as any as S.Schema<ExecuteDiagnosticSiteAnalysisResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -25034,8 +25022,8 @@ export const ExecuteDiagnosticSiteAnalysisSlot: API.OperationMethod<
   ExecuteDiagnosticSiteAnalysisSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31392, __c981, 0) as any as S.Schema<ExecuteDiagnosticSiteAnalysisSlotRequest>,
-  output: __S(31302, __c978, 6) as any as S.Schema<ExecuteDiagnosticSiteAnalysisSlotResponse>,
+  input: __S(31424, __c982, 0) as any as S.Schema<ExecuteDiagnosticSiteAnalysisSlotRequest>,
+  output: __S(31334, __c979, 6) as any as S.Schema<ExecuteDiagnosticSiteAnalysisSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -25166,8 +25154,8 @@ export const GetAppServiceEnvironmentAseCustomDnsSuffixConfiguration: API.Operat
     0,
   ) as any as S.Schema<GetAppServiceEnvironmentAseCustomDnsSuffixConfigurationRequest>,
   output: __S(
-    20705,
-    __c647,
+    20737,
+    __c648,
     1,
   ) as any as S.Schema<GetAppServiceEnvironmentAseCustomDnsSuffixConfigurationResponse>,
   errors: [],
@@ -25192,8 +25180,8 @@ export const GetAppServiceEnvironmentAseV3NetworkingConfiguration: API.Operation
     0,
   ) as any as S.Schema<GetAppServiceEnvironmentAseV3NetworkingConfigurationRequest>,
   output: __S(
-    20737,
-    __c648,
+    20769,
+    __c649,
     1,
   ) as any as S.Schema<GetAppServiceEnvironmentAseV3NetworkingConfigurationResponse>,
   errors: [],
@@ -25312,8 +25300,8 @@ export const GetAppServiceEnvironmentPrivateEndpointConnection: API.OperationMet
     0,
   ) as any as S.Schema<GetAppServiceEnvironmentPrivateEndpointConnectionRequest>,
   output: __S(
-    30528,
-    __c954,
+    30560,
+    __c955,
     0,
   ) as any as S.Schema<GetAppServiceEnvironmentPrivateEndpointConnectionResponse>,
   errors: [],
@@ -26591,7 +26579,7 @@ export const GetStaticSitePrivateEndpointConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4512, __c141, 0) as any as S.Schema<GetStaticSitePrivateEndpointConnectionRequest>,
-  output: __S(30528, __c954, 0) as any as S.Schema<GetStaticSitePrivateEndpointConnectionResponse>,
+  output: __S(30560, __c955, 0) as any as S.Schema<GetStaticSitePrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -28005,7 +27993,7 @@ export const GetWebAppPrivateEndpointConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8544, __c267, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionRequest>,
-  output: __S(30528, __c954, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionResponse>,
+  output: __S(30560, __c955, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -28023,7 +28011,7 @@ export const GetWebAppPrivateEndpointConnectionSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8576, __c268, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionSlotRequest>,
-  output: __S(30528, __c954, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionSlotResponse>,
+  output: __S(30560, __c955, 0) as any as S.Schema<GetWebAppPrivateEndpointConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31769,7 +31757,7 @@ export const ListWebAppFunctionKeys: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16960, __c530, 0) as any as S.Schema<ListWebAppFunctionKeysRequest>,
-  output: __S(14976, __c468, 0) as any as S.Schema<ListWebAppFunctionKeysResponse>,
+  output: __S(16993, __c531, 1) as any as S.Schema<ListWebAppFunctionKeysResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31786,8 +31774,8 @@ export const ListWebAppFunctionKeysSlot: API.OperationMethod<
   ListWebAppFunctionKeysSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16992, __c531, 0) as any as S.Schema<ListWebAppFunctionKeysSlotRequest>,
-  output: __S(14976, __c468, 0) as any as S.Schema<ListWebAppFunctionKeysSlotResponse>,
+  input: __S(17024, __c532, 0) as any as S.Schema<ListWebAppFunctionKeysSlotRequest>,
+  output: __S(16993, __c531, 1) as any as S.Schema<ListWebAppFunctionKeysSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31805,8 +31793,8 @@ export const ListWebAppFunctions: API.PaginatedOperationMethod<
   AzureOpContext,
   FunctionEnvelope
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17024, __c532, 0) as any as S.Schema<ListWebAppFunctionsRequest>,
-  output: __S(17057, __c533, 1) as any as S.Schema<FunctionEnvelopeCollection>,
+  input: __S(17056, __c533, 0) as any as S.Schema<ListWebAppFunctionsRequest>,
+  output: __S(17089, __c534, 1) as any as S.Schema<FunctionEnvelopeCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31829,8 +31817,8 @@ export const ListWebAppFunctionSecrets: API.OperationMethod<
   ListWebAppFunctionSecretsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17088, __c534, 0) as any as S.Schema<ListWebAppFunctionSecretsRequest>,
-  output: __S(17120, __c535, 0) as any as S.Schema<FunctionSecrets>,
+  input: __S(17120, __c535, 0) as any as S.Schema<ListWebAppFunctionSecretsRequest>,
+  output: __S(17152, __c536, 0) as any as S.Schema<FunctionSecrets>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31847,8 +31835,8 @@ export const ListWebAppFunctionSecretsSlot: API.OperationMethod<
   ListWebAppFunctionSecretsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17184, __c537, 0) as any as S.Schema<ListWebAppFunctionSecretsSlotRequest>,
-  output: __S(17120, __c535, 0) as any as S.Schema<FunctionSecrets>,
+  input: __S(17216, __c538, 0) as any as S.Schema<ListWebAppFunctionSecretsSlotRequest>,
+  output: __S(17152, __c536, 0) as any as S.Schema<FunctionSecrets>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31865,8 +31853,8 @@ export const ListWebAppHostKeys: API.OperationMethod<
   ListWebAppHostKeysError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17216, __c538, 0) as any as S.Schema<ListWebAppHostKeysRequest>,
-  output: __S(17248, __c539, 0) as any as S.Schema<HostKeys>,
+  input: __S(17248, __c539, 0) as any as S.Schema<ListWebAppHostKeysRequest>,
+  output: __S(17280, __c540, 0) as any as S.Schema<HostKeys>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31883,8 +31871,8 @@ export const ListWebAppHostKeysSlot: API.OperationMethod<
   ListWebAppHostKeysSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17280, __c540, 0) as any as S.Schema<ListWebAppHostKeysSlotRequest>,
-  output: __S(17248, __c539, 0) as any as S.Schema<HostKeys>,
+  input: __S(17312, __c541, 0) as any as S.Schema<ListWebAppHostKeysSlotRequest>,
+  output: __S(17280, __c540, 0) as any as S.Schema<HostKeys>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31902,8 +31890,8 @@ export const ListWebAppHostNameBindings: API.PaginatedOperationMethod<
   AzureOpContext,
   HostNameBinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17312, __c541, 0) as any as S.Schema<ListWebAppHostNameBindingsRequest>,
-  output: __S(17345, __c542, 1) as any as S.Schema<HostNameBindingCollection>,
+  input: __S(17344, __c542, 0) as any as S.Schema<ListWebAppHostNameBindingsRequest>,
+  output: __S(17377, __c543, 1) as any as S.Schema<HostNameBindingCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31927,8 +31915,8 @@ export const ListWebAppHostNameBindingsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   HostNameBinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17376, __c543, 0) as any as S.Schema<ListWebAppHostNameBindingsSlotRequest>,
-  output: __S(17345, __c542, 1) as any as S.Schema<HostNameBindingCollection>,
+  input: __S(17408, __c544, 0) as any as S.Schema<ListWebAppHostNameBindingsSlotRequest>,
+  output: __S(17377, __c543, 1) as any as S.Schema<HostNameBindingCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -31951,7 +31939,7 @@ export const ListWebAppHybridConnections: API.OperationMethod<
   ListWebAppHybridConnectionsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17408, __c544, 0) as any as S.Schema<ListWebAppHybridConnectionsRequest>,
+  input: __S(17440, __c545, 0) as any as S.Schema<ListWebAppHybridConnectionsRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<ListWebAppHybridConnectionsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -31969,7 +31957,7 @@ export const ListWebAppHybridConnectionsSlot: API.OperationMethod<
   ListWebAppHybridConnectionsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17440, __c545, 0) as any as S.Schema<ListWebAppHybridConnectionsSlotRequest>,
+  input: __S(17472, __c546, 0) as any as S.Schema<ListWebAppHybridConnectionsSlotRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<ListWebAppHybridConnectionsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -31988,8 +31976,8 @@ export const ListWebAppInstanceFunctionsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   FunctionEnvelope
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17472, __c546, 0) as any as S.Schema<ListWebAppInstanceFunctionsSlotRequest>,
-  output: __S(17057, __c533, 1) as any as S.Schema<FunctionEnvelopeCollection>,
+  input: __S(17504, __c547, 0) as any as S.Schema<ListWebAppInstanceFunctionsSlotRequest>,
+  output: __S(17089, __c534, 1) as any as S.Schema<FunctionEnvelopeCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32013,8 +32001,8 @@ export const ListWebAppInstanceIdentifiers: API.PaginatedOperationMethod<
   AzureOpContext,
   WebSiteInstanceStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17504, __c547, 0) as any as S.Schema<ListWebAppInstanceIdentifiersRequest>,
-  output: __S(17537, __c548, 1) as any as S.Schema<WebAppInstanceStatusCollection>,
+  input: __S(17536, __c548, 0) as any as S.Schema<ListWebAppInstanceIdentifiersRequest>,
+  output: __S(17569, __c549, 1) as any as S.Schema<WebAppInstanceStatusCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32038,8 +32026,8 @@ export const ListWebAppInstanceIdentifiersSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   WebSiteInstanceStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17568, __c549, 0) as any as S.Schema<ListWebAppInstanceIdentifiersSlotRequest>,
-  output: __S(17537, __c548, 1) as any as S.Schema<WebAppInstanceStatusCollection>,
+  input: __S(17600, __c550, 0) as any as S.Schema<ListWebAppInstanceIdentifiersSlotRequest>,
+  output: __S(17569, __c549, 1) as any as S.Schema<WebAppInstanceStatusCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32063,8 +32051,8 @@ export const ListWebAppInstanceProcesses: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17632, __c551, 0) as any as S.Schema<ListWebAppInstanceProcessesRequest>,
-  output: __S(17665, __c552, 1) as any as S.Schema<ProcessInfoCollection>,
+  input: __S(17664, __c552, 0) as any as S.Schema<ListWebAppInstanceProcessesRequest>,
+  output: __S(17697, __c553, 1) as any as S.Schema<ProcessInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32088,8 +32076,8 @@ export const ListWebAppInstanceProcessesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17696, __c553, 0) as any as S.Schema<ListWebAppInstanceProcessesSlotRequest>,
-  output: __S(17665, __c552, 1) as any as S.Schema<ProcessInfoCollection>,
+  input: __S(17728, __c554, 0) as any as S.Schema<ListWebAppInstanceProcessesSlotRequest>,
+  output: __S(17697, __c553, 1) as any as S.Schema<ProcessInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32113,8 +32101,8 @@ export const ListWebAppInstanceProcessModules: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessModuleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17728, __c554, 0) as any as S.Schema<ListWebAppInstanceProcessModulesRequest>,
-  output: __S(17760, __c555, 0) as any as S.Schema<ProcessModuleInfoCollection>,
+  input: __S(17760, __c555, 0) as any as S.Schema<ListWebAppInstanceProcessModulesRequest>,
+  output: __S(17792, __c556, 0) as any as S.Schema<ProcessModuleInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32138,8 +32126,8 @@ export const ListWebAppInstanceProcessModulesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessModuleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17792, __c556, 0) as any as S.Schema<ListWebAppInstanceProcessModulesSlotRequest>,
-  output: __S(17760, __c555, 0) as any as S.Schema<ProcessModuleInfoCollection>,
+  input: __S(17824, __c557, 0) as any as S.Schema<ListWebAppInstanceProcessModulesSlotRequest>,
+  output: __S(17792, __c556, 0) as any as S.Schema<ProcessModuleInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32163,8 +32151,8 @@ export const ListWebAppInstanceProcessThreads: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessThreadInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17824, __c557, 0) as any as S.Schema<ListWebAppInstanceProcessThreadsRequest>,
-  output: __S(17856, __c558, 0) as any as S.Schema<ProcessThreadInfoCollection>,
+  input: __S(17856, __c558, 0) as any as S.Schema<ListWebAppInstanceProcessThreadsRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<ProcessThreadInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32188,8 +32176,8 @@ export const ListWebAppInstanceProcessThreadsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessThreadInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17888, __c559, 0) as any as S.Schema<ListWebAppInstanceProcessThreadsSlotRequest>,
-  output: __S(17856, __c558, 0) as any as S.Schema<ProcessThreadInfoCollection>,
+  input: __S(17920, __c560, 0) as any as S.Schema<ListWebAppInstanceProcessThreadsSlotRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<ProcessThreadInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32213,8 +32201,8 @@ export const ListWebAppInstanceWorkflowsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowEnvelope
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(17920, __c560, 0) as any as S.Schema<ListWebAppInstanceWorkflowsSlotRequest>,
-  output: __S(17953, __c561, 1) as any as S.Schema<WorkflowEnvelopeCollection>,
+  input: __S(17952, __c561, 0) as any as S.Schema<ListWebAppInstanceWorkflowsSlotRequest>,
+  output: __S(17985, __c562, 1) as any as S.Schema<WorkflowEnvelopeCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32237,7 +32225,7 @@ export const ListWebAppMetadata: API.OperationMethod<
   ListWebAppMetadataError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17984, __c562, 0) as any as S.Schema<ListWebAppMetadataRequest>,
+  input: __S(18016, __c563, 0) as any as S.Schema<ListWebAppMetadataRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<ListWebAppMetadataResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32255,7 +32243,7 @@ export const ListWebAppMetadataSlot: API.OperationMethod<
   ListWebAppMetadataSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18016, __c563, 0) as any as S.Schema<ListWebAppMetadataSlotRequest>,
+  input: __S(18048, __c564, 0) as any as S.Schema<ListWebAppMetadataSlotRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<ListWebAppMetadataSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32273,8 +32261,8 @@ export const ListWebAppNetworkFeatures: API.OperationMethod<
   ListWebAppNetworkFeaturesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18048, __c564, 0) as any as S.Schema<ListWebAppNetworkFeaturesRequest>,
-  output: __S(18082, __c565, 2) as any as S.Schema<ListWebAppNetworkFeaturesResponse>,
+  input: __S(18080, __c565, 0) as any as S.Schema<ListWebAppNetworkFeaturesRequest>,
+  output: __S(18114, __c566, 2) as any as S.Schema<ListWebAppNetworkFeaturesResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32291,8 +32279,8 @@ export const ListWebAppNetworkFeaturesSlot: API.OperationMethod<
   ListWebAppNetworkFeaturesSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18144, __c567, 0) as any as S.Schema<ListWebAppNetworkFeaturesSlotRequest>,
-  output: __S(18082, __c565, 2) as any as S.Schema<ListWebAppNetworkFeaturesSlotResponse>,
+  input: __S(18176, __c568, 0) as any as S.Schema<ListWebAppNetworkFeaturesSlotRequest>,
+  output: __S(18114, __c566, 2) as any as S.Schema<ListWebAppNetworkFeaturesSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32310,8 +32298,8 @@ export const ListWebAppPerfMonCounters: API.PaginatedOperationMethod<
   AzureOpContext,
   PerfMonResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18176, __c568, 0) as any as S.Schema<ListWebAppPerfMonCountersRequest>,
-  output: __S(18213, __c569, 5) as any as S.Schema<PerfMonCounterCollection>,
+  input: __S(18208, __c569, 0) as any as S.Schema<ListWebAppPerfMonCountersRequest>,
+  output: __S(18245, __c570, 5) as any as S.Schema<PerfMonCounterCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32335,8 +32323,8 @@ export const ListWebAppPerfMonCountersSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   PerfMonResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18240, __c570, 0) as any as S.Schema<ListWebAppPerfMonCountersSlotRequest>,
-  output: __S(18213, __c569, 5) as any as S.Schema<PerfMonCounterCollection>,
+  input: __S(18272, __c571, 0) as any as S.Schema<ListWebAppPerfMonCountersSlotRequest>,
+  output: __S(18245, __c570, 5) as any as S.Schema<PerfMonCounterCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32360,8 +32348,8 @@ export const ListWebAppProcesses: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18272, __c571, 0) as any as S.Schema<ListWebAppProcessesRequest>,
-  output: __S(17665, __c552, 1) as any as S.Schema<ProcessInfoCollection>,
+  input: __S(18304, __c572, 0) as any as S.Schema<ListWebAppProcessesRequest>,
+  output: __S(17697, __c553, 1) as any as S.Schema<ProcessInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32385,8 +32373,8 @@ export const ListWebAppProcessesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18304, __c572, 0) as any as S.Schema<ListWebAppProcessesSlotRequest>,
-  output: __S(17665, __c552, 1) as any as S.Schema<ProcessInfoCollection>,
+  input: __S(18336, __c573, 0) as any as S.Schema<ListWebAppProcessesSlotRequest>,
+  output: __S(17697, __c553, 1) as any as S.Schema<ProcessInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32410,8 +32398,8 @@ export const ListWebAppProcessModules: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessModuleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18336, __c573, 0) as any as S.Schema<ListWebAppProcessModulesRequest>,
-  output: __S(17760, __c555, 0) as any as S.Schema<ProcessModuleInfoCollection>,
+  input: __S(18368, __c574, 0) as any as S.Schema<ListWebAppProcessModulesRequest>,
+  output: __S(17792, __c556, 0) as any as S.Schema<ProcessModuleInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32435,8 +32423,8 @@ export const ListWebAppProcessModulesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessModuleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18368, __c574, 0) as any as S.Schema<ListWebAppProcessModulesSlotRequest>,
-  output: __S(17760, __c555, 0) as any as S.Schema<ProcessModuleInfoCollection>,
+  input: __S(18400, __c575, 0) as any as S.Schema<ListWebAppProcessModulesSlotRequest>,
+  output: __S(17792, __c556, 0) as any as S.Schema<ProcessModuleInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32460,8 +32448,8 @@ export const ListWebAppProcessThreads: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessThreadInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18400, __c575, 0) as any as S.Schema<ListWebAppProcessThreadsRequest>,
-  output: __S(17856, __c558, 0) as any as S.Schema<ProcessThreadInfoCollection>,
+  input: __S(18432, __c576, 0) as any as S.Schema<ListWebAppProcessThreadsRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<ProcessThreadInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32485,8 +32473,8 @@ export const ListWebAppProcessThreadsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   ProcessThreadInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18432, __c576, 0) as any as S.Schema<ListWebAppProcessThreadsSlotRequest>,
-  output: __S(17856, __c558, 0) as any as S.Schema<ProcessThreadInfoCollection>,
+  input: __S(18464, __c577, 0) as any as S.Schema<ListWebAppProcessThreadsSlotRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<ProcessThreadInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32511,11 +32499,11 @@ export const ListWebAppProductionSiteDeploymentStatuses: API.PaginatedOperationM
   CsmDeploymentStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    18464,
-    __c577,
+    18496,
+    __c578,
     0,
   ) as any as S.Schema<ListWebAppProductionSiteDeploymentStatusesRequest>,
-  output: __S(18498, __c578, 2) as any as S.Schema<CsmDeploymentStatusCollection>,
+  output: __S(18530, __c579, 2) as any as S.Schema<CsmDeploymentStatusCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32539,8 +32527,8 @@ export const ListWebAppPublicCertificates: API.PaginatedOperationMethod<
   AzureOpContext,
   PublicCertificate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18560, __c580, 0) as any as S.Schema<ListWebAppPublicCertificatesRequest>,
-  output: __S(18593, __c581, 1) as any as S.Schema<PublicCertificateCollection>,
+  input: __S(18592, __c581, 0) as any as S.Schema<ListWebAppPublicCertificatesRequest>,
+  output: __S(18625, __c582, 1) as any as S.Schema<PublicCertificateCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32564,8 +32552,8 @@ export const ListWebAppPublicCertificatesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   PublicCertificate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18624, __c582, 0) as any as S.Schema<ListWebAppPublicCertificatesSlotRequest>,
-  output: __S(18593, __c581, 1) as any as S.Schema<PublicCertificateCollection>,
+  input: __S(18656, __c583, 0) as any as S.Schema<ListWebAppPublicCertificatesSlotRequest>,
+  output: __S(18625, __c582, 1) as any as S.Schema<PublicCertificateCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32588,8 +32576,8 @@ export const ListWebAppPublishingCredentials: API.OperationMethod<
   ListWebAppPublishingCredentialsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18656, __c583, 0) as any as S.Schema<ListWebAppPublishingCredentialsRequest>,
-  output: __S(18688, __c584, 0) as any as S.Schema<ListWebAppPublishingCredentialsResponse>,
+  input: __S(18688, __c584, 0) as any as S.Schema<ListWebAppPublishingCredentialsRequest>,
+  output: __S(18720, __c585, 0) as any as S.Schema<ListWebAppPublishingCredentialsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32606,8 +32594,8 @@ export const ListWebAppPublishingCredentialsSlot: API.OperationMethod<
   ListWebAppPublishingCredentialsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18720, __c585, 0) as any as S.Schema<ListWebAppPublishingCredentialsSlotRequest>,
-  output: __S(18688, __c584, 0) as any as S.Schema<ListWebAppPublishingCredentialsSlotResponse>,
+  input: __S(18752, __c586, 0) as any as S.Schema<ListWebAppPublishingCredentialsSlotRequest>,
+  output: __S(18720, __c585, 0) as any as S.Schema<ListWebAppPublishingCredentialsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32624,7 +32612,7 @@ export const ListWebAppPublishingProfileXmlWithSecrets: API.OperationMethod<
   ListWebAppPublishingProfileXmlWithSecretsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18752, __c586, 0) as any as S.Schema<ListWebAppPublishingProfileXmlWithSecretsRequest>,
+  input: __S(18784, __c587, 0) as any as S.Schema<ListWebAppPublishingProfileXmlWithSecretsRequest>,
   output: __S(
     8640,
     __c270,
@@ -32647,8 +32635,8 @@ export const ListWebAppPublishingProfileXmlWithSecretsSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    18784,
-    __c587,
+    18816,
+    __c588,
     0,
   ) as any as S.Schema<ListWebAppPublishingProfileXmlWithSecretsSlotRequest>,
   output: __S(
@@ -32672,7 +32660,7 @@ export const ListWebAppRelayServiceConnections: API.OperationMethod<
   ListWebAppRelayServiceConnectionsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18816, __c588, 0) as any as S.Schema<ListWebAppRelayServiceConnectionsRequest>,
+  input: __S(18848, __c589, 0) as any as S.Schema<ListWebAppRelayServiceConnectionsRequest>,
   output: __S(9185, __c287, 1) as any as S.Schema<ListWebAppRelayServiceConnectionsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32690,7 +32678,7 @@ export const ListWebAppRelayServiceConnectionsSlot: API.OperationMethod<
   ListWebAppRelayServiceConnectionsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18848, __c589, 0) as any as S.Schema<ListWebAppRelayServiceConnectionsSlotRequest>,
+  input: __S(18880, __c590, 0) as any as S.Schema<ListWebAppRelayServiceConnectionsSlotRequest>,
   output: __S(9185, __c287, 1) as any as S.Schema<ListWebAppRelayServiceConnectionsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32709,7 +32697,7 @@ export const ListWebApps: API.PaginatedOperationMethod<
   AzureOpContext,
   Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18880, __c590, 0) as any as S.Schema<ListWebAppsRequest>,
+  input: __S(18912, __c591, 0) as any as S.Schema<ListWebAppsRequest>,
   output: __S(12448, __c389, 0) as any as S.Schema<WebAppCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32734,7 +32722,7 @@ export const ListWebAppSiteBackups: API.PaginatedOperationMethod<
   AzureOpContext,
   BackupItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18912, __c591, 0) as any as S.Schema<ListWebAppSiteBackupsRequest>,
+  input: __S(18944, __c592, 0) as any as S.Schema<ListWebAppSiteBackupsRequest>,
   output: __S(15585, __c487, 1) as any as S.Schema<BackupItemCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32759,7 +32747,7 @@ export const ListWebAppSiteBackupsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   BackupItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18976, __c593, 0) as any as S.Schema<ListWebAppSiteBackupsSlotRequest>,
+  input: __S(19008, __c594, 0) as any as S.Schema<ListWebAppSiteBackupsSlotRequest>,
   output: __S(15585, __c487, 1) as any as S.Schema<BackupItemCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32784,8 +32772,8 @@ export const ListWebAppSiteContainers: API.PaginatedOperationMethod<
   AzureOpContext,
   SiteContainer
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19008, __c594, 0) as any as S.Schema<ListWebAppSiteContainersRequest>,
-  output: __S(19041, __c595, 1) as any as S.Schema<SiteContainerCollection>,
+  input: __S(19040, __c595, 0) as any as S.Schema<ListWebAppSiteContainersRequest>,
+  output: __S(19073, __c596, 1) as any as S.Schema<SiteContainerCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32809,8 +32797,8 @@ export const ListWebAppSiteContainersSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   SiteContainer
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19072, __c596, 0) as any as S.Schema<ListWebAppSiteContainersSlotRequest>,
-  output: __S(19041, __c595, 1) as any as S.Schema<SiteContainerCollection>,
+  input: __S(19104, __c597, 0) as any as S.Schema<ListWebAppSiteContainersSlotRequest>,
+  output: __S(19073, __c596, 1) as any as S.Schema<SiteContainerCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32834,8 +32822,8 @@ export const ListWebAppSiteExtensions: API.PaginatedOperationMethod<
   AzureOpContext,
   SiteExtensionInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19104, __c597, 0) as any as S.Schema<ListWebAppSiteExtensionsRequest>,
-  output: __S(19137, __c598, 1) as any as S.Schema<SiteExtensionInfoCollection>,
+  input: __S(19136, __c598, 0) as any as S.Schema<ListWebAppSiteExtensionsRequest>,
+  output: __S(19169, __c599, 1) as any as S.Schema<SiteExtensionInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32859,8 +32847,8 @@ export const ListWebAppSiteExtensionsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   SiteExtensionInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19168, __c599, 0) as any as S.Schema<ListWebAppSiteExtensionsSlotRequest>,
-  output: __S(19137, __c598, 1) as any as S.Schema<SiteExtensionInfoCollection>,
+  input: __S(19200, __c600, 0) as any as S.Schema<ListWebAppSiteExtensionsSlotRequest>,
+  output: __S(19169, __c599, 1) as any as S.Schema<SiteExtensionInfoCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32883,7 +32871,7 @@ export const ListWebAppSitePushSettings: API.OperationMethod<
   ListWebAppSitePushSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19200, __c600, 0) as any as S.Schema<ListWebAppSitePushSettingsRequest>,
+  input: __S(19232, __c601, 0) as any as S.Schema<ListWebAppSitePushSettingsRequest>,
   output: __S(15969, __c499, 1) as any as S.Schema<ListWebAppSitePushSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32901,7 +32889,7 @@ export const ListWebAppSitePushSettingsSlot: API.OperationMethod<
   ListWebAppSitePushSettingsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19232, __c601, 0) as any as S.Schema<ListWebAppSitePushSettingsSlotRequest>,
+  input: __S(19264, __c602, 0) as any as S.Schema<ListWebAppSitePushSettingsSlotRequest>,
   output: __S(15969, __c499, 1) as any as S.Schema<ListWebAppSitePushSettingsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -32919,8 +32907,8 @@ export const ListWebAppSlotConfigurationNames: API.OperationMethod<
   ListWebAppSlotConfigurationNamesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19264, __c602, 0) as any as S.Schema<ListWebAppSlotConfigurationNamesRequest>,
-  output: __S(19297, __c603, 1) as any as S.Schema<ListWebAppSlotConfigurationNamesResponse>,
+  input: __S(19296, __c603, 0) as any as S.Schema<ListWebAppSlotConfigurationNamesRequest>,
+  output: __S(19329, __c604, 1) as any as S.Schema<ListWebAppSlotConfigurationNamesResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32938,8 +32926,8 @@ export const ListWebAppSlotDifferencesFromProduction: API.PaginatedOperationMeth
   AzureOpContext,
   SlotDifference
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19328, __c604, 0) as any as S.Schema<ListWebAppSlotDifferencesFromProductionRequest>,
-  output: __S(19363, __c605, 3) as any as S.Schema<SlotDifferenceCollection>,
+  input: __S(19360, __c605, 0) as any as S.Schema<ListWebAppSlotDifferencesFromProductionRequest>,
+  output: __S(19395, __c606, 3) as any as S.Schema<SlotDifferenceCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32963,8 +32951,8 @@ export const ListWebAppSlotDifferencesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   SlotDifference
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19392, __c606, 0) as any as S.Schema<ListWebAppSlotDifferencesSlotRequest>,
-  output: __S(19363, __c605, 3) as any as S.Schema<SlotDifferenceCollection>,
+  input: __S(19424, __c607, 0) as any as S.Schema<ListWebAppSlotDifferencesSlotRequest>,
+  output: __S(19395, __c606, 3) as any as S.Schema<SlotDifferenceCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -32988,7 +32976,7 @@ export const ListWebAppSlots: API.PaginatedOperationMethod<
   AzureOpContext,
   Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19456, __c608, 0) as any as S.Schema<ListWebAppSlotsRequest>,
+  input: __S(19488, __c609, 0) as any as S.Schema<ListWebAppSlotsRequest>,
   output: __S(12448, __c389, 0) as any as S.Schema<WebAppCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33013,8 +33001,8 @@ export const ListWebAppSlotSiteDeploymentStatusesSlot: API.PaginatedOperationMet
   AzureOpContext,
   CsmDeploymentStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19488, __c609, 0) as any as S.Schema<ListWebAppSlotSiteDeploymentStatusesSlotRequest>,
-  output: __S(18498, __c578, 2) as any as S.Schema<CsmDeploymentStatusCollection>,
+  input: __S(19520, __c610, 0) as any as S.Schema<ListWebAppSlotSiteDeploymentStatusesSlotRequest>,
+  output: __S(18530, __c579, 2) as any as S.Schema<CsmDeploymentStatusCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33038,8 +33026,8 @@ export const ListWebAppSnapshots: API.PaginatedOperationMethod<
   AzureOpContext,
   Snapshot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19520, __c610, 0) as any as S.Schema<ListWebAppSnapshotsRequest>,
-  output: __S(19552, __c611, 0) as any as S.Schema<SnapshotCollection>,
+  input: __S(19552, __c611, 0) as any as S.Schema<ListWebAppSnapshotsRequest>,
+  output: __S(19584, __c612, 0) as any as S.Schema<SnapshotCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33063,8 +33051,8 @@ export const ListWebAppSnapshotsFromDRSecondary: API.PaginatedOperationMethod<
   AzureOpContext,
   Snapshot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19584, __c612, 0) as any as S.Schema<ListWebAppSnapshotsFromDRSecondaryRequest>,
-  output: __S(19552, __c611, 0) as any as S.Schema<SnapshotCollection>,
+  input: __S(19616, __c613, 0) as any as S.Schema<ListWebAppSnapshotsFromDRSecondaryRequest>,
+  output: __S(19584, __c612, 0) as any as S.Schema<SnapshotCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33088,8 +33076,8 @@ export const ListWebAppSnapshotsFromDRSecondarySlot: API.PaginatedOperationMetho
   AzureOpContext,
   Snapshot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19616, __c613, 0) as any as S.Schema<ListWebAppSnapshotsFromDRSecondarySlotRequest>,
-  output: __S(19552, __c611, 0) as any as S.Schema<SnapshotCollection>,
+  input: __S(19648, __c614, 0) as any as S.Schema<ListWebAppSnapshotsFromDRSecondarySlotRequest>,
+  output: __S(19584, __c612, 0) as any as S.Schema<SnapshotCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33113,8 +33101,8 @@ export const ListWebAppSnapshotsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   Snapshot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19648, __c614, 0) as any as S.Schema<ListWebAppSnapshotsSlotRequest>,
-  output: __S(19552, __c611, 0) as any as S.Schema<SnapshotCollection>,
+  input: __S(19680, __c615, 0) as any as S.Schema<ListWebAppSnapshotsSlotRequest>,
+  output: __S(19584, __c612, 0) as any as S.Schema<SnapshotCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33137,8 +33125,8 @@ export const ListWebAppSyncFunctionTriggers: API.OperationMethod<
   ListWebAppSyncFunctionTriggersError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19680, __c615, 0) as any as S.Schema<ListWebAppSyncFunctionTriggersRequest>,
-  output: __S(17120, __c535, 0) as any as S.Schema<FunctionSecrets>,
+  input: __S(19712, __c616, 0) as any as S.Schema<ListWebAppSyncFunctionTriggersRequest>,
+  output: __S(17152, __c536, 0) as any as S.Schema<FunctionSecrets>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33155,8 +33143,8 @@ export const ListWebAppSyncFunctionTriggersSlot: API.OperationMethod<
   ListWebAppSyncFunctionTriggersSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19712, __c616, 0) as any as S.Schema<ListWebAppSyncFunctionTriggersSlotRequest>,
-  output: __S(17120, __c535, 0) as any as S.Schema<FunctionSecrets>,
+  input: __S(19744, __c617, 0) as any as S.Schema<ListWebAppSyncFunctionTriggersSlotRequest>,
+  output: __S(17152, __c536, 0) as any as S.Schema<FunctionSecrets>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33173,7 +33161,7 @@ export const ListWebAppSyncStatus: API.OperationMethod<
   ListWebAppSyncStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19744, __c617, 0) as any as S.Schema<ListWebAppSyncStatusRequest>,
+  input: __S(19776, __c618, 0) as any as S.Schema<ListWebAppSyncStatusRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListWebAppSyncStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33191,7 +33179,7 @@ export const ListWebAppSyncStatusSlot: API.OperationMethod<
   ListWebAppSyncStatusSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19776, __c618, 0) as any as S.Schema<ListWebAppSyncStatusSlotRequest>,
+  input: __S(19808, __c619, 0) as any as S.Schema<ListWebAppSyncStatusSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListWebAppSyncStatusSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33210,8 +33198,8 @@ export const ListWebAppTriggeredWebJobHistory: API.PaginatedOperationMethod<
   AzureOpContext,
   TriggeredJobHistory
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19840, __c620, 0) as any as S.Schema<ListWebAppTriggeredWebJobHistoryRequest>,
-  output: __S(19873, __c621, 1) as any as S.Schema<TriggeredJobHistoryCollection>,
+  input: __S(19872, __c621, 0) as any as S.Schema<ListWebAppTriggeredWebJobHistoryRequest>,
+  output: __S(19905, __c622, 1) as any as S.Schema<TriggeredJobHistoryCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33235,8 +33223,8 @@ export const ListWebAppTriggeredWebJobHistorySlot: API.PaginatedOperationMethod<
   AzureOpContext,
   TriggeredJobHistory
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19904, __c622, 0) as any as S.Schema<ListWebAppTriggeredWebJobHistorySlotRequest>,
-  output: __S(19873, __c621, 1) as any as S.Schema<TriggeredJobHistoryCollection>,
+  input: __S(19936, __c623, 0) as any as S.Schema<ListWebAppTriggeredWebJobHistorySlotRequest>,
+  output: __S(19905, __c622, 1) as any as S.Schema<TriggeredJobHistoryCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33260,8 +33248,8 @@ export const ListWebAppTriggeredWebJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   TriggeredWebJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(19936, __c623, 0) as any as S.Schema<ListWebAppTriggeredWebJobsRequest>,
-  output: __S(19969, __c624, 1) as any as S.Schema<TriggeredWebJobCollection>,
+  input: __S(19968, __c624, 0) as any as S.Schema<ListWebAppTriggeredWebJobsRequest>,
+  output: __S(20001, __c625, 1) as any as S.Schema<TriggeredWebJobCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33285,8 +33273,8 @@ export const ListWebAppTriggeredWebJobsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   TriggeredWebJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20000, __c625, 0) as any as S.Schema<ListWebAppTriggeredWebJobsSlotRequest>,
-  output: __S(19969, __c624, 1) as any as S.Schema<TriggeredWebJobCollection>,
+  input: __S(20032, __c626, 0) as any as S.Schema<ListWebAppTriggeredWebJobsSlotRequest>,
+  output: __S(20001, __c625, 1) as any as S.Schema<TriggeredWebJobCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33310,7 +33298,7 @@ export const ListWebAppUsages: API.PaginatedOperationMethod<
   AzureOpContext,
   CsmUsageQuota
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20032, __c626, 0) as any as S.Schema<ListWebAppUsagesRequest>,
+  input: __S(20064, __c627, 0) as any as S.Schema<ListWebAppUsagesRequest>,
   output: __S(12387, __c387, 3) as any as S.Schema<CsmUsageQuotaCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33335,7 +33323,7 @@ export const ListWebAppUsagesSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   CsmUsageQuota
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20064, __c627, 0) as any as S.Schema<ListWebAppUsagesSlotRequest>,
+  input: __S(20096, __c628, 0) as any as S.Schema<ListWebAppUsagesSlotRequest>,
   output: __S(12387, __c387, 3) as any as S.Schema<CsmUsageQuotaCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33359,7 +33347,7 @@ export const ListWebAppVnetConnections: API.OperationMethod<
   ListWebAppVnetConnectionsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20096, __c628, 0) as any as S.Schema<ListWebAppVnetConnectionsRequest>,
+  input: __S(20128, __c629, 0) as any as S.Schema<ListWebAppVnetConnectionsRequest>,
   output: __S(12961, __c405, 1) as any as S.Schema<ListWebAppVnetConnectionsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33377,7 +33365,7 @@ export const ListWebAppVnetConnectionsSlot: API.OperationMethod<
   ListWebAppVnetConnectionsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20128, __c629, 0) as any as S.Schema<ListWebAppVnetConnectionsSlotRequest>,
+  input: __S(20160, __c630, 0) as any as S.Schema<ListWebAppVnetConnectionsSlotRequest>,
   output: __S(12961, __c405, 1) as any as S.Schema<ListWebAppVnetConnectionsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33396,8 +33384,8 @@ export const ListWebAppWebJobs: API.PaginatedOperationMethod<
   AzureOpContext,
   WebJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20160, __c630, 0) as any as S.Schema<ListWebAppWebJobsRequest>,
-  output: __S(20193, __c631, 1) as any as S.Schema<WebJobCollection>,
+  input: __S(20192, __c631, 0) as any as S.Schema<ListWebAppWebJobsRequest>,
+  output: __S(20225, __c632, 1) as any as S.Schema<WebJobCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33421,8 +33409,8 @@ export const ListWebAppWebJobsSlot: API.PaginatedOperationMethod<
   AzureOpContext,
   WebJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20224, __c632, 0) as any as S.Schema<ListWebAppWebJobsSlotRequest>,
-  output: __S(20193, __c631, 1) as any as S.Schema<WebJobCollection>,
+  input: __S(20256, __c633, 0) as any as S.Schema<ListWebAppWebJobsSlotRequest>,
+  output: __S(20225, __c632, 1) as any as S.Schema<WebJobCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33446,8 +33434,8 @@ export const ListWebAppWorkflows: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowEnvelope
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20288, __c634, 0) as any as S.Schema<ListWebAppWorkflowsRequest>,
-  output: __S(17953, __c561, 1) as any as S.Schema<WorkflowEnvelopeCollection>,
+  input: __S(20320, __c635, 0) as any as S.Schema<ListWebAppWorkflowsRequest>,
+  output: __S(17985, __c562, 1) as any as S.Schema<WorkflowEnvelopeCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33470,7 +33458,7 @@ export const ListWebAppWorkflowsConnections: API.OperationMethod<
   ListWebAppWorkflowsConnectionsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20320, __c635, 0) as any as S.Schema<ListWebAppWorkflowsConnectionsRequest>,
+  input: __S(20352, __c636, 0) as any as S.Schema<ListWebAppWorkflowsConnectionsRequest>,
   output: __S(8098, __c253, 2) as any as S.Schema<ListWebAppWorkflowsConnectionsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33488,7 +33476,7 @@ export const ListWebAppWorkflowsConnectionsSlot: API.OperationMethod<
   ListWebAppWorkflowsConnectionsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20352, __c636, 0) as any as S.Schema<ListWebAppWorkflowsConnectionsSlotRequest>,
+  input: __S(20384, __c637, 0) as any as S.Schema<ListWebAppWorkflowsConnectionsSlotRequest>,
   output: __S(8098, __c253, 2) as any as S.Schema<ListWebAppWorkflowsConnectionsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33507,8 +33495,8 @@ export const ListWorkflowRunActionExpressionTraces: API.PaginatedOperationMethod
   AzureOpContext,
   ExpressionRoot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20384, __c637, 0) as any as S.Schema<ListWorkflowRunActionExpressionTracesRequest>,
-  output: __S(20423, __c638, 7) as any as S.Schema<ExpressionTraces>,
+  input: __S(20416, __c638, 0) as any as S.Schema<ListWorkflowRunActionExpressionTracesRequest>,
+  output: __S(20455, __c639, 7) as any as S.Schema<ExpressionTraces>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33533,11 +33521,11 @@ export const ListWorkflowRunActionRepetitionExpressionTraces: API.PaginatedOpera
   ExpressionRoot
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    20448,
-    __c639,
+    20480,
+    __c640,
     0,
   ) as any as S.Schema<ListWorkflowRunActionRepetitionExpressionTracesRequest>,
-  output: __S(20423, __c638, 7) as any as S.Schema<ExpressionTraces>,
+  output: __S(20455, __c639, 7) as any as S.Schema<ExpressionTraces>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33561,8 +33549,8 @@ export const ListWorkflowRunActionRepetitions: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowRunActionRepetitionDefinition
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20480, __c640, 0) as any as S.Schema<ListWorkflowRunActionRepetitionsRequest>,
-  output: __S(20513, __c641, 1) as any as S.Schema<WorkflowRunActionRepetitionDefinitionCollection>,
+  input: __S(20512, __c641, 0) as any as S.Schema<ListWorkflowRunActionRepetitionsRequest>,
+  output: __S(20545, __c642, 1) as any as S.Schema<WorkflowRunActionRepetitionDefinitionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33587,11 +33575,11 @@ export const ListWorkflowRunActionRepetitionsRequestHistories: API.PaginatedOper
   RequestHistory
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    20544,
-    __c642,
+    20576,
+    __c643,
     0,
   ) as any as S.Schema<ListWorkflowRunActionRepetitionsRequestHistoriesRequest>,
-  output: __S(20546, __c642, 2) as any as S.Schema<RequestHistoryListResult>,
+  output: __S(20578, __c643, 2) as any as S.Schema<RequestHistoryListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33615,8 +33603,8 @@ export const ListWorkflowRunActions: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowRunAction
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20576, __c643, 0) as any as S.Schema<ListWorkflowRunActionsRequest>,
-  output: __S(20578, __c643, 2) as any as S.Schema<WorkflowRunActionListResult>,
+  input: __S(20608, __c644, 0) as any as S.Schema<ListWorkflowRunActionsRequest>,
+  output: __S(20610, __c644, 2) as any as S.Schema<WorkflowRunActionListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33640,8 +33628,8 @@ export const ListWorkflowRunActionScopeRepetitions: API.PaginatedOperationMethod
   AzureOpContext,
   WorkflowRunActionRepetitionDefinition
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20608, __c644, 0) as any as S.Schema<ListWorkflowRunActionScopeRepetitionsRequest>,
-  output: __S(20513, __c641, 1) as any as S.Schema<WorkflowRunActionRepetitionDefinitionCollection>,
+  input: __S(20640, __c645, 0) as any as S.Schema<ListWorkflowRunActionScopeRepetitionsRequest>,
+  output: __S(20545, __c642, 1) as any as S.Schema<WorkflowRunActionRepetitionDefinitionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33665,8 +33653,8 @@ export const ListWorkflowRuns: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowRun
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20640, __c645, 0) as any as S.Schema<ListWorkflowRunsRequest>,
-  output: __S(20642, __c645, 2) as any as S.Schema<WorkflowRunListResult>,
+  input: __S(20672, __c646, 0) as any as S.Schema<ListWorkflowRunsRequest>,
+  output: __S(20674, __c646, 2) as any as S.Schema<WorkflowRunListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33689,8 +33677,8 @@ export const ListWorkflowTriggerCallbackUrl: API.OperationMethod<
   ListWorkflowTriggerCallbackUrlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20928, __c654, 0) as any as S.Schema<ListWorkflowTriggerCallbackUrlRequest>,
-  output: __S(20930, __c654, 2) as any as S.Schema<WorkflowTriggerCallbackUrl>,
+  input: __S(20960, __c655, 0) as any as S.Schema<ListWorkflowTriggerCallbackUrlRequest>,
+  output: __S(20962, __c655, 2) as any as S.Schema<WorkflowTriggerCallbackUrl>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33708,8 +33696,8 @@ export const ListWorkflowTriggerHistories: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowTriggerHistory
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20960, __c655, 0) as any as S.Schema<ListWorkflowTriggerHistoriesRequest>,
-  output: __S(20962, __c655, 2) as any as S.Schema<WorkflowTriggerHistoryListResult>,
+  input: __S(20992, __c656, 0) as any as S.Schema<ListWorkflowTriggerHistoriesRequest>,
+  output: __S(20994, __c656, 2) as any as S.Schema<WorkflowTriggerHistoryListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33733,8 +33721,8 @@ export const ListWorkflowTriggers: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(20992, __c656, 0) as any as S.Schema<ListWorkflowTriggersRequest>,
-  output: __S(20994, __c656, 2) as any as S.Schema<WorkflowTriggerListResult>,
+  input: __S(21024, __c657, 0) as any as S.Schema<ListWorkflowTriggersRequest>,
+  output: __S(21026, __c657, 2) as any as S.Schema<WorkflowTriggerListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33758,8 +33746,8 @@ export const ListWorkflowVersions: API.PaginatedOperationMethod<
   AzureOpContext,
   WorkflowVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(21024, __c657, 0) as any as S.Schema<ListWorkflowVersionsRequest>,
-  output: __S(21026, __c657, 2) as any as S.Schema<WorkflowVersionListResult>,
+  input: __S(21056, __c658, 0) as any as S.Schema<ListWorkflowVersionsRequest>,
+  output: __S(21058, __c658, 2) as any as S.Schema<WorkflowVersionListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33782,8 +33770,8 @@ export const MigrateWebAppMySql: API.OperationMethod<
   MigrateWebAppMySqlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21057, __c658, 1) as any as S.Schema<MigrateWebAppMySqlRequest>,
-  output: __S(21058, __c658, 2) as any as S.Schema<MigrateWebAppMySqlResponse>,
+  input: __S(21089, __c659, 1) as any as S.Schema<MigrateWebAppMySqlRequest>,
+  output: __S(21090, __c659, 2) as any as S.Schema<MigrateWebAppMySqlResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33800,8 +33788,8 @@ export const MigrateWebAppStorage: API.OperationMethod<
   MigrateWebAppStorageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21089, __c659, 1) as any as S.Schema<MigrateWebAppStorageRequest>,
-  output: __S(21091, __c659, 3) as any as S.Schema<MigrateWebAppStorageResponse>,
+  input: __S(21121, __c660, 1) as any as S.Schema<MigrateWebAppStorageRequest>,
+  output: __S(21123, __c660, 3) as any as S.Schema<MigrateWebAppStorageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33814,7 +33802,7 @@ export type MoveError = AzureOpError;
 /** Move resources between resource groups. Description for Move resources between resource groups. */
 export const Move: API.OperationMethod<MoveRequest, MoveResponse, MoveError, AzureOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(21120, __c660, 0) as any as S.Schema<MoveRequest>,
+    input: __S(21152, __c661, 0) as any as S.Schema<MoveRequest>,
     output: __S(32, __c1, 0) as any as S.Schema<MoveResponse>,
     errors: [],
     serviceErrors: AzureServiceErrors,
@@ -33832,7 +33820,7 @@ export const PatchAiGateway: API.OperationMethod<
   PatchAiGatewayError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21152, __c661, 0) as any as S.Schema<PatchAiGatewayRequest>,
+  input: __S(21184, __c662, 0) as any as S.Schema<PatchAiGatewayRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<PatchAiGatewayResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33850,8 +33838,8 @@ export const PreviewStaticSiteWorkflow: API.OperationMethod<
   PreviewStaticSiteWorkflowError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21185, __c662, 1) as any as S.Schema<PreviewStaticSiteWorkflowRequest>,
-  output: __S(21187, __c662, 3) as any as S.Schema<PreviewStaticSiteWorkflowResponse>,
+  input: __S(21217, __c663, 1) as any as S.Schema<PreviewStaticSiteWorkflowRequest>,
+  output: __S(21219, __c663, 3) as any as S.Schema<PreviewStaticSiteWorkflowResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -33868,7 +33856,7 @@ export const PutWebAppPrivateAccessVnet: API.OperationMethod<
   PutWebAppPrivateAccessVnetError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21216, __c663, 0) as any as S.Schema<PutWebAppPrivateAccessVnetRequest>,
+  input: __S(21248, __c664, 0) as any as S.Schema<PutWebAppPrivateAccessVnetRequest>,
   output: __S(8485, __c265, 5) as any as S.Schema<PutWebAppPrivateAccessVnetResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33886,7 +33874,7 @@ export const PutWebAppPrivateAccessVnetSlot: API.OperationMethod<
   PutWebAppPrivateAccessVnetSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21280, __c665, 0) as any as S.Schema<PutWebAppPrivateAccessVnetSlotRequest>,
+  input: __S(21312, __c666, 0) as any as S.Schema<PutWebAppPrivateAccessVnetSlotRequest>,
   output: __S(8485, __c265, 5) as any as S.Schema<PutWebAppPrivateAccessVnetSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33904,7 +33892,7 @@ export const RebootAppServiceEnvironment: API.OperationMethod<
   RebootAppServiceEnvironmentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21312, __c666, 0) as any as S.Schema<RebootAppServiceEnvironmentRequest>,
+  input: __S(21344, __c667, 0) as any as S.Schema<RebootAppServiceEnvironmentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RebootAppServiceEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33922,7 +33910,7 @@ export const RebootAppServicePlanWorker: API.OperationMethod<
   RebootAppServicePlanWorkerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21344, __c667, 0) as any as S.Schema<RebootAppServicePlanWorkerRequest>,
+  input: __S(21376, __c668, 0) as any as S.Schema<RebootAppServicePlanWorkerRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RebootAppServicePlanWorkerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33940,7 +33928,7 @@ export const RecoverWebAppSiteConfigurationSnapshot: API.OperationMethod<
   RecoverWebAppSiteConfigurationSnapshotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21376, __c668, 0) as any as S.Schema<RecoverWebAppSiteConfigurationSnapshotRequest>,
+  input: __S(21408, __c669, 0) as any as S.Schema<RecoverWebAppSiteConfigurationSnapshotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RecoverWebAppSiteConfigurationSnapshotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33959,8 +33947,8 @@ export const RecoverWebAppSiteConfigurationSnapshotSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    21408,
-    __c669,
+    21440,
+    __c670,
     0,
   ) as any as S.Schema<RecoverWebAppSiteConfigurationSnapshotSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RecoverWebAppSiteConfigurationSnapshotSlotResponse>,
@@ -33980,7 +33968,7 @@ export const RefreshSiteSiloResourceSiteSilos: API.OperationMethod<
   RefreshSiteSiloResourceSiteSilosError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21440, __c670, 0) as any as S.Schema<RefreshSiteSiloResourceSiteSilosRequest>,
+  input: __S(21472, __c671, 0) as any as S.Schema<RefreshSiteSiloResourceSiteSilosRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RefreshSiteSiloResourceSiteSilosResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -33998,7 +33986,7 @@ export const RegenerateWorkflowAccessKey: API.OperationMethod<
   RegenerateWorkflowAccessKeyError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21472, __c671, 0) as any as S.Schema<RegenerateWorkflowAccessKeyRequest>,
+  input: __S(21504, __c672, 0) as any as S.Schema<RegenerateWorkflowAccessKeyRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RegenerateWorkflowAccessKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34016,8 +34004,8 @@ export const RegionalCheckNameAvailability: API.OperationMethod<
   RegionalCheckNameAvailabilityError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21504, __c672, 0) as any as S.Schema<RegionalCheckNameAvailabilityRequest>,
-  output: __S(21505, __c672, 1) as any as S.Schema<DnlResourceNameAvailability>,
+  input: __S(21536, __c673, 0) as any as S.Schema<RegionalCheckNameAvailabilityRequest>,
+  output: __S(21537, __c673, 1) as any as S.Schema<DnlResourceNameAvailability>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34035,13 +34023,13 @@ export const RegisterStaticSiteUserProvidedFunctionAppWithStaticSite: API.Operat
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    21536,
-    __c673,
+    21568,
+    __c674,
     0,
   ) as any as S.Schema<RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteRequest>,
   output: __S(
-    21569,
-    __c674,
+    21601,
+    __c675,
     1,
   ) as any as S.Schema<RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteResponse>,
   errors: [],
@@ -34061,13 +34049,13 @@ export const RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteBuild: API.O
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    21600,
-    __c675,
+    21632,
+    __c676,
     0,
   ) as any as S.Schema<RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteBuildRequest>,
   output: __S(
-    21569,
-    __c674,
+    21601,
+    __c675,
     1,
   ) as any as S.Schema<RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteBuildResponse>,
   errors: [],
@@ -34086,7 +34074,7 @@ export const ResetRecommendationAllFilters: API.OperationMethod<
   ResetRecommendationAllFiltersError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21664, __c677, 0) as any as S.Schema<ResetRecommendationAllFiltersRequest>,
+  input: __S(21696, __c678, 0) as any as S.Schema<ResetRecommendationAllFiltersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetRecommendationAllFiltersResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34105,8 +34093,8 @@ export const ResetRecommendationAllFiltersForHostingEnvironment: API.OperationMe
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    21696,
-    __c678,
+    21728,
+    __c679,
     0,
   ) as any as S.Schema<ResetRecommendationAllFiltersForHostingEnvironmentRequest>,
   output: __S(
@@ -34130,7 +34118,7 @@ export const ResetRecommendationAllFiltersForWebApp: API.OperationMethod<
   ResetRecommendationAllFiltersForWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21728, __c679, 0) as any as S.Schema<ResetRecommendationAllFiltersForWebAppRequest>,
+  input: __S(21760, __c680, 0) as any as S.Schema<ResetRecommendationAllFiltersForWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetRecommendationAllFiltersForWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34148,7 +34136,7 @@ export const ResetStaticSiteStaticSiteApiKey: API.OperationMethod<
   ResetStaticSiteStaticSiteApiKeyError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21761, __c680, 1) as any as S.Schema<ResetStaticSiteStaticSiteApiKeyRequest>,
+  input: __S(21793, __c681, 1) as any as S.Schema<ResetStaticSiteStaticSiteApiKeyRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetStaticSiteStaticSiteApiKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34166,7 +34154,7 @@ export const ResetWebAppProductionSlotConfig: API.OperationMethod<
   ResetWebAppProductionSlotConfigError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21792, __c681, 0) as any as S.Schema<ResetWebAppProductionSlotConfigRequest>,
+  input: __S(21824, __c682, 0) as any as S.Schema<ResetWebAppProductionSlotConfigRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetWebAppProductionSlotConfigResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34184,7 +34172,7 @@ export const ResetWebAppSlotConfigurationSlot: API.OperationMethod<
   ResetWebAppSlotConfigurationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21824, __c682, 0) as any as S.Schema<ResetWebAppSlotConfigurationSlotRequest>,
+  input: __S(21856, __c683, 0) as any as S.Schema<ResetWebAppSlotConfigurationSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetWebAppSlotConfigurationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34202,7 +34190,7 @@ export const RestartAppServicePlanWebApps: API.OperationMethod<
   RestartAppServicePlanWebAppsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21856, __c683, 0) as any as S.Schema<RestartAppServicePlanWebAppsRequest>,
+  input: __S(21888, __c684, 0) as any as S.Schema<RestartAppServicePlanWebAppsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RestartAppServicePlanWebAppsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34220,7 +34208,7 @@ export const RestartWebApp: API.OperationMethod<
   RestartWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21888, __c684, 0) as any as S.Schema<RestartWebAppRequest>,
+  input: __S(21920, __c685, 0) as any as S.Schema<RestartWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RestartWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34238,7 +34226,7 @@ export const RestartWebAppSlot: API.OperationMethod<
   RestartWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21920, __c685, 0) as any as S.Schema<RestartWebAppSlotRequest>,
+  input: __S(21952, __c686, 0) as any as S.Schema<RestartWebAppSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RestartWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34256,8 +34244,8 @@ export const RestoreWebApp: API.OperationMethod<
   RestoreWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21952, __c686, 0) as any as S.Schema<RestoreWebAppRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppResponse>,
+  input: __S(21984, __c687, 0) as any as S.Schema<RestoreWebAppRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34274,8 +34262,8 @@ export const RestoreWebAppFromBackupBlob: API.OperationMethod<
   RestoreWebAppFromBackupBlobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22048, __c689, 0) as any as S.Schema<RestoreWebAppFromBackupBlobRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppFromBackupBlobResponse>,
+  input: __S(22080, __c690, 0) as any as S.Schema<RestoreWebAppFromBackupBlobRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppFromBackupBlobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34292,8 +34280,8 @@ export const RestoreWebAppFromBackupBlobSlot: API.OperationMethod<
   RestoreWebAppFromBackupBlobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22080, __c690, 0) as any as S.Schema<RestoreWebAppFromBackupBlobSlotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppFromBackupBlobSlotResponse>,
+  input: __S(22112, __c691, 0) as any as S.Schema<RestoreWebAppFromBackupBlobSlotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppFromBackupBlobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34310,8 +34298,8 @@ export const RestoreWebAppFromDeletedApp: API.OperationMethod<
   RestoreWebAppFromDeletedAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22112, __c691, 0) as any as S.Schema<RestoreWebAppFromDeletedAppRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppFromDeletedAppResponse>,
+  input: __S(22144, __c692, 0) as any as S.Schema<RestoreWebAppFromDeletedAppRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppFromDeletedAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34328,8 +34316,8 @@ export const RestoreWebAppFromDeletedAppSlot: API.OperationMethod<
   RestoreWebAppFromDeletedAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22176, __c693, 0) as any as S.Schema<RestoreWebAppFromDeletedAppSlotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppFromDeletedAppSlotResponse>,
+  input: __S(22208, __c694, 0) as any as S.Schema<RestoreWebAppFromDeletedAppSlotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppFromDeletedAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34346,8 +34334,8 @@ export const RestoreWebAppSlot: API.OperationMethod<
   RestoreWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22208, __c694, 0) as any as S.Schema<RestoreWebAppSlotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppSlotResponse>,
+  input: __S(22240, __c695, 0) as any as S.Schema<RestoreWebAppSlotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34364,8 +34352,8 @@ export const RestoreWebAppSnapshot: API.OperationMethod<
   RestoreWebAppSnapshotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22240, __c695, 0) as any as S.Schema<RestoreWebAppSnapshotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppSnapshotResponse>,
+  input: __S(22272, __c696, 0) as any as S.Schema<RestoreWebAppSnapshotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppSnapshotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34382,8 +34370,8 @@ export const RestoreWebAppSnapshotSlot: API.OperationMethod<
   RestoreWebAppSnapshotSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22304, __c697, 0) as any as S.Schema<RestoreWebAppSnapshotSlotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<RestoreWebAppSnapshotSlotResponse>,
+  input: __S(22336, __c698, 0) as any as S.Schema<RestoreWebAppSnapshotSlotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<RestoreWebAppSnapshotSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34401,7 +34389,7 @@ export const ResumeAppServiceEnvironment: API.PaginatedOperationMethod<
   AzureOpContext,
   Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(22336, __c698, 0) as any as S.Schema<ResumeAppServiceEnvironmentRequest>,
+  input: __S(22368, __c699, 0) as any as S.Schema<ResumeAppServiceEnvironmentRequest>,
   output: __S(16192, __c506, 0) as any as S.Schema<ResumeAppServiceEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34425,7 +34413,7 @@ export const RunWebAppTriggeredWebJob: API.OperationMethod<
   RunWebAppTriggeredWebJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22368, __c699, 0) as any as S.Schema<RunWebAppTriggeredWebJobRequest>,
+  input: __S(22400, __c700, 0) as any as S.Schema<RunWebAppTriggeredWebJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RunWebAppTriggeredWebJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34443,7 +34431,7 @@ export const RunWebAppTriggeredWebJobSlot: API.OperationMethod<
   RunWebAppTriggeredWebJobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22400, __c700, 0) as any as S.Schema<RunWebAppTriggeredWebJobSlotRequest>,
+  input: __S(22432, __c701, 0) as any as S.Schema<RunWebAppTriggeredWebJobSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RunWebAppTriggeredWebJobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34462,13 +34450,13 @@ export const ServerFarmSiloResourcesCreateOrUpdateServerFarmSilo: API.OperationM
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    22465,
-    __c702,
+    22497,
+    __c703,
     1,
   ) as any as S.Schema<ServerFarmSiloResourcesCreateOrUpdateServerFarmSiloRequest>,
   output: __S(
-    22466,
-    __c702,
+    22498,
+    __c703,
     2,
   ) as any as S.Schema<ServerFarmSiloResourcesCreateOrUpdateServerFarmSiloResponse>,
   errors: [],
@@ -34487,7 +34475,7 @@ export const SiteCertificatesCreateOrUpdate: API.OperationMethod<
   SiteCertificatesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22496, __c703, 0) as any as S.Schema<SiteCertificatesCreateOrUpdateRequest>,
+  input: __S(22528, __c704, 0) as any as S.Schema<SiteCertificatesCreateOrUpdateRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<SiteCertificatesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34505,7 +34493,7 @@ export const SiteCertificatesCreateOrUpdateSlot: API.OperationMethod<
   SiteCertificatesCreateOrUpdateSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22528, __c704, 0) as any as S.Schema<SiteCertificatesCreateOrUpdateSlotRequest>,
+  input: __S(22560, __c705, 0) as any as S.Schema<SiteCertificatesCreateOrUpdateSlotRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<SiteCertificatesCreateOrUpdateSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34523,8 +34511,8 @@ export const SiteSiloResourcesCreateOrUpdateSiteSilo: API.OperationMethod<
   SiteSiloResourcesCreateOrUpdateSiteSiloError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22561, __c705, 1) as any as S.Schema<SiteSiloResourcesCreateOrUpdateSiteSiloRequest>,
-  output: __S(22562, __c705, 2) as any as S.Schema<SiteSiloResourcesCreateOrUpdateSiteSiloResponse>,
+  input: __S(22593, __c706, 1) as any as S.Schema<SiteSiloResourcesCreateOrUpdateSiteSiloRequest>,
+  output: __S(22594, __c706, 2) as any as S.Schema<SiteSiloResourcesCreateOrUpdateSiteSiloResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34543,8 +34531,8 @@ export const SiteSiloVirtualNetworkConnectionsCreateOrUpdateSiteSiloVnetConnecti
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    22592,
-    __c706,
+    22624,
+    __c707,
     0,
   ) as any as S.Schema<SiteSiloVirtualNetworkConnectionsCreateOrUpdateSiteSiloVnetConnectionRequest>,
   output: __S(
@@ -34568,7 +34556,7 @@ export const StartAppServicePlanWebApps: API.OperationMethod<
   StartAppServicePlanWebAppsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22624, __c707, 0) as any as S.Schema<StartAppServicePlanWebAppsRequest>,
+  input: __S(22656, __c708, 0) as any as S.Schema<StartAppServicePlanWebAppsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartAppServicePlanWebAppsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34586,7 +34574,7 @@ export const StartWebApp: API.OperationMethod<
   StartWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22656, __c708, 0) as any as S.Schema<StartWebAppRequest>,
+  input: __S(22688, __c709, 0) as any as S.Schema<StartWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34604,7 +34592,7 @@ export const StartWebAppContinuousWebJob: API.OperationMethod<
   StartWebAppContinuousWebJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22688, __c709, 0) as any as S.Schema<StartWebAppContinuousWebJobRequest>,
+  input: __S(22720, __c710, 0) as any as S.Schema<StartWebAppContinuousWebJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartWebAppContinuousWebJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34622,7 +34610,7 @@ export const StartWebAppContinuousWebJobSlot: API.OperationMethod<
   StartWebAppContinuousWebJobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22720, __c710, 0) as any as S.Schema<StartWebAppContinuousWebJobSlotRequest>,
+  input: __S(22752, __c711, 0) as any as S.Schema<StartWebAppContinuousWebJobSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartWebAppContinuousWebJobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34640,7 +34628,7 @@ export const StartWebAppNetworkTrace: API.OperationMethod<
   StartWebAppNetworkTraceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22752, __c711, 0) as any as S.Schema<StartWebAppNetworkTraceRequest>,
+  input: __S(22784, __c712, 0) as any as S.Schema<StartWebAppNetworkTraceRequest>,
   output: __S(8162, __c255, 2) as any as S.Schema<StartWebAppNetworkTraceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34658,7 +34646,7 @@ export const StartWebAppNetworkTraceSlot: API.OperationMethod<
   StartWebAppNetworkTraceSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22816, __c713, 0) as any as S.Schema<StartWebAppNetworkTraceSlotRequest>,
+  input: __S(22848, __c714, 0) as any as S.Schema<StartWebAppNetworkTraceSlotRequest>,
   output: __S(8162, __c255, 2) as any as S.Schema<StartWebAppNetworkTraceSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34676,7 +34664,7 @@ export const StartWebAppSlot: API.OperationMethod<
   StartWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22848, __c714, 0) as any as S.Schema<StartWebAppSlotRequest>,
+  input: __S(22880, __c715, 0) as any as S.Schema<StartWebAppSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34694,7 +34682,7 @@ export const StartWebAppWebSiteNetworkTrace: API.OperationMethod<
   StartWebAppWebSiteNetworkTraceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22880, __c715, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceRequest>,
+  input: __S(22912, __c716, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceRequest>,
   output: __S(7328, __c229, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34712,7 +34700,7 @@ export const StartWebAppWebSiteNetworkTraceOperation: API.OperationMethod<
   StartWebAppWebSiteNetworkTraceOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22912, __c716, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceOperationRequest>,
+  input: __S(22944, __c717, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceOperationRequest>,
   output: __S(8162, __c255, 2) as any as S.Schema<StartWebAppWebSiteNetworkTraceOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34731,8 +34719,8 @@ export const StartWebAppWebSiteNetworkTraceOperationSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    22944,
-    __c717,
+    22976,
+    __c718,
     0,
   ) as any as S.Schema<StartWebAppWebSiteNetworkTraceOperationSlotRequest>,
   output: __S(
@@ -34756,7 +34744,7 @@ export const StartWebAppWebSiteNetworkTraceSlot: API.OperationMethod<
   StartWebAppWebSiteNetworkTraceSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22976, __c718, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceSlotRequest>,
+  input: __S(23008, __c719, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceSlotRequest>,
   output: __S(7328, __c229, 0) as any as S.Schema<StartWebAppWebSiteNetworkTraceSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34775,8 +34763,8 @@ export const StaticSitesApproveOrRejectPrivateEndpointConnection: API.OperationM
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23008,
-    __c719,
+    23040,
+    __c720,
     0,
   ) as any as S.Schema<StaticSitesApproveOrRejectPrivateEndpointConnectionRequest>,
   output: __S(
@@ -34800,7 +34788,7 @@ export const StaticSitesCreateOrUpdateBasicAuth: API.OperationMethod<
   StaticSitesCreateOrUpdateBasicAuthError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23041, __c720, 1) as any as S.Schema<StaticSitesCreateOrUpdateBasicAuthRequest>,
+  input: __S(23073, __c721, 1) as any as S.Schema<StaticSitesCreateOrUpdateBasicAuthRequest>,
   output: __S(3841, __c120, 1) as any as S.Schema<StaticSitesCreateOrUpdateBasicAuthResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -34819,8 +34807,8 @@ export const StaticSitesCreateOrUpdateBuildDatabaseConnection: API.OperationMeth
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23072,
-    __c721,
+    23104,
+    __c722,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateBuildDatabaseConnectionRequest>,
   output: __S(
@@ -34845,8 +34833,8 @@ export const StaticSitesCreateOrUpdateDatabaseConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23136,
-    __c723,
+    23168,
+    __c724,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateDatabaseConnectionRequest>,
   output: __S(
@@ -34870,8 +34858,8 @@ export const StaticSitesCreateOrUpdateStaticSite: API.OperationMethod<
   StaticSitesCreateOrUpdateStaticSiteError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23200, __c725, 0) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteRequest>,
-  output: __S(23201, __c725, 1) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteResponse>,
+  input: __S(23232, __c726, 0) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteRequest>,
+  output: __S(23233, __c726, 1) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -34889,8 +34877,8 @@ export const StaticSitesCreateOrUpdateStaticSiteAppSettings: API.OperationMethod
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23264,
-    __c727,
+    23296,
+    __c728,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteAppSettingsRequest>,
   output: __S(
@@ -34915,8 +34903,8 @@ export const StaticSitesCreateOrUpdateStaticSiteBuildAppSettings: API.OperationM
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23296,
-    __c728,
+    23328,
+    __c729,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteBuildAppSettingsRequest>,
   output: __S(
@@ -34941,8 +34929,8 @@ export const StaticSitesCreateOrUpdateStaticSiteBuildFunctionAppSettings: API.Op
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23328,
-    __c729,
+    23360,
+    __c730,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteBuildFunctionAppSettingsRequest>,
   output: __S(
@@ -34967,13 +34955,13 @@ export const StaticSitesCreateOrUpdateStaticSiteCustomDomain: API.OperationMetho
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23360,
-    __c730,
+    23392,
+    __c731,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteCustomDomainRequest>,
   output: __S(
-    23361,
-    __c730,
+    23393,
+    __c731,
     1,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteCustomDomainResponse>,
   errors: [],
@@ -34993,8 +34981,8 @@ export const StaticSitesCreateOrUpdateStaticSiteFunctionAppSettings: API.Operati
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    23424,
-    __c732,
+    23456,
+    __c733,
     0,
   ) as any as S.Schema<StaticSitesCreateOrUpdateStaticSiteFunctionAppSettingsRequest>,
   output: __S(
@@ -35020,11 +35008,11 @@ export const StaticSitesGetPrivateEndpointConnectionList: API.PaginatedOperation
   RemotePrivateEndpointConnectionARMResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    23456,
-    __c733,
+    23488,
+    __c734,
     0,
   ) as any as S.Schema<StaticSitesGetPrivateEndpointConnectionListRequest>,
-  output: __S(30561, __c955, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
+  output: __S(30593, __c956, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35047,8 +35035,8 @@ export const StaticSitesLinkBackend: API.OperationMethod<
   StaticSitesLinkBackendError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23488, __c734, 0) as any as S.Schema<StaticSitesLinkBackendRequest>,
-  output: __S(23520, __c735, 0) as any as S.Schema<StaticSitesLinkBackendResponse>,
+  input: __S(23520, __c735, 0) as any as S.Schema<StaticSitesLinkBackendRequest>,
+  output: __S(23552, __c736, 0) as any as S.Schema<StaticSitesLinkBackendResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35065,8 +35053,8 @@ export const StaticSitesLinkBackendToBuild: API.OperationMethod<
   StaticSitesLinkBackendToBuildError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23584, __c737, 0) as any as S.Schema<StaticSitesLinkBackendToBuildRequest>,
-  output: __S(23520, __c735, 0) as any as S.Schema<StaticSitesLinkBackendToBuildResponse>,
+  input: __S(23616, __c738, 0) as any as S.Schema<StaticSitesLinkBackendToBuildRequest>,
+  output: __S(23552, __c736, 0) as any as S.Schema<StaticSitesLinkBackendToBuildResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35083,7 +35071,7 @@ export const StopAppServicePlanWebApps: API.OperationMethod<
   StopAppServicePlanWebAppsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23616, __c738, 0) as any as S.Schema<StopAppServicePlanWebAppsRequest>,
+  input: __S(23648, __c739, 0) as any as S.Schema<StopAppServicePlanWebAppsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopAppServicePlanWebAppsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35101,7 +35089,7 @@ export const StopWebApp: API.OperationMethod<
   StopWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23680, __c740, 0) as any as S.Schema<StopWebAppRequest>,
+  input: __S(23712, __c741, 0) as any as S.Schema<StopWebAppRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35119,7 +35107,7 @@ export const StopWebAppContinuousWebJob: API.OperationMethod<
   StopWebAppContinuousWebJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23712, __c741, 0) as any as S.Schema<StopWebAppContinuousWebJobRequest>,
+  input: __S(23744, __c742, 0) as any as S.Schema<StopWebAppContinuousWebJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppContinuousWebJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35137,7 +35125,7 @@ export const StopWebAppContinuousWebJobSlot: API.OperationMethod<
   StopWebAppContinuousWebJobSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23744, __c742, 0) as any as S.Schema<StopWebAppContinuousWebJobSlotRequest>,
+  input: __S(23776, __c743, 0) as any as S.Schema<StopWebAppContinuousWebJobSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppContinuousWebJobSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35155,7 +35143,7 @@ export const StopWebAppNetworkTrace: API.OperationMethod<
   StopWebAppNetworkTraceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23776, __c743, 0) as any as S.Schema<StopWebAppNetworkTraceRequest>,
+  input: __S(23808, __c744, 0) as any as S.Schema<StopWebAppNetworkTraceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppNetworkTraceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35173,7 +35161,7 @@ export const StopWebAppNetworkTraceSlot: API.OperationMethod<
   StopWebAppNetworkTraceSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23808, __c744, 0) as any as S.Schema<StopWebAppNetworkTraceSlotRequest>,
+  input: __S(23840, __c745, 0) as any as S.Schema<StopWebAppNetworkTraceSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppNetworkTraceSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35191,7 +35179,7 @@ export const StopWebAppSlot: API.OperationMethod<
   StopWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23840, __c745, 0) as any as S.Schema<StopWebAppSlotRequest>,
+  input: __S(23872, __c746, 0) as any as S.Schema<StopWebAppSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35209,7 +35197,7 @@ export const StopWebAppWebSiteNetworkTrace: API.OperationMethod<
   StopWebAppWebSiteNetworkTraceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23872, __c746, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceRequest>,
+  input: __S(23904, __c747, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35227,7 +35215,7 @@ export const StopWebAppWebSiteNetworkTraceSlot: API.OperationMethod<
   StopWebAppWebSiteNetworkTraceSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23904, __c747, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceSlotRequest>,
+  input: __S(23936, __c748, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopWebAppWebSiteNetworkTraceSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35246,7 +35234,7 @@ export const SuspendAppServiceEnvironment: API.PaginatedOperationMethod<
   AzureOpContext,
   Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(23936, __c748, 0) as any as S.Schema<SuspendAppServiceEnvironmentRequest>,
+  input: __S(23968, __c749, 0) as any as S.Schema<SuspendAppServiceEnvironmentRequest>,
   output: __S(16192, __c506, 0) as any as S.Schema<SuspendAppServiceEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35270,8 +35258,8 @@ export const SwapWebAppSlotSlot: API.OperationMethod<
   SwapWebAppSlotSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23968, __c749, 0) as any as S.Schema<SwapWebAppSlotSlotRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<SwapWebAppSlotSlotResponse>,
+  input: __S(24000, __c750, 0) as any as S.Schema<SwapWebAppSlotSlotRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<SwapWebAppSlotSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35288,8 +35276,8 @@ export const SwapWebAppSlotWithProduction: API.OperationMethod<
   SwapWebAppSlotWithProductionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24032, __c751, 0) as any as S.Schema<SwapWebAppSlotWithProductionRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<SwapWebAppSlotWithProductionResponse>,
+  input: __S(24064, __c752, 0) as any as S.Schema<SwapWebAppSlotWithProductionRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<SwapWebAppSlotWithProductionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35306,7 +35294,7 @@ export const SyncWebAppFunctions: API.OperationMethod<
   SyncWebAppFunctionsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24064, __c752, 0) as any as S.Schema<SyncWebAppFunctionsRequest>,
+  input: __S(24096, __c753, 0) as any as S.Schema<SyncWebAppFunctionsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppFunctionsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35324,7 +35312,7 @@ export const SyncWebAppFunctionsSlot: API.OperationMethod<
   SyncWebAppFunctionsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24096, __c753, 0) as any as S.Schema<SyncWebAppFunctionsSlotRequest>,
+  input: __S(24128, __c754, 0) as any as S.Schema<SyncWebAppFunctionsSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppFunctionsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35342,7 +35330,7 @@ export const SyncWebAppFunctionTriggers: API.OperationMethod<
   SyncWebAppFunctionTriggersError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24128, __c754, 0) as any as S.Schema<SyncWebAppFunctionTriggersRequest>,
+  input: __S(24160, __c755, 0) as any as S.Schema<SyncWebAppFunctionTriggersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppFunctionTriggersResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35360,7 +35348,7 @@ export const SyncWebAppFunctionTriggersSlot: API.OperationMethod<
   SyncWebAppFunctionTriggersSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24160, __c755, 0) as any as S.Schema<SyncWebAppFunctionTriggersSlotRequest>,
+  input: __S(24192, __c756, 0) as any as S.Schema<SyncWebAppFunctionTriggersSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppFunctionTriggersSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35378,7 +35366,7 @@ export const SyncWebAppRepository: API.OperationMethod<
   SyncWebAppRepositoryError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24192, __c756, 0) as any as S.Schema<SyncWebAppRepositoryRequest>,
+  input: __S(24224, __c757, 0) as any as S.Schema<SyncWebAppRepositoryRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppRepositoryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35396,7 +35384,7 @@ export const SyncWebAppRepositorySlot: API.OperationMethod<
   SyncWebAppRepositorySlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24224, __c757, 0) as any as S.Schema<SyncWebAppRepositorySlotRequest>,
+  input: __S(24256, __c758, 0) as any as S.Schema<SyncWebAppRepositorySlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SyncWebAppRepositorySlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35415,8 +35403,8 @@ export const TestAppServiceEnvironmentUpgradeAvailableNotification: API.Operatio
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    24256,
-    __c758,
+    24288,
+    __c759,
     0,
   ) as any as S.Schema<TestAppServiceEnvironmentUpgradeAvailableNotificationRequest>,
   output: __S(
@@ -35440,8 +35428,8 @@ export const TriggerRunWorkflow: API.OperationMethod<
   TriggerRunWorkflowError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24288, __c759, 0) as any as S.Schema<TriggerRunWorkflowRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<TriggerRunWorkflowResponse>,
+  input: __S(24320, __c760, 0) as any as S.Schema<TriggerRunWorkflowRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<TriggerRunWorkflowResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -35458,7 +35446,7 @@ export const UnlinkStaticSiteBackend: API.OperationMethod<
   UnlinkStaticSiteBackendError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24320, __c760, 0) as any as S.Schema<UnlinkStaticSiteBackendRequest>,
+  input: __S(24352, __c761, 0) as any as S.Schema<UnlinkStaticSiteBackendRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UnlinkStaticSiteBackendResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35476,7 +35464,7 @@ export const UnlinkStaticSiteBackendFromBuild: API.OperationMethod<
   UnlinkStaticSiteBackendFromBuildError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24384, __c762, 0) as any as S.Schema<UnlinkStaticSiteBackendFromBuildRequest>,
+  input: __S(24416, __c763, 0) as any as S.Schema<UnlinkStaticSiteBackendFromBuildRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UnlinkStaticSiteBackendFromBuildResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35494,7 +35482,7 @@ export const UpdateAppServiceEnvironment: API.OperationMethod<
   UpdateAppServiceEnvironmentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24416, __c763, 0) as any as S.Schema<UpdateAppServiceEnvironmentRequest>,
+  input: __S(24448, __c764, 0) as any as S.Schema<UpdateAppServiceEnvironmentRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<UpdateAppServiceEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35513,13 +35501,13 @@ export const UpdateAppServiceEnvironmentAseCustomDnsSuffixConfiguration: API.Ope
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    24448,
-    __c764,
+    24480,
+    __c765,
     0,
   ) as any as S.Schema<UpdateAppServiceEnvironmentAseCustomDnsSuffixConfigurationRequest>,
   output: __S(
-    20705,
-    __c647,
+    20737,
+    __c648,
     1,
   ) as any as S.Schema<UpdateAppServiceEnvironmentAseCustomDnsSuffixConfigurationResponse>,
   errors: [],
@@ -35539,13 +35527,13 @@ export const UpdateAppServiceEnvironmentAseNetworkingConfiguration: API.Operatio
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    24480,
-    __c765,
+    24512,
+    __c766,
     0,
   ) as any as S.Schema<UpdateAppServiceEnvironmentAseNetworkingConfigurationRequest>,
   output: __S(
-    20737,
-    __c648,
+    20769,
+    __c649,
     1,
   ) as any as S.Schema<UpdateAppServiceEnvironmentAseNetworkingConfigurationResponse>,
   errors: [],
@@ -35564,7 +35552,7 @@ export const UpdateAppServiceEnvironmentMultiRolePool: API.OperationMethod<
   UpdateAppServiceEnvironmentMultiRolePoolError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24512, __c766, 0) as any as S.Schema<UpdateAppServiceEnvironmentMultiRolePoolRequest>,
+  input: __S(24544, __c767, 0) as any as S.Schema<UpdateAppServiceEnvironmentMultiRolePoolRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<UpdateAppServiceEnvironmentMultiRolePoolResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35582,7 +35570,7 @@ export const UpdateAppServiceEnvironmentWorkerPool: API.OperationMethod<
   UpdateAppServiceEnvironmentWorkerPoolError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24544, __c767, 0) as any as S.Schema<UpdateAppServiceEnvironmentWorkerPoolRequest>,
+  input: __S(24576, __c768, 0) as any as S.Schema<UpdateAppServiceEnvironmentWorkerPoolRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<UpdateAppServiceEnvironmentWorkerPoolResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35600,7 +35588,7 @@ export const UpdateAppServicePlan: API.OperationMethod<
   UpdateAppServicePlanError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24577, __c768, 1) as any as S.Schema<UpdateAppServicePlanRequest>,
+  input: __S(24609, __c769, 1) as any as S.Schema<UpdateAppServicePlanRequest>,
   output: __S(1088, __c34, 0) as any as S.Schema<UpdateAppServicePlanResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35618,7 +35606,7 @@ export const UpdateAppServicePlanVnetGateway: API.OperationMethod<
   UpdateAppServicePlanVnetGatewayError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24608, __c769, 0) as any as S.Schema<UpdateAppServicePlanVnetGatewayRequest>,
+  input: __S(24640, __c770, 0) as any as S.Schema<UpdateAppServicePlanVnetGatewayRequest>,
   output: __S(1665, __c52, 1) as any as S.Schema<UpdateAppServicePlanVnetGatewayResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35636,7 +35624,7 @@ export const UpdateAppServicePlanVnetRoute: API.OperationMethod<
   UpdateAppServicePlanVnetRouteError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24640, __c770, 0) as any as S.Schema<UpdateAppServicePlanVnetRouteRequest>,
+  input: __S(24672, __c771, 0) as any as S.Schema<UpdateAppServicePlanVnetRouteRequest>,
   output: __S(769, __c24, 1) as any as S.Schema<UpdateAppServicePlanVnetRouteResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35654,7 +35642,7 @@ export const UpdateCertificate: API.OperationMethod<
   UpdateCertificateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24672, __c771, 0) as any as S.Schema<UpdateCertificateRequest>,
+  input: __S(24704, __c772, 0) as any as S.Schema<UpdateCertificateRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<UpdateCertificateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35672,7 +35660,7 @@ export const UpdateKubeEnvironment: API.OperationMethod<
   UpdateKubeEnvironmentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24993, __c781, 1) as any as S.Schema<UpdateKubeEnvironmentRequest>,
+  input: __S(25025, __c782, 1) as any as S.Schema<UpdateKubeEnvironmentRequest>,
   output: __S(2400, __c75, 0) as any as S.Schema<UpdateKubeEnvironmentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35691,8 +35679,8 @@ export const UpdateManagedTrafficConfigResourceManagedTrafficConfig: API.Operati
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    25024,
-    __c782,
+    25056,
+    __c783,
     0,
   ) as any as S.Schema<UpdateManagedTrafficConfigResourceManagedTrafficConfigRequest>,
   output: __S(
@@ -35716,7 +35704,7 @@ export const UpdatePublishingUser: API.OperationMethod<
   UpdatePublishingUserError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25056, __c783, 0) as any as S.Schema<UpdatePublishingUserRequest>,
+  input: __S(25088, __c784, 0) as any as S.Schema<UpdatePublishingUserRequest>,
   output: __S(3040, __c95, 0) as any as S.Schema<UpdatePublishingUserResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35735,8 +35723,8 @@ export const UpdateServerFarmSiloResourceServerFarmSilo: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    25088,
-    __c784,
+    25120,
+    __c785,
     0,
   ) as any as S.Schema<UpdateServerFarmSiloResourceServerFarmSiloRequest>,
   output: __S(
@@ -35760,7 +35748,7 @@ export const UpdateSiteCertificate: API.OperationMethod<
   UpdateSiteCertificateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25120, __c785, 0) as any as S.Schema<UpdateSiteCertificateRequest>,
+  input: __S(25152, __c786, 0) as any as S.Schema<UpdateSiteCertificateRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<UpdateSiteCertificateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35778,7 +35766,7 @@ export const UpdateSiteCertificateSlot: API.OperationMethod<
   UpdateSiteCertificateSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25152, __c786, 0) as any as S.Schema<UpdateSiteCertificateSlotRequest>,
+  input: __S(25184, __c787, 0) as any as S.Schema<UpdateSiteCertificateSlotRequest>,
   output: __S(2465, __c77, 1) as any as S.Schema<UpdateSiteCertificateSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35796,7 +35784,7 @@ export const UpdateSiteSiloResourceSiteSilo: API.OperationMethod<
   UpdateSiteSiloResourceSiteSiloError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25184, __c787, 0) as any as S.Schema<UpdateSiteSiloResourceSiteSiloRequest>,
+  input: __S(25216, __c788, 0) as any as S.Schema<UpdateSiteSiloResourceSiteSiloRequest>,
   output: __S(3616, __c113, 0) as any as S.Schema<UpdateSiteSiloResourceSiteSiloResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35815,8 +35803,8 @@ export const UpdateSiteSiloVirtualNetworkConnectionSiteSiloVnetConnection: API.O
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    25216,
-    __c788,
+    25248,
+    __c789,
     0,
   ) as any as S.Schema<UpdateSiteSiloVirtualNetworkConnectionSiteSiloVnetConnectionRequest>,
   output: __S(
@@ -35840,7 +35828,7 @@ export const UpdateSourceControl: API.OperationMethod<
   UpdateSourceControlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25248, __c789, 0) as any as S.Schema<UpdateSourceControlRequest>,
+  input: __S(25280, __c790, 0) as any as S.Schema<UpdateSourceControlRequest>,
   output: __S(3777, __c118, 1) as any as S.Schema<UpdateSourceControlResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35858,7 +35846,7 @@ export const UpdateStaticSiteBuildDatabaseConnection: API.OperationMethod<
   UpdateStaticSiteBuildDatabaseConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25280, __c790, 0) as any as S.Schema<UpdateStaticSiteBuildDatabaseConnectionRequest>,
+  input: __S(25312, __c791, 0) as any as S.Schema<UpdateStaticSiteBuildDatabaseConnectionRequest>,
   output: __S(3937, __c123, 1) as any as S.Schema<UpdateStaticSiteBuildDatabaseConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35876,7 +35864,7 @@ export const UpdateStaticSiteDatabaseConnection: API.OperationMethod<
   UpdateStaticSiteDatabaseConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25376, __c793, 0) as any as S.Schema<UpdateStaticSiteDatabaseConnectionRequest>,
+  input: __S(25408, __c794, 0) as any as S.Schema<UpdateStaticSiteDatabaseConnectionRequest>,
   output: __S(3937, __c123, 1) as any as S.Schema<UpdateStaticSiteDatabaseConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35894,7 +35882,7 @@ export const UpdateStaticSiteStaticSite: API.OperationMethod<
   UpdateStaticSiteStaticSiteError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25408, __c794, 0) as any as S.Schema<UpdateStaticSiteStaticSiteRequest>,
+  input: __S(25440, __c795, 0) as any as S.Schema<UpdateStaticSiteStaticSiteRequest>,
   output: __S(4896, __c153, 0) as any as S.Schema<UpdateStaticSiteStaticSiteResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35912,7 +35900,7 @@ export const UpdateStaticSiteStaticSiteUser: API.OperationMethod<
   UpdateStaticSiteStaticSiteUserError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25441, __c795, 1) as any as S.Schema<UpdateStaticSiteStaticSiteUserRequest>,
+  input: __S(25473, __c796, 1) as any as S.Schema<UpdateStaticSiteStaticSiteUserRequest>,
   output: __S(15361, __c480, 1) as any as S.Schema<UpdateStaticSiteStaticSiteUserResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35930,7 +35918,7 @@ export const UpdateWebApp: API.OperationMethod<
   UpdateWebAppError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25472, __c796, 0) as any as S.Schema<UpdateWebAppRequest>,
+  input: __S(25504, __c797, 0) as any as S.Schema<UpdateWebAppRequest>,
   output: __S(16032, __c501, 0) as any as S.Schema<UpdateWebAppResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35948,7 +35936,7 @@ export const UpdateWebAppApplicationSettings: API.OperationMethod<
   UpdateWebAppApplicationSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25600, __c800, 0) as any as S.Schema<UpdateWebAppApplicationSettingsRequest>,
+  input: __S(25632, __c801, 0) as any as S.Schema<UpdateWebAppApplicationSettingsRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<UpdateWebAppApplicationSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35966,7 +35954,7 @@ export const UpdateWebAppApplicationSettingsSlot: API.OperationMethod<
   UpdateWebAppApplicationSettingsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25632, __c801, 0) as any as S.Schema<UpdateWebAppApplicationSettingsSlotRequest>,
+  input: __S(25664, __c802, 0) as any as S.Schema<UpdateWebAppApplicationSettingsSlotRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<UpdateWebAppApplicationSettingsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -35984,7 +35972,7 @@ export const UpdateWebAppAuthSettings: API.OperationMethod<
   UpdateWebAppAuthSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25664, __c802, 0) as any as S.Schema<UpdateWebAppAuthSettingsRequest>,
+  input: __S(25696, __c803, 0) as any as S.Schema<UpdateWebAppAuthSettingsRequest>,
   output: __S(5793, __c181, 1) as any as S.Schema<UpdateWebAppAuthSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36002,7 +35990,7 @@ export const UpdateWebAppAuthSettingsSlot: API.OperationMethod<
   UpdateWebAppAuthSettingsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25696, __c803, 0) as any as S.Schema<UpdateWebAppAuthSettingsSlotRequest>,
+  input: __S(25728, __c804, 0) as any as S.Schema<UpdateWebAppAuthSettingsSlotRequest>,
   output: __S(5793, __c181, 1) as any as S.Schema<UpdateWebAppAuthSettingsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36020,7 +36008,7 @@ export const UpdateWebAppAuthSettingsV2: API.OperationMethod<
   UpdateWebAppAuthSettingsV2Error,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25728, __c804, 0) as any as S.Schema<UpdateWebAppAuthSettingsV2Request>,
+  input: __S(25760, __c805, 0) as any as S.Schema<UpdateWebAppAuthSettingsV2Request>,
   output: __S(5926, __c185, 6) as any as S.Schema<UpdateWebAppAuthSettingsV2Response>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36038,7 +36026,7 @@ export const UpdateWebAppAuthSettingsV2Slot: API.OperationMethod<
   UpdateWebAppAuthSettingsV2SlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25760, __c805, 0) as any as S.Schema<UpdateWebAppAuthSettingsV2SlotRequest>,
+  input: __S(25792, __c806, 0) as any as S.Schema<UpdateWebAppAuthSettingsV2SlotRequest>,
   output: __S(5926, __c185, 6) as any as S.Schema<UpdateWebAppAuthSettingsV2SlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36056,7 +36044,7 @@ export const UpdateWebAppAzureStorageAccounts: API.OperationMethod<
   UpdateWebAppAzureStorageAccountsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25824, __c807, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsRequest>,
+  input: __S(25856, __c808, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsRequest>,
   output: __S(15488, __c484, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36074,7 +36062,7 @@ export const UpdateWebAppAzureStorageAccountsSlot: API.OperationMethod<
   UpdateWebAppAzureStorageAccountsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25856, __c808, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsSlotRequest>,
+  input: __S(25888, __c809, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsSlotRequest>,
   output: __S(15488, __c484, 0) as any as S.Schema<UpdateWebAppAzureStorageAccountsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36092,7 +36080,7 @@ export const UpdateWebAppBackupConfiguration: API.OperationMethod<
   UpdateWebAppBackupConfigurationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25888, __c809, 0) as any as S.Schema<UpdateWebAppBackupConfigurationRequest>,
+  input: __S(25920, __c810, 0) as any as S.Schema<UpdateWebAppBackupConfigurationRequest>,
   output: __S(6114, __c191, 2) as any as S.Schema<UpdateWebAppBackupConfigurationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36110,7 +36098,7 @@ export const UpdateWebAppBackupConfigurationSlot: API.OperationMethod<
   UpdateWebAppBackupConfigurationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25920, __c810, 0) as any as S.Schema<UpdateWebAppBackupConfigurationSlotRequest>,
+  input: __S(25952, __c811, 0) as any as S.Schema<UpdateWebAppBackupConfigurationSlotRequest>,
   output: __S(6114, __c191, 2) as any as S.Schema<UpdateWebAppBackupConfigurationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36128,7 +36116,7 @@ export const UpdateWebAppConfiguration: API.OperationMethod<
   UpdateWebAppConfigurationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25952, __c811, 0) as any as S.Schema<UpdateWebAppConfigurationRequest>,
+  input: __S(25984, __c812, 0) as any as S.Schema<UpdateWebAppConfigurationRequest>,
   output: __S(6368, __c199, 0) as any as S.Schema<UpdateWebAppConfigurationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36146,7 +36134,7 @@ export const UpdateWebAppConfigurationSlot: API.OperationMethod<
   UpdateWebAppConfigurationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25984, __c812, 0) as any as S.Schema<UpdateWebAppConfigurationSlotRequest>,
+  input: __S(26016, __c813, 0) as any as S.Schema<UpdateWebAppConfigurationSlotRequest>,
   output: __S(6368, __c199, 0) as any as S.Schema<UpdateWebAppConfigurationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36164,7 +36152,7 @@ export const UpdateWebAppConnectionStrings: API.OperationMethod<
   UpdateWebAppConnectionStringsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26016, __c813, 0) as any as S.Schema<UpdateWebAppConnectionStringsRequest>,
+  input: __S(26048, __c814, 0) as any as S.Schema<UpdateWebAppConnectionStringsRequest>,
   output: __S(16546, __c517, 2) as any as S.Schema<UpdateWebAppConnectionStringsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36182,7 +36170,7 @@ export const UpdateWebAppConnectionStringsSlot: API.OperationMethod<
   UpdateWebAppConnectionStringsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26048, __c814, 0) as any as S.Schema<UpdateWebAppConnectionStringsSlotRequest>,
+  input: __S(26080, __c815, 0) as any as S.Schema<UpdateWebAppConnectionStringsSlotRequest>,
   output: __S(16546, __c517, 2) as any as S.Schema<UpdateWebAppConnectionStringsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36200,7 +36188,7 @@ export const UpdateWebAppDiagnosticLogsConfig: API.OperationMethod<
   UpdateWebAppDiagnosticLogsConfigError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26080, __c815, 0) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigRequest>,
+  input: __S(26112, __c816, 0) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigRequest>,
   output: __S(6857, __c214, 9) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36218,7 +36206,7 @@ export const UpdateWebAppDiagnosticLogsConfigSlot: API.OperationMethod<
   UpdateWebAppDiagnosticLogsConfigSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26112, __c816, 0) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigSlotRequest>,
+  input: __S(26144, __c817, 0) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigSlotRequest>,
   output: __S(6857, __c214, 9) as any as S.Schema<UpdateWebAppDiagnosticLogsConfigSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36236,7 +36224,7 @@ export const UpdateWebAppDomainOwnershipIdentifier: API.OperationMethod<
   UpdateWebAppDomainOwnershipIdentifierError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26176, __c818, 0) as any as S.Schema<UpdateWebAppDomainOwnershipIdentifierRequest>,
+  input: __S(26208, __c819, 0) as any as S.Schema<UpdateWebAppDomainOwnershipIdentifierRequest>,
   output: __S(6945, __c217, 1) as any as S.Schema<UpdateWebAppDomainOwnershipIdentifierResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36254,7 +36242,7 @@ export const UpdateWebAppDomainOwnershipIdentifierSlot: API.OperationMethod<
   UpdateWebAppDomainOwnershipIdentifierSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26208, __c819, 0) as any as S.Schema<UpdateWebAppDomainOwnershipIdentifierSlotRequest>,
+  input: __S(26240, __c820, 0) as any as S.Schema<UpdateWebAppDomainOwnershipIdentifierSlotRequest>,
   output: __S(
     6945,
     __c217,
@@ -36276,7 +36264,7 @@ export const UpdateWebAppFtpAllowed: API.OperationMethod<
   UpdateWebAppFtpAllowedError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26240, __c820, 0) as any as S.Schema<UpdateWebAppFtpAllowedRequest>,
+  input: __S(26272, __c821, 0) as any as S.Schema<UpdateWebAppFtpAllowedRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<UpdateWebAppFtpAllowedResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36294,7 +36282,7 @@ export const UpdateWebAppFtpAllowedSlot: API.OperationMethod<
   UpdateWebAppFtpAllowedSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26272, __c821, 0) as any as S.Schema<UpdateWebAppFtpAllowedSlotRequest>,
+  input: __S(26304, __c822, 0) as any as S.Schema<UpdateWebAppFtpAllowedSlotRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<UpdateWebAppFtpAllowedSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36312,7 +36300,7 @@ export const UpdateWebAppHybridConnection: API.OperationMethod<
   UpdateWebAppHybridConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26304, __c822, 0) as any as S.Schema<UpdateWebAppHybridConnectionRequest>,
+  input: __S(26336, __c823, 0) as any as S.Schema<UpdateWebAppHybridConnectionRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<UpdateWebAppHybridConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36330,7 +36318,7 @@ export const UpdateWebAppHybridConnectionSlot: API.OperationMethod<
   UpdateWebAppHybridConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26336, __c823, 0) as any as S.Schema<UpdateWebAppHybridConnectionSlotRequest>,
+  input: __S(26368, __c824, 0) as any as S.Schema<UpdateWebAppHybridConnectionSlotRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<UpdateWebAppHybridConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36348,7 +36336,7 @@ export const UpdateWebAppMachineKey: API.OperationMethod<
   UpdateWebAppMachineKeyError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26368, __c824, 0) as any as S.Schema<UpdateWebAppMachineKeyRequest>,
+  input: __S(26400, __c825, 0) as any as S.Schema<UpdateWebAppMachineKeyRequest>,
   output: __S(8640, __c270, 0) as any as S.Schema<UpdateWebAppMachineKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36366,7 +36354,7 @@ export const UpdateWebAppMetadata: API.OperationMethod<
   UpdateWebAppMetadataError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26400, __c825, 0) as any as S.Schema<UpdateWebAppMetadataRequest>,
+  input: __S(26432, __c826, 0) as any as S.Schema<UpdateWebAppMetadataRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<UpdateWebAppMetadataResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36384,7 +36372,7 @@ export const UpdateWebAppMetadataSlot: API.OperationMethod<
   UpdateWebAppMetadataSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26432, __c826, 0) as any as S.Schema<UpdateWebAppMetadataSlotRequest>,
+  input: __S(26464, __c827, 0) as any as S.Schema<UpdateWebAppMetadataSlotRequest>,
   output: __S(14976, __c468, 0) as any as S.Schema<UpdateWebAppMetadataSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36402,7 +36390,7 @@ export const UpdateWebAppRelayServiceConnection: API.OperationMethod<
   UpdateWebAppRelayServiceConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26464, __c827, 0) as any as S.Schema<UpdateWebAppRelayServiceConnectionRequest>,
+  input: __S(26496, __c828, 0) as any as S.Schema<UpdateWebAppRelayServiceConnectionRequest>,
   output: __S(9185, __c287, 1) as any as S.Schema<UpdateWebAppRelayServiceConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36420,7 +36408,7 @@ export const UpdateWebAppRelayServiceConnectionSlot: API.OperationMethod<
   UpdateWebAppRelayServiceConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26528, __c829, 0) as any as S.Schema<UpdateWebAppRelayServiceConnectionSlotRequest>,
+  input: __S(26560, __c830, 0) as any as S.Schema<UpdateWebAppRelayServiceConnectionSlotRequest>,
   output: __S(9185, __c287, 1) as any as S.Schema<UpdateWebAppRelayServiceConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36438,7 +36426,7 @@ export const UpdateWebAppScmAllowed: API.OperationMethod<
   UpdateWebAppScmAllowedError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26560, __c830, 0) as any as S.Schema<UpdateWebAppScmAllowedRequest>,
+  input: __S(26592, __c831, 0) as any as S.Schema<UpdateWebAppScmAllowedRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<UpdateWebAppScmAllowedResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36456,7 +36444,7 @@ export const UpdateWebAppScmAllowedSlot: API.OperationMethod<
   UpdateWebAppScmAllowedSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26592, __c831, 0) as any as S.Schema<UpdateWebAppScmAllowedSlotRequest>,
+  input: __S(26624, __c832, 0) as any as S.Schema<UpdateWebAppScmAllowedSlotRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<UpdateWebAppScmAllowedSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36474,7 +36462,7 @@ export const UpdateWebAppSitePushSettings: API.OperationMethod<
   UpdateWebAppSitePushSettingsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26624, __c832, 0) as any as S.Schema<UpdateWebAppSitePushSettingsRequest>,
+  input: __S(26656, __c833, 0) as any as S.Schema<UpdateWebAppSitePushSettingsRequest>,
   output: __S(15969, __c499, 1) as any as S.Schema<UpdateWebAppSitePushSettingsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36492,7 +36480,7 @@ export const UpdateWebAppSitePushSettingsSlot: API.OperationMethod<
   UpdateWebAppSitePushSettingsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26656, __c833, 0) as any as S.Schema<UpdateWebAppSitePushSettingsSlotRequest>,
+  input: __S(26688, __c834, 0) as any as S.Schema<UpdateWebAppSitePushSettingsSlotRequest>,
   output: __S(15969, __c499, 1) as any as S.Schema<UpdateWebAppSitePushSettingsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36510,7 +36498,7 @@ export const UpdateWebAppSlot: API.OperationMethod<
   UpdateWebAppSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26688, __c834, 0) as any as S.Schema<UpdateWebAppSlotRequest>,
+  input: __S(26720, __c835, 0) as any as S.Schema<UpdateWebAppSlotRequest>,
   output: __S(16032, __c501, 0) as any as S.Schema<UpdateWebAppSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36528,8 +36516,8 @@ export const UpdateWebAppSlotConfigurationNames: API.OperationMethod<
   UpdateWebAppSlotConfigurationNamesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26720, __c835, 0) as any as S.Schema<UpdateWebAppSlotConfigurationNamesRequest>,
-  output: __S(19297, __c603, 1) as any as S.Schema<UpdateWebAppSlotConfigurationNamesResponse>,
+  input: __S(26752, __c836, 0) as any as S.Schema<UpdateWebAppSlotConfigurationNamesRequest>,
+  output: __S(19329, __c604, 1) as any as S.Schema<UpdateWebAppSlotConfigurationNamesResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36546,7 +36534,7 @@ export const UpdateWebAppSourceControl: API.OperationMethod<
   UpdateWebAppSourceControlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26752, __c836, 0) as any as S.Schema<UpdateWebAppSourceControlRequest>,
+  input: __S(26784, __c837, 0) as any as S.Schema<UpdateWebAppSourceControlRequest>,
   output: __S(9888, __c309, 0) as any as S.Schema<UpdateWebAppSourceControlResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36564,7 +36552,7 @@ export const UpdateWebAppSourceControlSlot: API.OperationMethod<
   UpdateWebAppSourceControlSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26784, __c837, 0) as any as S.Schema<UpdateWebAppSourceControlSlotRequest>,
+  input: __S(26816, __c838, 0) as any as S.Schema<UpdateWebAppSourceControlSlotRequest>,
   output: __S(9888, __c309, 0) as any as S.Schema<UpdateWebAppSourceControlSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36583,8 +36571,8 @@ export const UpdateWebAppSwiftVirtualNetworkConnectionWithCheck: API.OperationMe
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    26816,
-    __c838,
+    26848,
+    __c839,
     0,
   ) as any as S.Schema<UpdateWebAppSwiftVirtualNetworkConnectionWithCheckRequest>,
   output: __S(
@@ -36609,8 +36597,8 @@ export const UpdateWebAppSwiftVirtualNetworkConnectionWithCheckSlot: API.Operati
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    26880,
-    __c840,
+    26912,
+    __c841,
     0,
   ) as any as S.Schema<UpdateWebAppSwiftVirtualNetworkConnectionWithCheckSlotRequest>,
   output: __S(
@@ -36634,7 +36622,7 @@ export const UpdateWebAppVnetConnection: API.OperationMethod<
   UpdateWebAppVnetConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26912, __c841, 0) as any as S.Schema<UpdateWebAppVnetConnectionRequest>,
+  input: __S(26944, __c842, 0) as any as S.Schema<UpdateWebAppVnetConnectionRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<UpdateWebAppVnetConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36652,7 +36640,7 @@ export const UpdateWebAppVnetConnectionGateway: API.OperationMethod<
   UpdateWebAppVnetConnectionGatewayError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26976, __c843, 0) as any as S.Schema<UpdateWebAppVnetConnectionGatewayRequest>,
+  input: __S(27008, __c844, 0) as any as S.Schema<UpdateWebAppVnetConnectionGatewayRequest>,
   output: __S(1665, __c52, 1) as any as S.Schema<UpdateWebAppVnetConnectionGatewayResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36670,7 +36658,7 @@ export const UpdateWebAppVnetConnectionGatewaySlot: API.OperationMethod<
   UpdateWebAppVnetConnectionGatewaySlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27008, __c844, 0) as any as S.Schema<UpdateWebAppVnetConnectionGatewaySlotRequest>,
+  input: __S(27040, __c845, 0) as any as S.Schema<UpdateWebAppVnetConnectionGatewaySlotRequest>,
   output: __S(1665, __c52, 1) as any as S.Schema<UpdateWebAppVnetConnectionGatewaySlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36688,7 +36676,7 @@ export const UpdateWebAppVnetConnectionSlot: API.OperationMethod<
   UpdateWebAppVnetConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27040, __c845, 0) as any as S.Schema<UpdateWebAppVnetConnectionSlotRequest>,
+  input: __S(27072, __c846, 0) as any as S.Schema<UpdateWebAppVnetConnectionSlotRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<UpdateWebAppVnetConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36706,8 +36694,8 @@ export const Validate: API.OperationMethod<
   ValidateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27073, __c846, 1) as any as S.Schema<ValidateRequest>,
-  output: __S(27074, __c846, 2) as any as S.Schema<ValidateResponse>,
+  input: __S(27105, __c847, 1) as any as S.Schema<ValidateRequest>,
+  output: __S(27106, __c847, 2) as any as S.Schema<ValidateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36724,7 +36712,7 @@ export const ValidateMove: API.OperationMethod<
   ValidateMoveError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27104, __c847, 0) as any as S.Schema<ValidateMoveRequest>,
+  input: __S(27136, __c848, 0) as any as S.Schema<ValidateMoveRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ValidateMoveResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36742,8 +36730,8 @@ export const ValidateStaticSiteBackend: API.OperationMethod<
   ValidateStaticSiteBackendError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27136, __c848, 0) as any as S.Schema<ValidateStaticSiteBackendRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<ValidateStaticSiteBackendResponse>,
+  input: __S(27168, __c849, 0) as any as S.Schema<ValidateStaticSiteBackendRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<ValidateStaticSiteBackendResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36760,8 +36748,8 @@ export const ValidateStaticSiteBackendForBuild: API.OperationMethod<
   ValidateStaticSiteBackendForBuildError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27168, __c849, 0) as any as S.Schema<ValidateStaticSiteBackendForBuildRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<ValidateStaticSiteBackendForBuildResponse>,
+  input: __S(27200, __c850, 0) as any as S.Schema<ValidateStaticSiteBackendForBuildRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<ValidateStaticSiteBackendForBuildResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36779,13 +36767,13 @@ export const ValidateStaticSiteCustomDomainCanBeAddedToStaticSite: API.Operation
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    27200,
-    __c850,
+    27232,
+    __c851,
     0,
   ) as any as S.Schema<ValidateStaticSiteCustomDomainCanBeAddedToStaticSiteRequest>,
   output: __S(
-    30976,
-    __c968,
+    31008,
+    __c969,
     0,
   ) as any as S.Schema<ValidateStaticSiteCustomDomainCanBeAddedToStaticSiteResponse>,
   errors: [],
@@ -36804,7 +36792,7 @@ export const ValidateWorkflow: API.OperationMethod<
   ValidateWorkflowError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27265, __c852, 1) as any as S.Schema<ValidateWorkflowRequest>,
+  input: __S(27297, __c853, 1) as any as S.Schema<ValidateWorkflowRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ValidateWorkflowResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36822,8 +36810,8 @@ export const VerifyHostingEnvironmentVnet: API.OperationMethod<
   VerifyHostingEnvironmentVnetError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27297, __c853, 1) as any as S.Schema<VerifyHostingEnvironmentVnetRequest>,
-  output: __S(27302, __c853, 6) as any as S.Schema<VerifyHostingEnvironmentVnetResponse>,
+  input: __S(27329, __c854, 1) as any as S.Schema<VerifyHostingEnvironmentVnetRequest>,
+  output: __S(27334, __c854, 6) as any as S.Schema<VerifyHostingEnvironmentVnetResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36840,8 +36828,8 @@ export const WebAppsAddPremierAddOn: API.OperationMethod<
   WebAppsAddPremierAddOnError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27328, __c854, 0) as any as S.Schema<WebAppsAddPremierAddOnRequest>,
-  output: __S(27360, __c855, 0) as any as S.Schema<WebAppsAddPremierAddOnResponse>,
+  input: __S(27360, __c855, 0) as any as S.Schema<WebAppsAddPremierAddOnRequest>,
+  output: __S(27392, __c856, 0) as any as S.Schema<WebAppsAddPremierAddOnResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36858,8 +36846,8 @@ export const WebAppsAddPremierAddOnSlot: API.OperationMethod<
   WebAppsAddPremierAddOnSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27424, __c857, 0) as any as S.Schema<WebAppsAddPremierAddOnSlotRequest>,
-  output: __S(27360, __c855, 0) as any as S.Schema<WebAppsAddPremierAddOnSlotResponse>,
+  input: __S(27456, __c858, 0) as any as S.Schema<WebAppsAddPremierAddOnSlotRequest>,
+  output: __S(27392, __c856, 0) as any as S.Schema<WebAppsAddPremierAddOnSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36876,8 +36864,8 @@ export const WebAppsAnalyzeCustomHostname: API.OperationMethod<
   WebAppsAnalyzeCustomHostnameError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27456, __c858, 0) as any as S.Schema<WebAppsAnalyzeCustomHostnameRequest>,
-  output: __S(27489, __c859, 1) as any as S.Schema<WebAppsAnalyzeCustomHostnameResponse>,
+  input: __S(27488, __c859, 0) as any as S.Schema<WebAppsAnalyzeCustomHostnameRequest>,
+  output: __S(27521, __c860, 1) as any as S.Schema<WebAppsAnalyzeCustomHostnameResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36894,8 +36882,8 @@ export const WebAppsAnalyzeCustomHostnameSlot: API.OperationMethod<
   WebAppsAnalyzeCustomHostnameSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27520, __c860, 0) as any as S.Schema<WebAppsAnalyzeCustomHostnameSlotRequest>,
-  output: __S(27489, __c859, 1) as any as S.Schema<WebAppsAnalyzeCustomHostnameSlotResponse>,
+  input: __S(27552, __c861, 0) as any as S.Schema<WebAppsAnalyzeCustomHostnameSlotRequest>,
+  output: __S(27521, __c860, 1) as any as S.Schema<WebAppsAnalyzeCustomHostnameSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -36913,8 +36901,8 @@ export const WebAppsApproveOrRejectPrivateEndpointConnection: API.OperationMetho
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    27552,
-    __c861,
+    27584,
+    __c862,
     0,
   ) as any as S.Schema<WebAppsApproveOrRejectPrivateEndpointConnectionRequest>,
   output: __S(
@@ -36939,8 +36927,8 @@ export const WebAppsApproveOrRejectPrivateEndpointConnectionSlot: API.OperationM
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    27584,
-    __c862,
+    27616,
+    __c863,
     0,
   ) as any as S.Schema<WebAppsApproveOrRejectPrivateEndpointConnectionSlotRequest>,
   output: __S(
@@ -36964,7 +36952,7 @@ export const WebAppsBackup: API.OperationMethod<
   WebAppsBackupError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27616, __c863, 0) as any as S.Schema<WebAppsBackupRequest>,
+  input: __S(27648, __c864, 0) as any as S.Schema<WebAppsBackupRequest>,
   output: __S(6273, __c196, 1) as any as S.Schema<WebAppsBackupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -36982,7 +36970,7 @@ export const WebAppsBackupSlot: API.OperationMethod<
   WebAppsBackupSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27648, __c864, 0) as any as S.Schema<WebAppsBackupSlotRequest>,
+  input: __S(27680, __c865, 0) as any as S.Schema<WebAppsBackupSlotRequest>,
   output: __S(6273, __c196, 1) as any as S.Schema<WebAppsBackupSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37000,8 +36988,8 @@ export const WebAppsCreateInstanceMSDeployOperation: API.OperationMethod<
   WebAppsCreateInstanceMSDeployOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27712, __c866, 0) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationRequest>,
-  output: __S(27747, __c867, 3) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationResponse>,
+  input: __S(27744, __c867, 0) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationRequest>,
+  output: __S(27779, __c868, 3) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37019,13 +37007,13 @@ export const WebAppsCreateInstanceMSDeployOperationSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    27808,
-    __c869,
+    27840,
+    __c870,
     0,
   ) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationSlotRequest>,
   output: __S(
-    27747,
-    __c867,
+    27779,
+    __c868,
     3,
   ) as any as S.Schema<WebAppsCreateInstanceMSDeployOperationSlotResponse>,
   errors: [],
@@ -37044,8 +37032,8 @@ export const WebAppsCreateMSDeployOperation: API.OperationMethod<
   WebAppsCreateMSDeployOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27840, __c870, 0) as any as S.Schema<WebAppsCreateMSDeployOperationRequest>,
-  output: __S(27747, __c867, 3) as any as S.Schema<WebAppsCreateMSDeployOperationResponse>,
+  input: __S(27872, __c871, 0) as any as S.Schema<WebAppsCreateMSDeployOperationRequest>,
+  output: __S(27779, __c868, 3) as any as S.Schema<WebAppsCreateMSDeployOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37062,8 +37050,8 @@ export const WebAppsCreateMSDeployOperationSlot: API.OperationMethod<
   WebAppsCreateMSDeployOperationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27872, __c871, 0) as any as S.Schema<WebAppsCreateMSDeployOperationSlotRequest>,
-  output: __S(27747, __c867, 3) as any as S.Schema<WebAppsCreateMSDeployOperationSlotResponse>,
+  input: __S(27904, __c872, 0) as any as S.Schema<WebAppsCreateMSDeployOperationSlotRequest>,
+  output: __S(27779, __c868, 3) as any as S.Schema<WebAppsCreateMSDeployOperationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37080,7 +37068,7 @@ export const WebAppsCreateOneDeployOperation: API.OperationMethod<
   WebAppsCreateOneDeployOperationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27905, __c872, 1) as any as S.Schema<WebAppsCreateOneDeployOperationRequest>,
+  input: __S(27937, __c873, 1) as any as S.Schema<WebAppsCreateOneDeployOperationRequest>,
   output: __S(8640, __c270, 0) as any as S.Schema<WebAppsCreateOneDeployOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37098,8 +37086,8 @@ export const WebAppsCreateOrUpdate: API.OperationMethod<
   WebAppsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27936, __c873, 0) as any as S.Schema<WebAppsCreateOrUpdateRequest>,
-  output: __S(27969, __c874, 1) as any as S.Schema<WebAppsCreateOrUpdateResponse>,
+  input: __S(27968, __c874, 0) as any as S.Schema<WebAppsCreateOrUpdateRequest>,
+  output: __S(28001, __c875, 1) as any as S.Schema<WebAppsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37116,7 +37104,7 @@ export const WebAppsCreateOrUpdateConfiguration: API.OperationMethod<
   WebAppsCreateOrUpdateConfigurationError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28000, __c875, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationRequest>,
+  input: __S(28032, __c876, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationRequest>,
   output: __S(6368, __c199, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37134,7 +37122,7 @@ export const WebAppsCreateOrUpdateConfigurationSlot: API.OperationMethod<
   WebAppsCreateOrUpdateConfigurationSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28032, __c876, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationSlotRequest>,
+  input: __S(28064, __c877, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationSlotRequest>,
   output: __S(6368, __c199, 0) as any as S.Schema<WebAppsCreateOrUpdateConfigurationSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37153,8 +37141,8 @@ export const WebAppsCreateOrUpdateDomainOwnershipIdentifier: API.OperationMethod
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28064,
-    __c877,
+    28096,
+    __c878,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateDomainOwnershipIdentifierRequest>,
   output: __S(
@@ -37179,8 +37167,8 @@ export const WebAppsCreateOrUpdateDomainOwnershipIdentifierSlot: API.OperationMe
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28096,
-    __c878,
+    28128,
+    __c879,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateDomainOwnershipIdentifierSlotRequest>,
   output: __S(
@@ -37204,7 +37192,7 @@ export const WebAppsCreateOrUpdateEgressConfig: API.OperationMethod<
   WebAppsCreateOrUpdateEgressConfigError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28160, __c880, 0) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigRequest>,
+  input: __S(28192, __c881, 0) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigRequest>,
   output: __S(7046, __c220, 6) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37222,7 +37210,7 @@ export const WebAppsCreateOrUpdateEgressConfigSlot: API.OperationMethod<
   WebAppsCreateOrUpdateEgressConfigSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28192, __c881, 0) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigSlotRequest>,
+  input: __S(28224, __c882, 0) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigSlotRequest>,
   output: __S(7046, __c220, 6) as any as S.Schema<WebAppsCreateOrUpdateEgressConfigSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37240,7 +37228,7 @@ export const WebAppsCreateOrUpdateFunctionSecret: API.OperationMethod<
   WebAppsCreateOrUpdateFunctionSecretError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28224, __c882, 0) as any as S.Schema<WebAppsCreateOrUpdateFunctionSecretRequest>,
+  input: __S(28256, __c883, 0) as any as S.Schema<WebAppsCreateOrUpdateFunctionSecretRequest>,
   output: __S(16128, __c504, 0) as any as S.Schema<KeyInfo>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37258,7 +37246,7 @@ export const WebAppsCreateOrUpdateFunctionSecretSlot: API.OperationMethod<
   WebAppsCreateOrUpdateFunctionSecretSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28256, __c883, 0) as any as S.Schema<WebAppsCreateOrUpdateFunctionSecretSlotRequest>,
+  input: __S(28288, __c884, 0) as any as S.Schema<WebAppsCreateOrUpdateFunctionSecretSlotRequest>,
   output: __S(16128, __c504, 0) as any as S.Schema<KeyInfo>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37276,7 +37264,7 @@ export const WebAppsCreateOrUpdateHostNameBinding: API.OperationMethod<
   WebAppsCreateOrUpdateHostNameBindingError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28288, __c884, 0) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingRequest>,
+  input: __S(28320, __c885, 0) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingRequest>,
   output: __S(7425, __c232, 1) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37294,7 +37282,7 @@ export const WebAppsCreateOrUpdateHostNameBindingSlot: API.OperationMethod<
   WebAppsCreateOrUpdateHostNameBindingSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28352, __c886, 0) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingSlotRequest>,
+  input: __S(28384, __c887, 0) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingSlotRequest>,
   output: __S(7425, __c232, 1) as any as S.Schema<WebAppsCreateOrUpdateHostNameBindingSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37312,7 +37300,7 @@ export const WebAppsCreateOrUpdateHostSecret: API.OperationMethod<
   WebAppsCreateOrUpdateHostSecretError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28384, __c887, 0) as any as S.Schema<WebAppsCreateOrUpdateHostSecretRequest>,
+  input: __S(28416, __c888, 0) as any as S.Schema<WebAppsCreateOrUpdateHostSecretRequest>,
   output: __S(16128, __c504, 0) as any as S.Schema<KeyInfo>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37330,7 +37318,7 @@ export const WebAppsCreateOrUpdateHostSecretSlot: API.OperationMethod<
   WebAppsCreateOrUpdateHostSecretSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28416, __c888, 0) as any as S.Schema<WebAppsCreateOrUpdateHostSecretSlotRequest>,
+  input: __S(28448, __c889, 0) as any as S.Schema<WebAppsCreateOrUpdateHostSecretSlotRequest>,
   output: __S(16128, __c504, 0) as any as S.Schema<KeyInfo>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37348,7 +37336,7 @@ export const WebAppsCreateOrUpdateHybridConnection: API.OperationMethod<
   WebAppsCreateOrUpdateHybridConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28448, __c889, 0) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionRequest>,
+  input: __S(28480, __c890, 0) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37366,7 +37354,7 @@ export const WebAppsCreateOrUpdateHybridConnectionSlot: API.OperationMethod<
   WebAppsCreateOrUpdateHybridConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28480, __c890, 0) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionSlotRequest>,
+  input: __S(28512, __c891, 0) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionSlotRequest>,
   output: __S(1153, __c36, 1) as any as S.Schema<WebAppsCreateOrUpdateHybridConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37384,7 +37372,7 @@ export const WebAppsCreateOrUpdatePublicCertificate: API.OperationMethod<
   WebAppsCreateOrUpdatePublicCertificateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28544, __c892, 0) as any as S.Schema<WebAppsCreateOrUpdatePublicCertificateRequest>,
+  input: __S(28576, __c893, 0) as any as S.Schema<WebAppsCreateOrUpdatePublicCertificateRequest>,
   output: __S(9057, __c283, 1) as any as S.Schema<WebAppsCreateOrUpdatePublicCertificateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37403,8 +37391,8 @@ export const WebAppsCreateOrUpdatePublicCertificateSlot: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28608,
-    __c894,
+    28640,
+    __c895,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdatePublicCertificateSlotRequest>,
   output: __S(
@@ -37429,8 +37417,8 @@ export const WebAppsCreateOrUpdateRelayServiceConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28640,
-    __c895,
+    28672,
+    __c896,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateRelayServiceConnectionRequest>,
   output: __S(
@@ -37455,8 +37443,8 @@ export const WebAppsCreateOrUpdateRelayServiceConnectionSlot: API.OperationMetho
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28672,
-    __c896,
+    28704,
+    __c897,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateRelayServiceConnectionSlotRequest>,
   output: __S(
@@ -37480,7 +37468,7 @@ export const WebAppsCreateOrUpdateSiteContainer: API.OperationMethod<
   WebAppsCreateOrUpdateSiteContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28704, __c897, 0) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerRequest>,
+  input: __S(28736, __c898, 0) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerRequest>,
   output: __S(9477, __c296, 5) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37498,7 +37486,7 @@ export const WebAppsCreateOrUpdateSiteContainerSlot: API.OperationMethod<
   WebAppsCreateOrUpdateSiteContainerSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28768, __c899, 0) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerSlotRequest>,
+  input: __S(28800, __c900, 0) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerSlotRequest>,
   output: __S(9477, __c296, 5) as any as S.Schema<WebAppsCreateOrUpdateSiteContainerSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37516,8 +37504,8 @@ export const WebAppsCreateOrUpdateSlot: API.OperationMethod<
   WebAppsCreateOrUpdateSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28800, __c900, 0) as any as S.Schema<WebAppsCreateOrUpdateSlotRequest>,
-  output: __S(27969, __c874, 1) as any as S.Schema<WebAppsCreateOrUpdateSlotResponse>,
+  input: __S(28832, __c901, 0) as any as S.Schema<WebAppsCreateOrUpdateSlotRequest>,
+  output: __S(28001, __c875, 1) as any as S.Schema<WebAppsCreateOrUpdateSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37534,8 +37522,8 @@ export const WebAppsCreateOrUpdateSourceControl: API.OperationMethod<
   WebAppsCreateOrUpdateSourceControlError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28832, __c901, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlRequest>,
-  output: __S(28864, __c902, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlResponse>,
+  input: __S(28864, __c902, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlRequest>,
+  output: __S(28896, __c903, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37552,8 +37540,8 @@ export const WebAppsCreateOrUpdateSourceControlSlot: API.OperationMethod<
   WebAppsCreateOrUpdateSourceControlSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28896, __c903, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlSlotRequest>,
-  output: __S(28864, __c902, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlSlotResponse>,
+  input: __S(28928, __c904, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlSlotRequest>,
+  output: __S(28896, __c903, 0) as any as S.Schema<WebAppsCreateOrUpdateSourceControlSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37571,8 +37559,8 @@ export const WebAppsCreateOrUpdateSwiftVirtualNetworkConnectionWithCheck: API.Op
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    28928,
-    __c904,
+    28960,
+    __c905,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateSwiftVirtualNetworkConnectionWithCheckRequest>,
   output: __S(
@@ -37597,8 +37585,8 @@ export const WebAppsCreateOrUpdateSwiftVirtualNetworkConnectionWithCheckSlot: AP
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    29024,
-    __c907,
+    29056,
+    __c908,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateSwiftVirtualNetworkConnectionWithCheckSlotRequest>,
   output: __S(
@@ -37622,7 +37610,7 @@ export const WebAppsCreateOrUpdateVnetConnection: API.OperationMethod<
   WebAppsCreateOrUpdateVnetConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29056, __c908, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionRequest>,
+  input: __S(29088, __c909, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37641,8 +37629,8 @@ export const WebAppsCreateOrUpdateVnetConnectionGateway: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    29088,
-    __c909,
+    29120,
+    __c910,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionGatewayRequest>,
   output: __S(
@@ -37667,8 +37655,8 @@ export const WebAppsCreateOrUpdateVnetConnectionGatewaySlot: API.OperationMethod
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    29120,
-    __c910,
+    29152,
+    __c911,
     0,
   ) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionGatewaySlotRequest>,
   output: __S(
@@ -37692,7 +37680,7 @@ export const WebAppsCreateOrUpdateVnetConnectionSlot: API.OperationMethod<
   WebAppsCreateOrUpdateVnetConnectionSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29152, __c911, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionSlotRequest>,
+  input: __S(29184, __c912, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionSlotRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<WebAppsCreateOrUpdateVnetConnectionSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37710,7 +37698,7 @@ export const WebAppsDeletePremierAddOn: API.OperationMethod<
   WebAppsDeletePremierAddOnError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29184, __c912, 0) as any as S.Schema<WebAppsDeletePremierAddOnRequest>,
+  input: __S(29216, __c913, 0) as any as S.Schema<WebAppsDeletePremierAddOnRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<WebAppsDeletePremierAddOnResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37728,7 +37716,7 @@ export const WebAppsDeletePremierAddOnSlot: API.OperationMethod<
   WebAppsDeletePremierAddOnSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29216, __c913, 0) as any as S.Schema<WebAppsDeletePremierAddOnSlotRequest>,
+  input: __S(29248, __c914, 0) as any as S.Schema<WebAppsDeletePremierAddOnSlotRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<WebAppsDeletePremierAddOnSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37746,8 +37734,8 @@ export const WebAppsDiscoverBackup: API.OperationMethod<
   WebAppsDiscoverBackupError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29248, __c914, 0) as any as S.Schema<WebAppsDiscoverBackupRequest>,
-  output: __S(29280, __c915, 0) as any as S.Schema<WebAppsDiscoverBackupResponse>,
+  input: __S(29280, __c915, 0) as any as S.Schema<WebAppsDiscoverBackupRequest>,
+  output: __S(29312, __c916, 0) as any as S.Schema<WebAppsDiscoverBackupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37764,8 +37752,8 @@ export const WebAppsDiscoverBackupSlot: API.OperationMethod<
   WebAppsDiscoverBackupSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29312, __c916, 0) as any as S.Schema<WebAppsDiscoverBackupSlotRequest>,
-  output: __S(29280, __c915, 0) as any as S.Schema<WebAppsDiscoverBackupSlotResponse>,
+  input: __S(29344, __c917, 0) as any as S.Schema<WebAppsDiscoverBackupSlotRequest>,
+  output: __S(29312, __c916, 0) as any as S.Schema<WebAppsDiscoverBackupSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37782,8 +37770,8 @@ export const WebAppsGetInstanceMSDeployLog: API.OperationMethod<
   WebAppsGetInstanceMSDeployLogError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29344, __c917, 0) as any as S.Schema<WebAppsGetInstanceMSDeployLogRequest>,
-  output: __S(29379, __c918, 3) as any as S.Schema<WebAppsGetInstanceMSDeployLogResponse>,
+  input: __S(29376, __c918, 0) as any as S.Schema<WebAppsGetInstanceMSDeployLogRequest>,
+  output: __S(29411, __c919, 3) as any as S.Schema<WebAppsGetInstanceMSDeployLogResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37800,8 +37788,8 @@ export const WebAppsGetInstanceMSDeployLogSlot: API.OperationMethod<
   WebAppsGetInstanceMSDeployLogSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29440, __c920, 0) as any as S.Schema<WebAppsGetInstanceMSDeployLogSlotRequest>,
-  output: __S(29379, __c918, 3) as any as S.Schema<WebAppsGetInstanceMSDeployLogSlotResponse>,
+  input: __S(29472, __c921, 0) as any as S.Schema<WebAppsGetInstanceMSDeployLogSlotRequest>,
+  output: __S(29411, __c919, 3) as any as S.Schema<WebAppsGetInstanceMSDeployLogSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37818,8 +37806,8 @@ export const WebAppsGetInstanceMsDeployStatus: API.OperationMethod<
   WebAppsGetInstanceMsDeployStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29472, __c921, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusRequest>,
-  output: __S(29504, __c922, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusResponse>,
+  input: __S(29504, __c922, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusRequest>,
+  output: __S(29536, __c923, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37836,8 +37824,8 @@ export const WebAppsGetInstanceMsDeployStatusSlot: API.OperationMethod<
   WebAppsGetInstanceMsDeployStatusSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29536, __c923, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusSlotRequest>,
-  output: __S(29504, __c922, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusSlotResponse>,
+  input: __S(29568, __c924, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusSlotRequest>,
+  output: __S(29536, __c923, 0) as any as S.Schema<WebAppsGetInstanceMsDeployStatusSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37854,8 +37842,8 @@ export const WebAppsGetMigrateMySqlStatus: API.OperationMethod<
   WebAppsGetMigrateMySqlStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29568, __c924, 0) as any as S.Schema<WebAppsGetMigrateMySqlStatusRequest>,
-  output: __S(29601, __c925, 1) as any as S.Schema<WebAppsGetMigrateMySqlStatusResponse>,
+  input: __S(29600, __c925, 0) as any as S.Schema<WebAppsGetMigrateMySqlStatusRequest>,
+  output: __S(29633, __c926, 1) as any as S.Schema<WebAppsGetMigrateMySqlStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37872,8 +37860,8 @@ export const WebAppsGetMigrateMySqlStatusSlot: API.OperationMethod<
   WebAppsGetMigrateMySqlStatusSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29632, __c926, 0) as any as S.Schema<WebAppsGetMigrateMySqlStatusSlotRequest>,
-  output: __S(29601, __c925, 1) as any as S.Schema<WebAppsGetMigrateMySqlStatusSlotResponse>,
+  input: __S(29664, __c927, 0) as any as S.Schema<WebAppsGetMigrateMySqlStatusSlotRequest>,
+  output: __S(29633, __c926, 1) as any as S.Schema<WebAppsGetMigrateMySqlStatusSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37890,8 +37878,8 @@ export const WebAppsGetMSDeployLog: API.OperationMethod<
   WebAppsGetMSDeployLogError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29664, __c927, 0) as any as S.Schema<WebAppsGetMSDeployLogRequest>,
-  output: __S(29379, __c918, 3) as any as S.Schema<WebAppsGetMSDeployLogResponse>,
+  input: __S(29696, __c928, 0) as any as S.Schema<WebAppsGetMSDeployLogRequest>,
+  output: __S(29411, __c919, 3) as any as S.Schema<WebAppsGetMSDeployLogResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37908,8 +37896,8 @@ export const WebAppsGetMSDeployLogSlot: API.OperationMethod<
   WebAppsGetMSDeployLogSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29696, __c928, 0) as any as S.Schema<WebAppsGetMSDeployLogSlotRequest>,
-  output: __S(29379, __c918, 3) as any as S.Schema<WebAppsGetMSDeployLogSlotResponse>,
+  input: __S(29728, __c929, 0) as any as S.Schema<WebAppsGetMSDeployLogSlotRequest>,
+  output: __S(29411, __c919, 3) as any as S.Schema<WebAppsGetMSDeployLogSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37926,8 +37914,8 @@ export const WebAppsGetMSDeployStatus: API.OperationMethod<
   WebAppsGetMSDeployStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29728, __c929, 0) as any as S.Schema<WebAppsGetMSDeployStatusRequest>,
-  output: __S(29504, __c922, 0) as any as S.Schema<WebAppsGetMSDeployStatusResponse>,
+  input: __S(29760, __c930, 0) as any as S.Schema<WebAppsGetMSDeployStatusRequest>,
+  output: __S(29536, __c923, 0) as any as S.Schema<WebAppsGetMSDeployStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37944,8 +37932,8 @@ export const WebAppsGetMSDeployStatusSlot: API.OperationMethod<
   WebAppsGetMSDeployStatusSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29760, __c930, 0) as any as S.Schema<WebAppsGetMSDeployStatusSlotRequest>,
-  output: __S(29504, __c922, 0) as any as S.Schema<WebAppsGetMSDeployStatusSlotResponse>,
+  input: __S(29792, __c931, 0) as any as S.Schema<WebAppsGetMSDeployStatusSlotRequest>,
+  output: __S(29536, __c923, 0) as any as S.Schema<WebAppsGetMSDeployStatusSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37962,7 +37950,7 @@ export const WebAppsGetOneDeployStatus: API.OperationMethod<
   WebAppsGetOneDeployStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29792, __c931, 0) as any as S.Schema<WebAppsGetOneDeployStatusRequest>,
+  input: __S(29824, __c932, 0) as any as S.Schema<WebAppsGetOneDeployStatusRequest>,
   output: __S(8640, __c270, 0) as any as S.Schema<WebAppsGetOneDeployStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -37980,8 +37968,8 @@ export const WebAppsGetPremierAddOn: API.OperationMethod<
   WebAppsGetPremierAddOnError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29856, __c933, 0) as any as S.Schema<WebAppsGetPremierAddOnRequest>,
-  output: __S(27360, __c855, 0) as any as S.Schema<WebAppsGetPremierAddOnResponse>,
+  input: __S(29888, __c934, 0) as any as S.Schema<WebAppsGetPremierAddOnRequest>,
+  output: __S(27392, __c856, 0) as any as S.Schema<WebAppsGetPremierAddOnResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -37998,8 +37986,8 @@ export const WebAppsGetPremierAddOnSlot: API.OperationMethod<
   WebAppsGetPremierAddOnSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29888, __c934, 0) as any as S.Schema<WebAppsGetPremierAddOnSlotRequest>,
-  output: __S(27360, __c855, 0) as any as S.Schema<WebAppsGetPremierAddOnSlotResponse>,
+  input: __S(29920, __c935, 0) as any as S.Schema<WebAppsGetPremierAddOnSlotRequest>,
+  output: __S(27392, __c856, 0) as any as S.Schema<WebAppsGetPremierAddOnSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38017,8 +38005,8 @@ export const WebAppsGetPrivateEndpointConnectionList: API.PaginatedOperationMeth
   AzureOpContext,
   RemotePrivateEndpointConnectionARMResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(29920, __c935, 0) as any as S.Schema<WebAppsGetPrivateEndpointConnectionListRequest>,
-  output: __S(30561, __c955, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
+  input: __S(29952, __c936, 0) as any as S.Schema<WebAppsGetPrivateEndpointConnectionListRequest>,
+  output: __S(30593, __c956, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38043,11 +38031,11 @@ export const WebAppsGetPrivateEndpointConnectionListSlot: API.PaginatedOperation
   RemotePrivateEndpointConnectionARMResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    29952,
-    __c936,
+    29984,
+    __c937,
     0,
   ) as any as S.Schema<WebAppsGetPrivateEndpointConnectionListSlotRequest>,
-  output: __S(30561, __c955, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
+  output: __S(30593, __c956, 1) as any as S.Schema<PrivateEndpointConnectionCollection>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38070,8 +38058,8 @@ export const WebAppsIsCloneable: API.OperationMethod<
   WebAppsIsCloneableError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29984, __c937, 0) as any as S.Schema<WebAppsIsCloneableRequest>,
-  output: __S(30018, __c938, 2) as any as S.Schema<SiteCloneability>,
+  input: __S(30016, __c938, 0) as any as S.Schema<WebAppsIsCloneableRequest>,
+  output: __S(30050, __c939, 2) as any as S.Schema<SiteCloneability>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38088,8 +38076,8 @@ export const WebAppsIsCloneableSlot: API.OperationMethod<
   WebAppsIsCloneableSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30048, __c939, 0) as any as S.Schema<WebAppsIsCloneableSlotRequest>,
-  output: __S(30018, __c938, 2) as any as S.Schema<SiteCloneability>,
+  input: __S(30080, __c940, 0) as any as S.Schema<WebAppsIsCloneableSlotRequest>,
+  output: __S(30050, __c939, 2) as any as S.Schema<SiteCloneability>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38106,8 +38094,8 @@ export const WebAppsListPremierAddOns: API.OperationMethod<
   WebAppsListPremierAddOnsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30080, __c940, 0) as any as S.Schema<WebAppsListPremierAddOnsRequest>,
-  output: __S(30112, __c941, 0) as any as S.Schema<WebAppsListPremierAddOnsResponse>,
+  input: __S(30112, __c941, 0) as any as S.Schema<WebAppsListPremierAddOnsRequest>,
+  output: __S(30144, __c942, 0) as any as S.Schema<WebAppsListPremierAddOnsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38124,8 +38112,8 @@ export const WebAppsListPremierAddOnsSlot: API.OperationMethod<
   WebAppsListPremierAddOnsSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30144, __c942, 0) as any as S.Schema<WebAppsListPremierAddOnsSlotRequest>,
-  output: __S(30112, __c941, 0) as any as S.Schema<WebAppsListPremierAddOnsSlotResponse>,
+  input: __S(30176, __c943, 0) as any as S.Schema<WebAppsListPremierAddOnsSlotRequest>,
+  output: __S(30144, __c942, 0) as any as S.Schema<WebAppsListPremierAddOnsSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38142,8 +38130,8 @@ export const WebAppsUpdatePremierAddOn: API.OperationMethod<
   WebAppsUpdatePremierAddOnError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30176, __c943, 0) as any as S.Schema<WebAppsUpdatePremierAddOnRequest>,
-  output: __S(30112, __c941, 0) as any as S.Schema<WebAppsUpdatePremierAddOnResponse>,
+  input: __S(30208, __c944, 0) as any as S.Schema<WebAppsUpdatePremierAddOnRequest>,
+  output: __S(30144, __c942, 0) as any as S.Schema<WebAppsUpdatePremierAddOnResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38160,8 +38148,8 @@ export const WebAppsUpdatePremierAddOnSlot: API.OperationMethod<
   WebAppsUpdatePremierAddOnSlotError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30208, __c944, 0) as any as S.Schema<WebAppsUpdatePremierAddOnSlotRequest>,
-  output: __S(30112, __c941, 0) as any as S.Schema<WebAppsUpdatePremierAddOnSlotResponse>,
+  input: __S(30240, __c945, 0) as any as S.Schema<WebAppsUpdatePremierAddOnSlotRequest>,
+  output: __S(30144, __c942, 0) as any as S.Schema<WebAppsUpdatePremierAddOnSlotResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38178,8 +38166,8 @@ export const WorkflowTriggerHistoriesResubmit: API.OperationMethod<
   WorkflowTriggerHistoriesResubmitError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30272, __c946, 0) as any as S.Schema<WorkflowTriggerHistoriesResubmitRequest>,
-  output: __S(30976, __c968, 0) as any as S.Schema<WorkflowTriggerHistoriesResubmitResponse>,
+  input: __S(30304, __c947, 0) as any as S.Schema<WorkflowTriggerHistoriesResubmitRequest>,
+  output: __S(31008, __c969, 0) as any as S.Schema<WorkflowTriggerHistoriesResubmitResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -38320,7 +38308,7 @@ function __c6(j: number): any {
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
           properties: S.optional(__S(192, __c6, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           extendedLocation: S.optional(__S(256, __c8, 0)),
           kind: S.optional(S.String),
           identity: S.optional(__S(289, __c9, 1)),
@@ -38343,7 +38331,7 @@ function __c6(j: number): any {
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
           properties: S.optional(__S(234, __c7, 10)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           extendedLocation: S.optional(__S(15840, __c495, 0)),
           kind: S.optional(S.String),
           identity: S.optional(__S(15874, __c496, 2)),
@@ -38505,11 +38493,11 @@ function __c11(j: number): any {
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           issueDetected: S.optional(S.Boolean),
-          detectorDefinition: S.optional(__S(31360, __c980, 0)),
-          metrics: S.optional(__S(31336, __c979, 8)),
-          abnormalTimePeriods: S.optional(__S(31332, __c979, 4)),
-          data: S.optional(__S(31328, __c979, 0)),
-          responseMetaData: S.optional(__S(31338, __c979, 10)),
+          detectorDefinition: S.optional(__S(31392, __c981, 0)),
+          metrics: S.optional(__S(31368, __c980, 8)),
+          abnormalTimePeriods: S.optional(__S(31364, __c980, 4)),
+          data: S.optional(__S(31360, __c980, 0)),
+          responseMetaData: S.optional(__S(31370, __c980, 10)),
         }),
       ).annotate({ identifier: "DiagnosticDetectorResponseProperties" });
     case 1:
@@ -38637,7 +38625,7 @@ function __c17(j: number): any {
           systemData: S.optional(__S(96, __c3, 0)),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(20769, __c649, 1)),
+          properties: S.optional(__S(20801, __c650, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAppServiceEnvironmentResponse" });
@@ -38826,8 +38814,8 @@ function __c26(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(24896, __c778, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(24928, __c779, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAppServiceEnvironmentMultiRolePoolResponse" });
@@ -39062,7 +39050,7 @@ function __c34(j: number): any {
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
           properties: S.optional(__S(234, __c7, 10)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           extendedLocation: S.optional(__S(15840, __c495, 0)),
           kind: S.optional(S.String),
           identity: S.optional(__S(15874, __c496, 2)),
@@ -39767,7 +39755,7 @@ function __c63(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(31360, __c980, 0)),
+          properties: S.optional(__S(31392, __c981, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDiagnosticSiteDetectorResponse2" });
@@ -40281,8 +40269,8 @@ function __c84(j: number): any {
           isPreview: S.optional(S.Boolean),
           isDeprecated: S.optional(S.Boolean),
           isHidden: S.optional(S.Boolean),
-          appSettingsDictionary: S.optional(__S(30880, __c965, 0)),
-          siteConfigPropertiesDictionary: S.optional(__S(30880, __c965, 0)),
+          appSettingsDictionary: S.optional(__S(30912, __c966, 0)),
+          siteConfigPropertiesDictionary: S.optional(__S(30912, __c966, 0)),
         }),
       ).annotate({ identifier: "StackMajorVersion" });
     case 3:
@@ -41936,7 +41924,7 @@ function __c148(j: number): any {
           tags: S.optional(__S(128, __c4, 0)),
           plan: S.optional(__S(4768, __c149, 0)),
           properties: S.optional(__S(4736, __c148, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           status: S.optional(S.String),
           error: S.optional(__S(1345, __c42, 1)),
           identity: S.optional(__S(15874, __c496, 2)),
@@ -42047,7 +42035,7 @@ function __c153(j: number): any {
           location: S.String,
           properties: S.optional(__S(4740, __c148, 4)),
           kind: S.optional(S.String),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           identity: S.optional(__S(15874, __c496, 2)),
         }),
       ).annotate({ identifier: "GetStaticSiteStaticSiteResponse" });
@@ -42365,7 +42353,7 @@ function __c169(j: number): any {
         ),
       ).annotate({ identifier: "GetSubscriptionDeploymentLocationsRequest" });
     case 1:
-      return S.Array(__S(20769, __c649, 1));
+      return S.Array(__S(20801, __c650, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -43468,7 +43456,7 @@ function __c206(j: number): any {
           web_job_type: S.optional(S.String),
           error: S.optional(S.String),
           using_sdk: S.optional(S.Boolean),
-          settings: S.optional(__S(30880, __c965, 0)),
+          settings: S.optional(__S(30912, __c966, 0)),
         }),
       ).annotate({ identifier: "ContinuousWebJobProperties" });
     case 1:
@@ -44623,7 +44611,7 @@ function __c253(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(30880, __c965, 0)),
+          files: S.optional(__S(30912, __c966, 0)),
           flowState: S.optional(S.String),
           health: S.optional(__S(8096, __c253, 0)),
         }),
@@ -45998,7 +45986,7 @@ function __c317(j: number): any {
           using_sdk: S.optional(S.Boolean),
           publicNetworkAccess: S.optional(S.String),
           storageAccountRequired: S.optional(S.Boolean),
-          settings: S.optional(__S(30880, __c965, 0)),
+          settings: S.optional(__S(30912, __c966, 0)),
         }),
       ).annotate({ identifier: "TriggeredWebJobProperties" });
     case 1:
@@ -46216,7 +46204,7 @@ function __c327(j: number): any {
           web_job_type: S.optional(S.String),
           error: S.optional(S.String),
           using_sdk: S.optional(S.Boolean),
-          settings: S.optional(__S(30880, __c965, 0)),
+          settings: S.optional(__S(30912, __c966, 0)),
         }),
       ).annotate({ identifier: "WebJobProperties" });
     case 1:
@@ -47580,8 +47568,8 @@ function __c380(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
-          sku: S.optional(__S(24864, __c777, 0)),
-          capacity: S.optional(__S(24832, __c776, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
+          capacity: S.optional(__S(24864, __c777, 0)),
         }),
       ).annotate({ identifier: "SkuInfo" });
     case 1:
@@ -47951,7 +47939,7 @@ function __c396(j: number): any {
         ),
       ).annotate({ identifier: "ListAppServicePlanCapabilitiesRequest" });
     case 1:
-      return S.suspend(() => __S(24801, __c775, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(24833, __c776, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppServicePlanCapabilitiesResponse",
       });
   }
@@ -49581,9 +49569,9 @@ function __c462(j: number): any {
           tier: S.optional(S.String),
           size: S.optional(S.String),
           family: S.optional(S.String),
-          capacity: S.optional(__S(24832, __c776, 0)),
+          capacity: S.optional(__S(24864, __c777, 0)),
           locations: S.optional(__S(11136, __c348, 0)),
-          capabilities: S.optional(__S(24801, __c775, 1)),
+          capabilities: S.optional(__S(24833, __c776, 1)),
         }),
       ).annotate({ identifier: "GlobalCsmSkuDescription" });
     case 2:
@@ -51441,6 +51429,18 @@ function __c530(j: number): any {
 function __c531(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          keys: S.optional(__S(16992, __c531, 0).pipe(T.HttpBody())),
+        }),
+      ).annotate({ identifier: "ListWebAppFunctionKeysResponse" });
+  }
+}
+function __c532(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
@@ -51459,7 +51459,7 @@ function __c531(j: number): any {
       ).annotate({ identifier: "ListWebAppFunctionKeysSlotRequest" });
   }
 }
-function __c532(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51480,20 +51480,20 @@ function __c532(j: number): any {
       ).annotate({ identifier: "ListWebAppFunctionsRequest" });
   }
 }
-function __c533(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(7264, __c227, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(17056, __c533, 0),
+          value: __S(17088, __c534, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "FunctionEnvelopeCollection" });
   }
 }
-function __c534(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51513,7 +51513,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "ListWebAppFunctionSecretsRequest" });
   }
 }
-function __c535(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51524,7 +51524,7 @@ function __c535(j: number): any {
       ).annotate({ identifier: "FunctionSecrets" });
   }
 }
-function __c536(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51544,7 +51544,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "DeleteStaticSiteStaticSiteCustomDomainRequest" });
   }
 }
-function __c537(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51565,7 +51565,7 @@ function __c537(j: number): any {
       ).annotate({ identifier: "ListWebAppFunctionSecretsSlotRequest" });
   }
 }
-function __c538(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51584,7 +51584,7 @@ function __c538(j: number): any {
       ).annotate({ identifier: "ListWebAppHostKeysRequest" });
   }
 }
-function __c539(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51596,7 +51596,7 @@ function __c539(j: number): any {
       ).annotate({ identifier: "HostKeys" });
   }
 }
-function __c540(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51616,7 +51616,7 @@ function __c540(j: number): any {
       ).annotate({ identifier: "ListWebAppHostKeysSlotRequest" });
   }
 }
-function __c541(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51637,20 +51637,20 @@ function __c541(j: number): any {
       ).annotate({ identifier: "ListWebAppHostNameBindingsRequest" });
   }
 }
-function __c542(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(7425, __c232, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(17344, __c542, 0),
+          value: __S(17376, __c543, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostNameBindingCollection" });
   }
 }
-function __c543(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51672,7 +51672,7 @@ function __c543(j: number): any {
       ).annotate({ identifier: "ListWebAppHostNameBindingsSlotRequest" });
   }
 }
-function __c544(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51691,7 +51691,7 @@ function __c544(j: number): any {
       ).annotate({ identifier: "ListWebAppHybridConnectionsRequest" });
   }
 }
-function __c545(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51711,7 +51711,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "ListWebAppHybridConnectionsSlotRequest" });
   }
 }
-function __c546(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51733,7 +51733,7 @@ function __c546(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceFunctionsSlotRequest" });
   }
 }
-function __c547(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51754,20 +51754,20 @@ function __c547(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceIdentifiersRequest" });
   }
 }
-function __c548(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(7656, __c239, 8));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(17536, __c548, 0),
+          value: __S(17568, __c549, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAppInstanceStatusCollection" });
   }
 }
-function __c549(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51789,7 +51789,7 @@ function __c549(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceIdentifiersSlotRequest" });
   }
 }
-function __c550(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51810,7 +51810,7 @@ function __c550(j: number): any {
       ).annotate({ identifier: "DeleteStaticSiteStaticSiteUserRequest" });
   }
 }
-function __c551(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51832,20 +51832,20 @@ function __c551(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessesRequest" });
   }
 }
-function __c552(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(7873, __c246, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(17664, __c552, 0),
+          value: __S(17696, __c553, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessInfoCollection" });
   }
 }
-function __c553(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51868,7 +51868,7 @@ function __c553(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessesSlotRequest" });
   }
 }
-function __c554(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51891,7 +51891,7 @@ function __c554(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessModulesRequest" });
   }
 }
-function __c555(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51902,7 +51902,7 @@ function __c555(j: number): any {
       ).annotate({ identifier: "ProcessModuleInfoCollection" });
   }
 }
-function __c556(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51926,7 +51926,7 @@ function __c556(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessModulesSlotRequest" });
   }
 }
-function __c557(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51949,7 +51949,7 @@ function __c557(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessThreadsRequest" });
   }
 }
-function __c558(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51960,7 +51960,7 @@ function __c558(j: number): any {
       ).annotate({ identifier: "ProcessThreadInfoCollection" });
   }
 }
-function __c559(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51984,7 +51984,7 @@ function __c559(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceProcessThreadsSlotRequest" });
   }
 }
-function __c560(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52006,20 +52006,20 @@ function __c560(j: number): any {
       ).annotate({ identifier: "ListWebAppInstanceWorkflowsSlotRequest" });
   }
 }
-function __c561(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(8098, __c253, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(17952, __c561, 0),
+          value: __S(17984, __c562, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowEnvelopeCollection" });
   }
 }
-function __c562(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52038,7 +52038,7 @@ function __c562(j: number): any {
       ).annotate({ identifier: "ListWebAppMetadataRequest" });
   }
 }
-function __c563(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52058,7 +52058,7 @@ function __c563(j: number): any {
       ).annotate({ identifier: "ListWebAppMetadataSlotRequest" });
   }
 }
-function __c564(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52078,7 +52078,7 @@ function __c564(j: number): any {
       ).annotate({ identifier: "ListWebAppNetworkFeaturesRequest" });
   }
 }
-function __c565(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(9185, __c287, 1));
@@ -52087,7 +52087,7 @@ function __c565(j: number): any {
         S.Struct({
           virtualNetworkName: S.optional(S.String),
           virtualNetworkConnection: S.optional(__S(1568, __c49, 0)),
-          hybridConnections: S.optional(__S(18080, __c565, 0)),
+          hybridConnections: S.optional(__S(18112, __c566, 0)),
           hybridConnectionsV2: S.optional(__S(12800, __c400, 0)),
         }),
       ).annotate({ identifier: "NetworkFeaturesProperties" });
@@ -52098,13 +52098,13 @@ function __c565(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(18081, __c565, 1)),
+          properties: S.optional(__S(18113, __c566, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWebAppNetworkFeaturesResponse" });
   }
 }
-function __c566(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52125,7 +52125,7 @@ function __c566(j: number): any {
       ).annotate({ identifier: "DeleteWebAppRequest" });
   }
 }
-function __c567(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52146,7 +52146,7 @@ function __c567(j: number): any {
       ).annotate({ identifier: "ListWebAppNetworkFeaturesSlotRequest" });
   }
 }
-function __c568(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52168,7 +52168,7 @@ function __c568(j: number): any {
       ).annotate({ identifier: "ListWebAppPerfMonCountersRequest" });
   }
 }
-function __c569(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52179,7 +52179,7 @@ function __c569(j: number): any {
         }),
       ).annotate({ identifier: "PerfMonSample" });
     case 1:
-      return S.Array(__S(18208, __c569, 0));
+      return S.Array(__S(18240, __c570, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52187,7 +52187,7 @@ function __c569(j: number): any {
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           timeGrain: S.optional(S.String),
-          values: S.optional(__S(18209, __c569, 1)),
+          values: S.optional(__S(18241, __c570, 1)),
         }),
       ).annotate({ identifier: "PerfMonSet" });
     case 3:
@@ -52195,21 +52195,21 @@ function __c569(j: number): any {
         S.Struct({
           code: S.optional(S.String),
           message: S.optional(S.String),
-          data: S.optional(__S(18210, __c569, 2)),
+          data: S.optional(__S(18242, __c570, 2)),
         }),
       ).annotate({ identifier: "PerfMonResponse" });
     case 4:
-      return S.Array(__S(18211, __c569, 3));
+      return S.Array(__S(18243, __c570, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          value: __S(18212, __c569, 4),
+          value: __S(18244, __c570, 4),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "PerfMonCounterCollection" });
   }
 }
-function __c570(j: number): any {
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52232,7 +52232,7 @@ function __c570(j: number): any {
       ).annotate({ identifier: "ListWebAppPerfMonCountersSlotRequest" });
   }
 }
-function __c571(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52253,7 +52253,7 @@ function __c571(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessesRequest" });
   }
 }
-function __c572(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52275,7 +52275,7 @@ function __c572(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessesSlotRequest" });
   }
 }
-function __c573(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52297,7 +52297,7 @@ function __c573(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessModulesRequest" });
   }
 }
-function __c574(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52320,7 +52320,7 @@ function __c574(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessModulesSlotRequest" });
   }
 }
-function __c575(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52342,7 +52342,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessThreadsRequest" });
   }
 }
-function __c576(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52365,7 +52365,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "ListWebAppProcessThreadsSlotRequest" });
   }
 }
-function __c577(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52386,7 +52386,7 @@ function __c577(j: number): any {
       ).annotate({ identifier: "ListWebAppProductionSiteDeploymentStatusesRequest" });
   }
 }
-function __c578(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52400,17 +52400,17 @@ function __c578(j: number): any {
         }),
       ).annotate({ identifier: "CsmDeploymentStatus" });
     case 1:
-      return S.Array(__S(18496, __c578, 0));
+      return S.Array(__S(18528, __c579, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(18497, __c578, 1),
+          value: __S(18529, __c579, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CsmDeploymentStatusCollection" });
   }
 }
-function __c579(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52430,7 +52430,7 @@ function __c579(j: number): any {
       ).annotate({ identifier: "DeleteWebAppBackupRequest" });
   }
 }
-function __c580(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52451,20 +52451,20 @@ function __c580(j: number): any {
       ).annotate({ identifier: "ListWebAppPublicCertificatesRequest" });
   }
 }
-function __c581(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(9057, __c283, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(18592, __c581, 0),
+          value: __S(18624, __c582, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublicCertificateCollection" });
   }
 }
-function __c582(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52486,7 +52486,7 @@ function __c582(j: number): any {
       ).annotate({ identifier: "ListWebAppPublicCertificatesSlotRequest" });
   }
 }
-function __c583(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52505,7 +52505,7 @@ function __c583(j: number): any {
       ).annotate({ identifier: "ListWebAppPublishingCredentialsRequest" });
   }
 }
-function __c584(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52521,7 +52521,7 @@ function __c584(j: number): any {
       ).annotate({ identifier: "ListWebAppPublishingCredentialsResponse" });
   }
 }
-function __c585(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52541,7 +52541,7 @@ function __c585(j: number): any {
       ).annotate({ identifier: "ListWebAppPublishingCredentialsSlotRequest" });
   }
 }
-function __c586(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52562,7 +52562,7 @@ function __c586(j: number): any {
       ).annotate({ identifier: "ListWebAppPublishingProfileXmlWithSecretsRequest" });
   }
 }
-function __c587(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52584,7 +52584,7 @@ function __c587(j: number): any {
       ).annotate({ identifier: "ListWebAppPublishingProfileXmlWithSecretsSlotRequest" });
   }
 }
-function __c588(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52603,7 +52603,7 @@ function __c588(j: number): any {
       ).annotate({ identifier: "ListWebAppRelayServiceConnectionsRequest" });
   }
 }
-function __c589(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52623,7 +52623,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "ListWebAppRelayServiceConnectionsSlotRequest" });
   }
 }
-function __c590(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52642,7 +52642,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "ListWebAppsRequest" });
   }
 }
-function __c591(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52663,7 +52663,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteBackupsRequest" });
   }
 }
-function __c592(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52682,7 +52682,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "DeleteWebAppBackupConfigurationRequest" });
   }
 }
-function __c593(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52704,7 +52704,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteBackupsSlotRequest" });
   }
 }
-function __c594(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52725,20 +52725,20 @@ function __c594(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteContainersRequest" });
   }
 }
-function __c595(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(9477, __c296, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(19040, __c595, 0),
+          value: __S(19072, __c596, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteContainerCollection" });
   }
 }
-function __c596(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52760,7 +52760,7 @@ function __c596(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteContainersSlotRequest" });
   }
 }
-function __c597(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52781,20 +52781,20 @@ function __c597(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteExtensionsRequest" });
   }
 }
-function __c598(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(9632, __c301, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(19136, __c598, 0),
+          value: __S(19168, __c599, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteExtensionInfoCollection" });
   }
 }
-function __c599(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52816,7 +52816,7 @@ function __c599(j: number): any {
       ).annotate({ identifier: "ListWebAppSiteExtensionsSlotRequest" });
   }
 }
-function __c600(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52835,7 +52835,7 @@ function __c600(j: number): any {
       ).annotate({ identifier: "ListWebAppSitePushSettingsRequest" });
   }
 }
-function __c601(j: number): any {
+function __c602(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52855,7 +52855,7 @@ function __c601(j: number): any {
       ).annotate({ identifier: "ListWebAppSitePushSettingsSlotRequest" });
   }
 }
-function __c602(j: number): any {
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52874,7 +52874,7 @@ function __c602(j: number): any {
       ).annotate({ identifier: "ListWebAppSlotConfigurationNamesRequest" });
   }
 }
-function __c603(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52891,13 +52891,13 @@ function __c603(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(19296, __c603, 0)),
+          properties: S.optional(__S(19328, __c604, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWebAppSlotConfigurationNamesResponse" });
   }
 }
-function __c604(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52920,7 +52920,7 @@ function __c604(j: number): any {
       ).annotate({ identifier: "ListWebAppSlotDifferencesFromProductionRequest" });
   }
 }
-function __c605(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52941,21 +52941,21 @@ function __c605(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(19360, __c605, 0)),
+          properties: S.optional(__S(19392, __c606, 0)),
         }),
       ).annotate({ identifier: "SlotDifference" });
     case 2:
-      return S.Array(__S(19361, __c605, 1));
+      return S.Array(__S(19393, __c606, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: __S(19362, __c605, 2),
+          value: __S(19394, __c606, 2),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "SlotDifferenceCollection" });
   }
 }
-function __c606(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52979,7 +52979,7 @@ function __c606(j: number): any {
       ).annotate({ identifier: "ListWebAppSlotDifferencesSlotRequest" });
   }
 }
-function __c607(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52999,7 +52999,7 @@ function __c607(j: number): any {
       ).annotate({ identifier: "DeleteWebAppBackupConfigurationSlotRequest" });
   }
 }
-function __c608(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53020,7 +53020,7 @@ function __c608(j: number): any {
       ).annotate({ identifier: "ListWebAppSlotsRequest" });
   }
 }
-function __c609(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53042,7 +53042,7 @@ function __c609(j: number): any {
       ).annotate({ identifier: "ListWebAppSlotSiteDeploymentStatusesSlotRequest" });
   }
 }
-function __c610(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53063,7 +53063,7 @@ function __c610(j: number): any {
       ).annotate({ identifier: "ListWebAppSnapshotsRequest" });
   }
 }
-function __c611(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53074,7 +53074,7 @@ function __c611(j: number): any {
       ).annotate({ identifier: "SnapshotCollection" });
   }
 }
-function __c612(j: number): any {
+function __c613(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53095,7 +53095,7 @@ function __c612(j: number): any {
       ).annotate({ identifier: "ListWebAppSnapshotsFromDRSecondaryRequest" });
   }
 }
-function __c613(j: number): any {
+function __c614(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53117,7 +53117,7 @@ function __c613(j: number): any {
       ).annotate({ identifier: "ListWebAppSnapshotsFromDRSecondarySlotRequest" });
   }
 }
-function __c614(j: number): any {
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53139,7 +53139,7 @@ function __c614(j: number): any {
       ).annotate({ identifier: "ListWebAppSnapshotsSlotRequest" });
   }
 }
-function __c615(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53158,7 +53158,7 @@ function __c615(j: number): any {
       ).annotate({ identifier: "ListWebAppSyncFunctionTriggersRequest" });
   }
 }
-function __c616(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53178,7 +53178,7 @@ function __c616(j: number): any {
       ).annotate({ identifier: "ListWebAppSyncFunctionTriggersSlotRequest" });
   }
 }
-function __c617(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53197,7 +53197,7 @@ function __c617(j: number): any {
       ).annotate({ identifier: "ListWebAppSyncStatusRequest" });
   }
 }
-function __c618(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53217,7 +53217,7 @@ function __c618(j: number): any {
       ).annotate({ identifier: "ListWebAppSyncStatusSlotRequest" });
   }
 }
-function __c619(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53238,7 +53238,7 @@ function __c619(j: number): any {
       ).annotate({ identifier: "DeleteWebAppBackupSlotRequest" });
   }
 }
-function __c620(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53260,20 +53260,20 @@ function __c620(j: number): any {
       ).annotate({ identifier: "ListWebAppTriggeredWebJobHistoryRequest" });
   }
 }
-function __c621(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(10210, __c319, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(19872, __c621, 0),
+          value: __S(19904, __c622, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "TriggeredJobHistoryCollection" });
   }
 }
-function __c622(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53296,7 +53296,7 @@ function __c622(j: number): any {
       ).annotate({ identifier: "ListWebAppTriggeredWebJobHistorySlotRequest" });
   }
 }
-function __c623(j: number): any {
+function __c624(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53317,20 +53317,20 @@ function __c623(j: number): any {
       ).annotate({ identifier: "ListWebAppTriggeredWebJobsRequest" });
   }
 }
-function __c624(j: number): any {
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(10145, __c317, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(19968, __c624, 0),
+          value: __S(20000, __c625, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "TriggeredWebJobCollection" });
   }
 }
-function __c625(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53352,7 +53352,7 @@ function __c625(j: number): any {
       ).annotate({ identifier: "ListWebAppTriggeredWebJobsSlotRequest" });
   }
 }
-function __c626(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53374,7 +53374,7 @@ function __c626(j: number): any {
       ).annotate({ identifier: "ListWebAppUsagesRequest" });
   }
 }
-function __c627(j: number): any {
+function __c628(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53397,7 +53397,7 @@ function __c627(j: number): any {
       ).annotate({ identifier: "ListWebAppUsagesSlotRequest" });
   }
 }
-function __c628(j: number): any {
+function __c629(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53416,7 +53416,7 @@ function __c628(j: number): any {
       ).annotate({ identifier: "ListWebAppVnetConnectionsRequest" });
   }
 }
-function __c629(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53436,7 +53436,7 @@ function __c629(j: number): any {
       ).annotate({ identifier: "ListWebAppVnetConnectionsSlotRequest" });
   }
 }
-function __c630(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53457,20 +53457,20 @@ function __c630(j: number): any {
       ).annotate({ identifier: "ListWebAppWebJobsRequest" });
   }
 }
-function __c631(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(10465, __c327, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20192, __c631, 0),
+          value: __S(20224, __c632, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebJobCollection" });
   }
 }
-function __c632(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53492,7 +53492,7 @@ function __c632(j: number): any {
       ).annotate({ identifier: "ListWebAppWebJobsSlotRequest" });
   }
 }
-function __c633(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53512,7 +53512,7 @@ function __c633(j: number): any {
       ).annotate({ identifier: "DeleteWebAppContinuousWebJobRequest" });
   }
 }
-function __c634(j: number): any {
+function __c635(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53533,7 +53533,7 @@ function __c634(j: number): any {
       ).annotate({ identifier: "ListWebAppWorkflowsRequest" });
   }
 }
-function __c635(j: number): any {
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53552,7 +53552,7 @@ function __c635(j: number): any {
       ).annotate({ identifier: "ListWebAppWorkflowsConnectionsRequest" });
   }
 }
-function __c636(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53572,7 +53572,7 @@ function __c636(j: number): any {
       ).annotate({ identifier: "ListWebAppWorkflowsConnectionsSlotRequest" });
   }
 }
-function __c637(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53596,18 +53596,18 @@ function __c637(j: number): any {
       ).annotate({ identifier: "ListWorkflowRunActionExpressionTracesRequest" });
   }
 }
-function __c638(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(20419, __c638, 3)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(20451, __c639, 3)));
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(20418, __c638, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(20450, __c639, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           message: S.String,
-          details: S.optional(__S(20417, __c638, 1)),
+          details: S.optional(__S(20449, __c639, 1)),
         }),
       ).annotate({ identifier: "AzureResourceErrorInfo" });
     case 3:
@@ -53615,35 +53615,35 @@ function __c638(j: number): any {
         S.Struct({
           text: S.optional(S.String),
           value: S.optional(S.Unknown),
-          subexpressions: S.optional(__S(20416, __c638, 0)),
-          error: S.optional(__S(20418, __c638, 2)),
+          subexpressions: S.optional(__S(20448, __c639, 0)),
+          error: S.optional(__S(20450, __c639, 2)),
         }),
       ).annotate({ identifier: "Expression" });
     case 4:
-      return S.Array(__S(20419, __c638, 3));
+      return S.Array(__S(20451, __c639, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
           value: S.optional(S.Unknown),
-          subexpressions: S.optional(__S(20420, __c638, 4)),
-          error: S.optional(__S(20418, __c638, 2)),
+          subexpressions: S.optional(__S(20452, __c639, 4)),
+          error: S.optional(__S(20450, __c639, 2)),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExpressionRoot" });
     case 6:
-      return S.Array(__S(20421, __c638, 5));
+      return S.Array(__S(20453, __c639, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Unknown),
-          inputs: __S(20422, __c638, 6),
+          inputs: __S(20454, __c639, 6),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExpressionTraces" });
   }
 }
-function __c639(j: number): any {
+function __c640(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53668,7 +53668,7 @@ function __c639(j: number): any {
       ).annotate({ identifier: "ListWorkflowRunActionRepetitionExpressionTracesRequest" });
   }
 }
-function __c640(j: number): any {
+function __c641(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53692,20 +53692,20 @@ function __c640(j: number): any {
       ).annotate({ identifier: "ListWorkflowRunActionRepetitionsRequest" });
   }
 }
-function __c641(j: number): any {
+function __c642(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(10915, __c341, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20512, __c641, 0),
+          value: __S(20544, __c642, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowRunActionRepetitionDefinitionCollection" });
   }
 }
-function __c642(j: number): any {
+function __c643(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53733,13 +53733,13 @@ function __c642(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20545, __c642, 1),
+          value: __S(20577, __c643, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "RequestHistoryListResult" });
   }
 }
-function __c643(j: number): any {
+function __c644(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53767,13 +53767,13 @@ function __c643(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20577, __c643, 1),
+          value: __S(20609, __c644, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowRunActionListResult" });
   }
 }
-function __c644(j: number): any {
+function __c645(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53797,7 +53797,7 @@ function __c644(j: number): any {
       ).annotate({ identifier: "ListWorkflowRunActionScopeRepetitionsRequest" });
   }
 }
-function __c645(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53824,13 +53824,13 @@ function __c645(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20641, __c645, 1),
+          value: __S(20673, __c646, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowRunListResult" });
   }
 }
-function __c646(j: number): any {
+function __c647(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53840,7 +53840,7 @@ function __c646(j: number): any {
           name: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(20867, __c652, 3)),
+          properties: S.optional(__S(20899, __c653, 3)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -53860,7 +53860,7 @@ function __c646(j: number): any {
           systemData: S.optional(__S(96, __c3, 0)),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(20769, __c649, 1)),
+          properties: S.optional(__S(20801, __c650, 1)),
           kind: S.optional(S.String),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
@@ -53868,7 +53868,7 @@ function __c646(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsCreateOrUpdateResponse" });
   }
 }
-function __c647(j: number): any {
+function __c648(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53887,13 +53887,13 @@ function __c647(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(20704, __c647, 0)),
+          properties: S.optional(__S(20736, __c648, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomDnsSuffixConfiguration" });
   }
 }
-function __c648(j: number): any {
+function __c649(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53915,13 +53915,13 @@ function __c648(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(20736, __c648, 0)),
+          properties: S.optional(__S(20768, __c649, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AseV3NetworkingConfiguration" });
   }
 }
-function __c649(j: number): any {
+function __c650(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53937,7 +53937,7 @@ function __c649(j: number): any {
         S.Struct({
           provisioningState: S.optional(S.String),
           status: S.optional(S.String),
-          virtualNetwork: __S(20768, __c649, 0),
+          virtualNetwork: __S(20800, __c650, 0),
           internalLoadBalancingMode: S.optional(S.String),
           multiSize: S.optional(S.String),
           multiRoleCount: S.optional(S.Number),
@@ -53952,14 +53952,14 @@ function __c649(j: number): any {
           upgradePreference: S.optional(S.String),
           dedicatedHostCount: S.optional(S.Number),
           zoneRedundant: S.optional(S.Boolean),
-          customDnsSuffixConfiguration: S.optional(__S(20705, __c647, 1)),
-          networkingConfiguration: S.optional(__S(20737, __c648, 1)),
+          customDnsSuffixConfiguration: S.optional(__S(20737, __c648, 1)),
+          networkingConfiguration: S.optional(__S(20769, __c649, 1)),
           upgradeAvailability: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppServiceEnvironment" });
   }
 }
-function __c650(j: number): any {
+function __c651(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53971,7 +53971,7 @@ function __c650(j: number): any {
       ).annotate({ identifier: "CustomDnsSuffixConfigurationPropertiesInput" });
   }
 }
-function __c651(j: number): any {
+function __c652(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53984,7 +53984,7 @@ function __c651(j: number): any {
       ).annotate({ identifier: "AseV3NetworkingConfigurationPropertiesInput" });
   }
 }
-function __c652(j: number): any {
+function __c653(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53996,21 +53996,21 @@ function __c652(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(20800, __c650, 0)),
+          properties: S.optional(__S(20832, __c651, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomDnsSuffixConfigurationInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(20832, __c651, 0)),
+          properties: S.optional(__S(20864, __c652, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AseV3NetworkingConfigurationInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          virtualNetwork: __S(20864, __c652, 0),
+          virtualNetwork: __S(20896, __c653, 0),
           internalLoadBalancingMode: S.optional(S.String),
           multiSize: S.optional(S.String),
           ipsslAddressCount: S.optional(S.Number),
@@ -54021,13 +54021,13 @@ function __c652(j: number): any {
           upgradePreference: S.optional(S.String),
           dedicatedHostCount: S.optional(S.Number),
           zoneRedundant: S.optional(S.Boolean),
-          customDnsSuffixConfiguration: S.optional(__S(20865, __c652, 1)),
-          networkingConfiguration: S.optional(__S(20866, __c652, 2)),
+          customDnsSuffixConfiguration: S.optional(__S(20897, __c653, 1)),
+          networkingConfiguration: S.optional(__S(20898, __c653, 2)),
         }),
       ).annotate({ identifier: "AppServiceEnvironmentInput" });
   }
 }
-function __c653(j: number): any {
+function __c654(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54048,7 +54048,7 @@ function __c653(j: number): any {
       ).annotate({ identifier: "DeleteWebAppContinuousWebJobSlotRequest" });
   }
 }
-function __c654(j: number): any {
+function __c655(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54085,12 +54085,12 @@ function __c654(j: number): any {
           basePath: S.optional(S.String),
           relativePath: S.optional(S.String),
           relativePathParameters: S.optional(__S(11136, __c348, 0)),
-          queries: S.optional(__S(20929, __c654, 1)),
+          queries: S.optional(__S(20961, __c655, 1)),
         }),
       ).annotate({ identifier: "WorkflowTriggerCallbackUrl" });
   }
 }
-function __c655(j: number): any {
+function __c656(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54118,13 +54118,13 @@ function __c655(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20961, __c655, 1),
+          value: __S(20993, __c656, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowTriggerHistoryListResult" });
   }
 }
-function __c656(j: number): any {
+function __c657(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54151,13 +54151,13 @@ function __c656(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(20993, __c656, 1),
+          value: __S(21025, __c657, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowTriggerListResult" });
   }
 }
-function __c657(j: number): any {
+function __c658(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54183,13 +54183,13 @@ function __c657(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(21025, __c657, 1),
+          value: __S(21057, __c658, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowVersionListResult" });
   }
 }
-function __c658(j: number): any {
+function __c659(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54205,7 +54205,7 @@ function __c658(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21056, __c658, 0)),
+          properties: S.optional(__S(21088, __c659, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54231,7 +54231,7 @@ function __c658(j: number): any {
       ).annotate({ identifier: "MigrateWebAppMySqlResponse" });
   }
 }
-function __c659(j: number): any {
+function __c660(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54250,7 +54250,7 @@ function __c659(j: number): any {
           name: S.String.pipe(T.Label()),
           subscriptionName: S.String.pipe(T.Query()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21088, __c659, 0)),
+          properties: S.optional(__S(21120, __c660, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -54273,13 +54273,13 @@ function __c659(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(21090, __c659, 2)),
+          properties: S.optional(__S(21122, __c660, 2)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "MigrateWebAppStorageResponse" });
   }
 }
-function __c660(j: number): any {
+function __c661(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54299,7 +54299,7 @@ function __c660(j: number): any {
       ).annotate({ identifier: "MoveRequest" });
   }
 }
-function __c661(j: number): any {
+function __c662(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54319,7 +54319,7 @@ function __c661(j: number): any {
       ).annotate({ identifier: "PatchAiGatewayRequest" });
   }
 }
-function __c662(j: number): any {
+function __c663(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54335,7 +54335,7 @@ function __c662(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21184, __c662, 0)),
+          properties: S.optional(__S(21216, __c663, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54359,12 +54359,12 @@ function __c662(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(21186, __c662, 2)),
+          properties: S.optional(__S(21218, __c663, 2)),
         }),
       ).annotate({ identifier: "PreviewStaticSiteWorkflowResponse" });
   }
 }
-function __c663(j: number): any {
+function __c664(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54385,7 +54385,7 @@ function __c663(j: number): any {
       ).annotate({ identifier: "PutWebAppPrivateAccessVnetRequest" });
   }
 }
-function __c664(j: number): any {
+function __c665(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54405,7 +54405,7 @@ function __c664(j: number): any {
       ).annotate({ identifier: "DeleteWebAppDeploymentRequest" });
   }
 }
-function __c665(j: number): any {
+function __c666(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54427,7 +54427,7 @@ function __c665(j: number): any {
       ).annotate({ identifier: "PutWebAppPrivateAccessVnetSlotRequest" });
   }
 }
-function __c666(j: number): any {
+function __c667(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54446,7 +54446,7 @@ function __c666(j: number): any {
       ).annotate({ identifier: "RebootAppServiceEnvironmentRequest" });
   }
 }
-function __c667(j: number): any {
+function __c668(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54466,7 +54466,7 @@ function __c667(j: number): any {
       ).annotate({ identifier: "RebootAppServicePlanWorkerRequest" });
   }
 }
-function __c668(j: number): any {
+function __c669(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54486,7 +54486,7 @@ function __c668(j: number): any {
       ).annotate({ identifier: "RecoverWebAppSiteConfigurationSnapshotRequest" });
   }
 }
-function __c669(j: number): any {
+function __c670(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54507,7 +54507,7 @@ function __c669(j: number): any {
       ).annotate({ identifier: "RecoverWebAppSiteConfigurationSnapshotSlotRequest" });
   }
 }
-function __c670(j: number): any {
+function __c671(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54526,7 +54526,7 @@ function __c670(j: number): any {
       ).annotate({ identifier: "RefreshSiteSiloResourceSiteSilosRequest" });
   }
 }
-function __c671(j: number): any {
+function __c672(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54547,7 +54547,7 @@ function __c671(j: number): any {
       ).annotate({ identifier: "RegenerateWorkflowAccessKeyRequest" });
   }
 }
-function __c672(j: number): any {
+function __c673(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54578,7 +54578,7 @@ function __c672(j: number): any {
       ).annotate({ identifier: "DnlResourceNameAvailability" });
   }
 }
-function __c673(j: number): any {
+function __c674(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54588,7 +54588,7 @@ function __c673(j: number): any {
           name: S.String.pipe(T.Label()),
           functionAppName: S.String.pipe(T.Label()),
           isForced: S.optional(S.Boolean.pipe(T.Query())),
-          properties: S.optional(__S(21568, __c674, 0)),
+          properties: S.optional(__S(21600, __c675, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -54601,7 +54601,7 @@ function __c673(j: number): any {
       ).annotate({ identifier: "RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteRequest" });
   }
 }
-function __c674(j: number): any {
+function __c675(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54624,7 +54624,7 @@ function __c674(j: number): any {
       ).annotate({ identifier: "RegisterStaticSiteUserProvidedFunctionAppWithStaticSiteResponse" });
   }
 }
-function __c675(j: number): any {
+function __c676(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54635,7 +54635,7 @@ function __c675(j: number): any {
           environmentName: S.String.pipe(T.Label()),
           functionAppName: S.String.pipe(T.Label()),
           isForced: S.optional(S.Boolean.pipe(T.Query())),
-          properties: S.optional(__S(21568, __c674, 0)),
+          properties: S.optional(__S(21600, __c675, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -54650,7 +54650,7 @@ function __c675(j: number): any {
       });
   }
 }
-function __c676(j: number): any {
+function __c677(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54671,7 +54671,7 @@ function __c676(j: number): any {
       ).annotate({ identifier: "DeleteWebAppDeploymentSlotRequest" });
   }
 }
-function __c677(j: number): any {
+function __c678(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54688,7 +54688,7 @@ function __c677(j: number): any {
       ).annotate({ identifier: "ResetRecommendationAllFiltersRequest" });
   }
 }
-function __c678(j: number): any {
+function __c679(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54708,7 +54708,7 @@ function __c678(j: number): any {
       ).annotate({ identifier: "ResetRecommendationAllFiltersForHostingEnvironmentRequest" });
   }
 }
-function __c679(j: number): any {
+function __c680(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54727,7 +54727,7 @@ function __c679(j: number): any {
       ).annotate({ identifier: "ResetRecommendationAllFiltersForWebAppRequest" });
   }
 }
-function __c680(j: number): any {
+function __c681(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54743,7 +54743,7 @@ function __c680(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21760, __c680, 0)),
+          properties: S.optional(__S(21792, __c681, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54755,7 +54755,7 @@ function __c680(j: number): any {
       ).annotate({ identifier: "ResetStaticSiteStaticSiteApiKeyRequest" });
   }
 }
-function __c681(j: number): any {
+function __c682(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54774,7 +54774,7 @@ function __c681(j: number): any {
       ).annotate({ identifier: "ResetWebAppProductionSlotConfigRequest" });
   }
 }
-function __c682(j: number): any {
+function __c683(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54794,7 +54794,7 @@ function __c682(j: number): any {
       ).annotate({ identifier: "ResetWebAppSlotConfigurationSlotRequest" });
   }
 }
-function __c683(j: number): any {
+function __c684(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54814,7 +54814,7 @@ function __c683(j: number): any {
       ).annotate({ identifier: "RestartAppServicePlanWebAppsRequest" });
   }
 }
-function __c684(j: number): any {
+function __c685(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54835,7 +54835,7 @@ function __c684(j: number): any {
       ).annotate({ identifier: "RestartWebAppRequest" });
   }
 }
-function __c685(j: number): any {
+function __c686(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54857,7 +54857,7 @@ function __c685(j: number): any {
       ).annotate({ identifier: "RestartWebAppSlotRequest" });
   }
 }
-function __c686(j: number): any {
+function __c687(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54867,7 +54867,7 @@ function __c686(j: number): any {
           name: S.String.pipe(T.Label()),
           backupId: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54879,7 +54879,7 @@ function __c686(j: number): any {
       ).annotate({ identifier: "RestoreWebAppRequest" });
   }
 }
-function __c687(j: number): any {
+function __c688(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54899,7 +54899,7 @@ function __c687(j: number): any {
       ).annotate({ identifier: "RestoreRequestProperties" });
   }
 }
-function __c688(j: number): any {
+function __c689(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54919,7 +54919,7 @@ function __c688(j: number): any {
       ).annotate({ identifier: "DeleteWebAppDomainOwnershipIdentifierRequest" });
   }
 }
-function __c689(j: number): any {
+function __c690(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54928,7 +54928,7 @@ function __c689(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54940,7 +54940,7 @@ function __c689(j: number): any {
       ).annotate({ identifier: "RestoreWebAppFromBackupBlobRequest" });
   }
 }
-function __c690(j: number): any {
+function __c691(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54950,7 +54950,7 @@ function __c690(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54962,7 +54962,7 @@ function __c690(j: number): any {
       ).annotate({ identifier: "RestoreWebAppFromBackupBlobSlotRequest" });
   }
 }
-function __c691(j: number): any {
+function __c692(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54971,7 +54971,7 @@ function __c691(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(22144, __c692, 0)),
+          properties: S.optional(__S(22176, __c693, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -54983,7 +54983,7 @@ function __c691(j: number): any {
       ).annotate({ identifier: "RestoreWebAppFromDeletedAppRequest" });
   }
 }
-function __c692(j: number): any {
+function __c693(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -54996,7 +54996,7 @@ function __c692(j: number): any {
       ).annotate({ identifier: "DeletedAppRestoreRequestProperties" });
   }
 }
-function __c693(j: number): any {
+function __c694(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55006,7 +55006,7 @@ function __c693(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(22144, __c692, 0)),
+          properties: S.optional(__S(22176, __c693, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -55018,7 +55018,7 @@ function __c693(j: number): any {
       ).annotate({ identifier: "RestoreWebAppFromDeletedAppSlotRequest" });
   }
 }
-function __c694(j: number): any {
+function __c695(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55029,7 +55029,7 @@ function __c694(j: number): any {
           slot: S.String.pipe(T.Label()),
           backupId: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -55041,7 +55041,7 @@ function __c694(j: number): any {
       ).annotate({ identifier: "RestoreWebAppSlotRequest" });
   }
 }
-function __c695(j: number): any {
+function __c696(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55050,7 +55050,7 @@ function __c695(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(22273, __c696, 1)),
+          properties: S.optional(__S(22305, __c697, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -55062,7 +55062,7 @@ function __c695(j: number): any {
       ).annotate({ identifier: "RestoreWebAppSnapshotRequest" });
   }
 }
-function __c696(j: number): any {
+function __c697(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55075,7 +55075,7 @@ function __c696(j: number): any {
       return S.suspend(() =>
         S.Struct({
           snapshotTime: S.optional(S.String),
-          recoverySource: S.optional(__S(22272, __c696, 0)),
+          recoverySource: S.optional(__S(22304, __c697, 0)),
           overwrite: S.Boolean,
           recoverConfiguration: S.optional(S.Boolean),
           ignoreConflictingHostNames: S.optional(S.Boolean),
@@ -55084,7 +55084,7 @@ function __c696(j: number): any {
       ).annotate({ identifier: "SnapshotRestoreRequestProperties" });
   }
 }
-function __c697(j: number): any {
+function __c698(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55094,7 +55094,7 @@ function __c697(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(22273, __c696, 1)),
+          properties: S.optional(__S(22305, __c697, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -55106,7 +55106,7 @@ function __c697(j: number): any {
       ).annotate({ identifier: "RestoreWebAppSnapshotSlotRequest" });
   }
 }
-function __c698(j: number): any {
+function __c699(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55127,7 +55127,7 @@ function __c698(j: number): any {
       ).annotate({ identifier: "ResumeAppServiceEnvironmentRequest" });
   }
 }
-function __c699(j: number): any {
+function __c700(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55147,7 +55147,7 @@ function __c699(j: number): any {
       ).annotate({ identifier: "RunWebAppTriggeredWebJobRequest" });
   }
 }
-function __c700(j: number): any {
+function __c701(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55168,7 +55168,7 @@ function __c700(j: number): any {
       ).annotate({ identifier: "RunWebAppTriggeredWebJobSlotRequest" });
   }
 }
-function __c701(j: number): any {
+function __c702(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55189,7 +55189,7 @@ function __c701(j: number): any {
       ).annotate({ identifier: "DeleteWebAppDomainOwnershipIdentifierSlotRequest" });
   }
 }
-function __c702(j: number): any {
+function __c703(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55210,7 +55210,7 @@ function __c702(j: number): any {
           siloName: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(22464, __c702, 0)),
+          properties: S.optional(__S(22496, __c703, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -55237,7 +55237,7 @@ function __c702(j: number): any {
       ).annotate({ identifier: "ServerFarmSiloResourcesCreateOrUpdateServerFarmSiloResponse" });
   }
 }
-function __c703(j: number): any {
+function __c704(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55261,7 +55261,7 @@ function __c703(j: number): any {
       ).annotate({ identifier: "SiteCertificatesCreateOrUpdateRequest" });
   }
 }
-function __c704(j: number): any {
+function __c705(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55286,7 +55286,7 @@ function __c704(j: number): any {
       ).annotate({ identifier: "SiteCertificatesCreateOrUpdateSlotRequest" });
   }
 }
-function __c705(j: number): any {
+function __c706(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55309,7 +55309,7 @@ function __c705(j: number): any {
           siloName: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(22560, __c705, 0)),
+          properties: S.optional(__S(22592, __c706, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -55336,7 +55336,7 @@ function __c705(j: number): any {
       ).annotate({ identifier: "SiteSiloResourcesCreateOrUpdateSiteSiloResponse" });
   }
 }
-function __c706(j: number): any {
+function __c707(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55360,7 +55360,7 @@ function __c706(j: number): any {
       });
   }
 }
-function __c707(j: number): any {
+function __c708(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55379,7 +55379,7 @@ function __c707(j: number): any {
       ).annotate({ identifier: "StartAppServicePlanWebAppsRequest" });
   }
 }
-function __c708(j: number): any {
+function __c709(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55398,7 +55398,7 @@ function __c708(j: number): any {
       ).annotate({ identifier: "StartWebAppRequest" });
   }
 }
-function __c709(j: number): any {
+function __c710(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55418,7 +55418,7 @@ function __c709(j: number): any {
       ).annotate({ identifier: "StartWebAppContinuousWebJobRequest" });
   }
 }
-function __c710(j: number): any {
+function __c711(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55439,7 +55439,7 @@ function __c710(j: number): any {
       ).annotate({ identifier: "StartWebAppContinuousWebJobSlotRequest" });
   }
 }
-function __c711(j: number): any {
+function __c712(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55461,7 +55461,7 @@ function __c711(j: number): any {
       ).annotate({ identifier: "StartWebAppNetworkTraceRequest" });
   }
 }
-function __c712(j: number): any {
+function __c713(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55481,7 +55481,7 @@ function __c712(j: number): any {
       ).annotate({ identifier: "DeleteWebAppFunctionRequest" });
   }
 }
-function __c713(j: number): any {
+function __c714(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55504,7 +55504,7 @@ function __c713(j: number): any {
       ).annotate({ identifier: "StartWebAppNetworkTraceSlotRequest" });
   }
 }
-function __c714(j: number): any {
+function __c715(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55524,7 +55524,7 @@ function __c714(j: number): any {
       ).annotate({ identifier: "StartWebAppSlotRequest" });
   }
 }
-function __c715(j: number): any {
+function __c716(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55546,7 +55546,7 @@ function __c715(j: number): any {
       ).annotate({ identifier: "StartWebAppWebSiteNetworkTraceRequest" });
   }
 }
-function __c716(j: number): any {
+function __c717(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55568,7 +55568,7 @@ function __c716(j: number): any {
       ).annotate({ identifier: "StartWebAppWebSiteNetworkTraceOperationRequest" });
   }
 }
-function __c717(j: number): any {
+function __c718(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55591,7 +55591,7 @@ function __c717(j: number): any {
       ).annotate({ identifier: "StartWebAppWebSiteNetworkTraceOperationSlotRequest" });
   }
 }
-function __c718(j: number): any {
+function __c719(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55614,7 +55614,7 @@ function __c718(j: number): any {
       ).annotate({ identifier: "StartWebAppWebSiteNetworkTraceSlotRequest" });
   }
 }
-function __c719(j: number): any {
+function __c720(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55636,7 +55636,7 @@ function __c719(j: number): any {
       ).annotate({ identifier: "StaticSitesApproveOrRejectPrivateEndpointConnectionRequest" });
   }
 }
-function __c720(j: number): any {
+function __c721(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55654,7 +55654,7 @@ function __c720(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           basicAuthName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23040, __c720, 0)),
+          properties: S.optional(__S(23072, __c721, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -55667,7 +55667,7 @@ function __c720(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateBasicAuthRequest" });
   }
 }
-function __c721(j: number): any {
+function __c722(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55677,7 +55677,7 @@ function __c721(j: number): any {
           name: S.String.pipe(T.Label()),
           environmentName: S.String.pipe(T.Label()),
           databaseConnectionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23104, __c722, 0)),
+          properties: S.optional(__S(23136, __c723, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -55690,7 +55690,7 @@ function __c721(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateBuildDatabaseConnectionRequest" });
   }
 }
-function __c722(j: number): any {
+function __c723(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55703,7 +55703,7 @@ function __c722(j: number): any {
       ).annotate({ identifier: "DatabaseConnectionPropertiesInput" });
   }
 }
-function __c723(j: number): any {
+function __c724(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55712,7 +55712,7 @@ function __c723(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           databaseConnectionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23104, __c722, 0)),
+          properties: S.optional(__S(23136, __c723, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -55725,7 +55725,7 @@ function __c723(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateDatabaseConnectionRequest" });
   }
 }
-function __c724(j: number): any {
+function __c725(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55746,7 +55746,7 @@ function __c724(j: number): any {
       ).annotate({ identifier: "DeleteWebAppFunctionSecretRequest" });
   }
 }
-function __c725(j: number): any {
+function __c726(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55756,9 +55756,9 @@ function __c725(j: number): any {
           name: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(23232, __c726, 0)),
+          properties: S.optional(__S(23264, __c727, 0)),
           kind: S.optional(S.String),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           identity: S.optional(__S(289, __c9, 1)),
         }).pipe(
           T.Http({
@@ -55780,14 +55780,14 @@ function __c725(j: number): any {
           location: S.String,
           properties: S.optional(__S(4740, __c148, 4)),
           kind: S.optional(S.String),
-          sku: S.optional(__S(24864, __c777, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           identity: S.optional(__S(15874, __c496, 2)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "StaticSitesCreateOrUpdateStaticSiteResponse" });
   }
 }
-function __c726(j: number): any {
+function __c727(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55806,7 +55806,7 @@ function __c726(j: number): any {
       ).annotate({ identifier: "StaticSiteInput" });
   }
 }
-function __c727(j: number): any {
+function __c728(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55827,7 +55827,7 @@ function __c727(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateStaticSiteAppSettingsRequest" });
   }
 }
-function __c728(j: number): any {
+function __c729(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55849,7 +55849,7 @@ function __c728(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateStaticSiteBuildAppSettingsRequest" });
   }
 }
-function __c729(j: number): any {
+function __c730(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55873,7 +55873,7 @@ function __c729(j: number): any {
       });
   }
 }
-function __c730(j: number): any {
+function __c731(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55883,7 +55883,7 @@ function __c730(j: number): any {
           name: S.String.pipe(T.Label()),
           domainName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(23392, __c731, 0)),
+          properties: S.optional(__S(23424, __c732, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -55907,7 +55907,7 @@ function __c730(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateStaticSiteCustomDomainResponse" });
   }
 }
-function __c731(j: number): any {
+function __c732(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55917,7 +55917,7 @@ function __c731(j: number): any {
       ).annotate({ identifier: "StaticSiteCustomDomainRequestPropertiesARMResourceProperties" });
   }
 }
-function __c732(j: number): any {
+function __c733(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55938,7 +55938,7 @@ function __c732(j: number): any {
       ).annotate({ identifier: "StaticSitesCreateOrUpdateStaticSiteFunctionAppSettingsRequest" });
   }
 }
-function __c733(j: number): any {
+function __c734(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55959,7 +55959,7 @@ function __c733(j: number): any {
       ).annotate({ identifier: "StaticSitesGetPrivateEndpointConnectionListRequest" });
   }
 }
-function __c734(j: number): any {
+function __c735(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55968,7 +55968,7 @@ function __c734(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           linkedBackendName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23552, __c736, 0)),
+          properties: S.optional(__S(23584, __c737, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -55981,7 +55981,7 @@ function __c734(j: number): any {
       ).annotate({ identifier: "StaticSitesLinkBackendRequest" });
   }
 }
-function __c735(j: number): any {
+function __c736(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55997,7 +55997,7 @@ function __c735(j: number): any {
       ).annotate({ identifier: "StaticSitesLinkBackendResponse" });
   }
 }
-function __c736(j: number): any {
+function __c737(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56008,7 +56008,7 @@ function __c736(j: number): any {
       ).annotate({ identifier: "StaticSiteLinkedBackendARMResourcePropertiesInput" });
   }
 }
-function __c737(j: number): any {
+function __c738(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56018,7 +56018,7 @@ function __c737(j: number): any {
           name: S.String.pipe(T.Label()),
           environmentName: S.String.pipe(T.Label()),
           linkedBackendName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23552, __c736, 0)),
+          properties: S.optional(__S(23584, __c737, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -56031,7 +56031,7 @@ function __c737(j: number): any {
       ).annotate({ identifier: "StaticSitesLinkBackendToBuildRequest" });
   }
 }
-function __c738(j: number): any {
+function __c739(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56050,7 +56050,7 @@ function __c738(j: number): any {
       ).annotate({ identifier: "StopAppServicePlanWebAppsRequest" });
   }
 }
-function __c739(j: number): any {
+function __c740(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56072,7 +56072,7 @@ function __c739(j: number): any {
       ).annotate({ identifier: "DeleteWebAppFunctionSecretSlotRequest" });
   }
 }
-function __c740(j: number): any {
+function __c741(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56091,7 +56091,7 @@ function __c740(j: number): any {
       ).annotate({ identifier: "StopWebAppRequest" });
   }
 }
-function __c741(j: number): any {
+function __c742(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56111,7 +56111,7 @@ function __c741(j: number): any {
       ).annotate({ identifier: "StopWebAppContinuousWebJobRequest" });
   }
 }
-function __c742(j: number): any {
+function __c743(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56132,7 +56132,7 @@ function __c742(j: number): any {
       ).annotate({ identifier: "StopWebAppContinuousWebJobSlotRequest" });
   }
 }
-function __c743(j: number): any {
+function __c744(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56151,7 +56151,7 @@ function __c743(j: number): any {
       ).annotate({ identifier: "StopWebAppNetworkTraceRequest" });
   }
 }
-function __c744(j: number): any {
+function __c745(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56171,7 +56171,7 @@ function __c744(j: number): any {
       ).annotate({ identifier: "StopWebAppNetworkTraceSlotRequest" });
   }
 }
-function __c745(j: number): any {
+function __c746(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56191,7 +56191,7 @@ function __c745(j: number): any {
       ).annotate({ identifier: "StopWebAppSlotRequest" });
   }
 }
-function __c746(j: number): any {
+function __c747(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56210,7 +56210,7 @@ function __c746(j: number): any {
       ).annotate({ identifier: "StopWebAppWebSiteNetworkTraceRequest" });
   }
 }
-function __c747(j: number): any {
+function __c748(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56230,7 +56230,7 @@ function __c747(j: number): any {
       ).annotate({ identifier: "StopWebAppWebSiteNetworkTraceSlotRequest" });
   }
 }
-function __c748(j: number): any {
+function __c749(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56251,7 +56251,7 @@ function __c748(j: number): any {
       ).annotate({ identifier: "SuspendAppServiceEnvironmentRequest" });
   }
 }
-function __c749(j: number): any {
+function __c750(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56273,7 +56273,7 @@ function __c749(j: number): any {
       ).annotate({ identifier: "SwapWebAppSlotSlotRequest" });
   }
 }
-function __c750(j: number): any {
+function __c751(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56293,7 +56293,7 @@ function __c750(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHostNameBindingRequest" });
   }
 }
-function __c751(j: number): any {
+function __c752(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56314,7 +56314,7 @@ function __c751(j: number): any {
       ).annotate({ identifier: "SwapWebAppSlotWithProductionRequest" });
   }
 }
-function __c752(j: number): any {
+function __c753(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56333,7 +56333,7 @@ function __c752(j: number): any {
       ).annotate({ identifier: "SyncWebAppFunctionsRequest" });
   }
 }
-function __c753(j: number): any {
+function __c754(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56353,7 +56353,7 @@ function __c753(j: number): any {
       ).annotate({ identifier: "SyncWebAppFunctionsSlotRequest" });
   }
 }
-function __c754(j: number): any {
+function __c755(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56372,7 +56372,7 @@ function __c754(j: number): any {
       ).annotate({ identifier: "SyncWebAppFunctionTriggersRequest" });
   }
 }
-function __c755(j: number): any {
+function __c756(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56392,7 +56392,7 @@ function __c755(j: number): any {
       ).annotate({ identifier: "SyncWebAppFunctionTriggersSlotRequest" });
   }
 }
-function __c756(j: number): any {
+function __c757(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56411,7 +56411,7 @@ function __c756(j: number): any {
       ).annotate({ identifier: "SyncWebAppRepositoryRequest" });
   }
 }
-function __c757(j: number): any {
+function __c758(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56431,7 +56431,7 @@ function __c757(j: number): any {
       ).annotate({ identifier: "SyncWebAppRepositorySlotRequest" });
   }
 }
-function __c758(j: number): any {
+function __c759(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56450,7 +56450,7 @@ function __c758(j: number): any {
       ).annotate({ identifier: "TestAppServiceEnvironmentUpgradeAvailableNotificationRequest" });
   }
 }
-function __c759(j: number): any {
+function __c760(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56471,7 +56471,7 @@ function __c759(j: number): any {
       ).annotate({ identifier: "TriggerRunWorkflowRequest" });
   }
 }
-function __c760(j: number): any {
+function __c761(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56492,7 +56492,7 @@ function __c760(j: number): any {
       ).annotate({ identifier: "UnlinkStaticSiteBackendRequest" });
   }
 }
-function __c761(j: number): any {
+function __c762(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56513,7 +56513,7 @@ function __c761(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHostNameBindingSlotRequest" });
   }
 }
-function __c762(j: number): any {
+function __c763(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56535,7 +56535,7 @@ function __c762(j: number): any {
       ).annotate({ identifier: "UnlinkStaticSiteBackendFromBuildRequest" });
   }
 }
-function __c763(j: number): any {
+function __c764(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56544,7 +56544,7 @@ function __c763(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(20867, __c652, 3)),
+          properties: S.optional(__S(20899, __c653, 3)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -56554,29 +56554,6 @@ function __c763(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateAppServiceEnvironmentRequest" });
-  }
-}
-function __c764(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(20800, __c650, 0)),
-          kind: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/configurations/customdnssuffix",
-            code: 200,
-            apiVersion: "2026-08-01",
-          }),
-        ),
-      ).annotate({
-        identifier: "UpdateAppServiceEnvironmentAseCustomDnsSuffixConfigurationRequest",
-      });
   }
 }
 function __c765(j: number): any {
@@ -56592,12 +56569,14 @@ function __c765(j: number): any {
         }).pipe(
           T.Http({
             method: "PUT",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/configurations/networking",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/configurations/customdnssuffix",
             code: 200,
             apiVersion: "2026-08-01",
           }),
         ),
-      ).annotate({ identifier: "UpdateAppServiceEnvironmentAseNetworkingConfigurationRequest" });
+      ).annotate({
+        identifier: "UpdateAppServiceEnvironmentAseCustomDnsSuffixConfigurationRequest",
+      });
   }
 }
 function __c766(j: number): any {
@@ -56608,8 +56587,29 @@ function __c766(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(24928, __c779, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(20864, __c652, 0)),
+          kind: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/configurations/networking",
+            code: 200,
+            apiVersion: "2026-08-01",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAppServiceEnvironmentAseNetworkingConfigurationRequest" });
+  }
+}
+function __c767(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          properties: S.optional(__S(24960, __c780, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -56622,7 +56622,7 @@ function __c766(j: number): any {
       ).annotate({ identifier: "UpdateAppServiceEnvironmentMultiRolePoolRequest" });
   }
 }
-function __c767(j: number): any {
+function __c768(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56631,8 +56631,8 @@ function __c767(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           workerPoolName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(24928, __c779, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(24960, __c780, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -56645,7 +56645,7 @@ function __c767(j: number): any {
       ).annotate({ identifier: "UpdateAppServiceEnvironmentWorkerPoolRequest" });
   }
 }
-function __c768(j: number): any {
+function __c769(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56674,7 +56674,7 @@ function __c768(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(24576, __c768, 0)),
+          properties: S.optional(__S(24608, __c769, 0)),
           identity: S.optional(__S(289, __c9, 1)),
         }).pipe(
           T.Http({
@@ -56687,7 +56687,7 @@ function __c768(j: number): any {
       ).annotate({ identifier: "UpdateAppServicePlanRequest" });
   }
 }
-function __c769(j: number): any {
+function __c770(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56710,7 +56710,7 @@ function __c769(j: number): any {
       ).annotate({ identifier: "UpdateAppServicePlanVnetGatewayRequest" });
   }
 }
-function __c770(j: number): any {
+function __c771(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56733,7 +56733,7 @@ function __c770(j: number): any {
       ).annotate({ identifier: "UpdateAppServicePlanVnetRouteRequest" });
   }
 }
-function __c771(j: number): any {
+function __c772(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56742,7 +56742,7 @@ function __c771(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(24704, __c772, 0)),
+          properties: S.optional(__S(24736, __c773, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -56754,7 +56754,7 @@ function __c771(j: number): any {
       ).annotate({ identifier: "UpdateCertificateRequest" });
   }
 }
-function __c772(j: number): any {
+function __c773(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56770,7 +56770,7 @@ function __c772(j: number): any {
       ).annotate({ identifier: "CertificatePatchResourcePropertiesInput" });
   }
 }
-function __c773(j: number): any {
+function __c774(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56778,8 +56778,8 @@ function __c773(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(24928, __c779, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(24960, __c780, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -56792,7 +56792,7 @@ function __c773(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsCreateOrUpdateMultiRolePoolRequest" });
   }
 }
-function __c774(j: number): any {
+function __c775(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56801,15 +56801,15 @@ function __c774(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(24896, __c778, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(24928, __c779, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
           location: S.optional(S.String.pipe(T.Header("Location"))),
         }),
       ).annotate({ identifier: "AppServiceEnvironmentsCreateOrUpdateMultiRolePoolResponse" });
   }
 }
-function __c775(j: number): any {
+function __c776(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56820,10 +56820,10 @@ function __c775(j: number): any {
         }),
       ).annotate({ identifier: "Capability" });
     case 1:
-      return S.Array(__S(24800, __c775, 0));
+      return S.Array(__S(24832, __c776, 0));
   }
 }
-function __c776(j: number): any {
+function __c777(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56837,7 +56837,7 @@ function __c776(j: number): any {
       ).annotate({ identifier: "SkuCapacity" });
   }
 }
-function __c777(j: number): any {
+function __c778(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56847,14 +56847,14 @@ function __c777(j: number): any {
           size: S.optional(S.String),
           family: S.optional(S.String),
           capacity: S.optional(S.Number),
-          skuCapacity: S.optional(__S(24832, __c776, 0)),
+          skuCapacity: S.optional(__S(24864, __c777, 0)),
           locations: S.optional(__S(11136, __c348, 0)),
-          capabilities: S.optional(__S(24801, __c775, 1)),
+          capabilities: S.optional(__S(24833, __c776, 1)),
         }),
       ).annotate({ identifier: "SkuDescription" });
   }
 }
-function __c778(j: number): any {
+function __c779(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56868,7 +56868,7 @@ function __c778(j: number): any {
       ).annotate({ identifier: "WorkerPool" });
   }
 }
-function __c779(j: number): any {
+function __c780(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56881,7 +56881,7 @@ function __c779(j: number): any {
       ).annotate({ identifier: "WorkerPoolInput" });
   }
 }
-function __c780(j: number): any {
+function __c781(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56902,7 +56902,7 @@ function __c780(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHostSecretRequest" });
   }
 }
-function __c781(j: number): any {
+function __c782(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56922,7 +56922,7 @@ function __c781(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(24992, __c781, 0)),
+          properties: S.optional(__S(25024, __c782, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -56934,7 +56934,7 @@ function __c781(j: number): any {
       ).annotate({ identifier: "UpdateKubeEnvironmentRequest" });
   }
 }
-function __c782(j: number): any {
+function __c783(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56954,7 +56954,7 @@ function __c782(j: number): any {
       ).annotate({ identifier: "UpdateManagedTrafficConfigResourceManagedTrafficConfigRequest" });
   }
 }
-function __c783(j: number): any {
+function __c784(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56972,7 +56972,7 @@ function __c783(j: number): any {
       ).annotate({ identifier: "UpdatePublishingUserRequest" });
   }
 }
-function __c784(j: number): any {
+function __c785(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56993,7 +56993,7 @@ function __c784(j: number): any {
       ).annotate({ identifier: "UpdateServerFarmSiloResourceServerFarmSiloRequest" });
   }
 }
-function __c785(j: number): any {
+function __c786(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57003,7 +57003,7 @@ function __c785(j: number): any {
           name: S.String.pipe(T.Label()),
           certificateName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(24704, __c772, 0)),
+          properties: S.optional(__S(24736, __c773, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57015,7 +57015,7 @@ function __c785(j: number): any {
       ).annotate({ identifier: "UpdateSiteCertificateRequest" });
   }
 }
-function __c786(j: number): any {
+function __c787(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57026,7 +57026,7 @@ function __c786(j: number): any {
           slot: S.String.pipe(T.Label()),
           certificateName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(24704, __c772, 0)),
+          properties: S.optional(__S(24736, __c773, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57038,7 +57038,7 @@ function __c786(j: number): any {
       ).annotate({ identifier: "UpdateSiteCertificateSlotRequest" });
   }
 }
-function __c787(j: number): any {
+function __c788(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57059,7 +57059,7 @@ function __c787(j: number): any {
       ).annotate({ identifier: "UpdateSiteSiloResourceSiteSiloRequest" });
   }
 }
-function __c788(j: number): any {
+function __c789(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57083,7 +57083,7 @@ function __c788(j: number): any {
       });
   }
 }
-function __c789(j: number): any {
+function __c790(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57102,7 +57102,7 @@ function __c789(j: number): any {
       ).annotate({ identifier: "UpdateSourceControlRequest" });
   }
 }
-function __c790(j: number): any {
+function __c791(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57112,7 +57112,7 @@ function __c790(j: number): any {
           name: S.String.pipe(T.Label()),
           environmentName: S.String.pipe(T.Label()),
           databaseConnectionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25312, __c791, 0)),
+          properties: S.optional(__S(25344, __c792, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57124,7 +57124,7 @@ function __c790(j: number): any {
       ).annotate({ identifier: "UpdateStaticSiteBuildDatabaseConnectionRequest" });
   }
 }
-function __c791(j: number): any {
+function __c792(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57137,7 +57137,7 @@ function __c791(j: number): any {
       ).annotate({ identifier: "DatabaseConnectionPatchRequestProperties" });
   }
 }
-function __c792(j: number): any {
+function __c793(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57159,7 +57159,7 @@ function __c792(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHostSecretSlotRequest" });
   }
 }
-function __c793(j: number): any {
+function __c794(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57168,7 +57168,7 @@ function __c793(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           databaseConnectionName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25312, __c791, 0)),
+          properties: S.optional(__S(25344, __c792, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57180,7 +57180,7 @@ function __c793(j: number): any {
       ).annotate({ identifier: "UpdateStaticSiteDatabaseConnectionRequest" });
   }
 }
-function __c794(j: number): any {
+function __c795(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57189,7 +57189,7 @@ function __c794(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(23232, __c726, 0)),
+          properties: S.optional(__S(23264, __c727, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57201,7 +57201,7 @@ function __c794(j: number): any {
       ).annotate({ identifier: "UpdateStaticSiteStaticSiteRequest" });
   }
 }
-function __c795(j: number): any {
+function __c796(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57218,7 +57218,7 @@ function __c795(j: number): any {
           authprovider: S.String.pipe(T.Label()),
           userid: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(25440, __c795, 0)),
+          properties: S.optional(__S(25472, __c796, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -57230,7 +57230,7 @@ function __c795(j: number): any {
       ).annotate({ identifier: "UpdateStaticSiteStaticSiteUserRequest" });
   }
 }
-function __c796(j: number): any {
+function __c797(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57239,7 +57239,7 @@ function __c796(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(25536, __c798, 0)),
+          properties: S.optional(__S(25568, __c799, 0)),
           identity: S.optional(__S(289, __c9, 1)),
         }).pipe(
           T.Http({
@@ -57252,7 +57252,7 @@ function __c796(j: number): any {
       ).annotate({ identifier: "UpdateWebAppRequest" });
   }
 }
-function __c797(j: number): any {
+function __c798(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57308,7 +57308,7 @@ function __c797(j: number): any {
           vnetRouteAllEnabled: S.optional(S.Boolean),
           vnetPrivatePortsCount: S.optional(S.Number),
           cors: S.optional(__S(16024, __c500, 24)),
-          push: S.optional(__S(25504, __c797, 0)),
+          push: S.optional(__S(25536, __c798, 0)),
           apiDefinition: S.optional(__S(16025, __c500, 25)),
           apiManagementConfig: S.optional(__S(11168, __c349, 0)),
           autoSwapSlotName: S.optional(S.String),
@@ -57340,7 +57340,7 @@ function __c797(j: number): any {
       ).annotate({ identifier: "SiteConfigInput" });
   }
 }
-function __c798(j: number): any {
+function __c799(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57352,8 +57352,8 @@ function __c798(j: number): any {
           reserved: S.optional(S.Boolean),
           isXenon: S.optional(S.Boolean),
           hyperV: S.optional(S.Boolean),
-          dnsConfiguration: S.optional(__S(25568, __c799, 0)),
-          siteConfig: S.optional(__S(25505, __c797, 1)),
+          dnsConfiguration: S.optional(__S(25600, __c800, 0)),
+          siteConfig: S.optional(__S(25537, __c798, 1)),
           aiIntegration: S.optional(__S(16084, __c502, 20)),
           scmSiteAlsoStopped: S.optional(S.Boolean),
           hostingEnvironmentProfile: S.optional(__S(11168, __c349, 0)),
@@ -57377,7 +57377,7 @@ function __c798(j: number): any {
       ).annotate({ identifier: "SitePatchResourcePropertiesInput" });
   }
 }
-function __c799(j: number): any {
+function __c800(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57391,7 +57391,7 @@ function __c799(j: number): any {
       ).annotate({ identifier: "SiteDnsConfigInput" });
   }
 }
-function __c800(j: number): any {
+function __c801(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57412,7 +57412,7 @@ function __c800(j: number): any {
       ).annotate({ identifier: "UpdateWebAppApplicationSettingsRequest" });
   }
 }
-function __c801(j: number): any {
+function __c802(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57434,7 +57434,7 @@ function __c801(j: number): any {
       ).annotate({ identifier: "UpdateWebAppApplicationSettingsSlotRequest" });
   }
 }
-function __c802(j: number): any {
+function __c803(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57455,7 +57455,7 @@ function __c802(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAuthSettingsRequest" });
   }
 }
-function __c803(j: number): any {
+function __c804(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57477,7 +57477,7 @@ function __c803(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAuthSettingsSlotRequest" });
   }
 }
-function __c804(j: number): any {
+function __c805(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57498,7 +57498,7 @@ function __c804(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAuthSettingsV2Request" });
   }
 }
-function __c805(j: number): any {
+function __c806(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57520,7 +57520,7 @@ function __c805(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAuthSettingsV2SlotRequest" });
   }
 }
-function __c806(j: number): any {
+function __c807(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57541,7 +57541,7 @@ function __c806(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHybridConnectionRequest" });
   }
 }
-function __c807(j: number): any {
+function __c808(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57562,7 +57562,7 @@ function __c807(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAzureStorageAccountsRequest" });
   }
 }
-function __c808(j: number): any {
+function __c809(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57584,7 +57584,7 @@ function __c808(j: number): any {
       ).annotate({ identifier: "UpdateWebAppAzureStorageAccountsSlotRequest" });
   }
 }
-function __c809(j: number): any {
+function __c810(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57605,7 +57605,7 @@ function __c809(j: number): any {
       ).annotate({ identifier: "UpdateWebAppBackupConfigurationRequest" });
   }
 }
-function __c810(j: number): any {
+function __c811(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57627,7 +57627,7 @@ function __c810(j: number): any {
       ).annotate({ identifier: "UpdateWebAppBackupConfigurationSlotRequest" });
   }
 }
-function __c811(j: number): any {
+function __c812(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57635,7 +57635,7 @@ function __c811(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25505, __c797, 1)),
+          properties: S.optional(__S(25537, __c798, 1)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -57648,7 +57648,7 @@ function __c811(j: number): any {
       ).annotate({ identifier: "UpdateWebAppConfigurationRequest" });
   }
 }
-function __c812(j: number): any {
+function __c813(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57657,7 +57657,7 @@ function __c812(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25505, __c797, 1)),
+          properties: S.optional(__S(25537, __c798, 1)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -57670,7 +57670,7 @@ function __c812(j: number): any {
       ).annotate({ identifier: "UpdateWebAppConfigurationSlotRequest" });
   }
 }
-function __c813(j: number): any {
+function __c814(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57691,7 +57691,7 @@ function __c813(j: number): any {
       ).annotate({ identifier: "UpdateWebAppConnectionStringsRequest" });
   }
 }
-function __c814(j: number): any {
+function __c815(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57713,7 +57713,7 @@ function __c814(j: number): any {
       ).annotate({ identifier: "UpdateWebAppConnectionStringsSlotRequest" });
   }
 }
-function __c815(j: number): any {
+function __c816(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57734,7 +57734,7 @@ function __c815(j: number): any {
       ).annotate({ identifier: "UpdateWebAppDiagnosticLogsConfigRequest" });
   }
 }
-function __c816(j: number): any {
+function __c817(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57756,7 +57756,7 @@ function __c816(j: number): any {
       ).annotate({ identifier: "UpdateWebAppDiagnosticLogsConfigSlotRequest" });
   }
 }
-function __c817(j: number): any {
+function __c818(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57778,7 +57778,7 @@ function __c817(j: number): any {
       ).annotate({ identifier: "DeleteWebAppHybridConnectionSlotRequest" });
   }
 }
-function __c818(j: number): any {
+function __c819(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57800,7 +57800,7 @@ function __c818(j: number): any {
       ).annotate({ identifier: "UpdateWebAppDomainOwnershipIdentifierRequest" });
   }
 }
-function __c819(j: number): any {
+function __c820(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57823,7 +57823,7 @@ function __c819(j: number): any {
       ).annotate({ identifier: "UpdateWebAppDomainOwnershipIdentifierSlotRequest" });
   }
 }
-function __c820(j: number): any {
+function __c821(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57844,7 +57844,7 @@ function __c820(j: number): any {
       ).annotate({ identifier: "UpdateWebAppFtpAllowedRequest" });
   }
 }
-function __c821(j: number): any {
+function __c822(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57866,7 +57866,7 @@ function __c821(j: number): any {
       ).annotate({ identifier: "UpdateWebAppFtpAllowedSlotRequest" });
   }
 }
-function __c822(j: number): any {
+function __c823(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57889,7 +57889,7 @@ function __c822(j: number): any {
       ).annotate({ identifier: "UpdateWebAppHybridConnectionRequest" });
   }
 }
-function __c823(j: number): any {
+function __c824(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57913,7 +57913,7 @@ function __c823(j: number): any {
       ).annotate({ identifier: "UpdateWebAppHybridConnectionSlotRequest" });
   }
 }
-function __c824(j: number): any {
+function __c825(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57932,7 +57932,7 @@ function __c824(j: number): any {
       ).annotate({ identifier: "UpdateWebAppMachineKeyRequest" });
   }
 }
-function __c825(j: number): any {
+function __c826(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57953,7 +57953,7 @@ function __c825(j: number): any {
       ).annotate({ identifier: "UpdateWebAppMetadataRequest" });
   }
 }
-function __c826(j: number): any {
+function __c827(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57975,7 +57975,7 @@ function __c826(j: number): any {
       ).annotate({ identifier: "UpdateWebAppMetadataSlotRequest" });
   }
 }
-function __c827(j: number): any {
+function __c828(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57997,7 +57997,7 @@ function __c827(j: number): any {
       ).annotate({ identifier: "UpdateWebAppRelayServiceConnectionRequest" });
   }
 }
-function __c828(j: number): any {
+function __c829(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58018,7 +58018,7 @@ function __c828(j: number): any {
       ).annotate({ identifier: "DeleteWebAppInstanceFunctionSlotRequest" });
   }
 }
-function __c829(j: number): any {
+function __c830(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58041,7 +58041,7 @@ function __c829(j: number): any {
       ).annotate({ identifier: "UpdateWebAppRelayServiceConnectionSlotRequest" });
   }
 }
-function __c830(j: number): any {
+function __c831(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58062,7 +58062,7 @@ function __c830(j: number): any {
       ).annotate({ identifier: "UpdateWebAppScmAllowedRequest" });
   }
 }
-function __c831(j: number): any {
+function __c832(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58084,7 +58084,7 @@ function __c831(j: number): any {
       ).annotate({ identifier: "UpdateWebAppScmAllowedSlotRequest" });
   }
 }
-function __c832(j: number): any {
+function __c833(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58105,7 +58105,7 @@ function __c832(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSitePushSettingsRequest" });
   }
 }
-function __c833(j: number): any {
+function __c834(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58127,7 +58127,7 @@ function __c833(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSitePushSettingsSlotRequest" });
   }
 }
-function __c834(j: number): any {
+function __c835(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58137,7 +58137,7 @@ function __c834(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(25536, __c798, 0)),
+          properties: S.optional(__S(25568, __c799, 0)),
           identity: S.optional(__S(289, __c9, 1)),
         }).pipe(
           T.Http({
@@ -58150,7 +58150,7 @@ function __c834(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSlotRequest" });
   }
 }
-function __c835(j: number): any {
+function __c836(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58158,7 +58158,7 @@ function __c835(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(19296, __c603, 0)),
+          properties: S.optional(__S(19328, __c604, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -58171,7 +58171,7 @@ function __c835(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSlotConfigurationNamesRequest" });
   }
 }
-function __c836(j: number): any {
+function __c837(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58192,7 +58192,7 @@ function __c836(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSourceControlRequest" });
   }
 }
-function __c837(j: number): any {
+function __c838(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58214,7 +58214,7 @@ function __c837(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSourceControlSlotRequest" });
   }
 }
-function __c838(j: number): any {
+function __c839(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58235,7 +58235,7 @@ function __c838(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSwiftVirtualNetworkConnectionWithCheckRequest" });
   }
 }
-function __c839(j: number): any {
+function __c840(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58256,7 +58256,7 @@ function __c839(j: number): any {
       ).annotate({ identifier: "DeleteWebAppInstanceProcessRequest" });
   }
 }
-function __c840(j: number): any {
+function __c841(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58278,7 +58278,7 @@ function __c840(j: number): any {
       ).annotate({ identifier: "UpdateWebAppSwiftVirtualNetworkConnectionWithCheckSlotRequest" });
   }
 }
-function __c841(j: number): any {
+function __c842(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58287,7 +58287,7 @@ function __c841(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           vnetName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(26944, __c842, 0)),
+          properties: S.optional(__S(26976, __c843, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -58300,7 +58300,7 @@ function __c841(j: number): any {
       ).annotate({ identifier: "UpdateWebAppVnetConnectionRequest" });
   }
 }
-function __c842(j: number): any {
+function __c843(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58313,7 +58313,7 @@ function __c842(j: number): any {
       ).annotate({ identifier: "VnetInfoInput" });
   }
 }
-function __c843(j: number): any {
+function __c844(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58336,7 +58336,7 @@ function __c843(j: number): any {
       ).annotate({ identifier: "UpdateWebAppVnetConnectionGatewayRequest" });
   }
 }
-function __c844(j: number): any {
+function __c845(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58360,7 +58360,7 @@ function __c844(j: number): any {
       ).annotate({ identifier: "UpdateWebAppVnetConnectionGatewaySlotRequest" });
   }
 }
-function __c845(j: number): any {
+function __c846(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58370,7 +58370,7 @@ function __c845(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           vnetName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(26944, __c842, 0)),
+          properties: S.optional(__S(26976, __c843, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -58383,7 +58383,7 @@ function __c845(j: number): any {
       ).annotate({ identifier: "UpdateWebAppVnetConnectionSlotRequest" });
   }
 }
-function __c846(j: number): any {
+function __c847(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58401,7 +58401,7 @@ function __c846(j: number): any {
           containerImageRepository: S.optional(S.String),
           containerImageTag: S.optional(S.String),
           containerImagePlatform: S.optional(S.String),
-          appServiceEnvironment: S.optional(__S(20867, __c652, 3)),
+          appServiceEnvironment: S.optional(__S(20899, __c653, 3)),
         }),
       ).annotate({ identifier: "ValidatePropertiesInput" });
     case 1:
@@ -58412,7 +58412,7 @@ function __c846(j: number): any {
           name: S.String,
           type: S.String,
           location: S.String,
-          properties: __S(27072, __c846, 0),
+          properties: __S(27104, __c847, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -58431,7 +58431,7 @@ function __c846(j: number): any {
       ).annotate({ identifier: "ValidateResponse" });
   }
 }
-function __c847(j: number): any {
+function __c848(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58451,7 +58451,7 @@ function __c847(j: number): any {
       ).annotate({ identifier: "ValidateMoveRequest" });
   }
 }
-function __c848(j: number): any {
+function __c849(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58460,7 +58460,7 @@ function __c848(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           linkedBackendName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23552, __c736, 0)),
+          properties: S.optional(__S(23584, __c737, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -58473,7 +58473,7 @@ function __c848(j: number): any {
       ).annotate({ identifier: "ValidateStaticSiteBackendRequest" });
   }
 }
-function __c849(j: number): any {
+function __c850(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58483,7 +58483,7 @@ function __c849(j: number): any {
           name: S.String.pipe(T.Label()),
           environmentName: S.String.pipe(T.Label()),
           linkedBackendName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(23552, __c736, 0)),
+          properties: S.optional(__S(23584, __c737, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -58496,7 +58496,7 @@ function __c849(j: number): any {
       ).annotate({ identifier: "ValidateStaticSiteBackendForBuildRequest" });
   }
 }
-function __c850(j: number): any {
+function __c851(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58506,7 +58506,7 @@ function __c850(j: number): any {
           name: S.String.pipe(T.Label()),
           domainName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(23392, __c731, 0)),
+          properties: S.optional(__S(23424, __c732, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -58518,7 +58518,7 @@ function __c850(j: number): any {
       ).annotate({ identifier: "ValidateStaticSiteCustomDomainCanBeAddedToStaticSiteRequest" });
   }
 }
-function __c851(j: number): any {
+function __c852(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58540,7 +58540,7 @@ function __c851(j: number): any {
       ).annotate({ identifier: "DeleteWebAppInstanceProcessSlotRequest" });
   }
 }
-function __c852(j: number): any {
+function __c853(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58564,7 +58564,7 @@ function __c852(j: number): any {
           workflowName: S.String.pipe(T.Label()),
           location: S.optional(S.String),
           tags: S.optional(__S(128, __c4, 0)),
-          properties: S.optional(__S(27264, __c852, 0)),
+          properties: S.optional(__S(27296, __c853, 0)),
           identity: S.optional(__S(289, __c9, 1)),
         }).pipe(
           T.Http({
@@ -58577,7 +58577,7 @@ function __c852(j: number): any {
       ).annotate({ identifier: "ValidateWorkflowRequest" });
   }
 }
-function __c853(j: number): any {
+function __c854(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58593,7 +58593,7 @@ function __c853(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27296, __c853, 0)),
+          properties: S.optional(__S(27328, __c854, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -58617,18 +58617,18 @@ function __c853(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(27298, __c853, 2)),
+          properties: S.optional(__S(27330, __c854, 2)),
         }),
       ).annotate({ identifier: "VnetValidationTestFailure" });
     case 4:
-      return S.Array(__S(27299, __c853, 3));
+      return S.Array(__S(27331, __c854, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           failed: S.optional(S.Boolean),
-          failedTests: S.optional(__S(27300, __c853, 4)),
-          warnings: S.optional(__S(27300, __c853, 4)),
+          failedTests: S.optional(__S(27332, __c854, 4)),
+          warnings: S.optional(__S(27332, __c854, 4)),
         }),
       ).annotate({ identifier: "VnetValidationFailureDetailsProperties" });
     case 6:
@@ -58638,12 +58638,12 @@ function __c853(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(27301, __c853, 5)),
+          properties: S.optional(__S(27333, __c854, 5)),
         }),
       ).annotate({ identifier: "VerifyHostingEnvironmentVnetResponse" });
   }
 }
-function __c854(j: number): any {
+function __c855(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58654,7 +58654,7 @@ function __c854(j: number): any {
           premierAddOnName: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
           kind: S.optional(S.String),
           plan: S.optional(__S(4768, __c149, 0)),
         }).pipe(
@@ -58668,7 +58668,7 @@ function __c854(j: number): any {
       ).annotate({ identifier: "WebAppsAddPremierAddOnRequest" });
   }
 }
-function __c855(j: number): any {
+function __c856(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58679,14 +58679,14 @@ function __c855(j: number): any {
           systemData: S.optional(__S(96, __c3, 0)),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
           kind: S.optional(S.String),
           plan: S.optional(__S(4768, __c149, 0)),
         }),
       ).annotate({ identifier: "WebAppsAddPremierAddOnResponse" });
   }
 }
-function __c856(j: number): any {
+function __c857(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58700,7 +58700,7 @@ function __c856(j: number): any {
       ).annotate({ identifier: "PremierAddOnProperties" });
   }
 }
-function __c857(j: number): any {
+function __c858(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58712,7 +58712,7 @@ function __c857(j: number): any {
           premierAddOnName: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
           kind: S.optional(S.String),
           plan: S.optional(__S(4768, __c149, 0)),
         }).pipe(
@@ -58726,7 +58726,7 @@ function __c857(j: number): any {
       ).annotate({ identifier: "WebAppsAddPremierAddOnSlotRequest" });
   }
 }
-function __c858(j: number): any {
+function __c859(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58746,7 +58746,7 @@ function __c858(j: number): any {
       ).annotate({ identifier: "WebAppsAnalyzeCustomHostnameRequest" });
   }
 }
-function __c859(j: number): any {
+function __c860(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58771,12 +58771,12 @@ function __c859(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(27488, __c859, 0)),
+          properties: S.optional(__S(27520, __c860, 0)),
         }),
       ).annotate({ identifier: "WebAppsAnalyzeCustomHostnameResponse" });
   }
 }
-function __c860(j: number): any {
+function __c861(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58797,7 +58797,7 @@ function __c860(j: number): any {
       ).annotate({ identifier: "WebAppsAnalyzeCustomHostnameSlotRequest" });
   }
 }
-function __c861(j: number): any {
+function __c862(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58819,7 +58819,7 @@ function __c861(j: number): any {
       ).annotate({ identifier: "WebAppsApproveOrRejectPrivateEndpointConnectionRequest" });
   }
 }
-function __c862(j: number): any {
+function __c863(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58842,7 +58842,7 @@ function __c862(j: number): any {
       ).annotate({ identifier: "WebAppsApproveOrRejectPrivateEndpointConnectionSlotRequest" });
   }
 }
-function __c863(j: number): any {
+function __c864(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58863,7 +58863,7 @@ function __c863(j: number): any {
       ).annotate({ identifier: "WebAppsBackupRequest" });
   }
 }
-function __c864(j: number): any {
+function __c865(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58885,7 +58885,7 @@ function __c864(j: number): any {
       ).annotate({ identifier: "WebAppsBackupSlotRequest" });
   }
 }
-function __c865(j: number): any {
+function __c866(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58905,7 +58905,7 @@ function __c865(j: number): any {
       ).annotate({ identifier: "DeleteWebAppPrivateEndpointConnectionRequest" });
   }
 }
-function __c866(j: number): any {
+function __c867(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58915,7 +58915,7 @@ function __c866(j: number): any {
           name: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27746, __c867, 2)),
+          properties: S.optional(__S(27778, __c868, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -58927,7 +58927,7 @@ function __c866(j: number): any {
       ).annotate({ identifier: "WebAppsCreateInstanceMSDeployOperationRequest" });
   }
 }
-function __c867(j: number): any {
+function __c868(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58942,7 +58942,7 @@ function __c867(j: number): any {
         }),
       ).annotate({ identifier: "MSDeployCore" });
     case 1:
-      return S.Array(__S(27744, __c867, 0));
+      return S.Array(__S(27776, __c868, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -58953,7 +58953,7 @@ function __c867(j: number): any {
           setParameters: S.optional(__S(128, __c4, 0)),
           skipAppData: S.optional(S.Boolean),
           appOffline: S.optional(S.Boolean),
-          addOnPackages: S.optional(__S(27745, __c867, 1)),
+          addOnPackages: S.optional(__S(27777, __c868, 1)),
         }),
       ).annotate({ identifier: "MSDeployProperties" });
     case 3:
@@ -58963,7 +58963,7 @@ function __c867(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(27776, __c868, 0)),
+          properties: S.optional(__S(27808, __c869, 0)),
           kind: S.optional(S.String),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
@@ -58971,7 +58971,7 @@ function __c867(j: number): any {
       ).annotate({ identifier: "WebAppsCreateInstanceMSDeployOperationResponse" });
   }
 }
-function __c868(j: number): any {
+function __c869(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58985,7 +58985,7 @@ function __c868(j: number): any {
       ).annotate({ identifier: "MSDeployStatusProperties" });
   }
 }
-function __c869(j: number): any {
+function __c870(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58996,7 +58996,7 @@ function __c869(j: number): any {
           slot: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27746, __c867, 2)),
+          properties: S.optional(__S(27778, __c868, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59008,7 +59008,7 @@ function __c869(j: number): any {
       ).annotate({ identifier: "WebAppsCreateInstanceMSDeployOperationSlotRequest" });
   }
 }
-function __c870(j: number): any {
+function __c871(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59017,7 +59017,7 @@ function __c870(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27746, __c867, 2)),
+          properties: S.optional(__S(27778, __c868, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59029,7 +59029,7 @@ function __c870(j: number): any {
       ).annotate({ identifier: "WebAppsCreateMSDeployOperationRequest" });
   }
 }
-function __c871(j: number): any {
+function __c872(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59039,7 +59039,7 @@ function __c871(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27746, __c867, 2)),
+          properties: S.optional(__S(27778, __c868, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59051,7 +59051,7 @@ function __c871(j: number): any {
       ).annotate({ identifier: "WebAppsCreateMSDeployOperationSlotRequest" });
   }
 }
-function __c872(j: number): any {
+function __c873(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59070,7 +59070,7 @@ function __c872(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(27904, __c872, 0)),
+          properties: S.optional(__S(27936, __c873, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59082,7 +59082,7 @@ function __c872(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOneDeployOperationRequest" });
   }
 }
-function __c873(j: number): any {
+function __c874(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59092,7 +59092,7 @@ function __c873(j: number): any {
           name: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27968, __c874, 0)),
+          properties: S.optional(__S(28000, __c875, 0)),
           identity: S.optional(__S(289, __c9, 1)),
           extendedLocation: S.optional(__S(256, __c8, 0)),
           kind: S.optional(S.String),
@@ -59107,7 +59107,7 @@ function __c873(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateRequest" });
   }
 }
-function __c874(j: number): any {
+function __c875(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59119,9 +59119,9 @@ function __c874(j: number): any {
           reserved: S.optional(S.Boolean),
           isXenon: S.optional(S.Boolean),
           hyperV: S.optional(S.Boolean),
-          dnsConfiguration: S.optional(__S(25568, __c799, 0)),
+          dnsConfiguration: S.optional(__S(25600, __c800, 0)),
           outboundVnetRouting: S.optional(__S(16067, __c502, 3)),
-          siteConfig: S.optional(__S(25505, __c797, 1)),
+          siteConfig: S.optional(__S(25537, __c798, 1)),
           functionAppConfig: S.optional(__S(16078, __c502, 14)),
           daprConfig: S.optional(__S(16079, __c502, 15)),
           aiIntegration: S.optional(__S(16084, __c502, 20)),
@@ -59173,7 +59173,7 @@ function __c874(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateResponse" });
   }
 }
-function __c875(j: number): any {
+function __c876(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59181,7 +59181,7 @@ function __c875(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25505, __c797, 1)),
+          properties: S.optional(__S(25537, __c798, 1)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59194,7 +59194,7 @@ function __c875(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateConfigurationRequest" });
   }
 }
-function __c876(j: number): any {
+function __c877(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59203,7 +59203,7 @@ function __c876(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
-          properties: S.optional(__S(25505, __c797, 1)),
+          properties: S.optional(__S(25537, __c798, 1)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59216,7 +59216,7 @@ function __c876(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateConfigurationSlotRequest" });
   }
 }
-function __c877(j: number): any {
+function __c878(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59238,7 +59238,7 @@ function __c877(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateDomainOwnershipIdentifierRequest" });
   }
 }
-function __c878(j: number): any {
+function __c879(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59261,7 +59261,7 @@ function __c878(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateDomainOwnershipIdentifierSlotRequest" });
   }
 }
-function __c879(j: number): any {
+function __c880(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59282,7 +59282,7 @@ function __c879(j: number): any {
       ).annotate({ identifier: "DeleteWebAppPrivateEndpointConnectionSlotRequest" });
   }
 }
-function __c880(j: number): any {
+function __c881(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59302,7 +59302,7 @@ function __c880(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateEgressConfigRequest" });
   }
 }
-function __c881(j: number): any {
+function __c882(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59323,7 +59323,7 @@ function __c881(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateEgressConfigSlotRequest" });
   }
 }
-function __c882(j: number): any {
+function __c883(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59345,7 +59345,7 @@ function __c882(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateFunctionSecretRequest" });
   }
 }
-function __c883(j: number): any {
+function __c884(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59368,7 +59368,7 @@ function __c883(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateFunctionSecretSlotRequest" });
   }
 }
-function __c884(j: number): any {
+function __c885(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59377,7 +59377,7 @@ function __c884(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           hostName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28320, __c885, 0)),
+          properties: S.optional(__S(28352, __c886, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59390,7 +59390,7 @@ function __c884(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHostNameBindingRequest" });
   }
 }
-function __c885(j: number): any {
+function __c886(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59407,7 +59407,7 @@ function __c885(j: number): any {
       ).annotate({ identifier: "HostNameBindingPropertiesInput" });
   }
 }
-function __c886(j: number): any {
+function __c887(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59417,7 +59417,7 @@ function __c886(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           hostName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28320, __c885, 0)),
+          properties: S.optional(__S(28352, __c886, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59430,7 +59430,7 @@ function __c886(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHostNameBindingSlotRequest" });
   }
 }
-function __c887(j: number): any {
+function __c888(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59452,7 +59452,7 @@ function __c887(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHostSecretRequest" });
   }
 }
-function __c888(j: number): any {
+function __c889(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59475,7 +59475,7 @@ function __c888(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHostSecretSlotRequest" });
   }
 }
-function __c889(j: number): any {
+function __c890(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59498,7 +59498,7 @@ function __c889(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHybridConnectionRequest" });
   }
 }
-function __c890(j: number): any {
+function __c891(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59522,7 +59522,7 @@ function __c890(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateHybridConnectionSlotRequest" });
   }
 }
-function __c891(j: number): any {
+function __c892(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59542,7 +59542,7 @@ function __c891(j: number): any {
       ).annotate({ identifier: "DeleteWebAppProcessRequest" });
   }
 }
-function __c892(j: number): any {
+function __c893(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59551,7 +59551,7 @@ function __c892(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           publicCertificateName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28576, __c893, 0)),
+          properties: S.optional(__S(28608, __c894, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59564,7 +59564,7 @@ function __c892(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdatePublicCertificateRequest" });
   }
 }
-function __c893(j: number): any {
+function __c894(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59575,7 +59575,7 @@ function __c893(j: number): any {
       ).annotate({ identifier: "PublicCertificatePropertiesInput" });
   }
 }
-function __c894(j: number): any {
+function __c895(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59585,7 +59585,7 @@ function __c894(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           publicCertificateName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28576, __c893, 0)),
+          properties: S.optional(__S(28608, __c894, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59598,7 +59598,7 @@ function __c894(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdatePublicCertificateSlotRequest" });
   }
 }
-function __c895(j: number): any {
+function __c896(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59620,7 +59620,7 @@ function __c895(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateRelayServiceConnectionRequest" });
   }
 }
-function __c896(j: number): any {
+function __c897(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59643,7 +59643,7 @@ function __c896(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateRelayServiceConnectionSlotRequest" });
   }
 }
-function __c897(j: number): any {
+function __c898(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59652,7 +59652,7 @@ function __c897(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           containerName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28736, __c898, 0)),
+          properties: S.optional(__S(28768, __c899, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59665,7 +59665,7 @@ function __c897(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSiteContainerRequest" });
   }
 }
-function __c898(j: number): any {
+function __c899(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59685,7 +59685,7 @@ function __c898(j: number): any {
       ).annotate({ identifier: "SiteContainerPropertiesInput" });
   }
 }
-function __c899(j: number): any {
+function __c900(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59695,7 +59695,7 @@ function __c899(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           containerName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(28736, __c898, 0)),
+          properties: S.optional(__S(28768, __c899, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59708,7 +59708,7 @@ function __c899(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSiteContainerSlotRequest" });
   }
 }
-function __c900(j: number): any {
+function __c901(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59719,7 +59719,7 @@ function __c900(j: number): any {
           slot: S.String.pipe(T.Label()),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27968, __c874, 0)),
+          properties: S.optional(__S(28000, __c875, 0)),
           identity: S.optional(__S(289, __c9, 1)),
           extendedLocation: S.optional(__S(256, __c8, 0)),
           kind: S.optional(S.String),
@@ -59734,7 +59734,7 @@ function __c900(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSlotRequest" });
   }
 }
-function __c901(j: number): any {
+function __c902(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59755,7 +59755,7 @@ function __c901(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSourceControlRequest" });
   }
 }
-function __c902(j: number): any {
+function __c903(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59772,7 +59772,7 @@ function __c902(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSourceControlResponse" });
   }
 }
-function __c903(j: number): any {
+function __c904(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59794,7 +59794,7 @@ function __c903(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateSourceControlSlotRequest" });
   }
 }
-function __c904(j: number): any {
+function __c905(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59817,7 +59817,7 @@ function __c904(j: number): any {
       });
   }
 }
-function __c905(j: number): any {
+function __c906(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59826,8 +59826,8 @@ function __c905(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           workerPoolName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(24928, __c779, 0)),
-          sku: S.optional(__S(24864, __c777, 0)),
+          properties: S.optional(__S(24960, __c780, 0)),
+          sku: S.optional(__S(24896, __c778, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59840,7 +59840,7 @@ function __c905(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsCreateOrUpdateWorkerPoolRequest" });
   }
 }
-function __c906(j: number): any {
+function __c907(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59861,7 +59861,7 @@ function __c906(j: number): any {
       ).annotate({ identifier: "DeleteWebAppProcessSlotRequest" });
   }
 }
-function __c907(j: number): any {
+function __c908(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59885,7 +59885,7 @@ function __c907(j: number): any {
       });
   }
 }
-function __c908(j: number): any {
+function __c909(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59894,7 +59894,7 @@ function __c908(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           vnetName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(26944, __c842, 0)),
+          properties: S.optional(__S(26976, __c843, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59907,7 +59907,7 @@ function __c908(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateVnetConnectionRequest" });
   }
 }
-function __c909(j: number): any {
+function __c910(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59930,7 +59930,7 @@ function __c909(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateVnetConnectionGatewayRequest" });
   }
 }
-function __c910(j: number): any {
+function __c911(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59954,7 +59954,7 @@ function __c910(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateVnetConnectionGatewaySlotRequest" });
   }
 }
-function __c911(j: number): any {
+function __c912(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59964,7 +59964,7 @@ function __c911(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           vnetName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(26944, __c842, 0)),
+          properties: S.optional(__S(26976, __c843, 0)),
           kind: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -59977,7 +59977,7 @@ function __c911(j: number): any {
       ).annotate({ identifier: "WebAppsCreateOrUpdateVnetConnectionSlotRequest" });
   }
 }
-function __c912(j: number): any {
+function __c913(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59997,7 +59997,7 @@ function __c912(j: number): any {
       ).annotate({ identifier: "WebAppsDeletePremierAddOnRequest" });
   }
 }
-function __c913(j: number): any {
+function __c914(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60018,7 +60018,7 @@ function __c913(j: number): any {
       ).annotate({ identifier: "WebAppsDeletePremierAddOnSlotRequest" });
   }
 }
-function __c914(j: number): any {
+function __c915(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60027,7 +60027,7 @@ function __c914(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60039,7 +60039,7 @@ function __c914(j: number): any {
       ).annotate({ identifier: "WebAppsDiscoverBackupRequest" });
   }
 }
-function __c915(j: number): any {
+function __c916(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60048,12 +60048,12 @@ function __c915(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }),
       ).annotate({ identifier: "WebAppsDiscoverBackupResponse" });
   }
 }
-function __c916(j: number): any {
+function __c917(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60063,7 +60063,7 @@ function __c916(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(21984, __c687, 0)),
+          properties: S.optional(__S(22016, __c688, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60075,7 +60075,7 @@ function __c916(j: number): any {
       ).annotate({ identifier: "WebAppsDiscoverBackupSlotRequest" });
   }
 }
-function __c917(j: number): any {
+function __c918(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60095,7 +60095,7 @@ function __c917(j: number): any {
       ).annotate({ identifier: "WebAppsGetInstanceMSDeployLogRequest" });
   }
 }
-function __c918(j: number): any {
+function __c919(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60106,11 +60106,11 @@ function __c918(j: number): any {
         }),
       ).annotate({ identifier: "MSDeployLogEntry" });
     case 1:
-      return S.Array(__S(29376, __c918, 0));
+      return S.Array(__S(29408, __c919, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(29377, __c918, 1)),
+          entries: S.optional(__S(29409, __c919, 1)),
         }),
       ).annotate({ identifier: "MSDeployLogProperties" });
     case 3:
@@ -60120,12 +60120,12 @@ function __c918(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(29378, __c918, 2)),
+          properties: S.optional(__S(29410, __c919, 2)),
         }),
       ).annotate({ identifier: "WebAppsGetInstanceMSDeployLogResponse" });
   }
 }
-function __c919(j: number): any {
+function __c920(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60145,7 +60145,7 @@ function __c919(j: number): any {
       ).annotate({ identifier: "DeleteWebAppPublicCertificateRequest" });
   }
 }
-function __c920(j: number): any {
+function __c921(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60166,7 +60166,7 @@ function __c920(j: number): any {
       ).annotate({ identifier: "WebAppsGetInstanceMSDeployLogSlotRequest" });
   }
 }
-function __c921(j: number): any {
+function __c922(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60186,7 +60186,7 @@ function __c921(j: number): any {
       ).annotate({ identifier: "WebAppsGetInstanceMsDeployStatusRequest" });
   }
 }
-function __c922(j: number): any {
+function __c923(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60195,13 +60195,13 @@ function __c922(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(27776, __c868, 0)),
+          properties: S.optional(__S(27808, __c869, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAppsGetInstanceMsDeployStatusResponse" });
   }
 }
-function __c923(j: number): any {
+function __c924(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60222,7 +60222,7 @@ function __c923(j: number): any {
       ).annotate({ identifier: "WebAppsGetInstanceMsDeployStatusSlotRequest" });
   }
 }
-function __c924(j: number): any {
+function __c925(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60241,7 +60241,7 @@ function __c924(j: number): any {
       ).annotate({ identifier: "WebAppsGetMigrateMySqlStatusRequest" });
   }
 }
-function __c925(j: number): any {
+function __c926(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60258,13 +60258,13 @@ function __c925(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(96, __c3, 0)),
-          properties: S.optional(__S(29600, __c925, 0)),
+          properties: S.optional(__S(29632, __c926, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAppsGetMigrateMySqlStatusResponse" });
   }
 }
-function __c926(j: number): any {
+function __c927(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60284,7 +60284,7 @@ function __c926(j: number): any {
       ).annotate({ identifier: "WebAppsGetMigrateMySqlStatusSlotRequest" });
   }
 }
-function __c927(j: number): any {
+function __c928(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60303,7 +60303,7 @@ function __c927(j: number): any {
       ).annotate({ identifier: "WebAppsGetMSDeployLogRequest" });
   }
 }
-function __c928(j: number): any {
+function __c929(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60323,7 +60323,7 @@ function __c928(j: number): any {
       ).annotate({ identifier: "WebAppsGetMSDeployLogSlotRequest" });
   }
 }
-function __c929(j: number): any {
+function __c930(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60342,7 +60342,7 @@ function __c929(j: number): any {
       ).annotate({ identifier: "WebAppsGetMSDeployStatusRequest" });
   }
 }
-function __c930(j: number): any {
+function __c931(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60362,7 +60362,7 @@ function __c930(j: number): any {
       ).annotate({ identifier: "WebAppsGetMSDeployStatusSlotRequest" });
   }
 }
-function __c931(j: number): any {
+function __c932(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60381,7 +60381,7 @@ function __c931(j: number): any {
       ).annotate({ identifier: "WebAppsGetOneDeployStatusRequest" });
   }
 }
-function __c932(j: number): any {
+function __c933(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60402,7 +60402,7 @@ function __c932(j: number): any {
       ).annotate({ identifier: "DeleteWebAppPublicCertificateSlotRequest" });
   }
 }
-function __c933(j: number): any {
+function __c934(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60422,7 +60422,7 @@ function __c933(j: number): any {
       ).annotate({ identifier: "WebAppsGetPremierAddOnRequest" });
   }
 }
-function __c934(j: number): any {
+function __c935(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60443,7 +60443,7 @@ function __c934(j: number): any {
       ).annotate({ identifier: "WebAppsGetPremierAddOnSlotRequest" });
   }
 }
-function __c935(j: number): any {
+function __c936(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60464,7 +60464,7 @@ function __c935(j: number): any {
       ).annotate({ identifier: "WebAppsGetPrivateEndpointConnectionListRequest" });
   }
 }
-function __c936(j: number): any {
+function __c937(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60486,7 +60486,7 @@ function __c936(j: number): any {
       ).annotate({ identifier: "WebAppsGetPrivateEndpointConnectionListSlotRequest" });
   }
 }
-function __c937(j: number): any {
+function __c938(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60505,7 +60505,7 @@ function __c937(j: number): any {
       ).annotate({ identifier: "WebAppsIsCloneableRequest" });
   }
 }
-function __c938(j: number): any {
+function __c939(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60515,19 +60515,19 @@ function __c938(j: number): any {
         }),
       ).annotate({ identifier: "SiteCloneabilityCriterion" });
     case 1:
-      return S.Array(__S(30016, __c938, 0));
+      return S.Array(__S(30048, __c939, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           result: S.optional(S.String),
-          blockingFeatures: S.optional(__S(30017, __c938, 1)),
-          unsupportedFeatures: S.optional(__S(30017, __c938, 1)),
-          blockingCharacteristics: S.optional(__S(30017, __c938, 1)),
+          blockingFeatures: S.optional(__S(30049, __c939, 1)),
+          unsupportedFeatures: S.optional(__S(30049, __c939, 1)),
+          blockingCharacteristics: S.optional(__S(30049, __c939, 1)),
         }),
       ).annotate({ identifier: "SiteCloneability" });
   }
 }
-function __c939(j: number): any {
+function __c940(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60547,7 +60547,7 @@ function __c939(j: number): any {
       ).annotate({ identifier: "WebAppsIsCloneableSlotRequest" });
   }
 }
-function __c940(j: number): any {
+function __c941(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60566,7 +60566,7 @@ function __c940(j: number): any {
       ).annotate({ identifier: "WebAppsListPremierAddOnsRequest" });
   }
 }
-function __c941(j: number): any {
+function __c942(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60577,13 +60577,13 @@ function __c941(j: number): any {
           systemData: S.optional(__S(96, __c3, 0)),
           tags: S.optional(__S(128, __c4, 0)),
           location: S.String,
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAppsListPremierAddOnsResponse" });
   }
 }
-function __c942(j: number): any {
+function __c943(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60603,7 +60603,7 @@ function __c942(j: number): any {
       ).annotate({ identifier: "WebAppsListPremierAddOnsSlotRequest" });
   }
 }
-function __c943(j: number): any {
+function __c944(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60613,7 +60613,7 @@ function __c943(j: number): any {
           name: S.String.pipe(T.Label()),
           premierAddOnName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60625,7 +60625,7 @@ function __c943(j: number): any {
       ).annotate({ identifier: "WebAppsUpdatePremierAddOnRequest" });
   }
 }
-function __c944(j: number): any {
+function __c945(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60636,7 +60636,7 @@ function __c944(j: number): any {
           slot: S.String.pipe(T.Label()),
           premierAddOnName: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
-          properties: S.optional(__S(27392, __c856, 0)),
+          properties: S.optional(__S(27424, __c857, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60648,7 +60648,7 @@ function __c944(j: number): any {
       ).annotate({ identifier: "WebAppsUpdatePremierAddOnSlotRequest" });
   }
 }
-function __c945(j: number): any {
+function __c946(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60668,7 +60668,7 @@ function __c945(j: number): any {
       ).annotate({ identifier: "DeleteWebAppRelayServiceConnectionRequest" });
   }
 }
-function __c946(j: number): any {
+function __c947(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60690,7 +60690,7 @@ function __c946(j: number): any {
       ).annotate({ identifier: "WorkflowTriggerHistoriesResubmitRequest" });
   }
 }
-function __c947(j: number): any {
+function __c948(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60711,7 +60711,7 @@ function __c947(j: number): any {
       ).annotate({ identifier: "DeleteWebAppRelayServiceConnectionSlotRequest" });
   }
 }
-function __c948(j: number): any {
+function __c949(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60731,7 +60731,7 @@ function __c948(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSiteContainerRequest" });
   }
 }
-function __c949(j: number): any {
+function __c950(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60752,7 +60752,7 @@ function __c949(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSiteContainerSlotRequest" });
   }
 }
-function __c950(j: number): any {
+function __c951(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60772,7 +60772,7 @@ function __c950(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSiteExtensionRequest" });
   }
 }
-function __c951(j: number): any {
+function __c952(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60793,7 +60793,7 @@ function __c951(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSiteExtensionSlotRequest" });
   }
 }
-function __c952(j: number): any {
+function __c953(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60815,7 +60815,7 @@ function __c952(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSlotRequest" });
   }
 }
-function __c953(j: number): any {
+function __c954(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60836,7 +60836,7 @@ function __c953(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsGetPrivateEndpointConnectionListRequest" });
   }
 }
-function __c954(j: number): any {
+function __c955(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60851,20 +60851,20 @@ function __c954(j: number): any {
       ).annotate({ identifier: "RemotePrivateEndpointConnectionARMResource" });
   }
 }
-function __c955(j: number): any {
+function __c956(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30528, __c954, 0));
+      return S.Array(__S(30560, __c955, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(30560, __c955, 0),
+          value: __S(30592, __c956, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivateEndpointConnectionCollection" });
   }
 }
-function __c956(j: number): any {
+function __c957(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60884,7 +60884,7 @@ function __c956(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSourceControlRequest" });
   }
 }
-function __c957(j: number): any {
+function __c958(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60905,7 +60905,7 @@ function __c957(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSourceControlSlotRequest" });
   }
 }
-function __c958(j: number): any {
+function __c959(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60924,7 +60924,7 @@ function __c958(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSwiftVirtualNetworkRequest" });
   }
 }
-function __c959(j: number): any {
+function __c960(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60944,7 +60944,7 @@ function __c959(j: number): any {
       ).annotate({ identifier: "DeleteWebAppSwiftVirtualNetworkSlotRequest" });
   }
 }
-function __c960(j: number): any {
+function __c961(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60964,7 +60964,7 @@ function __c960(j: number): any {
       ).annotate({ identifier: "DeleteWebAppTriggeredWebJobRequest" });
   }
 }
-function __c961(j: number): any {
+function __c962(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60985,7 +60985,7 @@ function __c961(j: number): any {
       ).annotate({ identifier: "DeleteWebAppTriggeredWebJobSlotRequest" });
   }
 }
-function __c962(j: number): any {
+function __c963(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61005,7 +61005,7 @@ function __c962(j: number): any {
       ).annotate({ identifier: "DeleteWebAppVnetConnectionRequest" });
   }
 }
-function __c963(j: number): any {
+function __c964(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61026,7 +61026,7 @@ function __c963(j: number): any {
       ).annotate({ identifier: "DeleteWebAppVnetConnectionSlotRequest" });
   }
 }
-function __c964(j: number): any {
+function __c965(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61035,7 +61035,7 @@ function __c964(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           appSettings: S.optional(S.Unknown),
-          files: S.optional(__S(30880, __c965, 0)),
+          files: S.optional(__S(30912, __c966, 0)),
           filesToDelete: S.optional(__S(11136, __c348, 0)),
         }).pipe(
           T.Http({
@@ -61048,13 +61048,13 @@ function __c964(j: number): any {
       ).annotate({ identifier: "DeployWebAppWorkflowArtifactsRequest" });
   }
 }
-function __c965(j: number): any {
+function __c966(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c966(j: number): any {
+function __c967(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61064,7 +61064,7 @@ function __c966(j: number): any {
           name: S.String.pipe(T.Label()),
           slot: S.String.pipe(T.Label()),
           appSettings: S.optional(S.Unknown),
-          files: S.optional(__S(30880, __c965, 0)),
+          files: S.optional(__S(30912, __c966, 0)),
           filesToDelete: S.optional(__S(11136, __c348, 0)),
         }).pipe(
           T.Http({
@@ -61077,7 +61077,7 @@ function __c966(j: number): any {
       ).annotate({ identifier: "DeployWebAppWorkflowArtifactsSlotRequest" });
   }
 }
-function __c967(j: number): any {
+function __c968(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61096,7 +61096,7 @@ function __c967(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsUpgradeRequest" });
   }
 }
-function __c968(j: number): any {
+function __c969(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61107,7 +61107,7 @@ function __c968(j: number): any {
       ).annotate({ identifier: "AppServiceEnvironmentsUpgradeResponse" });
   }
 }
-function __c969(j: number): any {
+function __c970(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61126,7 +61126,7 @@ function __c969(j: number): any {
       ).annotate({ identifier: "DetachStaticSiteStaticSiteRequest" });
   }
 }
-function __c970(j: number): any {
+function __c971(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61146,7 +61146,7 @@ function __c970(j: number): any {
       ).annotate({ identifier: "DetachStaticSiteUserProvidedFunctionAppFromStaticSiteRequest" });
   }
 }
-function __c971(j: number): any {
+function __c972(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61169,7 +61169,7 @@ function __c971(j: number): any {
       });
   }
 }
-function __c972(j: number): any {
+function __c973(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61189,7 +61189,7 @@ function __c972(j: number): any {
       ).annotate({ identifier: "DisableRecommendationAllForHostingEnvironmentRequest" });
   }
 }
-function __c973(j: number): any {
+function __c974(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61208,7 +61208,7 @@ function __c973(j: number): any {
       ).annotate({ identifier: "DisableRecommendationAllForWebAppRequest" });
   }
 }
-function __c974(j: number): any {
+function __c975(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61229,7 +61229,7 @@ function __c974(j: number): any {
       ).annotate({ identifier: "DisableRecommendationRecommendationForHostingEnvironmentRequest" });
   }
 }
-function __c975(j: number): any {
+function __c976(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61249,7 +61249,7 @@ function __c975(j: number): any {
       ).annotate({ identifier: "DisableRecommendationRecommendationForSiteRequest" });
   }
 }
-function __c976(j: number): any {
+function __c977(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61267,7 +61267,7 @@ function __c976(j: number): any {
       ).annotate({ identifier: "DisableRecommendationRecommendationForSubscriptionRequest" });
   }
 }
-function __c977(j: number): any {
+function __c978(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61291,41 +61291,41 @@ function __c977(j: number): any {
       ).annotate({ identifier: "ExecuteDiagnosticSiteAnalysisRequest" });
   }
 }
-function __c978(j: number): any {
+function __c979(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          events: S.optional(__S(31332, __c979, 4)),
-          solutions: S.optional(__S(31330, __c979, 2)),
+          events: S.optional(__S(31364, __c980, 4)),
+          solutions: S.optional(__S(31362, __c980, 2)),
         }),
       ).annotate({ identifier: "AbnormalTimePeriod" });
     case 1:
-      return S.Array(__S(31296, __c978, 0));
+      return S.Array(__S(31328, __c979, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           source: S.optional(S.String),
-          detectorDefinition: S.optional(__S(31360, __c980, 0)),
-          metrics: S.optional(__S(31336, __c979, 8)),
-          data: S.optional(__S(31328, __c979, 0)),
-          detectorMetaData: S.optional(__S(31338, __c979, 10)),
+          detectorDefinition: S.optional(__S(31392, __c981, 0)),
+          metrics: S.optional(__S(31368, __c980, 8)),
+          data: S.optional(__S(31360, __c980, 0)),
+          detectorMetaData: S.optional(__S(31370, __c980, 10)),
         }),
       ).annotate({ identifier: "AnalysisData" });
     case 3:
-      return S.Array(__S(31298, __c978, 2));
+      return S.Array(__S(31330, __c979, 2));
     case 4:
-      return S.Array(__S(31360, __c980, 0));
+      return S.Array(__S(31392, __c981, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          abnormalTimePeriods: S.optional(__S(31297, __c978, 1)),
-          payload: S.optional(__S(31299, __c978, 3)),
-          nonCorrelatedDetectors: S.optional(__S(31300, __c978, 4)),
+          abnormalTimePeriods: S.optional(__S(31329, __c979, 1)),
+          payload: S.optional(__S(31331, __c979, 3)),
+          nonCorrelatedDetectors: S.optional(__S(31332, __c979, 4)),
         }),
       ).annotate({ identifier: "DiagnosticAnalysisProperties" });
     case 6:
@@ -61335,12 +61335,12 @@ function __c978(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(31301, __c978, 5)),
+          properties: S.optional(__S(31333, __c979, 5)),
         }),
       ).annotate({ identifier: "ExecuteDiagnosticSiteAnalysisResponse" });
   }
 }
-function __c979(j: number): any {
+function __c980(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(16160, __c505, 0));
@@ -61352,12 +61352,12 @@ function __c979(j: number): any {
           order: S.optional(S.Number),
           description: S.optional(S.String),
           type: S.optional(S.String),
-          data: S.optional(__S(31328, __c979, 0)),
-          metadata: S.optional(__S(31328, __c979, 0)),
+          data: S.optional(__S(31360, __c980, 0)),
+          metadata: S.optional(__S(31360, __c980, 0)),
         }),
       ).annotate({ identifier: "Solution" });
     case 2:
-      return S.Array(__S(31329, __c979, 1));
+      return S.Array(__S(31361, __c980, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -61366,13 +61366,13 @@ function __c979(j: number): any {
           message: S.optional(S.String),
           source: S.optional(S.String),
           priority: S.optional(S.Number),
-          metaData: S.optional(__S(31328, __c979, 0)),
+          metaData: S.optional(__S(31360, __c980, 0)),
           type: S.optional(S.String),
-          solutions: S.optional(__S(31330, __c979, 2)),
+          solutions: S.optional(__S(31362, __c980, 2)),
         }),
       ).annotate({ identifier: "DetectorAbnormalTimePeriod" });
     case 4:
-      return S.Array(__S(31331, __c979, 3));
+      return S.Array(__S(31363, __c980, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -61385,7 +61385,7 @@ function __c979(j: number): any {
         }),
       ).annotate({ identifier: "DiagnosticMetricSample" });
     case 6:
-      return S.Array(__S(31333, __c979, 5));
+      return S.Array(__S(31365, __c980, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -61394,11 +61394,11 @@ function __c979(j: number): any {
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           timeGrain: S.optional(S.String),
-          values: S.optional(__S(31334, __c979, 6)),
+          values: S.optional(__S(31366, __c980, 6)),
         }),
       ).annotate({ identifier: "DiagnosticMetricSet" });
     case 8:
-      return S.Array(__S(31335, __c979, 7));
+      return S.Array(__S(31367, __c980, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -61409,12 +61409,12 @@ function __c979(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dataSource: S.optional(__S(31337, __c979, 9)),
+          dataSource: S.optional(__S(31369, __c980, 9)),
         }),
       ).annotate({ identifier: "ResponseMetaData" });
   }
 }
-function __c980(j: number): any {
+function __c981(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61427,7 +61427,7 @@ function __c980(j: number): any {
       ).annotate({ identifier: "DetectorDefinition" });
   }
 }
-function __c981(j: number): any {
+function __c982(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
