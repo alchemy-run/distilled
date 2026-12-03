@@ -1760,6 +1760,17 @@ export class ServerFarmLocked
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned by Microsoft.Batch when the account may not create another pool:
+ * `Conflict` "Pool quota for the account has been reached." New
+ * subscriptions get a pool quota of 0 until a quota increase is approved.
+ */
+export class BatchPoolQuotaReached
+  extends /*@__PURE__*/ Schema.TaggedError<BatchPoolQuotaReached>()(
+    "BatchPoolQuotaReached",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
  * Returned by Microsoft.Advisor when a suppression targets a recommendation
  * Advisor has already resolved (its condition no longer holds): `BadRequest`
  * "State changes are not allowed for recommendations that have already been
@@ -2716,6 +2727,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmLocked,
   },
   {
+    includes: "Pool quota for the account has been reached",
+    error: BatchPoolQuotaReached,
+  },
+  {
     includes: "already been resolved from platform side",
     error: AdvisorRecommendationResolved,
   },
@@ -3322,6 +3337,7 @@ export type AzureApiError =
   | AppServicePlanCreateThrottled
   | ServerFarmLocked
   | AdvisorRecommendationResolved
+  | BatchPoolQuotaReached
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
