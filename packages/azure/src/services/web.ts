@@ -14656,10 +14656,7 @@ export interface ListWebAppFunctionKeysRequest {
 export type ListWebAppFunctionKeysResponsePropertiesMap = {
   [key: string]: string | Redacted.Redacted<string> | undefined;
 };
-export interface ListWebAppFunctionKeysResponse {
-  /** The function's keys: key name to key value. */
-  keys?: ListWebAppFunctionKeysResponsePropertiesMap | undefined;
-}
+export type ListWebAppFunctionKeysResponse = ListWebAppFunctionKeysResponsePropertiesMap;
 export interface ListWebAppFunctionKeysSlotRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -14673,10 +14670,7 @@ export interface ListWebAppFunctionKeysSlotRequest {
 export type ListWebAppFunctionKeysSlotResponsePropertiesMap = {
   [key: string]: string | Redacted.Redacted<string> | undefined;
 };
-export interface ListWebAppFunctionKeysSlotResponse {
-  /** The function's keys: key name to key value. */
-  keys?: ListWebAppFunctionKeysSlotResponsePropertiesMap | undefined;
-}
+export type ListWebAppFunctionKeysSlotResponse = ListWebAppFunctionKeysSlotResponsePropertiesMap;
 export interface ListWebAppFunctionsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -51431,11 +51425,9 @@ function __c531(j: number): any {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          keys: S.optional(__S(16992, __c531, 0).pipe(T.HttpBody())),
-        }),
-      ).annotate({ identifier: "ListWebAppFunctionKeysResponse" });
+      return S.suspend(() => __S(16992, __c531, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListWebAppFunctionKeysResponse",
+      });
   }
 }
 function __c532(j: number): any {
