@@ -1771,6 +1771,18 @@ export class HybridComputeEsuNotAvailable
   ).pipe(Category.withBadRequestError) {}
 
 /**
+ * Returned by Microsoft.Synapse when the subscription already holds its
+ * maximum number of workspaces: "Reached the maximum number of Synapse
+ * workspaces allowed for this subscription. Please contact Microsoft
+ * support to request an exception."
+ */
+export class SynapseWorkspaceQuotaExceeded
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseWorkspaceQuotaExceeded>()(
+    "SynapseWorkspaceQuotaExceeded",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
  * Returned by a Synapse workspace's data plane (dev endpoint) when its
  * firewall does not admit the caller: `403` "Client Ip address : <ip>".
  */
@@ -2776,6 +2788,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: HybridComputeEsuNotAvailable,
   },
   {
+    includes: "Reached the maximum number of Synapse workspaces",
+    error: SynapseWorkspaceQuotaExceeded,
+  },
+  {
     includes: "Client Ip address :",
     error: SynapseClientIpNotAllowed,
   },
@@ -3407,6 +3423,7 @@ export type AzureApiError =
   | WebOperationInProgress
   | SynapseClientIpNotAllowed
   | HybridComputeEsuNotAvailable
+  | SynapseWorkspaceQuotaExceeded
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
