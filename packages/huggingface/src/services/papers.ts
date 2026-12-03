@@ -174,6 +174,7 @@ export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProvi
   | "nebius"
   | "parasail"
   | "primeintellect"
+  | "amazon-bedrock"
   | "deepseek"
   | "liquid"
   | "mistral"

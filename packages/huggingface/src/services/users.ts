@@ -79,18 +79,18 @@ export interface GetJobsUsageResponse {
   usage: GetJobsUsageResponseUsage;
   hasAccess: boolean;
 }
-export interface GetMcpToolsRequest {}
-export type GetMcpToolsResponseBuiltInToolsList = Array<string>;
-export interface GetMcpToolsResponseSpaceToolsItem {
+export interface GetMcpSettingsRequest {}
+export type GetMcpSettingsResponseExperimentalList = Array<string>;
+export interface GetMcpSettingsResponseSpaceToolsItem {
   _id: string;
   name: string;
   emoji: string;
   subdomain: string;
 }
-export type GetMcpToolsResponseSpaceToolsList = Array<GetMcpToolsResponseSpaceToolsItem>;
-export interface GetMcpToolsResponse {
-  builtInTools: GetMcpToolsResponseBuiltInToolsList;
-  spaceTools: GetMcpToolsResponseSpaceToolsList;
+export type GetMcpSettingsResponseSpaceToolsList = Array<GetMcpSettingsResponseSpaceToolsItem>;
+export interface GetMcpSettingsResponse {
+  experimental: GetMcpSettingsResponseExperimentalList;
+  spaceTools: GetMcpSettingsResponseSpaceToolsList;
 }
 export interface GetSessionInferenceUsageRequest {
   startDate?: string | undefined;
@@ -353,6 +353,23 @@ export interface StreamUserUsageByUsernameRequest {
   username: string;
 }
 export interface StreamUserUsageByUsernameResponse {}
+export type UpdateMcpSettingsRequestExperimentalList = Array<unknown>;
+export interface UpdateMcpSettingsRequestSpaceToolsItem {
+  _id: string;
+  disabled?: boolean | undefined;
+}
+export type UpdateMcpSettingsRequestSpaceToolsList = Array<UpdateMcpSettingsRequestSpaceToolsItem>;
+export interface UpdateMcpSettingsRequest {
+  experimental?: UpdateMcpSettingsRequestExperimentalList | undefined;
+  spaceTools?: UpdateMcpSettingsRequestSpaceToolsList | undefined;
+}
+export type UpdateMcpSettingsResponseExperimentalList = Array<string>;
+export type UpdateMcpSettingsResponseSpaceToolsItem = UpdateMcpSettingsRequestSpaceToolsItem;
+export type UpdateMcpSettingsResponseSpaceToolsList = Array<UpdateMcpSettingsRequestSpaceToolsItem>;
+export interface UpdateMcpSettingsResponse {
+  experimental: UpdateMcpSettingsResponseExperimentalList;
+  spaceTools: UpdateMcpSettingsResponseSpaceToolsList;
+}
 export interface UserOverviewRequest {
   username: string;
 }
@@ -448,8 +465,8 @@ export const getCredits: API.OperationMethod<
   GetCreditsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetCreditsRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<GetCreditsResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetCreditsRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<GetCreditsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -466,8 +483,8 @@ export const getJobsUsage: API.OperationMethod<
   GetJobsUsageError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetJobsUsageRequest>,
-  output: __S(108, __c13, 4) as any as S.Schema<GetJobsUsageResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetJobsUsageRequest>,
+  output: __S(124, __c15, 4) as any as S.Schema<GetJobsUsageResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -476,22 +493,22 @@ export const getJobsUsage: API.OperationMethod<
   span: "GetJobsUsage",
 }));
 
-export type GetMcpToolsError = HuggingFaceOpError;
-/** Get MCP tools Get the MCP tools for the current user */
-export const getMcpTools: API.OperationMethod<
-  GetMcpToolsRequest,
-  GetMcpToolsResponse,
-  GetMcpToolsError,
+export type GetMcpSettingsError = HuggingFaceOpError;
+/** Get MCP settings Get the enabled experimental MCP features and Space tools for the current user */
+export const getMcpSettings: API.OperationMethod<
+  GetMcpSettingsRequest,
+  GetMcpSettingsResponse,
+  GetMcpSettingsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetMcpToolsRequest>,
-  output: __S(116, __c14, 4) as any as S.Schema<GetMcpToolsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetMcpSettingsRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<GetMcpSettingsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetMcpTools",
+  span: "GetMcpSettings",
 }));
 
 export type GetSessionInferenceUsageError = HuggingFaceOpError;
@@ -502,8 +519,8 @@ export const getSessionInferenceUsage: API.OperationMethod<
   GetSessionInferenceUsageError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetSessionInferenceUsageRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<GetSessionInferenceUsageResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetSessionInferenceUsageRequest>,
+  output: __S(149, __c18, 5) as any as S.Schema<GetSessionInferenceUsageResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -520,8 +537,8 @@ export const getSocialHandles: API.OperationMethod<
   GetSocialHandlesError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetSocialHandlesRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<GetSocialHandlesResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetSocialHandlesRequest>,
+  output: __S(154, __c19, 2) as any as S.Schema<GetSocialHandlesResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -538,8 +555,8 @@ export const getUserAvatar: API.OperationMethod<
   GetUserAvatarError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetUserAvatarRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetUserAvatarResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetUserAvatarRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetUserAvatarResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -556,7 +573,7 @@ export const getUserUsageV2: API.OperationMethod<
   GetUserUsageV2Error,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetUserUsageV2Request>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetUserUsageV2Request>,
   output: __S(16, __c2, 0) as any as S.Schema<GetUserUsageV2Response>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -574,8 +591,8 @@ export const listFollowedOrganizations: API.OperationMethod<
   ListFollowedOrganizationsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListFollowedOrganizationsRequest>,
-  output: __S(157, __c19, 5) as any as S.Schema<ListFollowedOrganizationsResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<ListFollowedOrganizationsRequest>,
+  output: __S(181, __c22, 5) as any as S.Schema<ListFollowedOrganizationsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -710,6 +727,24 @@ export const streamUserUsageByUsername: API.OperationMethod<
   span: "StreamUserUsageByUsername",
 }));
 
+export type UpdateMcpSettingsError = HuggingFaceOpError;
+/** Update MCP settings Update the enabled experimental MCP features or Space tools for the current user */
+export const updateMcpSettings: API.OperationMethod<
+  UpdateMcpSettingsRequest,
+  UpdateMcpSettingsResponse,
+  UpdateMcpSettingsError,
+  HuggingFaceOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(90, __c11, 2) as any as S.Schema<UpdateMcpSettingsRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<UpdateMcpSettingsResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFaceProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateMcpSettings",
+}));
+
 export type UserOverviewError = HuggingFaceOpError;
 /** User overview */
 export const userOverview: API.OperationMethod<
@@ -718,8 +753,8 @@ export const userOverview: API.OperationMethod<
   UserOverviewError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UserOverviewRequest>,
-  output: __S(92, __c11, 4) as any as S.Schema<UserOverviewResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UserOverviewRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<UserOverviewResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -956,23 +991,54 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          _id: S.String,
+          disabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateMcpSettingsRequestSpaceToolsItem" });
+    case 1:
+      return S.Array(__S(88, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          experimental: S.optional(__S(96, __c12, 0)),
+          spaceTools: S.optional(__S(89, __c11, 1)),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/settings/mcp", code: 200 })),
+      ).annotate({ identifier: "UpdateMcpSettingsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          experimental: __S(136, __c17, 0),
+          spaceTools: __S(89, __c11, 1),
+        }),
+      ).annotate({ identifier: "UpdateMcpSettingsResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           username: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/api/users/{username}/overview", code: 200 })),
       ).annotate({ identifier: "UserOverviewRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          sku: __S(89, __c11, 1),
+          sku: __S(96, __c12, 0),
           mem: S.Number,
           num: S.Number,
           isPrimary: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UserOverviewResponseHardwareItemsItem" });
+    case 2:
+      return S.Array(__S(105, __c13, 1));
     case 3:
-      return S.Array(__S(90, __c11, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -1000,12 +1066,12 @@ function __c11(j: number): any {
           serviceAccount: S.optional(__S(34, __c4, 2)),
           type: S.String,
           createdAt: S.String,
-          hardwareItems: S.optional(__S(91, __c11, 3)),
+          hardwareItems: S.optional(__S(106, __c13, 2)),
         }),
       ).annotate({ identifier: "UserOverviewResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1023,18 +1089,18 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "GetCreditsResponseBalancesItem" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           balanceUsd: S.Number,
           billingMode: S.String,
-          balances: __S(98, __c12, 2),
+          balances: __S(114, __c14, 2),
         }),
       ).annotate({ identifier: "GetCreditsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1054,7 +1120,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "GetJobsUsageResponseUsageJobDetailsItem" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1062,27 +1128,25 @@ function __c13(j: number): any {
           totalMinutes: S.Number,
           periodStart: S.String,
           periodEnd: S.String,
-          jobDetails: __S(106, __c13, 2),
+          jobDetails: __S(122, __c15, 2),
         }),
       ).annotate({ identifier: "GetJobsUsageResponseUsage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          usage: __S(107, __c13, 3),
+          usage: __S(123, __c15, 3),
           hasAccess: S.Boolean,
         }),
       ).annotate({ identifier: "GetJobsUsageResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/settings/mcp", code: 200 })),
-      ).annotate({ identifier: "GetMcpToolsRequest" });
+      ).annotate({ identifier: "GetMcpSettingsRequest" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -1090,19 +1154,25 @@ function __c14(j: number): any {
           emoji: S.String,
           subdomain: S.String,
         }),
-      ).annotate({ identifier: "GetMcpToolsResponseSpaceToolsItem" });
+      ).annotate({ identifier: "GetMcpSettingsResponseSpaceToolsItem" });
+    case 2:
+      return S.Array(__S(129, __c16, 1));
     case 3:
-      return S.Array(__S(114, __c14, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          builtInTools: __S(113, __c14, 1),
-          spaceTools: __S(115, __c14, 3),
+          experimental: __S(136, __c17, 0),
+          spaceTools: __S(130, __c16, 2),
         }),
-      ).annotate({ identifier: "GetMcpToolsResponse" });
+      ).annotate({ identifier: "GetMcpSettingsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1126,26 +1196,26 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "GetSessionInferenceUsageResponsePeriodsItemSessionsItem" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(145, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           period: S.String,
-          sessions: __S(122, __c15, 2),
+          sessions: __S(146, __c18, 2),
         }),
       ).annotate({ identifier: "GetSessionInferenceUsageResponsePeriodsItem" });
     case 4:
-      return S.Array(__S(123, __c15, 3));
+      return S.Array(__S(147, __c18, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          periods: __S(124, __c15, 4),
+          periods: __S(148, __c18, 4),
         }),
       ).annotate({ identifier: "GetSessionInferenceUsageResponse" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1167,12 +1237,12 @@ function __c16(j: number): any {
         S.Struct({
           _id: S.String,
           user: S.String,
-          socialHandles: __S(129, __c16, 1),
+          socialHandles: __S(153, __c19, 1),
         }),
       ).annotate({ identifier: "GetSocialHandlesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1189,7 +1259,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetUserAvatarResponse" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1200,7 +1270,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetUserUsageV2Request" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1217,7 +1287,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ListFollowedOrganizationsResponseBodyItemEmailDomainsItem" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1233,13 +1303,13 @@ function __c19(j: number): any {
           numModels: S.optional(S.Number),
           followerCount: S.optional(S.Number),
           reasonToFollow: S.optional(S.String),
-          emailDomains: S.optional(__S(154, __c19, 2)),
+          emailDomains: S.optional(__S(178, __c22, 2)),
         }),
       ).annotate({ identifier: "ListFollowedOrganizationsResponseBodyItem" });
     case 4:
-      return S.Array(__S(155, __c19, 3));
+      return S.Array(__S(179, __c22, 3));
     case 5:
-      return S.suspend(() => __S(156, __c19, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(180, __c22, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListFollowedOrganizationsResponse",
       });
   }
