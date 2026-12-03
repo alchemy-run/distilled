@@ -83,21 +83,18 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestViewEnum =
-  | "VIOLATION_VIEW_UNSPECIFIED"
-  | "VIOLATION_VIEW_ASSURED_WORKLOADS"
-  | "VIOLATION_VIEW_DATA_BOUNDARY";
 export type GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestAcknowledgeTypeEnum =
   | "ACKNOWLEDGE_TYPE_UNSPECIFIED"
   | "SINGLE_VIOLATION"
   | "EXISTING_CHILD_RESOURCE_VIOLATIONS";
+export type GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestViewEnum =
+  | "VIOLATION_VIEW_UNSPECIFIED"
+  | "VIOLATION_VIEW_ASSURED_WORKLOADS"
+  | "VIOLATION_VIEW_DATA_BOUNDARY";
 /** Request message for acknowledging a violation. */
 export interface GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest {
-  /** Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) that the violation belongs to. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. */
-  view?:
-    | GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestViewEnum
-    | (string & {})
-    | undefined;
+  /** Optional. Deprecated: This field is deprecated and will be removed in a future version of the API. The service identifies the violation to acknowledge by `name`, and ignores this field. Don't set this field. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_id}/policies/{constraint_name}` * `organizations/{organization_id}/policies/{constraint_name}` */
+  nonCompliantOrgPolicy?: string | undefined;
   /** Optional. The scope of the acknowledgement for the specified violation. If not specified, `SINGLE_VIOLATION` is used. */
   acknowledgeType?:
     | GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestAcknowledgeTypeEnum
@@ -105,8 +102,11 @@ export interface GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest {
     | undefined;
   /** Required. The business justification for acknowledging the violation. The comment can't be empty or contain only whitespace characters. */
   comment?: string | undefined;
-  /** Optional. Deprecated: This field is deprecated and will be removed in a future version of the API. The service identifies the violation to acknowledge by `name`, and ignores this field. Don't set this field. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_id}/policies/{constraint_name}` * `organizations/{organization_id}/policies/{constraint_name}` */
-  nonCompliantOrgPolicy?: string | undefined;
+  /** Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) that the violation belongs to. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. */
+  view?:
+    | GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequestViewEnum
+    | (string & {})
+    | undefined;
 }
 export interface AcknowledgeOrganizationsLocationsWorkloadsViolationsRequest extends GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest {
   /** Required. The resource name of the violation to acknowledge. Format: `organizations/{organization}/locations/{location}/workloads/{workload}/violations/{violation}` */
@@ -116,16 +116,27 @@ export interface AcknowledgeOrganizationsLocationsWorkloadsViolationsRequest ext
 export interface GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponse {}
 export type StringList = Array<string>;
 export interface AnalyzeWorkloadMoveOrganizationsLocationsWorkloadsRequest {
-  /** Optional. Page size. If a value is not specified, the default value of 10 is used. The maximum value is 50. */
-  pageSize?: number | undefined;
-  /** Required. The resource name of the folder-based destination workload. This workload is where the source resource will hypothetically be moved to. Specify the workload's relative resource name, formatted as: "organizations/{ORGANIZATION_ID}/locations/{LOCATION_ID}/workloads/{WORKLOAD_ID}" For example: "organizations/123/locations/us-east1/workloads/assured-workload-2" */
-  target: string;
   /** Optional. The page token from the previous response. It needs to be passed in the second and following requests. */
   pageToken?: string | undefined;
-  /** Optional. List of asset types to be analyzed, including and under the source resource. If empty, all assets are analyzed. The complete list of asset types is available [here](https://cloud.google.com/asset-inventory/docs/supported-asset-types). */
-  assetTypes?: StringList | undefined;
+  /** Required. The resource name of the folder-based destination workload. This workload is where the source resource will hypothetically be moved to. Specify the workload's relative resource name, formatted as: "organizations/{ORGANIZATION_ID}/locations/{LOCATION_ID}/workloads/{WORKLOAD_ID}" For example: "organizations/123/locations/us-east1/workloads/assured-workload-2" */
+  target: string;
+  /** Optional. Page size. If a value is not specified, the default value of 10 is used. The maximum value is 50. */
+  pageSize?: number | undefined;
   /** The source type is a project. Specify the project's relative resource name, formatted as either a project number or a project ID: "projects/{PROJECT_NUMBER}" or "projects/{PROJECT_ID}" For example: "projects/951040570662" when specifying a project number, or "projects/my-project-123" when specifying a project ID. */
   project?: string | undefined;
+  /** Optional. List of asset types to be analyzed, including and under the source resource. If empty, all assets are analyzed. The complete list of asset types is available [here](https://cloud.google.com/asset-inventory/docs/supported-asset-types). */
+  assetTypes?: StringList | undefined;
+}
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface GoogleRpcStatus {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** Represents the impact of moving the asset to the target. */
 export interface GoogleCloudAssuredworkloadsV1MoveImpact {
@@ -141,36 +152,25 @@ export interface GoogleCloudAssuredworkloadsV1MoveAnalysisResult {
   /** List of blockers. If not resolved, these will result in compliance violations in the target. */
   blockers?: GoogleCloudAssuredworkloadsV1MoveImpactList | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface GoogleRpcStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-}
 /** Represents a logical group of checks performed for an asset. If successful, the group contains the analysis result, otherwise it contains an error with the failure reason. */
 export interface GoogleCloudAssuredworkloadsV1MoveAnalysisGroup {
-  /** Result of a successful analysis. */
-  analysisResult?: GoogleCloudAssuredworkloadsV1MoveAnalysisResult | undefined;
-  /** Error details for a failed analysis. */
-  error?: GoogleRpcStatus | undefined;
   /** Name of the analysis group. */
   displayName?: string | undefined;
+  /** Error details for a failed analysis. */
+  error?: GoogleRpcStatus | undefined;
+  /** Result of a successful analysis. */
+  analysisResult?: GoogleCloudAssuredworkloadsV1MoveAnalysisResult | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1MoveAnalysisGroupList =
   Array<GoogleCloudAssuredworkloadsV1MoveAnalysisGroup>;
 /** Represents move analysis results for an asset. */
 export interface GoogleCloudAssuredworkloadsV1AssetMoveAnalysis {
-  /** List of eligible analyses performed for the asset. */
-  analysisGroups?: GoogleCloudAssuredworkloadsV1MoveAnalysisGroupList | undefined;
   /** Type of the asset being analyzed. Possible values will be among the ones listed [here](https://cloud.google.com/asset-inventory/docs/supported-asset-types). */
   assetType?: string | undefined;
   /** The full resource name of the asset being analyzed. Example: //compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1 */
   asset?: string | undefined;
+  /** List of eligible analyses performed for the asset. */
+  analysisGroups?: GoogleCloudAssuredworkloadsV1MoveAnalysisGroupList | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1AssetMoveAnalysisList =
   Array<GoogleCloudAssuredworkloadsV1AssetMoveAnalysis>;
@@ -198,41 +198,100 @@ export interface ApplyOrganizationsLocationsWorkloadsUpdatesRequest extends Goog
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
-export type GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "CONSUMER_PROJECT"
-  | "CONSUMER_FOLDER"
-  | "ENCRYPTION_KEYS_PROJECT"
-  | "KEYRING";
-/** Represent the resources that are children of this Workload. */
-export interface GoogleCloudAssuredworkloadsV1WorkloadResourceInfo {
-  /** Output only. Resource identifier. For a project this represents project_number. */
-  resourceId?: string | undefined;
-  /** Indicates the type of resource. */
-  resourceType?:
-    | GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudAssuredworkloadsV1WorkloadResourceInfoList =
-  Array<GoogleCloudAssuredworkloadsV1WorkloadResourceInfo>;
 /** Settings specific to the Key Management Service. */
 export interface GoogleCloudAssuredworkloadsV1WorkloadKMSSettings {
   /** Required. Input only. Immutable. The time at which the Key Management Service will automatically create a new version of the crypto key and mark it as the primary. */
   nextRotationTime?: string | undefined;
   /** Required. Input only. Immutable. [next_rotation_time] will be advanced by this period when the Key Management Service automatically rotates a key. Must be at least 24 hours and at most 876,000 hours. */
   rotationPeriod?: string | undefined;
+}
+export type GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceTypeEnum =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "CONSUMER_PROJECT"
+  | "CONSUMER_FOLDER"
+  | "ENCRYPTION_KEYS_PROJECT"
+  | "KEYRING";
+/** Represent the custom settings for the resources to be created. */
+export interface GoogleCloudAssuredworkloadsV1WorkloadResourceSettings {
+  /** Indicates the type of resource. This field should be specified to correspond the id to the right project type (CONSUMER_PROJECT or ENCRYPTION_KEYS_PROJECT) */
+  resourceType?:
+    | GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceTypeEnum
+    | (string & {})
+    | undefined;
+  /** Resource identifier. For a project this represents project_id. If the project is already taken, the workload creation will fail. For KeyRing, this represents the keyring_id. For a folder, don't set this value as folder_id is assigned by Google. */
+  resourceId?: string | undefined;
+  /** User-assigned resource display name. If not empty it will be used to create a resource with the specified name. */
+  displayName?: string | undefined;
+}
+export type GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsList =
+  Array<GoogleCloudAssuredworkloadsV1WorkloadResourceSettings>;
+export type GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptionsKajEnrollmentTypeEnum =
+  | "KAJ_ENROLLMENT_TYPE_UNSPECIFIED"
+  | "KEY_ACCESS_TRANSPARENCY_OFF";
+/** Options to be set for the given created workload. */
+export interface GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions {
+  /** Optional. Specifies type of KAJ Enrollment if provided. */
+  kajEnrollmentType?:
+    | GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptionsKajEnrollmentTypeEnum
+    | (string & {})
+    | undefined;
+}
+/** Permissions granted to the AW Partner SA account for the customer workload */
+export interface GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions {
+  /** Optional. Allow the partner to view inspectability logs and monitoring violations. */
+  dataLogsViewer?: boolean | undefined;
+  /** Optional. Allow partner to view support case details for an AXT log */
+  accessTransparencyLogsSupportCaseViewer?: boolean | undefined;
+  /** Optional. Allow partner to view violation alerts. */
+  assuredWorkloadsMonitoring?: boolean | undefined;
+  /** Optional. Allow partner to view access approval logs. */
+  serviceAccessApprover?: boolean | undefined;
+}
+export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorMappingEnum =
+  | "EKM_PROVISIONING_ERROR_MAPPING_UNSPECIFIED"
+  | "INVALID_SERVICE_ACCOUNT"
+  | "MISSING_METRICS_SCOPE_ADMIN_PERMISSION"
+  | "MISSING_EKM_CONNECTION_ADMIN_PERMISSION";
+export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningStateEnum =
+  | "EKM_PROVISIONING_STATE_UNSPECIFIED"
+  | "EKM_PROVISIONING_STATE_PENDING"
+  | "EKM_PROVISIONING_STATE_FAILED"
+  | "EKM_PROVISIONING_STATE_COMPLETED";
+export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorDomainEnum =
+  | "EKM_PROVISIONING_ERROR_DOMAIN_UNSPECIFIED"
+  | "UNSPECIFIED_ERROR"
+  | "GOOGLE_SERVER_ERROR"
+  | "EXTERNAL_USER_ERROR"
+  | "EXTERNAL_PARTNER_ERROR"
+  | "TIMEOUT_ERROR";
+/** External key management systems(EKM) Provisioning response */
+export interface GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse {
+  /** Detailed error message if Ekm provisioning fails */
+  ekmProvisioningErrorMapping?:
+    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorMappingEnum
+    | (string & {})
+    | undefined;
+  /** Output only. Indicates Ekm enrollment Provisioning of a given workload. */
+  ekmProvisioningState?:
+    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningStateEnum
+    | (string & {})
+    | undefined;
+  /** Indicates Ekm provisioning error if any. */
+  ekmProvisioningErrorDomain?:
+    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorDomainEnum
+    | (string & {})
+    | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1WorkloadPartnerEnum =
   | "PARTNER_UNSPECIFIED"
@@ -243,7 +302,22 @@ export type GoogleCloudAssuredworkloadsV1WorkloadPartnerEnum =
   | "SOVEREIGN_CONTROLS_BY_CNTXT"
   | "SOVEREIGN_CONTROLS_BY_CNTXT_NO_EKM"
   | "SPAIN_DATA_BOUNDARY_BY_TELEFONICA";
+/** Represents the Compliance Status of this workload */
+export interface GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus {
+  /** Number of current orgPolicy violations which are acknowledged. */
+  acknowledgedViolationCount?: number | undefined;
+  /** Number of current resource violations which are acknowledged. */
+  activeResourceViolationCount?: number | undefined;
+  /** Number of current resource violations which are not acknowledged. */
+  acknowledgedResourceViolationCount?: number | undefined;
+  /** Number of current orgPolicy violations which are not acknowledged. */
+  activeViolationCount?: number | undefined;
+}
 export type StringMap = { [key: string]: string | undefined };
+export type GoogleCloudAssuredworkloadsV1WorkloadKajEnrollmentStateEnum =
+  | "KAJ_ENROLLMENT_STATE_UNSPECIFIED"
+  | "KAJ_ENROLLMENT_STATE_PENDING"
+  | "KAJ_ENROLLMENT_STATE_COMPLETE";
 export type GoogleCloudAssuredworkloadsV1WorkloadComplianceRegimeEnum =
   | "COMPLIANCE_REGIME_UNSPECIFIED"
   | "ASSURED_WORKLOADS_FOR_PARTNERS"
@@ -291,98 +365,24 @@ export type GoogleCloudAssuredworkloadsV1WorkloadComplianceRegimeEnum =
   | "KSA_REGIONS_AND_SUPPORT_WITH_SOVEREIGNTY_CONTROLS"
   | "REGIONAL_CONTROLS"
   | "US_REGIONAL_ACCESS";
-export type GoogleCloudAssuredworkloadsV1WorkloadKajEnrollmentStateEnum =
-  | "KAJ_ENROLLMENT_STATE_UNSPECIFIED"
-  | "KAJ_ENROLLMENT_STATE_PENDING"
-  | "KAJ_ENROLLMENT_STATE_COMPLETE";
-export type GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptionsKajEnrollmentTypeEnum =
-  | "KAJ_ENROLLMENT_TYPE_UNSPECIFIED"
-  | "KEY_ACCESS_TRANSPARENCY_OFF";
-/** Options to be set for the given created workload. */
-export interface GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions {
-  /** Optional. Specifies type of KAJ Enrollment if provided. */
-  kajEnrollmentType?:
-    | GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptionsKajEnrollmentTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceTypeEnum =
+export type GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
   | "CONSUMER_PROJECT"
   | "CONSUMER_FOLDER"
   | "ENCRYPTION_KEYS_PROJECT"
   | "KEYRING";
-/** Represent the custom settings for the resources to be created. */
-export interface GoogleCloudAssuredworkloadsV1WorkloadResourceSettings {
-  /** User-assigned resource display name. If not empty it will be used to create a resource with the specified name. */
-  displayName?: string | undefined;
-  /** Indicates the type of resource. This field should be specified to correspond the id to the right project type (CONSUMER_PROJECT or ENCRYPTION_KEYS_PROJECT) */
+/** Represent the resources that are children of this Workload. */
+export interface GoogleCloudAssuredworkloadsV1WorkloadResourceInfo {
+  /** Indicates the type of resource. */
   resourceType?:
-    | GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceTypeEnum
+    | GoogleCloudAssuredworkloadsV1WorkloadResourceInfoResourceTypeEnum
     | (string & {})
     | undefined;
-  /** Resource identifier. For a project this represents project_id. If the project is already taken, the workload creation will fail. For KeyRing, this represents the keyring_id. For a folder, don't set this value as folder_id is assigned by Google. */
+  /** Output only. Resource identifier. For a project this represents project_number. */
   resourceId?: string | undefined;
 }
-export type GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsList =
-  Array<GoogleCloudAssuredworkloadsV1WorkloadResourceSettings>;
-/** Permissions granted to the AW Partner SA account for the customer workload */
-export interface GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions {
-  /** Optional. Allow partner to view violation alerts. */
-  assuredWorkloadsMonitoring?: boolean | undefined;
-  /** Optional. Allow partner to view support case details for an AXT log */
-  accessTransparencyLogsSupportCaseViewer?: boolean | undefined;
-  /** Optional. Allow the partner to view inspectability logs and monitoring violations. */
-  dataLogsViewer?: boolean | undefined;
-  /** Optional. Allow partner to view access approval logs. */
-  serviceAccessApprover?: boolean | undefined;
-}
-/** Represents the Compliance Status of this workload */
-export interface GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus {
-  /** Number of current resource violations which are acknowledged. */
-  activeResourceViolationCount?: number | undefined;
-  /** Number of current resource violations which are not acknowledged. */
-  acknowledgedResourceViolationCount?: number | undefined;
-  /** Number of current orgPolicy violations which are acknowledged. */
-  acknowledgedViolationCount?: number | undefined;
-  /** Number of current orgPolicy violations which are not acknowledged. */
-  activeViolationCount?: number | undefined;
-}
-export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorDomainEnum =
-  | "EKM_PROVISIONING_ERROR_DOMAIN_UNSPECIFIED"
-  | "UNSPECIFIED_ERROR"
-  | "GOOGLE_SERVER_ERROR"
-  | "EXTERNAL_USER_ERROR"
-  | "EXTERNAL_PARTNER_ERROR"
-  | "TIMEOUT_ERROR";
-export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorMappingEnum =
-  | "EKM_PROVISIONING_ERROR_MAPPING_UNSPECIFIED"
-  | "INVALID_SERVICE_ACCOUNT"
-  | "MISSING_METRICS_SCOPE_ADMIN_PERMISSION"
-  | "MISSING_EKM_CONNECTION_ADMIN_PERMISSION";
-export type GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningStateEnum =
-  | "EKM_PROVISIONING_STATE_UNSPECIFIED"
-  | "EKM_PROVISIONING_STATE_PENDING"
-  | "EKM_PROVISIONING_STATE_FAILED"
-  | "EKM_PROVISIONING_STATE_COMPLETED";
-/** External key management systems(EKM) Provisioning response */
-export interface GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse {
-  /** Indicates Ekm provisioning error if any. */
-  ekmProvisioningErrorDomain?:
-    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorDomainEnum
-    | (string & {})
-    | undefined;
-  /** Detailed error message if Ekm provisioning fails */
-  ekmProvisioningErrorMapping?:
-    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningErrorMappingEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Indicates Ekm enrollment Provisioning of a given workload. */
-  ekmProvisioningState?:
-    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponseEkmProvisioningStateEnum
-    | (string & {})
-    | undefined;
-}
+export type GoogleCloudAssuredworkloadsV1WorkloadResourceInfoList =
+  Array<GoogleCloudAssuredworkloadsV1WorkloadResourceInfo>;
 export type GoogleCloudAssuredworkloadsV1WorkloadSaaEnrollmentResponseSetupStatusEnum =
   | "SETUP_STATE_UNSPECIFIED"
   | "STATUS_PENDING"
@@ -411,66 +411,66 @@ export interface GoogleCloudAssuredworkloadsV1WorkloadSaaEnrollmentResponse {
 }
 /** A Workload object for managing highly regulated workloads of cloud customers. */
 export interface GoogleCloudAssuredworkloadsV1Workload {
-  /** Output only. The resources associated with this workload. These resources will be created when creating the workload. If any of the projects already exist, the workload creation will fail. Always read only. */
-  resources?: GoogleCloudAssuredworkloadsV1WorkloadResourceInfoList | undefined;
-  /** Input only. Settings used to create a CMEK crypto key. When set, a project with a KMS CMEK key is provisioned. This field is deprecated as of Feb 28, 2022. In order to create a Keyring, callers should specify, ENCRYPTION_KEYS_PROJECT or KEYRING in ResourceSettings.resource_type field. */
-  kmsSettings?: GoogleCloudAssuredworkloadsV1WorkloadKMSSettings | undefined;
-  /** Optional. The billing account used for the resources which are direct children of workload. This billing account is initially associated with the resources created as part of Workload creation. After the initial creation of these resources, the customer can change the assigned billing account. The resource name has the form `billingAccounts/{billing_account_id}`. For example, `billingAccounts/012345-567890-ABCDEF`. */
-  billingAccount?: string | undefined;
-  /** Output only. Urls for services which are compliant for this Assured Workload, but which are currently disallowed by the ResourceUsageRestriction org policy. Invoke RestrictAllowedResources endpoint to allow your project developers to use these services in their environment. */
-  compliantButDisallowedServices?: StringList | undefined;
-  /** Optional. Partner regime associated with this workload. */
-  partner?: GoogleCloudAssuredworkloadsV1WorkloadPartnerEnum | (string & {}) | undefined;
-  /** Output only. Indicates whether resource monitoring is enabled for workload or not. It is true when Resource feed is subscribed to AWM topic and AWM Service Agent Role is binded to AW Service Account for resource Assured workload. */
-  resourceMonitoringEnabled?: boolean | undefined;
-  /** Optional. Labels applied to the workload. */
-  labels?: StringMap | undefined;
+  /** Optional. The resource name of the workload. Format: organizations/{organization}/locations/{location}/workloads/{workload} Read-only. */
+  name?: string | undefined;
   /** Optional. ETag of the workload, it is calculated on the basis of the Workload contents. It will be used in Update & Delete operations. */
   etag?: string | undefined;
-  /** Required. Immutable. Compliance Regime associated with this workload. */
-  complianceRegime?:
-    | GoogleCloudAssuredworkloadsV1WorkloadComplianceRegimeEnum
-    | (string & {})
+  /** Optional. The billing account used for the resources which are direct children of workload. This billing account is initially associated with the resources created as part of Workload creation. After the initial creation of these resources, the customer can change the assigned billing account. The resource name has the form `billingAccounts/{billing_account_id}`. For example, `billingAccounts/012345-567890-ABCDEF`. */
+  billingAccount?: string | undefined;
+  /** Optional. Billing account necessary for purchasing services from Sovereign Partners. This field is required for creating SIA/PSN/CNTXT/Telefonica partner workloads. The caller should have 'billing.resourceAssociations.create' IAM permission on this billing-account. The format of this string is billingAccounts/AAAAAA-BBBBBB-CCCCCC */
+  partnerServicesBillingAccount?: string | undefined;
+  /** Input only. Settings used to create a CMEK crypto key. When set, a project with a KMS CMEK key is provisioned. This field is deprecated as of Feb 28, 2022. In order to create a Keyring, callers should specify, ENCRYPTION_KEYS_PROJECT or KEYRING in ResourceSettings.resource_type field. */
+  kmsSettings?: GoogleCloudAssuredworkloadsV1WorkloadKMSSettings | undefined;
+  /** Input only. Resource properties that are used to customize workload resources. These properties (such as custom project id) will be used to create workload resources if possible. This field is optional. */
+  resourceSettings?: GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsList | undefined;
+  /** Optional. Options to be set for the given created workload. */
+  workloadOptions?: GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions | undefined;
+  /** Optional. Permissions granted to the AW Partner SA account for the customer workload */
+  partnerPermissions?: GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions | undefined;
+  /** Output only. Represents the Ekm Provisioning State of the given workload. */
+  ekmProvisioningResponse?:
+    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse
     | undefined;
-  /** Output only. Immutable. The Workload creation timestamp. */
-  createTime?: string | undefined;
+  /** Optional. Partner regime associated with this workload. */
+  partner?: GoogleCloudAssuredworkloadsV1WorkloadPartnerEnum | (string & {}) | undefined;
+  /** Optional. Indicates whether the e-mail notification for a violation is enabled for a workload. This value will be by default True, and if not present will be considered as true. This should only be updated via updateWorkload call. Any Changes to this field during the createWorkload call will not be honored. This will always be true while creating the workload. */
+  violationNotificationsEnabled?: boolean | undefined;
+  /** Output only. Count of active Violations in the Workload. */
+  complianceStatus?: GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus | undefined;
+  /** Output only. Indicates whether resource monitoring is enabled for workload or not. It is true when Resource feed is subscribed to AWM topic and AWM Service Agent Role is binded to AW Service Account for resource Assured workload. */
+  resourceMonitoringEnabled?: boolean | undefined;
+  /** Output only. Urls for services which are compliant for this Assured Workload, but which are currently disallowed by the ResourceUsageRestriction org policy. Invoke RestrictAllowedResources endpoint to allow your project developers to use these services in their environment. */
+  compliantButDisallowedServices?: StringList | undefined;
+  /** Input only. The parent resource for the resources managed by this Assured Workload. May be either empty or a folder resource which is a child of the Workload parent. If not specified all resources are created under the parent organization. Format: folders/{folder_id} */
+  provisionedResourcesParent?: string | undefined;
+  /** Optional. Labels applied to the workload. */
+  labels?: StringMap | undefined;
+  /** Required. The user-assigned display name of the Workload. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, and spaces. Example: My Workload */
+  displayName?: string | undefined;
   /** Output only. Represents the KAJ enrollment state of the given workload. */
   kajEnrollmentState?:
     | GoogleCloudAssuredworkloadsV1WorkloadKajEnrollmentStateEnum
     | (string & {})
     | undefined;
-  /** Optional. Indicates whether the e-mail notification for a violation is enabled for a workload. This value will be by default True, and if not present will be considered as true. This should only be updated via updateWorkload call. Any Changes to this field during the createWorkload call will not be honored. This will always be true while creating the workload. */
-  violationNotificationsEnabled?: boolean | undefined;
-  /** Optional. Options to be set for the given created workload. */
-  workloadOptions?: GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions | undefined;
-  /** Input only. The parent resource for the resources managed by this Assured Workload. May be either empty or a folder resource which is a child of the Workload parent. If not specified all resources are created under the parent organization. Format: folders/{folder_id} */
-  provisionedResourcesParent?: string | undefined;
-  /** Optional. Indicates the sovereignty status of the given workload. Currently meant to be used by Europe/Canada customers. */
-  enableSovereignControls?: boolean | undefined;
-  /** Input only. Resource properties that are used to customize workload resources. These properties (such as custom project id) will be used to create workload resources if possible. This field is optional. */
-  resourceSettings?: GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsList | undefined;
-  /** Optional. Permissions granted to the AW Partner SA account for the customer workload */
-  partnerPermissions?: GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions | undefined;
-  /** Optional. Billing account necessary for purchasing services from Sovereign Partners. This field is required for creating SIA/PSN/CNTXT/Telefonica partner workloads. The caller should have 'billing.resourceAssociations.create' IAM permission on this billing-account. The format of this string is billingAccounts/AAAAAA-BBBBBB-CCCCCC */
-  partnerServicesBillingAccount?: string | undefined;
-  /** Required. The user-assigned display name of the Workload. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, and spaces. Example: My Workload */
-  displayName?: string | undefined;
-  /** Output only. Count of active Violations in the Workload. */
-  complianceStatus?: GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus | undefined;
-  /** Output only. Represents the Ekm Provisioning State of the given workload. */
-  ekmProvisioningResponse?:
-    | GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse
+  /** Required. Immutable. Compliance Regime associated with this workload. */
+  complianceRegime?:
+    | GoogleCloudAssuredworkloadsV1WorkloadComplianceRegimeEnum
+    | (string & {})
     | undefined;
-  /** Optional. The resource name of the workload. Format: organizations/{organization}/locations/{location}/workloads/{workload} Read-only. */
-  name?: string | undefined;
+  /** Output only. The resources associated with this workload. These resources will be created when creating the workload. If any of the projects already exist, the workload creation will fail. Always read only. */
+  resources?: GoogleCloudAssuredworkloadsV1WorkloadResourceInfoList | undefined;
   /** Output only. Represents the SAA enrollment response of the given workload. SAA enrollment response is queried during GetWorkload call. In failure cases, user friendly error message is shown in SAA details page. */
   saaEnrollmentResponse?: GoogleCloudAssuredworkloadsV1WorkloadSaaEnrollmentResponse | undefined;
+  /** Output only. Immutable. The Workload creation timestamp. */
+  createTime?: string | undefined;
+  /** Optional. Indicates the sovereignty status of the given workload. Currently meant to be used by Europe/Canada customers. */
+  enableSovereignControls?: boolean | undefined;
 }
 export interface CreateOrganizationsLocationsWorkloadsRequest extends GoogleCloudAssuredworkloadsV1Workload {
-  /** Required. The resource name of the new Workload's parent. Must be of the form `organizations/{org_id}/locations/{location_id}`. */
-  parent: string;
   /** Optional. A identifier associated with the workload and underlying projects which allows for the break down of billing costs for a workload. The value provided for the identifier will add a label to the workload and contained projects with the identifier as the value. */
   externalId?: string | undefined;
+  /** Required. The resource name of the new Workload's parent. Must be of the form `organizations/{org_id}/locations/{location_id}`. */
+  parent: string;
 }
 export interface DeleteOrganizationsLocationsWorkloadsRequest {
   /** Required. The `name` field is used to identify the workload. Format: organizations/{org_id}/locations/{location_id}/workloads/{workload_id} */
@@ -505,40 +505,26 @@ export type GetOrganizationsLocationsWorkloadsViolationsViewEnum =
   | "VIOLATION_VIEW_ASSURED_WORKLOADS"
   | "VIOLATION_VIEW_DATA_BOUNDARY";
 export interface GetOrganizationsLocationsWorkloadsViolationsRequest {
-  /** Required. The resource name of the violation to retrieve (that is, the value of `Violation.name`). Format: `organizations/{organization}/locations/{location}/workloads/{workload}/violations/{violation}` */
-  name: string;
   /** Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) that the violation belongs to. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. */
   view?: GetOrganizationsLocationsWorkloadsViolationsViewEnum | (string & {}) | undefined;
+  /** Required. The resource name of the violation to retrieve (that is, the value of `Violation.name`). Format: `organizations/{organization}/locations/{location}/workloads/{workload}/violations/{violation}` */
+  name: string;
 }
-/** Instructions to remediate a violation by using the Google Cloud console. */
-export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole {
-  /** Links to the Google Cloud console pages where the violation can be resolved. */
-  consoleUris?: StringList | undefined;
-  /** The steps to resolve the violation by using the Google Cloud console. */
-  steps?: StringList | undefined;
-  /** Additional URLs with more information about the steps. */
-  additionalLinks?: StringList | undefined;
+export type GoogleCloudAssuredworkloadsV1ViolationViolationTypeEnum =
+  | "VIOLATION_TYPE_UNSPECIFIED"
+  | "ORG_POLICY"
+  | "RESOURCE";
+/** Details about an acknowledgement (exception) of a violation. */
+export interface GoogleCloudAssuredworkloadsV1ViolationExceptionContext {
+  /** The name of the user (or service account) who acknowledged the violation. */
+  userName?: string | undefined;
+  /** The time when the violation was acknowledged. */
+  acknowledgementTime?: string | undefined;
+  /** The business justification that was provided when the violation was acknowledged. */
+  comment?: string | undefined;
 }
-/** Instructions to remediate a violation by using the Google Cloud CLI. */
-export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud {
-  /** The gcloud CLI commands that resolve the violation. */
-  gcloudCommands?: StringList | undefined;
-  /** The steps to resolve the violation by using the gcloud CLI. */
-  steps?: StringList | undefined;
-  /** Additional URLs with more information about the steps. */
-  additionalLinks?: StringList | undefined;
-}
-/** Instructions to remediate a violation. */
-export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions {
-  /** Instructions to resolve the violation by using the Google Cloud console. */
-  consoleInstructions?:
-    | GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole
-    | undefined;
-  /** Instructions to resolve the violation by using the gcloud CLI. */
-  gcloudInstructions?:
-    | GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud
-    | undefined;
-}
+export type GoogleCloudAssuredworkloadsV1ViolationExceptionContextList =
+  Array<GoogleCloudAssuredworkloadsV1ViolationExceptionContext>;
 export type GoogleCloudAssuredworkloadsV1ViolationRemediationRemediationTypeEnum =
   | "REMEDIATION_TYPE_UNSPECIFIED"
   | "REMEDIATION_BOOLEAN_ORG_POLICY_VIOLATION"
@@ -547,32 +533,46 @@ export type GoogleCloudAssuredworkloadsV1ViolationRemediationRemediationTypeEnum
   | "REMEDIATION_RESTRICT_CMEK_CRYPTO_KEY_PROJECTS_ORG_POLICY_VIOLATION"
   | "REMEDIATION_RESOURCE_VIOLATION"
   | "REMEDIATION_RESOURCE_VIOLATION_NON_CMEK_SERVICES";
+/** Instructions to remediate a violation by using the Google Cloud CLI. */
+export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud {
+  /** The steps to resolve the violation by using the gcloud CLI. */
+  steps?: StringList | undefined;
+  /** The gcloud CLI commands that resolve the violation. */
+  gcloudCommands?: StringList | undefined;
+  /** Additional URLs with more information about the steps. */
+  additionalLinks?: StringList | undefined;
+}
+/** Instructions to remediate a violation by using the Google Cloud console. */
+export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole {
+  /** Additional URLs with more information about the steps. */
+  additionalLinks?: StringList | undefined;
+  /** Links to the Google Cloud console pages where the violation can be resolved. */
+  consoleUris?: StringList | undefined;
+  /** The steps to resolve the violation by using the Google Cloud console. */
+  steps?: StringList | undefined;
+}
+/** Instructions to remediate a violation. */
+export interface GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions {
+  /** Instructions to resolve the violation by using the gcloud CLI. */
+  gcloudInstructions?:
+    | GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud
+    | undefined;
+  /** Instructions to resolve the violation by using the Google Cloud console. */
+  consoleInstructions?:
+    | GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole
+    | undefined;
+}
 /** Remediation guidance to resolve a compliance violation. */
 export interface GoogleCloudAssuredworkloadsV1ViolationRemediation {
-  /** Required. The instructions to resolve the violation. */
-  instructions?: GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions | undefined;
   /** The values that can resolve the violation. For example, for list organization policy violations, this field contains the list of allowed or denied values. */
   compliantValues?: StringList | undefined;
   /** Output only. The remediation type, which is based on the type of organization policy values that were violated. */
   remediationType?:
     | GoogleCloudAssuredworkloadsV1ViolationRemediationRemediationTypeEnum
     | undefined;
+  /** Required. The instructions to resolve the violation. */
+  instructions?: GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions | undefined;
 }
-/** Details about an acknowledgement (exception) of a violation. */
-export interface GoogleCloudAssuredworkloadsV1ViolationExceptionContext {
-  /** The time when the violation was acknowledged. */
-  acknowledgementTime?: string | undefined;
-  /** The name of the user (or service account) who acknowledged the violation. */
-  userName?: string | undefined;
-  /** The business justification that was provided when the violation was acknowledged. */
-  comment?: string | undefined;
-}
-export type GoogleCloudAssuredworkloadsV1ViolationExceptionContextList =
-  Array<GoogleCloudAssuredworkloadsV1ViolationExceptionContext>;
-export type GoogleCloudAssuredworkloadsV1ViolationViolationTypeEnum =
-  | "VIOLATION_TYPE_UNSPECIFIED"
-  | "ORG_POLICY"
-  | "RESOURCE";
 export type GoogleCloudAssuredworkloadsV1ViolationStateEnum =
   | "STATE_UNSPECIFIED"
   | "RESOLVED"
@@ -580,54 +580,56 @@ export type GoogleCloudAssuredworkloadsV1ViolationStateEnum =
   | "EXCEPTION";
 /** A compliance violation that's detected by Assured Workloads monitoring. A violation is created when an organization policy or a resource in a workload (or a Data Boundary scope) changes in a way that doesn't comply with the controls of the applicable compliance regime or framework. */
 export interface GoogleCloudAssuredworkloadsV1Violation {
-  /** Output only. The remediation instructions for the violation, in Markdown format. This field is only populated by `GetViolation` when using `VIOLATION_VIEW_DATA_BOUNDARY`. When this field isn't populated, see `remediation` instead. */
-  remediationMarkdown?: string | undefined;
-  /** Output only. Immutable. The resource name of the violation. Format: `organizations/{organization}/locations/{location}/workloads/{workload_id}/violations/{violations_id}` */
-  name?: string | undefined;
-  /** Output only. Immutable. A link to the Cloud Audit Logs entries that contain the business justification that was provided when the violation was acknowledged. Format: `https://console.cloud.google.com/logs/query;query={logName}{protoPayload.resourceName}{protoPayload.methodName}{timeRange}{organization}` */
-  exceptionAuditLogLink?: string | undefined;
-  /** Output only. Immutable. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_id}/policies/{constraint_name}` * `organizations/{organization_id}/policies/{constraint_name}` */
-  nonCompliantOrgPolicy?: string | undefined;
-  /** Optional. Output only. For organization policy violations, the number of resource violations that are associated with this violation. This field is `0` for resource violations. */
-  childResourceViolationCount?: number | undefined;
-  /** Output only. The remediation guidance for the violation. */
-  remediation?: GoogleCloudAssuredworkloadsV1ViolationRemediation | undefined;
-  /** Output only. The time of the event that triggered the violation. */
-  beginTime?: string | undefined;
-  /** Output only. The time when the violation record was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Output only. For resource violations, the ID of the organization policy violation that caused this resource violation. This field is empty for organization policy violations. */
-  associatedOrgPolicyViolationId?: string | undefined;
-  /** Optional. Output only. For resource violations, the full resource name of the non-compliant resource. For example, `//storage.googleapis.com/myprojectxyz-testbucket`. This field is empty for organization policy violations. */
-  resourceName?: string | undefined;
   /** Optional. Output only. For resource violations, the type of the non-compliant resource. For example, `compute.googleapis.com/Disk`. This field is empty for organization policy violations. */
   resourceType?: string | undefined;
-  /** Output only. The details of all of the acknowledgements (exceptions) for the violation. */
-  exceptionContexts?: GoogleCloudAssuredworkloadsV1ViolationExceptionContextList | undefined;
-  /** Output only. The IDs of the compliance frameworks that are affected by this violation. For example, `builtin-fedramp-high`. This field is only populated when using `VIOLATION_VIEW_DATA_BOUNDARY`. */
-  affectedFrameworks?: StringList | undefined;
-  /** Output only. Immutable. A link to the Cloud Audit Logs entries for the violated resource. Format: `https://console.cloud.google.com/logs/query;query={logName}{protoPayload.resourceName}{timeRange}{folder}` */
-  auditLogLink?: string | undefined;
-  /** Optional. Output only. For resource violations, the number of the project that contains the non-compliant resource. This field is empty for organization policy violations. */
-  parentProjectNumber?: string | undefined;
-  /** Output only. Immutable. Deprecated: This field is deprecated and might be removed in a future version of the API. Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name. The organization policy constraint that was changed in a non-compliant way, which resulted in this violation. */
-  orgPolicyConstraint?: string | undefined;
-  /** Output only. The category that the violation is mapped to. For example, `Location`, `Service Usage`, `Access`, or `Encryption`. */
-  category?: string | undefined;
   /** Output only. The type of the violation. */
   violationType?: GoogleCloudAssuredworkloadsV1ViolationViolationTypeEnum | undefined;
   /** Whether the violation has been acknowledged. */
   acknowledged?: boolean | undefined;
-  /** Optional. The time when the violation was first acknowledged. To find the most recent time that the violation was acknowledged, check `exception_contexts`. This field is absent when `acknowledged` is `false`. */
-  acknowledgementTime?: string | undefined;
-  /** Output only. A description of the violation. For example, `OrgPolicy gcp.resourceLocations has non compliant value.` */
-  description?: string | undefined;
+  /** Optional. Output only. For resource violations, the ID of the organization policy violation that caused this resource violation. This field is empty for organization policy violations. */
+  associatedOrgPolicyViolationId?: string | undefined;
+  /** Optional. Output only. For organization policy violations, the number of resource violations that are associated with this violation. This field is `0` for resource violations. */
+  childResourceViolationCount?: number | undefined;
+  /** Output only. The category that the violation is mapped to. For example, `Location`, `Service Usage`, `Access`, or `Encryption`. */
+  category?: string | undefined;
+  /** Output only. The details of all of the acknowledgements (exceptions) for the violation. */
+  exceptionContexts?: GoogleCloudAssuredworkloadsV1ViolationExceptionContextList | undefined;
+  /** Output only. Immutable. A link to the Cloud Audit Logs entries that contain the business justification that was provided when the violation was acknowledged. Format: `https://console.cloud.google.com/logs/query;query={logName}{protoPayload.resourceName}{protoPayload.methodName}{timeRange}{organization}` */
+  exceptionAuditLogLink?: string | undefined;
   /** Output only. The time of the event that resolved the violation. This field is empty if the violation is unresolved. */
   resolveTime?: string | undefined;
+  /** Output only. The remediation guidance for the violation. */
+  remediation?: GoogleCloudAssuredworkloadsV1ViolationRemediation | undefined;
+  /** Output only. The time when the violation record was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The IDs of the compliance frameworks that are affected by this violation. For example, `builtin-fedramp-high`. This field is only populated when using `VIOLATION_VIEW_DATA_BOUNDARY`. */
+  affectedFrameworks?: StringList | undefined;
+  /** Optional. The time when the violation was first acknowledged. To find the most recent time that the violation was acknowledged, check `exception_contexts`. This field is absent when `acknowledged` is `false`. */
+  acknowledgementTime?: string | undefined;
+  /** Output only. Immutable. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_id}/policies/{constraint_name}` * `organizations/{organization_id}/policies/{constraint_name}` */
+  nonCompliantOrgPolicy?: string | undefined;
+  /** Output only. Immutable. Deprecated: This field is deprecated and might be removed in a future version of the API. Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name. The organization policy constraint that was changed in a non-compliant way, which resulted in this violation. */
+  orgPolicyConstraint?: string | undefined;
+  /** Optional. Output only. For resource violations, the full resource name of the non-compliant resource. For example, `//storage.googleapis.com/myprojectxyz-testbucket`. This field is empty for organization policy violations. */
+  resourceName?: string | undefined;
   /** Output only. The state of the violation. */
   state?: GoogleCloudAssuredworkloadsV1ViolationStateEnum | undefined;
+  /** Optional. Output only. For resource violations, the number of the project that contains the non-compliant resource. This field is empty for organization policy violations. */
+  parentProjectNumber?: string | undefined;
+  /** Output only. Immutable. A link to the Cloud Audit Logs entries for the violated resource. Format: `https://console.cloud.google.com/logs/query;query={logName}{protoPayload.resourceName}{timeRange}{folder}` */
+  auditLogLink?: string | undefined;
+  /** Output only. The time of the event that triggered the violation. */
+  beginTime?: string | undefined;
+  /** Output only. The remediation instructions for the violation, in Markdown format. This field is only populated by `GetViolation` when using `VIOLATION_VIEW_DATA_BOUNDARY`. When this field isn't populated, see `remediation` instead. */
+  remediationMarkdown?: string | undefined;
+  /** Output only. Immutable. The resource name of the violation. Format: `organizations/{organization}/locations/{location}/workloads/{workload_id}/violations/{violations_id}` */
+  name?: string | undefined;
+  /** Output only. A description of the violation. For example, `OrgPolicy gcp.resourceLocations has non compliant value.` */
+  description?: string | undefined;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -636,43 +638,41 @@ export interface ListOrganizationsLocationsOperationsRequest {
   name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: GoogleLongrunningOperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: GoogleLongrunningOperationList | undefined;
 }
 export interface ListOrganizationsLocationsWorkloadsRequest {
-  /** Optional. Page size. */
-  pageSize?: number | undefined;
-  /** Optional. Page token returned from previous request. Page token contains context from previous request. Page token needs to be passed in the second and following requests. */
-  pageToken?: string | undefined;
   /** Required. Parent Resource to list workloads from. Must be of the form `organizations/{org_id}/locations/{location}`. */
   parent: string;
+  /** Optional. Page size. */
+  pageSize?: number | undefined;
   /** Optional. A custom filter for filtering by properties of a workload. At this time, only filtering by labels is supported. */
   filter?: string | undefined;
+  /** Optional. Page token returned from previous request. Page token contains context from previous request. Page token needs to be passed in the second and following requests. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1WorkloadList =
   Array<GoogleCloudAssuredworkloadsV1Workload>;
 /** Response of ListWorkloads endpoint. */
 export interface GoogleCloudAssuredworkloadsV1ListWorkloadsResponse {
-  /** The next page token. Return empty if reached the last page. */
-  nextPageToken?: string | undefined;
   /** List of Workloads under a given parent. */
   workloads?: GoogleCloudAssuredworkloadsV1WorkloadList | undefined;
+  /** The next page token. Return empty if reached the last page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsWorkloadsUpdatesRequest {
-  /** Page size. The default value is 20 and the max allowed value is 100. */
-  pageSize?: number | undefined;
   /** Required. organizations/{org_id}/locations/{location_id}/workloads/{workload_id} */
   parent: string;
+  /** Page size. The default value is 20 and the max allowed value is 100. */
+  pageSize?: number | undefined;
   /** Page token returned from previous request. */
   pageToken?: string | undefined;
 }
@@ -692,25 +692,25 @@ export interface GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRuleStringValues {
 export interface GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRule {
   /** ListPolicy only when all values are denied. */
   denyAll?: boolean | undefined;
+  /** ListPolicy only when custom values are specified. */
+  values?: GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRuleStringValues | undefined;
   /** BooleanPolicy only. */
   enforce?: boolean | undefined;
   /** ListPolicy only when all values are allowed. */
   allowAll?: boolean | undefined;
-  /** ListPolicy only when custom values are specified. */
-  values?: GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRuleStringValues | undefined;
 }
 /** This assured workload service object is used to represent the org policy attached to a resource. It servces the same purpose as the orgpolicy.v2.Policy object but with functionality that is limited to what is supported by Assured Workloads(e.g. only one rule under one OrgPolicy object, no conditions, etc). */
 export interface GoogleCloudAssuredworkloadsV1OrgPolicy {
-  /** Resource that the OrgPolicy attaches to. Format: folders/123" projects/123". */
-  resource?: string | undefined;
-  /** The rule of the OrgPolicy. */
-  rule?: GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRule | undefined;
   /** If `inherit` is true, policy rules of the lowest ancestor in the resource hierarchy chain are inherited. If it is false, policy rules are not inherited. */
   inherit?: boolean | undefined;
   /** Ignores policies set above this resource and restores to the `constraint_default` value. `reset` can only be true when `rules` is empty and `inherit` is false. */
   reset?: boolean | undefined;
   /** The constraint name of the OrgPolicy. e.g. "constraints/gcp.resourceLocations". */
   constraint?: string | undefined;
+  /** Resource that the OrgPolicy attaches to. Format: folders/123" projects/123". */
+  resource?: string | undefined;
+  /** The rule of the OrgPolicy. */
+  rule?: GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRule | undefined;
 }
 /** Represents an update for an org policy control applied on an Assured Workload resource. The inherited org policy is not considered. */
 export interface GoogleCloudAssuredworkloadsV1OrgPolicyUpdate {
@@ -726,14 +726,14 @@ export interface GoogleCloudAssuredworkloadsV1UpdateDetails {
 }
 /** A workload update is a change to the workload's compliance configuration. */
 export interface GoogleCloudAssuredworkloadsV1WorkloadUpdate {
-  /** The time the update was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The state of the update. */
-  state?: GoogleCloudAssuredworkloadsV1WorkloadUpdateStateEnum | undefined;
   /** Output only. Immutable. Identifier. Resource name of the WorkloadUpdate. Format: organizations/{organization}/locations/{location}/workloads/{workload}/updates/{update} */
   name?: string | undefined;
+  /** Output only. The state of the update. */
+  state?: GoogleCloudAssuredworkloadsV1WorkloadUpdateStateEnum | undefined;
   /** The details of the update. */
   details?: GoogleCloudAssuredworkloadsV1UpdateDetails | undefined;
+  /** The time the update was last updated. */
+  updateTime?: string | undefined;
   /** The time the update was created. */
   createTime?: string | undefined;
 }
@@ -741,32 +741,32 @@ export type GoogleCloudAssuredworkloadsV1WorkloadUpdateList =
   Array<GoogleCloudAssuredworkloadsV1WorkloadUpdate>;
 /** Response of listing the compliance updates per workload with pagination. */
 export interface GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse {
-  /** The next page token. Return empty if reached the last page. */
-  nextPageToken?: string | undefined;
   /** The list of workload updates for a given workload. */
   workloadUpdates?: GoogleCloudAssuredworkloadsV1WorkloadUpdateList | undefined;
+  /** The next page token. Return empty if reached the last page. */
+  nextPageToken?: string | undefined;
 }
 export type ListOrganizationsLocationsWorkloadsViolationsViewEnum =
   | "VIOLATION_VIEW_UNSPECIFIED"
   | "VIOLATION_VIEW_ASSURED_WORKLOADS"
   | "VIOLATION_VIEW_DATA_BOUNDARY";
 export interface ListOrganizationsLocationsWorkloadsViolationsRequest {
+  /** Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) to list violations for. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. */
+  view?: ListOrganizationsLocationsWorkloadsViolationsViewEnum | (string & {}) | undefined;
   /** Optional. A page token, received from a previous `ListViolations` call. Provide this token to retrieve the subsequent page. When paginating, all other parameters that are provided to `ListViolations` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The start of the time window. */
+  "interval.startTime"?: string | undefined;
+  /** Optional. The maximum number of violations to return. The service might return fewer violations than this value. If unspecified, at most 100 violations are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A filter expression that restricts the violations that are returned. The syntax follows [AIP-160](https://google.aip.dev/160). Only the equality operator (`=`) is supported, and expressions can be combined with `AND`, `OR`, and `NOT`. When `view` is `VIOLATION_VIEW_DATA_BOUNDARY`, the following fields are supported: `violationId`, `category`, `state` (`UNRESOLVED`, `RESOLVED`, or `EXCEPTION`), `violationType` (`ORG_POLICY` or `RESOURCE`), `resourceType`, `resourceName`, `project`, `associatedOrgPolicyViolationId`, `cloudControlName`, `workloadDisplayName`, and `complianceType` (a framework ID). Example: `state = "UNRESOLVED" AND complianceType = "builtin-fedramp-high"` */
+  filter?: string | undefined;
   /** Optional. A comma-separated list of fields to sort the results by. The default sort order is ascending; to sort in descending order, append ` desc` to the field name. For example, `update_time desc,category`. When `view` is `VIOLATION_VIEW_DATA_BOUNDARY`, the following fields are supported: `begin_time`, `update_time`, `resource_type`, `state`, and `category`. If not specified, results are sorted by `begin_time` in descending order. */
   orderBy?: string | undefined;
   /** Required. The workload to list violations for. To list violations across all workloads in an organization, use `-` as the workload ID. When `view` is `VIOLATION_VIEW_DATA_BOUNDARY`, violations are listed for the entire organization and location, and the workload ID is ignored. Format: `organizations/{organization}/locations/{location}/workloads/{workload}` */
   parent: string;
   /** The end of the time window. */
   "interval.endTime"?: string | undefined;
-  /** Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) to list violations for. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. */
-  view?: ListOrganizationsLocationsWorkloadsViolationsViewEnum | (string & {}) | undefined;
-  /** The start of the time window. */
-  "interval.startTime"?: string | undefined;
-  /** Optional. A filter expression that restricts the violations that are returned. The syntax follows [AIP-160](https://google.aip.dev/160). Only the equality operator (`=`) is supported, and expressions can be combined with `AND`, `OR`, and `NOT`. When `view` is `VIOLATION_VIEW_DATA_BOUNDARY`, the following fields are supported: `violationId`, `category`, `state` (`UNRESOLVED`, `RESOLVED`, or `EXCEPTION`), `violationType` (`ORG_POLICY` or `RESOURCE`), `resourceType`, `resourceName`, `project`, `associatedOrgPolicyViolationId`, `cloudControlName`, `workloadDisplayName`, and `complianceType` (a framework ID). Example: `state = "UNRESOLVED" AND complianceType = "builtin-fedramp-high"` */
-  filter?: string | undefined;
-  /** Optional. The maximum number of violations to return. The service might return fewer violations than this value. If unspecified, at most 100 violations are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudAssuredworkloadsV1ViolationList =
   Array<GoogleCloudAssuredworkloadsV1Violation>;
@@ -781,12 +781,12 @@ export interface GoogleCloudAssuredworkloadsV1ListViolationsResponse {
 }
 /** Request for updating permission settings for a partner workload. */
 export interface GoogleCloudAssuredworkloadsV1MutatePartnerPermissionsRequest {
+  /** Optional. The etag of the workload. If this is provided, it must match the server's etag. */
+  etag?: string | undefined;
   /** Required. The partner permissions to be updated. */
   partnerPermissions?: GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions | undefined;
   /** Required. The list of fields to be updated. E.g. update_mask { paths: "partner_permissions.data_logs_viewer"} */
   updateMask?: string | undefined;
-  /** Optional. The etag of the workload. If this is provided, it must match the server's etag. */
-  etag?: string | undefined;
 }
 export interface MutatePartnerPermissionsOrganizationsLocationsWorkloadsRequest extends GoogleCloudAssuredworkloadsV1MutatePartnerPermissionsRequest {
   /** Required. The `name` field is used to identify the workload. Format: organizations/{org_id}/locations/{location_id}/workloads/{workload_id} */
@@ -796,10 +796,10 @@ export interface PatchOrganizationsLocationsWorkloadsRequest extends Omit<
   GoogleCloudAssuredworkloadsV1Workload,
   "name"
 > {
-  /** Optional. The resource name of the workload. Format: organizations/{organization}/locations/{location}/workloads/{workload} Read-only. */
-  name: string;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
+  /** Optional. The resource name of the workload. Format: organizations/{organization}/locations/{location}/workloads/{workload} Read-only. */
+  name: string;
 }
 export type GoogleCloudAssuredworkloadsV1RestrictAllowedResourcesRequestRestrictionTypeEnum =
   | "RESTRICTION_TYPE_UNSPECIFIED"
@@ -1286,8 +1286,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1303,74 +1303,74 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consoleUris: S.optional(__S(256, __c16, 0)),
-          steps: S.optional(__S(256, __c16, 0)),
-          additionalLinks: S.optional(__S(256, __c16, 0)),
+          userName: S.optional(S.String),
+          acknowledgementTime: S.optional(S.String),
+          comment: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole",
-      });
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationExceptionContext" });
     case 1:
+      return S.Array(__S(64, __c4, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          gcloudCommands: S.optional(__S(256, __c16, 0)),
           steps: S.optional(__S(256, __c16, 0)),
+          gcloudCommands: S.optional(__S(256, __c16, 0)),
           additionalLinks: S.optional(__S(256, __c16, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsGcloud",
       });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          consoleInstructions: S.optional(__S(64, __c4, 0)),
-          gcloudInstructions: S.optional(__S(65, __c4, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          instructions: S.optional(__S(66, __c4, 2)),
-          compliantValues: S.optional(__S(256, __c16, 0)),
-          remediationType: S.optional(S.String),
+          additionalLinks: S.optional(__S(256, __c16, 0)),
+          consoleUris: S.optional(__S(256, __c16, 0)),
+          steps: S.optional(__S(256, __c16, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediation" });
+      ).annotate({
+        identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructionsConsole",
+      });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          acknowledgementTime: S.optional(S.String),
-          userName: S.optional(S.String),
-          comment: S.optional(S.String),
+          gcloudInstructions: S.optional(__S(66, __c4, 2)),
+          consoleInstructions: S.optional(__S(67, __c4, 3)),
         }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationExceptionContext" });
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediationInstructions" });
     case 5:
-      return S.Array(__S(68, __c4, 4));
+      return S.suspend(() =>
+        S.Struct({
+          compliantValues: S.optional(__S(256, __c16, 0)),
+          remediationType: S.optional(S.String),
+          instructions: S.optional(__S(68, __c4, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ViolationRemediation" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          remediationMarkdown: S.optional(S.String),
-          name: S.optional(S.String),
-          exceptionAuditLogLink: S.optional(S.String),
-          nonCompliantOrgPolicy: S.optional(S.String),
-          childResourceViolationCount: S.optional(S.Number),
-          remediation: S.optional(__S(67, __c4, 3)),
-          beginTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          associatedOrgPolicyViolationId: S.optional(S.String),
-          resourceName: S.optional(S.String),
           resourceType: S.optional(S.String),
-          exceptionContexts: S.optional(__S(69, __c4, 5)),
-          affectedFrameworks: S.optional(__S(256, __c16, 0)),
-          auditLogLink: S.optional(S.String),
-          parentProjectNumber: S.optional(S.String),
-          orgPolicyConstraint: S.optional(S.String),
-          category: S.optional(S.String),
           violationType: S.optional(S.String),
           acknowledged: S.optional(S.Boolean),
-          acknowledgementTime: S.optional(S.String),
-          description: S.optional(S.String),
+          associatedOrgPolicyViolationId: S.optional(S.String),
+          childResourceViolationCount: S.optional(S.Number),
+          category: S.optional(S.String),
+          exceptionContexts: S.optional(__S(65, __c4, 1)),
+          exceptionAuditLogLink: S.optional(S.String),
           resolveTime: S.optional(S.String),
+          remediation: S.optional(__S(69, __c4, 5)),
+          updateTime: S.optional(S.String),
+          affectedFrameworks: S.optional(__S(256, __c16, 0)),
+          acknowledgementTime: S.optional(S.String),
+          nonCompliantOrgPolicy: S.optional(S.String),
+          orgPolicyConstraint: S.optional(S.String),
+          resourceName: S.optional(S.String),
           state: S.optional(S.String),
+          parentProjectNumber: S.optional(S.String),
+          auditLogLink: S.optional(S.String),
+          beginTime: S.optional(S.String),
+          remediationMarkdown: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1Violation" });
   }
@@ -1380,11 +1380,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1399,8 +1399,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(256, __c16, 0)),
-          operations: S.optional(__S(81, __c5, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -1410,10 +1410,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1427,8 +1427,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           workloads: S.optional(__S(97, __c6, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ListWorkloadsResponse" });
   }
@@ -1438,8 +1438,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1460,19 +1460,19 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           denyAll: S.optional(S.Boolean),
+          values: S.optional(__S(113, __c7, 1)),
           enforce: S.optional(S.Boolean),
           allowAll: S.optional(S.Boolean),
-          values: S.optional(__S(113, __c7, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1OrgPolicyPolicyRule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(S.String),
-          rule: S.optional(__S(114, __c7, 2)),
           inherit: S.optional(S.Boolean),
           reset: S.optional(S.Boolean),
           constraint: S.optional(S.String),
+          resource: S.optional(S.String),
+          rule: S.optional(__S(114, __c7, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1OrgPolicy" });
     case 4:
@@ -1491,10 +1491,10 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          state: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
           details: S.optional(__S(117, __c7, 5)),
+          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadUpdate" });
@@ -1503,8 +1503,8 @@ function __c7(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           workloadUpdates: S.optional(__S(119, __c7, 7)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse" });
   }
@@ -1514,14 +1514,14 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          "interval.startTime": S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           "interval.endTime": S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          "interval.startTime": S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1547,9 +1547,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partnerPermissions: S.optional(__S(327, __c20, 7)),
-          updateMask: S.optional(S.String),
           etag: S.optional(S.String),
+          partnerPermissions: S.optional(__S(324, __c20, 4)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1MutatePartnerPermissionsRequest" });
     case 1:
@@ -1576,8 +1576,8 @@ function __c10(j: number): any {
         S.Extend(
           __S(332, __c20, 12),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1619,10 +1619,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String),
+          nonCompliantOrgPolicy: S.optional(S.String),
           acknowledgeType: S.optional(S.String),
           comment: S.optional(S.String),
-          nonCompliantOrgPolicy: S.optional(S.String),
+          view: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest" });
     case 1:
@@ -1655,11 +1655,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          target: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          assetTypes: S.optional(__S(256, __c16, 0).pipe(T.Query())),
+          target: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           project: S.optional(S.String.pipe(T.Query())),
+          assetTypes: S.optional(__S(256, __c16, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1686,9 +1686,9 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          analysisResult: S.optional(__S(227, __c14, 3)),
-          error: S.optional(__S(242, __c15, 2)),
           displayName: S.optional(S.String),
+          error: S.optional(__S(242, __c15, 2)),
+          analysisResult: S.optional(__S(227, __c14, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1MoveAnalysisGroup" });
     case 5:
@@ -1696,9 +1696,9 @@ function __c14(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          analysisGroups: S.optional(__S(229, __c14, 5)),
           assetType: S.optional(S.String),
           asset: S.optional(S.String),
+          analysisGroups: S.optional(__S(229, __c14, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1AssetMoveAnalysis" });
     case 7:
@@ -1722,8 +1722,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          details: S.optional(__S(241, __c15, 1)),
           message: S.optional(S.String),
+          details: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
@@ -1764,11 +1764,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(240, __c15, 0)),
-          error: S.optional(__S(242, __c15, 2)),
-          response: S.optional(__S(240, __c15, 0)),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(242, __c15, 2)),
           name: S.optional(S.String),
+          response: S.optional(__S(240, __c15, 0)),
+          metadata: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -1780,8 +1780,8 @@ function __c19(j: number): any {
         S.Extend(
           __S(332, __c20, 12),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             externalId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1798,63 +1798,63 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.optional(S.String),
-          resourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadResourceInfo" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           nextRotationTime: S.optional(S.String),
           rotationPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadKMSSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resourceType: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadResourceSettings" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
     case 3:
-      return S.Record(S.String, S.String);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           kajEnrollmentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadWorkloadOptions" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadResourceSettings" });
-    case 6:
-      return S.Array(__S(325, __c20, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          assuredWorkloadsMonitoring: S.optional(S.Boolean),
-          accessTransparencyLogsSupportCaseViewer: S.optional(S.Boolean),
           dataLogsViewer: S.optional(S.Boolean),
+          accessTransparencyLogsSupportCaseViewer: S.optional(S.Boolean),
+          assuredWorkloadsMonitoring: S.optional(S.Boolean),
           serviceAccessApprover: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadPartnerPermissions" });
-    case 8:
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          ekmProvisioningErrorMapping: S.optional(S.String),
+          ekmProvisioningState: S.optional(S.String),
+          ekmProvisioningErrorDomain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          acknowledgedViolationCount: S.optional(S.Number),
           activeResourceViolationCount: S.optional(S.Number),
           acknowledgedResourceViolationCount: S.optional(S.Number),
-          acknowledgedViolationCount: S.optional(S.Number),
           activeViolationCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadComplianceStatus" });
-    case 9:
+    case 7:
+      return S.Record(S.String, S.String);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          ekmProvisioningErrorDomain: S.optional(S.String),
-          ekmProvisioningErrorMapping: S.optional(S.String),
-          ekmProvisioningState: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          resourceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadEkmProvisioningResponse" });
+      ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1WorkloadResourceInfo" });
+    case 9:
+      return S.Array(__S(328, __c20, 8));
     case 10:
       return S.Array(S.String);
     case 11:
@@ -1867,29 +1867,29 @@ function __c20(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(321, __c20, 1)),
-          kmsSettings: S.optional(__S(322, __c20, 2)),
-          billingAccount: S.optional(S.String),
-          compliantButDisallowedServices: S.optional(__S(256, __c16, 0)),
-          partner: S.optional(S.String),
-          resourceMonitoringEnabled: S.optional(S.Boolean),
-          labels: S.optional(__S(323, __c20, 3)),
-          etag: S.optional(S.String),
-          complianceRegime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          kajEnrollmentState: S.optional(S.String),
-          violationNotificationsEnabled: S.optional(S.Boolean),
-          workloadOptions: S.optional(__S(324, __c20, 4)),
-          provisionedResourcesParent: S.optional(S.String),
-          enableSovereignControls: S.optional(S.Boolean),
-          resourceSettings: S.optional(__S(326, __c20, 6)),
-          partnerPermissions: S.optional(__S(327, __c20, 7)),
-          partnerServicesBillingAccount: S.optional(S.String),
-          displayName: S.optional(S.String),
-          complianceStatus: S.optional(__S(328, __c20, 8)),
-          ekmProvisioningResponse: S.optional(__S(329, __c20, 9)),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          billingAccount: S.optional(S.String),
+          partnerServicesBillingAccount: S.optional(S.String),
+          kmsSettings: S.optional(__S(320, __c20, 0)),
+          resourceSettings: S.optional(__S(322, __c20, 2)),
+          workloadOptions: S.optional(__S(323, __c20, 3)),
+          partnerPermissions: S.optional(__S(324, __c20, 4)),
+          ekmProvisioningResponse: S.optional(__S(325, __c20, 5)),
+          partner: S.optional(S.String),
+          violationNotificationsEnabled: S.optional(S.Boolean),
+          complianceStatus: S.optional(__S(326, __c20, 6)),
+          resourceMonitoringEnabled: S.optional(S.Boolean),
+          compliantButDisallowedServices: S.optional(__S(256, __c16, 0)),
+          provisionedResourcesParent: S.optional(S.String),
+          labels: S.optional(__S(327, __c20, 7)),
+          displayName: S.optional(S.String),
+          kajEnrollmentState: S.optional(S.String),
+          complianceRegime: S.optional(S.String),
+          resources: S.optional(__S(329, __c20, 9)),
           saaEnrollmentResponse: S.optional(__S(331, __c20, 11)),
+          createTime: S.optional(S.String),
+          enableSovereignControls: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudAssuredworkloadsV1Workload" });
   }

@@ -83,6 +83,13 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+export type QuotaOperationQuotaModeEnum =
+  | "UNSPECIFIED"
+  | "NORMAL"
+  | "BEST_EFFORT"
+  | "CHECK_ONLY"
+  | "ADJUST_ONLY";
+export type StringMap = { [key: string]: string | undefined };
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
@@ -92,15 +99,18 @@ export interface Money {
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
-/** Describing buckets with constant width. */
-export interface LinearBuckets {
-  /** The i'th linear bucket covers the interval [offset + (i-1) * width, offset + i * width) where i ranges from 1 to num_finite_buckets, inclusive. Must be strictly positive. */
-  width?: number | undefined;
-  /** The i'th linear bucket covers the interval [offset + (i-1) * width, offset + i * width) where i ranges from 1 to num_finite_buckets, inclusive. */
-  offset?: number | undefined;
-  /** The number of finite buckets. With the underflow and overflow buckets, the total number of buckets is `num_finite_buckets` + 2. See comments on `bucket_options` for details. */
-  numFiniteBuckets?: number | undefined;
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** Exemplars are example points that may be used to annotate aggregated distribution values. They are metadata that gives information about a particular value added to a Distribution bucket, such as a trace ID that was active when a value was added. They may contain further information, such as a example values and timestamps, origin, etc. */
+export interface Exemplar {
+  /** Value of the exemplar point. This value determines to which bucket the exemplar belongs. */
+  value?: number | undefined;
+  /** Contextual information about the example value. Examples are: Trace: type.googleapis.com/google.monitoring.v3.SpanContext Literal string: type.googleapis.com/google.protobuf.StringValue Labels dropped during aggregation: type.googleapis.com/google.monitoring.v3.DroppedLabels There may be only a single attachment of any given message type in a single exemplar, and this is enforced by the system. */
+  attachments?: DocumentMapList | undefined;
+  /** The observation (sampling) time of the above value. */
+  timestamp?: string | undefined;
 }
+export type ExemplarList = Array<Exemplar>;
 export type StringList = Array<string>;
 export type DoubleList = Array<number>;
 /** Describing buckets with arbitrary user-provided width. */
@@ -117,60 +127,56 @@ export interface ExponentialBuckets {
   /** The i'th exponential bucket covers the interval [scale * growth_factor^(i-1), scale * growth_factor^i) where i ranges from 1 to num_finite_buckets inclusive. Must be > 0. */
   scale?: number | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** Exemplars are example points that may be used to annotate aggregated distribution values. They are metadata that gives information about a particular value added to a Distribution bucket, such as a trace ID that was active when a value was added. They may contain further information, such as a example values and timestamps, origin, etc. */
-export interface Exemplar {
-  /** Value of the exemplar point. This value determines to which bucket the exemplar belongs. */
-  value?: number | undefined;
-  /** Contextual information about the example value. Examples are: Trace: type.googleapis.com/google.monitoring.v3.SpanContext Literal string: type.googleapis.com/google.protobuf.StringValue Labels dropped during aggregation: type.googleapis.com/google.monitoring.v3.DroppedLabels There may be only a single attachment of any given message type in a single exemplar, and this is enforced by the system. */
-  attachments?: DocumentMapList | undefined;
-  /** The observation (sampling) time of the above value. */
-  timestamp?: string | undefined;
+/** Describing buckets with constant width. */
+export interface LinearBuckets {
+  /** The i'th linear bucket covers the interval [offset + (i-1) * width, offset + i * width) where i ranges from 1 to num_finite_buckets, inclusive. Must be strictly positive. */
+  width?: number | undefined;
+  /** The number of finite buckets. With the underflow and overflow buckets, the total number of buckets is `num_finite_buckets` + 2. See comments on `bucket_options` for details. */
+  numFiniteBuckets?: number | undefined;
+  /** The i'th linear bucket covers the interval [offset + (i-1) * width, offset + i * width) where i ranges from 1 to num_finite_buckets, inclusive. */
+  offset?: number | undefined;
 }
-export type ExemplarList = Array<Exemplar>;
 /** Distribution represents a frequency distribution of double-valued sample points. It contains the size of the population of sample points plus additional optional information: * the arithmetic mean of the samples * the minimum and maximum of the samples * the sum-squared-deviation of the samples, used to compute variance * a histogram of the values of the sample points */
 export interface Distribution {
-  /** Buckets with constant width. */
-  linearBuckets?: LinearBuckets | undefined;
+  /** The minimum of the population of values. Ignored if `count` is zero. */
+  minimum?: number | undefined;
+  /** The sum of squared deviations from the mean: Sum[i=1..count]((x_i - mean)^2) where each x_i is a sample values. If `count` is zero then this field must be zero, otherwise validation of the request fails. */
+  sumOfSquaredDeviation?: number | undefined;
+  /** Example points. Must be in increasing order of `value` field. */
+  exemplars?: ExemplarList | undefined;
+  /** The total number of samples in the distribution. Must be >= 0. */
+  count?: string | undefined;
   /** The number of samples in each histogram bucket. `bucket_counts` are optional. If present, they must sum to the `count` value. The buckets are defined below in `bucket_option`. There are N buckets. `bucket_counts[0]` is the number of samples in the underflow bucket. `bucket_counts[1]` to `bucket_counts[N-1]` are the numbers of samples in each of the finite buckets. And `bucket_counts[N]` is the number of samples in the overflow bucket. See the comments of `bucket_option` below for more details. Any suffix of trailing zeros may be omitted. */
   bucketCounts?: StringList | undefined;
   /** Buckets with arbitrary user-provided width. */
   explicitBuckets?: ExplicitBuckets | undefined;
-  /** The arithmetic mean of the samples in the distribution. If `count` is zero then this field must be zero. */
-  mean?: number | undefined;
-  /** The sum of squared deviations from the mean: Sum[i=1..count]((x_i - mean)^2) where each x_i is a sample values. If `count` is zero then this field must be zero, otherwise validation of the request fails. */
-  sumOfSquaredDeviation?: number | undefined;
-  /** The minimum of the population of values. Ignored if `count` is zero. */
-  minimum?: number | undefined;
   /** Buckets with exponentially growing width. */
   exponentialBuckets?: ExponentialBuckets | undefined;
-  /** The total number of samples in the distribution. Must be >= 0. */
-  count?: string | undefined;
+  /** The arithmetic mean of the samples in the distribution. If `count` is zero then this field must be zero. */
+  mean?: number | undefined;
   /** The maximum of the population of values. Ignored if `count` is zero. */
   maximum?: number | undefined;
-  /** Example points. Must be in increasing order of `value` field. */
-  exemplars?: ExemplarList | undefined;
+  /** Buckets with constant width. */
+  linearBuckets?: LinearBuckets | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
 /** Represents a single metric value. */
 export interface MetricValue {
-  /** A signed 64-bit integer value. */
-  int64Value?: string | undefined;
-  /** A money value. */
-  moneyValue?: Money | undefined;
-  /** The start of the time period over which this metric value's measurement applies. The time period has different semantics for different metric types (cumulative, delta, and gauge). See the metric definition documentation in the service configuration for details. If not specified, google.api.servicecontrol.v1.Operation.start_time will be used. */
-  startTime?: string | undefined;
-  /** A distribution value. */
-  distributionValue?: Distribution | undefined;
-  /** A boolean value. */
-  boolValue?: boolean | undefined;
-  /** The end of the time period over which this metric value's measurement applies. If not specified, google.api.servicecontrol.v1.Operation.end_time will be used. */
-  endTime?: string | undefined;
   /** A double precision floating point value. */
   doubleValue?: number | undefined;
   /** A text string value. */
   stringValue?: string | undefined;
+  /** The end of the time period over which this metric value's measurement applies. If not specified, google.api.servicecontrol.v1.Operation.end_time will be used. */
+  endTime?: string | undefined;
+  /** A signed 64-bit integer value. */
+  int64Value?: string | undefined;
+  /** A money value. */
+  moneyValue?: Money | undefined;
+  /** A distribution value. */
+  distributionValue?: Distribution | undefined;
+  /** A boolean value. */
+  boolValue?: boolean | undefined;
+  /** The start of the time period over which this metric value's measurement applies. The time period has different semantics for different metric types (cumulative, delta, and gauge). See the metric definition documentation in the service configuration for details. If not specified, google.api.servicecontrol.v1.Operation.start_time will be used. */
+  startTime?: string | undefined;
   /** The labels describing the metric value. See comments on google.api.servicecontrol.v1.Operation.labels for the overriding relationship. Note that this map must not contain monitored resource labels. */
   labels?: StringMap | undefined;
 }
@@ -183,26 +189,20 @@ export interface MetricValueSet {
   metricValues?: MetricValueList | undefined;
 }
 export type MetricValueSetList = Array<MetricValueSet>;
-export type QuotaOperationQuotaModeEnum =
-  | "UNSPECIFIED"
-  | "NORMAL"
-  | "BEST_EFFORT"
-  | "CHECK_ONLY"
-  | "ADJUST_ONLY";
 /** Represents information regarding a quota operation. */
 export interface QuotaOperation {
-  /** Represents information about this operation. Each MetricValueSet corresponds to a metric defined in the service configuration. The data type used in the MetricValueSet must agree with the data type specified in the metric definition. Within a single operation, it is not allowed to have more than one MetricValue instances that have the same metric names and identical label value combinations. If a request has such duplicated MetricValue instances, the entire request is rejected with an invalid argument error. This field is mutually exclusive with method_name. */
-  quotaMetrics?: MetricValueSetList | undefined;
-  /** Identity of the consumer for whom this quota operation is being performed. This can be in one of the following formats: project:, project_number:, api_key:. */
-  consumerId?: string | undefined;
-  /** Identity of the operation. For Allocation Quota, this is expected to be unique within the scope of the service that generated the operation, and guarantees idempotency in case of retries. In order to ensure best performance and latency in the Quota backends, operation_ids are optimally associated with time, so that related operations can be accessed fast in storage. For this reason, the recommended token for services that intend to operate at a high QPS is Unix time in nanos + UUID */
-  operationId?: string | undefined;
   /** Quota mode for this operation. */
   quotaMode?: QuotaOperationQuotaModeEnum | (string & {}) | undefined;
   /** Labels describing the operation. */
   labels?: StringMap | undefined;
   /** Fully qualified name of the API method for which this quota operation is requested. This name is used for matching quota rules or metric rules and billing status rules defined in service configuration. This field should not be set if any of the following is true: (1) the quota operation is performed on non-API resources. (2) quota_metrics is set because the caller is doing quota override. Example of an RPC method name: google.example.library.v1.LibraryService.CreateShelf */
   methodName?: string | undefined;
+  /** Identity of the consumer for whom this quota operation is being performed. This can be in one of the following formats: project:, project_number:, api_key:. */
+  consumerId?: string | undefined;
+  /** Represents information about this operation. Each MetricValueSet corresponds to a metric defined in the service configuration. The data type used in the MetricValueSet must agree with the data type specified in the metric definition. Within a single operation, it is not allowed to have more than one MetricValue instances that have the same metric names and identical label value combinations. If a request has such duplicated MetricValue instances, the entire request is rejected with an invalid argument error. This field is mutually exclusive with method_name. */
+  quotaMetrics?: MetricValueSetList | undefined;
+  /** Identity of the operation. For Allocation Quota, this is expected to be unique within the scope of the service that generated the operation, and guarantees idempotency in case of retries. In order to ensure best performance and latency in the Quota backends, operation_ids are optimally associated with time, so that related operations can be accessed fast in storage. For this reason, the recommended token for services that intend to operate at a high QPS is Unix time in nanos + UUID */
+  operationId?: string | undefined;
 }
 /** Request message for the AllocateQuota method. */
 export interface AllocateQuotaRequest {
@@ -219,6 +219,15 @@ export interface AllocateInfo {
   /** A list of label keys that were unused by the server in processing the request. Thus, for similar requests repeated in a certain future time window, the caller can choose to ignore these labels in the requests to achieve better client-side cache hits and quota aggregation for rate quota. This field is not populated for allocation quota checks. */
   unusedArguments?: StringList | undefined;
 }
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface Status {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+}
 export type QuotaErrorCodeEnum =
   | "UNSPECIFIED"
   | "RESOURCE_EXHAUSTED"
@@ -234,40 +243,44 @@ export type QuotaErrorCodeEnum =
   | "SERVICE_STATUS_UNAVAILABLE"
   | "BILLING_STATUS_UNAVAILABLE"
   | "QUOTA_SYSTEM_UNAVAILABLE";
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-}
 /** Represents error information for QuotaOperation. */
 export interface QuotaError {
-  /** Free-form text that provides details on the cause of the error. */
-  description?: string | undefined;
-  /** Error code. */
-  code?: QuotaErrorCodeEnum | undefined;
-  /** Subject to whom this error applies. See the specific enum for more details on this field. For example, "clientip:" or "project:". */
-  subject?: string | undefined;
   /** Contains additional information about the quota error. If available, `status.code` will be non zero. */
   status?: Status | undefined;
+  /** Error code. */
+  code?: QuotaErrorCodeEnum | undefined;
+  /** Free-form text that provides details on the cause of the error. */
+  description?: string | undefined;
+  /** Subject to whom this error applies. See the specific enum for more details on this field. For example, "clientip:" or "project:". */
+  subject?: string | undefined;
 }
 export type QuotaErrorList = Array<QuotaError>;
 /** Response message for the AllocateQuota method. */
 export interface AllocateQuotaResponse {
-  /** ID of the actual config used to process the request. */
-  serviceConfigId?: string | undefined;
-  /** Quota metrics to indicate the result of allocation. Depending on the request, one or more of the following metrics will be included: 1. Per quota group or per quota metric incremental usage will be specified using the following delta metric : "serviceruntime.googleapis.com/api/consumer/quota_used_count" 2. The quota limit reached condition will be specified using the following boolean metric : "serviceruntime.googleapis.com/quota/exceeded" */
-  quotaMetrics?: MetricValueSetList | undefined;
-  /** The same operation_id value used in the AllocateQuotaRequest. Used for logging and diagnostics purposes. */
-  operationId?: string | undefined;
   /** WARNING: DO NOT use this field until this warning message is removed. */
   allocateInfo?: AllocateInfo | undefined;
+  /** The same operation_id value used in the AllocateQuotaRequest. Used for logging and diagnostics purposes. */
+  operationId?: string | undefined;
+  /** Quota metrics to indicate the result of allocation. Depending on the request, one or more of the following metrics will be included: 1. Per quota group or per quota metric incremental usage will be specified using the following delta metric : "serviceruntime.googleapis.com/api/consumer/quota_used_count" 2. The quota limit reached condition will be specified using the following boolean metric : "serviceruntime.googleapis.com/quota/exceeded" */
+  quotaMetrics?: MetricValueSetList | undefined;
+  /** ID of the actual config used to process the request. */
+  serviceConfigId?: string | undefined;
   /** Indicates the decision of the allocate. */
   allocateErrors?: QuotaErrorList | undefined;
 }
+export type OperationImportanceEnum = "LOW" | "HIGH" | "DEBUG" | "PROMOTED";
+/** Describes a resource associated with this operation. */
+export interface ResourceInfo {
+  /** The resource permission required for this request. */
+  permission?: string | undefined;
+  /** The identifier of the parent of this resource instance. Must be in one of the following formats: - `projects/` - `folders/` - `organizations/` */
+  resourceContainer?: string | undefined;
+  /** Name of the resource. This is used for auditing purposes. */
+  resourceName?: string | undefined;
+  /** The location of the resource. If not empty, the resource will be checked against location policy. The value must be a valid zone, region or multiregion. For example: "europe-west4" or "northamerica-northeast1-a" */
+  resourceLocation?: string | undefined;
+}
+export type ResourceInfoList = Array<ResourceInfo>;
 export type TraceSpanSpanKindEnum =
   | "SPAN_KIND_UNSPECIFIED"
   | "INTERNAL"
@@ -277,98 +290,59 @@ export type TraceSpanSpanKindEnum =
   | "CONSUMER";
 /** Represents a string that might be shortened to a specified length. */
 export interface TruncatableString {
-  /** The number of bytes removed from the original string. If this value is 0, then the string was not shortened. */
-  truncatedByteCount?: number | undefined;
   /** The shortened string. For example, if the original string is 500 bytes long and the limit of the string is 128 bytes, then `value` contains the first 128 bytes of the 500-byte string. Truncation always happens on a UTF8 character boundary. If there are multi-byte characters in the string, then the length of the shortened string might be less than the size limit. */
   value?: string | undefined;
+  /** The number of bytes removed from the original string. If this value is 0, then the string was not shortened. */
+  truncatedByteCount?: number | undefined;
 }
 /** The allowed types for [VALUE] in a `[KEY]:[VALUE]` attribute. */
 export interface AttributeValue {
   /** A Boolean value represented by `true` or `false`. */
   boolValue?: boolean | undefined;
-  /** A string up to 256 bytes long. */
-  stringValue?: TruncatableString | undefined;
   /** A 64-bit signed integer. */
   intValue?: string | undefined;
+  /** A string up to 256 bytes long. */
+  stringValue?: TruncatableString | undefined;
 }
 export type AttributeValueMap = { [key: string]: AttributeValue | undefined };
 /** A set of attributes, each in the format `[KEY]:[VALUE]`. */
 export interface Attributes {
-  /** The number of attributes that were discarded. Attributes can be discarded because their keys are too long or because there are too many attributes. If this value is 0 then all attributes are valid. */
-  droppedAttributesCount?: number | undefined;
   /** The set of attributes. Each attribute's key can be up to 128 bytes long. The value can be a string up to 256 bytes, a signed 64-bit integer, or the Boolean values `true` and `false`. For example: "/instance_id": "my-instance" "/http/user_agent": "" "/http/request_bytes": 300 "example.com/myattribute": true */
   attributeMap?: AttributeValueMap | undefined;
+  /** The number of attributes that were discarded. Attributes can be discarded because their keys are too long or because there are too many attributes. If this value is 0 then all attributes are valid. */
+  droppedAttributesCount?: number | undefined;
 }
 /** A span represents a single operation within a trace. Spans can be nested to form a trace tree. Often, a trace contains a root span that describes the end-to-end latency, and one or more subspans for its sub-operations. A trace can also contain multiple root spans, or none at all. Spans do not need to be contiguous--there may be gaps or overlaps between spans in a trace. */
 export interface TraceSpan {
-  /** Distinguishes between spans generated in a particular context. For example, two spans with the same name may be distinguished using `CLIENT` (caller) and `SERVER` (callee) to identify an RPC call. */
-  spanKind?: TraceSpanSpanKindEnum | (string & {}) | undefined;
+  /** An optional number of child spans that were generated while this span was active. If set, allows implementation to detect missing child spans. */
+  childSpanCount?: number | undefined;
   /** The [SPAN_ID] portion of the span's resource name. */
   spanId?: string | undefined;
-  /** The resource name of the span in the following format: projects/[PROJECT_ID]/traces/[TRACE_ID]/spans/SPAN_ID is a unique identifier for a trace within a project; it is a 32-character hexadecimal encoding of a 16-byte array. [SPAN_ID] is a unique identifier for a span within a trace; it is a 16-character hexadecimal encoding of an 8-byte array. */
-  name?: string | undefined;
-  /** An optional final status for this span. */
-  status?: Status | undefined;
   /** The start time of the span. On the client side, this is the time kept by the local machine where the span execution starts. On the server side, this is the time when the server's application handler starts running. */
   startTime?: string | undefined;
+  /** The resource name of the span in the following format: projects/[PROJECT_ID]/traces/[TRACE_ID]/spans/SPAN_ID is a unique identifier for a trace within a project; it is a 32-character hexadecimal encoding of a 16-byte array. [SPAN_ID] is a unique identifier for a span within a trace; it is a 16-character hexadecimal encoding of an 8-byte array. */
+  name?: string | undefined;
+  /** (Optional) Set this parameter to indicate whether this span is in the same process as its parent. If you do not set this parameter, Stackdriver Trace is unable to take advantage of this helpful information. */
+  sameProcessAsParentSpan?: boolean | undefined;
+  /** The end time of the span. On the client side, this is the time kept by the local machine where the span execution ends. On the server side, this is the time when the server application handler stops running. */
+  endTime?: string | undefined;
+  /** The [SPAN_ID] of this span's parent span. If this is a root span, then this field must be empty. */
+  parentSpanId?: string | undefined;
+  /** Distinguishes between spans generated in a particular context. For example, two spans with the same name may be distinguished using `CLIENT` (caller) and `SERVER` (callee) to identify an RPC call. */
+  spanKind?: TraceSpanSpanKindEnum | (string & {}) | undefined;
   /** A set of attributes on the span. You can have up to 32 attributes per span. */
   attributes?: Attributes | undefined;
   /** A description of the span's operation (up to 128 bytes). Stackdriver Trace displays the description in the Google Cloud Platform Console. For example, the display name can be a qualified method name or a file name and a line number where the operation is called. A best practice is to use the same display name within an application and at the same call point. This makes it easier to correlate spans in different traces. */
   displayName?: TruncatableString | undefined;
-  /** (Optional) Set this parameter to indicate whether this span is in the same process as its parent. If you do not set this parameter, Stackdriver Trace is unable to take advantage of this helpful information. */
-  sameProcessAsParentSpan?: boolean | undefined;
-  /** An optional number of child spans that were generated while this span was active. If set, allows implementation to detect missing child spans. */
-  childSpanCount?: number | undefined;
-  /** The [SPAN_ID] of this span's parent span. If this is a root span, then this field must be empty. */
-  parentSpanId?: string | undefined;
-  /** The end time of the span. On the client side, this is the time kept by the local machine where the span execution ends. On the server side, this is the time when the server application handler stops running. */
-  endTime?: string | undefined;
+  /** An optional final status for this span. */
+  status?: Status | undefined;
 }
 export type TraceSpanList = Array<TraceSpan>;
-export type OperationImportanceEnum = "LOW" | "HIGH" | "DEBUG" | "PROMOTED";
-/** Additional information about a potentially long-running operation with which a log entry is associated. */
-export interface LogEntryOperation {
-  /** Optional. Set this to True if this is the last log entry in the operation. */
-  last?: boolean | undefined;
-  /** Optional. An arbitrary producer identifier. The combination of `id` and `producer` must be globally unique. Examples for `producer`: `"MyDivision.MyBigCompany.com"`, `"github.com/MyProject/MyApplication"`. */
-  producer?: string | undefined;
-  /** Optional. Set this to True if this is the first log entry in the operation. */
-  first?: boolean | undefined;
-  /** Optional. An arbitrary operation identifier. Log entries with the same identifier are assumed to be part of the same operation. */
-  id?: string | undefined;
-}
-/** A common proto for logging HTTP requests. Only contains semantics defined by the HTTP specification. Product-specific logging information MUST be defined in a separate message. */
-export interface HttpRequest {
-  /** Whether or not an entity was served from cache (with or without validation). */
-  cacheHit?: boolean | undefined;
-  /** The size of the HTTP request message in bytes, including the request headers and the request body. */
-  requestSize?: string | undefined;
-  /** The request processing latency on the server, from the time the request was received until the response was sent. */
-  latency?: string | undefined;
-  /** The scheme (http, https), the host name, the path, and the query portion of the URL that was requested. Example: `"http://example.com/some/info?color=red"`. */
-  requestUrl?: string | undefined;
-  /** The IP address (IPv4 or IPv6) of the origin server that the request was sent to. */
-  serverIp?: string | undefined;
-  /** The request method. Examples: `"GET"`, `"HEAD"`, `"PUT"`, `"POST"`. */
-  requestMethod?: string | undefined;
-  /** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. */
-  cacheFillBytes?: string | undefined;
-  /** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if `cache_hit` is True. */
-  cacheValidatedWithOriginServer?: boolean | undefined;
-  /** The referer URL of the request, as defined in [HTTP/1.1 Header Field Definitions](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html). */
-  referer?: string | undefined;
-  /** Whether or not a cache lookup was attempted. */
-  cacheLookup?: boolean | undefined;
-  /** The IP address (IPv4 or IPv6) of the client that issued the HTTP request. Examples: `"192.168.1.1"`, `"FE80::0202:B3FF:FE1E:8329"`. */
-  remoteIp?: string | undefined;
-  /** The response code indicating the status of the response. Examples: 200, 404. */
-  status?: number | undefined;
-  /** Protocol used for the request. Examples: "HTTP/1.1", "HTTP/2", "websocket" */
-  protocol?: string | undefined;
-  /** The user agent sent by the client. Example: `"Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)"`. */
-  userAgent?: string | undefined;
-  /** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. */
-  responseSize?: string | undefined;
+export type QuotaPropertiesQuotaModeEnum = "ACQUIRE" | "ACQUIRE_BEST_EFFORT" | "CHECK";
+/** Represents the properties needed for quota operations. */
+export interface QuotaProperties {
+  /** Quota mode for this operation. */
+  quotaMode?: QuotaPropertiesQuotaModeEnum | (string & {}) | undefined;
 }
 export type LogEntrySeverityEnum =
   | "DEFAULT"
@@ -380,89 +354,115 @@ export type LogEntrySeverityEnum =
   | "CRITICAL"
   | "ALERT"
   | "EMERGENCY";
+/** A common proto for logging HTTP requests. Only contains semantics defined by the HTTP specification. Product-specific logging information MUST be defined in a separate message. */
+export interface HttpRequest {
+  /** The size of the HTTP request message in bytes, including the request headers and the request body. */
+  requestSize?: string | undefined;
+  /** The response code indicating the status of the response. Examples: 200, 404. */
+  status?: number | undefined;
+  /** The scheme (http, https), the host name, the path, and the query portion of the URL that was requested. Example: `"http://example.com/some/info?color=red"`. */
+  requestUrl?: string | undefined;
+  /** Whether or not the response was validated with the origin server before being served from cache. This field is only meaningful if `cache_hit` is True. */
+  cacheValidatedWithOriginServer?: boolean | undefined;
+  /** The request processing latency on the server, from the time the request was received until the response was sent. */
+  latency?: string | undefined;
+  /** The IP address (IPv4 or IPv6) of the client that issued the HTTP request. Examples: `"192.168.1.1"`, `"FE80::0202:B3FF:FE1E:8329"`. */
+  remoteIp?: string | undefined;
+  /** The IP address (IPv4 or IPv6) of the origin server that the request was sent to. */
+  serverIp?: string | undefined;
+  /** Protocol used for the request. Examples: "HTTP/1.1", "HTTP/2", "websocket" */
+  protocol?: string | undefined;
+  /** The request method. Examples: `"GET"`, `"HEAD"`, `"PUT"`, `"POST"`. */
+  requestMethod?: string | undefined;
+  /** The number of HTTP response bytes inserted into cache. Set only when a cache fill was attempted. */
+  cacheFillBytes?: string | undefined;
+  /** Whether or not a cache lookup was attempted. */
+  cacheLookup?: boolean | undefined;
+  /** The referer URL of the request, as defined in [HTTP/1.1 Header Field Definitions](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html). */
+  referer?: string | undefined;
+  /** The user agent sent by the client. Example: `"Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)"`. */
+  userAgent?: string | undefined;
+  /** Whether or not an entity was served from cache (with or without validation). */
+  cacheHit?: boolean | undefined;
+  /** The size of the HTTP response message sent back to the client, in bytes, including the response headers and the response body. */
+  responseSize?: string | undefined;
+}
+/** Additional information about a potentially long-running operation with which a log entry is associated. */
+export interface LogEntryOperation {
+  /** Optional. An arbitrary operation identifier. Log entries with the same identifier are assumed to be part of the same operation. */
+  id?: string | undefined;
+  /** Optional. Set this to True if this is the first log entry in the operation. */
+  first?: boolean | undefined;
+  /** Optional. Set this to True if this is the last log entry in the operation. */
+  last?: boolean | undefined;
+  /** Optional. An arbitrary producer identifier. The combination of `id` and `producer` must be globally unique. Examples for `producer`: `"MyDivision.MyBigCompany.com"`, `"github.com/MyProject/MyApplication"`. */
+  producer?: string | undefined;
+}
 /** Additional information about the source code location that produced the log entry. */
 export interface LogEntrySourceLocation {
+  /** Optional. Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. */
+  file?: string | undefined;
   /** Optional. Human-readable name of the function or method being invoked, with optional context such as the class or package name. This information may be used in contexts such as the logs viewer, where a file and line number are less meaningful. The format can vary by language. For example: `qual.if.ied.Class.method` (Java), `dir/package.func` (Go), `function` (Python). */
   function?: string | undefined;
   /** Optional. Line within the source file. 1-based; 0 indicates no line number available. */
   line?: string | undefined;
-  /** Optional. Source file name. Depending on the runtime environment, this might be a simple name or a fully-qualified name. */
-  file?: string | undefined;
 }
 /** An individual log entry. */
 export interface LogEntry {
-  /** The log entry payload, represented as a Unicode string (UTF-8). */
-  textPayload?: string | undefined;
-  /** The log entry payload, represented as a protocol buffer that is expressed as a JSON object. The only accepted type currently is AuditLog. */
-  protoPayload?: DocumentMap | undefined;
-  /** Required. The log to which this log entry belongs. Examples: `"syslog"`, `"book_log"`. */
-  name?: string | undefined;
-  /** Optional. Information about an operation associated with the log entry, if applicable. */
-  operation?: LogEntryOperation | undefined;
-  /** Optional. Information about the HTTP request associated with this log entry, if applicable. */
-  httpRequest?: HttpRequest | undefined;
-  /** The severity of the log entry. The default value is `LogSeverity.DEFAULT`. */
-  severity?: LogEntrySeverityEnum | (string & {}) | undefined;
-  /** A unique ID for the log entry used for deduplication. If omitted, the implementation will generate one based on operation_id. */
-  insertId?: string | undefined;
-  /** Optional. Resource name of the trace associated with the log entry, if any. If this field contains a relative resource name, you can assume the name is relative to `//tracing.googleapis.com`. Example: `projects/my-projectid/traces/06796866738c859f2f19b7cfb3214824` */
-  trace?: string | undefined;
   /** A set of user-defined (key, value) data that provides additional information about the log entry. */
   labels?: StringMap | undefined;
-  /** The log entry payload, represented as a structure that is expressed as a JSON object. */
-  structPayload?: DocumentMap | undefined;
-  /** Optional. Source code location information associated with the log entry, if any. */
-  sourceLocation?: LogEntrySourceLocation | undefined;
   /** The time the event described by the log entry occurred. If omitted, defaults to operation start time. */
   timestamp?: string | undefined;
+  /** The log entry payload, represented as a structure that is expressed as a JSON object. */
+  structPayload?: DocumentMap | undefined;
+  /** Optional. Resource name of the trace associated with the log entry, if any. If this field contains a relative resource name, you can assume the name is relative to `//tracing.googleapis.com`. Example: `projects/my-projectid/traces/06796866738c859f2f19b7cfb3214824` */
+  trace?: string | undefined;
+  /** The severity of the log entry. The default value is `LogSeverity.DEFAULT`. */
+  severity?: LogEntrySeverityEnum | (string & {}) | undefined;
+  /** Required. The log to which this log entry belongs. Examples: `"syslog"`, `"book_log"`. */
+  name?: string | undefined;
+  /** The log entry payload, represented as a Unicode string (UTF-8). */
+  textPayload?: string | undefined;
+  /** A unique ID for the log entry used for deduplication. If omitted, the implementation will generate one based on operation_id. */
+  insertId?: string | undefined;
+  /** The log entry payload, represented as a protocol buffer that is expressed as a JSON object. The only accepted type currently is AuditLog. */
+  protoPayload?: DocumentMap | undefined;
+  /** Optional. Information about the HTTP request associated with this log entry, if applicable. */
+  httpRequest?: HttpRequest | undefined;
+  /** Optional. Information about an operation associated with the log entry, if applicable. */
+  operation?: LogEntryOperation | undefined;
+  /** Optional. Source code location information associated with the log entry, if any. */
+  sourceLocation?: LogEntrySourceLocation | undefined;
 }
 export type LogEntryList = Array<LogEntry>;
-export type QuotaPropertiesQuotaModeEnum = "ACQUIRE" | "ACQUIRE_BEST_EFFORT" | "CHECK";
-/** Represents the properties needed for quota operations. */
-export interface QuotaProperties {
-  /** Quota mode for this operation. */
-  quotaMode?: QuotaPropertiesQuotaModeEnum | (string & {}) | undefined;
-}
-/** Describes a resource associated with this operation. */
-export interface ResourceInfo {
-  /** The identifier of the parent of this resource instance. Must be in one of the following formats: - `projects/` - `folders/` - `organizations/` */
-  resourceContainer?: string | undefined;
-  /** Name of the resource. This is used for auditing purposes. */
-  resourceName?: string | undefined;
-  /** The resource permission required for this request. */
-  permission?: string | undefined;
-  /** The location of the resource. If not empty, the resource will be checked against location policy. The value must be a valid zone, region or multiregion. For example: "europe-west4" or "northamerica-northeast1-a" */
-  resourceLocation?: string | undefined;
-}
-export type ResourceInfoList = Array<ResourceInfo>;
 /** Represents information regarding an operation. */
 export interface Operation {
-  /** End time of the operation. Required when the operation is used in ServiceController.Report, but optional when the operation is used in ServiceController.Check. */
-  endTime?: string | undefined;
-  /** Identity of the operation. This must be unique within the scope of the service that generated the operation. If the service calls Check() and Report() on the same operation, the two calls should carry the same id. UUID version 4 is recommended, though not required. In scenarios where an operation is computed from existing information and an idempotent id is desirable for deduplication purpose, UUID version 5 is recommended. See RFC 4122 for details. */
-  operationId?: string | undefined;
-  /** Private Preview. This feature is only available for approved services. User defined labels for the resource that this operation is associated with. */
-  userLabels?: StringMap | undefined;
-  /** Fully qualified name of the operation. Reserved for future use. */
-  operationName?: string | undefined;
-  /** Unimplemented. A list of Cloud Trace spans. The span names shall contain the id of the destination project which can be either the produce or the consumer project. */
-  traceSpans?: TraceSpanList | undefined;
   /** DO NOT USE. This is an experimental field. */
   importance?: OperationImportanceEnum | (string & {}) | undefined;
-  /** Identity of the consumer who is using the service. This field should be filled in for the operations initiated by a consumer, but not for service-initiated operations that are not related to a specific consumer. - This can be in one of the following formats: - project:PROJECT_ID, - project`_`number:PROJECT_NUMBER, - projects/PROJECT_ID or PROJECT_NUMBER, - folders/FOLDER_NUMBER, - organizations/ORGANIZATION_NUMBER, - api`_`key:API_KEY. */
-  consumerId?: string | undefined;
-  /** Represents information to be logged. */
-  logEntries?: LogEntryList | undefined;
+  /** End time of the operation. Required when the operation is used in ServiceController.Report, but optional when the operation is used in ServiceController.Check. */
+  endTime?: string | undefined;
+  /** Private Preview. This feature is only available for approved services. User defined labels for the resource that this operation is associated with. */
+  userLabels?: StringMap | undefined;
   /** Required. Start time of the operation. */
   startTime?: string | undefined;
-  /** Represents the properties needed for quota check. Applicable only if this operation is for a quota check request. If this is not specified, no quota check will be performed. */
-  quotaProperties?: QuotaProperties | undefined;
-  /** Labels describing the operation. Only the following labels are allowed: - Labels describing monitored resources as defined in the service configuration. - Default labels of metric values. When specified, labels defined in the metric value override these default. - The following labels defined by Google Cloud Platform: - `cloud.googleapis.com/location` describing the location where the operation happened, - `servicecontrol.googleapis.com/user_agent` describing the user agent of the API request, - `servicecontrol.googleapis.com/service_agent` describing the service used to handle the API request (e.g. ESP), - `servicecontrol.googleapis.com/platform` describing the platform where the API is served, such as App Engine, Compute Engine, or Kubernetes Engine. */
-  labels?: StringMap | undefined;
-  /** Represents information about this operation. Each MetricValueSet corresponds to a metric defined in the service configuration. The data type used in the MetricValueSet must agree with the data type specified in the metric definition. Within a single operation, it is not allowed to have more than one MetricValue instances that have the same metric names and identical label value combinations. If a request has such duplicated MetricValue instances, the entire request is rejected with an invalid argument error. */
-  metricValueSets?: MetricValueSetList | undefined;
   /** The resources that are involved in the operation. The maximum supported number of entries in this field is 100. */
   resources?: ResourceInfoList | undefined;
+  /** Unimplemented. A list of Cloud Trace spans. The span names shall contain the id of the destination project which can be either the produce or the consumer project. */
+  traceSpans?: TraceSpanList | undefined;
+  /** Labels describing the operation. Only the following labels are allowed: - Labels describing monitored resources as defined in the service configuration. - Default labels of metric values. When specified, labels defined in the metric value override these default. - The following labels defined by Google Cloud Platform: - `cloud.googleapis.com/location` describing the location where the operation happened, - `servicecontrol.googleapis.com/user_agent` describing the user agent of the API request, - `servicecontrol.googleapis.com/service_agent` describing the service used to handle the API request (e.g. ESP), - `servicecontrol.googleapis.com/platform` describing the platform where the API is served, such as App Engine, Compute Engine, or Kubernetes Engine. */
+  labels?: StringMap | undefined;
+  /** Represents the properties needed for quota check. Applicable only if this operation is for a quota check request. If this is not specified, no quota check will be performed. */
+  quotaProperties?: QuotaProperties | undefined;
+  /** Identity of the consumer who is using the service. This field should be filled in for the operations initiated by a consumer, but not for service-initiated operations that are not related to a specific consumer. - This can be in one of the following formats: - project:PROJECT_ID, - project`_`number:PROJECT_NUMBER, - projects/PROJECT_ID or PROJECT_NUMBER, - folders/FOLDER_NUMBER, - organizations/ORGANIZATION_NUMBER, - api`_`key:API_KEY. */
+  consumerId?: string | undefined;
+  /** Fully qualified name of the operation. Reserved for future use. */
+  operationName?: string | undefined;
+  /** Represents information about this operation. Each MetricValueSet corresponds to a metric defined in the service configuration. The data type used in the MetricValueSet must agree with the data type specified in the metric definition. Within a single operation, it is not allowed to have more than one MetricValue instances that have the same metric names and identical label value combinations. If a request has such duplicated MetricValue instances, the entire request is rejected with an invalid argument error. */
+  metricValueSets?: MetricValueSetList | undefined;
+  /** Represents information to be logged. */
+  logEntries?: LogEntryList | undefined;
+  /** Identity of the operation. This must be unique within the scope of the service that generated the operation. If the service calls Check() and Report() on the same operation, the two calls should carry the same id. UUID version 4 is recommended, though not required. In scenarios where an operation is computed from existing information and an idempotent id is desirable for deduplication purpose, UUID version 5 is recommended. See RFC 4122 for details. */
+  operationId?: string | undefined;
 }
 /** Request message for the Check method. */
 export interface CheckRequest {
@@ -470,14 +470,56 @@ export interface CheckRequest {
   operation?: Operation | undefined;
   /** Indicates if service activation check should be skipped for this request. Default behavior is to perform the check and apply relevant quota. WARNING: Setting this flag to "true" will disable quota enforcement. */
   skipActivationCheck?: boolean | undefined;
-  /** Specifies which version of service configuration should be used to process the request. If unspecified or no matching version can be found, the latest one will be used. */
-  serviceConfigId?: string | undefined;
   /** Requests the project settings to be returned as part of the check response. */
   requestProjectSettings?: boolean | undefined;
+  /** Specifies which version of service configuration should be used to process the request. If unspecified or no matching version can be found, the latest one will be used. */
+  serviceConfigId?: string | undefined;
 }
 export interface CheckServicesRequest extends CheckRequest {
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
   serviceName: string;
+}
+export type QuotaInfoQuotaExtractionStateEnum =
+  | "QUOTA_EXTRACTION_STATE_UNSPECIFIED"
+  | "QUOTA_EXTRACTION_STATE_DARK_LAUNCH"
+  | "QUOTA_EXTRACTION_STATE_TRAFFIC_MIGRATION";
+export type IntegerMap = { [key: string]: number | undefined };
+/** Contains the quota information for a quota check response. */
+export interface QuotaInfo {
+  /** Output only. Indicates the state of the quota extraction. */
+  quotaExtractionState?: QuotaInfoQuotaExtractionStateEnum | undefined;
+  /** Quota metrics to indicate the usage. Depending on the check request, one or more of the following metrics will be included: 1. For rate quota, per quota group or per quota metric incremental usage will be specified using the following delta metric: "serviceruntime.googleapis.com/api/consumer/quota_used_count" 2. For allocation quota, per quota metric total usage will be specified using the following gauge metric: "serviceruntime.googleapis.com/allocation/consumer/quota_used_count" 3. For both rate quota and allocation quota, the quota limit reached condition will be specified using the following boolean metric: "serviceruntime.googleapis.com/quota/exceeded" */
+  quotaMetrics?: MetricValueSetList | undefined;
+  /** Quota Metrics that have exceeded quota limits. For QuotaGroup-based quota, this is QuotaGroup.name For QuotaLimit-based quota, this is QuotaLimit.name See: google.api.Quota Deprecated: Use quota_metrics to get per quota group limit exceeded status. */
+  limitExceeded?: StringList | undefined;
+  /** Map of quota group name to the actual number of tokens consumed. If the quota check was not successful, then this will not be populated due to no quota consumption. We are not merging this field with 'quota_metrics' field because of the complexity of scaling in Chemist client code base. For simplicity, we will keep this field for Castor (that scales quota usage) and 'quota_metrics' for SuperQuota (that doesn't scale quota usage). */
+  quotaConsumed?: IntegerMap | undefined;
+}
+export type ConsumerInfoTypeEnum =
+  | "CONSUMER_TYPE_UNSPECIFIED"
+  | "PROJECT"
+  | "FOLDER"
+  | "ORGANIZATION"
+  | "SERVICE_SPECIFIC";
+/** `ConsumerInfo` provides information about the consumer. */
+export interface ConsumerInfo {
+  /** The type of the consumer which should have been defined in [Google Resource Manager](https://cloud.google.com/resource-manager/). */
+  type?: ConsumerInfoTypeEnum | undefined;
+  /** The consumer identity number, can be Google cloud project number, folder number or organization number e.g. 1234567890. A value of 0 indicates no consumer number is found. */
+  consumerNumber?: string | undefined;
+  /** The Google cloud project number, e.g. 1234567890. A value of 0 indicates no project number is found. NOTE: This field is deprecated after Chemist support flexible consumer id. New code should not depend on this field anymore. */
+  projectNumber?: string | undefined;
+}
+/** Contains additional information about the check operation. */
+export interface CheckInfo {
+  /** A list of fields and label keys that are ignored by the server. The client doesn't need to send them for following requests to improve performance and allow better aggregation. */
+  unusedArguments?: StringList | undefined;
+  /** Whether or not the api key should be ignored in the credential_id during reporting. */
+  ignoreApiKeyUidAsCredentialId?: boolean | undefined;
+  /** Consumer info of this check. */
+  consumerInfo?: ConsumerInfo | undefined;
+  /** The unique id of the api key in the format of "apikey:". This field will be populated when the consumer passed to Chemist is an API key and all the API key related validations are successful. */
+  apiKeyUid?: string | undefined;
 }
 export type CheckErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
@@ -519,80 +561,38 @@ export type CheckErrorCodeEnum =
   | "INJECTED_ERROR";
 /** Defines the errors to be returned in google.api.servicecontrol.v1.CheckResponse.check_errors. */
 export interface CheckError {
-  /** Free-form text providing details on the error cause of the error. */
-  detail?: string | undefined;
-  /** Contains public information about the check error. If available, `status.code` will be non zero and client can propagate it out as public error. */
-  status?: Status | undefined;
   /** Subject to whom this error applies. See the specific code enum for more details on this field. For example: - "project:" - "folder:" - "organization:" */
   subject?: string | undefined;
   /** The error code. */
   code?: CheckErrorCodeEnum | undefined;
+  /** Free-form text providing details on the error cause of the error. */
+  detail?: string | undefined;
+  /** Contains public information about the check error. If available, `status.code` will be non zero and client can propagate it out as public error. */
+  status?: Status | undefined;
 }
 export type CheckErrorList = Array<CheckError>;
-export type ConsumerInfoTypeEnum =
-  | "CONSUMER_TYPE_UNSPECIFIED"
-  | "PROJECT"
-  | "FOLDER"
-  | "ORGANIZATION"
-  | "SERVICE_SPECIFIC";
-/** `ConsumerInfo` provides information about the consumer. */
-export interface ConsumerInfo {
-  /** The type of the consumer which should have been defined in [Google Resource Manager](https://cloud.google.com/resource-manager/). */
-  type?: ConsumerInfoTypeEnum | undefined;
-  /** The consumer identity number, can be Google cloud project number, folder number or organization number e.g. 1234567890. A value of 0 indicates no consumer number is found. */
-  consumerNumber?: string | undefined;
-  /** The Google cloud project number, e.g. 1234567890. A value of 0 indicates no project number is found. NOTE: This field is deprecated after Chemist support flexible consumer id. New code should not depend on this field anymore. */
-  projectNumber?: string | undefined;
-}
-/** Contains additional information about the check operation. */
-export interface CheckInfo {
-  /** The unique id of the api key in the format of "apikey:". This field will be populated when the consumer passed to Chemist is an API key and all the API key related validations are successful. */
-  apiKeyUid?: string | undefined;
-  /** A list of fields and label keys that are ignored by the server. The client doesn't need to send them for following requests to improve performance and allow better aggregation. */
-  unusedArguments?: StringList | undefined;
-  /** Consumer info of this check. */
-  consumerInfo?: ConsumerInfo | undefined;
-  /** Whether or not the api key should be ignored in the credential_id during reporting. */
-  ignoreApiKeyUidAsCredentialId?: boolean | undefined;
-}
-export type QuotaInfoQuotaExtractionStateEnum =
-  | "QUOTA_EXTRACTION_STATE_UNSPECIFIED"
-  | "QUOTA_EXTRACTION_STATE_DARK_LAUNCH"
-  | "QUOTA_EXTRACTION_STATE_TRAFFIC_MIGRATION";
-export type IntegerMap = { [key: string]: number | undefined };
-/** Contains the quota information for a quota check response. */
-export interface QuotaInfo {
-  /** Quota Metrics that have exceeded quota limits. For QuotaGroup-based quota, this is QuotaGroup.name For QuotaLimit-based quota, this is QuotaLimit.name See: google.api.Quota Deprecated: Use quota_metrics to get per quota group limit exceeded status. */
-  limitExceeded?: StringList | undefined;
-  /** Quota metrics to indicate the usage. Depending on the check request, one or more of the following metrics will be included: 1. For rate quota, per quota group or per quota metric incremental usage will be specified using the following delta metric: "serviceruntime.googleapis.com/api/consumer/quota_used_count" 2. For allocation quota, per quota metric total usage will be specified using the following gauge metric: "serviceruntime.googleapis.com/allocation/consumer/quota_used_count" 3. For both rate quota and allocation quota, the quota limit reached condition will be specified using the following boolean metric: "serviceruntime.googleapis.com/quota/exceeded" */
-  quotaMetrics?: MetricValueSetList | undefined;
-  /** Output only. Indicates the state of the quota extraction. */
-  quotaExtractionState?: QuotaInfoQuotaExtractionStateEnum | undefined;
-  /** Map of quota group name to the actual number of tokens consumed. If the quota check was not successful, then this will not be populated due to no quota consumption. We are not merging this field with 'quota_metrics' field because of the complexity of scaling in Chemist client code base. For simplicity, we will keep this field for Castor (that scales quota usage) and 'quota_metrics' for SuperQuota (that doesn't scale quota usage). */
-  quotaConsumed?: IntegerMap | undefined;
-}
 /** Response message for the Check method. */
 export interface CheckResponse {
-  /** The actual config id used to process the request. */
-  serviceConfigId?: string | undefined;
-  /** Indicate the decision of the check. If no check errors are present, the service should process the operation. Otherwise the service should use the list of errors to determine the appropriate action. */
-  checkErrors?: CheckErrorList | undefined;
-  /** Feedback data returned from the server during processing a Check request. */
-  checkInfo?: CheckInfo | undefined;
-  /** The same operation_id value used in the CheckRequest. Used for logging and diagnostics purposes. */
-  operationId?: string | undefined;
   /** The current service rollout id used to process the request. */
   serviceRolloutId?: string | undefined;
   /** Quota information for the check request associated with this response. */
   quotaInfo?: QuotaInfo | undefined;
+  /** The same operation_id value used in the CheckRequest. Used for logging and diagnostics purposes. */
+  operationId?: string | undefined;
+  /** The actual config id used to process the request. */
+  serviceConfigId?: string | undefined;
+  /** Feedback data returned from the server during processing a Check request. */
+  checkInfo?: CheckInfo | undefined;
+  /** Indicate the decision of the check. If no check errors are present, the service should process the operation. Otherwise the service should use the list of errors to determine the appropriate action. */
+  checkErrors?: CheckErrorList | undefined;
 }
 export type OperationList = Array<Operation>;
 /** Request message for the Report method. */
 export interface ReportRequest {
-  /** Specifies which version of service config should be used to process the request. If unspecified or no matching version can be found, the latest one will be used. */
-  serviceConfigId?: string | undefined;
   /** Operations to be reported. Typically the service should report one operation per request. Putting multiple operations into a single request is allowed, but should be used only when multiple operations are natually available at the time of the report. There is no limit on the number of operations in the same ReportRequest, however the ReportRequest size should be no larger than 1MB. See ReportResponse.report_errors for partial failure behavior. */
   operations?: OperationList | undefined;
+  /** Specifies which version of service config should be used to process the request. If unspecified or no matching version can be found, the latest one will be used. */
+  serviceConfigId?: string | undefined;
 }
 export interface ReportServicesRequest extends ReportRequest {
   /** The service name as specified in its service configuration. For example, `"pubsub.googleapis.com"`. See [google.api.Service](https://cloud.google.com/service-management/reference/rpc/google.api#google.api.Service) for the definition of a service name. */
@@ -600,20 +600,20 @@ export interface ReportServicesRequest extends ReportRequest {
 }
 /** Represents the processing error of one Operation in the request. */
 export interface ReportError {
-  /** The Operation.operation_id value from the request. */
-  operationId?: string | undefined;
   /** Details of the error when processing the Operation. */
   status?: Status | undefined;
+  /** The Operation.operation_id value from the request. */
+  operationId?: string | undefined;
 }
 export type ReportErrorList = Array<ReportError>;
 /** Response message for the Report method. */
 export interface ReportResponse {
-  /** The current service rollout id used to process the request. */
-  serviceRolloutId?: string | undefined;
   /** Partial failures, one for each `Operation` in the request that failed processing. There are three possible combinations of the RPC status: 1. The combination of a successful RPC status and an empty `report_errors` list indicates a complete success where all `Operations` in the request are processed successfully. 2. The combination of a successful RPC status and a non-empty `report_errors` list indicates a partial success where some `Operations` in the request succeeded. Each `Operation` that failed processing has a corresponding item in this list. 3. A failed RPC status indicates a general non-deterministic failure. When this happens, it's impossible to know which of the 'Operations' in the request succeeded or failed. */
   reportErrors?: ReportErrorList | undefined;
   /** The actual config id used to process the request. */
   serviceConfigId?: string | undefined;
+  /** The current service rollout id used to process the request. */
+  serviceRolloutId?: string | undefined;
 }
 export type AllocateQuotaServicesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Attempts to allocate quota for the specified consumer. It should be called before the operation is executed. This method requires the `servicemanagement.services.quota` permission on the specified service. For more information, see [Cloud IAM](https://cloud.google.com/iam). **NOTE:** The client **must** fail-open on server errors `INTERNAL`, `UNKNOWN`, `DEADLINE_EXCEEDED`, and `UNAVAILABLE`. To ensure system reliability, the server may inject these errors to prohibit any hard dependency on the quota functionality. */
@@ -676,12 +676,12 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
-          consumerId: S.optional(S.String),
-          operationId: S.optional(S.String),
           quotaMode: S.optional(S.String),
-          labels: S.optional(__S(43, __c1, 11)),
+          labels: S.optional(__S(32, __c1, 0)),
           methodName: S.optional(S.String),
+          consumerId: S.optional(S.String),
+          quotaMetrics: S.optional(__S(47, __c1, 15)),
+          operationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaOperation" });
     case 1:
@@ -709,16 +709,16 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          unusedArguments: S.optional(__S(34, __c1, 2)),
+          unusedArguments: S.optional(__S(38, __c1, 6)),
         }),
       ).annotate({ identifier: "AllocateInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          code: S.optional(S.String),
-          subject: S.optional(S.String),
           status: S.optional(__S(48, __c1, 16)),
+          code: S.optional(S.String),
+          description: S.optional(S.String),
+          subject: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaError" });
     case 5:
@@ -726,10 +726,10 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          serviceConfigId: S.optional(S.String),
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
-          operationId: S.optional(S.String),
           allocateInfo: S.optional(__S(3, __c0, 3)),
+          operationId: S.optional(S.String),
+          quotaMetrics: S.optional(__S(47, __c1, 15)),
+          serviceConfigId: S.optional(S.String),
           allocateErrors: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "AllocateQuotaResponse" });
@@ -738,6 +738,8 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
@@ -745,25 +747,31 @@ function __c1(j: number): any {
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          width: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          numFiniteBuckets: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LinearBuckets" });
     case 2:
-      return S.Array(S.String);
+      return S.Record(S.String, S.Unknown);
     case 3:
-      return S.Array(S.Number);
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bounds: S.optional(__S(35, __c1, 3)),
+          value: S.optional(S.Number),
+          attachments: S.optional(__S(35, __c1, 3)),
+          timestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Exemplar" });
+    case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
+      return S.Array(S.String);
+    case 7:
+      return S.Array(S.Number);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          bounds: S.optional(__S(39, __c1, 7)),
         }),
       ).annotate({ identifier: "ExplicitBuckets" });
-    case 5:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           numFiniteBuckets: S.optional(S.Number),
@@ -771,49 +779,41 @@ function __c1(j: number): any {
           scale: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExponentialBuckets" });
-    case 6:
-      return S.Record(S.String, S.Unknown);
-    case 7:
-      return S.Array(__S(38, __c1, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.Number),
-          attachments: S.optional(__S(39, __c1, 7)),
-          timestamp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Exemplar" });
-    case 9:
-      return S.Array(__S(40, __c1, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          linearBuckets: S.optional(__S(33, __c1, 1)),
-          bucketCounts: S.optional(__S(34, __c1, 2)),
-          explicitBuckets: S.optional(__S(36, __c1, 4)),
-          mean: S.optional(S.Number),
-          sumOfSquaredDeviation: S.optional(S.Number),
+          width: S.optional(S.Number),
+          numFiniteBuckets: S.optional(S.Number),
+          offset: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LinearBuckets" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           minimum: S.optional(S.Number),
-          exponentialBuckets: S.optional(__S(37, __c1, 5)),
+          sumOfSquaredDeviation: S.optional(S.Number),
+          exemplars: S.optional(__S(37, __c1, 5)),
           count: S.optional(S.String),
+          bucketCounts: S.optional(__S(38, __c1, 6)),
+          explicitBuckets: S.optional(__S(40, __c1, 8)),
+          exponentialBuckets: S.optional(__S(41, __c1, 9)),
+          mean: S.optional(S.Number),
           maximum: S.optional(S.Number),
-          exemplars: S.optional(__S(41, __c1, 9)),
+          linearBuckets: S.optional(__S(42, __c1, 10)),
         }),
       ).annotate({ identifier: "Distribution" });
-    case 11:
-      return S.Record(S.String, S.String);
     case 12:
       return S.suspend(() =>
         S.Struct({
-          int64Value: S.optional(S.String),
-          moneyValue: S.optional(__S(32, __c1, 0)),
-          startTime: S.optional(S.String),
-          distributionValue: S.optional(__S(42, __c1, 10)),
-          boolValue: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
           doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
-          labels: S.optional(__S(43, __c1, 11)),
+          endTime: S.optional(S.String),
+          int64Value: S.optional(S.String),
+          moneyValue: S.optional(__S(33, __c1, 1)),
+          distributionValue: S.optional(__S(43, __c1, 11)),
+          boolValue: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "MetricValue" });
     case 13:
@@ -830,9 +830,9 @@ function __c1(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
+          details: S.optional(__S(35, __c1, 3)),
           code: S.optional(S.Number),
-          details: S.optional(__S(39, __c1, 7)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -844,8 +844,8 @@ function __c2(j: number): any {
         S.Struct({
           operation: S.optional(__S(110, __c3, 14)),
           skipActivationCheck: S.optional(S.Boolean),
-          serviceConfigId: S.optional(S.String),
           requestProjectSettings: S.optional(S.Boolean),
+          serviceConfigId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckRequest" });
     case 1:
@@ -864,16 +864,16 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "CheckServicesRequest" });
     case 2:
+      return S.Record(S.String, S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          detail: S.optional(S.String),
-          status: S.optional(__S(48, __c1, 16)),
-          subject: S.optional(S.String),
-          code: S.optional(S.String),
+          quotaExtractionState: S.optional(S.String),
+          quotaMetrics: S.optional(__S(47, __c1, 15)),
+          limitExceeded: S.optional(__S(38, __c1, 6)),
+          quotaConsumed: S.optional(__S(66, __c2, 2)),
         }),
-      ).annotate({ identifier: "CheckError" });
-    case 3:
-      return S.Array(__S(66, __c2, 2));
+      ).annotate({ identifier: "QuotaInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -885,32 +885,32 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          apiKeyUid: S.optional(S.String),
-          unusedArguments: S.optional(__S(34, __c1, 2)),
-          consumerInfo: S.optional(__S(68, __c2, 4)),
+          unusedArguments: S.optional(__S(38, __c1, 6)),
           ignoreApiKeyUidAsCredentialId: S.optional(S.Boolean),
+          consumerInfo: S.optional(__S(68, __c2, 4)),
+          apiKeyUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckInfo" });
     case 6:
-      return S.Record(S.String, S.Number);
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          limitExceeded: S.optional(__S(34, __c1, 2)),
-          quotaMetrics: S.optional(__S(47, __c1, 15)),
-          quotaExtractionState: S.optional(S.String),
-          quotaConsumed: S.optional(__S(70, __c2, 6)),
+          subject: S.optional(S.String),
+          code: S.optional(S.String),
+          detail: S.optional(S.String),
+          status: S.optional(__S(48, __c1, 16)),
         }),
-      ).annotate({ identifier: "QuotaInfo" });
+      ).annotate({ identifier: "CheckError" });
+    case 7:
+      return S.Array(__S(70, __c2, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          serviceConfigId: S.optional(S.String),
-          checkErrors: S.optional(__S(67, __c2, 3)),
-          checkInfo: S.optional(__S(69, __c2, 5)),
-          operationId: S.optional(S.String),
           serviceRolloutId: S.optional(S.String),
-          quotaInfo: S.optional(__S(71, __c2, 7)),
+          quotaInfo: S.optional(__S(67, __c2, 3)),
+          operationId: S.optional(S.String),
+          serviceConfigId: S.optional(S.String),
+          checkInfo: S.optional(__S(69, __c2, 5)),
+          checkErrors: S.optional(__S(71, __c2, 7)),
         }),
       ).annotate({ identifier: "CheckResponse" });
   }
@@ -920,134 +920,134 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          truncatedByteCount: S.optional(S.Number),
-          value: S.optional(S.String),
+          permission: S.optional(S.String),
+          resourceContainer: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          resourceLocation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TruncatableString" });
+      ).annotate({ identifier: "ResourceInfo" });
     case 1:
+      return S.Array(__S(96, __c3, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          boolValue: S.optional(S.Boolean),
-          stringValue: S.optional(__S(96, __c3, 0)),
-          intValue: S.optional(S.String),
+          value: S.optional(S.String),
+          truncatedByteCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AttributeValue" });
-    case 2:
-      return S.Record(S.String, __S(97, __c3, 1));
+      ).annotate({ identifier: "TruncatableString" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          droppedAttributesCount: S.optional(S.Number),
-          attributeMap: S.optional(__S(98, __c3, 2)),
+          boolValue: S.optional(S.Boolean),
+          intValue: S.optional(S.String),
+          stringValue: S.optional(__S(98, __c3, 2)),
         }),
-      ).annotate({ identifier: "Attributes" });
+      ).annotate({ identifier: "AttributeValue" });
     case 4:
+      return S.Record(S.String, __S(99, __c3, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          spanKind: S.optional(S.String),
-          spanId: S.optional(S.String),
-          name: S.optional(S.String),
-          status: S.optional(__S(48, __c1, 16)),
-          startTime: S.optional(S.String),
-          attributes: S.optional(__S(99, __c3, 3)),
-          displayName: S.optional(__S(96, __c3, 0)),
-          sameProcessAsParentSpan: S.optional(S.Boolean),
-          childSpanCount: S.optional(S.Number),
-          parentSpanId: S.optional(S.String),
-          endTime: S.optional(S.String),
+          attributeMap: S.optional(__S(100, __c3, 4)),
+          droppedAttributesCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "TraceSpan" });
-    case 5:
-      return S.Array(__S(100, __c3, 4));
+      ).annotate({ identifier: "Attributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          last: S.optional(S.Boolean),
-          producer: S.optional(S.String),
-          first: S.optional(S.Boolean),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LogEntryOperation" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cacheHit: S.optional(S.Boolean),
-          requestSize: S.optional(S.String),
-          latency: S.optional(S.String),
-          requestUrl: S.optional(S.String),
-          serverIp: S.optional(S.String),
-          requestMethod: S.optional(S.String),
-          cacheFillBytes: S.optional(S.String),
-          cacheValidatedWithOriginServer: S.optional(S.Boolean),
-          referer: S.optional(S.String),
-          cacheLookup: S.optional(S.Boolean),
-          remoteIp: S.optional(S.String),
-          status: S.optional(S.Number),
-          protocol: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          responseSize: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HttpRequest" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          function: S.optional(S.String),
-          line: S.optional(S.String),
-          file: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LogEntrySourceLocation" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          textPayload: S.optional(S.String),
-          protoPayload: S.optional(__S(38, __c1, 6)),
+          childSpanCount: S.optional(S.Number),
+          spanId: S.optional(S.String),
+          startTime: S.optional(S.String),
           name: S.optional(S.String),
-          operation: S.optional(__S(102, __c3, 6)),
-          httpRequest: S.optional(__S(103, __c3, 7)),
-          severity: S.optional(S.String),
-          insertId: S.optional(S.String),
-          trace: S.optional(S.String),
-          labels: S.optional(__S(43, __c1, 11)),
-          structPayload: S.optional(__S(38, __c1, 6)),
-          sourceLocation: S.optional(__S(104, __c3, 8)),
-          timestamp: S.optional(S.String),
+          sameProcessAsParentSpan: S.optional(S.Boolean),
+          endTime: S.optional(S.String),
+          parentSpanId: S.optional(S.String),
+          spanKind: S.optional(S.String),
+          attributes: S.optional(__S(101, __c3, 5)),
+          displayName: S.optional(__S(98, __c3, 2)),
+          status: S.optional(__S(48, __c1, 16)),
         }),
-      ).annotate({ identifier: "LogEntry" });
-    case 10:
-      return S.Array(__S(105, __c3, 9));
-    case 11:
+      ).annotate({ identifier: "TraceSpan" });
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           quotaMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaProperties" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          requestSize: S.optional(S.String),
+          status: S.optional(S.Number),
+          requestUrl: S.optional(S.String),
+          cacheValidatedWithOriginServer: S.optional(S.Boolean),
+          latency: S.optional(S.String),
+          remoteIp: S.optional(S.String),
+          serverIp: S.optional(S.String),
+          protocol: S.optional(S.String),
+          requestMethod: S.optional(S.String),
+          cacheFillBytes: S.optional(S.String),
+          cacheLookup: S.optional(S.Boolean),
+          referer: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          cacheHit: S.optional(S.Boolean),
+          responseSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HttpRequest" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          first: S.optional(S.Boolean),
+          last: S.optional(S.Boolean),
+          producer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogEntryOperation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.String),
+          function: S.optional(S.String),
+          line: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogEntrySourceLocation" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          resourceContainer: S.optional(S.String),
-          resourceName: S.optional(S.String),
-          permission: S.optional(S.String),
-          resourceLocation: S.optional(S.String),
+          labels: S.optional(__S(32, __c1, 0)),
+          timestamp: S.optional(S.String),
+          structPayload: S.optional(__S(34, __c1, 2)),
+          trace: S.optional(S.String),
+          severity: S.optional(S.String),
+          name: S.optional(S.String),
+          textPayload: S.optional(S.String),
+          insertId: S.optional(S.String),
+          protoPayload: S.optional(__S(34, __c1, 2)),
+          httpRequest: S.optional(__S(105, __c3, 9)),
+          operation: S.optional(__S(106, __c3, 10)),
+          sourceLocation: S.optional(__S(107, __c3, 11)),
         }),
-      ).annotate({ identifier: "ResourceInfo" });
+      ).annotate({ identifier: "LogEntry" });
     case 13:
       return S.Array(__S(108, __c3, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          operationId: S.optional(S.String),
-          userLabels: S.optional(__S(43, __c1, 11)),
-          operationName: S.optional(S.String),
-          traceSpans: S.optional(__S(101, __c3, 5)),
           importance: S.optional(S.String),
-          consumerId: S.optional(S.String),
-          logEntries: S.optional(__S(106, __c3, 10)),
+          endTime: S.optional(S.String),
+          userLabels: S.optional(__S(32, __c1, 0)),
           startTime: S.optional(S.String),
-          quotaProperties: S.optional(__S(107, __c3, 11)),
-          labels: S.optional(__S(43, __c1, 11)),
+          resources: S.optional(__S(97, __c3, 1)),
+          traceSpans: S.optional(__S(103, __c3, 7)),
+          labels: S.optional(__S(32, __c1, 0)),
+          quotaProperties: S.optional(__S(104, __c3, 8)),
+          consumerId: S.optional(S.String),
+          operationName: S.optional(S.String),
           metricValueSets: S.optional(__S(47, __c1, 15)),
-          resources: S.optional(__S(109, __c3, 13)),
+          logEntries: S.optional(__S(109, __c3, 13)),
+          operationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1059,8 +1059,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serviceConfigId: S.optional(S.String),
           operations: S.optional(__S(128, __c4, 0)),
+          serviceConfigId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportRequest" });
     case 2:
@@ -1081,8 +1081,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operationId: S.optional(S.String),
           status: S.optional(__S(48, __c1, 16)),
+          operationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportError" });
     case 4:
@@ -1090,9 +1090,9 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serviceRolloutId: S.optional(S.String),
           reportErrors: S.optional(__S(132, __c4, 4)),
           serviceConfigId: S.optional(S.String),
+          serviceRolloutId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportResponse" });
   }

@@ -93,13 +93,72 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringMap = { [key: string]: string | undefined };
+/** Configuration for using Private Service Connect to establish connectivity between the Data Fusion consumer project and the corresponding tenant project. */
+export interface PrivateServiceConnectConfig {
+  /** Output only. The CIDR block to which the CDF instance can't route traffic to in the consumer project VPC. The size of this block is /25. The format of this field is governed by RFC 4632. Example: 240.0.0.0/25 */
+  effectiveUnreachableCidrBlock?: string | undefined;
+  /** Required. The reference to the network attachment used to establish private connectivity. It will be of the form projects/{project-id}/regions/{region}/networkAttachments/{network-attachment-id}. */
+  networkAttachment?: string | undefined;
+  /** Optional. Input only. The CIDR block to which the CDF instance can't route traffic to in the consumer project VPC. The size of this block should be at least /25. This range should not overlap with the primary address range of any subnetwork used by the network attachment. This range can be used for other purposes in the consumer VPC as long as there is no requirement for CDF to reach destinations using these addresses. If this value is not provided, the server chooses a non RFC 1918 address range. The format of this field is governed by RFC 4632. Example: 192.168.0.0/25 */
+  unreachableCidrBlock?: string | undefined;
+}
+export type NetworkConfigConnectionTypeEnum =
+  | "CONNECTION_TYPE_UNSPECIFIED"
+  | "VPC_PEERING"
+  | "PRIVATE_SERVICE_CONNECT_INTERFACES";
+/** Network configuration for a Data Fusion instance. These configurations are used for peering with the customer network. Configurations are optional when a public Data Fusion instance is to be created. However, providing these configurations allows several benefits, such as reduced network latency while accessing the customer resources from managed Data Fusion instance nodes, as well as access to the customer on-prem resources. */
+export interface NetworkConfig {
+  /** Optional. Configuration for Private Service Connect. This is required only when using connection type PRIVATE_SERVICE_CONNECT_INTERFACES. */
+  privateServiceConnectConfig?: PrivateServiceConnectConfig | undefined;
+  /** Optional. The IP range in CIDR notation to use for the managed Data Fusion instance nodes. This range must not overlap with any other ranges used in the Data Fusion instance network. This is required only when using connection type VPC_PEERING. Format: a.b.c.d/22 Example: 192.168.0.0/22 */
+  ipAllocation?: string | undefined;
+  /** Optional. Type of connection for establishing private IP connectivity between the Data Fusion customer project VPC and the corresponding tenant project from a predefined list of available connection modes. If this field is unspecified for a private instance, VPC peering is used. */
+  connectionType?: NetworkConfigConnectionTypeEnum | (string & {}) | undefined;
+  /** Optional. Name of the network in the customer project with which the Tenant Project will be peered for executing pipelines. In case of shared VPC where the network resides in another host project the network should specified in the form of projects/{host-project-id}/global/networks/{network}. This is only required for connectivity type VPC_PEERING. */
+  network?: string | undefined;
+}
+export type InstanceTypeEnum = "TYPE_UNSPECIFIED" | "BASIC" | "ENTERPRISE" | "DEVELOPER";
 /** Logging configuration for a Data Fusion instance. */
 export interface LoggingConfig {
-  /** Optional. Option to determine whether instance logs should be written to Cloud Logging. By default, instance logs are written to Cloud Logging. */
-  instanceCloudLoggingDisabled?: boolean | undefined;
   /** Optional. Option to enable the InstanceV2 logging for this instance. This field is supported only in CDF patch revision versions 6.11.1.1 and above. */
   enableInstanceV2Logs?: boolean | undefined;
+  /** Optional. Option to determine whether instance logs should be written to Cloud Logging. By default, instance logs are written to Cloud Logging. */
+  instanceCloudLoggingDisabled?: boolean | undefined;
 }
+export type StringList = Array<string>;
+export type VersionTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_PREVIEW"
+  | "TYPE_GENERAL_AVAILABILITY"
+  | "TYPE_DEPRECATED";
+/** The Data Fusion version. This proto message stores information about certain Data Fusion version, which is used for Data Fusion version upgrade. */
+export interface Version {
+  /** Represents a list of available feature names for a given version. */
+  availableFeatures?: StringList | undefined;
+  /** Type represents the release availability of the version */
+  type?: VersionTypeEnum | (string & {}) | undefined;
+  /** The version number of the Data Fusion instance, such as '6.0.1.0'. */
+  versionNumber?: string | undefined;
+  /** Whether this is currently the default version for Cloud Data Fusion */
+  defaultVersion?: boolean | undefined;
+}
+export type VersionList = Array<Version>;
+export type AcceleratorAcceleratorTypeEnum =
+  | "ACCELERATOR_TYPE_UNSPECIFIED"
+  | "CDC"
+  | "HEALTHCARE"
+  | "CCAI_INSIGHTS"
+  | "CLOUDSEARCH";
+export type AcceleratorStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED" | "UNKNOWN";
+/** Identifies Data Fusion accelerators for an instance. */
+export interface Accelerator {
+  /** Optional. The type of an accelator for a Cloud Data Fusion instance. */
+  acceleratorType?: AcceleratorAcceleratorTypeEnum | (string & {}) | undefined;
+  /** Output only. The state of the accelerator. */
+  state?: AcceleratorStateEnum | (string & {}) | undefined;
+}
+export type AcceleratorList = Array<Accelerator>;
 export type InstanceStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -113,72 +172,6 @@ export type InstanceStateEnum =
   | "AUTO_UPGRADING"
   | "DISABLED"
   | "ENABLING";
-/** Confirguration of PubSubEventWriter. */
-export interface EventPublishConfig {
-  /** Required. The resource name of the Pub/Sub topic. Format: projects/{project_id}/topics/{topic_id} */
-  topic?: string | undefined;
-  /** Required. Option to enable Event Publishing. */
-  enabled?: boolean | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export type AcceleratorStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED" | "UNKNOWN";
-export type AcceleratorAcceleratorTypeEnum =
-  | "ACCELERATOR_TYPE_UNSPECIFIED"
-  | "CDC"
-  | "HEALTHCARE"
-  | "CCAI_INSIGHTS"
-  | "CLOUDSEARCH";
-/** Identifies Data Fusion accelerators for an instance. */
-export interface Accelerator {
-  /** Output only. The state of the accelerator. */
-  state?: AcceleratorStateEnum | (string & {}) | undefined;
-  /** Optional. The type of an accelator for a Cloud Data Fusion instance. */
-  acceleratorType?: AcceleratorAcceleratorTypeEnum | (string & {}) | undefined;
-}
-export type AcceleratorList = Array<Accelerator>;
-/** Configuration for using Private Service Connect to establish connectivity between the Data Fusion consumer project and the corresponding tenant project. */
-export interface PrivateServiceConnectConfig {
-  /** Required. The reference to the network attachment used to establish private connectivity. It will be of the form projects/{project-id}/regions/{region}/networkAttachments/{network-attachment-id}. */
-  networkAttachment?: string | undefined;
-  /** Output only. The CIDR block to which the CDF instance can't route traffic to in the consumer project VPC. The size of this block is /25. The format of this field is governed by RFC 4632. Example: 240.0.0.0/25 */
-  effectiveUnreachableCidrBlock?: string | undefined;
-  /** Optional. Input only. The CIDR block to which the CDF instance can't route traffic to in the consumer project VPC. The size of this block should be at least /25. This range should not overlap with the primary address range of any subnetwork used by the network attachment. This range can be used for other purposes in the consumer VPC as long as there is no requirement for CDF to reach destinations using these addresses. If this value is not provided, the server chooses a non RFC 1918 address range. The format of this field is governed by RFC 4632. Example: 192.168.0.0/25 */
-  unreachableCidrBlock?: string | undefined;
-}
-export type NetworkConfigConnectionTypeEnum =
-  | "CONNECTION_TYPE_UNSPECIFIED"
-  | "VPC_PEERING"
-  | "PRIVATE_SERVICE_CONNECT_INTERFACES";
-/** Network configuration for a Data Fusion instance. These configurations are used for peering with the customer network. Configurations are optional when a public Data Fusion instance is to be created. However, providing these configurations allows several benefits, such as reduced network latency while accessing the customer resources from managed Data Fusion instance nodes, as well as access to the customer on-prem resources. */
-export interface NetworkConfig {
-  /** Optional. The IP range in CIDR notation to use for the managed Data Fusion instance nodes. This range must not overlap with any other ranges used in the Data Fusion instance network. This is required only when using connection type VPC_PEERING. Format: a.b.c.d/22 Example: 192.168.0.0/22 */
-  ipAllocation?: string | undefined;
-  /** Optional. Configuration for Private Service Connect. This is required only when using connection type PRIVATE_SERVICE_CONNECT_INTERFACES. */
-  privateServiceConnectConfig?: PrivateServiceConnectConfig | undefined;
-  /** Optional. Name of the network in the customer project with which the Tenant Project will be peered for executing pipelines. In case of shared VPC where the network resides in another host project the network should specified in the form of projects/{host-project-id}/global/networks/{network}. This is only required for connectivity type VPC_PEERING. */
-  network?: string | undefined;
-  /** Optional. Type of connection for establishing private IP connectivity between the Data Fusion customer project VPC and the corresponding tenant project from a predefined list of available connection modes. If this field is unspecified for a private instance, VPC peering is used. */
-  connectionType?: NetworkConfigConnectionTypeEnum | (string & {}) | undefined;
-}
-export type InstanceDisabledReasonItemEnum =
-  | "DISABLED_REASON_UNSPECIFIED"
-  | "KMS_KEY_ISSUE"
-  | "PROJECT_STATE_OFF";
-export type InstanceDisabledReasonItemEnumList = Array<
-  InstanceDisabledReasonItemEnum | (string & {})
->;
-export type InstanceTypeEnum = "TYPE_UNSPECIFIED" | "BASIC" | "ENTERPRISE" | "DEVELOPER";
-export type MaintenanceEventStateEnum = "STATE_UNSPECIFIED" | "SCHEDULED" | "STARTED" | "COMPLETED";
-/** Represents a maintenance event. */
-export interface MaintenanceEvent {
-  /** Output only. The start time of the maintenance event provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-01T12:04:06-04:00" */
-  startTime?: string | undefined;
-  /** Output only. The end time of the maintenance event provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-02T12:04:06-06:00" This field will be empty if the maintenance event is not yet complete. */
-  endTime?: string | undefined;
-  /** Output only. The state of the maintenance event. */
-  state?: MaintenanceEventStateEnum | (string & {}) | undefined;
-}
-export type MaintenanceEventList = Array<MaintenanceEvent>;
 /** The crypto key configuration. This field is used by the Customer-managed encryption keys (CMEK) feature. */
 export interface CryptoKeyConfig {
   /** Optional. The name of the key which is used to encrypt/decrypt customer data. For key in Cloud KMS, the key should be in the format of `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
@@ -189,30 +182,26 @@ export interface MonitoringConfig {
   /** Optional. Option to enable the instance v2 metrics for this instance. This field is supported only in CDF versions 6.11.1.1 and above. */
   enableInstanceV2Metrics?: boolean | undefined;
 }
-export type StringList = Array<string>;
-export type VersionTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_PREVIEW"
-  | "TYPE_GENERAL_AVAILABILITY"
-  | "TYPE_DEPRECATED";
-/** The Data Fusion version. This proto message stores information about certain Data Fusion version, which is used for Data Fusion version upgrade. */
-export interface Version {
-  /** Whether this is currently the default version for Cloud Data Fusion */
-  defaultVersion?: boolean | undefined;
-  /** Represents a list of available feature names for a given version. */
-  availableFeatures?: StringList | undefined;
-  /** The version number of the Data Fusion instance, such as '6.0.1.0'. */
-  versionNumber?: string | undefined;
-  /** Type represents the release availability of the version */
-  type?: VersionTypeEnum | (string & {}) | undefined;
+/** Confirguration of PubSubEventWriter. */
+export interface EventPublishConfig {
+  /** Required. Option to enable Event Publishing. */
+  enabled?: boolean | undefined;
+  /** Required. The resource name of the Pub/Sub topic. Format: projects/{project_id}/topics/{topic_id} */
+  topic?: string | undefined;
 }
-export type VersionList = Array<Version>;
+export type InstanceDisabledReasonItemEnum =
+  | "DISABLED_REASON_UNSPECIFIED"
+  | "KMS_KEY_ISSUE"
+  | "PROJECT_STATE_OFF";
+export type InstanceDisabledReasonItemEnumList = Array<
+  InstanceDisabledReasonItemEnum | (string & {})
+>;
 /** Represents an arbitrary window of time. */
 export interface TimeWindow {
-  /** Required. The start time of the time window provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-01T12:04:06-04:00" */
-  startTime?: string | undefined;
   /** Required. The end time of the time window provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. The end time should take place after the start time. Example: "2024-01-02T12:04:06-06:00" */
   endTime?: string | undefined;
+  /** Required. The start time of the time window provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-01T12:04:06-04:00" */
+  startTime?: string | undefined;
 }
 /** Represents an arbitrary window of time that recurs. */
 export interface RecurringTimeWindow {
@@ -233,131 +222,142 @@ export interface MaintenancePolicy {
   /** Optional. The maintenance window of the instance. */
   maintenanceWindow?: MaintenanceWindow | undefined;
 }
+export type MaintenanceEventStateEnum = "STATE_UNSPECIFIED" | "SCHEDULED" | "STARTED" | "COMPLETED";
+/** Represents a maintenance event. */
+export interface MaintenanceEvent {
+  /** Output only. The start time of the maintenance event provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-01T12:04:06-04:00" */
+  startTime?: string | undefined;
+  /** Output only. The state of the maintenance event. */
+  state?: MaintenanceEventStateEnum | (string & {}) | undefined;
+  /** Output only. The end time of the maintenance event provided in [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. Example: "2024-01-02T12:04:06-06:00" This field will be empty if the maintenance event is not yet complete. */
+  endTime?: string | undefined;
+}
+export type MaintenanceEventList = Array<MaintenanceEvent>;
 /** Represents a Data Fusion instance. */
 export interface Instance {
-  /** Output only. Cloud Storage bucket generated by Data Fusion in the customer project. */
-  gcsBucket?: string | undefined;
-  /** Optional. Current patch revision of the Data Fusion. */
-  patchRevision?: string | undefined;
-  /** Optional. Display name for an instance. */
-  displayName?: string | undefined;
-  /** Optional. The logging configuration for this instance. This field is supported only in CDF versions 6.11.0 and above. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Optional. Option to enable Stackdriver Monitoring. */
-  enableStackdriverMonitoring?: boolean | undefined;
-  /** Output only. Service agent for the customer project. */
-  p4ServiceAccount?: string | undefined;
-  /** Output only. Additional information about the current state of this Data Fusion instance if available. */
-  stateMessage?: string | undefined;
-  /** Output only. Option to enable granular zone separation. */
-  enableZoneSeparation?: boolean | undefined;
-  /** Output only. The name of the tenant project. */
-  tenantProjectId?: string | undefined;
-  /** Output only. The current state of this Data Fusion instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Optional. Option to enable and pass metadata for event publishing. */
-  eventPublishConfig?: EventPublishConfig | undefined;
-  /** Output only. Endpoint on which the REST APIs is accessible. */
-  apiEndpoint?: string | undefined;
-  /** The resource labels for instance to use to annotate any related underlying resources such as Compute Engine VMs. The character '=' is not allowed to be used within the labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Map of additional options used to configure the behavior of Data Fusion instance. */
-  options?: StringMap | undefined;
-  /** Output only. List of accelerators enabled for this CDF instance. */
-  accelerators?: AcceleratorList | undefined;
-  /** Output only. Deprecated. Use tenant_project_id instead to extract the tenant project ID. */
-  serviceAccount?: string | undefined;
-  /** Optional. Network configuration options. These are required when a private Data Fusion instance is to be created. */
-  networkConfig?: NetworkConfig | undefined;
-  /** Output only. If the instance state is DISABLED, the reason for disabling the instance. */
-  disabledReason?: InstanceDisabledReasonItemEnumList | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzi?: boolean | undefined;
-  /** Required. Instance type. */
-  type?: InstanceTypeEnum | (string & {}) | undefined;
-  /** Output only. The maintenance events for this instance. */
-  maintenanceEvents?: MaintenanceEventList | undefined;
-  /** Optional. Specifies whether the Data Fusion instance should be private. If set to true, all Data Fusion nodes will have private IP addresses and will not be able to access the public internet. */
-  privateInstance?: boolean | undefined;
-  /** Optional. Option to enable Dataproc Stackdriver Logging. */
-  enableStackdriverLogging?: boolean | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Output only. Endpoint on which the Data Fusion UI is accessible to third-party users */
-  workforceIdentityServiceEndpoint?: string | undefined;
-  /** Optional. The crypto key configuration. This field is used by the Customer-Managed Encryption Keys (CMEK) feature. */
-  cryptoKeyConfig?: CryptoKeyConfig | undefined;
-  /** Output only. The time the instance was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Current version of the Data Fusion. Only specifiable in Update. */
-  version?: string | undefined;
-  /** Optional. Name of the zone in which the Data Fusion instance will be created. Only DEVELOPER instances use this field. */
-  zone?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. The monitoring configuration for this instance. */
-  monitoringConfig?: MonitoringConfig | undefined;
-  /** Output only. The name of this instance is in the form of projects/{project}/locations/{location}/instances/{instance}. */
-  name?: string | undefined;
-  /** Output only. Available versions that the instance can be upgraded to using UpdateInstanceRequest. */
-  availableVersion?: VersionList | undefined;
-  /** Optional. Configure the maintenance policy for this instance. */
-  maintenancePolicy?: MaintenancePolicy | undefined;
-  /** Output only. Endpoint on which the Data Fusion UI is accessible. */
-  serviceEndpoint?: string | undefined;
-  /** Optional. Option to enable the Dataplex Lineage Integration feature. */
-  dataplexDataLineageIntegrationEnabled?: boolean | undefined;
-  /** Optional. Option to enable granular role-based access control. */
-  enableRbac?: boolean | undefined;
   /** Optional. A description of this instance. */
   description?: string | undefined;
+  /** Optional. Specifies whether the Data Fusion instance should be private. If set to true, all Data Fusion nodes will have private IP addresses and will not be able to access the public internet. */
+  privateInstance?: boolean | undefined;
+  /** Output only. Option to enable granular zone separation. */
+  enableZoneSeparation?: boolean | undefined;
+  /** Output only. The name of this instance is in the form of projects/{project}/locations/{location}/instances/{instance}. */
+  name?: string | undefined;
+  /** Output only. The time the instance was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Cloud Storage bucket generated by Data Fusion in the customer project. */
+  gcsBucket?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** The resource labels for instance to use to annotate any related underlying resources such as Compute Engine VMs. The character '=' is not allowed to be used within the labels. */
+  labels?: StringMap | undefined;
+  /** Optional. Current version of the Data Fusion. Only specifiable in Update. */
+  version?: string | undefined;
+  /** Output only. Service agent for the customer project. */
+  p4ServiceAccount?: string | undefined;
+  /** Optional. Network configuration options. These are required when a private Data Fusion instance is to be created. */
+  networkConfig?: NetworkConfig | undefined;
+  /** Optional. Option to enable Dataproc Stackdriver Logging. */
+  enableStackdriverLogging?: boolean | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Required. Instance type. */
+  type?: InstanceTypeEnum | (string & {}) | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. The logging configuration for this instance. This field is supported only in CDF versions 6.11.0 and above. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Optional. Map of additional options used to configure the behavior of Data Fusion instance. */
+  options?: StringMap | undefined;
+  /** Output only. Available versions that the instance can be upgraded to using UpdateInstanceRequest. */
+  availableVersion?: VersionList | undefined;
+  /** Output only. List of accelerators enabled for this CDF instance. */
+  accelerators?: AcceleratorList | undefined;
+  /** Output only. The current state of this Data Fusion instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Output only. Endpoint on which the Data Fusion UI is accessible to third-party users */
+  workforceIdentityServiceEndpoint?: string | undefined;
+  /** Optional. Current patch revision of the Data Fusion. */
+  patchRevision?: string | undefined;
+  /** Output only. The name of the tenant project. */
+  tenantProjectId?: string | undefined;
+  /** Optional. The crypto key configuration. This field is used by the Customer-Managed Encryption Keys (CMEK) feature. */
+  cryptoKeyConfig?: CryptoKeyConfig | undefined;
+  /** Optional. The monitoring configuration for this instance. */
+  monitoringConfig?: MonitoringConfig | undefined;
+  /** Optional. Display name for an instance. */
+  displayName?: string | undefined;
+  /** Output only. Endpoint on which the Data Fusion UI is accessible. */
+  serviceEndpoint?: string | undefined;
+  /** Optional. Option to enable and pass metadata for event publishing. */
+  eventPublishConfig?: EventPublishConfig | undefined;
+  /** Optional. Option to enable the Dataplex Lineage Integration feature. */
+  dataplexDataLineageIntegrationEnabled?: boolean | undefined;
+  /** Output only. Endpoint on which the REST APIs is accessible. */
+  apiEndpoint?: string | undefined;
   /** Optional. User-managed service account to set on Dataproc when Cloud Data Fusion creates Dataproc to run data processing pipelines. This allows users to have fine-grained access control on Dataproc's accesses to cloud resources. */
   dataprocServiceAccount?: string | undefined;
+  /** Optional. Name of the zone in which the Data Fusion instance will be created. Only DEVELOPER instances use this field. */
+  zone?: string | undefined;
+  /** Output only. If the instance state is DISABLED, the reason for disabling the instance. */
+  disabledReason?: InstanceDisabledReasonItemEnumList | undefined;
+  /** Optional. Configure the maintenance policy for this instance. */
+  maintenancePolicy?: MaintenancePolicy | undefined;
+  /** Output only. Additional information about the current state of this Data Fusion instance if available. */
+  stateMessage?: string | undefined;
+  /** Output only. The maintenance events for this instance. */
+  maintenanceEvents?: MaintenanceEventList | undefined;
+  /** Output only. Deprecated. Use tenant_project_id instead to extract the tenant project ID. */
+  serviceAccount?: string | undefined;
+  /** Optional. Option to enable Stackdriver Monitoring. */
+  enableStackdriverMonitoring?: boolean | undefined;
+  /** Optional. Option to enable granular role-based access control. */
+  enableRbac?: boolean | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
-  /** Required. The instance's project and location in the format projects/{project}/locations/{location}. */
-  parent: string;
   /** Required. The name of the instance to create. Instance name can only contain lowercase alphanumeric characters and hyphens. It must start with a letter and must not end with a hyphen. It can have a maximum of 30 characters. */
   instanceId?: string | undefined;
+  /** Required. The instance's project and location in the format projects/{project}/locations/{location}. */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 /** DNS peering configuration. These configurations are used to create DNS peering with the customer Cloud DNS. */
 export interface DnsPeering {
-  /** Optional. Optional description of the dns zone. */
-  description?: string | undefined;
-  /** Required. The dns name suffix of the zone. */
-  domain?: string | undefined;
-  /** Identifier. The resource name of the dns peering zone. Format: projects/{project}/locations/{location}/instances/{instance}/dnsPeerings/{dns_peering} */
-  name?: string | undefined;
   /** Optional. Optional target project to which dns peering should happen. */
   targetProject?: string | undefined;
+  /** Required. The dns name suffix of the zone. */
+  domain?: string | undefined;
   /** Optional. Optional target network to which dns peering should happen. */
   targetNetwork?: string | undefined;
+  /** Identifier. The resource name of the dns peering zone. Format: projects/{project}/locations/{location}/instances/{instance}/dnsPeerings/{dns_peering} */
+  name?: string | undefined;
+  /** Optional. Optional description of the dns zone. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesDnsPeeringsRequest extends DnsPeering {
   /** Required. The resource on which DNS peering will be created. */
@@ -408,23 +408,23 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
@@ -433,10 +433,10 @@ export interface Policy {
   auditConfigs?: AuditConfigList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -450,10 +450,10 @@ export interface Location {
   displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Required. The instance resource name in the format projects/{project}/locations/{location}/instances/{instance}. */
@@ -470,10 +470,10 @@ export interface ListProjectsLocationsRequest {
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -484,54 +484,54 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
-  /** Required. The project and location for which to retrieve instance information in the format projects/{project}/locations/{location}. If the location is specified as '-' (wildcard), then all regions available to the project are queried, and the results are aggregated. */
-  parent: string;
-  /** Sort results. Supported values are "name", "name desc", or "" (unsorted). */
-  orderBy?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
+  /** Sort results. Supported values are "name", "name desc", or "" (unsorted). */
+  orderBy?: string | undefined;
+  /** Required. The project and location for which to retrieve instance information in the format projects/{project}/locations/{location}. If the location is specified as '-' (wildcard), then all regions available to the project are queried, and the results are aggregated. */
+  parent: string;
   /** List filter. */
   filter?: string | undefined;
 }
 export type InstanceList = Array<Instance>;
 /** Response message for the list instance request. */
 export interface ListInstancesResponse {
+  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
   /** Represents a list of Data Fusion instances. */
   instances?: InstanceList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesDnsPeeringsRequest {
   /** The maximum number of dns peerings to return. The service may return fewer than this value. If unspecified, at most 50 dns peerings will be returned. The maximum value is 200; values above 200 will be coerced to 200. */
   pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of dns peerings. Format: projects/{project}/locations/{location}/instances/{instance} */
-  parent: string;
   /** A page token, received from a previous `ListDnsPeerings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDnsPeerings` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of dns peerings. Format: projects/{project}/locations/{location}/instances/{instance} */
+  parent: string;
 }
 export type DnsPeeringList = Array<DnsPeering>;
 /** Response message for list DNS peerings. */
 export interface ListDnsPeeringsResponse {
-  /** List of dns peering. */
-  dnsPeerings?: DnsPeeringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of dns peering. */
+  dnsPeerings?: DnsPeeringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -544,10 +544,10 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVersionsRequest {
-  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
-  pageToken?: string | undefined;
   /** Required. The project and location for which to retrieve instance information in the format projects/{project}/locations/{location}. */
   parent: string;
+  /** The next_page_token value to use if there are additional results to retrieve for this list request. */
+  pageToken?: string | undefined;
   /** Whether or not to return the latest patch of every available minor version. If true, only the latest patch will be returned. Ex. if allowed versions is [6.1.1, 6.1.2, 6.2.0] then response will be [6.1.2, 6.2.0] */
   latestPatchOnly?: boolean | undefined;
   /** The maximum number of items to return. */
@@ -1044,18 +1044,18 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           expression: S.optional(S.String),
           location: S.optional(S.String),
+          description: S.optional(S.String),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(20, __c1, 4)),
-          role: S.optional(S.String),
           members: S.optional(__S(288, __c18, 0)),
+          role: S.optional(S.String),
+          condition: S.optional(__S(20, __c1, 4)),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
@@ -1065,8 +1065,8 @@ function __c1(j: number): any {
         S.Struct({
           auditConfigs: S.optional(__S(19, __c1, 3)),
           version: S.optional(S.Number),
-          etag: S.optional(S.String),
           bindings: S.optional(__S(22, __c1, 6)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1095,8 +1095,8 @@ function __c3(j: number): any {
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           metadata: S.optional(__S(352, __c22, 0)),
-          labels: S.optional(__S(304, __c19, 0)),
           locationId: S.optional(S.String),
+          labels: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1141,8 +1141,8 @@ function __c6(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(288, __c18, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1167,10 +1167,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1185,9 +1185,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           instances: S.optional(__S(113, __c7, 1)),
           unreachable: S.optional(__S(288, __c18, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -1198,8 +1198,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1213,8 +1213,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dnsPeerings: S.optional(__S(129, __c8, 1)),
           nextPageToken: S.optional(S.String),
+          dnsPeerings: S.optional(__S(129, __c8, 1)),
         }),
       ).annotate({ identifier: "ListDnsPeeringsResponse" });
   }
@@ -1224,11 +1224,11 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1254,8 +1254,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           latestPatchOnly: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1394,8 +1394,8 @@ function __c17(j: number): any {
         S.Extend(
           __S(351, __c21, 15),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             instanceId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1424,10 +1424,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          defaultVersion: S.optional(S.Boolean),
           availableFeatures: S.optional(__S(288, __c18, 0)),
-          versionNumber: S.optional(S.String),
           type: S.optional(S.String),
+          versionNumber: S.optional(S.String),
+          defaultVersion: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Version" });
     case 1:
@@ -1439,137 +1439,137 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          instanceCloudLoggingDisabled: S.optional(S.Boolean),
-          enableInstanceV2Logs: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LoggingConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          topic: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EventPublishConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          acceleratorType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Accelerator" });
-    case 3:
-      return S.Array(__S(338, __c21, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          networkAttachment: S.optional(S.String),
           effectiveUnreachableCidrBlock: S.optional(S.String),
+          networkAttachment: S.optional(S.String),
           unreachableCidrBlock: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivateServiceConnectConfig" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
+          privateServiceConnectConfig: S.optional(__S(336, __c21, 0)),
           ipAllocation: S.optional(S.String),
-          privateServiceConnectConfig: S.optional(__S(340, __c21, 4)),
-          network: S.optional(S.String),
           connectionType: S.optional(S.String),
+          network: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkConfig" });
-    case 6:
-      return S.Array(S.String);
-    case 7:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          enableInstanceV2Logs: S.optional(S.Boolean),
+          instanceCloudLoggingDisabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          acceleratorType: S.optional(S.String),
           state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceEvent" });
-    case 8:
-      return S.Array(__S(343, __c21, 7));
-    case 9:
+      ).annotate({ identifier: "Accelerator" });
+    case 4:
+      return S.Array(__S(339, __c21, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           keyReference: S.optional(S.String),
         }),
       ).annotate({ identifier: "CryptoKeyConfig" });
-    case 10:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enableInstanceV2Metrics: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MonitoringConfig" });
-    case 11:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          topic: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EventPublishConfig" });
+    case 8:
+      return S.Array(S.String);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeWindow" });
-    case 12:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          window: S.optional(__S(347, __c21, 11)),
+          window: S.optional(__S(345, __c21, 9)),
           recurrence: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecurringTimeWindow" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          recurringTimeWindow: S.optional(__S(346, __c21, 10)),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          maintenanceExclusionWindow: S.optional(__S(345, __c21, 9)),
+          maintenanceWindow: S.optional(__S(347, __c21, 11)),
+        }),
+      ).annotate({ identifier: "MaintenancePolicy" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          recurringTimeWindow: S.optional(__S(348, __c21, 12)),
+          startTime: S.optional(S.String),
+          state: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceWindow" });
+      ).annotate({ identifier: "MaintenanceEvent" });
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          maintenanceExclusionWindow: S.optional(__S(347, __c21, 11)),
-          maintenanceWindow: S.optional(__S(349, __c21, 13)),
-        }),
-      ).annotate({ identifier: "MaintenancePolicy" });
+      return S.Array(__S(349, __c21, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          gcsBucket: S.optional(S.String),
-          patchRevision: S.optional(S.String),
-          displayName: S.optional(S.String),
-          loggingConfig: S.optional(__S(336, __c21, 0)),
-          enableStackdriverMonitoring: S.optional(S.Boolean),
-          p4ServiceAccount: S.optional(S.String),
-          stateMessage: S.optional(S.String),
-          enableZoneSeparation: S.optional(S.Boolean),
-          tenantProjectId: S.optional(S.String),
-          state: S.optional(S.String),
-          eventPublishConfig: S.optional(__S(337, __c21, 1)),
-          apiEndpoint: S.optional(S.String),
-          labels: S.optional(__S(304, __c19, 0)),
-          options: S.optional(__S(304, __c19, 0)),
-          accelerators: S.optional(__S(339, __c21, 3)),
-          serviceAccount: S.optional(S.String),
-          networkConfig: S.optional(__S(341, __c21, 5)),
-          disabledReason: S.optional(__S(342, __c21, 6)),
-          createTime: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          maintenanceEvents: S.optional(__S(344, __c21, 8)),
-          privateInstance: S.optional(S.Boolean),
-          enableStackdriverLogging: S.optional(S.Boolean),
-          tags: S.optional(__S(304, __c19, 0)),
-          workforceIdentityServiceEndpoint: S.optional(S.String),
-          cryptoKeyConfig: S.optional(__S(345, __c21, 9)),
-          updateTime: S.optional(S.String),
-          version: S.optional(S.String),
-          zone: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          monitoringConfig: S.optional(__S(346, __c21, 10)),
-          name: S.optional(S.String),
-          availableVersion: S.optional(__S(321, __c20, 1)),
-          maintenancePolicy: S.optional(__S(350, __c21, 14)),
-          serviceEndpoint: S.optional(S.String),
-          dataplexDataLineageIntegrationEnabled: S.optional(S.Boolean),
-          enableRbac: S.optional(S.Boolean),
           description: S.optional(S.String),
+          privateInstance: S.optional(S.Boolean),
+          enableZoneSeparation: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          gcsBucket: S.optional(S.String),
+          tags: S.optional(__S(304, __c19, 0)),
+          labels: S.optional(__S(304, __c19, 0)),
+          version: S.optional(S.String),
+          p4ServiceAccount: S.optional(S.String),
+          networkConfig: S.optional(__S(337, __c21, 1)),
+          enableStackdriverLogging: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          type: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          loggingConfig: S.optional(__S(338, __c21, 2)),
+          options: S.optional(__S(304, __c19, 0)),
+          availableVersion: S.optional(__S(321, __c20, 1)),
+          accelerators: S.optional(__S(340, __c21, 4)),
+          state: S.optional(S.String),
+          workforceIdentityServiceEndpoint: S.optional(S.String),
+          patchRevision: S.optional(S.String),
+          tenantProjectId: S.optional(S.String),
+          cryptoKeyConfig: S.optional(__S(341, __c21, 5)),
+          monitoringConfig: S.optional(__S(342, __c21, 6)),
+          displayName: S.optional(S.String),
+          serviceEndpoint: S.optional(S.String),
+          eventPublishConfig: S.optional(__S(343, __c21, 7)),
+          dataplexDataLineageIntegrationEnabled: S.optional(S.Boolean),
+          apiEndpoint: S.optional(S.String),
           dataprocServiceAccount: S.optional(S.String),
+          zone: S.optional(S.String),
+          disabledReason: S.optional(__S(344, __c21, 8)),
+          maintenancePolicy: S.optional(__S(348, __c21, 12)),
+          stateMessage: S.optional(S.String),
+          maintenanceEvents: S.optional(__S(350, __c21, 14)),
+          serviceAccount: S.optional(S.String),
+          enableStackdriverMonitoring: S.optional(S.Boolean),
+          enableRbac: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -1587,19 +1587,19 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(368, __c23, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          error: S.optional(__S(369, __c23, 1)),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(352, __c22, 0)),
           response: S.optional(__S(352, __c22, 0)),
-          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          error: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1629,11 +1629,11 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          domain: S.optional(S.String),
-          name: S.optional(S.String),
           targetProject: S.optional(S.String),
+          domain: S.optional(S.String),
           targetNetwork: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsPeering" });
   }
