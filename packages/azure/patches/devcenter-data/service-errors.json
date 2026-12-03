@@ -18,9 +18,7 @@
               }
             }
           ],
-          "distilled.errors#categories": [
-            "NotFoundError"
-          ]
+          "distilled.errors#categories": ["NotFoundError"]
         }
       }
     },
@@ -41,9 +39,7 @@
               }
             }
           ],
-          "distilled.errors#categories": [
-            "NotFoundError"
-          ]
+          "distilled.errors#categories": ["NotFoundError"]
         }
       }
     },
@@ -64,9 +60,7 @@
               }
             }
           ],
-          "distilled.errors#categories": [
-            "NotFoundError"
-          ]
+          "distilled.errors#categories": ["NotFoundError"]
         }
       }
     },
@@ -92,9 +86,7 @@
               }
             }
           ],
-          "distilled.errors#categories": [
-            "NotFoundError"
-          ]
+          "distilled.errors#categories": ["NotFoundError"]
         }
       }
     },
