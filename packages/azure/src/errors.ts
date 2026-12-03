@@ -1760,6 +1760,17 @@ export class ServerFarmLocked
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned by Microsoft.HybridCompute when the subscription cannot enroll
+ * in Extended Security Updates: `502` "ESU enrollment is not available."
+ * (even for a deactivated license).
+ */
+export class HybridComputeEsuNotAvailable
+  extends /*@__PURE__*/ Schema.TaggedError<HybridComputeEsuNotAvailable>()(
+    "HybridComputeEsuNotAvailable",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by a Synapse workspace's data plane (dev endpoint) when its
  * firewall does not admit the caller: `403` "Client Ip address : <ip>".
  */
@@ -2761,6 +2772,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmLocked,
   },
   {
+    includes: "ESU enrollment is not available",
+    error: HybridComputeEsuNotAvailable,
+  },
+  {
     includes: "Client Ip address :",
     error: SynapseClientIpNotAllowed,
   },
@@ -3391,6 +3406,7 @@ export type AzureApiError =
   | DataShareAccountCreationRetired
   | WebOperationInProgress
   | SynapseClientIpNotAllowed
+  | HybridComputeEsuNotAvailable
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
