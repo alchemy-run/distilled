@@ -1434,6 +1434,19 @@ export class CosmosAccountBeingCreated
   ).pipe(Category.withConflictError) {}
 
 /**
+ * Microsoft.App rejects a container app or job whose image is in a
+ * container registry it can't resolve yet: `BadRequest` "...is invalid with
+ * details: 'Invalid value: "<registry>.azurecr.io/...": failed to resolve
+ * registry '<registry>.azurecr.io': lookup ... no such host'". A registry
+ * created moments earlier takes a while to resolve (matched by message).
+ */
+export class ContainerRegistryNotResolvable
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerRegistryNotResolvable>()(
+    "ContainerRegistryNotResolvable",
+    AzureErrorFields,
+  ).pipe(Category.withDependencyViolationError) {}
+
+/**
  * Power BI Embedded rejects capacity creation when the tenant has never
  * signed up for Microsoft Fabric / Power BI (matched by message).
  */
@@ -1731,6 +1744,18 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
 export class AppServicePlanCreateThrottled
   extends /*@__PURE__*/ Schema.TaggedError<AppServicePlanCreateThrottled>()(
     "AppServicePlanCreateThrottled",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Returned when Microsoft.Web is still creating or updating another App
+ * Service plan in the same scope: `429` "Cannot acquire exclusive lock to
+ * create or update this server farm. Retry the request later." Seen when
+ * several Function apps create their plans at once.
+ */
+export class ServerFarmLocked
+  extends /*@__PURE__*/ Schema.TaggedError<ServerFarmLocked>()(
+    "ServerFarmLocked",
     AzureErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
@@ -2675,6 +2700,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: AppServicePlanCreateThrottled,
   },
   {
+    includes: "Cannot acquire exclusive lock to create or update this server farm",
+    error: ServerFarmLocked,
+  },
+  {
     code: "ResourceNotFound",
     includes: "did not have proper uri path format",
     error: ApiManagementRouteNotSupported,
@@ -3087,6 +3116,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: CosmosAccountBeingCreated,
   },
   {
+    includes: "failed to resolve registry",
+    error: ContainerRegistryNotResolvable,
+  },
+  {
     includes: "isn't registered with the service",
     error: SiteRecoveryVaultNotRegistered,
   },
@@ -3265,6 +3298,7 @@ export type AzureApiError =
   | ApiManagementEmailTemplateWritesNotAllowed
   | ApiManagementRouteNotSupported
   | AppServicePlanCreateThrottled
+  | ServerFarmLocked
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
@@ -3368,6 +3402,7 @@ export type AzureApiError =
   | DataTransferConnectionNotApproved
   | IotDpsStateTransitioning
   | CosmosAccountBeingCreated
+  | ContainerRegistryNotResolvable
   | SiteRecoveryVaultNotRegistered
   | SiteRecoveryNoRegisteredServers
   | SiteRecoveryOperationNotStarted
