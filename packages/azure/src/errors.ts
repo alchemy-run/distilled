@@ -1760,6 +1760,18 @@ export class ServerFarmLocked
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned by Microsoft.Advisor when a suppression targets a recommendation
+ * Advisor has already resolved (its condition no longer holds): `BadRequest`
+ * "State changes are not allowed for recommendations that have already been
+ * resolved from platform side." (matched by message).
+ */
+export class AdvisorRecommendationResolved
+  extends /*@__PURE__*/ Schema.TaggedError<AdvisorRecommendationResolved>()(
+    "AdvisorRecommendationResolved",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by Microsoft.Web when a custom hostname binding fails domain
  * verification: the `asuid.{host}` TXT record or the CNAME/A record to the
  * app is missing. Microsoft.Web error code: `BadRequest` with "A TXT record
@@ -2704,6 +2716,16 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmLocked,
   },
   {
+    includes: "already been resolved from platform side",
+    error: AdvisorRecommendationResolved,
+  },
+  // Microsoft.ApiCenter (and others): a write without If-Match raced the
+  // service's own post-create update; reported with no error code.
+  {
+    includes: "does not match the current ETag value",
+    error: PreconditionFailed,
+  },
+  {
     code: "ResourceNotFound",
     includes: "did not have proper uri path format",
     error: ApiManagementRouteNotSupported,
@@ -3299,6 +3321,7 @@ export type AzureApiError =
   | ApiManagementRouteNotSupported
   | AppServicePlanCreateThrottled
   | ServerFarmLocked
+  | AdvisorRecommendationResolved
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
