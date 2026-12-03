@@ -1760,6 +1760,29 @@ export class ServerFarmLocked
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned by a Synapse workspace's data plane (dev endpoint) when its
+ * firewall does not admit the caller: `403` "Client Ip address : <ip>".
+ */
+export class SynapseClientIpNotAllowed
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseClientIpNotAllowed>()(
+    "SynapseClientIpNotAllowed",
+    AzureErrorFields,
+  ).pipe(Category.withAuthError) {}
+
+/**
+ * Returned by Microsoft.Web while another operation holds the App Service
+ * plan or webspace: `409` "Cannot modify this web hosting plan because
+ * another operation is in progress" / "Cannot modify this webspace because
+ * another operation is in progress". Seen when several apps or certificates
+ * in one resource group change at once.
+ */
+export class WebOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<WebOperationInProgress>()(
+    "WebOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
  * Returned by Microsoft.DataShare when creating an account: "Creation of new
  * Azure Data Share accounts is no longer supported. You can continue to
  * manage existing accounts." The service is retired for new accounts.
@@ -2738,6 +2761,18 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: ServerFarmLocked,
   },
   {
+    includes: "Client Ip address :",
+    error: SynapseClientIpNotAllowed,
+  },
+  {
+    includes: "Cannot modify this web hosting plan because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Cannot modify this webspace because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
     includes: "Creation of new Azure Data Share accounts is no longer supported",
     error: DataShareAccountCreationRetired,
   },
@@ -3354,6 +3389,8 @@ export type AzureApiError =
   | AdvisorRecommendationResolved
   | BatchPoolQuotaReached
   | DataShareAccountCreationRetired
+  | WebOperationInProgress
+  | SynapseClientIpNotAllowed
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
