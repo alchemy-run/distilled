@@ -1638,6 +1638,55 @@ export interface CreateDraftTransferResponse {
   /** Links to related resources. */
   _links: CancelDraftTransferResponseLinks;
 }
+/** The locale used for invoices generated with this template. */
+export type InvoiceTemplateLocale = "en_US" | "nl_NL" | "fr_FR" | "de_DE";
+/** An atomic delivery method used to send invoices generated with this template. */
+export type InvoiceTemplateDeliveryMethod = "email" | "e-invoice";
+/** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+export type CreateInvoiceTemplateRequestDeliveryMethodsList = Array<
+  InvoiceTemplateDeliveryMethod | (string & {})
+>;
+export interface CreateInvoiceTemplateRequest {
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+  /** A name to help identify this invoice template. */
+  name: string;
+  locale: InvoiceTemplateLocale | (string & {});
+  /** A memo shown on the invoice for invoices generated with this template. */
+  memo?: string | null | undefined;
+  /** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+  deliveryMethods: CreateInvoiceTemplateRequestDeliveryMethodsList;
+}
+/** The locale used for invoices generated with this template. */
+export type InvoiceTemplateLocaleResponse = "en_US" | "nl_NL" | "fr_FR" | "de_DE";
+/** An atomic delivery method used to send invoices generated with this template. */
+export type InvoiceTemplateDeliveryMethodResponse = "email" | "e-invoice";
+/** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+export type EntityInvoiceTemplateDeliveryMethodsList = Array<InvoiceTemplateDeliveryMethodResponse>;
+/** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+export interface EntityInvoiceTemplateLinks {
+  self: Url;
+  documentation: Url;
+}
+export interface EntityInvoiceTemplate {
+  /** Indicates the response contains an invoice template object. Will always contain the string `invoice-template` for this endpoint. */
+  resource: string;
+  /** The identifier uniquely referring to this invoice template. Mollie assigns this identifier at invoice template creation time. */
+  id: string;
+  /** A name to help identify this invoice template. */
+  name: string;
+  locale: InvoiceTemplateLocaleResponse;
+  /** A memo shown on the invoice for invoices generated with this template. */
+  memo: string | null;
+  /** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+  deliveryMethods: EntityInvoiceTemplateDeliveryMethodsList;
+  /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+  _links: EntityInvoiceTemplateLinks;
+}
 /** Payment method of the mandate. SEPA Direct Debit and PayPal mandates can be created directly. */
 export type MandateMethod = "creditcard" | "directdebit" | "paypal";
 export interface CreateMandateRequest {
@@ -2951,6 +3000,58 @@ export interface CreateSubscriptionResponse {
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: CancelSubscriptionResponseLinks;
 }
+/** The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted. */
+export type TaxSchemeVatTreatment = "standard" | "exempt";
+/** The VAT rules applied to this group of billable variants. */
+export interface CreateTaxSchemeRequestTransactionFeesVat {
+  treatment?: TaxSchemeVatTreatment | (string & {}) | undefined;
+  /** The VAT rate as a numeric string, with up to two decimal places. */
+  rate: string;
+}
+/** The VAT configuration for billable transaction fees. */
+export interface CreateTaxSchemeRequestTransactionFees {
+  /** An optional note explaining this group's VAT configuration, for example the reason for a tax exemption. */
+  description?: string | null | undefined;
+  /** The VAT rules applied to this group of billable variants. */
+  vat: CreateTaxSchemeRequestTransactionFeesVat;
+}
+export interface CreateTaxSchemeRequest {
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+  /** The VAT configuration for billable transaction fees. */
+  transactionFees: CreateTaxSchemeRequestTransactionFees;
+}
+/** The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted. */
+export type TaxSchemeVatTreatmentResponse = "standard" | "exempt";
+/** The VAT rules applied to this group of billable variants. */
+export interface EntityTaxSchemeTransactionFeesVat {
+  treatment?: TaxSchemeVatTreatmentResponse | undefined;
+  /** The VAT rate as a numeric string, with up to two decimal places. */
+  rate: string;
+}
+/** The VAT configuration for the `transactionFees` group of billable variants. */
+export interface EntityTaxSchemeTransactionFees {
+  /** An optional note explaining this group's VAT configuration, for example the reason for a tax exemption. */
+  description?: string | null | undefined;
+  /** The VAT rules applied to this group of billable variants. */
+  vat: EntityTaxSchemeTransactionFeesVat;
+}
+/** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+export type EntityTaxSchemeLinks = EntityInvoiceTemplateLinks;
+export interface EntityTaxScheme {
+  /** Indicates the response contains a tax scheme object. Will always contain the string `tax-scheme` for this endpoint. */
+  resource: string;
+  /** The identifier uniquely referring to this tax scheme. Mollie assigns this identifier at tax scheme creation time. */
+  id: string;
+  /** The VAT configuration for the `transactionFees` group of billable variants. */
+  transactionFees: EntityTaxSchemeTransactionFees;
+  /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+  _links: EntityInvoiceTemplateLinks;
+}
 /** The bank account details of the party. */
 export type TransferPartyAccount = DraftTransferPartyAccount;
 /** A party involved in the transfer, representing either the debtor (sender) or creditor (recipient). Contains the party's name and account details. */
@@ -3181,10 +3282,7 @@ export type CreateWebhookResponseEventTypesList = Array<WebhookEventTypesRespons
 /** The subscription's current status. */
 export type WebhookStatus = "enabled" | "blocked" | "disabled" | "deleted";
 /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-export interface CreateWebhookResponseLinks {
-  self: Url;
-  documentation: Url;
-}
+export type CreateWebhookResponseLinks = EntityInvoiceTemplateLinks;
 export interface CreateWebhookResponse {
   /** Indicates the response contains a webhook subscription object. Will always contain the string `webhook` for this endpoint. */
   resource: string;
@@ -3205,7 +3303,7 @@ export interface CreateWebhookResponse {
   /** The subscription's secret. */
   webhookSecret: string | Redacted.Redacted<string>;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface DeleteCustomerRequest {
   /** Provide the ID of the related customer. */
@@ -3219,6 +3317,17 @@ export interface DeleteCustomerRequest {
   testmode?: boolean | null | undefined;
 }
 export interface DeleteCustomerResponse {}
+export interface DeleteInvoiceTemplateRequest {
+  /** Provide the ID of the related invoice template. */
+  invoiceTemplateId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
+export interface DeleteInvoiceTemplateResponse {}
 export interface DeletePaymentLinkRequest {
   /** Provide the ID of the related payment link. */
   paymentLinkId: string;
@@ -3254,6 +3363,17 @@ export interface DeleteSalesInvoiceRequest {
   testmode?: boolean | null | undefined;
 }
 export interface DeleteSalesInvoiceResponse {}
+export interface DeleteTaxSchemeRequest {
+  /** Provide the ID of the related tax scheme. */
+  taxSchemeId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
+export interface DeleteTaxSchemeResponse {}
 export interface DeleteWebhookRequest {
   /** Provide the ID of the related webhook. */
   webhookId: string;
@@ -3906,6 +4026,39 @@ export interface EntityBalanceReport {
   totals: EntityBalanceReportTotals;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: GiftcardLinks;
+}
+/** A related API item that can be embedded into the billing configuration response. */
+export type BillingConfigurationEmbed = "tax-scheme" | "invoice-template";
+export type GetBillingConfigurationRequestEmbedList = Array<
+  BillingConfigurationEmbed | (string & {})
+>;
+export interface GetBillingConfigurationRequest {
+  /** Provide the ID of the related organization. */
+  organizationId: string;
+  /** This endpoint allows embedding related API items by appending the following values via the `_embed` query string parameter. Multiple values can be requested together. * `tax-scheme`: Include the tax scheme attached to this client, if any. * `invoice-template`: Include the invoice template attached to this client, if any. */
+  _embed?: GetBillingConfigurationRequestEmbedList | undefined;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
+/** Objects embedded via the `_embed` query string parameter, if requested and present. */
+export interface EntityBillingConfigurationEmbedded {
+  /** The embedded tax scheme object, present when `_embed=tax-scheme` was requested. */
+  taxScheme?: EntityTaxScheme | undefined;
+  /** The embedded invoice template object, present when `_embed=invoice-template` was requested. */
+  invoiceTemplate?: EntityInvoiceTemplate | undefined;
+}
+/** The billing configuration is a singleton resource: every client has exactly one instance, reflecting the platform's invoicing setup for that client. It has no identifier of its own -- its lifecycle is tied to the parent client. */
+export interface EntityBillingConfiguration {
+  /** The identifier of the tax scheme attached to this client, or `null` if none is attached. */
+  taxSchemeId: string | null;
+  /** The identifier of the invoice template attached to this client, or `null` if none is attached. */
+  invoiceTemplateId: string | null;
+  /** Objects embedded via the `_embed` query string parameter, if requested and present. */
+  _embedded?: EntityBillingConfigurationEmbedded | undefined;
 }
 export interface GetBusinessAccountRequest {
   /** Provide the ID of the related business account. */
@@ -4596,6 +4749,16 @@ export interface EntityInvoice {
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: EntityInvoiceLinks;
 }
+export interface GetInvoiceTemplateRequest {
+  /** Provide the ID of the related invoice template. */
+  invoiceTemplateId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
 export interface GetMandateRequest {
   /** Provide the ID of the related customer. */
   customerId: string;
@@ -5256,7 +5419,7 @@ export interface GetPermissionRequest {
   xClientSignedAt?: string | undefined;
 }
 /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-export type EntityPermissionLinks = CreateWebhookResponseLinks;
+export type EntityPermissionLinks = EntityInvoiceTemplateLinks;
 export interface EntityPermission {
   /** Indicates the response contains a permission object. Will always contain the string `permission` for this endpoint. */
   resource: string;
@@ -5267,7 +5430,7 @@ export interface EntityPermission {
   /** Whether this permission is granted to the app by the organization. */
   granted: boolean;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface GetPrimaryBalanceRequest {
   /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
@@ -5687,6 +5850,16 @@ export interface GetSubscriptionResponse {
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: CancelSubscriptionResponseLinks;
 }
+export interface GetTaxSchemeRequest {
+  /** Provide the ID of the related tax scheme. */
+  taxSchemeId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
 export interface GetTerminalRequest {
   /** Provide the ID of the related terminal. */
   terminalId: string;
@@ -5706,7 +5879,7 @@ export type TerminalBrand = "PAX" | "Tap";
 /** The model of the terminal. For example for a PAX A920, this field's value will be `A920`. */
 export type TerminalModel = "A35" | "A77" | "A920" | "A920Pro" | "IM30" | "Tap";
 /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-export type EntityTerminalLinks = CreateWebhookResponseLinks;
+export type EntityTerminalLinks = EntityInvoiceTemplateLinks;
 export interface EntityTerminal {
   /** Indicates the response contains a terminal object. Will always contain the string `terminal` for this endpoint. */
   resource: string;
@@ -5728,7 +5901,7 @@ export interface EntityTerminal {
   /** The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. */
   updatedAt: string;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface GetTerminalPairingCodeRequest {
   /** Provide the ID of the terminal pairing code. */
@@ -5907,7 +6080,7 @@ export interface GetWebhookRequest {
 /** The events types that are subscribed. */
 export type EntityWebhookEventTypesList = Array<WebhookEventTypesResponse>;
 /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-export type EntityWebhookLinks = CreateWebhookResponseLinks;
+export type EntityWebhookLinks = EntityInvoiceTemplateLinks;
 export interface EntityWebhook {
   /** Indicates the response contains a webhook subscription object. Will always contain the string `webhook` for this endpoint. */
   resource: string;
@@ -5926,7 +6099,7 @@ export interface EntityWebhook {
   status: WebhookStatus;
   mode: Mode;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface GetWebhookEventRequest {
   /** Provide the ID of the related webhook event. */
@@ -6506,12 +6679,12 @@ export interface ListAllMethodsResponseEmbedded {
   /** An array of payment method objects. For a complete reference of the payment method object, refer to the [Get payment method endpoint](get-method) documentation. */
   methods: ListAllMethodsResponseEmbeddedMethodsList;
 }
-export type ListAllMethodsResponseLinks = CreateWebhookResponseLinks;
+export type ListAllMethodsResponseLinks = EntityInvoiceTemplateLinks;
 export interface ListAllMethodsResponse {
   /** The number of payment method objects in this result set. Results are **not** paginated. */
   count: number;
   _embedded: ListAllMethodsResponseEmbedded;
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface ListAllRefundsRequest {
   /** Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the result set. */
@@ -7584,6 +7757,50 @@ export interface ListInvoicesResponse {
   _embedded: ListInvoicesResponseEmbedded;
   _links: ListLinks;
 }
+export interface ListInvoiceTemplatesRequest {
+  /** Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the result set. */
+  from?: string | undefined;
+  /** The maximum number of items to return. Defaults to 50 items. */
+  limit?: number | undefined;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
+/** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+export type ListEntityInvoiceTemplateDeliveryMethodsList =
+  Array<InvoiceTemplateDeliveryMethodResponse>;
+/** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+export type ListEntityInvoiceTemplateLinks = CreateSessionResponseLinks;
+export interface ListEntityInvoiceTemplate {
+  /** Indicates the response contains an invoice template object. Will always contain the string `invoice-template` for this endpoint. */
+  resource: string;
+  /** The identifier uniquely referring to this invoice template. Mollie assigns this identifier at invoice template creation time. */
+  id: string;
+  /** A name to help identify this invoice template. */
+  name: string;
+  locale: InvoiceTemplateLocaleResponse;
+  /** A memo shown on the invoice for invoices generated with this template. */
+  memo: string | null;
+  /** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. */
+  deliveryMethods: ListEntityInvoiceTemplateDeliveryMethodsList;
+  /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+  _links: CreateSessionResponseLinks;
+}
+/** A list of invoice template objects. */
+export type ListInvoiceTemplatesResponseEmbeddedInvoiceTemplatesList =
+  Array<ListEntityInvoiceTemplate>;
+export interface ListInvoiceTemplatesResponseEmbedded {
+  /** A list of invoice template objects. */
+  invoiceTemplates: ListInvoiceTemplatesResponseEmbeddedInvoiceTemplatesList;
+}
+export interface ListInvoiceTemplatesResponse {
+  count: number;
+  _embedded: ListInvoiceTemplatesResponseEmbedded;
+  _links: ListLinks;
+}
 /** An array defining the eligible use cases for the mandate. For creditcard mandates, this field will always be present and can contain one or both of the following values: */
 export type MandateScopes = "customer-present" | "customer-not-present";
 export type ListMandatesRequestScopesList = Array<MandateScopes | (string & {})>;
@@ -7712,12 +7929,12 @@ export interface ListMethodsResponseEmbedded {
   /** An array of payment method objects. For a complete reference of the payment method object, refer to the [Get payment method endpoint](get-method) documentation. */
   methods: ListMethodsResponseEmbeddedMethodsList;
 }
-export type ListMethodsResponseLinks = CreateWebhookResponseLinks;
+export type ListMethodsResponseLinks = EntityInvoiceTemplateLinks;
 export interface ListMethodsResponse {
   /** The number of payment method objects in this result set. Results are **not** paginated. */
   count: number;
   _embedded: ListMethodsResponseEmbedded;
-  _links: CreateWebhookResponseLinks;
+  _links: EntityInvoiceTemplateLinks;
 }
 export interface ListPaymentDisputesRequest {
   /** The ID of the payment to list disputes for. */
@@ -8652,6 +8869,45 @@ export interface ListSubscriptionsResponse {
   _embedded: ListSubscriptionsResponseEmbedded;
   _links: ListLinks;
 }
+export interface ListTaxSchemesRequest {
+  /** Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the result set. */
+  from?: string | undefined;
+  /** The maximum number of items to return. Defaults to 50 items. */
+  limit?: number | undefined;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+}
+/** The VAT rules applied to this group of billable variants. */
+export type ListEntityTaxSchemeTransactionFeesVat = EntityTaxSchemeTransactionFeesVat;
+/** The VAT configuration for the `transactionFees` group of billable variants. */
+export type ListEntityTaxSchemeTransactionFees = EntityTaxSchemeTransactionFees;
+/** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+export type ListEntityTaxSchemeLinks = CreateSessionResponseLinks;
+export interface ListEntityTaxScheme {
+  /** Indicates the response contains a tax scheme object. Will always contain the string `tax-scheme` for this endpoint. */
+  resource: string;
+  /** The identifier uniquely referring to this tax scheme. Mollie assigns this identifier at tax scheme creation time. */
+  id: string;
+  /** The VAT configuration for the `transactionFees` group of billable variants. */
+  transactionFees: EntityTaxSchemeTransactionFees;
+  /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
+  _links: CreateSessionResponseLinks;
+}
+/** A list of tax scheme objects. */
+export type ListTaxSchemesResponseEmbeddedTaxSchemesList = Array<ListEntityTaxScheme>;
+export interface ListTaxSchemesResponseEmbedded {
+  /** A list of tax scheme objects. */
+  taxSchemes: ListTaxSchemesResponseEmbeddedTaxSchemesList;
+}
+export interface ListTaxSchemesResponse {
+  count: number;
+  _embedded: ListTaxSchemesResponseEmbedded;
+  _links: ListLinks;
+}
 export interface ListTerminalPairingCodesRequest {
   /** Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the result set. */
   from?: string | undefined;
@@ -9056,6 +9312,21 @@ export interface TestWebhookRequest {
   testmode?: boolean | undefined;
 }
 export interface TestWebhookResponse {}
+export interface UpdateBillingConfigurationRequest {
+  /** Provide the ID of the related organization. */
+  organizationId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+  /** The identifier of the tax scheme to attach to this client's billing configuration. Pass `null` to detach the client's current tax scheme. */
+  taxSchemeId?: string | null | undefined;
+  /** The identifier of the invoice template to attach to this client's billing configuration. Pass `null` to detach the client's current invoice template. */
+  invoiceTemplateId?: string | null | undefined;
+}
+export interface UpdateBillingConfigurationResponse {}
 export interface UpdateCustomerRequest {
   /** Provide the ID of the related customer. */
   customerId: string;
@@ -9093,6 +9364,28 @@ export interface UpdateCustomerResponse {
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: CreateCustomerResponseLinks;
 }
+/** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. Omit this field to leave the current delivery methods unchanged; an empty array is treated the same as omitting it. */
+export type UpdateInvoiceTemplateRequestDeliveryMethodsList = Array<
+  InvoiceTemplateDeliveryMethod | (string & {})
+>;
+export interface UpdateInvoiceTemplateRequest {
+  /** Provide the ID of the related invoice template. */
+  invoiceTemplateId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+  /** A name to help identify this invoice template. */
+  name?: string | undefined;
+  locale?: InvoiceTemplateLocale | (string & {}) | undefined;
+  /** A memo shown on the invoice for invoices generated with this template. */
+  memo?: string | undefined;
+  /** The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be requested together. Omit this field to leave the current delivery methods unchanged; an empty array is treated the same as omitting it. */
+  deliveryMethods?: UpdateInvoiceTemplateRequestDeliveryMethodsList | undefined;
+}
+export interface UpdateInvoiceTemplateResponse {}
 export type Method =
   | "alma"
   | "applepay"
@@ -9595,6 +9888,23 @@ export interface UpdateSubscriptionResponse {
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: CancelSubscriptionResponseLinks;
 }
+/** The VAT rules applied to this group of billable variants. */
+export type UpdateTaxSchemeRequestTransactionFeesVat = CreateTaxSchemeRequestTransactionFeesVat;
+/** The VAT configuration for billable transaction fees. */
+export type UpdateTaxSchemeRequestTransactionFees = CreateTaxSchemeRequestTransactionFees;
+export interface UpdateTaxSchemeRequest {
+  /** Provide the ID of the related tax scheme. */
+  taxSchemeId: string;
+  /** A unique key to ensure idempotent requests. This key should be a UUID v4 string. */
+  idempotencyKey?: string | undefined;
+  /** A cryptographic signature of the request, used to verify that it was sent by you and hasn't been tampered with. Required if you've enabled request signing for your integration. */
+  xClientSignature?: string | undefined;
+  /** The timestamp, in ISO 8601 format, at which you generated the `X-Client-Signature`. Required together with `X-Client-Signature` if you've enabled request signing for your integration. */
+  xClientSignedAt?: string | undefined;
+  /** The VAT configuration for billable transaction fees. */
+  transactionFees: CreateTaxSchemeRequestTransactionFees;
+}
+export interface UpdateTaxSchemeResponse {}
 /** The list of events to enable for this webhook. You may specify `'*'` to add all events, except those that require explicit selection. */
 export type UpdateWebhookRequestEventTypesCase0List = Array<WebhookEventTypes | (string & {})>;
 export type UpdateWebhookRequestEventTypes =
@@ -9708,8 +10018,8 @@ export const cancelDraftTransfer: API.OperationMethod<
   CancelDraftTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<CancelDraftTransferRequest>,
-  output: __S(2272, __c142, 0) as any as S.Schema<CancelDraftTransferResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<CancelDraftTransferRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<CancelDraftTransferResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9726,8 +10036,8 @@ export const cancelPayment: API.OperationMethod<
   CancelPaymentError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<CancelPaymentRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<CancelPaymentResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<CancelPaymentRequest>,
+  output: __S(2961, __c185, 1) as any as S.Schema<CancelPaymentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9744,8 +10054,8 @@ export const cancelPayout: API.OperationMethod<
   CancelPayoutError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<CancelPayoutRequest>,
-  output: __S(2928, __c183, 0) as any as S.Schema<EntityPayoutResponseOutput>,
+  input: __S(3152, __c197, 0) as any as S.Schema<CancelPayoutRequest>,
+  output: __S(3184, __c199, 0) as any as S.Schema<EntityPayoutResponseOutput>,
   errors: [NotFound, Conflict],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9762,8 +10072,8 @@ export const cancelRefund: API.OperationMethod<
   CancelRefundError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<CancelRefundRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<CancelRefundResponse>,
+  input: __S(3440, __c215, 0) as any as S.Schema<CancelRefundRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<CancelRefundResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9802,8 +10112,8 @@ export const createBusinessAccount: API.OperationMethod<
   CreateBusinessAccountError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateBusinessAccountRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<CreateBusinessAccountResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateBusinessAccountRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<CreateBusinessAccountResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9820,8 +10130,8 @@ export const createCapture: API.OperationMethod<
   CreateCaptureError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateCaptureRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<CreateCaptureResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateCaptureRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<CreateCaptureResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9838,8 +10148,8 @@ export const createClientLink: API.OperationMethod<
   CreateClientLinkError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(642, __c40, 2) as any as S.Schema<CreateClientLinkRequest>,
-  output: __S(644, __c40, 4) as any as S.Schema<CreateClientLinkResponse>,
+  input: __S(674, __c42, 2) as any as S.Schema<CreateClientLinkRequest>,
+  output: __S(676, __c42, 4) as any as S.Schema<CreateClientLinkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9856,8 +10166,8 @@ export const createConnectBalanceTransfer: API.OperationMethod<
   CreateConnectBalanceTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateConnectBalanceTransferRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<EntityBalanceTransferResponseOutput>,
+  input: __S(864, __c54, 0) as any as S.Schema<CreateConnectBalanceTransferRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<EntityBalanceTransferResponseOutput>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9874,8 +10184,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<CreateCustomerResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<CreateCustomerResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9892,8 +10202,8 @@ export const createCustomerPayment: API.OperationMethod<
   CreateCustomerPaymentError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<CreateCustomerPaymentRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<CreateCustomerPaymentResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CreateCustomerPaymentRequest>,
+  output: __S(2961, __c185, 1) as any as S.Schema<CreateCustomerPaymentResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9915,8 +10225,8 @@ export const createDefense: API.OperationMethod<
   CreateDefenseError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(994, __c62, 2) as any as S.Schema<CreateDefenseRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<CreateDefenseResponse>,
+  input: __S(1234, __c77, 2) as any as S.Schema<CreateDefenseRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<CreateDefenseResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9938,8 +10248,8 @@ export const createDisputeResolution: API.OperationMethod<
   CreateDisputeResolutionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<CreateDisputeResolutionRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<CreateDisputeResolutionResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<CreateDisputeResolutionRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<CreateDisputeResolutionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9956,14 +10266,36 @@ export const createDraftTransfer: API.OperationMethod<
   CreateDraftTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<CreateDraftTransferRequest>,
-  output: __S(2272, __c142, 0) as any as S.Schema<CreateDraftTransferResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<CreateDraftTransferRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<CreateDraftTransferResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDraftTransfer",
+}));
+
+export type CreateInvoiceTemplateError =
+  | BadRequest
+  | Forbidden
+  | UnprocessableEntity
+  | MollieOpError;
+/** Create invoice template > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Create a new invoice template for your organization. */
+export const createInvoiceTemplate: API.OperationMethod<
+  CreateInvoiceTemplateRequest,
+  EntityInvoiceTemplate,
+  CreateInvoiceTemplateError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateInvoiceTemplateRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<EntityInvoiceTemplate>,
+  errors: [BadRequest, Forbidden, UnprocessableEntity],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateInvoiceTemplate",
 }));
 
 export type CreateMandateError = NotFound | MollieOpError;
@@ -9974,8 +10306,8 @@ export const createMandate: API.OperationMethod<
   CreateMandateError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<CreateMandateRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<CreateMandateResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<CreateMandateRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<CreateMandateResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -9992,8 +10324,8 @@ export const createPayment: API.OperationMethod<
   CreatePaymentError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<CreatePaymentRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<CreatePaymentResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreatePaymentRequest>,
+  output: __S(2961, __c185, 1) as any as S.Schema<CreatePaymentResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10010,8 +10342,8 @@ export const createPaymentLink: API.OperationMethod<
   CreatePaymentLinkError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CreatePaymentLinkRequest>,
-  output: __S(1136, __c71, 0) as any as S.Schema<CreatePaymentLinkResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreatePaymentLinkRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<CreatePaymentLinkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10028,8 +10360,8 @@ export const createPaymentRoute: API.OperationMethod<
   CreatePaymentRouteError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreatePaymentRouteRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<CreatePaymentRouteResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<CreatePaymentRouteRequest>,
+  output: __S(1425, __c89, 1) as any as S.Schema<CreatePaymentRouteResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10046,8 +10378,8 @@ export const createPayout: API.OperationMethod<
   CreatePayoutError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<CreatePayoutRequest>,
-  output: __S(2928, __c183, 0) as any as S.Schema<EntityPayoutResponseOutput>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CreatePayoutRequest>,
+  output: __S(3184, __c199, 0) as any as S.Schema<EntityPayoutResponseOutput>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10064,8 +10396,8 @@ export const createProfile: API.OperationMethod<
   CreateProfileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateProfileRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<CreateProfileResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<CreateProfileRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<CreateProfileResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10082,8 +10414,8 @@ export const createRefund: API.OperationMethod<
   CreateRefundError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1267, __c79, 3) as any as S.Schema<CreateRefundRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<CreateRefundResponse>,
+  input: __S(1539, __c96, 3) as any as S.Schema<CreateRefundRequest>,
+  output: __S(1568, __c98, 0) as any as S.Schema<CreateRefundResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10100,8 +10432,8 @@ export const createReport: API.OperationMethod<
   CreateReportError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateReportRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<CreateReportResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<CreateReportRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<CreateReportResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10118,8 +10450,8 @@ export const createSalesInvoice: API.OperationMethod<
   CreateSalesInvoiceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateSalesInvoiceRequest>,
-  output: __S(1393, __c87, 1) as any as S.Schema<CreateSalesInvoiceResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<CreateSalesInvoiceRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<CreateSalesInvoiceResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10136,8 +10468,8 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(1427, __c89, 3) as any as S.Schema<CreateSessionResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(1699, __c106, 3) as any as S.Schema<CreateSessionResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10154,7 +10486,7 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  input: __S(1728, __c108, 0) as any as S.Schema<CreateSubscriptionRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
@@ -10162,6 +10494,24 @@ export const createSubscription: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSubscription",
+}));
+
+export type CreateTaxSchemeError = BadRequest | Forbidden | UnprocessableEntity | MollieOpError;
+/** Create tax scheme > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax configuration applied to client fees. */
+export const createTaxScheme: API.OperationMethod<
+  CreateTaxSchemeRequest,
+  EntityTaxScheme,
+  CreateTaxSchemeError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1744, __c109, 0) as any as S.Schema<CreateTaxSchemeRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<EntityTaxScheme>,
+  errors: [BadRequest, Forbidden, UnprocessableEntity],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTaxScheme",
 }));
 
 export type CreateTransferError = UnprocessableEntity | MollieOpError;
@@ -10172,8 +10522,8 @@ export const createTransfer: API.OperationMethod<
   CreateTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<CreateTransferRequest>,
-  output: __S(1492, __c93, 4) as any as S.Schema<CreateTransferResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<CreateTransferRequest>,
+  output: __S(1812, __c113, 4) as any as S.Schema<CreateTransferResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10190,8 +10540,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(1825, __c114, 1) as any as S.Schema<CreateWebhookResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10208,14 +10558,32 @@ export const deleteCustomer: API.OperationMethod<
   DeleteCustomerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<DeleteCustomerRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DeleteCustomerResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<DeleteCustomerRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteCustomerResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCustomer",
+}));
+
+export type DeleteInvoiceTemplateError = Forbidden | NotFound | MollieOpError;
+/** Delete invoice template > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Delete an invoice template. All client billing configurations referencing it are detached from it as part of the same operation. */
+export const deleteInvoiceTemplate: API.OperationMethod<
+  DeleteInvoiceTemplateRequest,
+  DeleteInvoiceTemplateResponse,
+  DeleteInvoiceTemplateError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c116, 0) as any as S.Schema<DeleteInvoiceTemplateRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteInvoiceTemplateResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteInvoiceTemplate",
 }));
 
 export type DeletePaymentLinkError = NotFound | UnprocessableEntity | MollieOpError;
@@ -10226,8 +10594,8 @@ export const deletePaymentLink: API.OperationMethod<
   DeletePaymentLinkError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<DeletePaymentLinkRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DeletePaymentLinkResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<DeletePaymentLinkRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeletePaymentLinkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10244,8 +10612,8 @@ export const deleteProfile: API.OperationMethod<
   DeleteProfileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DeleteProfileRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DeleteProfileResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<DeleteProfileRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteProfileResponse>,
   errors: [NotFound, Gone],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10262,14 +10630,32 @@ export const deleteSalesInvoice: API.OperationMethod<
   DeleteSalesInvoiceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<DeleteSalesInvoiceRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DeleteSalesInvoiceResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<DeleteSalesInvoiceRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteSalesInvoiceResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteSalesInvoice",
+}));
+
+export type DeleteTaxSchemeError = Forbidden | NotFound | Conflict | MollieOpError;
+/** Delete tax scheme > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Delete a tax scheme. A tax scheme that is currently attached to a client's billing configuration cannot be deleted -- detach it first. */
+export const deleteTaxScheme: API.OperationMethod<
+  DeleteTaxSchemeRequest,
+  DeleteTaxSchemeResponse,
+  DeleteTaxSchemeError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1920, __c120, 0) as any as S.Schema<DeleteTaxSchemeRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteTaxSchemeResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTaxScheme",
 }));
 
 export type DeleteWebhookError = NotFound | UnprocessableEntity | MollieOpError;
@@ -10280,8 +10666,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10298,8 +10684,8 @@ export const disableMethod: API.OperationMethod<
   DisableMethodError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<DisableMethodRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DisableMethodResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<DisableMethodRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DisableMethodResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10316,8 +10702,8 @@ export const disableMethodIssuer: API.OperationMethod<
   DisableMethodIssuerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DisableMethodIssuerRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<DisableMethodIssuerResponse>,
+  input: __S(1968, __c123, 0) as any as S.Schema<DisableMethodIssuerRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<DisableMethodIssuerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10334,8 +10720,8 @@ export const enableMethod: API.OperationMethod<
   EnableMethodError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<EnableMethodRequest>,
-  output: __S(1648, __c103, 0) as any as S.Schema<EnableMethodResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<EnableMethodRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<EnableMethodResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10352,8 +10738,8 @@ export const enableMethodIssuer: API.OperationMethod<
   EnableMethodIssuerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<EnableMethodIssuerRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<EnableMethodIssuerResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<EnableMethodIssuerRequest>,
+  output: __S(2049, __c128, 1) as any as S.Schema<EnableMethodIssuerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10370,8 +10756,8 @@ export const getBalance: API.OperationMethod<
   GetBalanceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<GetBalanceRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<EntityBalance>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetBalanceRequest>,
+  output: __S(2096, __c131, 0) as any as S.Schema<EntityBalance>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10388,14 +10774,32 @@ export const getBalanceReport: API.OperationMethod<
   GetBalanceReportError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetBalanceReportRequest>,
-  output: __S(1787, __c111, 11) as any as S.Schema<EntityBalanceReport>,
+  input: __S(2128, __c133, 0) as any as S.Schema<GetBalanceReportRequest>,
+  output: __S(2139, __c133, 11) as any as S.Schema<EntityBalanceReport>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBalanceReport",
+}));
+
+export type GetBillingConfigurationError = Forbidden | NotFound | MollieOpError;
+/** Get billing configuration > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Retrieve the billing configuration for a single client. */
+export const getBillingConfiguration: API.OperationMethod<
+  GetBillingConfigurationRequest,
+  EntityBillingConfiguration,
+  GetBillingConfigurationError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2144, __c134, 0) as any as S.Schema<GetBillingConfigurationRequest>,
+  output: __S(2146, __c134, 2) as any as S.Schema<EntityBillingConfiguration>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBillingConfiguration",
 }));
 
 export type GetBusinessAccountError = NotFound | MollieOpError;
@@ -10406,8 +10810,8 @@ export const getBusinessAccount: API.OperationMethod<
   GetBusinessAccountError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<GetBusinessAccountRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<GetBusinessAccountResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetBusinessAccountRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetBusinessAccountResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10424,8 +10828,8 @@ export const getBusinessAccountTransaction: API.OperationMethod<
   GetBusinessAccountTransactionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetBusinessAccountTransactionRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<GetBusinessAccountTransactionResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetBusinessAccountTransactionRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<GetBusinessAccountTransactionResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10442,8 +10846,8 @@ export const getCapture: API.OperationMethod<
   GetCaptureError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetCaptureRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<GetCaptureResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<GetCaptureRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<GetCaptureResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10460,8 +10864,8 @@ export const getChargeback: API.OperationMethod<
   GetChargebackError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<GetChargebackRequest>,
-  output: __S(1857, __c116, 1) as any as S.Schema<EntityChargeback>,
+  input: __S(2224, __c139, 0) as any as S.Schema<GetChargebackRequest>,
+  output: __S(2225, __c139, 1) as any as S.Schema<EntityChargeback>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10478,8 +10882,8 @@ export const getClient: API.OperationMethod<
   GetClientError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetClientRequest>,
-  output: __S(1890, __c118, 2) as any as S.Schema<GetClientResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<GetClientRequest>,
+  output: __S(2258, __c141, 2) as any as S.Schema<GetClientResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10496,8 +10900,8 @@ export const getConnectBalanceTransfer: API.OperationMethod<
   GetConnectBalanceTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetConnectBalanceTransferRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<EntityBalanceTransferResponseOutput>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetConnectBalanceTransferRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<EntityBalanceTransferResponseOutput>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10514,8 +10918,8 @@ export const getCurrentOrganization: API.OperationMethod<
   GetCurrentOrganizationError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetCurrentOrganizationRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<EntityOrganization>,
+  input: __S(2368, __c148, 0) as any as S.Schema<GetCurrentOrganizationRequest>,
+  output: __S(2289, __c143, 1) as any as S.Schema<EntityOrganization>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10532,8 +10936,8 @@ export const getCurrentProfile: API.OperationMethod<
   GetCurrentProfileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetCurrentProfileRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<GetCurrentProfileResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<GetCurrentProfileRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<GetCurrentProfileResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10550,8 +10954,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<GetCustomerResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<GetCustomerResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10568,8 +10972,8 @@ export const getDefense: API.OperationMethod<
   GetDefenseError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetDefenseRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<EntityDisputeDefense>,
+  input: __S(2416, __c151, 0) as any as S.Schema<GetDefenseRequest>,
+  output: __S(2417, __c151, 1) as any as S.Schema<EntityDisputeDefense>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10586,8 +10990,8 @@ export const getDispute: API.OperationMethod<
   GetDisputeError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<GetDisputeRequest>,
-  output: __S(2119, __c132, 7) as any as S.Schema<EntityDisputeEmbedded>,
+  input: __S(2448, __c153, 0) as any as S.Schema<GetDisputeRequest>,
+  output: __S(2487, __c155, 7) as any as S.Schema<EntityDisputeEmbedded>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10604,8 +11008,8 @@ export const getDraftTransfer: API.OperationMethod<
   GetDraftTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetDraftTransferRequest>,
-  output: __S(2272, __c142, 0) as any as S.Schema<GetDraftTransferResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<GetDraftTransferRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<GetDraftTransferResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10622,8 +11026,8 @@ export const getFile: API.OperationMethod<
   GetFileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<GetFileRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<EntityFile>,
+  input: __S(2624, __c164, 0) as any as S.Schema<GetFileRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<EntityFile>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10640,14 +11044,32 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(2178, __c136, 2) as any as S.Schema<EntityInvoice>,
+  input: __S(2656, __c166, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(2658, __c166, 2) as any as S.Schema<EntityInvoice>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInvoice",
+}));
+
+export type GetInvoiceTemplateError = Forbidden | NotFound | MollieOpError;
+/** Get invoice template > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Retrieve a single invoice template by its ID. */
+export const getInvoiceTemplate: API.OperationMethod<
+  GetInvoiceTemplateRequest,
+  EntityInvoiceTemplate,
+  GetInvoiceTemplateError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2688, __c168, 0) as any as S.Schema<GetInvoiceTemplateRequest>,
+  output: __S(1296, __c81, 0) as any as S.Schema<EntityInvoiceTemplate>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInvoiceTemplate",
 }));
 
 export type GetMandateError = NotFound | MollieOpError;
@@ -10658,8 +11080,8 @@ export const getMandate: API.OperationMethod<
   GetMandateError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<GetMandateRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<GetMandateResponse>,
+  input: __S(2704, __c169, 0) as any as S.Schema<GetMandateRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<GetMandateResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10676,8 +11098,8 @@ export const getMethod: API.OperationMethod<
   GetMethodError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<GetMethodRequest>,
-  output: __S(1648, __c103, 0) as any as S.Schema<GetMethodResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<GetMethodRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<GetMethodResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10694,8 +11116,8 @@ export const getNextSettlement: API.OperationMethod<
   GetNextSettlementError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<GetNextSettlementRequest>,
-  output: __S(2368, __c148, 0) as any as S.Schema<GetNextSettlementResponse>,
+  input: __S(2736, __c171, 0) as any as S.Schema<GetNextSettlementRequest>,
+  output: __S(2752, __c172, 0) as any as S.Schema<GetNextSettlementResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10712,8 +11134,8 @@ export const getOnboardingStatus: API.OperationMethod<
   GetOnboardingStatusError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<GetOnboardingStatusRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<EntityOnboardingStatus>,
+  input: __S(2784, __c174, 0) as any as S.Schema<GetOnboardingStatusRequest>,
+  output: __S(2321, __c145, 1) as any as S.Schema<EntityOnboardingStatus>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10730,8 +11152,8 @@ export const getOpenSettlement: API.OperationMethod<
   GetOpenSettlementError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<GetOpenSettlementRequest>,
-  output: __S(2368, __c148, 0) as any as S.Schema<GetOpenSettlementResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<GetOpenSettlementRequest>,
+  output: __S(2752, __c172, 0) as any as S.Schema<GetOpenSettlementResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10748,8 +11170,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<EntityOrganization>,
+  input: __S(2816, __c176, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(2289, __c143, 1) as any as S.Schema<EntityOrganization>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10766,8 +11188,8 @@ export const getPartnerStatus: API.OperationMethod<
   GetPartnerStatusError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<GetPartnerStatusRequest>,
-  output: __S(2452, __c153, 4) as any as S.Schema<GetPartnerStatusResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<GetPartnerStatusRequest>,
+  output: __S(2996, __c187, 4) as any as S.Schema<GetPartnerStatusResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10784,8 +11206,8 @@ export const getPayment: API.OperationMethod<
   GetPaymentError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<GetPaymentRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<GetPaymentResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<GetPaymentRequest>,
+  output: __S(2961, __c185, 1) as any as S.Schema<GetPaymentResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10802,8 +11224,8 @@ export const getPaymentLink: API.OperationMethod<
   GetPaymentLinkError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<GetPaymentLinkRequest>,
-  output: __S(1136, __c71, 0) as any as S.Schema<GetPaymentLinkResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<GetPaymentLinkRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<GetPaymentLinkResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10820,8 +11242,8 @@ export const getPaymentRoute: API.OperationMethod<
   GetPaymentRouteError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<GetPaymentRouteRequest>,
-  output: __S(2497, __c156, 1) as any as S.Schema<GetPaymentRouteResponse>,
+  input: __S(3040, __c190, 0) as any as S.Schema<GetPaymentRouteRequest>,
+  output: __S(3041, __c190, 1) as any as S.Schema<GetPaymentRouteResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10838,8 +11260,8 @@ export const getPayout: API.OperationMethod<
   GetPayoutError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<GetPayoutRequest>,
-  output: __S(2928, __c183, 0) as any as S.Schema<EntityPayoutResponseOutput>,
+  input: __S(3056, __c191, 0) as any as S.Schema<GetPayoutRequest>,
+  output: __S(3184, __c199, 0) as any as S.Schema<EntityPayoutResponseOutput>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10856,8 +11278,8 @@ export const getPermission: API.OperationMethod<
   GetPermissionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<GetPermissionRequest>,
-  output: __S(2529, __c158, 1) as any as S.Schema<EntityPermission>,
+  input: __S(3072, __c192, 0) as any as S.Schema<GetPermissionRequest>,
+  output: __S(3073, __c192, 1) as any as S.Schema<EntityPermission>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10874,8 +11296,8 @@ export const getPrimaryBalance: API.OperationMethod<
   GetPrimaryBalanceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<GetPrimaryBalanceRequest>,
-  output: __S(1744, __c109, 0) as any as S.Schema<EntityBalance>,
+  input: __S(3088, __c193, 0) as any as S.Schema<GetPrimaryBalanceRequest>,
+  output: __S(2096, __c131, 0) as any as S.Schema<EntityBalance>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10892,8 +11314,8 @@ export const getProfile: API.OperationMethod<
   GetProfileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<GetProfileResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<GetProfileResponse>,
   errors: [NotFound, Gone],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10910,8 +11332,8 @@ export const getRefund: API.OperationMethod<
   GetRefundError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<GetRefundRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<GetRefundResponse>,
+  input: __S(3120, __c195, 0) as any as S.Schema<GetRefundRequest>,
+  output: __S(1568, __c98, 0) as any as S.Schema<GetRefundResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10928,8 +11350,8 @@ export const getReport: API.OperationMethod<
   GetReportError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<GetReportRequest>,
-  output: __S(2754, __c172, 2) as any as S.Schema<EntityReport>,
+  input: __S(3136, __c196, 0) as any as S.Schema<GetReportRequest>,
+  output: __S(3138, __c196, 2) as any as S.Schema<EntityReport>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10946,8 +11368,8 @@ export const getSalesInvoice: API.OperationMethod<
   GetSalesInvoiceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<GetSalesInvoiceRequest>,
-  output: __S(1393, __c87, 1) as any as S.Schema<GetSalesInvoiceResponse>,
+  input: __S(3200, __c200, 0) as any as S.Schema<GetSalesInvoiceRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<GetSalesInvoiceResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10964,8 +11386,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(1427, __c89, 3) as any as S.Schema<GetSessionResponse>,
+  input: __S(3216, __c201, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(1699, __c106, 3) as any as S.Schema<GetSessionResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -10982,8 +11404,8 @@ export const getSettlement: API.OperationMethod<
   GetSettlementError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<GetSettlementRequest>,
-  output: __S(2817, __c176, 1) as any as S.Schema<GetSettlementResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<GetSettlementRequest>,
+  output: __S(3249, __c203, 1) as any as S.Schema<GetSettlementResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11000,7 +11422,7 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<GetSubscriptionRequest>,
+  input: __S(3264, __c204, 0) as any as S.Schema<GetSubscriptionRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<GetSubscriptionResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
@@ -11008,6 +11430,24 @@ export const getSubscription: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSubscription",
+}));
+
+export type GetTaxSchemeError = Forbidden | NotFound | MollieOpError;
+/** Get tax scheme > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Retrieve a single tax scheme by its ID. */
+export const getTaxScheme: API.OperationMethod<
+  GetTaxSchemeRequest,
+  EntityTaxScheme,
+  GetTaxSchemeError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3280, __c205, 0) as any as S.Schema<GetTaxSchemeRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<EntityTaxScheme>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTaxScheme",
 }));
 
 export type GetTerminalError = NotFound | MollieOpError;
@@ -11018,8 +11458,8 @@ export const getTerminal: API.OperationMethod<
   GetTerminalError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<GetTerminalRequest>,
-  output: __S(2849, __c178, 1) as any as S.Schema<EntityTerminal>,
+  input: __S(3296, __c206, 0) as any as S.Schema<GetTerminalRequest>,
+  output: __S(3297, __c206, 1) as any as S.Schema<EntityTerminal>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11036,8 +11476,8 @@ export const getTerminalPairingCode: API.OperationMethod<
   GetTerminalPairingCodeError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<GetTerminalPairingCodeRequest>,
-  output: __S(2882, __c180, 2) as any as S.Schema<EntityPairingCode>,
+  input: __S(3312, __c207, 0) as any as S.Schema<GetTerminalPairingCodeRequest>,
+  output: __S(3330, __c208, 2) as any as S.Schema<EntityPairingCode>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11054,8 +11494,8 @@ export const getTransfer: API.OperationMethod<
   GetTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<GetTransferRequest>,
-  output: __S(1492, __c93, 4) as any as S.Schema<GetTransferResponse>,
+  input: __S(3344, __c209, 0) as any as S.Schema<GetTransferRequest>,
+  output: __S(1812, __c113, 4) as any as S.Schema<GetTransferResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11072,8 +11512,8 @@ export const getUnmatchedCreditTransfer: API.OperationMethod<
   GetUnmatchedCreditTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<GetUnmatchedCreditTransferRequest>,
-  output: __S(2961, __c185, 1) as any as S.Schema<EntityUnmatchedCreditTransfer>,
+  input: __S(3360, __c210, 0) as any as S.Schema<GetUnmatchedCreditTransferRequest>,
+  output: __S(3361, __c210, 1) as any as S.Schema<EntityUnmatchedCreditTransfer>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11090,8 +11530,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c188, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(3024, __c189, 0) as any as S.Schema<EntityWebhook>,
+  input: __S(3408, __c213, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(3424, __c214, 0) as any as S.Schema<EntityWebhook>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11108,8 +11548,8 @@ export const getWebhookEvent: API.OperationMethod<
   GetWebhookEventError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c190, 0) as any as S.Schema<GetWebhookEventRequest>,
-  output: __S(3043, __c190, 3) as any as S.Schema<EntityWebhookEventOutput>,
+  input: __S(3472, __c217, 0) as any as S.Schema<GetWebhookEventRequest>,
+  output: __S(3475, __c217, 3) as any as S.Schema<EntityWebhookEventOutput>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11128,8 +11568,8 @@ export const listAllChargebacks: API.PaginatedOperationMethod<
   ListEntityChargeback
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3056, __c191, 0) as any as S.Schema<ListAllChargebacksRequest>,
-    output: __S(3107, __c194, 3) as any as S.Schema<ListAllChargebacksResponse>,
+    input: __S(3488, __c218, 0) as any as S.Schema<ListAllChargebacksRequest>,
+    output: __S(3507, __c219, 3) as any as S.Schema<ListAllChargebacksResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11155,8 +11595,8 @@ export const listAllMethods: API.OperationMethod<
   ListAllMethodsError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<ListAllMethodsRequest>,
-  output: __S(3126, __c195, 6) as any as S.Schema<ListAllMethodsResponse>,
+  input: __S(3552, __c222, 0) as any as S.Schema<ListAllMethodsRequest>,
+  output: __S(3558, __c222, 6) as any as S.Schema<ListAllMethodsResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11175,8 +11615,8 @@ export const listAllRefunds: API.PaginatedOperationMethod<
   ListEntityRefundOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3136, __c196, 0) as any as S.Schema<ListAllRefundsRequest>,
-    output: __S(3155, __c197, 3) as any as S.Schema<ListAllRefundsResponse>,
+    input: __S(3568, __c223, 0) as any as S.Schema<ListAllRefundsRequest>,
+    output: __S(3587, __c224, 3) as any as S.Schema<ListAllRefundsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11204,8 +11644,8 @@ export const listAllSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3168, __c198, 0) as any as S.Schema<ListAllSubscriptionsRequest>,
-    output: __S(3188, __c199, 4) as any as S.Schema<ListAllSubscriptionsResponse>,
+    input: __S(3600, __c225, 0) as any as S.Schema<ListAllSubscriptionsRequest>,
+    output: __S(3620, __c226, 4) as any as S.Schema<ListAllSubscriptionsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11233,8 +11673,8 @@ export const listBalances: API.PaginatedOperationMethod<
   ListEntityBalance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3200, __c200, 0) as any as S.Schema<ListBalancesRequest>,
-    output: __S(3204, __c200, 4) as any as S.Schema<ListBalancesResponse>,
+    input: __S(3632, __c227, 0) as any as S.Schema<ListBalancesRequest>,
+    output: __S(3636, __c227, 4) as any as S.Schema<ListBalancesResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11262,8 +11702,8 @@ export const listBalanceTransactions: API.PaginatedOperationMethod<
   EntityBalanceTransaction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3232, __c202, 0) as any as S.Schema<ListBalanceTransactionsRequest>,
-    output: __S(3238, __c202, 6) as any as S.Schema<ListBalanceTransactionsResponse>,
+    input: __S(3664, __c229, 0) as any as S.Schema<ListBalanceTransactionsRequest>,
+    output: __S(3670, __c229, 6) as any as S.Schema<ListBalanceTransactionsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11289,8 +11729,8 @@ export const listBusinessAccounts: API.OperationMethod<
   ListBusinessAccountsError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3280, __c205, 0) as any as S.Schema<ListBusinessAccountsRequest>,
-  output: __S(3283, __c205, 3) as any as S.Schema<ListBusinessAccountsResponse>,
+  input: __S(3680, __c230, 0) as any as S.Schema<ListBusinessAccountsRequest>,
+  output: __S(3683, __c230, 3) as any as S.Schema<ListBusinessAccountsResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11307,8 +11747,8 @@ export const listBusinessAccountTransactions: API.OperationMethod<
   ListBusinessAccountTransactionsError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c206, 0) as any as S.Schema<ListBusinessAccountTransactionsRequest>,
-  output: __S(3299, __c206, 3) as any as S.Schema<ListBusinessAccountTransactionsResponse>,
+  input: __S(3696, __c231, 0) as any as S.Schema<ListBusinessAccountTransactionsRequest>,
+  output: __S(3699, __c231, 3) as any as S.Schema<ListBusinessAccountTransactionsResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11325,8 +11765,8 @@ export const listCapabilities: API.OperationMethod<
   ListCapabilitiesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<ListCapabilitiesRequest>,
-  output: __S(3315, __c207, 3) as any as S.Schema<ListCapabilitiesResponse>,
+  input: __S(3712, __c232, 0) as any as S.Schema<ListCapabilitiesRequest>,
+  output: __S(3715, __c232, 3) as any as S.Schema<ListCapabilitiesResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11345,8 +11785,8 @@ export const listCaptures: API.PaginatedOperationMethod<
   ListEntityCaptureOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3328, __c208, 0) as any as S.Schema<ListCapturesRequest>,
-    output: __S(3332, __c208, 4) as any as S.Schema<ListCapturesResponse>,
+    input: __S(64, __c4, 0) as any as S.Schema<ListCapturesRequest>,
+    output: __S(68, __c4, 4) as any as S.Schema<ListCapturesResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11374,8 +11814,8 @@ export const listChargebacks: API.PaginatedOperationMethod<
   ListEntityChargeback
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3360, __c210, 0) as any as S.Schema<ListChargebacksRequest>,
-    output: __S(3107, __c194, 3) as any as S.Schema<ListChargebacksResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListChargebacksRequest>,
+    output: __S(3507, __c219, 3) as any as S.Schema<ListChargebacksResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11403,8 +11843,8 @@ export const listClients: API.PaginatedOperationMethod<
   ListClientsResponseEmbeddedClientsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3376, __c211, 0) as any as S.Schema<ListClientsRequest>,
-    output: __S(3381, __c211, 5) as any as S.Schema<ListClientsResponse>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListClientsRequest>,
+    output: __S(117, __c7, 5) as any as S.Schema<ListClientsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11432,8 +11872,8 @@ export const listConnectBalanceTransfers: API.PaginatedOperationMethod<
   EntityBalanceTransferResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3392, __c212, 0) as any as S.Schema<ListConnectBalanceTransfersRequest>,
-    output: __S(3395, __c212, 3) as any as S.Schema<ListConnectBalanceTransfersResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListConnectBalanceTransfersRequest>,
+    output: __S(131, __c8, 3) as any as S.Schema<ListConnectBalanceTransfersResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11461,8 +11901,8 @@ export const listCustomerPayments: API.PaginatedOperationMethod<
   ListPaymentResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3408, __c213, 0) as any as S.Schema<ListCustomerPaymentsRequest>,
-    output: __S(3443, __c215, 3) as any as S.Schema<ListCustomerPaymentsResponse>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListCustomerPaymentsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListCustomerPaymentsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11490,8 +11930,8 @@ export const listCustomers: API.PaginatedOperationMethod<
   ListCustomerResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3456, __c216, 0) as any as S.Schema<ListCustomersRequest>,
-    output: __S(3461, __c216, 5) as any as S.Schema<ListCustomersResponse>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListCustomersRequest>,
+    output: __S(197, __c12, 5) as any as S.Schema<ListCustomersResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11517,8 +11957,8 @@ export const listDefenses: API.OperationMethod<
   ListDefensesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3472, __c217, 0) as any as S.Schema<ListDefensesRequest>,
-  output: __S(3476, __c217, 4) as any as S.Schema<ListDefensesResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListDefensesRequest>,
+  output: __S(212, __c13, 4) as any as S.Schema<ListDefensesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11535,8 +11975,8 @@ export const listDisputes: API.OperationMethod<
   ListDisputesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListDisputesRequest>,
-  output: __S(69, __c4, 5) as any as S.Schema<ListDisputesResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListDisputesRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<ListDisputesResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11555,8 +11995,8 @@ export const listDraftTransfers: API.PaginatedOperationMethod<
   EntityDraftTransferResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c5, 1) as any as S.Schema<ListDraftTransfersRequest>,
-    output: __S(84, __c5, 4) as any as S.Schema<ListDraftTransfersResponse>,
+    input: __S(241, __c15, 1) as any as S.Schema<ListDraftTransfersRequest>,
+    output: __S(244, __c15, 4) as any as S.Schema<ListDraftTransfersResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11582,8 +12022,8 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<ListFilesResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(260, __c16, 4) as any as S.Schema<ListFilesResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11602,8 +12042,8 @@ export const listInvoices: API.PaginatedOperationMethod<
   ListEntityInvoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListInvoicesRequest>,
-    output: __S(117, __c7, 5) as any as S.Schema<ListInvoicesResponse>,
+    input: __S(320, __c20, 0) as any as S.Schema<ListInvoicesRequest>,
+    output: __S(325, __c20, 5) as any as S.Schema<ListInvoicesResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11621,6 +12061,24 @@ export const listInvoices: API.PaginatedOperationMethod<
   paginateNextPage,
 ) as any;
 
+export type ListInvoiceTemplatesError = Forbidden | MollieOpError;
+/** List invoice templates > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available, the resulting array will be empty. */
+export const listInvoiceTemplates: API.OperationMethod<
+  ListInvoiceTemplatesRequest,
+  ListInvoiceTemplatesResponse,
+  ListInvoiceTemplatesError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c21, 0) as any as S.Schema<ListInvoiceTemplatesRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<ListInvoiceTemplatesResponse>,
+  errors: [Forbidden],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListInvoiceTemplates",
+}));
+
 export type ListMandatesError = BadRequest | NotFound | MollieOpError;
 /** List mandates Retrieve a list of all mandates. The results are paginated. */
 export const listMandates: API.PaginatedOperationMethod<
@@ -11631,8 +12089,8 @@ export const listMandates: API.PaginatedOperationMethod<
   ListMandateResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListMandatesRequest>,
-    output: __S(133, __c8, 5) as any as S.Schema<ListMandatesResponse>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListMandatesRequest>,
+    output: __S(357, __c22, 5) as any as S.Schema<ListMandatesResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11658,8 +12116,8 @@ export const listMethods: API.OperationMethod<
   ListMethodsError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListMethodsRequest>,
-  output: __S(148, __c9, 4) as any as S.Schema<ListMethodsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListMethodsRequest>,
+  output: __S(372, __c23, 4) as any as S.Schema<ListMethodsResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11676,8 +12134,8 @@ export const listPaymentDisputes: API.OperationMethod<
   ListPaymentDisputesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListPaymentDisputesRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<ListPaymentDisputesResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<ListPaymentDisputesRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<ListPaymentDisputesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11696,8 +12154,8 @@ export const listPaymentLinkPayments: API.PaginatedOperationMethod<
   ListPaymentResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListPaymentLinkPaymentsRequest>,
-    output: __S(3443, __c215, 3) as any as S.Schema<ListPaymentLinkPaymentsResponse>,
+    input: __S(400, __c25, 0) as any as S.Schema<ListPaymentLinkPaymentsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListPaymentLinkPaymentsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11725,8 +12183,8 @@ export const listPaymentLinks: API.PaginatedOperationMethod<
   EntityPaymentLinkOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(193, __c12, 1) as any as S.Schema<ListPaymentLinksRequest>,
-    output: __S(196, __c12, 4) as any as S.Schema<ListPaymentLinksResponse>,
+    input: __S(417, __c26, 1) as any as S.Schema<ListPaymentLinksRequest>,
+    output: __S(420, __c26, 4) as any as S.Schema<ListPaymentLinksResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11752,8 +12210,8 @@ export const listPaymentRoutes: API.OperationMethod<
   ListPaymentRoutesError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListPaymentRoutesRequest>,
-  output: __S(212, __c13, 4) as any as S.Schema<ListPaymentRoutesResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<ListPaymentRoutesRequest>,
+  output: __S(436, __c27, 4) as any as S.Schema<ListPaymentRoutesResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11772,8 +12230,8 @@ export const listPayments: API.PaginatedOperationMethod<
   ListPaymentResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListPaymentsRequest>,
-    output: __S(3443, __c215, 3) as any as S.Schema<ListPaymentsResponse>,
+    input: __S(448, __c28, 0) as any as S.Schema<ListPaymentsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListPaymentsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11801,8 +12259,8 @@ export const listPayouts: API.PaginatedOperationMethod<
   ListEntityPayoutOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListPayoutsRequest>,
-    output: __S(292, __c18, 4) as any as S.Schema<ListPayoutsResponse>,
+    input: __S(464, __c29, 0) as any as S.Schema<ListPayoutsRequest>,
+    output: __S(468, __c29, 4) as any as S.Schema<ListPayoutsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11828,8 +12286,8 @@ export const listPermissions: API.OperationMethod<
   ListPermissionsError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ListPermissionsRequest>,
-  output: __S(308, __c19, 4) as any as S.Schema<ListPermissionsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<ListPermissionsRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<ListPermissionsResponse>,
   errors: [BadRequest],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -11848,8 +12306,8 @@ export const listProfiles: API.PaginatedOperationMethod<
   ListProfileResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c20, 0) as any as S.Schema<ListProfilesRequest>,
-    output: __S(325, __c20, 5) as any as S.Schema<ListProfilesResponse>,
+    input: __S(528, __c33, 0) as any as S.Schema<ListProfilesRequest>,
+    output: __S(533, __c33, 5) as any as S.Schema<ListProfilesResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11877,8 +12335,8 @@ export const listRefunds: API.PaginatedOperationMethod<
   ListEntityRefundOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListRefundsRequest>,
-    output: __S(3155, __c197, 3) as any as S.Schema<ListRefundsResponse>,
+    input: __S(544, __c34, 0) as any as S.Schema<ListRefundsRequest>,
+    output: __S(3587, __c224, 3) as any as S.Schema<ListRefundsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11906,8 +12364,8 @@ export const listSalesInvoices: API.PaginatedOperationMethod<
   ListSalesInvoiceResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListSalesInvoicesRequest>,
-    output: __S(357, __c22, 5) as any as S.Schema<ListSalesInvoicesResponse>,
+    input: __S(560, __c35, 0) as any as S.Schema<ListSalesInvoicesRequest>,
+    output: __S(565, __c35, 5) as any as S.Schema<ListSalesInvoicesResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11935,8 +12393,8 @@ export const listSettlementCaptures: API.PaginatedOperationMethod<
   ListSettlementCaptureResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c23, 0) as any as S.Schema<ListSettlementCapturesRequest>,
-    output: __S(372, __c23, 4) as any as S.Schema<ListSettlementCapturesResponse>,
+    input: __S(576, __c36, 0) as any as S.Schema<ListSettlementCapturesRequest>,
+    output: __S(580, __c36, 4) as any as S.Schema<ListSettlementCapturesResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11964,8 +12422,8 @@ export const listSettlementChargebacks: API.PaginatedOperationMethod<
   ListSettlementChargebackResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListSettlementChargebacksRequest>,
-    output: __S(388, __c24, 4) as any as S.Schema<ListSettlementChargebacksResponse>,
+    input: __S(592, __c37, 0) as any as S.Schema<ListSettlementChargebacksRequest>,
+    output: __S(596, __c37, 4) as any as S.Schema<ListSettlementChargebacksResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -11993,8 +12451,8 @@ export const listSettlementPayments: API.PaginatedOperationMethod<
   ListSettlementPaymentResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(400, __c25, 0) as any as S.Schema<ListSettlementPaymentsRequest>,
-    output: __S(404, __c25, 4) as any as S.Schema<ListSettlementPaymentsResponse>,
+    input: __S(608, __c38, 0) as any as S.Schema<ListSettlementPaymentsRequest>,
+    output: __S(612, __c38, 4) as any as S.Schema<ListSettlementPaymentsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12022,8 +12480,8 @@ export const listSettlementRefunds: API.PaginatedOperationMethod<
   ListSettlementRefundResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c26, 0) as any as S.Schema<ListSettlementRefundsRequest>,
-    output: __S(420, __c26, 4) as any as S.Schema<ListSettlementRefundsResponse>,
+    input: __S(624, __c39, 0) as any as S.Schema<ListSettlementRefundsRequest>,
+    output: __S(628, __c39, 4) as any as S.Schema<ListSettlementRefundsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12051,8 +12509,8 @@ export const listSettlements: API.PaginatedOperationMethod<
   EntitySettlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(464, __c29, 0) as any as S.Schema<ListSettlementsRequest>,
-    output: __S(467, __c29, 3) as any as S.Schema<ListSettlementsResponse>,
+    input: __S(640, __c40, 0) as any as S.Schema<ListSettlementsRequest>,
+    output: __S(643, __c40, 3) as any as S.Schema<ListSettlementsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12080,8 +12538,8 @@ export const listSubscriptionPayments: API.PaginatedOperationMethod<
   ListPaymentResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c30, 0) as any as S.Schema<ListSubscriptionPaymentsRequest>,
-    output: __S(3443, __c215, 3) as any as S.Schema<ListSubscriptionPaymentsResponse>,
+    input: __S(656, __c41, 0) as any as S.Schema<ListSubscriptionPaymentsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListSubscriptionPaymentsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12109,8 +12567,8 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(496, __c31, 0) as any as S.Schema<ListSubscriptionsRequest>,
-    output: __S(3188, __c199, 4) as any as S.Schema<ListSubscriptionsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(3620, __c226, 4) as any as S.Schema<ListSubscriptionsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12128,6 +12586,24 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   paginateNextPage,
 ) as any;
 
+export type ListTaxSchemesError = Forbidden | MollieOpError;
+/** List tax schemes > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Retrieve a paginated list of all tax schemes for your organization. If no tax schemes are available, the resulting array will be empty. */
+export const listTaxSchemes: API.OperationMethod<
+  ListTaxSchemesRequest,
+  ListTaxSchemesResponse,
+  ListTaxSchemesError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c44, 0) as any as S.Schema<ListTaxSchemesRequest>,
+  output: __S(708, __c44, 4) as any as S.Schema<ListTaxSchemesResponse>,
+  errors: [Forbidden],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTaxSchemes",
+}));
+
 export type ListTerminalPairingCodesError = BadRequest | MollieOpError;
 /** List terminal pairing codes > U+2139 **Test mode** > > This endpoint currently does not support test mode yet. Returns your pairing codes: `active`, `expired`, and `revoked`. Results are paginated. We keep a pairing code for one month after it is revoked or expires, then delete it. Deleted codes drop out of this list. Active pairing codes are never deleted. */
 export const listTerminalPairingCodes: API.PaginatedOperationMethod<
@@ -12138,8 +12614,8 @@ export const listTerminalPairingCodes: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c32, 0) as any as S.Schema<ListTerminalPairingCodesRequest>,
-    output: __S(515, __c32, 3) as any as S.Schema<ListTerminalPairingCodesResponse>,
+    input: __S(720, __c45, 0) as any as S.Schema<ListTerminalPairingCodesRequest>,
+    output: __S(723, __c45, 3) as any as S.Schema<ListTerminalPairingCodesResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12167,8 +12643,8 @@ export const listTerminals: API.PaginatedOperationMethod<
   ListEntityTerminal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c33, 0) as any as S.Schema<ListTerminalsRequest>,
-    output: __S(532, __c33, 4) as any as S.Schema<ListTerminalsResponse>,
+    input: __S(736, __c46, 0) as any as S.Schema<ListTerminalsRequest>,
+    output: __S(740, __c46, 4) as any as S.Schema<ListTerminalsResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12196,8 +12672,8 @@ export const listUnmatchedCreditTransfers: API.PaginatedOperationMethod<
   ListEntityUnmatchedCreditTransfer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c34, 0) as any as S.Schema<ListUnmatchedCreditTransfersRequest>,
-    output: __S(549, __c34, 5) as any as S.Schema<ListUnmatchedCreditTransfersResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListUnmatchedCreditTransfersRequest>,
+    output: __S(757, __c47, 5) as any as S.Schema<ListUnmatchedCreditTransfersResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12225,8 +12701,8 @@ export const listWebhooks: API.PaginatedOperationMethod<
   ListEntityWebhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(560, __c35, 0) as any as S.Schema<ListWebhooksRequest>,
-    output: __S(564, __c35, 4) as any as S.Schema<ListWebhooksResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListWebhooksRequest>,
+    output: __S(772, __c48, 4) as any as S.Schema<ListWebhooksResponse>,
     errors: [BadRequest],
     serviceErrors: MollieServiceErrors,
     protocol: MollieProtocol,
@@ -12252,8 +12728,8 @@ export const matchUnmatchedCreditTransfer: API.OperationMethod<
   MatchUnmatchedCreditTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<MatchUnmatchedCreditTransferRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<MatchUnmatchedCreditTransferResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<MatchUnmatchedCreditTransferRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<MatchUnmatchedCreditTransferResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12270,8 +12746,8 @@ export const releaseAuthorization: API.OperationMethod<
   ReleaseAuthorizationError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ReleaseAuthorizationRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<ReleaseAuthorizationResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ReleaseAuthorizationRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<ReleaseAuthorizationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12288,8 +12764,8 @@ export const requestApplePayPaymentSession: API.OperationMethod<
   RequestApplePayPaymentSessionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<RequestApplePayPaymentSessionRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<RequestApplePayPaymentSessionResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<RequestApplePayPaymentSessionRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<RequestApplePayPaymentSessionResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12306,8 +12782,8 @@ export const requestTerminalPairingCode: API.OperationMethod<
   RequestTerminalPairingCodeError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<RequestTerminalPairingCodeRequest>,
-  output: __S(2882, __c180, 2) as any as S.Schema<EntityPairingCode>,
+  input: __S(848, __c53, 0) as any as S.Schema<RequestTerminalPairingCodeRequest>,
+  output: __S(3330, __c208, 2) as any as S.Schema<EntityPairingCode>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12324,8 +12800,8 @@ export const returnUnmatchedCreditTransfer: API.OperationMethod<
   ReturnUnmatchedCreditTransferError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ReturnUnmatchedCreditTransferRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<ReturnUnmatchedCreditTransferResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<ReturnUnmatchedCreditTransferRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<ReturnUnmatchedCreditTransferResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12342,8 +12818,8 @@ export const revokeMandate: API.OperationMethod<
   RevokeMandateError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<RevokeMandateRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<RevokeMandateResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<RevokeMandateRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<RevokeMandateResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12360,8 +12836,8 @@ export const revokeTerminalPairingCode: API.OperationMethod<
   RevokeTerminalPairingCodeError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<RevokeTerminalPairingCodeRequest>,
-  output: __S(2882, __c180, 2) as any as S.Schema<EntityPairingCode>,
+  input: __S(928, __c58, 0) as any as S.Schema<RevokeTerminalPairingCodeRequest>,
+  output: __S(3330, __c208, 2) as any as S.Schema<EntityPairingCode>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12378,8 +12854,8 @@ export const submitOnboardingData: API.OperationMethod<
   SubmitOnboardingDataError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(722, __c45, 2) as any as S.Schema<SubmitOnboardingDataRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<SubmitOnboardingDataResponse>,
+  input: __S(946, __c59, 2) as any as S.Schema<SubmitOnboardingDataRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<SubmitOnboardingDataResponse>,
   errors: [],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12396,14 +12872,37 @@ export const testWebhook: API.OperationMethod<
   TestWebhookError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<TestWebhookRequest>,
-  output: __S(3264, __c204, 0) as any as S.Schema<TestWebhookResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<TestWebhookRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<TestWebhookResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TestWebhook",
+}));
+
+export type UpdateBillingConfigurationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | MollieOpError;
+/** Update billing configuration > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice template. */
+export const updateBillingConfiguration: API.OperationMethod<
+  UpdateBillingConfigurationRequest,
+  UpdateBillingConfigurationResponse,
+  UpdateBillingConfigurationError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(976, __c61, 0) as any as S.Schema<UpdateBillingConfigurationRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<UpdateBillingConfigurationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateBillingConfiguration",
 }));
 
 export type UpdateCustomerError = NotFound | MollieOpError;
@@ -12414,14 +12913,32 @@ export const updateCustomer: API.OperationMethod<
   UpdateCustomerError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateCustomerRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<UpdateCustomerResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<UpdateCustomerRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<UpdateCustomerResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCustomer",
+}));
+
+export type UpdateInvoiceTemplateError = Forbidden | NotFound | UnprocessableEntity | MollieOpError;
+/** Update invoice template > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template affects every client it is attached to. */
+export const updateInvoiceTemplate: API.OperationMethod<
+  UpdateInvoiceTemplateRequest,
+  UpdateInvoiceTemplateResponse,
+  UpdateInvoiceTemplateError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1008, __c63, 0) as any as S.Schema<UpdateInvoiceTemplateRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<UpdateInvoiceTemplateResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateInvoiceTemplate",
 }));
 
 export type UpdatePaymentError = NotFound | UnprocessableEntity | MollieOpError;
@@ -12432,8 +12949,8 @@ export const updatePayment: API.OperationMethod<
   UpdatePaymentError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdatePaymentRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<UpdatePaymentResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<UpdatePaymentRequest>,
+  output: __S(2961, __c185, 1) as any as S.Schema<UpdatePaymentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12450,8 +12967,8 @@ export const updatePaymentLink: API.OperationMethod<
   UpdatePaymentLinkError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<UpdatePaymentLinkRequest>,
-  output: __S(1136, __c71, 0) as any as S.Schema<UpdatePaymentLinkResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<UpdatePaymentLinkRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<UpdatePaymentLinkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12468,8 +12985,8 @@ export const updateProfile: API.OperationMethod<
   UpdateProfileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdateProfileRequest>,
-  output: __S(1233, __c77, 1) as any as S.Schema<UpdateProfileResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<UpdateProfileRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<UpdateProfileResponse>,
   errors: [Forbidden, NotFound, Gone, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12486,8 +13003,8 @@ export const updateSalesInvoice: API.OperationMethod<
   UpdateSalesInvoiceError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(849, __c53, 1) as any as S.Schema<UpdateSalesInvoiceRequest>,
-  output: __S(1393, __c87, 1) as any as S.Schema<UpdateSalesInvoiceResponse>,
+  input: __S(1105, __c69, 1) as any as S.Schema<UpdateSalesInvoiceRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<UpdateSalesInvoiceResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12504,7 +13021,7 @@ export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdateSubscriptionRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<UpdateSubscriptionResponse>,
   errors: [NotFound],
   serviceErrors: MollieServiceErrors,
@@ -12512,6 +13029,24 @@ export const updateSubscription: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSubscription",
+}));
+
+export type UpdateTaxSchemeError = Forbidden | NotFound | UnprocessableEntity | MollieOpError;
+/** Update tax scheme > U+1F6A7 Beta feature > > This feature is currently in private beta, and the final specification may still change. To > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com). Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again -- this endpoint does not merge partial updates into the existing configuration. */
+export const updateTaxScheme: API.OperationMethod<
+  UpdateTaxSchemeRequest,
+  UpdateTaxSchemeResponse,
+  UpdateTaxSchemeError,
+  MollieOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1136, __c71, 0) as any as S.Schema<UpdateTaxSchemeRequest>,
+  output: __S(3456, __c216, 0) as any as S.Schema<UpdateTaxSchemeResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: MollieServiceErrors,
+  protocol: MollieProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTaxScheme",
 }));
 
 export type UpdateWebhookError = NotFound | UnprocessableEntity | MollieOpError;
@@ -12522,8 +13057,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(3024, __c189, 0) as any as S.Schema<EntityWebhook>,
+  input: __S(1152, __c72, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(3424, __c214, 0) as any as S.Schema<EntityWebhook>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12540,8 +13075,8 @@ export const uploadFile: API.OperationMethod<
   UploadFileError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<UploadFileRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<EntityFile>,
+  input: __S(1168, __c73, 0) as any as S.Schema<UploadFileRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<EntityFile>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12558,8 +13093,8 @@ export const verifyPayee: API.OperationMethod<
   VerifyPayeeError,
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c57, 1) as any as S.Schema<VerifyPayeeRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<VerificationOfPayeeResponse>,
+  input: __S(1185, __c74, 1) as any as S.Schema<VerifyPayeeRequest>,
+  output: __S(1187, __c74, 3) as any as S.Schema<VerificationOfPayeeResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -12630,9 +13165,9 @@ function __c3(j: number): any {
         S.Struct({
           self: __S(0, __c0, 0),
           customer: __S(0, __c0, 0),
-          mandate: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          mandate: S.optional(S.NullOr(__S(2560, __c160, 0))),
           profile: __S(0, __c0, 0),
-          payments: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          payments: S.optional(S.NullOr(__S(2560, __c160, 0))),
           documentation: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "CancelSubscriptionResponseLinks" });
@@ -12643,7 +13178,7 @@ function __c3(j: number): any {
           id: S.String,
           mode: S.String,
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           times: S.NullOr(S.Number),
           timesRemaining: S.NullOr(S.Number),
           interval: S.String,
@@ -12651,7 +13186,7 @@ function __c3(j: number): any {
           nextPaymentDate: S.optional(S.NullOr(S.String)),
           description: S.String,
           method: S.NullOr(S.String),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           metadata: S.NullOr(S.Unknown),
           webhookUrl: S.NullOr(S.String),
           customerId: S.String,
@@ -12664,6 +13199,396 @@ function __c3(j: number): any {
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          embed: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/captures", code: 200 })),
+      ).annotate({ identifier: "ListCapturesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.optional(S.String),
+          id: S.optional(S.String),
+          mode: S.optional(S.String),
+          description: S.optional(S.String),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          status: S.optional(S.String),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          paymentId: S.optional(S.String),
+          shipmentId: S.optional(S.NullOr(S.String)),
+          settlementId: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.String),
+          _links: S.optional(__S(80, __c5, 0)),
+        }),
+      ).annotate({ identifier: "ListEntityCaptureOutput" });
+    case 2:
+      return S.Array(__S(65, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          captures: __S(66, __c4, 2),
+        }),
+      ).annotate({ identifier: "ListCapturesResponseEmbedded" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(67, __c4, 3),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListCapturesResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          payment: __S(0, __c0, 0),
+          settlement: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          shipment: S.optional(S.NullOr(__S(2560, __c160, 0))),
+        }),
+      ).annotate({ identifier: "ListEntityCaptureOutputLinks" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          embed: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/chargebacks", code: 200 })),
+      ).annotate({ identifier: "ListChargebacksRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          embed: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/clients", code: 200 })),
+      ).annotate({ identifier: "ListClientsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          organization: S.optional(__S(0, __c0, 0)),
+          onboarding: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "ListClientsResponseEmbeddedClientsItemLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          commission: S.optional(S.NullOr(__S(2272, __c142, 0))),
+          organizationCreatedAt: S.optional(S.String),
+          _links: __S(113, __c7, 1),
+          _embedded: S.optional(__S(2273, __c142, 1)),
+        }),
+      ).annotate({ identifier: "ListClientsResponseEmbeddedClientsItem" });
+    case 3:
+      return S.Array(__S(114, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clients: S.optional(__S(115, __c7, 3)),
+        }),
+      ).annotate({ identifier: "ListClientsResponseEmbedded" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          _embedded: __S(116, __c7, 4),
+          _links: S.optional(__S(3536, __c221, 0)),
+        }),
+      ).annotate({ identifier: "ListClientsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/connect/balance-transfers", code: 200 })),
+      ).annotate({ identifier: "ListConnectBalanceTransfersRequest" });
+    case 1:
+      return S.Array(__S(881, __c55, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          connect_balance_transfers: __S(129, __c8, 1),
+        }),
+      ).annotate({ identifier: "ListConnectBalanceTransfersResponseEmbedded" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(130, __c8, 2),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListConnectBalanceTransfersResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customerId: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          profileId: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/customers/{customerId}/payments", code: 200 })),
+      ).annotate({ identifier: "ListCustomerPaymentsRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          checkout: S.optional(__S(0, __c0, 0)),
+          mobileAppCheckout: S.optional(__S(0, __c0, 0)),
+          changePaymentState: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          dashboard: __S(0, __c0, 0),
+          refunds: S.optional(__S(0, __c0, 0)),
+          chargebacks: S.optional(__S(0, __c0, 0)),
+          captures: S.optional(__S(0, __c0, 0)),
+          settlement: S.optional(__S(0, __c0, 0)),
+          customer: S.optional(__S(0, __c0, 0)),
+          mandate: S.optional(__S(0, __c0, 0)),
+          subscription: S.optional(__S(0, __c0, 0)),
+          order: S.optional(__S(0, __c0, 0)),
+          terminal: S.optional(__S(0, __c0, 0)),
+          status: S.optional(__S(0, __c0, 0)),
+          payOnline: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "ListPaymentResponseOutputLinks" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          description: S.String,
+          amount: __S(2576, __c161, 0),
+          amountRefunded: S.optional(__S(2576, __c161, 0)),
+          amountRemaining: S.optional(__S(2576, __c161, 0)),
+          amountCaptured: S.optional(__S(2576, __c161, 0)),
+          amountChargedBack: S.optional(__S(2576, __c161, 0)),
+          redirectUrl: S.optional(S.NullOr(S.String)),
+          cancelUrl: S.optional(S.NullOr(S.String)),
+          webhookUrl: S.optional(S.NullOr(S.String)),
+          lines: S.optional(S.NullOr(__S(2946, __c184, 2))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
+          locale: S.optional(S.NullOr(S.String)),
+          countryCode: S.optional(S.NullOr(S.String)),
+          method: S.optional(S.Unknown),
+          restrictPaymentMethodsToCountry: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          captureMode: S.optional(S.NullOr(S.String)),
+          captureDelay: S.optional(S.NullOr(S.String)),
+          captureBefore: S.optional(S.NullOr(S.String)),
+          applicationFee: S.optional(S.NullOr(__S(2848, __c178, 0))),
+          routing: S.optional(S.NullOr(__S(2948, __c184, 4))),
+          sequenceType: S.String,
+          subscriptionId: S.optional(S.NullOr(S.String)),
+          mandateId: S.optional(S.NullOr(S.String)),
+          customerId: S.optional(S.NullOr(S.String)),
+          profileId: S.String,
+          settlementId: S.optional(S.NullOr(S.String)),
+          orderId: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          statusReason: S.optional(S.NullOr(__S(2949, __c184, 5))),
+          isCancelable: S.optional(S.NullOr(S.Boolean)),
+          details: S.optional(S.NullOr(__S(2951, __c184, 7))),
+          createdAt: S.String,
+          authorizedAt: S.optional(S.NullOr(S.String)),
+          paidAt: S.optional(S.NullOr(S.String)),
+          canceledAt: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          expiredAt: S.optional(S.NullOr(S.String)),
+          failedAt: S.optional(S.NullOr(S.String)),
+          _links: __S(160, __c10, 0),
+        }),
+      ).annotate({ identifier: "ListPaymentResponseOutput" });
+    case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          payments: S.optional(__S(177, __c11, 1)),
+        }),
+      ).annotate({ identifier: "ListCustomerPaymentsResponseEmbedded" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(178, __c11, 2),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListCustomerPaymentsResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/customers", code: 200 })),
+      ).annotate({ identifier: "ListCustomersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          dashboard: __S(0, __c0, 0),
+          payments: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          mandates: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          subscriptions: S.optional(S.NullOr(__S(2560, __c160, 0))),
+        }),
+      ).annotate({ identifier: "ListCustomerResponseOutputLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          name: S.NullOr(S.String),
+          email: S.NullOr(S.String),
+          locale: S.NullOr(S.String),
+          metadata: S.NullOr(S.Unknown),
+          createdAt: S.String,
+          _links: __S(193, __c12, 1),
+        }),
+      ).annotate({ identifier: "ListCustomerResponseOutput" });
+    case 3:
+      return S.Array(__S(194, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          customers: __S(195, __c12, 3),
+        }),
+      ).annotate({ identifier: "ListCustomersResponseEmbedded" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(196, __c12, 4),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListCustomersResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          disputeId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/disputes/{disputeId}/defenses", code: 200 })),
+      ).annotate({ identifier: "ListDefensesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          createdAt: S.String,
+          submitter: S.String,
+          status: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          evidence: __S(2433, __c152, 1),
+          _links: __S(3648, __c228, 0),
+        }),
+      ).annotate({ identifier: "ListEntityDisputeDefense" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          disputeDefenses: S.optional(__S(210, __c13, 2)),
+        }),
+      ).annotate({ identifier: "ListDefensesResponseEmbedded" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          _embedded: S.optional(__S(211, __c13, 3)),
+          _links: S.optional(__S(3536, __c221, 0)),
+        }),
+      ).annotate({ identifier: "ListDefensesResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12701,19 +13626,19 @@ function __c4(j: number): any {
           createdAt: S.String,
           updatedAt: S.String,
           responseDueBefore: S.String,
-          reason: __S(2096, __c131, 0),
+          reason: __S(2464, __c154, 0),
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           paymentId: S.String,
-          _links: __S(65, __c4, 1),
+          _links: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "ListEntityDispute" });
     case 3:
-      return S.Array(__S(66, __c4, 2));
+      return S.Array(__S(226, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          disputes: S.optional(__S(67, __c4, 3)),
+          disputes: S.optional(__S(227, __c14, 3)),
         }),
       ).annotate({ identifier: "ListDisputesResponseEmbedded" });
     case 5:
@@ -12721,13 +13646,13 @@ function __c4(j: number): any {
         S.Struct({
           count: S.optional(S.Number),
           updatedUntil: S.optional(S.NullOr(S.String)),
-          _embedded: S.optional(__S(68, __c4, 4)),
-          _links: S.optional(__S(3072, __c192, 0)),
+          _embedded: S.optional(__S(228, __c14, 4)),
+          _links: S.optional(__S(3536, __c221, 0)),
         }),
       ).annotate({ identifier: "ListDisputesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12735,18 +13660,18 @@ function __c5(j: number): any {
           resource: S.optional(S.String),
           id: S.optional(S.String),
           mode: S.optional(S.String),
-          debtor: S.optional(__S(2257, __c141, 1)),
-          creditor: S.optional(__S(2257, __c141, 1)),
-          amount: S.optional(__S(2320, __c145, 0)),
+          debtor: S.optional(__S(2513, __c157, 1)),
+          creditor: S.optional(__S(2513, __c157, 1)),
+          amount: S.optional(__S(2576, __c161, 0)),
           description: S.optional(S.NullOr(S.String)),
           scheduledExecutionDate: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
-          statusReason: S.optional(S.NullOr(__S(2336, __c146, 0))),
+          statusReason: S.optional(S.NullOr(__S(2592, __c162, 0))),
           createdAt: S.optional(S.String),
           approvedAt: S.optional(S.NullOr(S.String)),
           declinedAt: S.optional(S.NullOr(S.String)),
           deletedAt: S.optional(S.NullOr(S.String)),
-          _links: S.optional(__S(2288, __c143, 0)),
+          _links: S.optional(__S(2544, __c159, 0)),
         }),
       ).annotate({ identifier: "EntityDraftTransferResponseOutput" });
     case 1:
@@ -12764,24 +13689,24 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/business-accounts/draft-transfers", code: 200 })),
       ).annotate({ identifier: "ListDraftTransfersRequest" });
     case 2:
-      return S.Array(__S(80, __c5, 0));
+      return S.Array(__S(240, __c15, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          draft_transfers: __S(82, __c5, 2),
+          draft_transfers: __S(242, __c15, 2),
         }),
       ).annotate({ identifier: "ListDraftTransfersResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(83, __c5, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(243, __c15, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListDraftTransfersResponse" });
   }
 }
-function __c6(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12810,28 +13735,82 @@ function __c6(j: number): any {
           profileId: S.optional(S.String),
           status: S.String,
           statusReason: S.optional(S.NullOr(S.String)),
-          _links: __S(3216, __c201, 0),
+          _links: __S(3648, __c228, 0),
         }),
       ).annotate({ identifier: "ListEntityFile" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(98, __c6, 2)),
+          files: S.optional(__S(258, __c16, 2)),
         }),
       ).annotate({ identifier: "ListFilesResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _embedded: S.optional(__S(99, __c6, 3)),
+          _embedded: S.optional(__S(259, __c16, 3)),
           count: S.optional(S.Number),
-          _links: S.optional(__S(3072, __c192, 0)),
+          _links: S.optional(__S(3536, __c221, 0)),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          name: S.String,
+          currency: S.String,
+          testmode: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/business-accounts/accounts", code: 200 })),
+      ).annotate({ identifier: "CreateBusinessAccountRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total: __S(2576, __c161, 0),
+        }),
+      ).annotate({ identifier: "Balance" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountHolderName: S.String,
+          name: S.optional(S.String),
+          currency: S.String,
+          iban: S.String,
+          bic: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccountDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          accountDetails: __S(304, __c19, 0),
+          balance: __S(288, __c18, 0),
+          status: S.String,
+          mode: S.String,
+          createdAt: S.String,
+          _links: __S(3168, __c198, 0),
+        }),
+      ).annotate({ identifier: "CreateBusinessAccountResponse" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12863,35 +13842,79 @@ function __c7(j: number): any {
           reference: S.String,
           vatNumber: S.NullOr(S.String),
           status: S.String,
-          netAmount: __S(2320, __c145, 0),
-          vatAmount: __S(2320, __c145, 0),
-          grossAmount: __S(2320, __c145, 0),
-          lines: __S(2193, __c137, 1),
+          netAmount: __S(2576, __c161, 0),
+          vatAmount: __S(2576, __c161, 0),
+          grossAmount: __S(2576, __c161, 0),
+          lines: __S(2673, __c167, 1),
           issuedAt: S.String,
           paidAt: S.optional(S.NullOr(S.String)),
           dueAt: S.optional(S.NullOr(S.String)),
-          _links: __S(113, __c7, 1),
+          _links: __S(321, __c20, 1),
         }),
       ).annotate({ identifier: "ListEntityInvoice" });
     case 3:
-      return S.Array(__S(114, __c7, 2));
+      return S.Array(__S(322, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          invoices: __S(115, __c7, 3),
+          invoices: __S(323, __c20, 3),
         }),
       ).annotate({ identifier: "ListInvoicesResponseEmbedded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(116, __c7, 4),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(324, __c20, 4),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListInvoicesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/connect/invoice-templates", code: 200 })),
+      ).annotate({ identifier: "ListInvoiceTemplatesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          name: S.String,
+          locale: S.String,
+          memo: S.NullOr(S.String),
+          deliveryMethods: __S(2880, __c180, 0),
+          _links: __S(1712, __c107, 0),
+        }),
+      ).annotate({ identifier: "ListEntityInvoiceTemplate" });
+    case 2:
+      return S.Array(__S(337, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceTemplates: __S(338, __c21, 2),
+        }),
+      ).annotate({ identifier: "ListInvoiceTemplatesResponseEmbedded" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(339, __c21, 3),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListInvoiceTemplatesResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12900,7 +13923,7 @@ function __c8(j: number): any {
           from: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          scopes: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          scopes: S.optional(__S(2880, __c180, 0).pipe(T.Query())),
           testmode: S.optional(S.Boolean.pipe(T.Query())),
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
@@ -12923,42 +13946,42 @@ function __c8(j: number): any {
           id: S.String,
           mode: S.String,
           method: S.String,
-          details: __S(1072, __c67, 0),
+          details: __S(1344, __c84, 0),
           signatureDate: S.NullOr(S.String),
           mandateReference: S.NullOr(S.String),
-          scopes: S.optional(S.NullOr(__S(2592, __c162, 0))),
+          scopes: S.optional(S.NullOr(__S(2880, __c180, 0))),
           status: S.String,
           customerId: S.String,
           createdAt: S.String,
-          _links: __S(129, __c8, 1),
+          _links: __S(353, __c22, 1),
         }),
       ).annotate({ identifier: "ListMandateResponseOutput" });
     case 3:
-      return S.Array(__S(130, __c8, 2));
+      return S.Array(__S(354, __c22, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          mandates: __S(131, __c8, 3),
+          mandates: __S(355, __c22, 3),
         }),
       ).annotate({ identifier: "ListMandatesResponseEmbedded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(132, __c8, 4),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(356, __c22, 4),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListMandatesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sequenceType: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          amount: S.optional(__S(2320, __c145, 0).pipe(T.Query())),
+          amount: S.optional(__S(2576, __c161, 0).pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           billingCountry: S.optional(S.String.pipe(T.Query())),
           includeWallets: S.optional(S.String.pipe(T.Query())),
@@ -12979,33 +14002,33 @@ function __c9(j: number): any {
           resource: S.String,
           id: S.NullOr(S.String),
           description: S.String,
-          minimumAmount: __S(2320, __c145, 0),
-          maximumAmount: S.NullOr(__S(2320, __c145, 0)),
-          image: __S(1680, __c105, 0),
+          minimumAmount: __S(2576, __c161, 0),
+          maximumAmount: S.NullOr(__S(2576, __c161, 0)),
+          image: __S(2032, __c127, 0),
           status: S.NullOr(S.String),
-          issuers: S.optional(__S(1683, __c105, 3)),
-          _links: __S(1440, __c90, 0),
+          issuers: S.optional(__S(2035, __c127, 3)),
+          _links: __S(1712, __c107, 0),
         }),
       ).annotate({ identifier: "ListEntityMethod" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          methods: __S(146, __c9, 2),
+          methods: __S(370, __c23, 2),
         }),
       ).annotate({ identifier: "ListMethodsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(147, __c9, 3),
-          _links: __S(2912, __c182, 0),
+          _embedded: __S(371, __c23, 3),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "ListMethodsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13022,24 +14045,24 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/disputes", code: 200 })),
       ).annotate({ identifier: "ListPaymentDisputesRequest" });
     case 1:
-      return S.Array(__S(2119, __c132, 7));
+      return S.Array(__S(2487, __c155, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disputes: S.optional(__S(161, __c10, 1)),
+          disputes: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "ListPaymentDisputesResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          _embedded: S.optional(__S(162, __c10, 2)),
-          _links: S.optional(__S(3072, __c192, 0)),
+          _embedded: S.optional(__S(386, __c24, 2)),
+          _links: S.optional(__S(3536, __c221, 0)),
         }),
       ).annotate({ identifier: "ListPaymentDisputesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13060,7 +14083,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListPaymentLinkPaymentsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13069,24 +14092,24 @@ function __c12(j: number): any {
           id: S.optional(S.String),
           mode: S.optional(S.String),
           description: S.optional(S.String),
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          minimumAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          minimumAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
           archived: S.optional(S.Boolean),
           redirectUrl: S.optional(S.NullOr(S.String)),
           webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(1121, __c70, 1))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           profileId: S.optional(S.NullOr(S.String)),
           reusable: S.optional(S.NullOr(S.Boolean)),
           createdAt: S.optional(S.String),
           paidAt: S.optional(S.NullOr(S.String)),
           expiresAt: S.optional(S.NullOr(S.String)),
-          allowedMethods: S.optional(S.NullOr(__S(2592, __c162, 0))),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          allowedMethods: S.optional(S.NullOr(__S(2880, __c180, 0))),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           sequenceType: S.optional(S.String),
           customerId: S.optional(S.NullOr(S.String)),
-          _links: S.optional(__S(1122, __c70, 2)),
+          _links: S.optional(__S(1394, __c87, 2)),
         }),
       ).annotate({ identifier: "EntityPaymentLinkOutput" });
     case 1:
@@ -13103,24 +14126,24 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/payment-links", code: 200 })),
       ).annotate({ identifier: "ListPaymentLinksRequest" });
     case 2:
-      return S.Array(__S(192, __c12, 0));
+      return S.Array(__S(416, __c26, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          payment_links: S.optional(__S(194, __c12, 2)),
+          payment_links: S.optional(__S(418, __c26, 2)),
         }),
       ).annotate({ identifier: "ListPaymentLinksResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(195, __c12, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(419, __c26, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListPaymentLinksResponse" });
   }
 }
-function __c13(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13140,86 +14163,32 @@ function __c13(j: number): any {
           resource: S.String,
           id: S.String,
           paymentId: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.String,
-          destination: __S(2624, __c164, 0),
+          destination: __S(2912, __c182, 0),
           createdAt: S.String,
-          _links: __S(2672, __c167, 0),
+          _links: __S(2928, __c183, 0),
         }),
       ).annotate({ identifier: "ListRouteGetResponseOutput" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          routes: __S(210, __c13, 2),
+          routes: __S(434, __c27, 2),
         }),
       ).annotate({ identifier: "ListPaymentRoutesResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(211, __c13, 3),
-          _links: __S(1728, __c108, 0),
+          _embedded: __S(435, __c27, 3),
+          _links: __S(2080, __c130, 0),
         }),
       ).annotate({ identifier: "ListPaymentRoutesResponse" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          name: S.String,
-          currency: S.String,
-          testmode: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/business-accounts/accounts", code: 200 })),
-      ).annotate({ identifier: "CreateBusinessAccountRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          total: __S(2320, __c145, 0),
-        }),
-      ).annotate({ identifier: "Balance" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountHolderName: S.String,
-          name: S.optional(S.String),
-          currency: S.String,
-          iban: S.String,
-          bic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccountDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          accountDetails: __S(256, __c16, 0),
-          balance: __S(240, __c15, 0),
-          status: S.String,
-          mode: S.String,
-          createdAt: S.String,
-          _links: __S(2912, __c182, 0),
-        }),
-      ).annotate({ identifier: "CreateBusinessAccountResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13238,7 +14207,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListPaymentsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13261,37 +14230,87 @@ function __c18(j: number): any {
           resource: S.String,
           id: S.String,
           balanceId: S.String,
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
           description: S.optional(S.NullOr(S.String)),
           status: S.String,
-          statusReason: __S(2336, __c146, 0),
+          statusReason: __S(2592, __c162, 0),
           createdAt: S.String,
           initiatedAt: S.optional(S.NullOr(S.String)),
           completedAt: S.optional(S.NullOr(S.String)),
           canceledAt: S.optional(S.NullOr(S.String)),
           mode: S.String,
-          _links: S.optional(__S(1440, __c90, 0)),
+          _links: S.optional(__S(1712, __c107, 0)),
         }),
       ).annotate({ identifier: "ListEntityPayoutOutput" });
     case 2:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          payouts: __S(290, __c18, 2),
+          payouts: __S(466, __c29, 2),
         }),
       ).annotate({ identifier: "ListPayoutsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(291, __c18, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(467, __c29, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListPayoutsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          description: S.optional(S.String),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          testmode: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/payments/{paymentId}/captures", code: 200 })),
+      ).annotate({ identifier: "CreateCaptureRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          payment: __S(0, __c0, 0),
+          settlement: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          shipment: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          documentation: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "CreateCaptureResponseLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          description: S.optional(S.String),
+          amount: S.NullOr(__S(2576, __c161, 0)),
+          status: S.String,
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          paymentId: S.String,
+          shipmentId: S.optional(S.NullOr(S.String)),
+          settlementId: S.optional(S.NullOr(S.String)),
+          createdAt: S.String,
+          _links: __S(496, __c31, 0),
+        }),
+      ).annotate({ identifier: "CreateCaptureResponse" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13310,28 +14329,28 @@ function __c19(j: number): any {
           id: S.String,
           description: S.String,
           granted: S.Boolean,
-          _links: __S(1440, __c90, 0),
+          _links: __S(1712, __c107, 0),
         }),
       ).annotate({ identifier: "ListEntityPermission" });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          permissions: __S(306, __c19, 2),
+          permissions: __S(514, __c32, 2),
         }),
       ).annotate({ identifier: "ListPermissionsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(307, __c19, 3),
-          _links: __S(2912, __c182, 0),
+          _embedded: __S(515, __c32, 3),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "ListPermissionsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13368,33 +14387,33 @@ function __c20(j: number): any {
           email: S.String,
           phone: S.String,
           description: S.optional(S.String),
-          countriesOfActivity: S.optional(__S(1248, __c78, 0)),
+          countriesOfActivity: S.optional(__S(1520, __c95, 0)),
           businessCategory: S.NullOr(S.String),
           status: S.String,
-          review: S.optional(__S(1216, __c76, 0)),
+          review: S.optional(__S(1488, __c93, 0)),
           createdAt: S.String,
-          _links: __S(321, __c20, 1),
+          _links: __S(529, __c33, 1),
         }),
       ).annotate({ identifier: "ListProfileResponse" });
     case 3:
-      return S.Array(__S(322, __c20, 2));
+      return S.Array(__S(530, __c33, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          profiles: __S(323, __c20, 3),
+          profiles: __S(531, __c33, 3),
         }),
       ).annotate({ identifier: "ListProfilesResponseEmbedded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(324, __c20, 4),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(532, __c33, 4),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListProfilesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13413,7 +14432,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListRefundsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13451,48 +14470,48 @@ function __c22(j: number): any {
           vatScheme: S.optional(S.String),
           vatMode: S.optional(S.String),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          metadata: S.optional(S.NullOr(__S(2864, __c179, 0))),
           paymentTerm: S.optional(S.NullOr(S.String)),
           paymentDetails: S.optional(S.Unknown),
-          emailDetails: S.optional(S.NullOr(__S(1376, __c86, 0))),
+          emailDetails: S.optional(S.NullOr(__S(1648, __c103, 0))),
           customerId: S.optional(S.String),
           mandateId: S.optional(S.String),
           recipientIdentifier: S.optional(S.String),
-          recipient: S.optional(S.NullOr(__S(1380, __c86, 4))),
-          lines: S.optional(S.NullOr(__S(1379, __c86, 3))),
-          discount: S.optional(S.NullOr(__S(1377, __c86, 1))),
+          recipient: S.optional(S.NullOr(__S(1652, __c103, 4))),
+          lines: S.optional(S.NullOr(__S(1651, __c103, 3))),
+          discount: S.optional(S.NullOr(__S(1649, __c103, 1))),
           isEInvoice: S.optional(S.Boolean),
-          amountDue: S.optional(__S(2320, __c145, 0)),
-          subtotalAmount: S.optional(__S(2320, __c145, 0)),
-          totalAmount: S.optional(__S(2320, __c145, 0)),
-          totalVatAmount: S.optional(__S(2320, __c145, 0)),
-          discountedSubtotalAmount: S.optional(__S(2320, __c145, 0)),
+          amountDue: S.optional(__S(2576, __c161, 0)),
+          subtotalAmount: S.optional(__S(2576, __c161, 0)),
+          totalAmount: S.optional(__S(2576, __c161, 0)),
+          totalVatAmount: S.optional(__S(2576, __c161, 0)),
+          discountedSubtotalAmount: S.optional(__S(2576, __c161, 0)),
           createdAt: S.optional(S.String),
           issuedAt: S.optional(S.NullOr(S.String)),
           paidAt: S.optional(S.NullOr(S.String)),
           dueAt: S.optional(S.NullOr(S.String)),
-          _links: S.optional(__S(353, __c22, 1)),
+          _links: S.optional(__S(561, __c35, 1)),
         }),
       ).annotate({ identifier: "ListSalesInvoiceResponseOutput" });
     case 3:
-      return S.Array(__S(354, __c22, 2));
+      return S.Array(__S(562, __c35, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          invoices: S.optional(__S(355, __c22, 3)),
+          invoices: S.optional(__S(563, __c35, 3)),
         }),
       ).annotate({ identifier: "ListSalesInvoicesResponseEmbedded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          _embedded: __S(356, __c22, 4),
-          _links: S.optional(__S(3072, __c192, 0)),
+          _embedded: __S(564, __c35, 4),
+          _links: S.optional(__S(3536, __c221, 0)),
         }),
       ).annotate({ identifier: "ListSalesInvoicesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13517,36 +14536,36 @@ function __c23(j: number): any {
           id: S.String,
           mode: S.String,
           description: S.optional(S.String),
-          amount: S.NullOr(__S(2320, __c145, 0)),
+          amount: S.NullOr(__S(2576, __c161, 0)),
           status: S.String,
           metadata: S.optional(S.NullOr(S.Unknown)),
           paymentId: S.String,
           shipmentId: S.optional(S.NullOr(S.String)),
           settlementId: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
-          _links: __S(3344, __c209, 0),
-          settlementAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          _links: __S(80, __c5, 0),
+          settlementAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
         }),
       ).annotate({ identifier: "ListSettlementCaptureResponseOutput" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          captures: __S(370, __c23, 2),
+          captures: __S(578, __c36, 2),
         }),
       ).annotate({ identifier: "ListSettlementCapturesResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(371, __c23, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(579, __c36, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListSettlementCapturesResponse" });
   }
 }
-function __c24(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13570,36 +14589,36 @@ function __c24(j: number): any {
         S.Struct({
           resource: S.String,
           id: S.String,
-          amount: __S(2320, __c145, 0),
-          reason: S.optional(S.NullOr(__S(1872, __c117, 0))),
+          amount: __S(2576, __c161, 0),
+          reason: S.optional(S.NullOr(__S(2240, __c140, 0))),
           paymentId: S.String,
           settlementId: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           reversedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(3088, __c193, 0),
+          _links: __S(3520, __c220, 0),
           mode: S.optional(S.String),
-          settlementAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          settlementAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
         }),
       ).annotate({ identifier: "ListSettlementChargebackResponse" });
     case 2:
-      return S.Array(__S(385, __c24, 1));
+      return S.Array(__S(593, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chargebacks: __S(386, __c24, 2),
+          chargebacks: __S(594, __c37, 2),
         }),
       ).annotate({ identifier: "ListSettlementChargebacksResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(387, __c24, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(595, __c37, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListSettlementChargebacksResponse" });
   }
 }
-function __c25(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13625,17 +14644,17 @@ function __c25(j: number): any {
           id: S.String,
           mode: S.String,
           description: S.String,
-          amount: __S(2320, __c145, 0),
-          amountRefunded: S.optional(__S(2320, __c145, 0)),
-          amountRemaining: S.optional(__S(2320, __c145, 0)),
-          amountCaptured: S.optional(__S(2320, __c145, 0)),
-          amountChargedBack: S.optional(__S(2320, __c145, 0)),
+          amount: __S(2576, __c161, 0),
+          amountRefunded: S.optional(__S(2576, __c161, 0)),
+          amountRemaining: S.optional(__S(2576, __c161, 0)),
+          amountCaptured: S.optional(__S(2576, __c161, 0)),
+          amountChargedBack: S.optional(__S(2576, __c161, 0)),
           redirectUrl: S.optional(S.NullOr(S.String)),
           cancelUrl: S.optional(S.NullOr(S.String)),
           webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(2690, __c168, 2))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(2946, __c184, 2))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           locale: S.optional(S.NullOr(S.String)),
           countryCode: S.optional(S.NullOr(S.String)),
           method: S.optional(S.Unknown),
@@ -13644,8 +14663,8 @@ function __c25(j: number): any {
           captureMode: S.optional(S.NullOr(S.String)),
           captureDelay: S.optional(S.NullOr(S.String)),
           captureBefore: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(S.NullOr(__S(2560, __c160, 0))),
-          routing: S.optional(S.NullOr(__S(2692, __c168, 4))),
+          applicationFee: S.optional(S.NullOr(__S(2848, __c178, 0))),
+          routing: S.optional(S.NullOr(__S(2948, __c184, 4))),
           sequenceType: S.String,
           subscriptionId: S.optional(S.NullOr(S.String)),
           mandateId: S.optional(S.NullOr(S.String)),
@@ -13654,9 +14673,9 @@ function __c25(j: number): any {
           settlementId: S.optional(S.NullOr(S.String)),
           orderId: S.optional(S.NullOr(S.String)),
           status: S.String,
-          statusReason: S.optional(S.NullOr(__S(2693, __c168, 5))),
+          statusReason: S.optional(S.NullOr(__S(2949, __c184, 5))),
           isCancelable: S.optional(S.NullOr(S.Boolean)),
-          details: S.optional(S.NullOr(__S(2695, __c168, 7))),
+          details: S.optional(S.NullOr(__S(2951, __c184, 7))),
           createdAt: S.String,
           authorizedAt: S.optional(S.NullOr(S.String)),
           paidAt: S.optional(S.NullOr(S.String)),
@@ -13664,29 +14683,29 @@ function __c25(j: number): any {
           expiresAt: S.optional(S.NullOr(S.String)),
           expiredAt: S.optional(S.NullOr(S.String)),
           failedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(3424, __c214, 0),
-          settlementAmount: S.optional(__S(2320, __c145, 0)),
+          _links: __S(160, __c10, 0),
+          settlementAmount: S.optional(__S(2576, __c161, 0)),
         }),
       ).annotate({ identifier: "ListSettlementPaymentResponseOutput" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(609, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          payments: S.optional(__S(402, __c25, 2)),
+          payments: S.optional(__S(610, __c38, 2)),
         }),
       ).annotate({ identifier: "ListSettlementPaymentsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(403, __c25, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(611, __c38, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListSettlementPaymentsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13711,87 +14730,37 @@ function __c26(j: number): any {
           id: S.String,
           mode: S.String,
           description: S.NullOr(S.String),
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           metadata: S.NullOr(S.Unknown),
           paymentId: S.String,
           settlementId: S.optional(S.NullOr(S.String)),
           status: S.String,
           createdAt: S.String,
-          externalReference: S.optional(__S(1312, __c82, 0)),
-          routingReversals: S.optional(S.NullOr(__S(1315, __c82, 3))),
-          _links: __S(3088, __c193, 0),
-          settlementAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          externalReference: S.optional(__S(1584, __c99, 0)),
+          routingReversals: S.optional(S.NullOr(__S(1587, __c99, 3))),
+          _links: __S(3520, __c220, 0),
+          settlementAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
         }),
       ).annotate({ identifier: "ListSettlementRefundResponseOutput" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          refunds: __S(418, __c26, 2),
+          refunds: __S(626, __c39, 2),
         }),
       ).annotate({ identifier: "ListSettlementRefundsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(419, __c26, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(627, __c39, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListSettlementRefundsResponse" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          description: S.optional(S.String),
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          testmode: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/payments/{paymentId}/captures", code: 200 })),
-      ).annotate({ identifier: "CreateCaptureRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          payment: __S(0, __c0, 0),
-          settlement: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          shipment: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          documentation: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "CreateCaptureResponseLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          description: S.optional(S.String),
-          amount: S.NullOr(__S(2320, __c145, 0)),
-          status: S.String,
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          paymentId: S.String,
-          shipmentId: S.optional(S.NullOr(S.String)),
-          settlementId: S.optional(S.NullOr(S.String)),
-          createdAt: S.String,
-          _links: __S(448, __c28, 0),
-        }),
-      ).annotate({ identifier: "CreateCaptureResponse" });
-  }
-}
-function __c29(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13810,24 +14779,24 @@ function __c29(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/settlements", code: 200 })),
       ).annotate({ identifier: "ListSettlementsRequest" });
     case 1:
-      return S.Array(__S(2817, __c176, 1));
+      return S.Array(__S(3249, __c203, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settlements: __S(465, __c29, 1),
+          settlements: __S(641, __c40, 1),
         }),
       ).annotate({ identifier: "ListSettlementsResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(466, __c29, 2),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(642, __c40, 2),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListSettlementsResponse" });
   }
 }
-function __c30(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13854,7 +14823,63 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ListSubscriptionPaymentsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          givenName: S.String,
+          familyName: S.String,
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateClientLinkRequestOwner" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          streetAndNumber: S.optional(S.NullOr(S.String)),
+          postalCode: S.optional(S.NullOr(S.String)),
+          city: S.optional(S.NullOr(S.String)),
+          country: S.String,
+        }),
+      ).annotate({ identifier: "CreateClientLinkRequestAddress" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          owner: __S(672, __c42, 0),
+          name: S.String,
+          address: __S(673, __c42, 1),
+          registrationNumber: S.optional(S.NullOr(S.String)),
+          vatNumber: S.optional(S.NullOr(S.String)),
+          legalEntity: S.optional(S.String),
+          registrationOffice: S.optional(S.String),
+          incorporationDate: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/client-links", code: 200 })),
+      ).annotate({ identifier: "CreateClientLinkRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(__S(0, __c0, 0)),
+          clientLink: S.optional(__S(0, __c0, 0)),
+          documentation: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "CreateClientLinkResponseLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          _links: __S(675, __c42, 3),
+        }),
+      ).annotate({ identifier: "CreateClientLinkResponse" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13875,7 +14900,48 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListSubscriptionsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/connect/tax-schemes", code: 200 })),
+      ).annotate({ identifier: "ListTaxSchemesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          transactionFees: __S(1777, __c111, 1),
+          _links: __S(1712, __c107, 0),
+        }),
+      ).annotate({ identifier: "ListEntityTaxScheme" });
+    case 2:
+      return S.Array(__S(705, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          taxSchemes: __S(706, __c44, 2),
+        }),
+      ).annotate({ identifier: "ListTaxSchemesResponseEmbedded" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          _embedded: __S(707, __c44, 3),
+          _links: __S(3536, __c221, 0),
+        }),
+      ).annotate({ identifier: "ListTaxSchemesResponse" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13897,7 +14963,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           terminal_pairing_codes: S.optional(
-            __S(513, __c32, 1).pipe(T.Body("terminal-pairing-codes")),
+            __S(721, __c45, 1).pipe(T.Body("terminal-pairing-codes")),
           ),
         }),
       ).annotate({ identifier: "ListTerminalPairingCodesResponseEmbedded" });
@@ -13905,13 +14971,13 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          _embedded: __S(514, __c32, 2),
-          _links: S.optional(__S(3072, __c192, 0)),
+          _embedded: __S(722, __c45, 2),
+          _links: S.optional(__S(3536, __c221, 0)),
         }),
       ).annotate({ identifier: "ListTerminalPairingCodesResponse" });
   }
 }
-function __c33(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13942,28 +15008,28 @@ function __c33(j: number): any {
           profileId: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          _links: __S(1440, __c90, 0),
+          _links: __S(1712, __c107, 0),
         }),
       ).annotate({ identifier: "ListEntityTerminal" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          terminals: S.optional(__S(530, __c33, 2)),
+          terminals: S.optional(__S(738, __c46, 2)),
         }),
       ).annotate({ identifier: "ListTerminalsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(531, __c33, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(739, __c46, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListTerminalsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13980,7 +15046,7 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2304, __c144, 0)),
+          self: S.optional(__S(2560, __c160, 0)),
         }),
       ).annotate({ identifier: "ListEntityUnmatchedCreditTransferLinks" });
     case 2:
@@ -13989,35 +15055,35 @@ function __c34(j: number): any {
           resource: S.String,
           id: S.String,
           profileId: S.String,
-          amount: __S(2320, __c145, 0),
-          source: __S(2976, __c186, 0),
-          remittanceInformation: __S(2978, __c186, 2),
+          amount: __S(2576, __c161, 0),
+          source: __S(3376, __c211, 0),
+          remittanceInformation: __S(3378, __c211, 2),
           status: S.String,
           createdAt: S.String,
           expiresAt: S.String,
-          paymentIds: S.optional(__S(1248, __c78, 0)),
-          _links: __S(545, __c34, 1),
+          paymentIds: S.optional(__S(1520, __c95, 0)),
+          _links: __S(753, __c47, 1),
         }),
       ).annotate({ identifier: "ListEntityUnmatchedCreditTransfer" });
     case 3:
-      return S.Array(__S(546, __c34, 2));
+      return S.Array(__S(754, __c47, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          unmatched_credit_transfers: __S(547, __c34, 3).pipe(T.Body("unmatched-credit-transfers")),
+          unmatched_credit_transfers: __S(755, __c47, 3).pipe(T.Body("unmatched-credit-transfers")),
         }),
       ).annotate({ identifier: "ListUnmatchedCreditTransfersResponseEmbedded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(548, __c34, 4),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(756, __c47, 4),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListUnmatchedCreditTransfersResponse" });
   }
 }
-function __c35(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14043,31 +15109,31 @@ function __c35(j: number): any {
           profileId: S.NullOr(S.String),
           createdAt: S.String,
           name: S.String,
-          eventTypes: __S(2592, __c162, 0),
+          eventTypes: __S(2880, __c180, 0),
           status: S.String,
           mode: S.String,
-          _links: __S(1440, __c90, 0),
+          _links: __S(1712, __c107, 0),
         }),
       ).annotate({ identifier: "ListEntityWebhook" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          webhooks: __S(562, __c35, 2),
+          webhooks: __S(770, __c48, 2),
         }),
       ).annotate({ identifier: "ListWebhooksResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(563, __c35, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(771, __c48, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c36(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14078,7 +15144,7 @@ function __c36(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          paymentIds: __S(1248, __c78, 0),
+          paymentIds: __S(1520, __c95, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -14089,12 +15155,12 @@ function __c36(j: number): any {
       ).annotate({ identifier: "MatchUnmatchedCreditTransferRequest" });
   }
 }
-function __c37(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          paymentIds: S.optional(__S(1248, __c78, 0)),
+          paymentIds: S.optional(__S(1520, __c95, 0)),
         }),
       ).annotate({ identifier: "MatchUnmatchedCreditTransferResponseDetails" });
     case 1:
@@ -14106,13 +15172,13 @@ function __c37(j: number): any {
           action: S.String,
           status: S.String,
           createdAt: S.String,
-          details: S.optional(__S(592, __c37, 0)),
-          _links: __S(2992, __c187, 0),
+          details: S.optional(__S(800, __c50, 0)),
+          _links: __S(3392, __c212, 0),
         }),
       ).annotate({ identifier: "MatchUnmatchedCreditTransferResponse" });
   }
 }
-function __c38(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14135,7 +15201,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ReleaseAuthorizationRequest" });
   }
 }
-function __c39(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14151,68 +15217,12 @@ function __c39(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/wallets/applepay/sessions", code: 200 })),
       ).annotate({ identifier: "RequestApplePayPaymentSessionRequest" });
     case 1:
-      return S.suspend(() => __S(2576, __c161, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2864, __c179, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "RequestApplePayPaymentSessionResponse",
       });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.String,
-          givenName: S.String,
-          familyName: S.String,
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateClientLinkRequestOwner" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          streetAndNumber: S.optional(S.NullOr(S.String)),
-          postalCode: S.optional(S.NullOr(S.String)),
-          city: S.optional(S.NullOr(S.String)),
-          country: S.String,
-        }),
-      ).annotate({ identifier: "CreateClientLinkRequestAddress" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          owner: __S(640, __c40, 0),
-          name: S.String,
-          address: __S(641, __c40, 1),
-          registrationNumber: S.optional(S.NullOr(S.String)),
-          vatNumber: S.optional(S.NullOr(S.String)),
-          legalEntity: S.optional(S.String),
-          registrationOffice: S.optional(S.String),
-          incorporationDate: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/client-links", code: 200 })),
-      ).annotate({ identifier: "CreateClientLinkRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(__S(0, __c0, 0)),
-          clientLink: S.optional(__S(0, __c0, 0)),
-          documentation: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "CreateClientLinkResponseLinks" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          _links: __S(643, __c40, 3),
-        }),
-      ).annotate({ identifier: "CreateClientLinkResponse" });
-  }
-}
-function __c41(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14228,7 +15238,58 @@ function __c41(j: number): any {
       ).annotate({ identifier: "RequestTerminalPairingCodeRequest" });
   }
 }
-function __c42(j: number): any {
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          amount: __S(2576, __c161, 0),
+          source: __S(880, __c55, 0),
+          destination: __S(880, __c55, 0),
+          description: S.String,
+          category: S.optional(S.String),
+          metadata: S.optional(__S(2864, __c179, 0)),
+          testmode: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/connect/balance-transfers", code: 200 })),
+      ).annotate({ identifier: "CreateConnectBalanceTransferRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          description: S.String,
+        }),
+      ).annotate({ identifier: "EntityBalanceTransferParty" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          amount: __S(2576, __c161, 0),
+          source: __S(880, __c55, 0),
+          destination: __S(880, __c55, 0),
+          description: S.String,
+          status: S.String,
+          statusReason: __S(2592, __c162, 0),
+          category: S.optional(S.String),
+          metadata: S.optional(__S(2864, __c179, 0)),
+          createdAt: S.String,
+          executedAt: S.optional(S.NullOr(S.String)),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "EntityBalanceTransferResponseOutput" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14249,7 +15310,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ReturnUnmatchedCreditTransferRequest" });
   }
 }
-function __c43(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14272,7 +15333,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "RevokeMandateRequest" });
   }
 }
-function __c44(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14293,13 +15354,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "RevokeTerminalPairingCodeRequest" });
   }
 }
-function __c45(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          address: S.optional(__S(1920, __c120, 0)),
+          address: S.optional(__S(2304, __c144, 0)),
           registrationNumber: S.optional(S.String),
           vatNumber: S.optional(S.NullOr(S.String)),
           vatRegulation: S.optional(S.NullOr(S.String)),
@@ -14324,13 +15385,13 @@ function __c45(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          organization: S.optional(__S(720, __c45, 0)),
-          profile: S.optional(__S(721, __c45, 1)),
+          organization: S.optional(__S(944, __c59, 0)),
+          profile: S.optional(__S(945, __c59, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/onboarding/me", code: 200 })),
       ).annotate({ identifier: "SubmitOnboardingDataRequest" });
   }
 }
-function __c46(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14346,7 +15407,30 @@ function __c46(j: number): any {
       ).annotate({ identifier: "TestWebhookRequest" });
   }
 }
-function __c47(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          taxSchemeId: S.optional(S.NullOr(S.String)),
+          invoiceTemplateId: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v2/clients/{organizationId}/billing-configuration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBillingConfigurationRequest" });
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14366,7 +15450,32 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateCustomerRequest" });
   }
 }
-function __c48(j: number): any {
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceTemplateId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          name: S.optional(S.String),
+          locale: S.optional(S.String),
+          memo: S.optional(S.String),
+          deliveryMethods: S.optional(__S(2880, __c180, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v2/connect/invoice-templates/{invoiceTemplateId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateInvoiceTemplateRequest" });
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14388,14 +15497,14 @@ function __c48(j: number): any {
           restrictPaymentMethodsToCountry: S.optional(S.NullOr(S.String)),
           testmode: S.optional(S.Boolean),
           issuer: S.optional(S.NullOr(S.String)),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           billingEmail: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/payments/{paymentId}", code: 200 })),
       ).annotate({ identifier: "UpdatePaymentRequest" });
   }
 }
-function __c49(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14407,18 +15516,66 @@ function __c49(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.optional(S.String),
-          minimumAmount: S.optional(__S(2320, __c145, 0)),
+          minimumAmount: S.optional(__S(2576, __c161, 0)),
           archived: S.optional(S.Boolean),
-          allowedMethods: S.optional(S.NullOr(__S(2592, __c162, 0))),
-          lines: S.optional(S.NullOr(__S(1121, __c70, 1))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          allowedMethods: S.optional(S.NullOr(__S(2880, __c180, 0))),
+          lines: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           testmode: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/payment-links/{paymentLinkId}", code: 200 })),
       ).annotate({ identifier: "UpdatePaymentLinkRequest" });
   }
 }
-function __c50(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          name: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          testmode: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/customers", code: 200 })),
+      ).annotate({ identifier: "CreateCustomerRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          dashboard: __S(0, __c0, 0),
+          payments: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          mandates: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          subscriptions: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          documentation: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "CreateCustomerResponseLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          name: S.NullOr(S.String),
+          email: S.NullOr(S.String),
+          locale: S.NullOr(S.String),
+          metadata: S.NullOr(S.Unknown),
+          createdAt: S.String,
+          _links: __S(1072, __c67, 0),
+        }),
+      ).annotate({ identifier: "CreateCustomerResponse" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14434,64 +15591,13 @@ function __c50(j: number): any {
           email: S.optional(S.NullOr(S.String)),
           phone: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          countriesOfActivity: S.optional(S.NullOr(__S(1248, __c78, 0))),
+          countriesOfActivity: S.optional(S.NullOr(__S(1520, __c95, 0))),
           businessCategory: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/profiles/{profileId}", code: 200 })),
       ).annotate({ identifier: "UpdateProfileRequest" });
   }
 }
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          amount: __S(2320, __c145, 0),
-          source: __S(832, __c52, 0),
-          destination: __S(832, __c52, 0),
-          description: S.String,
-          category: S.optional(S.String),
-          metadata: S.optional(__S(2576, __c161, 0)),
-          testmode: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/connect/balance-transfers", code: 200 })),
-      ).annotate({ identifier: "CreateConnectBalanceTransferRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          description: S.String,
-        }),
-      ).annotate({ identifier: "EntityBalanceTransferParty" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          amount: __S(2320, __c145, 0),
-          source: __S(832, __c52, 0),
-          destination: __S(832, __c52, 0),
-          description: S.String,
-          status: S.String,
-          statusReason: __S(2336, __c146, 0),
-          category: S.optional(S.String),
-          metadata: S.optional(__S(2576, __c161, 0)),
-          createdAt: S.String,
-          executedAt: S.optional(S.NullOr(S.String)),
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "EntityBalanceTransferResponseOutput" });
-  }
-}
-function __c53(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14513,18 +15619,18 @@ function __c53(j: number): any {
           status: S.optional(S.String),
           memo: S.optional(S.NullOr(S.String)),
           paymentTerm: S.optional(S.NullOr(S.String)),
-          paymentDetails: S.optional(__S(848, __c53, 0)),
-          emailDetails: S.optional(S.NullOr(__S(1376, __c86, 0))),
+          paymentDetails: S.optional(__S(1104, __c69, 0)),
+          emailDetails: S.optional(S.NullOr(__S(1648, __c103, 0))),
           recipientIdentifier: S.optional(S.String),
-          recipient: S.optional(S.NullOr(__S(1360, __c85, 0))),
-          lines: S.optional(S.NullOr(__S(1379, __c86, 3))),
-          discount: S.optional(S.NullOr(__S(1377, __c86, 1))),
+          recipient: S.optional(S.NullOr(__S(1632, __c102, 0))),
+          lines: S.optional(S.NullOr(__S(1651, __c103, 3))),
+          discount: S.optional(S.NullOr(__S(1649, __c103, 1))),
           isEInvoice: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/sales-invoices/{salesInvoiceId}", code: 200 })),
       ).annotate({ identifier: "UpdateSalesInvoiceRequest" });
   }
 }
-function __c54(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14536,7 +15642,7 @@ function __c54(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          amount: S.optional(__S(2320, __c145, 0)),
+          amount: S.optional(__S(2576, __c161, 0)),
           description: S.optional(S.String),
           interval: S.optional(S.String),
           startDate: S.optional(S.String),
@@ -14555,7 +15661,25 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
   }
 }
-function __c55(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taxSchemeId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          transactionFees: __S(1777, __c111, 1),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/v2/connect/tax-schemes/{taxSchemeId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateTaxSchemeRequest" });
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14574,7 +15698,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c56(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14591,7 +15715,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UploadFileRequest" });
   }
 }
-function __c57(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14609,7 +15733,7 @@ function __c57(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          creditorBankAccount: __S(912, __c57, 0),
+          creditorBankAccount: __S(1184, __c74, 0),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/business-accounts/payee-verifications", code: 200 }),
@@ -14627,62 +15751,14 @@ function __c57(j: number): any {
         S.Struct({
           resource: S.String,
           mode: S.String,
-          creditorBankAccount: __S(912, __c57, 0),
-          verificationResult: __S(914, __c57, 2),
+          creditorBankAccount: __S(1184, __c74, 0),
+          verificationResult: __S(1186, __c74, 2),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "VerificationOfPayeeResponse" });
   }
 }
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          name: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          testmode: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/customers", code: 200 })),
-      ).annotate({ identifier: "CreateCustomerRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          dashboard: __S(0, __c0, 0),
-          payments: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          mandates: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          subscriptions: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          documentation: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "CreateCustomerResponseLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          name: S.NullOr(S.String),
-          email: S.NullOr(S.String),
-          locale: S.NullOr(S.String),
-          metadata: S.NullOr(S.Unknown),
-          createdAt: S.String,
-          _links: __S(944, __c59, 0),
-        }),
-      ).annotate({ identifier: "CreateCustomerResponse" });
-  }
-}
-function __c60(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14694,13 +15770,13 @@ function __c60(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           redirectUrl: S.optional(S.NullOr(S.String)),
           cancelUrl: S.optional(S.NullOr(S.String)),
           webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(2690, __c168, 2))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(2946, __c184, 2))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           locale: S.optional(S.NullOr(S.String)),
           method: S.optional(S.Unknown),
           issuer: S.optional(S.NullOr(S.String)),
@@ -14708,8 +15784,8 @@ function __c60(j: number): any {
           metadata: S.optional(S.NullOr(S.Unknown)),
           captureMode: S.optional(S.NullOr(S.String)),
           captureDelay: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(S.NullOr(__S(2560, __c160, 0))),
-          routing: S.optional(S.NullOr(__S(977, __c61, 1))),
+          applicationFee: S.optional(S.NullOr(__S(2848, __c178, 0))),
+          routing: S.optional(S.NullOr(__S(1217, __c76, 1))),
           sequenceType: S.optional(S.String),
           mandateId: S.optional(S.NullOr(S.String)),
           profileId: S.optional(S.String),
@@ -14717,13 +15793,13 @@ function __c60(j: number): any {
           storeCredentials: S.optional(S.Boolean),
           testmode: S.optional(S.NullOr(S.Boolean)),
           applePayPaymentToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          company: S.optional(__S(978, __c61, 2)),
+          company: S.optional(__S(1218, __c76, 2)),
           cardToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           googlePayPaymentToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           voucherNumber: S.optional(S.String),
           voucherPin: S.optional(S.String),
           consumerDateOfBirth: S.optional(S.String),
-          extraMerchantData: S.optional(__S(2576, __c161, 0)),
+          extraMerchantData: S.optional(__S(2864, __c179, 0)),
           sessionId: S.optional(S.String),
           digitalGoods: S.optional(S.Boolean),
           customerReference: S.optional(S.String),
@@ -14732,18 +15808,18 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateCustomerPaymentRequest" });
   }
 }
-function __c61(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(2320, __c145, 0),
-          destination: __S(2624, __c164, 0),
+          amount: __S(2576, __c161, 0),
+          destination: __S(2912, __c182, 0),
           releaseDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EntityPaymentRouteInput" });
     case 1:
-      return S.Array(__S(976, __c61, 0));
+      return S.Array(__S(1216, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14754,7 +15830,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateCustomerPaymentRequestCompany" });
   }
 }
-function __c62(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14765,7 +15841,7 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "CreateDefenseRequestEvidenceItem" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1232, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14777,12 +15853,12 @@ function __c62(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.optional(S.NullOr(S.String)),
-          evidence: __S(993, __c62, 1),
+          evidence: __S(1233, __c77, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v2/disputes/{disputeId}/defenses", code: 200 })),
       ).annotate({ identifier: "CreateDefenseRequest" });
   }
 }
-function __c63(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14799,7 +15875,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateDisputeResolutionRequest" });
   }
 }
-function __c64(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14810,8 +15886,8 @@ function __c64(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           debtorIban: S.String,
-          creditor: __S(2257, __c141, 1),
-          amount: __S(2320, __c145, 0),
+          creditor: __S(2513, __c157, 1),
+          amount: __S(2576, __c161, 0),
           description: S.NullOr(S.String),
           scheduledExecutionDate: S.optional(S.NullOr(S.String)),
           testmode: S.optional(S.NullOr(S.Boolean)),
@@ -14821,7 +15897,41 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateDraftTransferRequest" });
   }
 }
-function __c65(j: number): any {
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          name: S.String,
+          locale: S.String,
+          memo: S.optional(S.NullOr(S.String)),
+          deliveryMethods: __S(2880, __c180, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/connect/invoice-templates", code: 200 })),
+      ).annotate({ identifier: "CreateInvoiceTemplateRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          name: S.String,
+          locale: S.String,
+          memo: S.NullOr(S.String),
+          deliveryMethods: __S(2880, __c180, 0),
+          _links: __S(3168, __c198, 0),
+        }),
+      ).annotate({ identifier: "EntityInvoiceTemplate" });
+  }
+}
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14847,7 +15957,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateMandateRequest" });
   }
 }
-function __c66(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14864,19 +15974,19 @@ function __c66(j: number): any {
           id: S.String,
           mode: S.String,
           method: S.String,
-          details: __S(1072, __c67, 0),
+          details: __S(1344, __c84, 0),
           signatureDate: S.NullOr(S.String),
           mandateReference: S.NullOr(S.String),
-          scopes: S.optional(S.NullOr(__S(2592, __c162, 0))),
+          scopes: S.optional(S.NullOr(__S(2880, __c180, 0))),
           status: S.String,
           customerId: S.String,
           createdAt: S.String,
-          _links: __S(1056, __c66, 0),
+          _links: __S(1328, __c83, 0),
         }),
       ).annotate({ identifier: "CreateMandateResponse" });
   }
 }
-function __c67(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14893,7 +16003,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateMandateResponseDetails" });
   }
 }
-function __c68(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14905,13 +16015,13 @@ function __c68(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           redirectUrl: S.optional(S.NullOr(S.String)),
           cancelUrl: S.optional(S.NullOr(S.String)),
           webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(2690, __c168, 2))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(2946, __c184, 2))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           locale: S.optional(S.NullOr(S.String)),
           method: S.optional(S.Unknown),
           issuer: S.optional(S.NullOr(S.String)),
@@ -14919,8 +16029,8 @@ function __c68(j: number): any {
           metadata: S.optional(S.NullOr(S.Unknown)),
           captureMode: S.optional(S.NullOr(S.String)),
           captureDelay: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(S.NullOr(__S(2560, __c160, 0))),
-          routing: S.optional(S.NullOr(__S(977, __c61, 1))),
+          applicationFee: S.optional(S.NullOr(__S(2848, __c178, 0))),
+          routing: S.optional(S.NullOr(__S(1217, __c76, 1))),
           sequenceType: S.optional(S.String),
           mandateId: S.optional(S.NullOr(S.String)),
           customerId: S.optional(S.NullOr(S.String)),
@@ -14929,13 +16039,13 @@ function __c68(j: number): any {
           storeCredentials: S.optional(S.Boolean),
           testmode: S.optional(S.NullOr(S.Boolean)),
           applePayPaymentToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          company: S.optional(__S(978, __c61, 2)),
+          company: S.optional(__S(1218, __c76, 2)),
           cardToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           googlePayPaymentToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           voucherNumber: S.optional(S.String),
           voucherPin: S.optional(S.String),
           consumerDateOfBirth: S.optional(S.String),
-          extraMerchantData: S.optional(__S(2576, __c161, 0)),
+          extraMerchantData: S.optional(__S(2864, __c179, 0)),
           sessionId: S.optional(S.String),
           digitalGoods: S.optional(S.Boolean),
           customerReference: S.optional(S.String),
@@ -14944,7 +16054,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreatePaymentRequest" });
   }
 }
-function __c69(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14955,18 +16065,18 @@ function __c69(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.String,
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          minimumAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          minimumAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
           redirectUrl: S.optional(S.NullOr(S.String)),
           webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(1121, __c70, 1))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           profileId: S.optional(S.NullOr(S.String)),
           reusable: S.optional(S.NullOr(S.Boolean)),
           expiresAt: S.optional(S.NullOr(S.String)),
-          allowedMethods: S.optional(S.NullOr(__S(2592, __c162, 0))),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          allowedMethods: S.optional(S.NullOr(__S(2880, __c180, 0))),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           sequenceType: S.optional(S.String),
           customerId: S.optional(S.NullOr(S.String)),
           testmode: S.optional(S.NullOr(S.Boolean)),
@@ -14974,7 +16084,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreatePaymentLinkRequest" });
   }
 }
-function __c70(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14983,19 +16093,19 @@ function __c70(j: number): any {
           description: S.String,
           quantity: S.Number,
           quantityUnit: S.optional(S.String),
-          unitPrice: __S(2320, __c145, 0),
-          discountAmount: S.optional(__S(2320, __c145, 0)),
-          totalAmount: __S(2320, __c145, 0),
+          unitPrice: __S(2576, __c161, 0),
+          discountAmount: S.optional(__S(2576, __c161, 0)),
+          totalAmount: __S(2576, __c161, 0),
           vatRate: S.optional(S.String),
-          vatAmount: S.optional(__S(2320, __c145, 0)),
+          vatAmount: S.optional(__S(2576, __c161, 0)),
           sku: S.optional(S.String),
-          categories: S.optional(__S(2592, __c162, 0)),
+          categories: S.optional(__S(2880, __c180, 0)),
           imageUrl: S.optional(S.String),
           productUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "PaymentLineItem" });
     case 1:
-      return S.Array(__S(1120, __c70, 0));
+      return S.Array(__S(1392, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15005,7 +16115,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreatePaymentLinkResponseLinks" });
   }
 }
-function __c71(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15014,29 +16124,29 @@ function __c71(j: number): any {
           id: S.String,
           mode: S.String,
           description: S.String,
-          amount: S.NullOr(__S(2320, __c145, 0)),
-          minimumAmount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          amount: S.NullOr(__S(2576, __c161, 0)),
+          minimumAmount: S.optional(S.NullOr(__S(2576, __c161, 0))),
           archived: S.Boolean,
           redirectUrl: S.NullOr(S.String),
           webhookUrl: S.NullOr(S.String),
-          lines: S.optional(S.NullOr(__S(1121, __c70, 1))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          lines: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           profileId: S.NullOr(S.String),
           reusable: S.NullOr(S.Boolean),
           createdAt: S.String,
           paidAt: S.NullOr(S.String),
           expiresAt: S.NullOr(S.String),
-          allowedMethods: S.NullOr(__S(2592, __c162, 0)),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          allowedMethods: S.NullOr(__S(2880, __c180, 0)),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           sequenceType: S.optional(S.String),
           customerId: S.optional(S.NullOr(S.String)),
-          _links: __S(1122, __c70, 2),
+          _links: __S(1394, __c87, 2),
         }),
       ).annotate({ identifier: "CreatePaymentLinkResponse" });
   }
 }
-function __c72(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15047,8 +16157,8 @@ function __c72(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          amount: __S(2320, __c145, 0),
-          destination: __S(2624, __c164, 0),
+          amount: __S(2576, __c161, 0),
+          destination: __S(2912, __c182, 0),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/payments/{paymentId}/routes", code: 200 })),
       ).annotate({ identifier: "CreatePaymentRouteRequest" });
@@ -15058,16 +16168,16 @@ function __c72(j: number): any {
           resource: S.String,
           id: S.String,
           paymentId: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.optional(S.String),
-          destination: __S(2624, __c164, 0),
+          destination: __S(2912, __c182, 0),
           createdAt: S.String,
-          _links: __S(1168, __c73, 0),
+          _links: __S(1440, __c90, 0),
         }),
       ).annotate({ identifier: "CreatePaymentRouteResponse" });
   }
 }
-function __c73(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15079,7 +16189,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreatePaymentRouteResponseLinks" });
   }
 }
-function __c74(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15090,14 +16200,14 @@ function __c74(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           balanceId: S.String,
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
           description: S.optional(S.NullOr(S.String)),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/payouts", code: 200 })),
       ).annotate({ identifier: "CreatePayoutRequest" });
   }
 }
-function __c75(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15112,13 +16222,13 @@ function __c75(j: number): any {
           email: S.String,
           phone: S.String,
           description: S.optional(S.String),
-          countriesOfActivity: S.optional(__S(1248, __c78, 0)),
+          countriesOfActivity: S.optional(__S(1520, __c95, 0)),
           businessCategory: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/profiles", code: 200 })),
       ).annotate({ identifier: "CreateProfileRequest" });
   }
 }
-function __c76(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15128,7 +16238,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateProfileResponseReview" });
   }
 }
-function __c77(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15154,23 +16264,23 @@ function __c77(j: number): any {
           email: S.String,
           phone: S.String,
           description: S.optional(S.String),
-          countriesOfActivity: S.optional(__S(1248, __c78, 0)),
+          countriesOfActivity: S.optional(__S(1520, __c95, 0)),
           businessCategory: S.NullOr(S.String),
           status: S.String,
-          review: S.optional(__S(1216, __c76, 0)),
+          review: S.optional(__S(1488, __c93, 0)),
           createdAt: S.String,
-          _links: __S(1232, __c77, 0),
+          _links: __S(1504, __c94, 0),
         }),
       ).annotate({ identifier: "CreateProfileResponse" });
   }
 }
-function __c78(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c79(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15182,12 +16292,12 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(2320, __c145, 0)),
-          source: S.optional(__S(1264, __c79, 0)),
+          amount: S.optional(__S(2576, __c161, 0)),
+          source: S.optional(__S(1536, __c96, 0)),
         }),
       ).annotate({ identifier: "CreateRefundRequestRoutingReversalsItem" });
     case 2:
-      return S.Array(__S(1265, __c79, 1));
+      return S.Array(__S(1537, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15198,29 +16308,29 @@ function __c79(j: number): any {
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
           description: S.optional(S.NullOr(S.String)),
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           metadata: S.optional(S.NullOr(S.Unknown)),
           reverseRouting: S.optional(S.NullOr(S.Boolean)),
-          routingReversals: S.optional(S.NullOr(__S(1266, __c79, 2))),
+          routingReversals: S.optional(S.NullOr(__S(1538, __c96, 2))),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/payments/{paymentId}/refunds", code: 200 })),
       ).annotate({ identifier: "CreateRefundRequest" });
   }
 }
-function __c80(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           self: __S(0, __c0, 0),
           payment: __S(0, __c0, 0),
-          settlement: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          settlement: S.optional(S.NullOr(__S(2560, __c160, 0))),
           documentation: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "CreateRefundResponseLinks" });
   }
 }
-function __c81(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15229,20 +16339,20 @@ function __c81(j: number): any {
           id: S.String,
           mode: S.String,
           description: S.NullOr(S.String),
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           metadata: S.NullOr(S.Unknown),
           paymentId: S.String,
           settlementId: S.optional(S.NullOr(S.String)),
           status: S.String,
           createdAt: S.String,
-          externalReference: S.optional(__S(1312, __c82, 0)),
-          routingReversals: S.optional(S.NullOr(__S(1315, __c82, 3))),
-          _links: __S(1280, __c80, 0),
+          externalReference: S.optional(__S(1584, __c99, 0)),
+          routingReversals: S.optional(S.NullOr(__S(1587, __c99, 3))),
+          _links: __S(1552, __c97, 0),
         }),
       ).annotate({ identifier: "CreateRefundResponse" });
   }
 }
-function __c82(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15260,15 +16370,15 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(2320, __c145, 0)),
-          source: S.optional(__S(1313, __c82, 1)),
+          amount: S.optional(__S(2576, __c161, 0)),
+          source: S.optional(__S(1585, __c99, 1)),
         }),
       ).annotate({ identifier: "CreateRefundResponseRoutingReversalsItem" });
     case 3:
-      return S.Array(__S(1314, __c82, 2));
+      return S.Array(__S(1586, __c99, 2));
   }
 }
-function __c83(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15285,7 +16395,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateReportRequest" });
   }
 }
-function __c84(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15301,22 +16411,22 @@ function __c84(j: number): any {
           vatScheme: S.optional(S.String),
           vatMode: S.optional(S.String),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          metadata: S.optional(S.NullOr(__S(2864, __c179, 0))),
           paymentTerm: S.optional(S.NullOr(S.String)),
           paymentDetails: S.optional(S.Unknown),
-          emailDetails: S.optional(S.NullOr(__S(1376, __c86, 0))),
+          emailDetails: S.optional(S.NullOr(__S(1648, __c103, 0))),
           customerId: S.optional(S.String),
           mandateId: S.optional(S.String),
           recipientIdentifier: S.String,
-          recipient: S.NullOr(__S(1360, __c85, 0)),
-          lines: S.NullOr(__S(1379, __c86, 3)),
-          discount: S.optional(S.NullOr(__S(1377, __c86, 1))),
+          recipient: S.NullOr(__S(1632, __c102, 0)),
+          lines: S.NullOr(__S(1651, __c103, 3)),
+          discount: S.optional(S.NullOr(__S(1649, __c103, 1))),
           isEInvoice: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sales-invoices", code: 200 })),
       ).annotate({ identifier: "CreateSalesInvoiceRequest" });
   }
 }
-function __c85(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15341,7 +16451,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "SalesInvoiceRecipient" });
   }
 }
-function __c86(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15363,12 +16473,12 @@ function __c86(j: number): any {
           description: S.String,
           quantity: S.Number,
           vatRate: S.String,
-          unitPrice: __S(2320, __c145, 0),
-          discount: S.optional(S.NullOr(__S(1377, __c86, 1))),
+          unitPrice: __S(2576, __c161, 0),
+          discount: S.optional(S.NullOr(__S(1649, __c103, 1))),
         }),
       ).annotate({ identifier: "SalesInvoiceLineItem" });
     case 3:
-      return S.Array(__S(1378, __c86, 2));
+      return S.Array(__S(1650, __c103, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -15391,7 +16501,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "SalesInvoiceRecipientResponseOutput" });
   }
 }
-function __c87(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15417,32 +16527,32 @@ function __c87(j: number): any {
           vatScheme: S.optional(S.String),
           vatMode: S.optional(S.String),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          metadata: S.optional(S.NullOr(__S(2864, __c179, 0))),
           paymentTerm: S.optional(S.NullOr(S.String)),
           paymentDetails: S.optional(S.Unknown),
-          emailDetails: S.optional(S.NullOr(__S(1376, __c86, 0))),
+          emailDetails: S.optional(S.NullOr(__S(1648, __c103, 0))),
           customerId: S.optional(S.String),
           mandateId: S.optional(S.String),
           recipientIdentifier: S.optional(S.String),
-          recipient: S.optional(S.NullOr(__S(1380, __c86, 4))),
-          lines: S.optional(S.NullOr(__S(1379, __c86, 3))),
-          discount: S.optional(S.NullOr(__S(1377, __c86, 1))),
+          recipient: S.optional(S.NullOr(__S(1652, __c103, 4))),
+          lines: S.optional(S.NullOr(__S(1651, __c103, 3))),
+          discount: S.optional(S.NullOr(__S(1649, __c103, 1))),
           isEInvoice: S.optional(S.Boolean),
-          amountDue: S.optional(__S(2320, __c145, 0)),
-          subtotalAmount: S.optional(__S(2320, __c145, 0)),
-          totalAmount: S.optional(__S(2320, __c145, 0)),
-          totalVatAmount: S.optional(__S(2320, __c145, 0)),
-          discountedSubtotalAmount: S.optional(__S(2320, __c145, 0)),
+          amountDue: S.optional(__S(2576, __c161, 0)),
+          subtotalAmount: S.optional(__S(2576, __c161, 0)),
+          totalAmount: S.optional(__S(2576, __c161, 0)),
+          totalVatAmount: S.optional(__S(2576, __c161, 0)),
+          discountedSubtotalAmount: S.optional(__S(2576, __c161, 0)),
           createdAt: S.optional(S.String),
           issuedAt: S.optional(S.NullOr(S.String)),
           paidAt: S.optional(S.NullOr(S.String)),
           dueAt: S.optional(S.NullOr(S.String)),
-          _links: S.optional(__S(1392, __c87, 0)),
+          _links: S.optional(__S(1664, __c104, 0)),
         }),
       ).annotate({ identifier: "CreateSalesInvoiceResponse" });
   }
 }
-function __c88(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15452,25 +16562,25 @@ function __c88(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.String,
-          lines: __S(1425, __c89, 1),
+          lines: __S(1697, __c106, 1),
           redirectUrl: S.String,
-          requiredCustomerDetails: S.optional(__S(2592, __c162, 0)),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          requiredCustomerDetails: S.optional(__S(2880, __c180, 0)),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           shipping: S.optional(S.Unknown),
           customerId: S.optional(S.NullOr(S.String)),
           sequenceType: S.optional(S.String),
-          metadata: S.optional(__S(2576, __c161, 0)),
-          payment: S.optional(__S(1426, __c89, 2)),
+          metadata: S.optional(__S(2864, __c179, 0)),
+          payment: S.optional(__S(1698, __c106, 2)),
           profileId: S.optional(S.String),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
   }
 }
-function __c89(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15479,18 +16589,18 @@ function __c89(j: number): any {
           description: S.String,
           quantity: S.Number,
           quantityUnit: S.optional(S.String),
-          unitPrice: __S(2320, __c145, 0),
-          discountAmount: S.optional(__S(2320, __c145, 0)),
-          totalAmount: __S(2320, __c145, 0),
+          unitPrice: __S(2576, __c161, 0),
+          discountAmount: S.optional(__S(2576, __c161, 0)),
+          totalAmount: __S(2576, __c161, 0),
           vatRate: S.optional(S.String),
-          vatAmount: S.optional(__S(2320, __c145, 0)),
+          vatAmount: S.optional(__S(2576, __c161, 0)),
           sku: S.optional(S.String),
           imageUrl: S.optional(S.String),
           productUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionLineItem" });
     case 1:
-      return S.Array(__S(1424, __c89, 0));
+      return S.Array(__S(1696, __c106, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15505,28 +16615,28 @@ function __c89(j: number): any {
           mode: S.String,
           clientAccessToken: S.String.pipe(T.SensitiveValue({})),
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.String,
-          lines: S.optional(__S(1425, __c89, 1)),
+          lines: S.optional(__S(1697, __c106, 1)),
           redirectUrl: S.String,
-          requiredCustomerDetails: S.optional(__S(2592, __c162, 0)),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
+          requiredCustomerDetails: S.optional(__S(2880, __c180, 0)),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
           shipping: S.optional(S.Unknown),
           customerId: S.optional(S.NullOr(S.String)),
           sequenceType: S.optional(S.String),
-          metadata: S.optional(__S(2576, __c161, 0)),
-          payment: S.optional(__S(1426, __c89, 2)),
+          metadata: S.optional(__S(2864, __c179, 0)),
+          payment: S.optional(__S(1698, __c106, 2)),
           profileId: S.String,
           createdAt: S.String,
           expiredAt: S.optional(S.NullOr(S.String)),
           completedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(1440, __c90, 0),
+          _links: __S(1712, __c107, 0),
         }),
       ).annotate({ identifier: "CreateSessionResponse" });
   }
 }
-function __c90(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15536,7 +16646,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CreateSessionResponseLinks" });
   }
 }
-function __c91(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15547,13 +16657,13 @@ function __c91(j: number): any {
           ),
           xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
           xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          amount: S.optional(__S(2320, __c145, 0)),
+          amount: S.optional(__S(2576, __c161, 0)),
           times: S.optional(S.NullOr(S.Number)),
           interval: S.optional(S.String),
           startDate: S.optional(S.String),
           description: S.optional(S.String),
           method: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           webhookUrl: S.optional(S.NullOr(S.String)),
           mandateId: S.optional(S.NullOr(S.String)),
@@ -15565,7 +16675,53 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionRequest" });
   }
 }
-function __c92(j: number): any {
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          transactionFees: __S(1777, __c111, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/connect/tax-schemes", code: 200 })),
+      ).annotate({ identifier: "CreateTaxSchemeRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          transactionFees: __S(1777, __c111, 1),
+          _links: __S(3168, __c198, 0),
+        }),
+      ).annotate({ identifier: "EntityTaxScheme" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          treatment: S.optional(S.String),
+          rate: S.String,
+        }),
+      ).annotate({ identifier: "CreateTaxSchemeRequestTransactionFeesVat" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          vat: __S(1776, __c111, 0),
+        }),
+      ).annotate({ identifier: "CreateTaxSchemeRequestTransactionFees" });
+  }
+}
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15576,17 +16732,17 @@ function __c92(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           debtorIban: S.String,
-          creditor: __S(2257, __c141, 1),
-          amount: __S(2320, __c145, 0),
+          creditor: __S(2513, __c157, 1),
+          amount: __S(2576, __c161, 0),
           description: S.optional(S.NullOr(S.String)),
-          transferScheme: __S(1488, __c93, 0),
+          transferScheme: __S(1808, __c113, 0),
           metadata: S.optional(S.NullOr(S.Unknown)),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/business-accounts/transfers", code: 200 })),
       ).annotate({ identifier: "CreateTransferRequest" });
   }
 }
-function __c93(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15606,34 +16762,34 @@ function __c93(j: number): any {
         S.Struct({
           status: S.String,
           createdAt: S.String,
-          statusReason: S.optional(S.NullOr(__S(1489, __c93, 1))),
+          statusReason: S.optional(S.NullOr(__S(1809, __c113, 1))),
         }),
       ).annotate({ identifier: "StatusHistoryEntryResponse" });
     case 3:
-      return S.Array(__S(1490, __c93, 2));
+      return S.Array(__S(1810, __c113, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
           id: S.String,
           mode: S.String,
-          debtor: __S(2257, __c141, 1),
-          creditor: __S(2257, __c141, 1),
-          amount: __S(2320, __c145, 0),
+          debtor: __S(2513, __c157, 1),
+          creditor: __S(2513, __c157, 1),
+          amount: __S(2576, __c161, 0),
           description: S.optional(S.NullOr(S.String)),
           businessAccountTransactionId: S.String,
-          transferScheme: __S(1488, __c93, 0),
+          transferScheme: __S(1808, __c113, 0),
           creditDebitIndicator: S.String,
           status: S.String,
-          statusHistory: __S(1491, __c93, 3),
+          statusHistory: __S(1811, __c113, 3),
           createdAt: S.String,
-          statusReason: S.optional(S.NullOr(__S(1489, __c93, 1))),
+          statusReason: S.optional(S.NullOr(__S(1809, __c113, 1))),
           metadata: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "CreateTransferResponse" });
   }
 }
-function __c94(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15658,16 +16814,16 @@ function __c94(j: number): any {
           profileId: S.NullOr(S.String),
           createdAt: S.String,
           name: S.String,
-          eventTypes: __S(2592, __c162, 0),
+          eventTypes: __S(2880, __c180, 0),
           status: S.String,
           mode: S.String,
           webhookSecret: S.String.pipe(T.SensitiveValue({})),
-          _links: __S(2912, __c182, 0),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c95(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15683,7 +16839,28 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DeleteCustomerRequest" });
   }
 }
-function __c96(j: number): any {
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceTemplateId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v2/connect/invoice-templates/{invoiceTemplateId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteInvoiceTemplateRequest" });
+  }
+}
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15699,7 +16876,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "DeletePaymentLinkRequest" });
   }
 }
-function __c97(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15714,7 +16891,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DeleteProfileRequest" });
   }
 }
-function __c98(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15732,7 +16909,24 @@ function __c98(j: number): any {
       ).annotate({ identifier: "DeleteSalesInvoiceRequest" });
   }
 }
-function __c99(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taxSchemeId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v2/connect/tax-schemes/{taxSchemeId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteTaxSchemeRequest" });
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15748,7 +16942,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c100(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15770,7 +16964,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DisableMethodRequest" });
   }
 }
-function __c101(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15793,7 +16987,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "DisableMethodIssuerRequest" });
   }
 }
-function __c102(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15811,7 +17005,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "EnableMethodRequest" });
   }
 }
-function __c103(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15819,17 +17013,17 @@ function __c103(j: number): any {
           resource: S.String,
           id: S.NullOr(S.String),
           description: S.String,
-          minimumAmount: __S(2320, __c145, 0),
-          maximumAmount: S.NullOr(__S(2320, __c145, 0)),
-          image: __S(1680, __c105, 0),
+          minimumAmount: __S(2576, __c161, 0),
+          maximumAmount: S.NullOr(__S(2576, __c161, 0)),
+          image: __S(2032, __c127, 0),
           status: S.NullOr(S.String),
-          issuers: S.optional(__S(1683, __c105, 3)),
-          _links: __S(1664, __c104, 0),
+          issuers: S.optional(__S(2035, __c127, 3)),
+          _links: __S(2016, __c126, 0),
         }),
       ).annotate({ identifier: "EnableMethodResponse" });
   }
 }
-function __c104(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15840,7 +17034,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "EnableMethodResponseLinks" });
   }
 }
-function __c105(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15864,14 +17058,14 @@ function __c105(j: number): any {
           resource: S.String,
           id: S.String,
           name: S.String,
-          image: __S(1681, __c105, 1),
+          image: __S(2033, __c127, 1),
         }),
       ).annotate({ identifier: "EnableMethodResponseIssuersItem" });
     case 3:
-      return S.Array(__S(1682, __c105, 2));
+      return S.Array(__S(2034, __c127, 2));
   }
 }
-function __c106(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15899,7 +17093,7 @@ function __c106(j: number): any {
       });
   }
 }
-function __c107(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15915,7 +17109,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetBalanceRequest" });
   }
 }
-function __c108(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15926,7 +17120,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "GiftcardLinks" });
   }
 }
-function __c109(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15939,17 +17133,17 @@ function __c109(j: number): any {
           description: S.String,
           status: S.String,
           transferFrequency: S.optional(S.String),
-          transferThreshold: S.optional(__S(2320, __c145, 0)),
+          transferThreshold: S.optional(__S(2576, __c161, 0)),
           transferReference: S.optional(S.NullOr(S.String)),
-          transferDestination: S.optional(S.NullOr(__S(1760, __c110, 0))),
-          availableAmount: __S(2320, __c145, 0),
-          pendingAmount: __S(2320, __c145, 0),
-          _links: __S(1728, __c108, 0),
+          transferDestination: S.optional(S.NullOr(__S(2112, __c132, 0))),
+          availableAmount: __S(2576, __c161, 0),
+          pendingAmount: __S(2576, __c161, 0),
+          _links: __S(2080, __c130, 0),
         }),
       ).annotate({ identifier: "EntityBalance" });
   }
 }
-function __c110(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15961,7 +17155,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "EntityBalanceTransferDestination" });
   }
 }
-function __c111(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15992,11 +17186,11 @@ function __c111(j: number): any {
         }),
       ).annotate({ identifier: "SubTotals" });
     case 2:
-      return S.Array(__S(1777, __c111, 1));
+      return S.Array(__S(2129, __c133, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sub_totals: S.optional(S.NullOr(__S(1778, __c111, 2)).pipe(T.Body("sub-totals"))),
+          sub_totals: S.optional(S.NullOr(__S(2130, __c133, 2)).pipe(T.Body("sub-totals"))),
           count: S.optional(S.Number),
           method: S.optional(S.NullOr(S.String)),
           cardIssuer: S.optional(S.NullOr(S.String)),
@@ -16008,62 +17202,62 @@ function __c111(j: number): any {
         }),
       ).annotate({ identifier: "SubTotals2" });
     case 4:
-      return S.Array(__S(1779, __c111, 3));
+      return S.Array(__S(2131, __c133, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(2320, __c145, 0)),
-          subtotals: S.optional(S.NullOr(__S(1780, __c111, 4))),
+          amount: S.optional(__S(2576, __c161, 0)),
+          subtotals: S.optional(S.NullOr(__S(2132, __c133, 4))),
         }),
       ).annotate({ identifier: "SubGroup" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          open: S.optional(__S(1781, __c111, 5)),
-          close: S.optional(__S(1781, __c111, 5)),
-          pending: S.optional(__S(1781, __c111, 5)),
-          movedToAvailable: S.optional(__S(1781, __c111, 5)),
+          open: S.optional(__S(2133, __c133, 5)),
+          close: S.optional(__S(2133, __c133, 5)),
+          pending: S.optional(__S(2133, __c133, 5)),
+          movedToAvailable: S.optional(__S(2133, __c133, 5)),
         }),
       ).annotate({ identifier: "EntityBalanceReportTotalsPendingBalance" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          open: S.optional(__S(1781, __c111, 5)),
-          movedFromPending: S.optional(__S(1781, __c111, 5)),
-          immediatelyAvailable: S.optional(__S(1781, __c111, 5)),
-          close: S.optional(__S(1781, __c111, 5)),
+          open: S.optional(__S(2133, __c133, 5)),
+          movedFromPending: S.optional(__S(2133, __c133, 5)),
+          immediatelyAvailable: S.optional(__S(2133, __c133, 5)),
+          close: S.optional(__S(2133, __c133, 5)),
         }),
       ).annotate({ identifier: "EntityBalanceReportTotalsAvailableBalance" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          pending: S.optional(__S(1781, __c111, 5)),
-          available: S.optional(__S(1781, __c111, 5)),
+          pending: S.optional(__S(2133, __c133, 5)),
+          available: S.optional(__S(2133, __c133, 5)),
         }),
       ).annotate({ identifier: "EntityBalanceReportTotalsOpen" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          pending: S.optional(__S(1781, __c111, 5)),
-          movedToAvailable: S.optional(__S(1781, __c111, 5)),
-          immediatelyAvailable: S.optional(__S(1781, __c111, 5)),
+          pending: S.optional(__S(2133, __c133, 5)),
+          movedToAvailable: S.optional(__S(2133, __c133, 5)),
+          immediatelyAvailable: S.optional(__S(2133, __c133, 5)),
         }),
       ).annotate({ identifier: "EntityBalanceReportTotalsPayments" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          pendingBalance: S.optional(S.NullOr(__S(1782, __c111, 6))),
-          availableBalance: S.optional(S.NullOr(__S(1783, __c111, 7))),
-          open: S.optional(__S(1784, __c111, 8)),
-          close: S.optional(__S(1784, __c111, 8)),
-          payments: S.optional(__S(1785, __c111, 9)),
-          refunds: S.optional(__S(1785, __c111, 9)),
-          chargebacks: S.optional(__S(1785, __c111, 9)),
-          capital: S.optional(__S(1785, __c111, 9)),
-          transfers: S.optional(__S(1785, __c111, 9)),
-          fee_prepayments: S.optional(__S(1785, __c111, 9).pipe(T.Body("fee-prepayments"))),
-          corrections: S.optional(__S(1785, __c111, 9)),
-          topups: S.optional(__S(1785, __c111, 9)),
+          pendingBalance: S.optional(S.NullOr(__S(2134, __c133, 6))),
+          availableBalance: S.optional(S.NullOr(__S(2135, __c133, 7))),
+          open: S.optional(__S(2136, __c133, 8)),
+          close: S.optional(__S(2136, __c133, 8)),
+          payments: S.optional(__S(2137, __c133, 9)),
+          refunds: S.optional(__S(2137, __c133, 9)),
+          chargebacks: S.optional(__S(2137, __c133, 9)),
+          capital: S.optional(__S(2137, __c133, 9)),
+          transfers: S.optional(__S(2137, __c133, 9)),
+          fee_prepayments: S.optional(__S(2137, __c133, 9).pipe(T.Body("fee-prepayments"))),
+          corrections: S.optional(__S(2137, __c133, 9)),
+          topups: S.optional(__S(2137, __c133, 9)),
         }),
       ).annotate({ identifier: "EntityBalanceReportTotals" });
     case 11:
@@ -16075,13 +17269,50 @@ function __c111(j: number): any {
           from: S.String,
           until: S.String,
           grouping: S.String,
-          totals: __S(1786, __c111, 10),
-          _links: __S(1728, __c108, 0),
+          totals: __S(2138, __c133, 10),
+          _links: __S(2080, __c130, 0),
         }),
       ).annotate({ identifier: "EntityBalanceReport" });
   }
 }
-function __c112(j: number): any {
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          _embed: S.optional(__S(2880, __c180, 0).pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/clients/{organizationId}/billing-configuration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBillingConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          taxScheme: S.optional(__S(1760, __c110, 0)),
+          invoiceTemplate: S.optional(__S(1296, __c81, 0)),
+        }),
+      ).annotate({ identifier: "EntityBillingConfigurationEmbedded" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          taxSchemeId: S.NullOr(S.String),
+          invoiceTemplateId: S.NullOr(S.String),
+          _embedded: S.optional(__S(2145, __c134, 1)),
+        }),
+      ).annotate({ identifier: "EntityBillingConfiguration" });
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16103,7 +17334,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetBusinessAccountRequest" });
   }
 }
-function __c113(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16126,7 +17357,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetBusinessAccountTransactionRequest" });
   }
 }
-function __c114(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16143,10 +17374,10 @@ function __c114(j: number): any {
           businessAccountId: S.String,
           creditDebitIndicator: S.String,
           type: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.optional(S.NullOr(S.String)),
-          counterparty: S.optional(__S(1824, __c114, 0)),
-          afterBalance: S.optional(__S(240, __c15, 0)),
+          counterparty: S.optional(__S(2192, __c137, 0)),
+          afterBalance: S.optional(__S(288, __c18, 0)),
           processedAt: S.optional(S.NullOr(S.String)),
           mode: S.String,
           createdAt: S.String,
@@ -16154,7 +17385,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetBusinessAccountTransactionResponse" });
   }
 }
-function __c115(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16178,7 +17409,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetCaptureRequest" });
   }
 }
-function __c116(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16205,18 +17436,18 @@ function __c116(j: number): any {
         S.Struct({
           resource: S.String,
           id: S.String,
-          amount: __S(2320, __c145, 0),
-          reason: S.optional(S.NullOr(__S(1872, __c117, 0))),
+          amount: __S(2576, __c161, 0),
+          reason: S.optional(S.NullOr(__S(2240, __c140, 0))),
           paymentId: S.String,
           settlementId: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           reversedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(1280, __c80, 0),
+          _links: __S(1552, __c97, 0),
         }),
       ).annotate({ identifier: "EntityChargeback" });
   }
 }
-function __c117(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16227,7 +17458,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "EntityChargebackReason" });
   }
 }
-function __c118(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16255,15 +17486,33 @@ function __c118(j: number): any {
         S.Struct({
           resource: S.String,
           id: S.String,
-          commission: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          commission: S.optional(S.NullOr(__S(2272, __c142, 0))),
           organizationCreatedAt: S.optional(S.String),
-          _links: __S(1889, __c118, 1),
-          _embedded: S.optional(__S(1969, __c123, 1)),
+          _links: __S(2257, __c141, 1),
+          _embedded: S.optional(__S(2273, __c142, 1)),
         }),
       ).annotate({ identifier: "GetClientResponse" });
   }
 }
-function __c119(j: number): any {
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetClientResponseCommission" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.optional(__S(2289, __c143, 1)),
+          onboarding: S.optional(__S(2321, __c145, 1)),
+          capabilities: S.optional(__S(2340, __c146, 4)),
+        }),
+      ).annotate({ identifier: "GetClientResponseEmbedded" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16281,16 +17530,16 @@ function __c119(j: number): any {
           name: S.String,
           email: S.String,
           locale: S.NullOr(S.String),
-          address: S.optional(__S(1920, __c120, 0)),
+          address: S.optional(__S(2304, __c144, 0)),
           registrationNumber: S.optional(S.NullOr(S.String)),
           vatNumber: S.optional(S.NullOr(S.String)),
           vatRegulation: S.optional(S.NullOr(S.String)),
-          _links: __S(1904, __c119, 0),
+          _links: __S(2288, __c143, 0),
         }),
       ).annotate({ identifier: "EntityOrganization" });
   }
 }
-function __c120(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16303,7 +17552,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "Address" });
   }
 }
-function __c121(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16323,12 +17572,12 @@ function __c121(j: number): any {
           canReceivePayments: S.Boolean,
           canReceiveSettlements: S.Boolean,
           signedUpAt: S.String,
-          _links: __S(1936, __c121, 0),
+          _links: __S(2320, __c145, 0),
         }),
       ).annotate({ identifier: "EntityOnboardingStatus" });
   }
 }
-function __c122(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16342,11 +17591,11 @@ function __c122(j: number): any {
           id: S.String,
           status: S.String,
           dueDate: S.NullOr(S.String),
-          _links: __S(1952, __c122, 0),
+          _links: __S(2336, __c146, 0),
         }),
       ).annotate({ identifier: "EntityCapabilityRequirement" });
     case 2:
-      return S.Array(__S(1953, __c122, 1));
+      return S.Array(__S(2337, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16354,32 +17603,14 @@ function __c122(j: number): any {
           name: S.String,
           status: S.String,
           statusReason: S.NullOr(S.String),
-          requirements: __S(1954, __c122, 2),
+          requirements: __S(2338, __c146, 2),
         }),
       ).annotate({ identifier: "EntityCapability" });
     case 4:
-      return S.Array(__S(1955, __c122, 3));
+      return S.Array(__S(2339, __c146, 3));
   }
 }
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetClientResponseCommission" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.optional(__S(1905, __c119, 1)),
-          onboarding: S.optional(__S(1937, __c121, 1)),
-          capabilities: S.optional(__S(1956, __c122, 4)),
-        }),
-      ).annotate({ identifier: "GetClientResponseEmbedded" });
-  }
-}
-function __c124(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16401,7 +17632,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetConnectBalanceTransferRequest" });
   }
 }
-function __c125(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16415,7 +17646,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetCurrentOrganizationRequest" });
   }
 }
-function __c126(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16429,7 +17660,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "GetCurrentProfileRequest" });
   }
 }
-function __c127(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16445,7 +17676,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetCustomerRequest" });
   }
 }
-function __c128(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16476,13 +17707,13 @@ function __c128(j: number): any {
           submitter: S.String,
           status: S.String,
           description: S.optional(S.NullOr(S.String)),
-          evidence: __S(2065, __c129, 1),
-          _links: __S(1728, __c108, 0),
+          evidence: __S(2433, __c152, 1),
+          _links: __S(2080, __c130, 0),
         }),
       ).annotate({ identifier: "EntityDisputeDefense" });
   }
 }
-function __c129(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16493,10 +17724,10 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "EntityDisputeDefenseEvidenceItem" });
     case 1:
-      return S.Array(__S(2064, __c129, 0));
+      return S.Array(__S(2432, __c152, 0));
   }
 }
-function __c130(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16513,7 +17744,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "GetDisputeRequest" });
   }
 }
-function __c131(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16524,7 +17755,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "Reason" });
   }
 }
-function __c132(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16537,7 +17768,7 @@ function __c132(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          download: __S(2112, __c132, 0),
+          download: __S(2480, __c155, 0),
         }),
       ).annotate({ identifier: "EntityDisputeEmbeddedEmbeddedEvidenceItemLinks" });
     case 2:
@@ -16548,11 +17779,11 @@ function __c132(j: number): any {
           id: S.String,
           fileId: S.String,
           description: S.optional(S.NullOr(S.String)),
-          _links: __S(2113, __c132, 1),
+          _links: __S(2481, __c155, 1),
         }),
       ).annotate({ identifier: "EntityDisputeEmbeddedEmbeddedEvidenceItem" });
     case 3:
-      return S.Array(__S(2114, __c132, 2));
+      return S.Array(__S(2482, __c155, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -16567,8 +17798,8 @@ function __c132(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          evidence: S.optional(__S(2115, __c132, 3)),
-          resolution: S.optional(__S(2116, __c132, 4)),
+          evidence: S.optional(__S(2483, __c155, 3)),
+          resolution: S.optional(__S(2484, __c155, 4)),
         }),
       ).annotate({ identifier: "EntityDisputeEmbeddedEmbedded" });
     case 6:
@@ -16589,17 +17820,123 @@ function __c132(j: number): any {
           createdAt: S.String,
           updatedAt: S.String,
           responseDueBefore: S.String,
-          reason: __S(2096, __c131, 0),
+          reason: __S(2464, __c154, 0),
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           paymentId: S.String,
-          _embedded: S.optional(__S(2117, __c132, 5)),
-          _links: __S(2118, __c132, 6),
+          _embedded: S.optional(__S(2485, __c155, 5)),
+          _links: __S(2486, __c155, 6),
         }),
       ).annotate({ identifier: "EntityDisputeEmbedded" });
   }
 }
-function __c133(j: number): any {
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          draftTransferId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+          testmode: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v2/business-accounts/draft-transfers/{draftTransferId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelDraftTransferRequest" });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          iban: S.String,
+        }),
+      ).annotate({ identifier: "DraftTransferPartyAccount" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fullName: S.String,
+          account: __S(2512, __c157, 0),
+        }),
+      ).annotate({ identifier: "DraftTransferParty" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          debtor: __S(2513, __c157, 1),
+          creditor: __S(2513, __c157, 1),
+          amount: __S(2576, __c161, 0),
+          description: S.optional(S.NullOr(S.String)),
+          scheduledExecutionDate: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          statusReason: S.optional(S.NullOr(__S(2592, __c162, 0))),
+          createdAt: S.String,
+          approvedAt: S.optional(S.NullOr(S.String)),
+          declinedAt: S.optional(S.NullOr(S.String)),
+          deletedAt: S.optional(S.NullOr(S.String)),
+          _links: __S(2544, __c159, 0),
+        }),
+      ).annotate({ identifier: "CancelDraftTransferResponse" });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(2560, __c160, 0),
+        }),
+      ).annotate({ identifier: "CancelDraftTransferResponseLinks" });
+  }
+}
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          href: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDraftTransferResponseLinksSelf" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "Amount" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "DraftTransferStatusReason" });
+  }
+}
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16621,7 +17958,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetDraftTransferRequest" });
   }
 }
-function __c134(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16636,7 +17973,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetFileRequest" });
   }
 }
-function __c135(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16652,12 +17989,12 @@ function __c135(j: number): any {
           profileId: S.optional(S.String),
           status: S.String,
           statusReason: S.optional(S.NullOr(S.String)),
-          _links: __S(1728, __c108, 0),
+          _links: __S(2080, __c130, 0),
         }),
       ).annotate({ identifier: "EntityFile" });
   }
 }
-function __c136(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16686,19 +18023,19 @@ function __c136(j: number): any {
           reference: S.String,
           vatNumber: S.NullOr(S.String),
           status: S.String,
-          netAmount: __S(2320, __c145, 0),
-          vatAmount: __S(2320, __c145, 0),
-          grossAmount: __S(2320, __c145, 0),
-          lines: __S(2193, __c137, 1),
+          netAmount: __S(2576, __c161, 0),
+          vatAmount: __S(2576, __c161, 0),
+          grossAmount: __S(2576, __c161, 0),
+          lines: __S(2673, __c167, 1),
           issuedAt: S.String,
           paidAt: S.optional(S.NullOr(S.String)),
           dueAt: S.optional(S.NullOr(S.String)),
-          _links: __S(2177, __c136, 1),
+          _links: __S(2657, __c166, 1),
         }),
       ).annotate({ identifier: "EntityInvoice" });
   }
 }
-function __c137(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16707,14 +18044,35 @@ function __c137(j: number): any {
           description: S.String,
           count: S.Number,
           vatPercentage: S.Number,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
         }),
       ).annotate({ identifier: "EntityInvoiceLinesItem" });
     case 1:
-      return S.Array(__S(2192, __c137, 0));
+      return S.Array(__S(2672, __c167, 0));
   }
 }
-function __c138(j: number): any {
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceTemplateId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/connect/invoice-templates/{invoiceTemplateId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInvoiceTemplateRequest" });
+  }
+}
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16737,7 +18095,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetMandateRequest" });
   }
 }
-function __c139(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16758,113 +18116,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetMethodRequest" });
   }
 }
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          draftTransferId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-          testmode: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v2/business-accounts/draft-transfers/{draftTransferId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelDraftTransferRequest" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          iban: S.String,
-        }),
-      ).annotate({ identifier: "DraftTransferPartyAccount" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          fullName: S.String,
-          account: __S(2256, __c141, 0),
-        }),
-      ).annotate({ identifier: "DraftTransferParty" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          debtor: __S(2257, __c141, 1),
-          creditor: __S(2257, __c141, 1),
-          amount: __S(2320, __c145, 0),
-          description: S.optional(S.NullOr(S.String)),
-          scheduledExecutionDate: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          statusReason: S.optional(S.NullOr(__S(2336, __c146, 0))),
-          createdAt: S.String,
-          approvedAt: S.optional(S.NullOr(S.String)),
-          declinedAt: S.optional(S.NullOr(S.String)),
-          deletedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(2288, __c143, 0),
-        }),
-      ).annotate({ identifier: "CancelDraftTransferResponse" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(2304, __c144, 0),
-        }),
-      ).annotate({ identifier: "CancelDraftTransferResponseLinks" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          href: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CancelDraftTransferResponseLinksSelf" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          currency: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "Amount" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "DraftTransferStatusReason" });
-  }
-}
-function __c147(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16878,7 +18130,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetNextSettlementRequest" });
   }
 }
-function __c148(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16889,21 +18141,21 @@ function __c148(j: number): any {
           reference: S.optional(S.NullOr(S.String)),
           settledAt: S.optional(S.NullOr(S.String)),
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           balanceId: S.String,
           invoiceId: S.optional(S.NullOr(S.String)),
-          periods: S.optional(__S(2391, __c149, 7)),
-          _links: __S(1664, __c104, 0),
+          periods: S.optional(__S(2775, __c173, 7)),
+          _links: __S(2016, __c126, 0),
         }),
       ).annotate({ identifier: "GetNextSettlementResponse" });
   }
 }
-function __c149(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fixed: S.NullOr(__S(2320, __c145, 0)),
+          fixed: S.NullOr(__S(2576, __c161, 0)),
           percentage: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetNextSettlementResponsePeriodsValueValueCostsItemRate" });
@@ -16913,43 +18165,43 @@ function __c149(j: number): any {
           description: S.String,
           method: S.NullOr(S.String),
           count: S.Number,
-          rate: __S(2384, __c149, 0),
-          amountNet: __S(2320, __c145, 0),
-          amountVat: S.NullOr(__S(2320, __c145, 0)),
-          amountGross: __S(2320, __c145, 0),
+          rate: __S(2768, __c173, 0),
+          amountNet: __S(2576, __c161, 0),
+          amountVat: S.NullOr(__S(2576, __c161, 0)),
+          amountGross: __S(2576, __c161, 0),
         }),
       ).annotate({ identifier: "GetNextSettlementResponsePeriodsValueValueCostsItem" });
     case 2:
-      return S.Array(__S(2385, __c149, 1));
+      return S.Array(__S(2769, __c173, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           method: S.NullOr(S.String),
           count: S.Number,
-          amountNet: __S(2320, __c145, 0),
-          amountVat: S.NullOr(__S(2320, __c145, 0)),
-          amountGross: __S(2320, __c145, 0),
+          amountNet: __S(2576, __c161, 0),
+          amountVat: S.NullOr(__S(2576, __c161, 0)),
+          amountGross: __S(2576, __c161, 0),
         }),
       ).annotate({ identifier: "GetNextSettlementResponsePeriodsValueValueRevenueItem" });
     case 4:
-      return S.Array(__S(2387, __c149, 3));
+      return S.Array(__S(2771, __c173, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          costs: S.optional(__S(2386, __c149, 2)),
-          revenue: S.optional(__S(2388, __c149, 4)),
+          costs: S.optional(__S(2770, __c173, 2)),
+          revenue: S.optional(__S(2772, __c173, 4)),
           invoiceId: S.optional(S.NullOr(S.String)),
           invoiceReference: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetNextSettlementResponsePeriodsValueValue" });
     case 6:
-      return S.Record(S.String, __S(2389, __c149, 5));
+      return S.Record(S.String, __S(2773, __c173, 5));
     case 7:
-      return S.Record(S.String, __S(2390, __c149, 6));
+      return S.Record(S.String, __S(2774, __c173, 6));
   }
 }
-function __c150(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16963,7 +18215,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetOnboardingStatusRequest" });
   }
 }
-function __c151(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16977,7 +18229,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetOpenSettlementRequest" });
   }
 }
-function __c152(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16993,159 +18245,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/organizations/me/partner", code: 200 })),
-      ).annotate({ identifier: "GetPartnerStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          startsAt: S.optional(S.String),
-          endsAt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetPartnerStatusResponseUserAgentTokensItem" });
-    case 2:
-      return S.Array(__S(2449, __c153, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(__S(0, __c0, 0)),
-          signuplink: S.optional(__S(0, __c0, 0)),
-          documentation: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "GetPartnerStatusResponseLinks" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          partnerType: S.NullOr(S.String),
-          isCommissionPartner: S.optional(S.Boolean),
-          userAgentTokens: S.optional(__S(2450, __c153, 2)),
-          partnerContractSignedAt: S.optional(S.NullOr(S.String)),
-          partnerContractUpdateAvailable: S.optional(S.Boolean),
-          partnerContractExpiresAt: S.optional(S.String),
-          _links: S.optional(__S(2451, __c153, 3)),
-        }),
-      ).annotate({ identifier: "GetPartnerStatusResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          include: S.optional(S.String.pipe(T.Query())),
-          embed: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}", code: 200 })),
-      ).annotate({ identifier: "GetPaymentRequest" });
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentLinkId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/payment-links/{paymentLinkId}", code: 200 })),
-      ).annotate({ identifier: "GetPaymentLinkRequest" });
-  }
-}
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          routeId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/routes/{routeId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetPaymentRouteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          paymentId: S.String,
-          amount: __S(2320, __c145, 0),
-          description: S.String,
-          destination: __S(2624, __c164, 0),
-          createdAt: S.String,
-          _links: __S(1168, __c73, 0),
-        }),
-      ).annotate({ identifier: "GetPaymentRouteResponse" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          payoutId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/payouts/{payoutId}", code: 200 })),
-      ).annotate({ identifier: "GetPayoutRequest" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          permissionId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/permissions/{permissionId}", code: 200 })),
-      ).annotate({ identifier: "GetPermissionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          description: S.String,
-          granted: S.Boolean,
-          _links: __S(2912, __c182, 0),
-        }),
-      ).annotate({ identifier: "EntityPermission" });
-  }
-}
-function __c159(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17161,30 +18261,30 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CancelPaymentRequest" });
   }
 }
-function __c160(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           description: S.String,
         }),
       ).annotate({ identifier: "CancelPaymentResponseApplicationFee" });
   }
 }
-function __c161(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c162(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c163(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17205,7 +18305,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "CancelPaymentResponseBillingAddress" });
   }
 }
-function __c164(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17216,94 +18316,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "EntityPaymentRouteResponseDestination" });
   }
 }
-function __c165(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          checkout: S.optional(__S(0, __c0, 0)),
-          mobileAppCheckout: S.optional(__S(0, __c0, 0)),
-          changePaymentState: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          dashboard: __S(0, __c0, 0),
-          refunds: S.optional(__S(0, __c0, 0)),
-          chargebacks: S.optional(__S(0, __c0, 0)),
-          captures: S.optional(__S(0, __c0, 0)),
-          settlement: S.optional(__S(0, __c0, 0)),
-          customer: S.optional(__S(0, __c0, 0)),
-          mandate: S.optional(__S(0, __c0, 0)),
-          subscription: S.optional(__S(0, __c0, 0)),
-          order: S.optional(__S(0, __c0, 0)),
-          terminal: S.optional(__S(0, __c0, 0)),
-          documentation: S.optional(__S(0, __c0, 0)),
-          status: S.optional(__S(0, __c0, 0)),
-          payOnline: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "CancelPaymentResponseLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          description: S.String,
-          amount: __S(2320, __c145, 0),
-          amountRefunded: S.optional(__S(2320, __c145, 0)),
-          amountRemaining: S.optional(__S(2320, __c145, 0)),
-          amountCaptured: S.optional(__S(2320, __c145, 0)),
-          amountChargedBack: S.optional(__S(2320, __c145, 0)),
-          redirectUrl: S.optional(S.NullOr(S.String)),
-          cancelUrl: S.optional(S.NullOr(S.String)),
-          webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(2690, __c168, 2))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
-          locale: S.optional(S.NullOr(S.String)),
-          countryCode: S.optional(S.NullOr(S.String)),
-          method: S.optional(S.Unknown),
-          restrictPaymentMethodsToCountry: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          captureMode: S.optional(S.NullOr(S.String)),
-          captureDelay: S.optional(S.NullOr(S.String)),
-          captureBefore: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(S.NullOr(__S(2560, __c160, 0))),
-          routing: S.optional(S.NullOr(__S(2692, __c168, 4))),
-          sequenceType: S.String,
-          subscriptionId: S.optional(S.NullOr(S.String)),
-          mandateId: S.optional(S.NullOr(S.String)),
-          customerId: S.optional(S.NullOr(S.String)),
-          profileId: S.String,
-          settlementId: S.optional(S.NullOr(S.String)),
-          orderId: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          statusReason: S.optional(S.NullOr(__S(2693, __c168, 5))),
-          isCancelable: S.optional(S.NullOr(S.Boolean)),
-          details: S.optional(S.NullOr(__S(2695, __c168, 7))),
-          createdAt: S.String,
-          authorizedAt: S.optional(S.NullOr(S.String)),
-          paidAt: S.optional(S.NullOr(S.String)),
-          canceledAt: S.optional(S.NullOr(S.String)),
-          expiresAt: S.optional(S.NullOr(S.String)),
-          expiredAt: S.optional(S.NullOr(S.String)),
-          failedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(2640, __c165, 0),
-        }),
-      ).annotate({ identifier: "CancelPaymentResponse" });
-  }
-}
-function __c166(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.optional(S.Number),
-          width: S.optional(S.Number),
-          src: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PaymentDetailsQrCode" });
-  }
-}
-function __c167(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17314,14 +18327,14 @@ function __c167(j: number): any {
       ).annotate({ identifier: "EntityPaymentRouteResponseLinks" });
   }
 }
-function __c168(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           interval: S.String,
-          amount: S.optional(__S(2320, __c145, 0)),
+          amount: S.optional(__S(2576, __c161, 0)),
           times: S.optional(S.Number),
           startDate: S.optional(S.NullOr(S.String)),
         }),
@@ -17333,35 +18346,35 @@ function __c168(j: number): any {
           description: S.String,
           quantity: S.Number,
           quantityUnit: S.optional(S.String),
-          unitPrice: __S(2320, __c145, 0),
-          discountAmount: S.optional(__S(2320, __c145, 0)),
-          totalAmount: __S(2320, __c145, 0),
+          unitPrice: __S(2576, __c161, 0),
+          discountAmount: S.optional(__S(2576, __c161, 0)),
+          totalAmount: __S(2576, __c161, 0),
           vatRate: S.optional(S.String),
-          vatAmount: S.optional(__S(2320, __c145, 0)),
+          vatAmount: S.optional(__S(2576, __c161, 0)),
           sku: S.optional(S.String),
-          categories: S.optional(__S(2592, __c162, 0)),
+          categories: S.optional(__S(2880, __c180, 0)),
           imageUrl: S.optional(S.String),
           productUrl: S.optional(S.String),
-          recurring: S.optional(__S(2688, __c168, 0)),
+          recurring: S.optional(__S(2944, __c184, 0)),
         }),
       ).annotate({ identifier: "CancelPaymentResponseLinesItem" });
     case 2:
-      return S.Array(__S(2689, __c168, 1));
+      return S.Array(__S(2945, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
           id: S.String,
           mode: S.String,
-          amount: __S(2320, __c145, 0),
-          destination: __S(2624, __c164, 0),
+          amount: __S(2576, __c161, 0),
+          destination: __S(2912, __c182, 0),
           createdAt: S.String,
           releaseDate: S.optional(S.NullOr(S.String)),
-          _links: __S(2672, __c167, 0),
+          _links: __S(2928, __c183, 0),
         }),
       ).annotate({ identifier: "EntityPaymentRouteResponse" });
     case 4:
-      return S.Array(__S(2691, __c168, 3));
+      return S.Array(__S(2947, __c184, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -17370,14 +18383,14 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "StatusReason" });
     case 6:
-      return S.Array(__S(2576, __c161, 0));
+      return S.Array(__S(2864, __c179, 0));
     case 7:
       return S.suspend(() =>
         S.Struct({
           consumerName: S.optional(S.NullOr(S.String)),
           consumerAccount: S.optional(S.NullOr(S.String)),
           consumerBic: S.optional(S.NullOr(S.String)),
-          shippingAddress: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          shippingAddress: S.optional(S.NullOr(__S(2864, __c179, 0))),
           cardNumber: S.optional(S.NullOr(S.String)),
           bankName: S.optional(S.String),
           bankAccount: S.optional(S.String),
@@ -17405,7 +18418,7 @@ function __c168(j: number): any {
           paypalReference: S.optional(S.NullOr(S.String)),
           paypalPayerId: S.optional(S.NullOr(S.String)),
           sellerProtection: S.optional(S.NullOr(S.String)),
-          paypalFee: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          paypalFee: S.optional(S.NullOr(__S(2576, __c161, 0))),
           customerReference: S.optional(S.String),
           terminalId: S.optional(S.String),
           maskedNumber: S.optional(S.NullOr(S.String)),
@@ -17418,19 +18431,258 @@ function __c168(j: number): any {
           mandateReference: S.optional(S.NullOr(S.String)),
           batchReference: S.optional(S.NullOr(S.String)),
           fileReference: S.optional(S.NullOr(S.String)),
-          qrCode: S.optional(__S(2656, __c166, 0)),
+          qrCode: S.optional(__S(2976, __c186, 0)),
           voucherNumber: S.optional(S.String),
-          giftcards: S.optional(__S(2694, __c168, 6)),
+          giftcards: S.optional(__S(2950, __c184, 6)),
           issuer: S.optional(S.String),
-          vouchers: S.optional(__S(2694, __c168, 6)),
-          remainderAmount: S.optional(__S(2320, __c145, 0)),
+          vouchers: S.optional(__S(2950, __c184, 6)),
+          remainderAmount: S.optional(__S(2576, __c161, 0)),
           remainderMethod: S.optional(S.String),
-          remainderDetails: S.optional(__S(2576, __c161, 0)),
+          remainderDetails: S.optional(__S(2864, __c179, 0)),
         }),
       ).annotate({ identifier: "PaymentDetails" });
   }
 }
-function __c169(j: number): any {
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          checkout: S.optional(__S(0, __c0, 0)),
+          mobileAppCheckout: S.optional(__S(0, __c0, 0)),
+          changePaymentState: S.optional(S.NullOr(__S(2560, __c160, 0))),
+          dashboard: __S(0, __c0, 0),
+          refunds: S.optional(__S(0, __c0, 0)),
+          chargebacks: S.optional(__S(0, __c0, 0)),
+          captures: S.optional(__S(0, __c0, 0)),
+          settlement: S.optional(__S(0, __c0, 0)),
+          customer: S.optional(__S(0, __c0, 0)),
+          mandate: S.optional(__S(0, __c0, 0)),
+          subscription: S.optional(__S(0, __c0, 0)),
+          order: S.optional(__S(0, __c0, 0)),
+          terminal: S.optional(__S(0, __c0, 0)),
+          documentation: S.optional(__S(0, __c0, 0)),
+          status: S.optional(__S(0, __c0, 0)),
+          payOnline: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "CancelPaymentResponseLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          mode: S.String,
+          description: S.String,
+          amount: __S(2576, __c161, 0),
+          amountRefunded: S.optional(__S(2576, __c161, 0)),
+          amountRemaining: S.optional(__S(2576, __c161, 0)),
+          amountCaptured: S.optional(__S(2576, __c161, 0)),
+          amountChargedBack: S.optional(__S(2576, __c161, 0)),
+          redirectUrl: S.optional(S.NullOr(S.String)),
+          cancelUrl: S.optional(S.NullOr(S.String)),
+          webhookUrl: S.optional(S.NullOr(S.String)),
+          lines: S.optional(S.NullOr(__S(2946, __c184, 2))),
+          billingAddress: S.optional(__S(2896, __c181, 0)),
+          shippingAddress: S.optional(__S(2896, __c181, 0)),
+          locale: S.optional(S.NullOr(S.String)),
+          countryCode: S.optional(S.NullOr(S.String)),
+          method: S.optional(S.Unknown),
+          restrictPaymentMethodsToCountry: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          captureMode: S.optional(S.NullOr(S.String)),
+          captureDelay: S.optional(S.NullOr(S.String)),
+          captureBefore: S.optional(S.NullOr(S.String)),
+          applicationFee: S.optional(S.NullOr(__S(2848, __c178, 0))),
+          routing: S.optional(S.NullOr(__S(2948, __c184, 4))),
+          sequenceType: S.String,
+          subscriptionId: S.optional(S.NullOr(S.String)),
+          mandateId: S.optional(S.NullOr(S.String)),
+          customerId: S.optional(S.NullOr(S.String)),
+          profileId: S.String,
+          settlementId: S.optional(S.NullOr(S.String)),
+          orderId: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          statusReason: S.optional(S.NullOr(__S(2949, __c184, 5))),
+          isCancelable: S.optional(S.NullOr(S.Boolean)),
+          details: S.optional(S.NullOr(__S(2951, __c184, 7))),
+          createdAt: S.String,
+          authorizedAt: S.optional(S.NullOr(S.String)),
+          paidAt: S.optional(S.NullOr(S.String)),
+          canceledAt: S.optional(S.NullOr(S.String)),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          expiredAt: S.optional(S.NullOr(S.String)),
+          failedAt: S.optional(S.NullOr(S.String)),
+          _links: __S(2960, __c185, 0),
+        }),
+      ).annotate({ identifier: "CancelPaymentResponse" });
+  }
+}
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.optional(S.Number),
+          width: S.optional(S.Number),
+          src: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PaymentDetailsQrCode" });
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/organizations/me/partner", code: 200 })),
+      ).annotate({ identifier: "GetPartnerStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          startsAt: S.optional(S.String),
+          endsAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetPartnerStatusResponseUserAgentTokensItem" });
+    case 2:
+      return S.Array(__S(2993, __c187, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(__S(0, __c0, 0)),
+          signuplink: S.optional(__S(0, __c0, 0)),
+          documentation: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "GetPartnerStatusResponseLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          partnerType: S.NullOr(S.String),
+          isCommissionPartner: S.optional(S.Boolean),
+          userAgentTokens: S.optional(__S(2994, __c187, 2)),
+          partnerContractSignedAt: S.optional(S.NullOr(S.String)),
+          partnerContractUpdateAvailable: S.optional(S.Boolean),
+          partnerContractExpiresAt: S.optional(S.String),
+          _links: S.optional(__S(2995, __c187, 3)),
+        }),
+      ).annotate({ identifier: "GetPartnerStatusResponse" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          include: S.optional(S.String.pipe(T.Query())),
+          embed: S.optional(S.String.pipe(T.Query())),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}", code: 200 })),
+      ).annotate({ identifier: "GetPaymentRequest" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentLinkId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/payment-links/{paymentLinkId}", code: 200 })),
+      ).annotate({ identifier: "GetPaymentLinkRequest" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          routeId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/routes/{routeId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPaymentRouteRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          paymentId: S.String,
+          amount: __S(2576, __c161, 0),
+          description: S.String,
+          destination: __S(2912, __c182, 0),
+          createdAt: S.String,
+          _links: __S(1440, __c90, 0),
+        }),
+      ).annotate({ identifier: "GetPaymentRouteResponse" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          payoutId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/payouts/{payoutId}", code: 200 })),
+      ).annotate({ identifier: "GetPayoutRequest" });
+  }
+}
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          permissionId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/permissions/{permissionId}", code: 200 })),
+      ).annotate({ identifier: "GetPermissionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          description: S.String,
+          granted: S.Boolean,
+          _links: __S(3168, __c198, 0),
+        }),
+      ).annotate({ identifier: "EntityPermission" });
+  }
+}
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17444,7 +18696,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "GetPrimaryBalanceRequest" });
   }
 }
-function __c170(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17460,7 +18712,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GetProfileRequest" });
   }
 }
-function __c171(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17480,7 +18732,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetRefundRequest" });
   }
 }
-function __c172(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17510,17 +18762,66 @@ function __c172(j: number): any {
           fromDate: S.optional(S.String),
           untilDate: S.optional(S.String),
           status: S.String,
-          statusReason: S.optional(__S(2336, __c146, 0)),
+          statusReason: S.optional(__S(2592, __c162, 0)),
           createdAt: S.String,
           completedAt: S.optional(S.String),
           failedAt: S.optional(S.String),
           downloadExpiresAt: S.optional(S.String),
-          _links: __S(2753, __c172, 1),
+          _links: __S(3137, __c196, 1),
         }),
       ).annotate({ identifier: "EntityReport" });
   }
 }
-function __c173(j: number): any {
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          payoutId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/payouts/{payoutId}", code: 200 })),
+      ).annotate({ identifier: "CancelPayoutRequest" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          documentation: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "EntityPayoutResponseOutputLinks" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          id: S.String,
+          balanceId: S.String,
+          amount: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          statusReason: __S(2592, __c162, 0),
+          createdAt: S.String,
+          initiatedAt: S.optional(S.NullOr(S.String)),
+          completedAt: S.optional(S.NullOr(S.String)),
+          canceledAt: S.optional(S.NullOr(S.String)),
+          mode: S.String,
+          _links: S.optional(__S(3168, __c198, 0)),
+        }),
+      ).annotate({ identifier: "EntityPayoutResponseOutput" });
+  }
+}
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17536,7 +18837,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetSalesInvoiceRequest" });
   }
 }
-function __c174(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17551,7 +18852,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetSessionRequest" });
   }
 }
-function __c175(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17566,7 +18867,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "GetSettlementRequest" });
   }
 }
-function __c176(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17576,7 +18877,7 @@ function __c176(j: number): any {
           captures: S.optional(__S(0, __c0, 0)),
           refunds: S.optional(__S(0, __c0, 0)),
           chargebacks: S.optional(__S(0, __c0, 0)),
-          invoice: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          invoice: S.optional(S.NullOr(__S(2560, __c160, 0))),
           documentation: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "SettlementLinks" });
@@ -17589,16 +18890,16 @@ function __c176(j: number): any {
           reference: S.optional(S.NullOr(S.String)),
           settledAt: S.optional(S.NullOr(S.String)),
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           balanceId: S.String,
           invoiceId: S.optional(S.NullOr(S.String)),
-          periods: S.optional(__S(2391, __c149, 7)),
-          _links: __S(2816, __c176, 0),
+          periods: S.optional(__S(2775, __c173, 7)),
+          _links: __S(3248, __c203, 0),
         }),
       ).annotate({ identifier: "GetSettlementResponse" });
   }
 }
-function __c177(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17621,7 +18922,22 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetSubscriptionRequest" });
   }
 }
-function __c178(j: number): any {
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taxSchemeId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/connect/tax-schemes/{taxSchemeId}", code: 200 })),
+      ).annotate({ identifier: "GetTaxSchemeRequest" });
+  }
+}
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17650,12 +18966,12 @@ function __c178(j: number): any {
           profileId: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          _links: __S(2912, __c182, 0),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "EntityTerminal" });
   }
 }
-function __c179(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17673,12 +18989,12 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetTerminalPairingCodeRequest" });
   }
 }
-function __c180(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          qrCode: S.optional(S.NullOr(__S(2656, __c166, 0))),
+          qrCode: S.optional(S.NullOr(__S(2976, __c186, 0))),
         }),
       ).annotate({ identifier: "EntityPairingCodeDetails" });
     case 1:
@@ -17698,65 +19014,16 @@ function __c180(j: number): any {
           code: S.String,
           profileId: S.String,
           status: S.String,
-          details: S.optional(S.NullOr(__S(2880, __c180, 0))),
+          details: S.optional(S.NullOr(__S(3328, __c208, 0))),
           expiresAt: S.String,
           revokedAt: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
-          _links: __S(2881, __c180, 1),
+          _links: __S(3329, __c208, 1),
         }),
       ).annotate({ identifier: "EntityPairingCode" });
   }
 }
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          payoutId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v2/payouts/{payoutId}", code: 200 })),
-      ).annotate({ identifier: "CancelPayoutRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          documentation: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "EntityPayoutResponseOutputLinks" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          balanceId: S.String,
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          statusReason: __S(2336, __c146, 0),
-          createdAt: S.String,
-          initiatedAt: S.optional(S.NullOr(S.String)),
-          completedAt: S.optional(S.NullOr(S.String)),
-          canceledAt: S.optional(S.NullOr(S.String)),
-          mode: S.String,
-          _links: S.optional(__S(2912, __c182, 0)),
-        }),
-      ).annotate({ identifier: "EntityPayoutResponseOutput" });
-  }
-}
-function __c184(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17778,7 +19045,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetTransferRequest" });
   }
 }
-function __c185(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17803,19 +19070,19 @@ function __c185(j: number): any {
           resource: S.String,
           id: S.String,
           profileId: S.String,
-          amount: __S(2320, __c145, 0),
-          source: __S(2976, __c186, 0),
-          remittanceInformation: __S(2978, __c186, 2),
+          amount: __S(2576, __c161, 0),
+          source: __S(3376, __c211, 0),
+          remittanceInformation: __S(3378, __c211, 2),
           status: S.String,
           createdAt: S.String,
           expiresAt: S.String,
-          paymentIds: S.optional(__S(1248, __c78, 0)),
-          _links: __S(2992, __c187, 0),
+          paymentIds: S.optional(__S(1520, __c95, 0)),
+          _links: __S(3392, __c212, 0),
         }),
       ).annotate({ identifier: "EntityUnmatchedCreditTransfer" });
   }
 }
-function __c186(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17837,23 +19104,23 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unstructured: S.optional(S.String),
-          references: S.optional(__S(2977, __c186, 1)),
+          references: S.optional(__S(3377, __c211, 1)),
         }),
       ).annotate({ identifier: "EntityUnmatchedCreditTransferRemittanceInformation" });
   }
 }
-function __c187(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2304, __c144, 0)),
-          documentation: S.optional(__S(2304, __c144, 0)),
+          self: S.optional(__S(2560, __c160, 0)),
+          documentation: S.optional(__S(2560, __c160, 0)),
         }),
       ).annotate({ identifier: "EntityUnmatchedCreditTransferLinks" });
   }
 }
-function __c188(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17869,7 +19136,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c189(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17880,15 +19147,44 @@ function __c189(j: number): any {
           profileId: S.NullOr(S.String),
           createdAt: S.String,
           name: S.String,
-          eventTypes: __S(2592, __c162, 0),
+          eventTypes: __S(2880, __c180, 0),
           status: S.String,
           mode: S.String,
-          _links: __S(2912, __c182, 0),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "EntityWebhook" });
   }
 }
-function __c190(j: number): any {
+function __c215(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentId: S.String.pipe(T.Label()),
+          refundId: S.String.pipe(T.Label()),
+          testmode: S.optional(S.Boolean.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
+          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
+          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v2/payments/{paymentId}/refunds/{refundId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelRefundRequest" });
+  }
+}
+function __c216(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelRefundResponse" });
+  }
+}
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17924,13 +19220,13 @@ function __c190(j: number): any {
           type: S.String,
           entityId: S.String,
           createdAt: S.String,
-          _embedded: S.optional(S.NullOr(__S(3041, __c190, 1))),
-          _links: __S(3042, __c190, 2),
+          _embedded: S.optional(S.NullOr(__S(3473, __c217, 1))),
+          _links: __S(3474, __c217, 2),
         }),
       ).annotate({ identifier: "EntityWebhookEventOutput" });
   }
 }
-function __c191(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17950,72 +19246,72 @@ function __c191(j: number): any {
       ).annotate({ identifier: "ListAllChargebacksRequest" });
   }
 }
-function __c192(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          previous: S.NullOr(__S(2304, __c144, 0)),
-          next: S.NullOr(__S(2304, __c144, 0)),
-          documentation: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "ListLinks" });
-  }
-}
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          payment: __S(0, __c0, 0),
-          settlement: S.optional(S.NullOr(__S(2304, __c144, 0))),
-        }),
-      ).annotate({ identifier: "ListEntityChargebackLinks" });
-  }
-}
-function __c194(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
           id: S.String,
-          amount: __S(2320, __c145, 0),
-          reason: S.optional(S.NullOr(__S(1872, __c117, 0))),
+          amount: __S(2576, __c161, 0),
+          reason: S.optional(S.NullOr(__S(2240, __c140, 0))),
           paymentId: S.String,
           settlementId: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           reversedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(3088, __c193, 0),
+          _links: __S(3520, __c220, 0),
         }),
       ).annotate({ identifier: "ListEntityChargeback" });
     case 1:
-      return S.Array(__S(3104, __c194, 0));
+      return S.Array(__S(3504, __c219, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          chargebacks: __S(3105, __c194, 1),
+          chargebacks: __S(3505, __c219, 1),
         }),
       ).annotate({ identifier: "ListAllChargebacksResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3106, __c194, 2),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(3506, __c219, 2),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListAllChargebacksResponse" });
   }
 }
-function __c195(j: number): any {
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          payment: __S(0, __c0, 0),
+          settlement: S.optional(S.NullOr(__S(2560, __c160, 0))),
+        }),
+      ).annotate({ identifier: "ListEntityChargebackLinks" });
+  }
+}
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: __S(0, __c0, 0),
+          previous: S.NullOr(__S(2560, __c160, 0)),
+          next: S.NullOr(__S(2560, __c160, 0)),
+          documentation: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "ListLinks" });
+  }
+}
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String.pipe(T.Query())),
-          amount: S.optional(__S(2320, __c145, 0).pipe(T.Query())),
+          amount: S.optional(__S(2576, __c161, 0).pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           sequenceType: S.optional(S.String.pipe(T.Query())),
           profileId: S.optional(S.String.pipe(T.Query())),
@@ -18031,47 +19327,47 @@ function __c195(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          fixed: __S(2320, __c145, 0),
+          fixed: __S(2576, __c161, 0),
           variable: S.String,
           feeRegion: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListEntityMethodAllPricingItem" });
     case 2:
-      return S.Array(__S(3121, __c195, 1));
+      return S.Array(__S(3553, __c222, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
           id: S.NullOr(S.String),
           description: S.String,
-          minimumAmount: __S(2320, __c145, 0),
-          maximumAmount: S.NullOr(__S(2320, __c145, 0)),
-          image: __S(1680, __c105, 0),
+          minimumAmount: __S(2576, __c161, 0),
+          maximumAmount: S.NullOr(__S(2576, __c161, 0)),
+          image: __S(2032, __c127, 0),
           status: S.NullOr(S.String),
-          issuers: S.optional(__S(1683, __c105, 3)),
-          _links: __S(1440, __c90, 0),
-          pricing: S.optional(__S(3122, __c195, 2)),
+          issuers: S.optional(__S(2035, __c127, 3)),
+          _links: __S(1712, __c107, 0),
+          pricing: S.optional(__S(3554, __c222, 2)),
         }),
       ).annotate({ identifier: "ListEntityMethodAll" });
     case 4:
-      return S.Array(__S(3123, __c195, 3));
+      return S.Array(__S(3555, __c222, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          methods: __S(3124, __c195, 4),
+          methods: __S(3556, __c222, 4),
         }),
       ).annotate({ identifier: "ListAllMethodsResponseEmbedded" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3125, __c195, 5),
-          _links: __S(2912, __c182, 0),
+          _embedded: __S(3557, __c222, 5),
+          _links: __S(3168, __c198, 0),
         }),
       ).annotate({ identifier: "ListAllMethodsResponse" });
   }
 }
-function __c196(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18091,7 +19387,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "ListAllRefundsRequest" });
   }
 }
-function __c197(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18100,36 +19396,36 @@ function __c197(j: number): any {
           id: S.optional(S.String),
           mode: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          amount: S.optional(__S(2320, __c145, 0)),
+          amount: S.optional(__S(2576, __c161, 0)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           paymentId: S.optional(S.String),
           settlementId: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           createdAt: S.optional(S.String),
-          externalReference: S.optional(__S(1312, __c82, 0)),
-          routingReversals: S.optional(S.NullOr(__S(1315, __c82, 3))),
-          _links: S.optional(__S(3088, __c193, 0)),
+          externalReference: S.optional(__S(1584, __c99, 0)),
+          routingReversals: S.optional(S.NullOr(__S(1587, __c99, 3))),
+          _links: S.optional(__S(3520, __c220, 0)),
         }),
       ).annotate({ identifier: "ListEntityRefundOutput" });
     case 1:
-      return S.Array(__S(3152, __c197, 0));
+      return S.Array(__S(3584, __c224, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          refunds: __S(3153, __c197, 1),
+          refunds: __S(3585, __c224, 1),
         }),
       ).annotate({ identifier: "ListAllRefundsResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3154, __c197, 2),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(3586, __c224, 2),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListAllRefundsResponse" });
   }
 }
-function __c198(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18147,16 +19443,16 @@ function __c198(j: number): any {
       ).annotate({ identifier: "ListAllSubscriptionsRequest" });
   }
 }
-function __c199(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           self: __S(0, __c0, 0),
           customer: __S(0, __c0, 0),
-          mandate: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          mandate: S.optional(S.NullOr(__S(2560, __c160, 0))),
           profile: __S(0, __c0, 0),
-          payments: S.optional(S.NullOr(__S(2304, __c144, 0))),
+          payments: S.optional(S.NullOr(__S(2560, __c160, 0))),
         }),
       ).annotate({ identifier: "ListSubscriptionResponseOutputLinks" });
     case 1:
@@ -18166,7 +19462,7 @@ function __c199(j: number): any {
           id: S.String,
           mode: S.String,
           status: S.String,
-          amount: __S(2320, __c145, 0),
+          amount: __S(2576, __c161, 0),
           times: S.NullOr(S.Number),
           timesRemaining: S.NullOr(S.Number),
           interval: S.String,
@@ -18174,35 +19470,35 @@ function __c199(j: number): any {
           nextPaymentDate: S.optional(S.NullOr(S.String)),
           description: S.String,
           method: S.NullOr(S.String),
-          applicationFee: S.optional(__S(2560, __c160, 0)),
+          applicationFee: S.optional(__S(2848, __c178, 0)),
           metadata: S.NullOr(S.Unknown),
           webhookUrl: S.NullOr(S.String),
           customerId: S.String,
           mandateId: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           canceledAt: S.optional(S.NullOr(S.String)),
-          _links: __S(3184, __c199, 0),
+          _links: __S(3616, __c226, 0),
         }),
       ).annotate({ identifier: "ListSubscriptionResponseOutput" });
     case 2:
-      return S.Array(__S(3185, __c199, 1));
+      return S.Array(__S(3617, __c226, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          subscriptions: S.optional(__S(3186, __c199, 2)),
+          subscriptions: S.optional(__S(3618, __c226, 2)),
         }),
       ).annotate({ identifier: "ListAllSubscriptionsResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3187, __c199, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(3619, __c226, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListAllSubscriptionsResponse" });
   }
 }
-function __c200(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18229,33 +19525,33 @@ function __c200(j: number): any {
           description: S.String,
           status: S.String,
           transferFrequency: S.optional(S.String),
-          transferThreshold: S.optional(__S(2320, __c145, 0)),
+          transferThreshold: S.optional(__S(2576, __c161, 0)),
           transferReference: S.optional(S.NullOr(S.String)),
-          transferDestination: S.optional(S.NullOr(__S(1760, __c110, 0))),
-          availableAmount: __S(2320, __c145, 0),
-          pendingAmount: __S(2320, __c145, 0),
-          _links: __S(3216, __c201, 0),
+          transferDestination: S.optional(S.NullOr(__S(2112, __c132, 0))),
+          availableAmount: __S(2576, __c161, 0),
+          pendingAmount: __S(2576, __c161, 0),
+          _links: __S(3648, __c228, 0),
         }),
       ).annotate({ identifier: "ListEntityBalance" });
     case 2:
-      return S.Array(__S(3201, __c200, 1));
+      return S.Array(__S(3633, __c227, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          balances: __S(3202, __c200, 2),
+          balances: __S(3634, __c227, 2),
         }),
       ).annotate({ identifier: "ListBalancesResponseEmbedded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3203, __c200, 3),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(3635, __c227, 3),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListBalancesResponse" });
   }
 }
-function __c201(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18265,7 +19561,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "ListEntityBalanceLinks" });
   }
 }
-function __c202(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18284,10 +19580,10 @@ function __c202(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fees: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          commissions: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          repayments: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          reservations: S.optional(S.NullOr(__S(2320, __c145, 0))),
+          fees: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          commissions: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          repayments: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          reservations: S.optional(S.NullOr(__S(2576, __c161, 0))),
         }),
       ).annotate({ identifier: "EntityBalanceTransactionDeductionDetails" });
     case 2:
@@ -18317,62 +19613,33 @@ function __c202(j: number): any {
           resource: S.String,
           id: S.String,
           type: S.String,
-          resultAmount: __S(2320, __c145, 0),
-          initialAmount: __S(2320, __c145, 0),
-          deductions: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          deductionDetails: S.optional(S.NullOr(__S(3233, __c202, 1))),
-          context: S.optional(S.NullOr(__S(3234, __c202, 2))),
+          resultAmount: __S(2576, __c161, 0),
+          initialAmount: __S(2576, __c161, 0),
+          deductions: S.optional(S.NullOr(__S(2576, __c161, 0))),
+          deductionDetails: S.optional(S.NullOr(__S(3665, __c229, 1))),
+          context: S.optional(S.NullOr(__S(3666, __c229, 2))),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "EntityBalanceTransaction" });
     case 4:
-      return S.Array(__S(3235, __c202, 3));
+      return S.Array(__S(3667, __c229, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          balance_transactions: __S(3236, __c202, 4),
+          balance_transactions: __S(3668, __c229, 4),
         }),
       ).annotate({ identifier: "ListBalanceTransactionsResponseEmbedded" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3237, __c202, 5),
-          _links: __S(3072, __c192, 0),
+          _embedded: __S(3669, __c229, 5),
+          _links: __S(3536, __c221, 0),
         }),
       ).annotate({ identifier: "ListBalanceTransactionsResponse" });
   }
 }
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          refundId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v2/payments/{paymentId}/refunds/{refundId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelRefundRequest" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelRefundResponse" });
-  }
-}
-function __c205(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18390,23 +19657,23 @@ function __c205(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/business-accounts/accounts", code: 200 })),
       ).annotate({ identifier: "ListBusinessAccountsRequest" });
     case 1:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(305, __c19, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          businessAccounts: S.optional(__S(3281, __c205, 1)),
+          businessAccounts: S.optional(__S(3681, __c230, 1)),
         }),
       ).annotate({ identifier: "ListBusinessAccountsResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3282, __c205, 2),
+          _embedded: __S(3682, __c230, 2),
         }),
       ).annotate({ identifier: "ListBusinessAccountsResponse" });
   }
 }
-function __c206(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18433,23 +19700,23 @@ function __c206(j: number): any {
         ),
       ).annotate({ identifier: "ListBusinessAccountTransactionsRequest" });
     case 1:
-      return S.Array(__S(1825, __c114, 1));
+      return S.Array(__S(2193, __c137, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transactions: S.optional(__S(3297, __c206, 1)),
+          transactions: S.optional(__S(3697, __c231, 1)),
         }),
       ).annotate({ identifier: "ListBusinessAccountTransactionsResponseEmbedded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3298, __c206, 2),
+          _embedded: __S(3698, __c231, 2),
         }),
       ).annotate({ identifier: "ListBusinessAccountTransactionsResponse" });
   }
 }
-function __c207(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18464,7 +19731,7 @@ function __c207(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          capabilities: __S(1956, __c122, 4),
+          capabilities: __S(2340, __c146, 4),
         }),
       ).annotate({ identifier: "ListCapabilitiesResponseEmbedded" });
     case 2:
@@ -18477,400 +19744,10 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          _embedded: __S(3313, __c207, 1),
-          _links: __S(3314, __c207, 2),
+          _embedded: __S(3713, __c232, 1),
+          _links: __S(3714, __c232, 2),
         }),
       ).annotate({ identifier: "ListCapabilitiesResponse" });
-  }
-}
-function __c208(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          embed: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/captures", code: 200 })),
-      ).annotate({ identifier: "ListCapturesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.optional(S.String),
-          id: S.optional(S.String),
-          mode: S.optional(S.String),
-          description: S.optional(S.String),
-          amount: S.optional(S.NullOr(__S(2320, __c145, 0))),
-          status: S.optional(S.String),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          paymentId: S.optional(S.String),
-          shipmentId: S.optional(S.NullOr(S.String)),
-          settlementId: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.String),
-          _links: S.optional(__S(3344, __c209, 0)),
-        }),
-      ).annotate({ identifier: "ListEntityCaptureOutput" });
-    case 2:
-      return S.Array(__S(3329, __c208, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          captures: __S(3330, __c208, 2),
-        }),
-      ).annotate({ identifier: "ListCapturesResponseEmbedded" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          _embedded: __S(3331, __c208, 3),
-          _links: __S(3072, __c192, 0),
-        }),
-      ).annotate({ identifier: "ListCapturesResponse" });
-  }
-}
-function __c209(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          payment: __S(0, __c0, 0),
-          settlement: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          shipment: S.optional(S.NullOr(__S(2304, __c144, 0))),
-        }),
-      ).annotate({ identifier: "ListEntityCaptureOutputLinks" });
-  }
-}
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentId: S.String.pipe(T.Label()),
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          embed: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/payments/{paymentId}/chargebacks", code: 200 })),
-      ).annotate({ identifier: "ListChargebacksRequest" });
-  }
-}
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          embed: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/clients", code: 200 })),
-      ).annotate({ identifier: "ListClientsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          organization: S.optional(__S(0, __c0, 0)),
-          onboarding: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "ListClientsResponseEmbeddedClientsItemLinks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          commission: S.optional(S.NullOr(__S(1968, __c123, 0))),
-          organizationCreatedAt: S.optional(S.String),
-          _links: __S(3377, __c211, 1),
-          _embedded: S.optional(__S(1969, __c123, 1)),
-        }),
-      ).annotate({ identifier: "ListClientsResponseEmbeddedClientsItem" });
-    case 3:
-      return S.Array(__S(3378, __c211, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          clients: S.optional(__S(3379, __c211, 3)),
-        }),
-      ).annotate({ identifier: "ListClientsResponseEmbedded" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          _embedded: __S(3380, __c211, 4),
-          _links: S.optional(__S(3072, __c192, 0)),
-        }),
-      ).annotate({ identifier: "ListClientsResponse" });
-  }
-}
-function __c212(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/connect/balance-transfers", code: 200 })),
-      ).annotate({ identifier: "ListConnectBalanceTransfersRequest" });
-    case 1:
-      return S.Array(__S(833, __c52, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          connect_balance_transfers: __S(3393, __c212, 1),
-        }),
-      ).annotate({ identifier: "ListConnectBalanceTransfersResponseEmbedded" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          _embedded: __S(3394, __c212, 2),
-          _links: __S(3072, __c192, 0),
-        }),
-      ).annotate({ identifier: "ListConnectBalanceTransfersResponse" });
-  }
-}
-function __c213(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customerId: S.String.pipe(T.Label()),
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          profileId: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/customers/{customerId}/payments", code: 200 })),
-      ).annotate({ identifier: "ListCustomerPaymentsRequest" });
-  }
-}
-function __c214(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          checkout: S.optional(__S(0, __c0, 0)),
-          mobileAppCheckout: S.optional(__S(0, __c0, 0)),
-          changePaymentState: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          dashboard: __S(0, __c0, 0),
-          refunds: S.optional(__S(0, __c0, 0)),
-          chargebacks: S.optional(__S(0, __c0, 0)),
-          captures: S.optional(__S(0, __c0, 0)),
-          settlement: S.optional(__S(0, __c0, 0)),
-          customer: S.optional(__S(0, __c0, 0)),
-          mandate: S.optional(__S(0, __c0, 0)),
-          subscription: S.optional(__S(0, __c0, 0)),
-          order: S.optional(__S(0, __c0, 0)),
-          terminal: S.optional(__S(0, __c0, 0)),
-          status: S.optional(__S(0, __c0, 0)),
-          payOnline: S.optional(__S(0, __c0, 0)),
-        }),
-      ).annotate({ identifier: "ListPaymentResponseOutputLinks" });
-  }
-}
-function __c215(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          description: S.String,
-          amount: __S(2320, __c145, 0),
-          amountRefunded: S.optional(__S(2320, __c145, 0)),
-          amountRemaining: S.optional(__S(2320, __c145, 0)),
-          amountCaptured: S.optional(__S(2320, __c145, 0)),
-          amountChargedBack: S.optional(__S(2320, __c145, 0)),
-          redirectUrl: S.optional(S.NullOr(S.String)),
-          cancelUrl: S.optional(S.NullOr(S.String)),
-          webhookUrl: S.optional(S.NullOr(S.String)),
-          lines: S.optional(S.NullOr(__S(2690, __c168, 2))),
-          billingAddress: S.optional(__S(2608, __c163, 0)),
-          shippingAddress: S.optional(__S(2608, __c163, 0)),
-          locale: S.optional(S.NullOr(S.String)),
-          countryCode: S.optional(S.NullOr(S.String)),
-          method: S.optional(S.Unknown),
-          restrictPaymentMethodsToCountry: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          captureMode: S.optional(S.NullOr(S.String)),
-          captureDelay: S.optional(S.NullOr(S.String)),
-          captureBefore: S.optional(S.NullOr(S.String)),
-          applicationFee: S.optional(S.NullOr(__S(2560, __c160, 0))),
-          routing: S.optional(S.NullOr(__S(2692, __c168, 4))),
-          sequenceType: S.String,
-          subscriptionId: S.optional(S.NullOr(S.String)),
-          mandateId: S.optional(S.NullOr(S.String)),
-          customerId: S.optional(S.NullOr(S.String)),
-          profileId: S.String,
-          settlementId: S.optional(S.NullOr(S.String)),
-          orderId: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          statusReason: S.optional(S.NullOr(__S(2693, __c168, 5))),
-          isCancelable: S.optional(S.NullOr(S.Boolean)),
-          details: S.optional(S.NullOr(__S(2695, __c168, 7))),
-          createdAt: S.String,
-          authorizedAt: S.optional(S.NullOr(S.String)),
-          paidAt: S.optional(S.NullOr(S.String)),
-          canceledAt: S.optional(S.NullOr(S.String)),
-          expiresAt: S.optional(S.NullOr(S.String)),
-          expiredAt: S.optional(S.NullOr(S.String)),
-          failedAt: S.optional(S.NullOr(S.String)),
-          _links: __S(3424, __c214, 0),
-        }),
-      ).annotate({ identifier: "ListPaymentResponseOutput" });
-    case 1:
-      return S.Array(__S(3440, __c215, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          payments: S.optional(__S(3441, __c215, 1)),
-        }),
-      ).annotate({ identifier: "ListCustomerPaymentsResponseEmbedded" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          _embedded: __S(3442, __c215, 2),
-          _links: __S(3072, __c192, 0),
-        }),
-      ).annotate({ identifier: "ListCustomerPaymentsResponse" });
-  }
-}
-function __c216(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/customers", code: 200 })),
-      ).annotate({ identifier: "ListCustomersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: __S(0, __c0, 0),
-          dashboard: __S(0, __c0, 0),
-          payments: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          mandates: S.optional(S.NullOr(__S(2304, __c144, 0))),
-          subscriptions: S.optional(S.NullOr(__S(2304, __c144, 0))),
-        }),
-      ).annotate({ identifier: "ListCustomerResponseOutputLinks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          name: S.NullOr(S.String),
-          email: S.NullOr(S.String),
-          locale: S.NullOr(S.String),
-          metadata: S.NullOr(S.Unknown),
-          createdAt: S.String,
-          _links: __S(3457, __c216, 1),
-        }),
-      ).annotate({ identifier: "ListCustomerResponseOutput" });
-    case 3:
-      return S.Array(__S(3458, __c216, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          customers: __S(3459, __c216, 3),
-        }),
-      ).annotate({ identifier: "ListCustomersResponseEmbedded" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          _embedded: __S(3460, __c216, 4),
-          _links: __S(3072, __c192, 0),
-        }),
-      ).annotate({ identifier: "ListCustomersResponse" });
-  }
-}
-function __c217(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          disputeId: S.String.pipe(T.Label()),
-          testmode: S.optional(S.Boolean.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
-          ),
-          xClientSignature: S.optional(S.String.pipe(T.Header("X-Client-Signature"))),
-          xClientSignedAt: S.optional(S.String.pipe(T.Header("X-Client-Signed-At"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/disputes/{disputeId}/defenses", code: 200 })),
-      ).annotate({ identifier: "ListDefensesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.String,
-          id: S.String,
-          mode: S.String,
-          createdAt: S.String,
-          submitter: S.String,
-          status: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          evidence: __S(2065, __c129, 1),
-          _links: __S(3216, __c201, 0),
-        }),
-      ).annotate({ identifier: "ListEntityDisputeDefense" });
-    case 2:
-      return S.Array(__S(3473, __c217, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          disputeDefenses: S.optional(__S(3474, __c217, 2)),
-        }),
-      ).annotate({ identifier: "ListDefensesResponseEmbedded" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          _embedded: S.optional(__S(3475, __c217, 3)),
-          _links: S.optional(__S(3072, __c192, 0)),
-        }),
-      ).annotate({ identifier: "ListDefensesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
