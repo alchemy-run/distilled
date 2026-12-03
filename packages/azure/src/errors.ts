@@ -301,7 +301,8 @@ export class InvalidResourceNamespace
  */
 export class QuotaExceeded
   extends /*@__PURE__*/ Schema.TaggedError<QuotaExceeded>()("QuotaExceeded", AzureErrorFields).pipe(
-    Category.withThrottlingError,
+    // A resource quota, not a rate limit: retrying cannot succeed.
+    Category.withQuotaError,
   ) {}
 
 /**
